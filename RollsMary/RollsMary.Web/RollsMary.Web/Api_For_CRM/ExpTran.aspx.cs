@@ -6,7 +6,6 @@ using RollsMary.Web.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -437,22 +436,24 @@ namespace RollsMary.Web.Api_For_CRM {
                     }
 
                     Data.Infos.Base.BaseInfo _baseInfo = new Data.Infos.Base.BaseInfo();
-                    Data.RequestModels.Base.WriteApiLogRt _log = new Data.RequestModels.Base.WriteApiLogRt() {
-                        pCompNo = 98,
-                        pApiName = Path.GetFileName(Request.Path).Replace(".aspx", ""),
-                        pSrc = "CRM",
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pFailCnt = 0,
-                        pStatus = "O",
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pResponse = _ExceptionMsg + _responseXml.ToString(),
-                        pReferRID = _expRowId
-                    };
-                    int? _errorCode = null;
-                    _baseInfo.WriteApiLog(_log, ref _errorCode, ref _errMsg);
+                    //Data.RequestModels.Base.WriteApiLogRt _log = new Data.RequestModels.Base.WriteApiLogRt() {
+                    //    pCompNo = 98,
+                    //    pApiName = Path.GetFileName(Request.Path).Replace(".aspx", ""),
+                    //    pSrc = "CRM",
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pResponse = _ExceptionMsg + _responseXml.ToString(),
+                    //    pReferRID = _expRowId
+                    //};
+
+                    //int? _errorCode = null;
+                    //_baseInfo.WriteApiLog(_log, ref _errorCode, ref _errMsg);
+
                     //LogApi
-                    _logUtil.LogApi("ExpTran", __startCallDate, __valCollect, _ExceptionMsg + _responseXml.ToString());
+                    _logUtil.LogApi("API_CRM", "ExpTran", "ExpTran", __startCallDate, __valCollect, _ExceptionMsg + _responseXml.ToString());
 
                     Response.Write(_responseXml.ToString());
                 } catch (Exception ex) {
@@ -465,7 +466,7 @@ namespace RollsMary.Web.Api_For_CRM {
                                                   new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)));
 
                     //LogApi
-                    _logUtil.LogApi("ExpTran", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_CRM", "ExpTran", "ExpTran", __startCallDate, __valCollect, string.Empty, ex);
 
                     //Return
                     Response.Write(_responseXml.ToString());

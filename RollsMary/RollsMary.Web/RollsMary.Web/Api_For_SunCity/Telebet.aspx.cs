@@ -440,15 +440,16 @@ namespace RollsMary.Web.Api_For_SunCity {
                                         );
                     }
 
-                    //Log
-                    _logUtil.LogApi("Telebet", __startCallDate, __valCollect, __responseXml);
+                    //Log                    
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, __responseXml);
+
                     //_log.wResponse = __responseXml.ToString();
                     Response.Write(__responseXml.ToString());
                     //__wcf.WriteApiLog(99, _log.wApiName, _log.wQueryStr, _log.wPostData, _log.wTranType, _log.wSrc, _log.wResponse, _log.wReferRID);
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("Telebet", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, __responseXml);
                 }
             }
         }

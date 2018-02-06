@@ -10,8 +10,6 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Xml.Linq;
 
 namespace RollsMary.Web.Api_For_UO {
@@ -161,26 +159,27 @@ namespace RollsMary.Web.Api_For_UO {
 
                     RollsMary.Data.Infos.Base.BaseInfo _baseInfo = new Data.Infos.Base.BaseInfo();
 
-                    Data.RequestModels.Base.WriteApiLogRt _log = new Data.RequestModels.Base.WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "UOApps",
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pStatus = "O",
-                        pApiName = __apiName,
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pResponse = __responseXml.ToString(),
-                    };
+                    //Data.RequestModels.Base.WriteApiLogRt _log = new Data.RequestModels.Base.WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "UOApps",
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pStatus = "O",
+                    //    pApiName = __apiName,
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pResponse = __responseXml.ToString(),
+                    //};
 
-                    //__wcf.WriteApiLog(99, __apiName, SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false), _postData, "I", "UOApps", __responseXml.ToString(), null);
-                    _baseInfo.WriteApiLog(_log, ref _errCode_wcf, ref _errMsg_wcf);
+                    ////__wcf.WriteApiLog(99, __apiName, SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false), _postData, "I", "UOApps", __responseXml.ToString(), null);
+                    //_baseInfo.WriteApiLog(_log, ref _errCode_wcf, ref _errMsg_wcf);
+
                     //Log
-                    _logUtil.LogApi("KioskReport", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_UO_Other", "KioskReport", __apiName, __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("KioskReport", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "KioskReport", __apiName, __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }
@@ -498,7 +497,7 @@ namespace RollsMary.Web.Api_For_UO {
             RollsMary.Data.RequestModels.GenAccessTokenRt _rt = new Data.RequestModels.GenAccessTokenRt() { pParam = pParam };
             string _token = _utilInfo.GenAccessToken(_rt, ref _errMsg_wcf);
             if (_rt.pParam.Trim().ToLower().Contains("pkiosktype=y"))  // Export to PDF
-                _token +="&isExportPDF=Y";
+                _token += "&isExportPDF=Y";
             Run_ExcelExport("token=" + _token, filterRowNumber);
         }
 

@@ -4,11 +4,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Web.Helpers;
 using RollsMary.Web.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace RollsMary.Web.Api_For_QLine {
     public partial class CaliCustomerPhoto : System.Web.UI.Page {
@@ -29,8 +24,7 @@ namespace RollsMary.Web.Api_For_QLine {
                             if (_key == "data") {
                                 _customerPhotoJson = Request.Form.GetValues(_key)[0];
                                 _customerPhoto = JsonConvert.DeserializeObject<ApiCustomerPhoto>(_customerPhotoJson);
-                            }
-                            else if (_key == "action") {
+                            } else if (_key == "action") {
                                 _action = Request.Form.GetValues(_key)[0];
                             }
                         }
@@ -52,14 +46,13 @@ namespace RollsMary.Web.Api_For_QLine {
                 SysUtil.AddHostNameToResponse(_result);
 
                 //Log
-                _logUtil.LogApi("CaliCustomerPhoto", __startCallDate, Request.Form, _result);
+                _logUtil.LogApi("API_QLine", "CaliCustomerPhoto", "CaliCustomerPhoto", __startCallDate, Request.Form, _result);
 
                 Response.Write(JsonConvert.SerializeObject(_result));
                 if (_isTest) {
                     SysUtil.WriteErrorLog(0, 0, "ApiCustomerPhoto_test", JsonConvert.SerializeObject(_result));
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 //error
                 _result.Code = "-1";
                 _result.Datetime = DateTime.Now;
@@ -68,7 +61,7 @@ namespace RollsMary.Web.Api_For_QLine {
 
                 string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                 Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                _logUtil.LogApi("CaliCustomerPhoto", __startCallDate, Request.Form, string.Empty, ex);
+                _logUtil.LogApi("API_QLine", "CaliCustomerPhoto", "CaliCustomerPhoto", __startCallDate, Request.Form, string.Empty, ex);
 
                 Response.Write(JsonConvert.SerializeObject(_result));
 
