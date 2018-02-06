@@ -43660,8 +43660,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		private string _wTextColor;
 		
-		private string _wRemark;
-		
 		public GetAgentLabelResult()
 		{
 		}
@@ -43778,21 +43776,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(2000)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
 	}
 }
 #pragma warning restore 1591

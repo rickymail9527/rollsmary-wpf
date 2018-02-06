@@ -3342,7 +3342,6 @@
       <Column Name="wColorB" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
