@@ -598,6 +598,22 @@ namespace RollsMary.Data.Infos.Accounting {
             }
             return _rtnList;
         }
+
+        public List<GetAccountingMiscLstByGrpResult> GetAccountingMiscLstByGrp(GetAccountingMiscLstByGrpRt pRt, ref string pMsg) {
+            List<GetAccountingMiscLstByGrpResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingMiscLstByGrp(pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetAccountingMiscResult> GetAccountingMisc(GetAccountingMiscRt pRt, ref string pMsg) {
             List<GetAccountingMiscResult> _rtnList = null;
             try {

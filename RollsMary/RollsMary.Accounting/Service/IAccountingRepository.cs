@@ -41,6 +41,8 @@ namespace RollsMary.Accounting.Service {
         GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt);
         Task<GetAccountingMiscItemRp> GetAccountingMiscItemAsync(GetAccountingMiscItemRt pRt);
         Task<GetAccountingMiscLstRp> GetAccountingMiscLstAsync(GetAccountingMiscLstRt pRt);
+        Task<GetAccountingMiscLstByGrpRp> GetAccountingMiscLstByGrpAsync(GetAccountingMiscLstByGrpRt pRt);
+        GetAccountingMiscLstByGrpRp GetAccountingMiscLstByGrp(GetAccountingMiscLstByGrpRt pRt);
         GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt);
         GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt);
         Task<GetAccountingMiscRp> GetAccountingMiscAsync(GetAccountingMiscRt pRt);

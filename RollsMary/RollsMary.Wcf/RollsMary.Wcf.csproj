@@ -358,6 +358,7 @@
     <Compile Include="Interfaces\IOperateDbService.cs" />
     <Compile Include="Interfaces\IPlaceService_NotePad.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscItemRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstByGrpRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCOAOptionsRp.cs" />

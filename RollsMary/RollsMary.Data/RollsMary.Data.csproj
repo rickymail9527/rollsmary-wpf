@@ -1450,6 +1450,7 @@
       <DependentUpon>RptRollingPrintCard.cs</DependentUpon>
     </Compile>
     <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingMiscLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscRt.cs" />
     <Compile Include="RequestModels\Accounting\GetCOAOptionsRt.cs" />

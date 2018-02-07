@@ -473,6 +473,30 @@ namespace RollsMary.Accounting.Service {
             return _rtn;
         }
 
+        public async Task<GetAccountingMiscLstByGrpRp> GetAccountingMiscLstByGrpAsync(GetAccountingMiscLstByGrpRt pRt) {
+            GetAccountingMiscLstByGrpRp _rtn = new GetAccountingMiscLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscLstByGrpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscLstByGrpRp GetAccountingMiscLstByGrp(GetAccountingMiscLstByGrpRt pRt) {
+            GetAccountingMiscLstByGrpRp _rtn = new GetAccountingMiscLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMiscLstByGrp(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt) {
             GetAccountingMiscLstRp _rtn = new GetAccountingMiscLstRp();
             using (var _client = CreateClient()) {

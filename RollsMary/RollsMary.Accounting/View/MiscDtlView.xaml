@@ -19,7 +19,7 @@
     <DockPanel>
         <StackPanel Orientation="Vertical">
             <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
-            <StackPanel>
+            <StackPanel Visibility="{Binding IsVisLocation}">
                 <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
             </StackPanel>
             <DockPanel x:Name="spHorizontalScroll">
@@ -29,7 +29,8 @@
                                   VerticalScrollBarVisibility="Hidden">
                     <StackPanel Orientation="Vertical">
                         <!--title-->
-                        <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingMiscTitle}" >
+                        <StackPanel Visibility="{Binding IsVisLocation}">
+                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingMiscTitle}" >
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
@@ -74,10 +75,12 @@
                         </ContextMenu>
                     </ItemsControl.ContextMenu>-->
                         </ItemsControl>
-
+                        </StackPanel>
                         <!--  Data -->
 
-                        <ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=120}" ScrollViewer.CanContentScroll="True">
+                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                        <StackPanel Visibility="{Binding IsVisLocation}">
+                            <ScrollViewer Height="580" ScrollViewer.CanContentScroll="True">
                             <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingMiscList}" >
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -109,7 +112,7 @@
                                                             TextAlignment="Right"                                                          
                                                             Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
                                                                 <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-                                                                
+
                                                                 <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -133,6 +136,125 @@
                 </ItemsControl.ContextMenu>-->
                             </ItemsControl>
                         </ScrollViewer>
+                        </StackPanel>
+                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                        <StackPanel Visibility="{Binding IsVisLocation}">
+                            <ScrollViewer Height="100" ScrollViewer.CanContentScroll="True">
+                                <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingMiscListBySpecial}" >
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                                <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                                    <!--Company title-->
+                                                    <Border  BorderThickness="1">
+                                                        <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                                    </Border>
+                                                    <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                                    <!--固定 (Auto Create) -->
+                                                    <ItemsControl ItemsSource="{Binding ItemList}"  >
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
+                                                                    <TextBox 
+                                                            Padding="0,0,0,0"                                                           
+                                                            Width="80"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalContentAlignment="Top"
+                                                            FontSize="13"
+                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
+                                                            TextAlignment="Right"                                                          
+                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                                    <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
+
+                                                                    <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                    <!--<ItemsControl.ContextMenu>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                    </ContextMenu>
+                </ItemsControl.ContextMenu>-->
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                        <StackPanel Visibility="{Binding IsVisGroup}">
+                            <ScrollViewer Height="800" ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingMiscListByGroup}" >
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                                <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                                    <!--Company title-->
+                                                    <Border  BorderThickness="1">
+                                                        <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                                    </Border>
+                                                    <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                                    <!--固定 (Auto Create) -->
+                                                    <ItemsControl ItemsSource="{Binding ItemList}"  >
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
+                                                                    <TextBox 
+                                                            Padding="0,0,0,0"                                                           
+                                                            Width="80"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalContentAlignment="Top"
+                                                            FontSize="13"
+                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
+                                                            TextAlignment="Right"                                                          
+                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                                    <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
+
+                                                                    <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                    <!--<ItemsControl.ContextMenu>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                    </ContextMenu>
+                </ItemsControl.ContextMenu>-->
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
 

@@ -12,45 +12,108 @@
             mc:Ignorable="d">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl_Group" />
     </local:BaseCore.Resources>
     <DockPanel>
         <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <StackPanel DockPanel.Dock="Top">
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
         </StackPanel>
-        <uc:UcPagerView x:Name="pvFxRate" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
-        <AdornerDecorator>
-            <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+        <StackPanel Orientation="Vertical">
+            <AdornerDecorator>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal" >
+                        <TextBlock TextAlignment="Left" Style="{StaticResource LabelStyle}"><Run FontWeight="Bold" Text="{x:Static lang:Lang.txtLocation}" />
+                        </TextBlock>
+                        <Button Margin="10,0,0,0"
+                                Command="{Binding AddCommand}"
+                                Content="{x:Static lang:Lang.action_INSERT_type}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical">
+                        <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                           b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"                          
                           SelectionMode="Single" ItemsSource="{Binding MiscLst,Mode=TwoWay}"
                           VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
-                <b:ListViewEx.View>
-                    <GridView>
-                        <GridViewColumn Header="">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"
                                             CommandParameter="{Binding}"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Header="">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wLocationName}" Header="{x:Static lang:Lang.wLocation}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
-                    </GridView>
-                </b:ListViewEx.View>
-            </b:ListViewEx>
-        </AdornerDecorator>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wLocationName}" Header="{x:Static lang:Lang.txtLocation}"/>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,10">
+                        <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+            <!-- Group -->
+            <AdornerDecorator>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal" >
+                        <TextBlock TextAlignment="Left" Style="{StaticResource LabelStyle}"><Run FontWeight="Bold" Text="{x:Static lang:Lang.CompanyGroup}" />
+                        </TextBlock>
+                        <Button Margin="10,0,0,0"
+                                Command="{Binding AddCommand_Group}"
+                                Content="{x:Static lang:Lang.action_INSERT_type}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical">
+                        <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl_Group}"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"                          
+                          SelectionMode="Single" ItemsSource="{Binding MiscLstByGrp,Mode=TwoWay}"
+                          VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand_Group,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                                            CommandParameter="{Binding}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid_Group, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,10">
+                        <uc:UcPagerView DataContext="{Binding UcPagerVM_Group}" HorizontalAlignment="Right"></uc:UcPagerView>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+        </StackPanel>
     </DockPanel>
 </local:BaseCore>
