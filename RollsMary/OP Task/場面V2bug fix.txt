@@ -1,0 +1,5 @@
+2017-1227 15:30
+³õ­±V2bug fix
+[spq].[GetCustomer_ByRowID]
+[spq].[GetCustomer_UserControl]
+[spq].[GetCustWinLoss_PLACE]

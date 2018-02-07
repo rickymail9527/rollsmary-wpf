@@ -1,0 +1,36 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcDepartmentView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:design="clr-namespace:RollsMary.Base.Design"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        mc:Ignorable="d ignore">
+
+    <StackPanel>
+        <StackPanel x:Name="spDepartment" Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowDepartment,Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="{Binding txtDepartmentText}" Style="{StaticResource LabelStyle}"/>
+                <ComboBox Width="150" ItemsSource="{Binding DepartmentResult}" IsEnabled="{Binding wIsEnabled}"
+                          SelectedItem="{Binding SelectedDepartment, Mode=TwoWay}" SelectedValue="{Binding wDepartmentRid,Mode=TwoWay}" DisplayMemberPath="Title" SelectedValuePath="KeyID" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowTeam,Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="{Binding txtTeamText}" Style="{StaticResource LabelStyle}"/>
+                <ComboBox MinWidth="100" ItemsSource="{Binding TeamResult}" IsEnabled="{Binding wIsEnabled}"
+                          SelectedItem="{Binding SelectedTeam, Mode=TwoWay}" SelectedValue="{Binding wTeamRid, Mode=TwoWay}" DisplayMemberPath="wName" SelectedValuePath="RowID" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowTeamMember,Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="{Binding txtTeamMemberText }" Style="{StaticResource LabelStyle}" />
+                <ComboBox MinWidth="100" ItemsSource="{Binding TeamMemberResult}" IsEnabled="{Binding wIsEnabled}"
+                          SelectedItem="{Binding SelectedTeamMember, Mode=TwoWay}" SelectedValue="{Binding wTeamMemberRid, Mode=TwoWay}" DisplayMemberPath="wCName" SelectedValuePath="wUsrRID"/>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

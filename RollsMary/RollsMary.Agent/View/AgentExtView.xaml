@@ -1,0 +1,300 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Agent.View.AgentExtView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:localUC="clr-namespace:RollsMary.Agent.View.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:RoleFunctionToBoolConverter x:Key="RoleFunctionToBoolConverter" />
+            <!--  授權人 List  -->
+            <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
+                <Setter Property="Margin" Value="0,3,3,3" />
+                <Setter Property="BorderBrush" Value="DarkGray" />
+                <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+            </Style>
+
+            <Style
+                x:Key="ListBoxItemLocationStyle"
+                BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                TargetType="ListBoxItem">
+                <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+            </Style>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <AdornerDecorator>
+                <StackPanel
+                    Margin="5"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                    <!--  資本資料  -->
+                    <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
+                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtBasicInfo}" />
+                    </Border>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode}" />
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wAgentCode_Display}" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtName}" />
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wCName}" />
+
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtNickName}" />
+                                <TextBox
+                                    Width="100"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding AgentSummaryData.wNickName}" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <!--OP#12731 - 代理,玩家及股東級別
+                                20180130 - 將不會上Live因此Comment
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAccountType}" />
+                                <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding AccountTypeLst}"
+                                    SelectedValue="{Binding AgentSummaryData.wAccountType}"
+                                    SelectedValuePath="Key"
+                                    IsEnabled="{Binding IsEnableAccountType}"/>-->
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMarketLevel}" />
+                                <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding AgentMarketLevelLst}"
+                                    SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel
+                                x:Name="spAgentTypeAndLevelType"
+                                Margin="0,0,0,5"
+                                Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentType}" />
+                                <ComboBox
+                                    MinWidth="120"
+                                    DisplayMemberPath="wTitle"
+                                    IsEnabled="{Binding AgentExtByAgentCodeIn.wIsManualAgentType, Converter={StaticResource CheckBoxValConverter}}"
+                                    ItemsSource="{Binding AgentTypeList}"
+                                    SelectedValuePath="wCode">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="SelectionChanged">
+                                            <i:InvokeCommandAction Command="{Binding AgentType_Agent_SelectionChangedCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <ComboBox.SelectedValue>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentSummaryData.wAgentType"
+                                            ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                                <CheckBox
+                                    VerticalAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Content="{x:Static lang:Lang.wIsManualAgentType}">
+                                    <CheckBox.IsChecked>
+                                        <Binding
+                                            Converter="{StaticResource CheckBoxValConverter}"
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentExtByAgentCodeIn.wIsManualAgentType"
+                                            ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPatron}" />
+                                <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center">
+                                    <CheckBox.IsChecked>
+                                        <Binding
+                                            Converter="{StaticResource CheckBoxValConverter}"
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentExtByAgentCodeIn.wIsPatron"
+                                            ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtMDBoss}" />
+                                <TextBox
+                                    x:Name="tbCName"
+                                    Margin="5,0,0,0"
+                                    MaxLength="30"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding AgentExtByAgentCodeIn.wMDBossCName}" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_IsMDCount}" />
+                                <b:ListBoxEx
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:AgentExtIsMDCountLst.Options}"
+                                    SelectedValue="{Binding AgentExtByAgentCodeIn.wIsMDCount}"
+                                    SelectedValuePath="Key" />
+                                <ListBox>
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel IsItemsHost="True" Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                </ListBox>
+
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMDAdjust}" />
+
+                                <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Path="AgentExtByAgentCodeIn.wMDAdjust"
+                                            StringFormat="{x:Static const:ConstantString.STR_TWO_FORMAT}"
+                                            TargetNullValue="" />
+                                    </TextBox.Text>
+                                </b:TextBoxEx>
+                                <TextBlock Style="{StaticResource FooterStyle}" Text="(%)" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTypeRemark}" />
+                                <TextBox
+                                    Width="300"
+                                    Style="{StaticResource TextAreaStyle}"
+                                    Text="{Binding AgentExtByAgentCodeIn.wAgentTypeRemark}" />
+
+                            </StackPanel>
+                        </StackPanel>
+                        <WrapPanel x:Name="spAgentPhotoThumbnail" Width="600">
+                            <Border
+                                Margin="0,0,5,5"
+                                Padding="10"
+                                BorderBrush="LightGray"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                IsEnabled="{Binding IsEnableBossPhoto}">
+                                <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
+                            </Border>
+                        </WrapPanel>
+                        <!--</toolkit:BusyIndicator>-->
+                    </StackPanel>
+
+                    <!--  聯絡資料  -->
+                    <StackPanel Margin="0,10,0,10" Visibility="{Binding IsVisContactDetail, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtAgentContactDetail}" />
+                        </Border>
+                        <StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />
+                                <TextBox
+                                    x:Name="tbEmail"
+                                    MaxLength="30"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wEmail"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQQ}" />
+                                <TextBox
+                                    x:Name="tbQQ"
+                                    MaxLength="30"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wQQ"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wWeChat}" />
+                                <TextBox
+                                    x:Name="tbWeChat"
+                                    MaxLength="30"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wWeChat"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wWhatsapp}" />
+                                <TextBox
+                                    x:Name="tbWhatsapp"
+                                    MaxLength="20"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wWhatsapp"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLine}" />
+                                <TextBox
+                                    x:Name="tbLine"
+                                    MaxLength="20"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wLine"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5">
+                                <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

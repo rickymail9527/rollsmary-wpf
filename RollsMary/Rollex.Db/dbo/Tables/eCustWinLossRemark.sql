@@ -1,0 +1,113 @@
+﻿CREATE TABLE [dbo].[eCustWinLossRemark] (
+    [RowID]               BIGINT          NOT NULL,
+    [wCustWinLossTranRID] BIGINT          NOT NULL,
+    [wRemarkType]         VARCHAR (10)    NOT NULL,
+    [wAction]             VARCHAR (10)    NULL,
+    [wAmt]                NUMERIC (18, 4) NOT NULL,
+    [wAmtType]            VARCHAR (10)    NULL,
+    [wSeqNo]              SMALLINT        NULL,
+    [wUpdDt]              DATETIME2 (7)   DEFAULT ([dbo].[fnUTC8Now]()) NULL,
+    [wDate]               DATE            NULL,
+    [wIsAddCapital]       CHAR (1)        CONSTRAINT [DF_eCustWinLossRemark_wIsAddCapital] DEFAULT ('N') NOT NULL,
+    PRIMARY KEY CLUSTERED ([RowID] ASC) ON [PRIMARY]
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+GO
+CREATE TRIGGER [dbo].[eCustWinLossRemarkLog] ON [dbo].[eCustWinLossRemark]
+WITH EXECUTE AS CALLER
+FOR INSERT, UPDATE, DELETE
+AS
+BEGIN
+	SET NOCOUNT ON;
+	DECLARE @sNow datetime = getdate()
+	DECLARE @sContext_info varbinary(128)
+        
+	SET @sContext_info = CONTEXT_INFO()
+
+	IF @sContext_info is null or cast(@sContext_info as varchar(128)) <> N'skipTableLog' BEGIN
+	    DECLARE
+        	@sTableName			VARCHAR(50) = '',
+            @sEventType			VARCHAR(1),
+    		@sCompNo			INT,
+        	@sCageCodeIn		VARCHAR(14),
+	        @sAgentCodeIn		VARCHAR(14),
+    	    @sRowId				BIGINT,
+	        @sContentOld		NVARCHAR(MAX) = '',
+    	    @sContentNew		NVARCHAR(MAX) = '',
+	        @sUpdBy				BIGINT,
+    	    @sUpdDt				DATETIME2(6),
+    		@sRtnCode			INT,
+	        @pErrMsg			NVARCHAR(2000)
+
+		SELECT
+    		@sTableName = OBJECT_NAME(parent_id)
+		FROM
+    		sys.triggers
+		WHERE
+    		object_id = @@PROCID
+
+		IF EXISTS(SELECT * FROM inserted)
+			IF EXISTS(SELECT * FROM deleted)
+				SELECT @sEventType = 'u'
+			ELSE
+				SELECT @sEventType = 'i'
+		ELSE
+			IF EXISTS(SELECT * FROM deleted)
+				SELECT @sEventType = 'd'
+			ELSE
+				SELECT @sEventType = '-'
+
+    	DECLARE curData CURSOR FOR 
+        	SELECT RowID, 0, wUpdDt FROM inserted
+            UNION
+            (SELECT RowID, 0, wUpdDt FROM deleted WHERE (@sEventType IN ('d')))
+        OPEN curData
+        FETCH NEXT FROM curData INTO @sRowId, @sUpdBy, @sUpdDt
+        WHILE (@@FETCH_STATUS = 0) BEGIN
+        	
+        	IF (@sEventType = 'i' OR @sEventType = 'u')
+	        	SET @sContentNew = (SELECT * FROM inserted WHERE RowID = @sRowID FOR XML AUTO)
+            IF (@sEventType = 'd' OR @sEventType = 'u')
+	            SET @sContentOld = (SELECT * FROM deleted WHERE RowID = @sRowID FOR XML AUTO)
+
+            EXEC spa.WriteTableLog null, null, null, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+	        
+            FETCH NEXT FROM curData INTO @sRowId, @sUpdBy, @sUpdDt
+        END
+        
+        CLOSE curData
+        DEALLOCATE curData
+	END
+END
+GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossRemark01]
+    ON [dbo].[eCustWinLossRemark]([wRemarkType] ASC, [wIsAddCapital] ASC)
+    INCLUDE([wCustWinLossTranRID], [wAmt], [wDate]);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossRemark02]
+    ON [dbo].[eCustWinLossRemark]([wCustWinLossTranRID] ASC)
+    ON [PRIMARY];
+
