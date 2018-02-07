@@ -2742,7 +2742,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnUpdateCurrencyPeriodMessage(UpdateCurrencyPeriodMessage pMessage) {
-            GetCurrListRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
+            GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "HKD",
@@ -2756,7 +2756,7 @@ namespace RollsMary.Core.ViewModel {
 
             SysInfo.CurrencyList = _lst;
 
-            GetCurrListRp _rpAll = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rpAll = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "",
