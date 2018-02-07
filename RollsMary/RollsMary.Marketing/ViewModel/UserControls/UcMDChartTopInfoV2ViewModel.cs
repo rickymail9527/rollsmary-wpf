@@ -842,11 +842,57 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _OverRatioCnt; }
             set { Set(() => OverRatioCnt, ref _OverRatioCnt, value); }
         }
+
+        private bool _IsAchieveBusy = false;
+        public bool IsAchieveBusy {
+            get { return _IsAchieveBusy; }
+            set { Set(() => IsAchieveBusy, ref _IsAchieveBusy, value); }
+        }
+        private bool _UserBusy = false;
+        public bool UserBusy {
+            get { return _UserBusy; }
+            set { Set(() => UserBusy, ref _UserBusy, value); }
+        }
+        private bool _ManagerBusy = false;
+        public bool ManagerBusy {
+            get { return _ManagerBusy; }
+            set { Set(() => ManagerBusy, ref _ManagerBusy, value); }
+        }
+        private bool _Manager2Busy = false;
+        public bool Manager2Busy {
+            get { return _Manager2Busy; }
+            set { Set(() => Manager2Busy, ref _Manager2Busy, value); }
+        }
+        private bool _MarkerBusy = false;
+        public bool MarkerBusy {
+            get { return _MarkerBusy; }
+            set { Set(() => MarkerBusy, ref _MarkerBusy, value); }
+        }
+        private bool _AgentBusy = false;
+        public bool AgentBusy {
+            get { return _AgentBusy; }
+            set { Set(() => AgentBusy, ref _AgentBusy, value); }
+        }
+        private bool _PlaceBusy = false;
+        public bool PlaceBusy {
+            get { return _PlaceBusy; }
+            set { Set(() => PlaceBusy, ref _PlaceBusy, value); }
+        }
+        private bool _ContactBusy = false;
+        public bool ContactBusy {
+            get { return _ContactBusy; }
+            set { Set(() => ContactBusy, ref _ContactBusy, value); }
+        }
+        private bool _KPIRankBusy = false;
+        public bool KPIRankBusy {
+            get { return _KPIRankBusy; }
+            set { Set(() => KPIRankBusy, ref _KPIRankBusy, value); }
+        }
         #endregion
 
         private async void LoadAchieve() {
             try {
-                this.IsBusy = true;
+                this.IsAchieveBusy = true;
 
                 var achieveLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_AchieveAsync(_rt);
                 TotalRollingOperate = TotalRollingCNY = TotalRollingCash = TotalRollingMarker = TotalRollingTel = decimal.Zero;
@@ -921,13 +967,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.IsAchieveBusy = false;
             }
         }
 
         private async void LoadUserInfo() {
             try {
-                this.IsBusy = true;
+                this.UserBusy = true;
                 var userInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(_rt);
                 UserName = userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.UserName.ToString()).Select(x => x.wGroupName).FirstOrDefault();
                 LeaderName = userInfoLst.wLst.Where(x => x.wGroupType == "LeaderName").Select(x => x.wGroupName).FirstOrDefault();
@@ -939,13 +985,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.UserBusy = false;
             }
         }
 
         private async void LoadMangerInfo() {
             try {
-                this.IsBusy = true;
+                this.UserBusy = true;
                 var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(_rt);
                 ManagerCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ManagerCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
                 TeamCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TeamCnt.ToString()).Select(x => x.wGroupAgentCnt + x.wGroupOtherCnt).FirstOrDefault() ?? 0;
@@ -971,13 +1017,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.UserBusy = false;
             }
         }
 
         private async void LoadMangerPart2Info() {
             try {
-
+                this.Manager2Busy = true;
                 var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(_rt);
                 if (ManageInfoLst != null && ManageInfoLst.wLst.Count() > 0) {
                     wIOURtnRatio = (ManageInfoLst.wLst.FirstOrDefault().wIOURtnRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
@@ -992,14 +1038,17 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                this.Manager2Busy = false;
             }
+
         }
 
 
 
         private async void LoadMarker() {
             try {
-                this.IsBusy = true;
+                this.MarkerBusy = true;
 
                 var markerLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_MarkerAsync(_rt);
                 TotalReturnMarker = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalReturnMarker.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
@@ -1017,13 +1066,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.MarkerBusy = false;
             }
         }
 
         private async void LoadAgent() {
             try {
-                this.IsBusy = true;
+                this.AgentBusy = true;
 
                 var agentLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_AgentAsync(_rt);
                 NewAgentCnt = (int)(agentLst.wLst.Where(x => x.wGroupType == MDTopAccountType.NewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
@@ -1035,14 +1084,14 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.AgentBusy = false;
             }
         }
 
 
         private async void LoadPlaceIn() {
             try {
-                this.IsBusy = true;
+                this.PlaceBusy = true;
 
                 var placeLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_PlaceInAsync(_rt);
                 PlaceInAgentCustCnt = (decimal)(placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlaceInAgentCustCnt.ToString()).Select(x => x.wGroupOtherCnt).FirstOrDefault() ?? 0);
@@ -1054,13 +1103,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.PlaceBusy = false;
             }
         }
 
         private async void LoadContact() {
             try {
-                this.IsBusy = true;
+                this.ContactBusy = true;
 
                 var contactLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_ContactAsync(_rt);
                 ContactCnt = (int)contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ContactCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
@@ -1073,13 +1122,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.ContactBusy = false;
             }
         }
 
         private async void LoadKPIRank() {
             try {
-                this.IsBusy = true;
+                this.KPIRankBusy = true;
 
                 var ranktLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_KPI_V2Async(_rt);
 
@@ -1131,7 +1180,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                this.IsBusy = false;
+                this.KPIRankBusy = false;
             }
         }
 
