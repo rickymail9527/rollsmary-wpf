@@ -1,6 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.Model;
-using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Marketing.ViewModel.UserControls;
@@ -19,6 +18,25 @@ namespace RollsMary.Marketing.ViewModel {
     public class RoleTargetDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         public override void Cleanup() {
+            if (UcDepartmentVM != null) {
+                UcDepartmentVM.Cleanup();
+            }
+            if (UcDateVM != null) {
+                UcDateVM.Cleanup();
+            }
+            if (TeamRoleLstVM != null) {
+                TeamRoleLstVM.Cleanup();
+            }
+            if (GroupIDLstVM != null) {
+                GroupIDLstVM.Cleanup();
+            }
+
+            foreach (var item in RoleTargetSettingLst) {
+                if (item != null) {
+                    item.Cleanup();
+                }
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoleTargetDtlViewModel>(TypeKey);
@@ -50,19 +68,69 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         //Search Panel Binding
-        private SearchPanelViewModel _spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (_spvm == null) {
-                    _spvm = new SearchPanelViewModel(this.FunctionCd);
-                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcDepartment, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptions, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.Options, pUcList_ItemListName = Lang.txtGroup });
+        //private SearchPanelViewModel _spvm;
+        //public SearchPanelViewModel SearchPanelVM {
+        //    get {
+        //        if (_spvm == null) {
+        //            _spvm = new SearchPanelViewModel(this.FunctionCd);
+        //            _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcDepartment, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptions, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.Options, pUcList_ItemListName = Lang.txtGroup });
 
+        //        }
+        //        return _spvm;
+        //    }
+        //}
+
+        private UcDepartmentViewModel _UcDepartmentVM;
+        public UcDepartmentViewModel UcDepartmentVM {
+            get {
+                //Load when using control
+                if (_UcDepartmentVM == null) {
+                    _UcDepartmentVM = new UcDepartmentViewModel();
                 }
-                return _spvm;
+                return _UcDepartmentVM;
+            }
+        }
+
+        private UcDateViewModel _UcDateVM;
+        public UcDateViewModel UcDateVM {
+            get {
+                //Load when using control
+                if (_UcDateVM == null) {
+                    _UcDateVM = new UcDateViewModel();
+                    _UcDateVM.IsShowYearMth = true;
+                    _UcDateVM.IsShowDate = false;
+                }
+                return _UcDateVM;
+            }
+        }
+
+        private UcListViewModel _TeamRoleLstVM;
+        public UcListViewModel TeamRoleLstVM {
+            get {
+                //Load when using control
+                if (_TeamRoleLstVM == null) {
+                    _TeamRoleLstVM = new UcListViewModel();
+                    _TeamRoleLstVM.ItemList = TeamRoleLst.RoleTargetOptions;
+                    _TeamRoleLstVM.ItemListName = Lang.wRole;
+                }
+                return _TeamRoleLstVM;
+            }
+        }
+
+        private UcListViewModel _GroupIDLstVM;
+        public UcListViewModel GroupIDLstVM {
+            get {
+                //Load when using control
+                if (_GroupIDLstVM == null) {
+                    _GroupIDLstVM = new UcListViewModel();
+                    _GroupIDLstVM.ItemList = MDTeamLst.Options;
+                    _GroupIDLstVM.ItemListName = Lang.txtGroup;
+                }
+                return _GroupIDLstVM;
             }
         }
 
@@ -130,16 +198,16 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region Function
         private async void OnCopyLastMthCommand() {
-            string _LastYearMth = new DateTime(Int16.Parse(_spvm.UcDateVM.wYear), Int16.Parse(_spvm.UcDateVM.wMonth), 1).AddMonths(-1).ToString(ConstantString.STR_DATE_YEARMTH);
+            string _LastYearMth = new DateTime(Int16.Parse(UcDateVM.wYear), Int16.Parse(UcDateVM.wMonth), 1).AddMonths(-1).ToString(ConstantString.STR_DATE_YEARMTH);
 
             try {
                 IsBusy = true;
 
                 GetRoleTargetDtlRp _u = await _repository.GetRoleTargetDtlAsync(new GetRoleTargetRt() {
-                    pDeptRid = _spvm.UcDepartmentVM.wDepartmentRid,
+                    pDeptRid = UcDepartmentVM.wDepartmentRid,
                     pYearMth = _LastYearMth,
-                    pRole = _spvm.UcList1VM.SelectedItem.Key,
-                    pGroupID = _spvm.UcList2VM.SelectedItem.Key
+                    pRole = TeamRoleLstVM.SelectedItem.Key,
+                    pGroupID = GroupIDLstVM.SelectedItem.Key
                 });
 
                 if (_u.wRecordCount > 0) {
@@ -149,7 +217,7 @@ namespace RollsMary.Marketing.ViewModel {
                         (l, t) => {
                             l.RowID = 0;
                             l.wCategory = t.Type;
-                            l.wYearMth = _spvm.UcDateVM.wYearMth;
+                            l.wYearMth = UcDateVM.wYearMth;
                             l.wUpdBy = 0;
                             l.wUpdByName = "";
                             l.wUpdDt = DateTime.Now;
@@ -159,8 +227,8 @@ namespace RollsMary.Marketing.ViewModel {
 
                     LoadRoleTargetCategory();
 
-                    if (SearchPanelVM != null)
-                        SearchPanelVM.ShowShortSearchPanel();
+                    //if (SearchPanelVM != null)
+                    //    SearchPanelVM.ShowShortSearchPanel();
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -177,10 +245,10 @@ namespace RollsMary.Marketing.ViewModel {
                 IsBusy = true;
 
                 GetRoleTargetDtlRp _u = await _repository.GetRoleTargetDtlAsync(new GetRoleTargetRt() {
-                    pDeptRid = _spvm.UcDepartmentVM.wDepartmentRid,
-                    pYearMth = _spvm.UcDateVM.wYearMth,
-                    pRole = _spvm.UcList1VM.SelectedItem.Key,
-                    pGroupID = _spvm.UcList2VM.SelectedItem.Key
+                    pDeptRid = UcDepartmentVM.wDepartmentRid,
+                    pYearMth = UcDateVM.wYearMth,
+                    pRole = TeamRoleLstVM.SelectedItem.Key,
+                    pGroupID = GroupIDLstVM.SelectedItem.Key
                 });
 
                 if (_u.wRecordCount > 0) {
@@ -240,23 +308,23 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void SetInitSearchPanel() {
-            _spvm.UcDepartmentVM.PropertyChanged += UcDepartmentVM_PropertyChanged;
-            _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
-            _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
-            _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
+            UcDepartmentVM.PropertyChanged += UcDepartmentVM_PropertyChanged;
+            UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
+            TeamRoleLstVM.PropertyChanged += TeamRoleLstVM_PropertyChanged;
+            GroupIDLstVM.PropertyChanged += GroupIDLstVM_PropertyChanged;
             // 部門, 小組, 組員
-            _spvm.UcDepartmentVM.wDepartmentRid = _paramIn.pDeptRid;
-            _spvm.UcDepartmentVM.IsShowTeamMember = false;
-            _spvm.UcDepartmentVM.IsShowDepartment = true;
-            _spvm.UcDepartmentVM.IsShowTeam = false;
-            _spvm.UcDepartmentVM.IsShowAllDepartment = false;
+            UcDepartmentVM.wDepartmentRid = _paramIn.pDeptRid;
+            UcDepartmentVM.IsShowTeamMember = false;
+            UcDepartmentVM.IsShowDepartment = true;
+            UcDepartmentVM.IsShowTeam = false;
+            UcDepartmentVM.IsShowAllDepartment = false;
 
-            _spvm.UcDateVM.wYearMth = _paramIn.pYearMth;
-            _spvm.UcList1VM.SelectedValue = _paramIn.pRole;
-            _spvm.UcList2VM.SelectedValue = _paramIn.pGroupID;
+            UcDateVM.wYearMth = _paramIn.pYearMth;
+            TeamRoleLstVM.SelectedValue = _paramIn.pRole;
+            GroupIDLstVM.SelectedValue = _paramIn.pGroupID;
         }
 
-        private void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void GroupIDLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "SelectedItem":
                     LoadData();
@@ -264,7 +332,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void TeamRoleLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "SelectedItem":
                     LoadData();
@@ -300,12 +368,12 @@ namespace RollsMary.Marketing.ViewModel {
                     wCategoryTitle = _langManager.GetString("txtRT" + _cat.ToString()),
                     RoleTargetOptionLst = RoleTargetTypeLst.AllOptions.Where(m => m.Type == _cat.ToString()).ToList(),
                     paramIn = new GetRoleTargetRt() {
-                        pDeptRid = _spvm.UcDepartmentVM.wDepartmentRid,
-                        pYearMth = _spvm.UcDateVM.wYearMth,
-                        pRole = _spvm.UcList1VM.SelectedItem.Key,
-                        pGroupID = _spvm.UcList2VM.SelectedItem.Key
+                        pDeptRid = UcDepartmentVM.wDepartmentRid,
+                        pYearMth = UcDateVM.wYearMth,
+                        pRole = TeamRoleLstVM.SelectedItem.Key,
+                        pGroupID = GroupIDLstVM.SelectedItem.Key
                     },
-                    GetRoleTargetDtlData = new DataList<GetRoleTargetDtlResult>(GetRoleTargetDtlData.Where(m => m.wCategory == _cat.ToString()).ToList())
+                    GetRoleTargetDtlData = new DataList<GetRoleTargetDtlResult>(GetRoleTargetDtlData.Where(m => m.wCategory == _cat.ToString()).OrderBy(o => o.wUpdDt).ThenBy(t => t.wType).ToList())
                 });
             }
 

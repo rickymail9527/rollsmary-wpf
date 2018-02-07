@@ -25,9 +25,22 @@
         </StackPanel>
 
         <StackPanel  DockPanel.Dock="Top" Orientation="Horizontal">
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
+            <!--<local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />-->
             <Border DockPanel.Dock="Left" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,6,0,5" HorizontalAlignment="Stretch">
-                <StackPanel x:Name="spAction" Margin="10">
+
+                <StackPanel Orientation="Vertical" Margin="5,5">
+                    <StackPanel Orientation="Vertical">
+                        <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" />
+                        <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                        <uc:UcListView DataContext="{Binding TeamRoleLstVM}" />
+                        <uc:UcListView DataContext="{Binding GroupIDLstVM}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="5,5">
+                        <TextBlock Text="" Style="{StaticResource LabelStyle}" />
+                        <Button x:Name="btnCopy" Content="{x:Static lang:Lang.txtCopyLastMth}" IsEnabled="{Binding IsCopyLastMthEnabled}" Command="{Binding CopyLastMthCommand}" Padding="5" Width="100" Margin="0,0,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </StackPanel>
+                <!--<StackPanel x:Name="spAction" Margin="10">
                     <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18" RenderTransformOrigin="0.5,0.5">
                         <TextBlock.RenderTransform>
                             <TransformGroup>
@@ -40,7 +53,7 @@
                     </TextBlock>
                     <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
                     <Button x:Name="btnSMS" Content="{x:Static lang:Lang.txtCopyLastMth}" IsEnabled="{Binding IsCopyLastMthEnabled}" Command="{Binding CopyLastMthCommand}" Padding="5" MinWidth="100" Margin="3,0,0,0" />
-                </StackPanel>
+                </StackPanel>-->
             </Border>
         </StackPanel>
 
