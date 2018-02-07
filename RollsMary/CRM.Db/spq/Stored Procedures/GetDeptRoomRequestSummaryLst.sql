@@ -55,24 +55,15 @@ BEGIN
 
     -- 部門、日期有設置房額的酒店（值為0等於沒設置有房額）
     SELECT 
-        ah.wHotelRid
+        hr.wHotelRid
     INTO #tHasAllotmentHotel
-    FROM dbo.eAllotmentHotel AS ah
-    INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
-    INNER JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND ag.wDept = @pDeptCd
-    WHERE ah.wStatus = 'A'
-        AND (ah.wStartDate <= @pDate AND (ah.wEndDate IS NULL OR @pDate <= ah.wEndDate))
-    GROUP BY ah.wHotelRid
-    HAVING (CASE DATEPART(DW, @pDate)
-                WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
-                WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
-                WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
-                WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
-                WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
-                WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
-                WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
-                ELSE 0 END
-            ) > 0;
+    FROM dbo.mHotelRoom AS hr 
+    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+    LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = @pDate AND ad.wStatus = 'A'
+    LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd AND ag.wStatus = 'A'
+    WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
+    GROUP BY hr.wHotelRid
+    HAVING SUM(ISNULL(ad.wAllotmentQty, 0)) > 0;
 
     WITH tHotel AS (
         SELECT
@@ -120,26 +111,16 @@ BEGIN
         SELECT TOP(1) @sRecordCount = wRecordCount FROM #tHotel;
 
         -- 所有酒店，所有房額總數
-        SELECT @sAllotmentQty = CASE DATEPART(DW, @pDate)
-                                WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
-                                WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
-                                WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
-                                WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
-                                WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
-                                WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
-                                WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
-                                ELSE 0 END
+        SELECT @sAllotmentQty = SUM(ISNULL(ad.wAllotmentQty, 0))
         FROM dbo.mHotelRoom AS hr 
-        INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid
-        LEFT JOIN dbo.eAllotmentHotel AS ah ON ah.wHotelRid = hr.wHotelRid AND ah.wRoomRid = hr.RowID AND ah.wStatus = 'A'
-        LEFT JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
-        LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND @pDeptCd = ag.wDept
-        WHERE hr.wStatus = 'A'
-            AND (ah.wStartDate <= @pDate  AND (ah.wEndDate IS NULL OR @pDate <= ah.wEndDate))
+        INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+        LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = @pDate AND ad.wStatus = 'A'
+        LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd AND ag.wStatus = 'A'
+        WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
             AND (@pRegionCd IS NULL OR @pRegionCd = h.wRegion)
             AND (@pHotelType IS NULL
-              OR (@pHotelType = 'HA' AND ahd.wAllotmentHotelRid IS NOT NULL)
-              OR (@pHotelType = 'NA' AND ahd.wAllotmentHotelRid IS NULL)
+              OR (@pHotelType = 'HA' AND ad.RowId IS NOT NULL)
+              OR (@pHotelType = 'NA' AND ad.RowId IS NULL)
               OR (@pHotelType = 'LH' AND h.wIsBase = '1')
               OR (@pHotelType = 'EH' AND h.wIsBase <> '1')
             );
@@ -212,21 +193,13 @@ BEGIN
         wRoomRid = hr.RowID,
         wRoomCd = hr.wCode,
         wRoomName = hr.wName,
-        wAllotmentQty = CASE DATEPART(DW, @pDate)
-                        WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
-                        WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
-                        WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
-                        WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
-                        WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
-                        WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
-                        WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
-                        ELSE 0 END
+        wAllotmentQty = SUM(ISNULL(ad.wAllotmentQty, 0))
     INTO #tAllotmentHotel
     FROM dbo.mHotelRoom AS hr
-    INNER JOIN #tHotel AS h ON h.wHotelRid = hr.wHotelRid AND hr.wStatus = 'A'
-    LEFT JOIN dbo.eAllotmentHotel AS ah ON ah.wHotelRid = hr.wHotelRid AND ah.wRoomRid = hr.RowID AND ah.wStatus = 'A' AND (ah.wStartDate <= @pDate  AND (ah.wEndDate IS NULL OR @pDate <= ah.wEndDate))
-    LEFT JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
-    LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND @pDeptCd = ag.wDept
+    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+    LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = @pDate AND ad.wStatus = 'A'
+    LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd AND ag.wStatus = 'A'
+    WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
 	GROUP BY hr.wHotelRid, hr.RowID, hr.wCode, hr.wName;
 
     -- 需求數量

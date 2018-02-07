@@ -142,7 +142,7 @@ AS
         
     
         SELECT  @vMthEndYearMth = MAX(wYearMth)
-        FROM    RollsMary.dbo.eSettleTran (NOLOCK);
+        FROM    RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';	
         BEGIN TRY
             -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
