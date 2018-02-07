@@ -134,6 +134,11 @@
     <Reference Include="QRCoder">
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
+    <Reference Include="SciChart.Charting, Version=5.0.0.10963, Culture=neutral, PublicKeyToken=b55dd9efe817e823, processorArchitecture=MSIL" />
+    <Reference Include="SciChart.Core, Version=5.0.0.10963, Culture=neutral, PublicKeyToken=b55dd9efe817e823, processorArchitecture=MSIL" />
+    <Reference Include="SciChart.Data, Version=5.0.0.10963, Culture=neutral, PublicKeyToken=b55dd9efe817e823, processorArchitecture=MSIL" />
+    <Reference Include="SciChart.Drawing, Version=5.0.0.10963, Culture=neutral, PublicKeyToken=b55dd9efe817e823, processorArchitecture=MSIL" />
+    <Reference Include="SciChart.Drawing.DirectX, Version=5.0.0.10963, Culture=neutral, PublicKeyToken=b55dd9efe817e823, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Linq" />
@@ -327,6 +332,7 @@
     <Compile Include="SystemClass\ListBoxDropBehavior.cs" />
     <Compile Include="SystemClass\IgnoreMouseWheelBehavior.cs" />
     <Compile Include="SystemClass\GridViewSort.cs" />
+    <Compile Include="SystemClass\SCIEventToCommandBehavior.cs" />
     <Compile Include="SystemClass\TextBoxEx.cs" />
     <Compile Include="SystemClass\ListBoxEx.cs" />
     <Compile Include="SystemClass\ListViewEx.cs" />
@@ -398,6 +404,7 @@
     <Compile Include="ViewModel\SearchPanelV2ControlViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelV2ViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UCChartPieSCIViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartStepLine2DViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedVerticalViewModel.cs" />
@@ -614,6 +621,9 @@
     <Compile Include="View\SearchPanelView.xaml.cs">
       <DependentUpon>SearchPanelView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\Chart\UCChartPieSCIView.xaml.cs">
+      <DependentUpon>UCChartPieSCIView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\Chart\UcChartPieV2View.xaml.cs">
       <DependentUpon>UcChartPieV2View.xaml</DependentUpon>
     </Compile>
@@ -648,6 +658,10 @@
     <Page Include="View\Popup\PopupTeamMemberListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\Chart\UCChartPieSCIView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\Chart\UcChartPieV2View.xaml">
       <SubType>Designer</SubType>

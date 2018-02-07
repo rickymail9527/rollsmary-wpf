@@ -21,9 +21,11 @@
             <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
 
-                    <StackPanel HorizontalAlignment="Center">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <!--<ucChart:UcChartPieV2View DataContext="{Binding UcChartPieIOURtnRatioVM}" />-->
-                        <ucMkt:PieChartTestingView DataContext="{Binding TestVM}" />
+                        <ucChart:UCChartPieSCIView DataContext="{Binding UCChartPieSCIVM}" />
+                        <ucChart:UCChartPieSCIView DataContext="{Binding UCChartPieSCIVM2}" />
+                        <ucChart:UCChartPieSCIView DataContext="{Binding UCChartPieSCIVM3}" />
 
                     </StackPanel>
 
