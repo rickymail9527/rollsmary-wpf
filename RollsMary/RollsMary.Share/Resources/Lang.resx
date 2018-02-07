@@ -26047,4 +26047,7 @@
   <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
     <value>新增批額使用狀況 - 已用</value>
   </data>
+  <data name="typeCRMBAR_SPECIAL_RIGHT_Core" xml:space="preserve">
+    <value>查看特殊權限戶口</value>
+  </data>
 </root>

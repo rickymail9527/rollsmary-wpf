@@ -53675,6 +53675,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 查看特殊權限戶口.
+        /// </summary>
+        public static string typeCRMBAR_SPECIAL_RIGHT_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_SPECIAL_RIGHT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 票務管理.
         /// </summary>
         public static string typeCRMBOOKING_Core {
