@@ -1063,10 +1063,54 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRoleTargetLst_ByHeaderRp GetRoleTargetLst_ByHeader(GetRoleTargetRt pRt) {
+            GetRoleTargetLst_ByHeaderRp _rp = new GetRoleTargetLst_ByHeaderRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetRoleTargetLst_ByHeader(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
 
+        public GetRoleTargetDtlRp GetRoleTargetDtl(GetRoleTargetRt pRt) {
+            GetRoleTargetDtlRp _rp = new GetRoleTargetDtlRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetRoleTargetDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
 
-
-
-
+        public SetRoleTargetSetRp SetRoleTargetSet(SetRoleTargetSetRt pRt) {
+            SetRoleTargetSetRp _rp = new SetRoleTargetSetRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wResult = _info.SetRoleTargetSet(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.ErrCode = _errCode;
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
     }
 }

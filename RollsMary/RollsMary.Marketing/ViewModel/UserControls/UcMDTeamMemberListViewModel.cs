@@ -20,6 +20,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
 
         public event EventHandler OnRowSelecting;
+        public event EventHandler OnCompareButtonClick;
 
         public override void Cleanup() {
             base.Cleanup();
@@ -135,13 +136,23 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         private Visibility __VisSearchButton = Visibility.Collapsed;
         public Visibility VisSearchButton { get { return __VisSearchButton; } set { Set(() => VisSearchButton, ref __VisSearchButton, value); } }
 
-        private ICommand _ShowCompareCommand;
-        public ICommand ShowCompareCommand {
+        //private ICommand _Compare_Command;
+        //public ICommand Compare_Command {
+        //    get {
+        //        if (_Compare_Command == null) {
+        //            _Compare_Command = new RelayCommand<object>((param) => OnCompare_Command(param, null));
+        //        }
+        //        return _Compare_Command;
+        //    }
+        //}
+
+        private ICommand _CheckedCommand;
+        public ICommand CheckedCommand {
             get {
-                if (_ShowCompareCommand == null) {
-                    _ShowCompareCommand = new RelayCommand(() => OnShowCompareCommand());
+                if (_CheckedCommand == null) {
+                    _CheckedCommand = new RelayCommand<object>((param) => OnCheckedCommand(param));
                 }
-                return _ShowCompareCommand;
+                return _CheckedCommand;
             }
         }
 
@@ -298,6 +309,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 GetMDTeamMemberList_MDD_V2Rp _rp = await __repository.GetMDTeamMemberList_MDD_V2Async(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
+                        (from p in _rp.wLst select p).ToList()
+                                        .ForEach(x => x.wIsChecked = true);
                         DataSet_TeamMemberLst_FULL = new ObservableCollection<GetMDTeamMemberList_MDD_V2Result>(_rp.wLst);
                         UcPagerVM.RecordCount = DataSet_TeamMemberLst_FULL.Count;
 
@@ -358,6 +371,48 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         void OnShowCompareCommand() {
+
+        }
+
+        //private void OnCompare_Command(object sender, EventArgs e) {
+
+        //    if (DataSet_TeamMemberLst_FULL != null && DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true).Any()) {
+
+        //        List<string> _UsrLst = new List<string>();
+
+        //        foreach (var item in DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true)) {
+        //            _UsrLst.Add(item.wUsrRiD.ToString());
+        //        }
+
+        //        OnCompareButtonClick?.Invoke(_UsrLst, e);
+        //    } else {
+        //        ShowMessage(DialogType.Warning, Lang.global_msgInfoPlsChoose + Lang.txtUser);
+        //        return;
+        //    }
+        //}
+
+
+        private void OnCheckedCommand(object obj) {
+            var _list = (GetMDTeamMemberList_MDD_V2Result)obj;
+            _list.wIsChecked = !_list.wIsChecked;
+
+
+            List<string> _UsrLst = new List<string>();
+
+            if (DataSet_TeamMemberLst_FULL != null && DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true).Any()) {
+
+                foreach (var item in DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true)) {
+                    _UsrLst.Add(item.wUsrRiD.ToString());
+                }
+
+                OnCompareButtonClick?.Invoke(_UsrLst, null);
+            } else {
+
+                foreach (var item in DataSet_TeamMemberLst_FULL) {
+                    _UsrLst.Add(item.wUsrRiD.ToString());
+                }
+                OnCompareButtonClick?.Invoke(_UsrLst, null);
+            }
 
         }
     }

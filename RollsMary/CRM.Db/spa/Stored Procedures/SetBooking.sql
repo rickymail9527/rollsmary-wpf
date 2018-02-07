@@ -184,7 +184,7 @@ AS
         --------------------------------------------------------
         -- wDepositAmt
         --------------------------------------------------------
-        SELECT  @vMthEndYearMth = MAX(wYearMth) FROM RollsMary.dbo.eSettleTran (NOLOCK);	
+        SELECT  @vMthEndYearMth = MAX(wYearMth) FROM RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';	
         SET @vDateUsingCRM = ( SELECT TOP 1
                                         wValue
                                FROM     RollsMary.dbo.mSysTable
@@ -226,7 +226,7 @@ AS
             LEFT JOIN 
                 dbo.mServiceCounter sc ON tmp.wDebitCounterRid = sc.RowID
             INNER JOIN 
-                Rollsmary.dbo.mSettlePeriod sp ON ISNULL(tmp.wCancelDebitDt, tmp.wDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime
+                Rollsmary.dbo.mSettlePeriod sp ON sc.wRollexCompNo = sp.wCompNo AND ISNULL(tmp.wCancelDebitDt, tmp.wDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime
             WHERE
                 CONCAT(sp.wYear, sp.wMonth) <= @vMthEndYearMth
         ) BEGIN
@@ -909,7 +909,7 @@ AS
                                                 wVoucherNo = '' ,
                                                 wVoucherDt = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wRemark = @vRemark ,
-                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime) ,
+                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime ORDER BY sp.wPeriodCodeIn) ,
                                                 wExpType = 'I' ,
                                                 wExpGroup = 'RCRM' ,
                                                 wDeductType = 'DC' ,

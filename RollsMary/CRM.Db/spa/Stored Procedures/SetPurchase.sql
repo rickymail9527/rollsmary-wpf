@@ -99,25 +99,23 @@ AS /*
                              FROM   #sDataSet_SetPurchase
                            )
                 BEGIN			                    
-                    ;
                     SET @pErrMsg=dbo.fnGetErroMsg('2002','zh-TW');
                     THROW 70002, @pErrMsg, 1;
                 END;
 
-            --IF EXISTS ( SELECT  1
-            --            FROM    dbo.ePurchase p
-            --                    INNER JOIN #sDataSet_SetPurchase ds ON RIGHT(p.wLotNo,
-            --                                                  LEN(p.wLotNo)
-            --                                                  - 7) = RIGHT(ds.wLotNo,
-            --                                                  LEN(ds.wLotNo)
-            --                                                  - 7)
-            --                                                  AND p.wBatchNo = ds.wBatchNo
-            --                                                  AND ds.RecordState = 'I' )
-            --    BEGIN				 
-            --        ;
-            --        SET @pErrMsg=dbo.fnGetErroMsg('2003','zh-TW');
-            --        THROW 50001,  @pErrMsg, 1;
-            --    END;
+            --添加 AND (p.wPurchaseStatus='COMPLETE' OR p.wStatus!='T')条件 
+            --1.如果同一个批次号码 只要有「完成」的记录，这个批次号码就不可以再重用
+            --2.如果同一个批次号码的采购单從來沒有完成過就中止了，那麼這個批次号码就可以重用
+            IF EXISTS ( SELECT 1
+                        FROM dbo.ePurchase p
+                        INNER JOIN #sDataSet_SetPurchase ds ON RIGHT(p.wLotNo,LEN(p.wLotNo)- 7) = RIGHT(ds.wLotNo,LEN(ds.wLotNo)- 7)
+                                                               AND p.wBatchNo = ds.wBatchNo 
+                                                               AND ds.RecordState = 'I'
+                                                               AND (p.wPurchaseStatus='COMPLETE' OR p.wStatus!='T'))
+                BEGIN				 
+                    SET @pErrMsg=dbo.fnGetErroMsg('2003','zh-TW');
+                    THROW 50001,  @pErrMsg, 1;
+                END;
 			
             -- 如果是刪除,check 這條記錄是否做過 貨存調整,轉倉,銷售 中任何一個操作 
             IF EXISTS ( SELECT 1

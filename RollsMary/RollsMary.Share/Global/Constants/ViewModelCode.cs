@@ -1059,5 +1059,9 @@
         //事件管理功能
         public const string CRMEVENTDTL = "CRMEVENTDTL";
         public const string CRMEVENTLST = "CRMEVENTLST";
+		
+		//MD Role Target Setting
+        public const string ROLETARGETLST = "ROLETARGETLST";
+        public const string ROLETARGETDTL = "ROLETARGETDTL";
     }
 }

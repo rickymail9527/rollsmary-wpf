@@ -39,53 +39,34 @@ BEGIN
     -- 部門、日期有設置房額的酒店（值為0等於沒設置有房額）
     SELECT
         d.wDate,
-        ah.wHotelRid
+        hr.wHotelRid
     INTO #tHasAllotmentHotel
     FROM #tDay AS d
-    INNER JOIN dbo.eAllotmentHotel AS ah ON 1 = 1
-    INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
-    INNER JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND ag.wDept = @pDeptCd
-    WHERE ah.wStatus = 'A'
-        AND (ah.wStartDate <= d.wDate AND (ah.wEndDate IS NULL OR d.wDate <= ah.wEndDate))
-    GROUP BY d.wDate, ah.wHotelRid
-    HAVING (CASE DATEPART(DW, d.wDate)
-                WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
-                WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
-                WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
-                WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
-                WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
-                WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
-                WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
-                ELSE 0 END
-            ) > 0
+    INNER JOIN dbo.mHotelRoom AS hr ON 1 = 1
+    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+    LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = d.wDate AND ad.wStatus = 'A'
+    LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd AND ag.wStatus = 'A'
+    WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
+    GROUP BY d.wDate, hr.wHotelRid
+    HAVING SUM(ad.wAllotmentQty) > 0
 
     -- 所有酒店，所有房額總數
     SELECT
         d.wDate,
-        wAllotmentQty = CASE DATEPART(DW, d.wDate)
-                        WHEN 1 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSunQty,0)))
-                        WHEN 2 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wMonQty,0)))
-                        WHEN 3 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wTueQty,0)))
-                        WHEN 4 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wWedQty,0)))
-                        WHEN 5 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wThuQty,0)))
-                        WHEN 6 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wFriQty,0)))
-                        WHEN 7 THEN SUM(IIF(ag.RowID IS NULL, 0, ISNULL(ahd.wSatQty,0)))
-                        ELSE 0 END
+        wAllotmentQty = SUM(ISNULL(ad.wAllotmentQty, 0))
     INTO #tAllotmentHotel
     FROM #tDay AS d
     INNER JOIN dbo.mHotelRoom AS hr ON 1 = 1
-    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid
-    LEFT JOIN dbo.eAllotmentHotel AS ah ON ah.wHotelRid = hr.wHotelRid AND ah.wRoomRid = hr.RowID AND ah.wStatus = 'A' 
-    LEFT JOIN dbo.eAllotmentHotelDtl AS ahd ON ahd.wAllotmentHotelRid = ah.RowID
-    LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ahd.wAllotmentGroupRid AND @pDeptCd = ag.wDept
-    WHERE hr.wStatus = 'A'
-        AND (ah.wStartDate <= d.wDate AND (ah.wEndDate IS NULL OR d.wDate <= ah.wEndDate))
+    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+    LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = d.wDate AND ad.wStatus = 'A'
+    LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd AND ag.wStatus = 'A'
+    WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
         AND (@pRegionCd IS NULL OR @pRegionCd = h.wRegion)
         AND (@pHotelRid IS NULL OR @pHotelRid = hr.wHotelRid)
         AND (@pRoomRid IS NULL OR @pRoomRid = hr.RowID)
         AND (@pHotelType IS NULL
-              OR (@pHotelType = 'HA' AND ahd.wAllotmentHotelRid IS NOT NULL)
-              OR (@pHotelType = 'NA' AND ahd.wAllotmentHotelRid IS NULL)
+              OR (@pHotelType = 'HA' AND ad.RowId IS NOT NULL)
+              OR (@pHotelType = 'NA' AND ad.RowId IS NULL)
               OR (@pHotelType = 'LH' AND h.wIsBase = '1')
               OR (@pHotelType = 'EH' AND h.wIsBase <> '1')
         )

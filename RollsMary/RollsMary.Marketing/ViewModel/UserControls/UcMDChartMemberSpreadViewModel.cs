@@ -80,7 +80,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
                         //ChartHeight = 500,
-                        ChartWidth = 520,
+                        ChartWidth = 600,
                         HorizontalBar = false,
                         IsShowLegend = false,
                         // ConstantLineValue = 98,
@@ -151,7 +151,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     }
                     ManageAccountLst = _list.ToList();
                     LoadBarCharList(ManageAccountLst);
-                    LoadPieCharList(0);
+                    List<string> _defLst = new List<string>();
+                    _defLst.Add("0");
+                    LoadPieCharList(_defLst);
 
 
                 } else {
@@ -164,7 +166,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        private void LoadBarCharList(List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> pList) {
+        public void LoadBarCharList(List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
 
 
@@ -202,21 +204,21 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         }
 
-        private void LoadPieCharList(long pUsrId) {
+        public void LoadPieCharList(List<string> pUsrId) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
             decimal _TotalCnt = 0;
             List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> _list = new List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult>();
-            _list = ManageAccountLst.Where(x => x.wSecondGroupCode == pUsrId.ToString() || pUsrId == 0).ToList();
+            _list = ManageAccountLst.Where(x => pUsrId.Contains(x.wSecondGroupCode) || pUsrId.FirstOrDefault() == "0").ToList();
 
             PieChartList = new List<GetMD_AgentDataAnalysisV2Result>();
             _TotalCnt = _list.Sum(x => x.wGroupAgentCnt) ?? 0;
 
-            var wFirstGroupCodeLst = ManageAccountLst.Select(x => x.wFirstGroupCode).Distinct();
+            var wFirstGroupCodeLst = _list.Select(x => x.wFirstGroupCode).Distinct();
 
 
             foreach (var item in wFirstGroupCodeLst) {
                 if (item != "NOGROUP") {
-                    decimal _AgentCnt = Convert.ToInt32(ManageAccountLst.Where(x => x.wFirstGroupCode == item).Sum(x => x.wGroupAgentCnt) ?? 0);
+                    decimal _AgentCnt = Convert.ToInt32(_list.Where(x => x.wFirstGroupCode == item).Sum(x => x.wGroupAgentCnt) ?? 0);
                     decimal _percent = _AgentCnt > 0 && _TotalCnt > 0 ? (_AgentCnt / _TotalCnt) * 100 : 0;
                     _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                         wGroupType = "MemberSpread",
@@ -236,8 +238,6 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.MemberSpread, MDChartGroupPercentBy.GroupAgentCnt, true);
             UcChartPieAgentChangeVM.PieDataList = _DataList;
 
-
-
         }
 
 
@@ -248,9 +248,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
             if (_message.wGroupTypeCode != null && _message.wGroupTypeCode.Contains(MDChartGroupType.MemberSpread.ToString())) {
-                //int a = 0;
-                //if (int.TryParse(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), ""), out a))
-                LoadPieCharList(Convert.ToInt64(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), "")));
+                List<string> _lst = new List<string>();
+                _lst.Add(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), ""));
+                LoadPieCharList(_lst);
             }
         }
 
