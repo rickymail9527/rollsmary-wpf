@@ -23,8 +23,8 @@
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
 
                     <StackPanel HorizontalAlignment="Center">
-                        <!--<ucChart:UcChartPieV2View DataContext="{Binding UcChartPieIOURtnRatioVM}" />-->
-                        <ucMkt:PieChartTestingView DataContext="{Binding TestVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieIOURtnRatioVM}" />
+                        <!--<ucMkt:PieChartTestingView DataContext="{Binding TestVM}" />-->
 
                     </StackPanel>
 

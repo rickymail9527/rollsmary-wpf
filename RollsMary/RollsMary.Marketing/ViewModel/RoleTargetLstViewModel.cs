@@ -40,7 +40,6 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Preload() {
-            Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -112,7 +111,10 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT };
+            if (!_IsEnableAdd) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Format("{0}, {1}, {2}, {3}", Lang.global_txtDept, Lang.txtYearMth, Lang.wRole, Lang.txtGroup)));
+                return;
+            }
 
             Check_ActionCodeProcess("INSERT", new ModelBase() {
                 bData = new GetRoleTargetRt {
@@ -190,11 +192,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            // Core View
             CreatePage(typeof(RoleTargetDtlView).Module.Name, typeof(RoleTargetDtlView).FullName, ViewModelCode.ROLETARGETDTL, pParam, pParam.bActionType);
-
-            // Popup View
-            //CreatePopup(typeof(RoleTargetLst_ByHeaderDtlView), "RoleTargetLst_ByHeaderDTL_RTN", pParam,true);
         }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -208,10 +206,10 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void SetInitSearchPanel() {
-            _spvm.UcDepartmentVM.PropertyChanged += UcDepartmentVM_PropertyChanged;
-            _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
-            _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
-            _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
+            //_spvm.UcDepartmentVM.PropertyChanged += UcDepartmentVM_PropertyChanged;
+            //_spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
+            //_spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+            //_spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
 
             // 部門, 小組, 組員
             _spvm.UcDepartmentVM.wDepartmentRid = 0;
@@ -222,37 +220,37 @@ namespace RollsMary.Marketing.ViewModel {
             _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
         }
 
-        private void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "SelectedItem":
-                    Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
-                    break;
-            }
-        }
+        //private void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "SelectedItem":
+        //            Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
+        //            break;
+        //    }
+        //}
 
-        private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "SelectedItem":
-                    Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
-                    break;
-            }
-        }
+        //private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "SelectedItem":
+        //            Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
+        //            break;
+        //    }
+        //}
 
-        private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wYearMth":
-                    Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
-                    break;
-            }
-        }
+        //private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wYearMth":
+        //            Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
+        //            break;
+        //    }
+        //}
 
-        private void UcDepartmentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wDepartmentRid":
-                    Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
-                    break;
-            }
-        }
+        //private void UcDepartmentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wDepartmentRid":
+        //            Set_CommandEnable(CommandLst.AddCommand, _IsEnableAdd);
+        //            break;
+        //    }
+        //}
         #endregion
 
     }

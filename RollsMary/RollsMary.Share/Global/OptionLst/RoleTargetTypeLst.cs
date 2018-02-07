@@ -12,16 +12,16 @@ namespace RollsMary.Share.Global.OptionLst {
         static RoleTargetTypeLst() {
 
             #region KPI 項目分佈
-            __lst.Add(new OptionList() { Title = "有效預約佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "BOOKING_AGENT_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "現金轉碼佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "CASH_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "人民幣轉碼佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "CNY_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "轉碼倍數佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "CREDIT_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "海外點轉碼佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "FOREIGN_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "集團總轉碼佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "GROUP_TTL_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "收帳率佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "MARKER_RTN_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "營運轉碼佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "OPERATE_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "海外廳轉碼佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "OVERSEA_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
-            __lst.Add(new OptionList() { Title = "回頭率佔KPI%", Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "RETENTION_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTBOOKING_AGENT_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "BOOKING_AGENT_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTCASH_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "CASH_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTCNY_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "CNY_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTCREDIT_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "CREDIT_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTFOREIGN_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "FOREIGN_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTGROUP_TTL_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "GROUP_TTL_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTMARKER_RTN_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "MARKER_RTN_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTOPERATE_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "OPERATE_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTOVERSEA_ROLLING_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "OVERSEA_ROLLING_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new OptionList() { Title = Lang.txtRTRETENTION_RATIO + Lang.global_txtPercentageSign, Type = MDRoleTargetCategory.KPI_ITEM_RATIO.ToString(), Key = "RETENTION_RATIO", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             #endregion
 
             #region KPI 目標
