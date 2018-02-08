@@ -18,6 +18,9 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         private static List<Option> __lstColorRtnIOU = new List<Option>();
         private static List<Option> __lstColorRollMuli = new List<Option>();
         private static List<Option> __lstColorBooking = new List<Option>();
+        private static List<Option> __lstColorOther1 = new List<Option>();
+        private static List<Option> __lstColorOther2 = new List<Option>();
+        private static List<Option> __lstColorOther3 = new List<Option>();
 
         static MDChartTeamCompareColorOptLst() {
             __lstColorOperate.Add(new Option() { Key = "1", Title = "#f5a623", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#f5a623")), wDescr = "Operate" });
@@ -30,6 +33,10 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstColorRollMuli.Add(new Option() { Key = "1", Title = "#ae5eb0", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ae5eb0")), wDescr = "RollMuli" });
             __lstColorBooking.Add(new Option() { Key = "1", Title = "#3f1584", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#3f1584")), wDescr = "Booking" });
 
+            __lstColorOther1.Add(new Option() { Key = "1", Title = "#b71016", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#b71016")), wDescr = "" });
+            __lstColorOther2.Add(new Option() { Key = "1", Title = "#120fb7", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#120fb7")), wDescr = "" });
+            __lstColorOther3.Add(new Option() { Key = "1", Title = "#0fb747", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#0fb747")), wDescr = "" });
+
         }
         public static List<Option> OperateOptionsColor { get { return __lstColorOperate; } }
         public static List<Option> CNYOptionsColor { get { return __lstColorCNY; } }
@@ -40,6 +47,9 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         public static List<Option> RtnIOUOptionsColor { get { return __lstColorRtnIOU; } }
         public static List<Option> RollMuliOptionsColor { get { return __lstColorRollMuli; } }
         public static List<Option> BookingOptionsColor { get { return __lstColorBooking; } }
+        public static List<Option> Other1OptionsColor { get { return __lstColorOther1; } }
+        public static List<Option> Other2OptionsColor { get { return __lstColorOther2; } }
+        public static List<Option> Other3OptionsColor { get { return __lstColorOther3; } }
 
     }
 }

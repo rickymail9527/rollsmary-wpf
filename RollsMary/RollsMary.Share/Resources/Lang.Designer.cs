@@ -45411,6 +45411,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 組員比較.
+        /// </summary>
+        public static string txtTeamMemberCompare {
+            get {
+                return ResourceManager.GetString("txtTeamMemberCompare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 部門組別管理.
         /// </summary>
         public static string txtTeamMemberLst {
