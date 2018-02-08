@@ -15,9 +15,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace RollsMary.Marketing.ViewModel {
     public class AccountDataAnalysisV2ViewModel : ViewModelBase {
@@ -685,6 +687,7 @@ namespace RollsMary.Marketing.ViewModel {
                                                                      //UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
 
             Run_Base_Command(CommandLst.SearchCommand);
+
             LoadRegisterData();
             ShowCRMRightBar = false;
             UcMDChartTopInfoVM.OnTopbarPartClicked += OnShowPageCommand;
@@ -697,7 +700,9 @@ namespace RollsMary.Marketing.ViewModel {
 
             SetOriginalInfo();
 
+
             base.Preload();
+
         }
 
         public override void Run_SearchCommand() {
@@ -713,11 +718,19 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region "private function"
         private void LoadData() {
+
             ResetUI();
-            LoadTopInfoData();
-            LoadAgentList();
-            LoadTeamList();
-            LoadAccountStructure();
+
+            var _taskA = Task.Run(()=>LoadTopInfoData());
+            var _taskB = Task.Run(() => LoadAgentList());
+            var _taskC = Task.Run(() => LoadTeamList());
+            var _taskD = Task.Run(() => LoadAccountStructure());
+
+
+            //LoadTopInfoData();
+            //LoadAgentList();
+            //LoadTeamList();
+            //LoadAccountStructure();
         }
 
         private void LoadTopInfoData() {
@@ -727,7 +740,8 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartTopInfoVM.Role = Role;
             UcMDChartTopInfoVM.TeamRID = TeamRID;
             UcMDChartTopInfoVM.IsMember = IsMember;
-            UcMDChartTopInfoVM.PreLoad();
+            //UcMDChartTopInfoVM.PreLoad();
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcMDChartTopInfoVM.PreLoad(); });
         }
 
         private void LoadAccountStructure() {
@@ -743,7 +757,9 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartAccountStructureVM = new UcMDChartAccountStructureViewModel();
             UcMDChartAccountStructureVM.VisActive = true;
             UcMDChartAccountStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
-            UcMDChartAccountStructureVM.LoadData();
+
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcMDChartAccountStructureVM.LoadData(); });
+            
             UCMDAgentListVM.Title = GetAgentListTitle("ACCOUNTSTRUCTURE");
             IsMeetingOrDinner = true;
         }
@@ -770,8 +786,8 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentListVM.Role = Role;
             UCMDAgentListVM.TeamRID = TeamRID;
             UCMDAgentListVM.Sort = _sort;
-
-            UCMDAgentListVM.SearchLstCommand.Execute(null);
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UCMDAgentListVM.SearchLstCommand.Execute(null); });
+            //UCMDAgentListVM.SearchLstCommand.Execute(null);
             UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
         }
 
@@ -783,7 +799,8 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDTeamListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UcMDTeamListVM.Role = Role;
             UcMDTeamListVM.Sort = _sort;
-            UcMDTeamListVM.SearchLstCommand.Execute(null);
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcMDTeamListVM.SearchLstCommand.Execute(null); });
+            //UcMDTeamListVM.SearchLstCommand.Execute(null);
         }
 
         void LoadTeamMemberListUC() {
