@@ -1,0 +1,27 @@
+﻿CREATE TABLE [dbo].['20170310$'] (
+    [F2]    FLOAT (53)     NULL,
+    [F3]    NVARCHAR (255) NULL,
+    [星際]    FLOAT (53)     NULL,
+    [MGM]   FLOAT (53)     NULL,
+    [MGM2]  FLOAT (53)     NULL,
+    [威尼斯人 ] FLOAT (53)     NULL,
+    [皇冠]    FLOAT (53)     NULL,
+    [銀河]    FLOAT (53)     NULL,
+    [銀河2]   FLOAT (53)     NULL,
+    [四季]    FLOAT (53)     NULL,
+    [金沙城]   FLOAT (53)     NULL,
+    [巴黎人]   FLOAT (53)     NULL,
+    [新濠影匯]  FLOAT (53)     NULL,
+    [新葡京]   FLOAT (53)     NULL,
+    [新濠鋒]   FLOAT (53)     NULL,
+    [吉利]    FLOAT (53)     NULL,
+    [永利]    FLOAT (53)     NULL,
+    [永利皇冠]  FLOAT (53)     NULL,
+    [凱旋門2樓] FLOAT (53)     NULL,
+    [晨麗1]   FLOAT (53)     NULL,
+    [晨麗2]   FLOAT (53)     NULL,
+    [COD1]  FLOAT (53)     NULL,
+    [COD2]  FLOAT (53)     NULL,
+    [退股]    NVARCHAR (255) NULL
+);
+
