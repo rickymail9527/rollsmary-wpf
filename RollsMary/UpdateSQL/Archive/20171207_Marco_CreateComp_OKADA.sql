@@ -40,19 +40,19 @@ Set @sInfoXML = (Select
 						,N'OKADA' as wStoreCardCode_mAgent
 						,N'OKADA太陽城過數咭' as wStoreCardCName_mAgent
 					----- PlaceShift Setting
-						,'2017/12/06' as wStartDate_ePlaceShift
+						,'2018/02/05' as wStartDate_ePlaceShift
 					----- SettleItemSet Setting
 						,'LIVE|TEL' as wPlayType_eSettleItemSet				--- 'NULL|LIVE|TEL'
 						,'N' as wIsCreateTypeI_eSettleItemSet
 					----- OtherLineGrp Setting
 					----- eUsrSMSTel Setting
-						/*UAT*/
+						/*UAT*
 						,'=bw5Il' as wSunPeopleID_eUsrSMSTel
 						,'=bw5Il' as wSunPeopleID_Potential_eUsrSMSTel								
-						/*Live
-						,'=bw5Ij' as wSunPeopleID_eUsrSMSTel
-						,'=bw5Ik' as wSunPeopleID_Potential_eUsrSMSTel
 						*/
+						/*Live */
+						,'=bw5Ij' as wSunPeopleID_eUsrSMSTel
+						,'=bw5Ik' as wSunPeopleID_Potential_eUsrSMSTel						
 					FOR XML RAW)
 -----------------------------------
 DECLARE	@return_value int,
@@ -64,7 +64,7 @@ EXEC	@return_value = [util].[spzCreateCompany]
 		@pCreateCompNo = 43,
 		@pSourceLineGrp = N'',
 		@pCreateLineGrp = N'',
-		@pEffectYearMth = N'201712',
+		@pEffectYearMth = N'201802',
 		@pInfoXML = @sInfoXML,
 		@pRtnCode = @pRtnCode OUTPUT,
 		@pErrMessage = @pErrMessage OUTPUT
@@ -75,32 +75,101 @@ SELECT	@pRtnCode as N'@pRtnCode',
 SELECT	'Return Value' = @return_value
 GO
 
+	---------------------------------------	
+	select * from mSettlePeriod where wCompNo=43 order by wYear desc, wMonth desc
+		--exec spq.GetCompPeriod 43, 43, '4300000001', '2018/02/06', 'Y', 'Y'	
+
 /***********************************************************************************/
-/* Add Default Settingt */
+/* Add Default Setting */
 /***********************************************************************************/
--- Credit Day
-SELECT * FROM mCreditDaySet WHERE wLocation='manila'
+--- 即出 setting (已有) [mSettleInstantSet - INST_CARD, I, Instant Card ??']
 	/*
-		INSERT INTO dbo.mCreditDaySet 
+		市場部線: JJ?
+		市場部即出咭: ??
+	*/
+
+-----------------------------------------------------------
+--- 轉碼類 [mChip Copy from Source util.spzCreateCompany]
+	/*
+		A數出碼類: 
+		港/人A賭港幣(港幣/港/人A)，港/人A賭人民幣(人民幣/港/人A)，
+		披索A碼賭披索(披索/披索A碼)，台幣A碼賭台幣(台幣/台幣A碼)
+		B數出碼類: 
+		港/人B賭港幣(港幣/港/人B)，港/人B賭人民幣(人民幣/港/人B)，
+		披索B碼賭披索(披索/披索B碼，台幣B碼賭台幣(台幣/台幣B碼)
+	*/
+
+	SELECT * 
+		FROM mSysTable s 
+		WHERE wItemCode='MANILA_COMP' 
+	/*
+		update s SET wValue = '33,34,36,37,38,39,41,30,43'
+			FROM mSysTable s 
+			WHERE wItemCode='MANILA_COMP' 
+	*/
+
+	SELECT * 
+		FROM mSysTable s 
+		WHERE wItemCode='MANILA_LOCGRP' 
+
+-----------------------------------------------------------
+--- 柜數表 [coding already have, no need update]
+	/*
+		Relate class CounterBalChipCodeTypeOptLst
+	*/
+
+-----------------------------------------------------------
+--- 綜合SP, function (Need Update)
+	/*  (Run)
+		sync sp:
+			[spa].[SetBPlaySettle]
+			[spa].[SetTransferCentre]
+		sync function:
+			--fnGetCompRollMode
+	*/
+	
+-----------------------------------------------------------
+--- Marker 天期Setting (User可以set)
+	/*
+		代理25天/股東30天
+	*/
+	SELECT * FROM mCreditDaySet WHERE wLocation='manila'
+	/*
+		INSERT INTO dbo.mCreditDaySet
 				( wLocation, wAgentType, wCurrCode, wRollSource, wCreditDay, wIsDefault )
 			SELECT 
 				 wLocation, wAgentType, 'TWD' AS wCurrCode, wRollSource, wCreditDay, wIsDefault 
 			FROM dbo.mCreditDaySet
 			WHERE wLocation='manila' AND wCurrCode='PHP' 
+		-----------
+		SELECT * FROM dbo.eIouPenaltySet Where wCompNo=43
 	*/
 
--- Commission Default Setting
-SELECT * FROM dbo.mChip ORDER BY wchipcode
-SELECT s.wCurrCode, s.wChipCode, s.* 
-	FROM eSettleItemSet s 
-	WHERE s.wCompNo = 43 AND s.wType = 'D' AND s.wExpireYearMth = ''
-    ORDER BY s.wCurrCode, s.wChipCode;
+-----------------------------------------------------------
+--- 電投 (不用)
+
+-----------------------------------------------------------
+--- A數佣金設定 (不用)
+
+-----------------------------------------------------------
+--- B數佣金設定 (User可以set)
+
+-----------------------------------------------------------
+--- 即出佣金設定 (不用)
+
+-----------------------------------------------------------
+-- 佣金defalt設定 (TWD)
+	SELECT * FROM dbo.mChip ORDER BY wchipcode
+	SELECT s.wCurrCode, s.wChipCode, s.* 
+		FROM eSettleItemSet s 
+		WHERE s.wCompNo = 43 AND s.wType = 'D' AND s.wExpireYearMth = ''
+		ORDER BY s.wCurrCode, s.wChipCode;
 
 
-SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.* 
-	FROM eSettleItemSet s 
-	WHERE s.wCompNo = 41 AND s.wType = 'D' AND s.wExpireYearMth = '' 
-    ORDER BY s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode
+	SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.* 
+		FROM eSettleItemSet s 
+		WHERE s.wCompNo = 41 AND s.wType = 'D' AND s.wExpireYearMth = '' 
+		ORDER BY s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode
 
 	/* Add TWDA Chip Default Setting
 
@@ -139,29 +208,46 @@ SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.*
 				From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHPA'
 	*/
 
+-----------------------------------------------------------
 -- Set rolling RollCombo Drop Down
-SELECT * 
-	FROM dbo.mSysTable mst
-	WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
-	/*	
-		update mst SET mst.wValue = '33,34,36,37,38,39,30,51,41,43'
-			FROM dbo.mSysTable mst
-			WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+	SELECT * 
+		FROM dbo.mSysTable mst
+		WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+		
+		/*	
+			update mst SET mst.wValue = '33,34,36,37,38,39,30,51,41,43'
+				FROM dbo.mSysTable mst
+				WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+		*/
+
+-----------------------------------------------------------
+--- SunPeople send group setting
+	/*		
+		場面/大額
+		sunpeople group id (Live): =bw5Ij / =bw5Ik
+		sunpeople group id (UAT): =bw5Il / =bw5Il
+	*/
+	/*  (Run)
+		-- UAT
+		select * from eUsrSMSTel where wtel In ('=bw5Il')
+			-- exec [util].[CreateCompSMSGroupSet] 43, '=bw5Il', '=bw5Il'
+
+		-- Live
+		select * from eUsrSMSTel where wtel In ('=bw5Ij', '=bw5Ik')
+			-- exec [util].[CreateCompSMSGroupSet] 43, '=bw5Ij', '=bw5Ik'
 	*/
 
--- For BPlaySettle ?
-SELECT * 
-	FROM mSysTable s 
-	WHERE wItemCode='MANILA_COMP' 
+-----------------------------------------------------------
+--- CISCO Setting (CTD)
+	SELECT *
+	FROM dbo.mSysTable
+	WHERE (wItemCode LIKE N'%IVR%') OR (wItemCode LIKE N'%cisco%')
+	ORDER BY wItemCode DESC, wCompNo
 	/*
-		update s SET mst.wValue = '33,34,36,37,38,39,41,30,43'
-			FROM mSysTable s 
-			WHERE wItemCode='MANILA_COMP' 
+		INSERT INTO dbo.mSysTable ( wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp )
+			SELECT 'CISCO_CLICK_TO_CALL_URL', N'CISCO click to dial URL', N'http://voipsrv-mnl.suncity-group.com:8888', 'SYS', 43, 1, '' union all
+			SELECT 'ALLOW_CISCO_IVR', N'Whether or not enable Cisco IVR function ', N'Y', 'SYS', 43, 1, ''
 	*/
-
-SELECT * 
-	FROM mSysTable s 
-	WHERE wItemCode='MANILA_LOCGRP' 
 
 /***********************************************************************************/
 /*  Check Result */

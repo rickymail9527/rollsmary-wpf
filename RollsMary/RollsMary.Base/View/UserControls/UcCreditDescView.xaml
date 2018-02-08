@@ -2578,7 +2578,7 @@
                             <ColumnDefinition MinWidth="130" />
                             <ColumnDefinition MinWidth="130" />
                             <!--  Philip TWD Temp hidden  -->
-                            <ColumnDefinition MaxWidth="0" />
+                            <ColumnDefinition MinWidth="130" />
                         </Grid.ColumnDefinitions>
                         <Border
                             Grid.Row="0"
@@ -2755,8 +2755,20 @@
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK__0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -2845,7 +2857,19 @@
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_BF_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center" />
+                                    TextAlignment="Center" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="NORMAL_DRINK__0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -2933,7 +2957,19 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -3019,7 +3055,20 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_HKD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+
                             </DockPanel>
                         </Border>
 
@@ -3105,7 +3154,19 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_0_HKD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -3195,7 +3256,19 @@
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_BF_EXP.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center" />
+                                    TextAlignment="Center" >
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -3280,8 +3353,19 @@
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-
-                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -3366,8 +3450,19 @@
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-
-                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -3452,8 +3547,19 @@
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-
-                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD.wPhilips_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_0_TWD_philip" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
                             </DockPanel>
                         </Border>
 
@@ -5671,6 +5777,7 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
 
                             <!--  Row 0  -->
@@ -5845,7 +5952,7 @@
                             <!--  Row 2  -->
                             <Border
                                 Grid.Row="2"
-                                Grid.RowSpan="3"
+                                Grid.RowSpan="4"
                                 Grid.Column="0"
                                 BorderBrush="Black"
                                 BorderThickness="1,0,1,1">
@@ -6243,24 +6350,68 @@
                             </Border>
 
 
-                            <!--  Row 5  -->
-                            <Border
-                                Grid.Row="5"
-                                Grid.Column="0"
-                                Grid.ColumnSpan="11">
+                            <!-- Row 5 -->
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="1" Grid.Row="5">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="" />
+                                    <TextBlock Text="TWD" FontSize="18"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="2" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding CurSharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="3" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding CurTelbPoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="4" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding CurMthPoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="5" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding CurNonSharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="6" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding SharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="7" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding TelbPoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="8" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding MthPoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="9" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding NonSharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="10" Grid.Row="5">
+                                <Border>
+                                    <TextBlock Text="{Binding TotalSharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
+                            <!-- Row 6 -->
+                            <Border Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="11">
+                                <Border>
+                                    <TextBlock Text=""  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
 
-                            <!--  Row 6  -->
+                            <!--  Row 7  -->
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.RowSpan="3"
                                 Grid.Column="0"
                                 BorderBrush="Black"
@@ -6274,7 +6425,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="1"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6283,7 +6434,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="2"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6296,7 +6447,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="3"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6309,7 +6460,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="4"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6322,7 +6473,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="5"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6335,7 +6486,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="6"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6348,7 +6499,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="7"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6361,7 +6512,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="8"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6374,7 +6525,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="9"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6387,7 +6538,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="6"
+                                Grid.Row="7"
                                 Grid.Column="10"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6401,9 +6552,9 @@
                             </Border>
 
 
-                            <!--  Row 7  -->
+                            <!--  Row 8  -->
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="1"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6412,7 +6563,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="2"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6425,7 +6576,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="3"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6438,7 +6589,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="4"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6451,7 +6602,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="5"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6464,7 +6615,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="6"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6477,7 +6628,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="7"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6490,7 +6641,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="8"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6503,7 +6654,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="9"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6516,7 +6667,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="7"
+                                Grid.Row="8"
                                 Grid.Column="10"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6530,9 +6681,9 @@
                             </Border>
 
 
-                            <!--  Row 8  -->
+                            <!--  Row 9  -->
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="1"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6541,7 +6692,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="2"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6554,7 +6705,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="3"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6567,7 +6718,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="4"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6580,7 +6731,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="5"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6593,7 +6744,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="6"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6606,7 +6757,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="7"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6619,7 +6770,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="8"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6632,7 +6783,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="9"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6645,7 +6796,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="8"
+                                Grid.Row="9"
                                 Grid.Column="10"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6659,9 +6810,9 @@
                             </Border>
 
 
-                            <!--  Row 9  -->
+                            <!--  Row 10  -->
                             <Border
-                                Grid.Row="9"
+                                Grid.Row="10"
                                 Grid.Column="0"
                                 Grid.ColumnSpan="11">
                                 <Border>
@@ -6674,9 +6825,9 @@
                             </Border>
 
 
-                            <!--  Row 10  -->
+                            <!--  Row 11  -->
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.RowSpan="2"
                                 Grid.Column="0"
                                 BorderBrush="Black"
@@ -6690,7 +6841,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="1"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6699,7 +6850,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="2"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6712,7 +6863,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="3"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6725,7 +6876,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="4"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6738,7 +6889,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="5"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6751,7 +6902,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="6"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6764,7 +6915,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="7"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6777,7 +6928,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="8"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6790,7 +6941,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="9"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6803,7 +6954,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="10"
+                                Grid.Row="11"
                                 Grid.Column="10"
                                 BorderBrush="Black"
                                 BorderThickness="0,1,1,1">
@@ -6817,9 +6968,9 @@
                             </Border>
 
 
-                            <!--  Row 11  -->
+                            <!--  Row 12  -->
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="1"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6828,7 +6979,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="2"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6841,7 +6992,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="3"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6854,7 +7005,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="4"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6867,7 +7018,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="5"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6880,7 +7031,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="6"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6893,7 +7044,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="7"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6906,7 +7057,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="8"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6919,7 +7070,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="9"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6932,7 +7083,7 @@
                                 </Border>
                             </Border>
                             <Border
-                                Grid.Row="11"
+                                Grid.Row="12"
                                 Grid.Column="10"
                                 BorderBrush="Black"
                                 BorderThickness="0,0,1,1">
@@ -6946,308 +7097,196 @@
                             </Border>
 
 
-                            <!--  消費匯率(澳門, 馬尼拉, 越南) Row 0  -->
-                            <Border
-                                Grid.Row="0"
-                                Grid.Column="12"
-                                Grid.ColumnSpan="4"
-                                BorderBrush="Black"
-                                BorderThickness="1">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding MthExpFxRateStr}" />
+                            <!-- 消費匯率(澳門, 馬尼拉, 越南) Row 0 -->
+                            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="12" Grid.Row="0" Grid.ColumnSpan="4">
+                                <Border >
+                                    <TextBlock Text="{Binding MthExpFxRateStr}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-                            <!--  Row 1  -->
-                            <Border
-                                Grid.Row="1"
-                                Grid.Column="12"
-                                BorderBrush="Black"
-                                BorderThickness="1,0,0,0">
+                            <!-- Row 1 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="1">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="人兌港" />
+                                    <TextBlock Text="人兌港" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border Grid.Row="1" Grid.Column="13">
+                            <Border Grid.Column="13" Grid.Row="1">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="/" />
+                                    <TextBlock Text="/" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="1"
-                                Grid.Column="14"
-                                Grid.ColumnSpan="2"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,0">
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="14" Grid.Row="1" Grid.ColumnSpan="2">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding CNY_To_HKD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="{ Binding CNY_To_HKD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-                            <!--  Row 2  -->
-                            <Border
-                                Grid.Row="2"
-                                Grid.Column="12"
-                                BorderBrush="Black"
-                                BorderThickness="1,0,0,0">
+                            <!-- Row 2 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="2">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="人兌披" />
+                                    <TextBlock Text="人兌披" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border Grid.Row="2" Grid.Column="13">
+                            <Border Grid.Column="13" Grid.Row="2">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="*" />
+                                    <TextBlock Text="/" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="2"
-                                Grid.Column="14"
-                                Grid.ColumnSpan="2"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,0">
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="14" Grid.Row="2" Grid.ColumnSpan="2">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding CNY_To_PHP_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="{ Binding CNY_To_PHP_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-                            <!--  Row 3  -->
-                            <Border
-                                Grid.Row="3"
-                                Grid.Column="12"
-                                BorderBrush="Black"
-                                BorderThickness="1,0,0,1">
+                            <!-- Row 3 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="3">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="港兌披" />
+                                    <TextBlock Text="港兌披" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="3"
-                                Grid.Column="13"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,0,1">
+                            <Border BorderThickness="0,0,0,0" BorderBrush="Black" Grid.Column="13" Grid.Row="3">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="*" />
+                                    <TextBlock Text="/" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="3"
-                                Grid.Column="14"
-                                Grid.ColumnSpan="2"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,1">
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="14" Grid.Row="3" Grid.ColumnSpan="2">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding HKD_To_PHP_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="{ Binding HKD_To_PHP_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-
-                            <!--  平均匯率(澳洲, 韓國) Row 0  -->
-                            <Border
-                                Grid.Row="6"
-                                Grid.Column="12"
-                                Grid.ColumnSpan="4"
-                                BorderBrush="Black"
-                                BorderThickness="1">
+                            <!-- Row 4 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="4">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding MthAvgFxRateStr}" />
+                                    <TextBlock Text="港兌台" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,0,0" BorderBrush="Black" Grid.Column="13" Grid.Row="4">
+                                <Border>
+                                    <TextBlock Text="/" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="14" Grid.Row="4" Grid.ColumnSpan="2">
+                                <Border>
+                                    <TextBlock Text="{ Binding HKD_To_TWD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-                            <!--  Row 1  -->
-                            <Border
-                                Grid.Row="7"
-                                Grid.Column="12"
-                                BorderBrush="Black"
-                                BorderThickness="1,0,0,0">
+                            <!-- Row 5 -->
+                            <Border BorderThickness="1,0,0,1" BorderBrush="Black" Grid.Column="12" Grid.Row="5">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="人兌澳  / " />
+                                    <TextBlock Text="披兌台" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="7"
-                                Grid.Column="13"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,0">
+                            <Border BorderThickness="0,0,0,1" BorderBrush="Black" Grid.Column="13" Grid.Row="5">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding CNY_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="/" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border Grid.Row="7" Grid.Column="14">
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="14" Grid.Row="5" Grid.ColumnSpan="2">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="人兌韓  / " />
-                                </Border>
-                            </Border>
-                            <Border
-                                Grid.Row="7"
-                                Grid.Column="15"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,0">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding CNY_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="{ Binding PHP_To_TWD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-                            <!--  Row 2  -->
-                            <Border
-                                Grid.Row="8"
-                                Grid.Column="12"
-                                BorderBrush="Black"
-                                BorderThickness="1,0,0,0">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="港兌澳  / " />
-                                </Border>
-                            </Border>
-                            <Border
-                                Grid.Row="8"
-                                Grid.Column="13"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,0">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding HKD_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
-                                </Border>
-                            </Border>
-                            <Border Grid.Row="8" Grid.Column="14">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="港兌韓  / " />
-                                </Border>
-                            </Border>
-                            <Border
-                                Grid.Row="8"
-                                Grid.Column="15"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,0">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding HKD_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                            <Border BorderBrush="Black" Grid.Column="12" Grid.Row="6" Grid.ColumnSpan="4">
+                                <Border >
+                                    <TextBlock Text="" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
 
-                            <!--  Row 3  -->
-                            <Border
-                                Grid.Row="9"
-                                Grid.Column="12"
-                                BorderBrush="Black"
-                                BorderThickness="1,0,0,1">
-                                <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="披兌澳  / " />
+                            <!-- 平均匯率(澳洲, 韓國) Row 0 -->
+                            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="12" Grid.Row="7" Grid.ColumnSpan="4">
+                                <Border >
+                                    <TextBlock Text="{Binding MthAvgFxRateStr}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="9"
-                                Grid.Column="13"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,1">
+
+                            <!-- Row 1 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="8">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding PHP_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="人兌澳  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="9"
-                                Grid.Column="14"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,0,1">
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="13" Grid.Row="8">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="披兌韓  / " />
+                                    <TextBlock Text="{ Binding CNY_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="9"
-                                Grid.Column="15"
-                                BorderBrush="Black"
-                                BorderThickness="0,0,1,1">
+                            <Border Grid.Column="14" Grid.Row="8">
                                 <Border>
-                                    <TextBlock
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        FontSize="18"
-                                        Text="{Binding PHP_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                                    <TextBlock Text="人兌韓  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="15" Grid.Row="8">
+                                <Border>
+                                    <TextBlock Text="{ Binding CNY_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <!-- Row 2 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="9">
+                                <Border>
+                                    <TextBlock Text="港兌澳  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="13" Grid.Row="9">
+                                <Border>
+                                    <TextBlock Text="{ Binding HKD_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Grid.Column="14" Grid.Row="9">
+                                <Border>
+                                    <TextBlock Text="港兌韓  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="15" Grid.Row="9">
+                                <Border>
+                                    <TextBlock Text="{ Binding HKD_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <!-- Row 3 -->
+                            <Border BorderThickness="1,0,0,0" BorderBrush="Black" Grid.Column="12" Grid.Row="10">
+                                <Border>
+                                    <TextBlock Text="披兌澳  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="13" Grid.Row="10">
+                                <Border>
+                                    <TextBlock Text="{ Binding PHP_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderBrush="Black" Grid.Column="14" Grid.Row="10">
+                                <Border>
+                                    <TextBlock Text="披兌韓  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,0" BorderBrush="Black" Grid.Column="15" Grid.Row="10">
+                                <Border>
+                                    <TextBlock Text="{ Binding PHP_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <!-- Row 4 -->
+                            <Border BorderThickness="1,0,0,1" BorderBrush="Black" Grid.Column="12" Grid.Row="11">
+                                <Border>
+                                    <TextBlock Text="台兌澳  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="13" Grid.Row="11">
+                                <Border>
+                                    <TextBlock Text="{ Binding TWD_To_AUD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,0,1" BorderBrush="Black" Grid.Column="14" Grid.Row="11">
+                                <Border>
+                                    <TextBlock Text="台兌韓  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border BorderThickness="0,0,1,1" BorderBrush="Black" Grid.Column="15" Grid.Row="11">
+                                <Border>
+                                    <TextBlock Text="{ Binding TWD_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Border>
                         </Grid>

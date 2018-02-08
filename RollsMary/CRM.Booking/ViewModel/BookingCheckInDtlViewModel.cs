@@ -1251,7 +1251,7 @@ namespace CRM.Booking.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 // To get Check-In Service list data.
                 //暂时隐藏
-                IsShowCopy = Visibility.Visible;
+                //IsShowCopy = Visibility.Visible;
                 GetCheckInServiceRp _rpChekinService = __repository.GetCheckinServiceAirTicket(new GetCheckInServiceRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 if (_rpChekinService.msg.Equals("OK") && _rpChekinService.wRecordCount > 0) {
                     CheckInServiceResult = _rpChekinService.wLst.FirstOrDefault();

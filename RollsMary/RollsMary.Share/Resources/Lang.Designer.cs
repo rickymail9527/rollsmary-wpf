@@ -34501,6 +34501,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新增批額使用狀況 - 未使用.
+        /// </summary>
+        public static string txtNewCreditAgentUsage_NotUsed {
+            get {
+                return ResourceManager.GetString("txtNewCreditAgentUsage_NotUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增批額使用狀況 - 已用.
+        /// </summary>
+        public static string txtNewCreditAgentUsage_Used {
+            get {
+                return ResourceManager.GetString("txtNewCreditAgentUsage_Used", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新批額.
         /// </summary>
         public static string txtNewCreditAmt {
@@ -58589,7 +58607,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MD KPI報表.
+        ///   Looks up a localized string similar to MD KPI組員報表.
         /// </summary>
         public static string typeRMDKPIRPT_Report {
             get {

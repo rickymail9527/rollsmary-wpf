@@ -30,7 +30,9 @@ AS
                 pt.wUpdBy ,
                 CASE WHEN @pLangCd = 'en-GB' THEN u.wName
                      ELSE u.wCName
-                END AS wUpdByName
+                END AS wUpdByName,
+                pt.wOutstandAmt,
+                pt.wFollowStaffRid 
         FROM    dbo.ePointsTrading pt
                 LEFT JOIN RollsMary.dbo.mAgent ag ON pt.wAgentCodeIn = ag.wAgentCodeIn
                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = pt.wUpdBy

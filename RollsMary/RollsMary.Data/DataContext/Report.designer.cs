@@ -2680,6 +2680,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptAgentTypeResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDKPI_ByTarget")]
+		public ISingleResult<GetRptMDKPI_ByTargetResult> GetRptMDKPI_ByTarget([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
+			return ((ISingleResult<GetRptMDKPI_ByTargetResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDKPI_ByTeam")]
 		public ISingleResult<GetRptMDKPI_ByTeamResult> GetRptMDKPI_ByTeam([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
@@ -2692,13 +2699,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
 			return ((ISingleResult<GetRptMDKPI_ManageResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDKPI_ByTarget")]
-		public ISingleResult<GetRptMDKPI_ByTargetResult> GetRptMDKPI_ByTarget([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
-			return ((ISingleResult<GetRptMDKPI_ByTargetResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -148766,6 +148766,230 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
+	public partial class GetRptMDKPI_ByTargetResult
+	{
+		
+		private string _wRole;
+		
+		private string _wGroupID;
+		
+		private System.Nullable<decimal> _wBookingAgent;
+		
+		private System.Nullable<decimal> _wCashRolling;
+		
+		private System.Nullable<decimal> _wCNYRolling;
+		
+		private System.Nullable<decimal> _wCreditRolling;
+		
+		private System.Nullable<decimal> _wForeignRolling;
+		
+		private System.Nullable<decimal> _wGroupTTLRolling;
+		
+		private System.Nullable<decimal> _wMarkerReturn;
+		
+		private System.Nullable<decimal> _wOperateRolling;
+		
+		private System.Nullable<decimal> _wOverseaRolling;
+		
+		private System.Nullable<decimal> _wRetention;
+		
+		public GetRptMDKPI_ByTargetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRole
+		{
+			get
+			{
+				return this._wRole;
+			}
+			set
+			{
+				if ((this._wRole != value))
+				{
+					this._wRole = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupID", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wGroupID
+		{
+			get
+			{
+				return this._wGroupID;
+			}
+			set
+			{
+				if ((this._wGroupID != value))
+				{
+					this._wGroupID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingAgent", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBookingAgent
+		{
+			get
+			{
+				return this._wBookingAgent;
+			}
+			set
+			{
+				if ((this._wBookingAgent != value))
+				{
+					this._wBookingAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCashRolling
+		{
+			get
+			{
+				return this._wCashRolling;
+			}
+			set
+			{
+				if ((this._wCashRolling != value))
+				{
+					this._wCashRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNYRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCNYRolling
+		{
+			get
+			{
+				return this._wCNYRolling;
+			}
+			set
+			{
+				if ((this._wCNYRolling != value))
+				{
+					this._wCNYRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCreditRolling
+		{
+			get
+			{
+				return this._wCreditRolling;
+			}
+			set
+			{
+				if ((this._wCreditRolling != value))
+				{
+					this._wCreditRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeignRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wForeignRolling
+		{
+			get
+			{
+				return this._wForeignRolling;
+			}
+			set
+			{
+				if ((this._wForeignRolling != value))
+				{
+					this._wForeignRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupTTLRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wGroupTTLRolling
+		{
+			get
+			{
+				return this._wGroupTTLRolling;
+			}
+			set
+			{
+				if ((this._wGroupTTLRolling != value))
+				{
+					this._wGroupTTLRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarkerReturn", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMarkerReturn
+		{
+			get
+			{
+				return this._wMarkerReturn;
+			}
+			set
+			{
+				if ((this._wMarkerReturn != value))
+				{
+					this._wMarkerReturn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOperateRolling
+		{
+			get
+			{
+				return this._wOperateRolling;
+			}
+			set
+			{
+				if ((this._wOperateRolling != value))
+				{
+					this._wOperateRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseaRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOverseaRolling
+		{
+			get
+			{
+				return this._wOverseaRolling;
+			}
+			set
+			{
+				if ((this._wOverseaRolling != value))
+				{
+					this._wOverseaRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRetention", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRetention
+		{
+			get
+			{
+				return this._wRetention;
+			}
+			set
+			{
+				if ((this._wRetention != value))
+				{
+					this._wRetention = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetRptMDKPI_ByTeamResult
 	{
 		
@@ -148774,6 +148998,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private System.Nullable<long> _wUsrRID;
 		
 		private System.Nullable<long> _wTeamRID;
+		
+		private string _wGroupID;
 		
 		private string _wUsrName;
 		
@@ -148857,6 +149083,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTeamRID != value))
 				{
 					this._wTeamRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupID", DbType="NVarChar(30)")]
+		public string wGroupID
+		{
+			get
+			{
+				return this._wGroupID;
+			}
+			set
+			{
+				if ((this._wGroupID != value))
+				{
+					this._wGroupID = value;
 				}
 			}
 		}
@@ -149143,6 +149385,10 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wUsrName;
 		
+		private string _wTeamNames;
+		
+		private string _wGroupID;
+		
 		private System.Nullable<int> _wFollowCnt;
 		
 		private System.Nullable<decimal> _wRollingOperate;
@@ -149245,6 +149491,38 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wUsrName != value))
 				{
 					this._wUsrName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamNames", DbType="NVarChar(1000)")]
+		public string wTeamNames
+		{
+			get
+			{
+				return this._wTeamNames;
+			}
+			set
+			{
+				if ((this._wTeamNames != value))
+				{
+					this._wTeamNames = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupID", DbType="NVarChar(30)")]
+		public string wGroupID
+		{
+			get
+			{
+				return this._wGroupID;
+			}
+			set
+			{
+				if ((this._wGroupID != value))
+				{
+					this._wGroupID = value;
 				}
 			}
 		}
@@ -149677,230 +149955,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wNumOfCommission != value))
 				{
 					this._wNumOfCommission = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptMDKPI_ByTargetResult
-	{
-		
-		private string _wRole;
-		
-		private string _wGroupID;
-		
-		private System.Nullable<decimal> _wBookingAgent;
-		
-		private System.Nullable<decimal> _wCashRolling;
-		
-		private System.Nullable<decimal> _wCNYRolling;
-		
-		private System.Nullable<decimal> _wCreditRolling;
-		
-		private System.Nullable<decimal> _wForeignRolling;
-		
-		private System.Nullable<decimal> _wGroupTTLRolling;
-		
-		private System.Nullable<decimal> _wMarkerReturn;
-		
-		private System.Nullable<decimal> _wOperateRolling;
-		
-		private System.Nullable<decimal> _wOverseaRolling;
-		
-		private System.Nullable<decimal> _wRetention;
-		
-		public GetRptMDKPI_ByTargetResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wRole
-		{
-			get
-			{
-				return this._wRole;
-			}
-			set
-			{
-				if ((this._wRole != value))
-				{
-					this._wRole = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupID", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wGroupID
-		{
-			get
-			{
-				return this._wGroupID;
-			}
-			set
-			{
-				if ((this._wGroupID != value))
-				{
-					this._wGroupID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingAgent", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wBookingAgent
-		{
-			get
-			{
-				return this._wBookingAgent;
-			}
-			set
-			{
-				if ((this._wBookingAgent != value))
-				{
-					this._wBookingAgent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCashRolling
-		{
-			get
-			{
-				return this._wCashRolling;
-			}
-			set
-			{
-				if ((this._wCashRolling != value))
-				{
-					this._wCashRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNYRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCNYRolling
-		{
-			get
-			{
-				return this._wCNYRolling;
-			}
-			set
-			{
-				if ((this._wCNYRolling != value))
-				{
-					this._wCNYRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCreditRolling
-		{
-			get
-			{
-				return this._wCreditRolling;
-			}
-			set
-			{
-				if ((this._wCreditRolling != value))
-				{
-					this._wCreditRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeignRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wForeignRolling
-		{
-			get
-			{
-				return this._wForeignRolling;
-			}
-			set
-			{
-				if ((this._wForeignRolling != value))
-				{
-					this._wForeignRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupTTLRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wGroupTTLRolling
-		{
-			get
-			{
-				return this._wGroupTTLRolling;
-			}
-			set
-			{
-				if ((this._wGroupTTLRolling != value))
-				{
-					this._wGroupTTLRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarkerReturn", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMarkerReturn
-		{
-			get
-			{
-				return this._wMarkerReturn;
-			}
-			set
-			{
-				if ((this._wMarkerReturn != value))
-				{
-					this._wMarkerReturn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wOperateRolling
-		{
-			get
-			{
-				return this._wOperateRolling;
-			}
-			set
-			{
-				if ((this._wOperateRolling != value))
-				{
-					this._wOperateRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseaRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wOverseaRolling
-		{
-			get
-			{
-				return this._wOverseaRolling;
-			}
-			set
-			{
-				if ((this._wOverseaRolling != value))
-				{
-					this._wOverseaRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRetention", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRetention
-		{
-			get
-			{
-				return this._wRetention;
-			}
-			set
-			{
-				if ((this._wRetention != value))
-				{
-					this._wRetention = value;
 				}
 			}
 		}

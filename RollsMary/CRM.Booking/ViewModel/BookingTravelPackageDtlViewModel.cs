@@ -1937,7 +1937,7 @@ namespace CRM.Booking.ViewModel {
                 wEndDate = DateTime.Now.Date;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                IsShowCopy = Visibility.Visible;
+                //IsShowCopy = Visibility.Visible;
                 IsEnable = false;
                 this.IsBusy = true;
                 GetBookingTravelPackageRp _rp = await Task.Factory.StartNew(() => __repository.GetBookingTravelPackage(new GetBookingTravelPackageRt() { pwBookingId = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));

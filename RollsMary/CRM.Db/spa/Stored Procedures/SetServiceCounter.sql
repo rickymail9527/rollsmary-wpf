@@ -13,7 +13,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        -- SELECT * FROM [mServiceCounter]
+        --SELECT * FROM [mServiceCounter]
 
         DECLARE @sThisTableName VARCHAR(50) = 'mServiceCounter' , -- For RowID
             @sBeginTranCount INT = 0 ,
@@ -54,7 +54,8 @@ AS
 				wHandlingFee NUMERIC(18, 4) ,
 				wUpdBy BIGINT ,
 				wUpdDt DATETIME2(7),
-				wAddress nvarchar(500)
+				wAddress NVARCHAR(500),
+                wSMSName NVARCHAR(50)
 			);
 		
 		 --better don't put everything within try, for example
@@ -105,7 +106,8 @@ AS
                               [wCrtDt] ,
                               [wUpdBy] ,
                               [wUpdDt] ,
-                              [wAddress]
+                              [wAddress],
+                              [wSMSName]
                             )
                             SELECT  s.RowID ,
                                     s.wCode ,
@@ -124,7 +126,8 @@ AS
                                     dbo.fnUTC8Now() ,
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now(),
-                                    s.wAddress
+                                    s.wAddress,
+                                    s.wSMSName
                             FROM    #sDataSet_SetServiceCounter s;
 
 
@@ -148,7 +151,8 @@ AS
                                 msc.wHandlingFee = tmp.wHandlingFee ,
                                 msc.wUpdBy = tmp.wUpdBy ,
                                 msc.wUpdDt = dbo.fnUTC8Now(),
-                                msc.wAddress =tmp.wAddress 
+                                msc.wAddress =tmp.wAddress ,
+                                msc.wSMSName = tmp.wSMSName
                         FROM    dbo.mServiceCounter AS msc
                                 INNER JOIN #sDataSet_SetServiceCounter tmp ON msc.RowID = tmp.RowID
                         WHERE   msc.RowID = tmp.RowID;

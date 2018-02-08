@@ -225,6 +225,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 var _rp = await Task.Factory.StartNew(() => this.SaveDeptRequestRoom(_roomRequest, 'D'));
                 if (_rp?.msg == "OK") {
                     this.RoomRequestLst.Remove(_roomRequest);
+
+                    Messenger.Default.Send("Saved_Command", typeof(RoomRequestViewModel));
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Delete Dept Request Room", _rp.msg));
                 }

@@ -898,7 +898,7 @@ namespace CRM.Booking.ViewModel {
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                     BookingLeadingResultData.wStartDt = RollsMary.Share.Utils.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     GetBookingLeadingRp _lrp = __repository.GetBookingLeading(new GetBookingLeadingRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                     if (_lrp.msg.Equals("OK") && _lrp.wRecordCount > 0) {
                         ParamIn.bData = _lrp.wLst.FirstOrDefault();

@@ -1112,7 +1112,8 @@ AS
                                                 ELSE 'U'
                                                 END AS RecordState ,
                                                 b.wGiftReasonCd AS wReasonCd ,
-                                                wIsReceived = 'Y' -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                wIsReceived = 'Y' ,-- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                bh.wCost
                                      FROM #sDataSet_SetPassengerDetails tmp
                                      INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND bh.wPaymentMethod = 'GC'
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid

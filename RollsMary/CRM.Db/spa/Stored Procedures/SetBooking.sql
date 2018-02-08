@@ -871,7 +871,7 @@ AS
 
                                     SET @vRemark = CONCAT(N'<預訂按金>', dbo.fnGetBookingTypeName(@vwBookingType), N', 編號: ', @vwRefNo);
 
-                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
+                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
                                     BEGIN
                                         DECLARE @zTmpDate DATE;
                                         SET @zTmpDate =  CAST(ISNULL(@vwCancelDebitDt, @vwDebitDt) AS date);
@@ -909,7 +909,7 @@ AS
                                                 wVoucherNo = '' ,
                                                 wVoucherDt = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wRemark = @vRemark ,
-                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime) ,
+                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime) ,
                                                 wExpType = 'I' ,
                                                 wExpGroup = 'RCRM' ,
                                                 wDeductType = 'DC' ,

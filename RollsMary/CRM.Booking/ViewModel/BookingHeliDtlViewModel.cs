@@ -1194,7 +1194,7 @@ namespace CRM.Booking.ViewModel {
                         OldVoucherLstData = new ObservableCollection<SeteVoucherResult>();
                     } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                         //暂时隐藏
-                        IsShowCopy = Visibility.Visible;
+                        //IsShowCopy = Visibility.Visible;
                         // Heli Booking
                         GetBookingHeliRp _rp1 = __repository.GetBookingHeli(new GetBookingHeliRt() { pBookingRefRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (_rp1.msg.Equals("OK") && _rp1.wRecordCount > 0) {

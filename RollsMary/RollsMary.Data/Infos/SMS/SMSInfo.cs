@@ -5109,7 +5109,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTripInfo = "";
                                         //_smsTripInfo += _passengerLst.Count().ToString() + "<wtxtQuantity>";
 
-                                        string[,] _routeAndPassengerLst = new string[_passengerLst.Count, 2]; ;
+                                        string[,] _routeAndPassengerLst = new string[_passengerLst.Count, 2];
                                         string _line = "";
                                         string _name = "";
                                         string _airlineName = "";
@@ -5258,10 +5258,9 @@ namespace RollsMary.Data.Infos.SMS {
                                             _isSameAirline = false;
                                         }
 
-                                        string[,] _routeAndPassengerLst = new string[_passengerLst.Count, 2]; ;
+                                        string[,] _routeAndPassengerLst = new string[_passengerLst.Count, 2];
                                         string _line = "";
                                         string _name = "";
-                                        string _airlineName = "";
                                         int _passengerLstCount = 0;
 
                                         foreach (var _rec in _passengerLst) {
@@ -5297,9 +5296,9 @@ namespace RollsMary.Data.Infos.SMS {
                                                 _line += "\r\n<wtxtFlightNo>" + resultDtl.wDepartFlightNo;
 
                                                 // 航空公司
-                                                if (!_isSameAirline || _count == _smsAirTicketChangeDataList.Count()) {
-                                                    _airlineName += "\r\n<wtxtAirlineName>" + _smsAirlineName;
-                                                }
+                                                //if (!_isSameAirline || _count == _smsAirTicketChangeDataList.Count()) {
+                                                _line += "\r\n<wtxtAirlineName>" + _smsAirlineName;
+                                                // }
 
                                                 /*if (!string.IsNullOrEmpty(resultDtl.wDepartureTerminal)) {
                                                     _smsTripInfo += "<wtxtTerminalName>" + resultDtl.wDepartureTerminal;
@@ -5352,7 +5351,6 @@ namespace RollsMary.Data.Infos.SMS {
                                                 _smsTripInfo += _routeAndPassengerLst[i, 1];
                                             }
                                         }
-                                        _smsTripInfo += _airlineName;
                                         //_smsTripInfo += "\r\n<wtxtAirlineName>" + _airlineName + "<wtxtComma>";
 
                                         if (_smsAirTicketChangeDataSet.wIsCommonRoute == "Y") {

@@ -262,7 +262,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             get { return __agentListStr; }
             set {
                 Set(() => AgentListStr, ref __agentListStr, value);
-                UcPagerVM.PageNum = 1;
+                if(AgentListStr == "")
+                    DataSetFilter(DataSet_AgentLst_FULL, false);
+                else
+                    UcPagerVM.PageNum = 1;
+                
             }
         }
 
@@ -289,7 +293,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    DataSetFilter(DataSet_AgentLst_FULL);
+                    DataSetFilter(DataSet_AgentLst_FULL,true);
                     break;
             }
         }
@@ -321,9 +325,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
                         UcPagerVM.RecordCount = DataSet_AgentLst_FULL.FirstOrDefault().wCnt ?? 0;
 
+                        DataSetFilter(DataSet_AgentLst_FULL, true);
 
-
-                        DataSetFilter(DataSet_AgentLst_FULL);
                     } else {
                         if (DataSet_AgentLst_FULL != null) {
                             DataSet_AgentLst_FULL.Clear();
@@ -403,7 +406,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 this.Sort = pData.ToString();
             }
 
-            DataSetFilter(DataSet_AgentLst_FULL);
+            DataSetFilter(DataSet_AgentLst_FULL, true);
         }
 
         private void OnDialCommand(object pRecord) {
@@ -426,7 +429,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
         }
 
-        private void DataSetFilter(ObservableCollection<GetMDAgentList_MDD_V2Result> pDataSet_AgentLst_FULL) {
+        private void DataSetFilter(ObservableCollection<GetMDAgentList_MDD_V2Result> pDataSet_AgentLst_FULL, bool pIsReload = false) {
             if (pDataSet_AgentLst_FULL != null) {
 
                 var sortkey = typeof(GetMDAgentList_MDD_V2Result).GetProperty(Sort.Replace("_Desc", ""));
@@ -439,7 +442,15 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     List<String> _agentList = AgentListStr.Split(',').ToList();
                     DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
                 } else {
-                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL);
+                    if (pIsReload) {
+                        DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL);
+                    } else {
+                        DataSet_AgentLst.Clear();
+                        UcPagerVM.RecordCount = 0;
+                        return;
+                    }
+                    //if (DataSet_AgentLst != null)
+                    //  DataSet_AgentLst.Clear();
                 }
 
                 UcPagerVM.RecordCount = DataSet_AgentLst.Count;
