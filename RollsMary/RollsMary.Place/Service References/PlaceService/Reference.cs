@@ -35240,6 +35240,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<int> wDaysAfterLastCheckInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wDaysCreatedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wFollowByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -35844,6 +35847,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wDaysAfterLastCheckInField.Equals(value) != true)) {
                     this.wDaysAfterLastCheckInField = value;
                     this.RaisePropertyChanged("wDaysAfterLastCheckIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wDaysCreated {
+            get {
+                return this.wDaysCreatedField;
+            }
+            set {
+                if ((this.wDaysCreatedField.Equals(value) != true)) {
+                    this.wDaysCreatedField = value;
+                    this.RaisePropertyChanged("wDaysCreated");
                 }
             }
         }

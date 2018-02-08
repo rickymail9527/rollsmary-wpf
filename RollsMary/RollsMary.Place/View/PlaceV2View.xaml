@@ -1112,28 +1112,50 @@
                                                                         <Border>
                                                                             <Border.Background>
                                                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options_Color}}" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+                                                                            <TextBlock Foreground="#614A0B" Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options}}" />
+                                                                        </Border>
+                                                                        <Border Visibility="{Binding wMthInterestAmt, Converter={converter:ComparisonConverter CompareType=LE, IsInverse=True}, ConverterParameter=0}">
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="#4696CA" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+                                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
+                                                                        </Border>
+                                                                        <Border>
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                                     <GradientStop Offset="0.5" Color="{Binding wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options_Color}}" />
                                                                                 </LinearGradientBrush>
                                                                             </Border.Background>
                                                                             <TextBlock Text="{Binding wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options}}" />
                                                                         </Border>
+                                                                        <Border Visibility="{Binding wDaysCreated, Mode=OneWay, Converter={converter:ComparisonConverter CompareType=GE, IsInverse=True}, ConverterParameter=14}">
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="#4696CA" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+                                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
+                                                                        </Border>
                                                                         <Border Visibility="{Binding wStoreCashChip, Converter={converter:ComparisonConverter CompareType=GE, IsInverse=False}, ConverterParameter=5000000}">
                                                                             <Border.Background>
                                                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                                    <GradientStop Offset="0" Color="#F09F00" />
-                                                                                    <GradientStop Offset="0.5" Color="#E19400" />
+                                                                                    <GradientStop Offset="0.5" Color="#BC656F" />
                                                                                 </LinearGradientBrush>
                                                                             </Border.Background>
                                                                             <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
                                                                         </Border>
-                                                                        <Border Visibility="{Binding wMthInterestAmt, Converter={converter:ComparisonConverter CompareType=LE, IsInverse=True}, ConverterParameter=0}">
+                                                                        <Border Visibility="{Binding wShowMarketLevelType, Converter={StaticResource BoolToVisibilityConverter}}">
                                                                             <Border.Background>
                                                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                                    <GradientStop Offset="0" Color="#002DD1" />
-                                                                                    <GradientStop Offset="0.5" Color="#002AC4" />
+                                                                                    <GradientStop Offset="0.5" Color="#6466C2" />
                                                                                 </LinearGradientBrush>
                                                                             </Border.Background>
-                                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
+                                                                            <TextBlock Text="{Binding wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
                                                                         </Border>
                                                                     </WrapPanel>
                                                                 </DataTemplate>
