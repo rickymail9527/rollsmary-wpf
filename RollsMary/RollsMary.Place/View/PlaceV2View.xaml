@@ -1136,7 +1136,7 @@
                                                                         <Border Visibility="{Binding wDaysCreated, Mode=OneWay, Converter={converter:ComparisonConverter CompareType=GE, IsInverse=True}, ConverterParameter=14}">
                                                                             <Border.Background>
                                                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                                    <GradientStop Offset="0.5" Color="#4696CA" />
+                                                                                    <GradientStop Offset="0.5" Color="#56ABA5" />
                                                                                 </LinearGradientBrush>
                                                                             </Border.Background>
                                                                             <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
