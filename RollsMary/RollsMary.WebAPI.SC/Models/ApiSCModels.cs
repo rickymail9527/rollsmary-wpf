@@ -303,6 +303,65 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wMsg { get; set; }
     }
 
+    public class SC_GetCompPerformanceInfoRtn : WsMsg {
+        public int wMsgNo { get; set; }
+        public List<SC_GetCompPerformanceInfoData> wData { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoOverviewRtn : WsMsg {
+        public int wMsgNo { get; set; }
+        public List<SC_GetCompPerformanceInfoOverviewData> wData { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoData {
+        public int? wRowNum { get; set; }
+        public int? wRollTableCompNo { get; set; }
+        public decimal? wRollTableAmt { get; set; }
+        public decimal? wRollTablePercent { get; set; }
+        public int? wRoll_CCompNo { get; set; }
+        public decimal? wRoll_CAmt { get; set; }
+        public decimal? wRoll_CPercent { get; set; }
+        public int? wDailyInPlaceTimeCompNo { get; set; }
+        public decimal? wDailyInPlaceTimeAmt { get; set; }
+        public decimal? wDailyInPlaceTimePercent { get; set; }
+        public int? wAvgWorkingHourCompNo { get; set; }
+        public decimal? wAvgWorkingHourAmt { get; set; }
+        public decimal? wAvgWorkingHourPercent { get; set; }
+        public int? wAgentCntCompNo { get; set; }
+        public int? wAgentCntAmt { get; set; }
+        public decimal? wAgentCntPercent { get; set; }
+        public int? wRollTranCntCompNo { get; set; }
+        public int? wRollTranCntAmt { get; set; }
+        public decimal? wRollTranCntPercent { get; set; }
+        public int? wWinLossCompNo { get; set; }
+        public decimal? wWinLossAmt { get; set; }
+        public decimal? wWinLossPercent { get; set; }
+        public int? wRollCNYCompNo { get; set; }
+        public decimal? wRollCNYAmt { get; set; }
+        public decimal? wRollCNYPercent { get; set; }
+        public int? wAgentCntCNYCompNo { get; set; }
+        public int? wAgentCntCNYAmt { get; set; }
+        public decimal? wAgentCntCNYPercent { get; set; }
+        public int? wRollTranCntCNYCompNo { get; set; }
+        public int? wRollTranCntCNYAmt { get; set; }
+        public decimal? wRollTranCntCNYPercent { get; set; }
+        public int? wBookingCntCompNo { get; set; }
+        public int? wBookingCntAmt { get; set; }
+        public decimal? wBookingCntPercent { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoOverviewData {
+        public int? wRowNum { get; set; }
+        public string wLocation { get; set; }
+        public int? wCompNo { get; set; }
+        public decimal? wRolling { get; set; }
+        public decimal? wWinLoss { get; set; }
+        public decimal? wWinLossRatio { get; set; }
+        public decimal? wRollingLastMth { get; set; }
+        public decimal? wRollingPercent { get; set; }
+        public decimal? wTargetAmt { get; set; }
+    }
+
     /*
     //1.2 Set Expense Transfer
     public class SetExpTransferLst {

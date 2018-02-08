@@ -1614,6 +1614,130 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
         }
 
+        /// <summary>
+        /// 3.3 狀元排名
+        /// </summary>
+        /// <param name="year_month"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_GetCompPerformanceInfoRtn GetCompPerformanceInfo(string year_month) {
+            SC_GetCompPerformanceInfoRtn _rtn = new SC_GetCompPerformanceInfoRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (string.IsNullOrEmpty(year_month)) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<GetCompPerformanceInfoResult> _Lst = _webApiInfo.GetCompPerformanceInfo(year_month);
+                    if (_Lst != null) {
+                        _rtn.wData = new List<SC_GetCompPerformanceInfoData>();
+                        foreach (var item in _Lst) {
+                            _rtn.wData.Add(new SC_GetCompPerformanceInfoData() {
+                                wRowNum = item.wRowNum,
+                                wRollTableCompNo = item.wRollTableCompNo,
+                                wRollTableAmt = item.wRollTableAmt,
+                                wRollTablePercent = item.wRollTablePercent,
+                                wRoll_CCompNo = item.wRoll_CCompNo,
+                                wRoll_CAmt = item.wRoll_CAmt,
+                                wRoll_CPercent = item.wRoll_CPercent,
+                                wDailyInPlaceTimeCompNo = item.wDailyInPlaceTimeCompNo,
+                                wDailyInPlaceTimeAmt = item.wDailyInPlaceTimeAmt,
+                                wDailyInPlaceTimePercent = item.wDailyInPlaceTimePercent,
+                                wAvgWorkingHourCompNo = item.wAvgWorkingHourCompNo,
+                                wAvgWorkingHourAmt = item.wAvgWorkingHourAmt,
+                                wAvgWorkingHourPercent = item.wAvgWorkingHourPercent,
+                                wAgentCntCompNo = item.wAgentCntCompNo,
+                                wAgentCntAmt = item.wAgentCntAmt,
+                                wAgentCntPercent = item.wAgentCntPercent,
+                                wRollTranCntCompNo = item.wRollTranCntCompNo,
+                                wRollTranCntAmt = item.wRollTranCntAmt,
+                                wRollTranCntPercent = item.wRollTranCntPercent,
+                                wWinLossCompNo = item.wWinLossCompNo,
+                                wWinLossAmt = item.wWinLossAmt,
+                                wWinLossPercent = item.wWinLossPercent,
+                                wRollCNYCompNo = item.wRollCNYCompNo,
+                                wRollCNYAmt = item.wRollCNYAmt,
+                                wRollCNYPercent = item.wRollCNYPercent,
+                                wAgentCntCNYCompNo = item.wAgentCntCNYCompNo,
+                                wAgentCntCNYAmt = item.wAgentCntCNYAmt,
+                                wAgentCntCNYPercent = item.wAgentCntCNYPercent,
+                                wRollTranCntCNYCompNo = item.wRollTranCntCNYCompNo,
+                                wRollTranCntCNYAmt = item.wRollTranCntCNYAmt,
+                                wRollTranCntCNYPercent = item.wRollTranCntCNYPercent,
+                                wBookingCntCompNo = item.wBookingCntCompNo,
+                                wBookingCntAmt = item.wBookingCntAmt,
+                                wBookingCntPercent = item.wBookingCntPercent
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 3.4 各館 - 業績概要
+        /// </summary>
+        /// <param name="year_month"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_GetCompPerformanceInfoOverviewRtn GetCompPerformanceInfoOverview(string year_month) {
+            SC_GetCompPerformanceInfoOverviewRtn _rtn = new SC_GetCompPerformanceInfoOverviewRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (string.IsNullOrEmpty(year_month)) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<GetCompPerformanceInfoOverviewResult> _Lst = _webApiInfo.GetCompPerformanceInfoOverview(year_month);
+                    if (_Lst != null) {
+                        _rtn.wData = new List<SC_GetCompPerformanceInfoOverviewData>();
+                        foreach (var item in _Lst) {
+                            _rtn.wData.Add(new SC_GetCompPerformanceInfoOverviewData() {
+                                wRowNum = item.wRowNum,
+                                wCompNo = item.wCompNo,
+                                wLocation = item.wLocation,
+                                wRolling = item.wRolling,
+                                wRollingLastMth = item.wRollingLastMth,
+                                wRollingPercent = item.wRollingPercent,
+                                wTargetAmt = item.wTargetAmt,
+                                wWinLoss = item.wWinLoss,
+                                wWinLossRatio = item.wWinLossRatio
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
 
         //-------------------------------------------------------------------------------------------------
         // 10.1 GetCaller Info

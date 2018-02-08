@@ -12044,4 +12044,57 @@
       <Column Name="wRollingAndCreditRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCompPerformanceInfo" Method="GetCompPerformanceInfo">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetCompPerformanceInfoResult">
+      <Column Name="wRowNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTableCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollTablePercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRoll_CCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRoll_CAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRoll_CPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wDailyInPlaceTimeCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDailyInPlaceTimeAmt" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wDailyInPlaceTimePercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAvgWorkingHourCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvgWorkingHourAmt" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAvgWorkingHourPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAgentCntCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollTranCntCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wWinLossCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollCNYCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollCNYAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollCNYPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAgentCntCNYCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntCNYAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntCNYPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollTranCntCNYCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntCNYAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntCNYPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wBookingCntCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookingCntAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookingCntPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompPerformanceInfoOverview" Method="GetCompPerformanceInfoOverview">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetCompPerformanceInfoOverviewResult">
+      <Column Name="wRowNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossRatio" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollingLastMth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wTargetAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

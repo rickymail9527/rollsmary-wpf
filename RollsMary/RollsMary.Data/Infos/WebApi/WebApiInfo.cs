@@ -8758,5 +8758,31 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(_ex.Message);
             }
         }
+		
+		 public List<GetCompPerformanceInfoResult> GetCompPerformanceInfo(string pYearMth) {
+            List<GetCompPerformanceInfoResult> _rtnLst = new List<GetCompPerformanceInfoResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.GetCompPerformanceInfo(pYearMth).ToList();
+                }
+                return _rtnLst;
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog("GetCompPerformanceInfo", ex);
+                throw new Exception(ex.Message);
+            }
+        }
+
+		public List<GetCompPerformanceInfoOverviewResult> GetCompPerformanceInfoOverview(string pYearMth) {
+            List<GetCompPerformanceInfoOverviewResult> _rtnLst = new List<GetCompPerformanceInfoOverviewResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.GetCompPerformanceInfoOverview(pYearMth).ToList();
+                }
+                return _rtnLst;
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog("GetCompPerformanceInfoOverview", ex);
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }
