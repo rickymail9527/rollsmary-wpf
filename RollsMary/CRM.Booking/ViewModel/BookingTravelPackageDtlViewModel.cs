@@ -3198,7 +3198,7 @@ namespace CRM.Booking.ViewModel {
             GetCashTransferLst_UserControlResult _rec = pRecord as GetCashTransferLst_UserControlResult;
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
-            UcCashTransferVM.BookingRid = BookingTravelPackageResultData.RowID;
+            UcCashTransferVM.BookingRid = BookingTravelPackageResultData.wBookingRid;
             await UcCashTransferVM.LoadData();
         }
 
