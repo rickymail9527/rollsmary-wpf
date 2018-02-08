@@ -1483,7 +1483,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.LoadData(false);
                 UcStrCounterAndAccountVM.IsDebitAgentEnabled = false;
                 UCDebitDateVM.wDebitDate = DateTime.Now.Date;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 IsEnableDeptArrDateTime = true;
                 ServiceLangNameText = "";
                 StatusText = GetStatusTextFromCode("P");
@@ -1516,7 +1516,7 @@ namespace CRM.Booking.ViewModel {
                 IsReceiptShow = true;
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 IsEnableTotal = IsEnableCurrency = IsEnableConfirmQty = IsEnableOrderNo = IsEnableRemark = true;
                 PaymentMethod = "DA";
                 //ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
@@ -1543,7 +1543,7 @@ namespace CRM.Booking.ViewModel {
                     IsReceiptShow = true;
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     IsEnableTotal = IsEnableCurrency = IsEnableConfirmQty = IsEnableOrderNo = IsEnableRemark = true;
                     PaymentMethod = "DA";
                     //ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
@@ -1599,7 +1599,7 @@ namespace CRM.Booking.ViewModel {
                     IsReceiptShow = true;
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     IsEnableTotal = IsEnableCurrency = IsEnableConfirmQty = IsEnableOrderNo = IsEnableRemark = true;
                     ActionBookingPrivatePlaneRt tempActionBookingPrivatePlaneResultDataCopy = (ParamIn.bData as ActionBookingPrivatePlaneRt);
                     if (tempActionBookingPrivatePlaneResultDataCopy != null) {
@@ -2596,8 +2596,8 @@ namespace CRM.Booking.ViewModel {
             _routeModel.DepartureAirport = new Option();
             _routeModel.City = new Option();
             _routeModel.PrivatePlaneRoute.wIsReturn = 'N';
-            _routeModel.DepartureDateTime = RollsMary.Share.Utils.Now;
-            _routeModel.ArrivalDateTime = RollsMary.Share.Utils.Now;
+            _routeModel.DepartureDateTime = DateTime.Now;
+            _routeModel.ArrivalDateTime = DateTime.Now;
             _privatePlaneRouteList.Add(_routeModel);
             PrivatePlaneRouteList = new ObservableCollection<PrivatePlaneRouteModel>(_privatePlaneRouteList);
         }
@@ -2970,7 +2970,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private AdditionalExpenseServiceCounter GetAdditionalExpenseServiceCounterDetails(long wBookingRefRid) {

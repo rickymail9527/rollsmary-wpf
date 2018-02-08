@@ -1909,7 +1909,7 @@ namespace CRM.Booking.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
             UcDebitDateVM.IsEnable = true;
-            UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UcDebitDateVM.wExpenseDateTime = DateTime.Now;
             UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             UcDebitDateVM.wCancelDate = DateTime.Now.Date;
 

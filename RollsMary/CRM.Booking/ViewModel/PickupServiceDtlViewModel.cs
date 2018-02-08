@@ -915,9 +915,9 @@ namespace CRM.Booking.ViewModel {
             }
             if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("PickupServiceTravelPackage")) {
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                    BookingPickUpResultData.wApplyDt = RollsMary.Share.Utils.Now;
-                    BookingPickUpResultData.wArrivalDt = RollsMary.Share.Utils.Now;
-                    BookingPickUpResultData.wDepartDt = RollsMary.Share.Utils.Now;
+                    BookingPickUpResultData.wApplyDt = DateTime.Now;
+                    BookingPickUpResultData.wArrivalDt = DateTime.Now;
+                    BookingPickUpResultData.wDepartDt = DateTime.Now;
                     EnablePickUpServiceFieldsForTravelPkg();
                     IsFieldDisable = true;
                     IsReceiptShow = true;
@@ -959,9 +959,9 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsDebitAgentEnabled = false;
 
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                    BookingPickUpResultData.wApplyDt = RollsMary.Share.Utils.Now;
-                    BookingPickUpResultData.wArrivalDt = RollsMary.Share.Utils.Now;
-                    BookingPickUpResultData.wDepartDt = RollsMary.Share.Utils.Now;
+                    BookingPickUpResultData.wApplyDt = DateTime.Now;
+                    BookingPickUpResultData.wArrivalDt = DateTime.Now;
+                    BookingPickUpResultData.wDepartDt = DateTime.Now;
                     IsFieldDisable = true;
                     IsReceiptShow = true;
                     UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
@@ -975,7 +975,7 @@ namespace CRM.Booking.ViewModel {
 
                     BookingPickUpResultData.wPaymentMethod = PaymentMethod = "DA";
                     BookingPickUpResultData.wBookingStatus = "";
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     KeepPickUpOldValues();
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
@@ -1019,7 +1019,7 @@ namespace CRM.Booking.ViewModel {
                     await LoadBookingDetailData();
                     LoadBookingDetails(BookingPickUpResultData);
                     UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
                     PickUpServicestatus = BookingPickUpResultData.wBookingStatus;
                     KeepPickUpOldValues();
@@ -2532,7 +2532,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private void KeepPickUpOldValues() {
@@ -2560,8 +2560,8 @@ namespace CRM.Booking.ViewModel {
                 Destination = null;
                 SelectedDepartAirport = null;
                 SelectedDestination = null;
-                BookingPickUpResultData.wArrivalDt = RollsMary.Share.Utils.Now;
-                BookingPickUpResultData.wDepartDt = RollsMary.Share.Utils.Now;
+                BookingPickUpResultData.wArrivalDt = DateTime.Now;
+                BookingPickUpResultData.wDepartDt = DateTime.Now;
                 FlightNo = null;
                 return;
             }
@@ -2596,8 +2596,8 @@ namespace CRM.Booking.ViewModel {
                 Destination = null;
                 SelectedDepartAirport = null;
                 SelectedDestination = null;
-                BookingPickUpResultData.wArrivalDt = RollsMary.Share.Utils.Now;
-                BookingPickUpResultData.wDepartDt = RollsMary.Share.Utils.Now;
+                BookingPickUpResultData.wArrivalDt = DateTime.Now;
+                BookingPickUpResultData.wDepartDt = DateTime.Now;
                 FlightNo = null;
             }
         }

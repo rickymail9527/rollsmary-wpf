@@ -1010,7 +1010,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
                 StatusText = GetStatusTextFromCode("P");
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = DateTime.Now;
             } else {
                 UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Visible;
                 UcStrCounterAndAccountVM.IsUpdate = false;
@@ -1023,8 +1023,8 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wCurrCode = "HKD";
                     EnableAllField();
                     StatusText = GetStatusTextFromCode("P");
-                    UcBookingDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
-                    ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
+                    UcBookingDateVM.wExpenseDateTime = DateTime.Now;
+                    ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = DateTime.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
                     if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
@@ -1077,7 +1077,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = "P";
                     VisaBookingStatus = "P";
                     StatusText = GetStatusTextFromCode("P");
-                    UcBookingDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UcBookingDateVM.wExpenseDateTime = DateTime.Now;
                     UcBookingDateVM.wDebitDate = RollsMary.Share.Utils.Now;
                     EnableAllField();
                     ParamIn.bActionType = ActionType.INSERT;
@@ -1271,14 +1271,14 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
             IsVisaDetailEnable = true;
-            wCollectDate = RollsMary.Share.Utils.Now;
+            wCollectDate = DateTime.Now;
             IsVisaCollected = true;
             HandlerBy = CreatedBy;
             IsRemarkCollEnable = true;
 
             IsCollPointEnable = true;
             ActionBookingVisaDtlResultData.pVisaCollectionResult.wIsCollected = "true";
-            ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+            ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = DateTime.Now;
             //完成狀態下點擊了退款，沒有進行保存再點取票
             if (VisaBookingStatus != "C") {
                 StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "C");
@@ -2419,7 +2419,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             PaymentMethod = "DA";
-            UcBookingDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private string GetStatusTextFromCode(string pStatusCode) {
@@ -2909,7 +2909,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingVisaDtlResultData.pBookingVisaResult.wUpdDt = RollsMary.Share.Utils.Now;
 
             if (ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt == null) {
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = DateTime.Now;
             }
 
             if (string.IsNullOrEmpty(ActionBookingVisaDtlResultData.pBookingVisaResult.wOrderNo))
@@ -3044,7 +3044,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollRemark = string.Empty;
 
                 if (ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate == null)
-                    ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+                    ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = DateTime.Now;
 
                 if (string.IsNullOrEmpty(ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint))
                     ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint = string.Empty;

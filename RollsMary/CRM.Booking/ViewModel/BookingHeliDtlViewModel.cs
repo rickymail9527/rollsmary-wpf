@@ -1137,7 +1137,7 @@ namespace CRM.Booking.ViewModel {
                                 await LoadBookingDetailsByTravelPackage(ActionBookingTravelPkgResultData);
                             }
                         }
-                        wDepartDt = ActionBookingHelicopterResultData.pBookingHeliResult.wDepartDt = RollsMary.Share.Utils.Now;
+                        wDepartDt = ActionBookingHelicopterResultData.pBookingHeliResult.wDepartDt = DateTime.Now;
                     } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                         EnableHeliFieldsForTravelPkg();
 
@@ -1192,11 +1192,11 @@ namespace CRM.Booking.ViewModel {
                         //if (ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode == null) {
                         ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode = "HKD";
                         //}
-                        wDepartDt = ActionBookingHelicopterResultData.pBookingHeliResult.wDepartDt = RollsMary.Share.Utils.Now;
+                        wDepartDt = ActionBookingHelicopterResultData.pBookingHeliResult.wDepartDt = DateTime.Now;
                         IsEnable = true;
                         UcStrCounterAndAccountVM.IsEnable = true;
                         UCDebitDateVM.IsEnable = true;
-                        UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                        UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                         OldVoucherLstData = new ObservableCollection<SeteVoucherResult>();
                     } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                         //暂时隐藏
@@ -1270,7 +1270,7 @@ namespace CRM.Booking.ViewModel {
                         IsEnable = true;
                         UcStrCounterAndAccountVM.IsEnable = true;
                         UCDebitDateVM.IsEnable = true;
-                        UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                        UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                         BookingHeliResultData = new GetBookingHeliResult();
                         BookingResultData = new GetBookingResult();
                         ActionBookingHeliRt tempActionBookingHelicopterResultDataCopy = (ParamIn.bData as ActionBookingHeliRt);
@@ -2761,7 +2761,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode = "HKD";
             ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod = PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private string GetStatus(string pStatusCode) {

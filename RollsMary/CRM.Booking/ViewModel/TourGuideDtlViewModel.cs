@@ -940,8 +940,8 @@ namespace CRM.Booking.ViewModel {
                             await LoadBookingDetailsByTravelPackage(ActionBookingTravelPkgResultData);
                         }
                         BookingTourResultData.wBookingStatus = "P";
-                        BookingTourResultData.wStartDt = RollsMary.Share.Utils.Now;
-                        BookingTourResultData.wEndtDt = RollsMary.Share.Utils.Now.AddDays(1);
+                        BookingTourResultData.wStartDt = DateTime.Now;
+                        BookingTourResultData.wEndtDt = DateTime.Now.AddDays(1);
                         KeepOldValues();
                     }
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -975,8 +975,8 @@ namespace CRM.Booking.ViewModel {
                         }
 
                         _taskList.Add(Task.Factory.StartNew(() => LoadPassengerInfo()));
-                        BookingTourResultData.wStartDt = RollsMary.Share.Utils.Now;
-                        BookingTourResultData.wEndtDt = RollsMary.Share.Utils.Now;
+                        BookingTourResultData.wStartDt = DateTime.Now;
+                        BookingTourResultData.wEndtDt = DateTime.Now;
 
                         //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
                         if (BookingResultData?.wDepositAmt == 0 && GetBookingTourDetailsByPackageIdResultData?.wBookingStatus == "P") {
@@ -1000,12 +1000,12 @@ namespace CRM.Booking.ViewModel {
                 //}
                 BookingTourResultData.wBookingStatus = "P";
                 PaymentMethod = "DA";
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 KeepOldValues();
                 UcStrCounterAndAccountVM.SetOldObject();
                 ActionBookingTravelPkgResultData = (ParamIn.bData as ActionBookingTravelPackageRt);
-                BookingTourResultData.wStartDt = RollsMary.Share.Utils.Now;
-                BookingTourResultData.wEndtDt = RollsMary.Share.Utils.Now;
+                BookingTourResultData.wStartDt = DateTime.Now;
+                BookingTourResultData.wEndtDt = DateTime.Now;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
                 if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
@@ -1073,7 +1073,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UCDebitDateVM.IsEnable = true;
                 UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
                 KeepOldValues();
                 UcStrCounterAndAccountVM.SetOldObject();
@@ -2406,7 +2406,7 @@ namespace CRM.Booking.ViewModel {
 
             BookingTourResultData.wCurrCode = "HKD";
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private void KeepOldBookingObj() {

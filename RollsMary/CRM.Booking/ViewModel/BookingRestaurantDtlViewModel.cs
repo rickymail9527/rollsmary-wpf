@@ -653,7 +653,7 @@ namespace CRM.Booking.ViewModel {
                             UcTravelPackageVM.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
                             ActionBookingRestaurantResultData.pBookingResult.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
                             await LoadBookingDetailsByTravelPackage(ActionBookingTravelPkgResultData);
-                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = RollsMary.Share.Utils.Now;
+                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
                         }
                     }
                     StatusText = GetStatusTextFromCode("P");
@@ -669,7 +669,7 @@ namespace CRM.Booking.ViewModel {
                     IsBookingRestDetails = true;
                     IsNotCancelled = true;
                     StatusText = GetStatusTextFromCode("P");
-                    ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = RollsMary.Share.Utils.Now;
+                    ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
                 } else {
                     //UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Collapsed, true, false);
                     UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;

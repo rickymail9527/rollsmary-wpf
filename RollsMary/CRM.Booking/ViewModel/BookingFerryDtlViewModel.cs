@@ -893,7 +893,7 @@ namespace CRM.Booking.ViewModel {
                         ActionBookingTravelPkgResultData = (ParamIn.bData as ActionBookingTravelPackageRt);
                         UcStrCounterAndAccountVM.IsEnable = true;
                         UCDebitDateVM.IsEnable = true;
-                        UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                        UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                         if (ActionBookingTravelPkgResultData != null) {
                             UcTravelPackageVM.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
                             BookingResultData.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
@@ -906,7 +906,7 @@ namespace CRM.Booking.ViewModel {
                         RefNo = string.Empty;
                         Cost = 0;
                         Quantity = 1;
-                        UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                        UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                         BookingFerryResultData = new GetBookingFerryResult() {
                             wQuantity = 1,
                             wCost = 0,
@@ -920,7 +920,7 @@ namespace CRM.Booking.ViewModel {
                             wReceiptNo = "",
                             wBookingStatus = "P",
                             wCurrCode = LoginInfo.wCurrCode,
-                            wDepartDt = RollsMary.Share.Utils.Now
+                            wDepartDt = DateTime.Now
                         };
                         KeepOldValues();
                     }
@@ -982,7 +982,7 @@ namespace CRM.Booking.ViewModel {
                     TicketType = "";
                     RefNo = "";
                     Cost = 0;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     BookingFerryResultData = new GetBookingFerryResult() {
                         wQuantity = 1,
                         wCost = 0,
@@ -996,7 +996,7 @@ namespace CRM.Booking.ViewModel {
                         wReceiptNo = "",
                         wBookingStatus = "P",
                         wCurrCode = LoginInfo.wCurrCode,
-                        wDepartDt = RollsMary.Share.Utils.Now
+                        wDepartDt = DateTime.Now
                     };
 
                     KeepOldValues();
@@ -1079,7 +1079,7 @@ namespace CRM.Booking.ViewModel {
                     }
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
 
                     RouteRID = BookingFerryResultData.wRouteRid;
                     if (RouteRID > 0 && RouteLst != null && RouteLst.Count > 0) {
@@ -1259,7 +1259,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wTicketCollectionPoint)));
             } else {
                 TicketCollectionResultData.wIsCollected = "true";
-                TicketCollectionResultData.wCollDate = RollsMary.Share.Utils.Now;
+                TicketCollectionResultData.wCollDate = DateTime.Now;
                 TicketCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
                 UCDebitDateVM.IsOtherReasonVisible = false;
                 UCDebitDateVM.IsCancelDebitVisible = false;
@@ -2937,7 +2937,7 @@ namespace CRM.Booking.ViewModel {
                 wTicketType = TicketType,
                 wPaymentMethod = PaymentMethod,
                 wRouteRid = RouteRID,
-                wDepartDt = RollsMary.Share.Utils.Now,
+                wDepartDt = DateTime.Now,
                 wCurrCode = BookingFerryResultData.wCurrCode,
                 wExpAmt = BookingFerryResultData.wExpAmt,
                 wQuantity = Quantity.HasValue ? Quantity.Value : 0,
@@ -3077,7 +3077,7 @@ namespace CRM.Booking.ViewModel {
 
             BookingFerryResultData.wCurrCode = "HKD";
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private void GetTicketCollectionCopy(ActionBookingFerryRt actionBooking) {

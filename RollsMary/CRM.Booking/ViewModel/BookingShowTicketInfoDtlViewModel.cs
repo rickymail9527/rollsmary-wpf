@@ -1228,8 +1228,8 @@ namespace CRM.Booking.ViewModel {
                             BindDefaultData();
                         }
                     }
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = RollsMary.Share.Utils.Now;
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = RollsMary.Share.Utils.Now;
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = DateTime.Now;
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = DateTime.Now;
                     KeepOldValues();
                     KeepOldBookingObj();
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
@@ -1258,10 +1258,10 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wUseBlackCard = 'N';
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wTotalQuantity = 0;
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo = string.Empty;
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = RollsMary.Share.Utils.Now;
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = RollsMary.Share.Utils.Now;
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = DateTime.Now;
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = DateTime.Now;
 
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     BookingShowTicketResultData = new GetBookingShowTicketResult();
                     KeepOldBookingObj();
                     KeepOldValues();
@@ -1306,7 +1306,7 @@ namespace CRM.Booking.ViewModel {
                     Status = "P";
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "P";
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wStatus = 'A';
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     BookingShowTicketResultData = new GetBookingShowTicketResult();
                     BookingResultData = new GetBookingResult();
                     ActionBookingShowTicketRt tempActionBookingShowTicketResultDataCopy = (ParamIn.bData as ActionBookingShowTicketRt);
@@ -1583,7 +1583,7 @@ namespace CRM.Booking.ViewModel {
                 StatusName = StatusLst.Find(x => x.Key == Status).Title;
                 IsTicketCollection = true;
                 ActionBookingShowTicketResultData.pTicketCollectionResult.wIsCollected = "true";
-                ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+                ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate = DateTime.Now;
                 //HandleBy = LoginInfo.wUserId;
                 UCDebitDateVM.IsOtherReasonVisible = false;
                 UCDebitDateVM.IsCancelDebitVisible = false;
@@ -2341,7 +2341,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = DateTime.MinValue;
 
             StatusName = StatusLst.Find(x => x.Key == ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus.ToString()).Title;
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
             BookingShowTicketResultData = new GetBookingShowTicketResult();
         }
 
@@ -3636,7 +3636,7 @@ namespace CRM.Booking.ViewModel {
                         return false;
                     }
                     ActionBookingShowTicketResultData.pTicketCollectionResult.wIsCollected = "true";
-                    ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+                    ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate = DateTime.Now;
                 }
                 if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wHaveTicket == 'Y' && (ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime == null || ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime == DateTime.MinValue)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.wGetTicketTime)));

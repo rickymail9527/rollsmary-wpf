@@ -755,7 +755,7 @@ namespace CRM.Booking.ViewModel {
                         }
                         __oldLeadingResult.wPaymentMethod = PaymentMethod;
                     }
-                    BookingLeadingResultData.wStartDt = RollsMary.Share.Utils.Now;
+                    BookingLeadingResultData.wStartDt = DateTime.Now;
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                 }
             } else {
@@ -768,12 +768,12 @@ namespace CRM.Booking.ViewModel {
                     BookingLeadingResultData.wCurrCode = "HKD";
                     //}
                     PaymentMethod = "DA";
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     __oldLeadingResult.wPaymentMethod = PaymentMethod;
                     __oldLeadingResult.wRegion = "MNL";
                     __oldLeadingResult.wCurrCode = BookingLeadingResultData.wCurrCode;
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
-                    BookingLeadingResultData.wStartDt = RollsMary.Share.Utils.Now;
+                    BookingLeadingResultData.wStartDt = DateTime.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
                         IsShowCopy = Visibility.Visible;
@@ -852,7 +852,7 @@ namespace CRM.Booking.ViewModel {
                     await LoadBookingDetailData();
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                     UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
 
                     ParamIn.bActionType = ActionType.INSERT;
@@ -1853,7 +1853,7 @@ namespace CRM.Booking.ViewModel {
 
             BookingLeadingResultData.wCurrCode = "HKD";
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private AdditionalExpenseServiceCounter GetAdditionalExpenseServiceCounterDetails(long wBookingRefRid) {

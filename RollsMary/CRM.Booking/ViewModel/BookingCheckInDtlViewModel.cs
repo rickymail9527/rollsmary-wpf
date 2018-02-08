@@ -1228,7 +1228,7 @@ namespace CRM.Booking.ViewModel {
                     PaymentMethod = "DA";
                 }
                 UCDebitDateVM.wDebitDate = DateTime.Now.Date;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 // Set the Currency of the Logged In User's service counter's currency code.
                 //ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
                 //if (ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCurrCode == null) {
@@ -1245,9 +1245,9 @@ namespace CRM.Booking.ViewModel {
                 IsExpAmtEnable = true;
                 IsRemarkEnable = true;
                 IsTicketCollectionEnabled = true;
-                CheckInServiceResult.wDepartDt = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalTimeToG15nG16 = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalDt = RollsMary.Share.Utils.Now;
+                CheckInServiceResult.wDepartDt = DateTime.Now; ;
+                CheckInServiceResult.wArrivalTimeToG15nG16 = DateTime.Now;
+                CheckInServiceResult.wArrivalDt = DateTime.Now;
                 TotalAmount = 1000;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 // To get Check-In Service list data.
@@ -1318,7 +1318,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UCDebitDateVM.IsEnable = true;
                 PaymentMethod = "DA";
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 CheckInServiceResult = new GetCheckInServiceResult();
                 IsCurrencyEnable = true;
                 IsEnable = true;
@@ -1532,7 +1532,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             IsTicketCollectionEnabled = true;
             IsTicketCollectedEnable = true;
-            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = DateTime.Now;
             TicketCollectionResultData.wIsCollected = "true";
             ValidateTicketCollectionObject();
             //if (ActionCheckInServiceDtlResultData != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult != null) {
@@ -2898,8 +2898,8 @@ namespace CRM.Booking.ViewModel {
                 Destination = null;
                 SelectedDepartAirport = null;
                 SelectedDestination = null;
-                CheckInServiceResult.wDepartDt = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalDt = RollsMary.Share.Utils.Now;
+                CheckInServiceResult.wDepartDt = DateTime.Now;
+                CheckInServiceResult.wArrivalDt = DateTime.Now;
                 FlightNo = null;
                 return;
             }
@@ -2945,8 +2945,8 @@ namespace CRM.Booking.ViewModel {
                 Destination = null;
                 SelectedDepartAirport = null;
                 SelectedDestination = null;
-                CheckInServiceResult.wDepartDt = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalDt = RollsMary.Share.Utils.Now;
+                CheckInServiceResult.wDepartDt = DateTime.Now; ;
+                CheckInServiceResult.wArrivalDt = DateTime.Now;
                 FlightNo = null;
             }
         }

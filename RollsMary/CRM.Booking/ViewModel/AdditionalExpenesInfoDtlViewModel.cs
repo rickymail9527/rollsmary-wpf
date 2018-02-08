@@ -351,7 +351,7 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.ReceiptNo = GetAdditionalExpensesResultData.wReceiptNo;
                     UcAdditionalExpensesDtlVM.BookingRefNo = Lang.wBookingRefNo;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate = DateTime.Now.Date;
-                    UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.UcUpdatedbyVM.IsShow = false;
 
                     ParamIn.bActionType = ActionType.INSERT;
@@ -1120,7 +1120,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SetDefaultData() {
             UcAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
-            UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
             UcAdditionalExpensesDtlVM.ExpenseStatusId = "P";
             if (string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.PaymentMethod))
                 UcAdditionalExpensesDtlVM.OldPaymentMethod = UcAdditionalExpensesDtlVM.PaymentMethod = "DA";
@@ -2411,7 +2411,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wCurrcode = "HKD";
             UcAdditionalExpensesDtlVM.OldPaymentMethod = UcAdditionalExpensesDtlVM.PaymentMethod = "DA";
-            UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private async Task LoadBookingDetailsByTravelPackage(GetAddExpDetailsByPackageIdResult objTravelPackage) {
