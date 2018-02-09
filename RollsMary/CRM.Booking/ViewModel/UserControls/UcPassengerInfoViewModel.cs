@@ -700,6 +700,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             // 異步方法
             LoadCasinoList(passengerInfo.GetPassengerDetailsResult.wPersonRid);
+            UCDebitDateVM.Status = BookingClientStatus;
 
             switch (BookingType) {
                 case BookingType.AIRTICKET:
@@ -844,7 +845,6 @@ namespace CRM.Booking.ViewModel.UserControls {
                     break;
             }
 
-            UCDebitDateVM.Status = BookingClientStatus;
             if (PersonTravelDocListResult?.Count > 0)
                 IsAllTravelDocSelected = PersonTravelDocListResult.All(item => item.IsSelected == "Y") ? "Y" : "N";
             LockUnLockFields();
