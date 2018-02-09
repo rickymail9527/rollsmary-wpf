@@ -502,7 +502,7 @@ namespace RollsMary.Marketing.Helpers {
                                 wPercent = _totalValue > 0 ? item.wGroupPercent : 14,
                                 wPointName = wrapstring(item.wGroupName),
                                 wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
-                                    "%",item.wGroupAgentCnt,
+                                    "%", item.wGroupAgentCnt,
                                     Lang.wGroupAgentCnt),
                                 wGroupTypeCode = pGroupType + item.wGroupCode,
                                 wGroupAgentList = item.wGroupAgentList ?? string.Empty
@@ -713,6 +713,16 @@ namespace RollsMary.Marketing.Helpers {
                             //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
+                    case MDChartGroupType.TeamMemberCompare:
+                        _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
+                            wBarValue = Convert.ToInt32(s.wGroupAmtHKD),
+                            wBarDesc = s.wGroupAmtHKD.ToString(),
+                            wArgumentDesc = string.Format("{0}", s.wGroupName),
+                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
+                        }));
+                        break;
+
                     case MDChartGroupType.MemberSpread:
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = s.wGroupAgentCnt ?? 0,

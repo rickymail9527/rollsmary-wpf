@@ -22,6 +22,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public event EventHandler OnRowSelecting;
         public event EventHandler OnCompareButtonClick;
 
+
         public override void Cleanup() {
             base.Cleanup();
 
@@ -136,15 +137,15 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         private Visibility __VisSearchButton = Visibility.Collapsed;
         public Visibility VisSearchButton { get { return __VisSearchButton; } set { Set(() => VisSearchButton, ref __VisSearchButton, value); } }
 
-        //private ICommand _Compare_Command;
-        //public ICommand Compare_Command {
-        //    get {
-        //        if (_Compare_Command == null) {
-        //            _Compare_Command = new RelayCommand<object>((param) => OnCompare_Command(param, null));
-        //        }
-        //        return _Compare_Command;
-        //    }
-        //}
+        private ICommand _Compare_Command;
+        public ICommand Compare_Command {
+            get {
+                if (_Compare_Command == null) {
+                    _Compare_Command = new RelayCommand<object>((param) => OnShowCompareCommand(param));
+                }
+                return _Compare_Command;
+            }
+        }
 
         private ICommand _CheckedCommand;
         public ICommand CheckedCommand {
@@ -370,8 +371,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        void OnShowCompareCommand() {
-
+        void OnShowCompareCommand(object obj) {
+            OnCompareButtonClick?.Invoke("TeamMemberCompare", null);
         }
 
         //private void OnCompare_Command(object sender, EventArgs e) {
@@ -396,23 +397,23 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             var _list = (GetMDTeamMemberList_MDD_V2Result)obj;
             _list.wIsChecked = !_list.wIsChecked;
 
+            // OnCompareButtonClick?.Invoke("TeamMemberCompare", null);
+            //List<string> _UsrLst = new List<string>();
 
-            List<string> _UsrLst = new List<string>();
+            //if (DataSet_TeamMemberLst_FULL != null && DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true).Any()) {
 
-            if (DataSet_TeamMemberLst_FULL != null && DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true).Any()) {
+            //    foreach (var item in DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true)) {
+            //        _UsrLst.Add(item.wUsrRiD.ToString());
+            //    }
 
-                foreach (var item in DataSet_TeamMemberLst_FULL.Where(x => x.wIsChecked == true)) {
-                    _UsrLst.Add(item.wUsrRiD.ToString());
-                }
+            //    OnCompareButtonClick?.Invoke(_UsrLst, null);
+            //} else {
 
-                OnCompareButtonClick?.Invoke(_UsrLst, null);
-            } else {
-
-                foreach (var item in DataSet_TeamMemberLst_FULL) {
-                    _UsrLst.Add(item.wUsrRiD.ToString());
-                }
-                OnCompareButtonClick?.Invoke(_UsrLst, null);
-            }
+            //    foreach (var item in DataSet_TeamMemberLst_FULL) {
+            //        _UsrLst.Add(item.wUsrRiD.ToString());
+            //    }
+            //    OnCompareButtonClick?.Invoke(_UsrLst, null);
+            //}
 
         }
     }

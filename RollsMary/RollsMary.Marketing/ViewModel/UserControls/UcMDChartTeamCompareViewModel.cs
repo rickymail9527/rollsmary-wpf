@@ -51,8 +51,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
 
-        private List<BarChartVM> _BarChartLst;
-        public List<BarChartVM> BarChartLst {
+        private List<BarChartModel> _BarChartLst;
+        public List<BarChartModel> BarChartLst {
             get {
 
                 return _BarChartLst;
@@ -93,7 +93,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             try {
                 IsBusy = true;
-                this.BarChartLst = new List<BarChartVM>();
+                this.BarChartLst = new List<BarChartModel>();
 
                 if (this.TeamCompareDataLst == null || this.TeamCompareDataLst.Count == 0) {
                     GetMD_AgentDataAnalysis_V2_TeamCompareRp _u = await __repository.GetMD_AgentDataAnalysis_V2_TeamCompareAsync(new GetMD_AgentDataAnalysis_V2Rt {
@@ -136,16 +136,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void LoadBarCharList(List<GetMD_AgentDataAnalysis_V2_TeamCompareResult> pList) {
             #region Properities
-            List<BarChartVM> _RtnLst = new List<BarChartVM>();
-            BarChartVM OperateRollingChart = new BarChartVM();
-            BarChartVM CNYRollingChart = new BarChartVM();
-            BarChartVM OverSeaRollingChart = new BarChartVM();
-            BarChartVM ForeignRollingChart = new BarChartVM();
-            BarChartVM CompRollingChart = new BarChartVM();
-            BarChartVM RtnRatioChart = new BarChartVM();
-            BarChartVM IOURtnRatioChart = new BarChartVM();
-            BarChartVM RollingMultiChart = new BarChartVM();
-            BarChartVM BookingRatioChart = new BarChartVM();
+            List<BarChartModel> _RtnLst = new List<BarChartModel>();
+            BarChartModel OperateRollingChart = new BarChartModel();
+            BarChartModel CNYRollingChart = new BarChartModel();
+            BarChartModel OverSeaRollingChart = new BarChartModel();
+            BarChartModel ForeignRollingChart = new BarChartModel();
+            BarChartModel CompRollingChart = new BarChartModel();
+            BarChartModel RtnRatioChart = new BarChartModel();
+            BarChartModel IOURtnRatioChart = new BarChartModel();
+            BarChartModel RollingMultiChart = new BarChartModel();
+            BarChartModel BookingRatioChart = new BarChartModel();
 
 
 
@@ -388,7 +388,5 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
 
     }
-    public class BarChartVM {
-        public UcChartXYStackedBarV2ViewModel ChartVM { get; set; }
-    }
+
 }
