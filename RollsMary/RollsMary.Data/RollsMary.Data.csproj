@@ -1451,9 +1451,12 @@
     <Compile Include="ReportTemplate\ActiveReport\RptRollingPrintCard.designer.cs">
       <DependentUpon>RptRollingPrintCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstByGrpRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingIncomeRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscRt.cs" />
     <Compile Include="RequestModels\Accounting\GetCOAOptionsRt.cs" />
     <Compile Include="RequestModels\Accounting\GetCompExpShareListRt.cs" />
@@ -1469,6 +1472,7 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlListRt.cs" />
     <Compile Include="RequestModels\Accounting\GetVouListRt.cs" />
     <Compile Include="RequestModels\Accounting\GlVouCUDRt.cs" />
+    <Compile Include="RequestModels\Accounting\SetAccountingIncomeRt.cs" />
     <Compile Include="RequestModels\Accounting\SetAccountingMiscRt.cs" />
     <Compile Include="RequestModels\Accounting\SetCompExpShareRt.cs" />
     <Compile Include="RequestModels\Accounting\SetFxRateRt.cs" />

@@ -544,5 +544,87 @@ namespace RollsMary.Accounting.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetAccountingIncomeItemRp> GetAccountingIncomeItemAsync(GetAccountingIncomeItemRt pRt) {
+            GetAccountingIncomeItemRp _rtn = new GetAccountingIncomeItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeItemAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetAccountingIncomeItemRp GetAccountingIncomeItem(GetAccountingIncomeItemRt pRt) {
+            GetAccountingIncomeItemRp _rtn = new GetAccountingIncomeItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncomeItem(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAccountingIncomeLstRp> GetAccountingIncomeLstAsync(GetAccountingIncomeLstRt pRt) {
+            GetAccountingIncomeLstRp _rtn = new GetAccountingIncomeLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt) {
+            GetAccountingIncomeLstRp _rtn = new GetAccountingIncomeLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncomeLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt) {
+            GetAccountingIncomeRp _rtn = new GetAccountingIncomeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncome(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingIncomeRp> GetAccountingIncomeAsync(GetAccountingIncomeRt pRt) {
+            GetAccountingIncomeRp _rtn = new GetAccountingIncomeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetAccountingIncomeRp SetAccountingIncome(SetAccountingIncomeRt SetAccountingIncomeRt) {
+            SetAccountingIncomeRp _rtn = new SetAccountingIncomeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAccountingIncome(SetAccountingIncomeRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

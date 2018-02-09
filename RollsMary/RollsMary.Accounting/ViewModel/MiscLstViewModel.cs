@@ -180,7 +180,7 @@ namespace RollsMary.Accounting.ViewModel {
                     _spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadLocation();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pUcList_ItemListName = Lang.wLocation, pVisibility = true, pSeq = 1, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = LocationLst.ToList(), pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single, pUcList_ShowType = UcListShowType.ComboBox });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pUcList_ItemListName = Lang.txtLocation, pVisibility = true, pSeq = 1, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = LocationLst.ToList(), pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pDateIsShowYearMth = true, pDateIsShowDate = false, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                 }
@@ -335,7 +335,7 @@ namespace RollsMary.Accounting.ViewModel {
                         MiscLst = new ObservableCollection<GetAccountingMiscLstResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.wLocation);
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
                         if (MiscLst != null) {
                             MiscLst.Clear();
                         }

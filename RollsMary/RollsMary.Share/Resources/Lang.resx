@@ -26050,4 +26050,7 @@
   <data name="typeINCOMELST_Core" xml:space="preserve">
     <value>薪金調整表管理</value>
   </data>
+  <data name="txtTeaTimeInfo" xml:space="preserve">
+    <value>茶資</value>
+  </data>
 </root>

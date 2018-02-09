@@ -650,5 +650,74 @@ namespace RollsMary.Data.Infos.Accounting {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetAccountingIncomeItemResult> GetAccountingIncomeItem(GetAccountingIncomeItemRt pRt, ref string pMsg) {
+            List<GetAccountingIncomeItemResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingIncomeItem(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetAccountingIncomeLstResult> GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt, ref string pMsg) {
+            List<GetAccountingIncomeLstResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingIncomeLst(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAccountingIncomeResult> GetAccountingIncome(GetAccountingIncomeRt pRt, ref string pMsg) {
+            List<GetAccountingIncomeResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingIncome(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SetAccountingIncomeResult> SetAccountingIncome(SetAccountingIncomeRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetAccountingIncomeResult> _rtnLst = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetAccountingIncome(pXML, pRt.bMainCompNo, 'N', pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAccountingIncome", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

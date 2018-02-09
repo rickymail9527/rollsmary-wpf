@@ -23,7 +23,7 @@
             <AdornerDecorator>
                 <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                           b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"                          
-                          SelectionMode="Single" ItemsSource="{Binding MiscLst,Mode=TwoWay}"
+                          SelectionMode="Single" ItemsSource="{Binding IncomeLst,Mode=TwoWay}"
                           VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
                     <b:ListViewEx.View>
                         <GridView>

@@ -89,7 +89,9 @@
     <Compile Include="Model\Extend\GetSysPeriodListResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlListResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlResult.cs" />
+    <Compile Include="Model\IncomeColumnItemModel.cs" />
     <Compile Include="Model\MiscColumnItemModel.cs" />
+    <Compile Include="Model\IncomeRowItemModel.cs" />
     <Compile Include="Model\MiscRowItemModel.cs" />
     <Compile Include="Model\GrpValuesModel.cs" />
     <Compile Include="Model\IDataService.cs" />
@@ -352,6 +354,15 @@
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -437,6 +448,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingIncomeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingMiscRp.datasource">
