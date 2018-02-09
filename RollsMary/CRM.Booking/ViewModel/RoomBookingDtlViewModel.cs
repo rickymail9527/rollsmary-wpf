@@ -1627,7 +1627,7 @@ namespace CRM.Booking.ViewModel {
                 _taskSheet.wTaskType = "002";
                 _taskSheet.wSubTaskType = "002999";
                 _taskSheet.wRemark = string.Format(Lang.txtCollectKeyRemarkTemplate.Replace("\\r\\n", Environment.NewLine),
-                    RollsMary.Share.Utils.Now.ToString(ConstantString.STR_DATETIME),
+                    DateTime.Now.ToString(ConstantString.STR_DATETIME),
                     RoomBookingDetailsResultData.wGetKeyMethod == "1" ? Lang.txtServiceCollectKeyRemark : RoomBookingDetailsResultData.wGetKeyMethod == "2" ? Lang.txtHotelCollectKeyRemark : Lang.txtServiceCollectKeyRemark,
                     RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
                     LoginInfo.wCName, LoginInfo.wUserId);
@@ -1713,7 +1713,7 @@ namespace CRM.Booking.ViewModel {
                 _taskSheet.wTaskType = "002";
                 _taskSheet.wSubTaskType = "002998";
                 _taskSheet.wRemark = string.Format(Lang.txtCollectKeyRemarkTemplate.Replace("\\r\\n", Environment.NewLine),
-                    RollsMary.Share.Utils.Now.ToString(ConstantString.STR_DATETIME),
+                    DateTime.Now.ToString(ConstantString.STR_DATETIME),
                    Lang.txtClientCollectKeyRemark,
                    RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
                    LoginInfo.wCName, LoginInfo.wUserId);
