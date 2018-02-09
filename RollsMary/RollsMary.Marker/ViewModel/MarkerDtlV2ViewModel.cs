@@ -1724,7 +1724,7 @@ namespace RollsMary.Marker.ViewModel {
                             wBetLocation = wBetLocation,
                             wFxRateHKD = UcAmountVM.wFxRate,
                             wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
-                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : UcAmountVM.wFxRate
+                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1
 
                         },
 
