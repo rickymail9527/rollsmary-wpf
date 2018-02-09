@@ -13421,7 +13421,16 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wCommRate_CField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCommRate_CIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCommRate_IField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wCommRate_MIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCommRate_SField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wCompNoField;
@@ -13433,10 +13442,34 @@ namespace RollsMary.Settlement.SettlementService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDrinkRate_CField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDrinkRate_CIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDrinkRate_IField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDrinkRate_MIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDrinkRate_SField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHaveMthInstantField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHavePointField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
@@ -13555,6 +13588,32 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCommRate_CI {
+            get {
+                return this.wCommRate_CIField;
+            }
+            set {
+                if ((this.wCommRate_CIField.Equals(value) != true)) {
+                    this.wCommRate_CIField = value;
+                    this.RaisePropertyChanged("wCommRate_CI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCommRate_I {
+            get {
+                return this.wCommRate_IField;
+            }
+            set {
+                if ((this.wCommRate_IField.Equals(value) != true)) {
+                    this.wCommRate_IField = value;
+                    this.RaisePropertyChanged("wCommRate_I");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wCommRate_MI {
             get {
                 return this.wCommRate_MIField;
@@ -13563,6 +13622,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wCommRate_MIField.Equals(value) != true)) {
                     this.wCommRate_MIField = value;
                     this.RaisePropertyChanged("wCommRate_MI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCommRate_S {
+            get {
+                return this.wCommRate_SField;
+            }
+            set {
+                if ((this.wCommRate_SField.Equals(value) != true)) {
+                    this.wCommRate_SField = value;
+                    this.RaisePropertyChanged("wCommRate_S");
                 }
             }
         }
@@ -13607,6 +13679,97 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDrinkRate_C {
+            get {
+                return this.wDrinkRate_CField;
+            }
+            set {
+                if ((this.wDrinkRate_CField.Equals(value) != true)) {
+                    this.wDrinkRate_CField = value;
+                    this.RaisePropertyChanged("wDrinkRate_C");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDrinkRate_CI {
+            get {
+                return this.wDrinkRate_CIField;
+            }
+            set {
+                if ((this.wDrinkRate_CIField.Equals(value) != true)) {
+                    this.wDrinkRate_CIField = value;
+                    this.RaisePropertyChanged("wDrinkRate_CI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDrinkRate_I {
+            get {
+                return this.wDrinkRate_IField;
+            }
+            set {
+                if ((this.wDrinkRate_IField.Equals(value) != true)) {
+                    this.wDrinkRate_IField = value;
+                    this.RaisePropertyChanged("wDrinkRate_I");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDrinkRate_MI {
+            get {
+                return this.wDrinkRate_MIField;
+            }
+            set {
+                if ((this.wDrinkRate_MIField.Equals(value) != true)) {
+                    this.wDrinkRate_MIField = value;
+                    this.RaisePropertyChanged("wDrinkRate_MI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDrinkRate_S {
+            get {
+                return this.wDrinkRate_SField;
+            }
+            set {
+                if ((this.wDrinkRate_SField.Equals(value) != true)) {
+                    this.wDrinkRate_SField = value;
+                    this.RaisePropertyChanged("wDrinkRate_S");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHaveMthInstant {
+            get {
+                return this.wHaveMthInstantField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHaveMthInstantField, value) != true)) {
+                    this.wHaveMthInstantField = value;
+                    this.RaisePropertyChanged("wHaveMthInstant");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHavePoint {
+            get {
+                return this.wHavePointField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHavePointField, value) != true)) {
+                    this.wHavePointField = value;
+                    this.RaisePropertyChanged("wHavePoint");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLineGrp {
             get {
                 return this.wLineGrpField;
@@ -13628,6 +13791,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
                     this.wPlayTypeField = value;
                     this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleType {
+            get {
+                return this.wSettleTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleTypeField, value) != true)) {
+                    this.wSettleTypeField = value;
+                    this.RaisePropertyChanged("wSettleType");
                 }
             }
         }
@@ -23923,6 +24099,12 @@ namespace RollsMary.Settlement.SettlementService {
         private string pIncludeDownLineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSettleTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTypeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -23952,6 +24134,26 @@ namespace RollsMary.Settlement.SettlementService {
             }
             set {
                 this.pIncludeDownLineField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocation {
+            get {
+                return this.pLocationField;
+            }
+            set {
+                this.pLocationField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSettleType {
+            get {
+                return this.pSettleTypeField;
+            }
+            set {
+                this.pSettleTypeField = value;
             }
         }
         

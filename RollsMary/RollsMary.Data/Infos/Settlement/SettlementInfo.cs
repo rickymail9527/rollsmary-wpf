@@ -2434,7 +2434,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSettleInstantCommSetLst(pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pIncludeDownLine, pRt.pType).ToList();
+                    _rtnList = _dc.GetSettleInstantCommSetLst(pRt.pLocation, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pIncludeDownLine, pRt.pType, pRt.pSettleType).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

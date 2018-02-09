@@ -35,6 +35,11 @@
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                               VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
                               SelectedItem="{Binding SelectedSettleInstantCard}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}"  />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
                 <ListView.Resources>
                     <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                         <Style.Triggers>

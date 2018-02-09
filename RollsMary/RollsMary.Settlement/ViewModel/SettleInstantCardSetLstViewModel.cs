@@ -93,6 +93,18 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        private ICommand _selectionChangedCommand;
+        public ICommand SelectionChangedCommand {
+            get {
+                try {
+                    return _selectionChangedCommand ?? new RelayCommand(() => OnSelectionChangedCommand());
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                }
+                return null;
+            }
+        }
+
         private ICommand __DelCommand;
 
         public ICommand DelCommand {

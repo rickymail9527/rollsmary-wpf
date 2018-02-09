@@ -3,6 +3,8 @@
 namespace RollsMary.Data.RequestModels.Settlement {
     public class GetSettleInstantCommSetLstRt : BaseListRt {
 
+        [DataMember]
+        public string pLocation { get; set; }
 
         [DataMember]
         public string pCageCodeIn { get; set; }
@@ -15,5 +17,8 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public string pType { get; set; }
+
+        [DataMember]
+        public string pSettleType { get; set; }
     }
 }
