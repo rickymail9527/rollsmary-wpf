@@ -1,0 +1,357 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{739178E9-044A-4F50-93A1-182B81FA5636}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Expense</RootNamespace>
+    <AssemblyName>RollsMary.Expense</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=4.0.23.35517, Culture=neutral, PublicKeyToken=48c5515dce1bf64d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model\BTMVisaCardModel.cs" />
+    <Compile Include="Model\AgentCardTranModel.cs" />
+    <Compile Include="Model\AgentCardModel.cs" />
+    <Compile Include="Model\Messages\EditExpTranCardMessage.cs" />
+    <Compile Include="Model\Messages\EditExpTranMessage.cs" />
+    <Compile Include="Model\Messages\ExpTranOtherMessage.cs" />
+    <Compile Include="Model\Messages\HotelRoomPrintoutPreviewMessage.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\ExpenseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IExpenseRepository.cs" />
+    <Compile Include="Service\ExpenseRepository.cs" />
+    <Compile Include="ViewModel\AgentCardCreditTranViewModel.cs" />
+    <Compile Include="ViewModel\BTMVisaCardDtlViewModel.cs" />
+    <Compile Include="ViewModel\BTMVisaCardApplyLstViewModel.cs" />
+    <Compile Include="ViewModel\BTMVisaCardLstViewModel.cs" />
+    <Compile Include="ViewModel\BTMVisaCardCreditViewModel.cs" />
+    <Compile Include="ViewModel\SetCreditViewModel.cs" />
+    <Compile Include="ViewModel\AgentCardCashTranViewModel.cs" />
+    <Compile Include="ViewModel\AgentCardDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranCardDtlViewModel.cs" />
+    <Compile Include="ViewModel\AgentCardLstViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranCardLstViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranLstViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranOtherDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranOtherLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\HotelRoomPrintoutPreviewViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentCardCreditTranView.xaml.cs">
+      <DependentUpon>AgentCardCreditTranView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BTMVisaCardApplyLstView.xaml.cs">
+      <DependentUpon>BTMVisaCardApplyLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BTMVisaCardLstView.xaml.cs">
+      <DependentUpon>BTMVisaCardLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BTMVisaCardDtlView.xaml.cs">
+      <DependentUpon>BTMVisaCardDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BTMVisaCardCreditView.xaml.cs">
+      <DependentUpon>BTMVisaCardCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SetCreditView.xaml.cs">
+      <DependentUpon>SetCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentCardCashTranView.xaml.cs">
+      <DependentUpon>AgentCardCashTranView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Ctrls\cfRoomPrintRecord.xaml.cs">
+      <DependentUpon>cfRoomPrintRecord.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentCardDtlView.xaml.cs">
+      <DependentUpon>AgentCardDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranCardDtlView.xaml.cs">
+      <DependentUpon>ExpTranCardDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentCardLstView.xaml.cs">
+      <DependentUpon>AgentCardLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranCardLstView.xaml.cs">
+      <DependentUpon>ExpTranCardLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranLstView.xaml.cs">
+      <DependentUpon>ExpTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranOtherDtlView.xaml.cs">
+      <DependentUpon>ExpTranOtherDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranOtherLstView.xaml.cs">
+      <DependentUpon>ExpTranOtherLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\HotelRoomPrintoutPreview.xaml.cs">
+      <DependentUpon>HotelRoomPrintoutPreview.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\AgentCardCreditTranView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BTMVisaCardApplyLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BTMVisaCardLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BTMVisaCardDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BTMVisaCardCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SetCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AgentCardCashTranView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Ctrls\cfRoomPrintRecord.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AgentCardDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpTranCardDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AgentCardLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpTranCardLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ExpTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ExpTranOtherDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ExpTranOtherLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\HotelRoomPrintoutPreview.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Service References\ExpenseService\ExpenseService.wsdl" />
+    <None Include="Service References\ExpenseService\ExpenseService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService61.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService62.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService63.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\ExpenseService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardApplicationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardApplication_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardCashTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardCashTran_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardCreditTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardCreditTran_ByCardCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetAgentCard_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetBFTranOutStandingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetBFTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetBFTranRtn_ByBFRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetBFTran_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetCompCageListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetExpenseManagementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetExpTranCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetExpTranCard_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetOutstandingBFExpListByAgent_ExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ExpenseService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ExpenseService\ExpenseService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ExpenseService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ExpenseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ExpenseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

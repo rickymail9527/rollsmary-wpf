@@ -1,0 +1,505 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9ACF3BAF-58DD-4F66-863F-7863983EA73C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Accounting</RootNamespace>
+    <AssemblyName>RollsMary.Accounting</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Design\DesignDataService.cs" />
+    <Compile Include="Model\CheckDebitCreditSumResultType.cs" />
+    <Compile Include="Model\DataItem.cs" />
+    <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\Extend\GetGlCoaLstResult.cs" />
+    <Compile Include="Model\Extend\GetGlVouImageListResult.cs" />
+    <Compile Include="Model\Extend\GetSysPeriodListResult.cs" />
+    <Compile Include="Model\Extend\GetVouDtlListResult.cs" />
+    <Compile Include="Model\Extend\GetVouDtlResult.cs" />
+    <Compile Include="Model\MiscColumnItemModel.cs" />
+    <Compile Include="Model\MiscRowItemModel.cs" />
+    <Compile Include="Model\GrpValuesModel.cs" />
+    <Compile Include="Model\IDataService.cs" />
+    <Compile Include="Model\LevelModel.cs" />
+    <Compile Include="Model\Messages\EditGlVouMessage.cs" />
+    <Compile Include="Model\SumValuesModel.cs" />
+    <Compile Include="Model\VouValuesModel.cs" />
+    <Compile Include="Service References\AccountingService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\AccountingRepository.cs" />
+    <Compile Include="Service\IAccountingRepository.cs" />
+    <Compile Include="ViewModel\BalanceSheetViewModel.cs" />
+    <Compile Include="ViewModel\ChartOfAccDtlViewModel.cs" />
+    <Compile Include="ViewModel\ChartOfAccViewModel.cs" />
+    <Compile Include="ViewModel\IncomeDtlViewModel.cs" />
+    <Compile Include="ViewModel\IncomeLstViewModel.cs" />
+    <Compile Include="ViewModel\MiscDtlViewModel.cs" />
+    <Compile Include="ViewModel\MiscLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\ActionVouDtlViewModel.cs" />
+    <Compile Include="ViewModel\CompExpShareDtlViewModel.cs" />
+    <Compile Include="ViewModel\CompExpShareLstViewModel.cs" />
+    <Compile Include="ViewModel\DepartmentDtlViewModel.cs" />
+    <Compile Include="ViewModel\DepartmentLstViewModel.cs" />
+    <Compile Include="ViewModel\FxRateLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\ActionVouImageViewModel.cs" />
+    <Compile Include="ViewModel\FxRateDtlViewModel.cs" />
+    <Compile Include="ViewModel\ProfitAndLossStandardViewModel.cs" />
+    <Compile Include="ViewModel\ProfitAndLossViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcChartOfAccViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="ViewModel\VouDtlViewModel.cs" />
+    <Compile Include="ViewModel\VouLstViewModel.cs" />
+    <Compile Include="ViewModel\VouDtlLstEnquiryViewModel.cs" />
+    <Compile Include="View\BalanceSheetView.xaml.cs">
+      <DependentUpon>BalanceSheetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ChartOfAccDtlView.xaml.cs">
+      <DependentUpon>ChartOfAccDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ChartOfAccView.xaml.cs">
+      <DependentUpon>ChartOfAccView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompExpShareLstView.xaml.cs">
+      <DependentUpon>CompExpShareLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DepartmentDtlView.xaml.cs">
+      <DependentUpon>DepartmentDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DepartmentLstView.xaml.cs">
+      <DependentUpon>DepartmentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IncomeDtlView.xaml.cs">
+      <DependentUpon>IncomeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IncomeLstView.xaml.cs">
+      <DependentUpon>IncomeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MiscDtlView.xaml.cs">
+      <DependentUpon>MiscDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MiscLstView.xaml.cs">
+      <DependentUpon>MiscLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FxRateLstView.xaml.cs">
+      <DependentUpon>FxRateLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\ActionVouDtlView.xaml.cs">
+      <DependentUpon>ActionVouDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\ActionVouImageView.xaml.cs">
+      <DependentUpon>ActionVouImageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompExpShareDtlView.xaml.cs">
+      <DependentUpon>CompExpShareDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FxRateDtlView.xaml.cs">
+      <DependentUpon>FxRateDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfitAndLossStandardView.xaml.cs">
+      <DependentUpon>ProfitAndLossStandardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfitAndLossView.xaml.cs">
+      <DependentUpon>ProfitAndLossView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcChartOfAccView.xaml.cs">
+      <DependentUpon>UcChartOfAccView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VouDtlView.xaml.cs">
+      <DependentUpon>VouDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VouLstView.xaml.cs">
+      <DependentUpon>VouLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VouDtlLstEnquiryView.xaml.cs">
+      <DependentUpon>VouDtlLstEnquiryView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BalanceSheetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ChartOfAccDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ChartOfAccView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompExpShareLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DepartmentDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DepartmentLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IncomeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\IncomeLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MiscDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MiscLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\FxRateLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\ActionVouDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\ActionVouImageView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CompExpShareDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\FxRateDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ProfitAndLossStandardView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfitAndLossView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcChartOfAccView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\VouDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\VouLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\VouDtlLstEnquiryView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.GenAccessTokenRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.GetExcelExportRp.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\AccountingService\AccountingService.wsdl" />
+    <None Include="Service References\AccountingService\AccountingService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstByGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCOAOptionsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpShareListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCompExpShare_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetFxMasterLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetFxRateListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetFxRate_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlCoaLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlDeptListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlDept_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlVouDtl_ByVouIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlVouImageListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetGlVou_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetLatestCurrentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetNormalFxMasterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetRoleProgDtlListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetSysPeriodListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetUniqueIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlEventCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetVouPrefixListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingMiscRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\AccountingService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\AccountingService\AccountingService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\AccountingService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\AccountingService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\AccountingService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

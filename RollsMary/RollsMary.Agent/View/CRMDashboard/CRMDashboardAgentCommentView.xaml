@@ -1,0 +1,262 @@
+﻿<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentCommentView"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:ignore="http://www.ignore.com"
+        mc:Ignorable="d ignore"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:ucr="clr-namespace:RollsMary.Base.View.UserControls.CRM;assembly=RollsMary.Base"
+        xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
+             d:DesignHeight="1500" d:DesignWidth="2000">
+
+    <base:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl1" />
+
+        <Style x:Key="BorderStyle_CreditLeftTop" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#FFFFFF" />
+            <Setter Property="BorderThickness" Value="1,1,0,0" />
+            <Setter Property="Height" Value="Auto" />
+        </Style>
+
+
+        <Style x:Key="GridStyle" TargetType="Grid">
+            <Setter Property="TextBlock.FontSize" Value="14" />
+            <Setter Property="TextBlock.Foreground" Value="#000000" />
+            <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+            <Setter Property="TextBlock.HorizontalAlignment" Value="Left" />
+        </Style>
+
+        <Style x:Key="ComplaintCntStyle" TargetType="Run">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Path=AgentCommentSituation.wComplaintCnt}" Value="0">
+                    <Setter Property="Foreground" Value="Black" />
+                </DataTrigger>
+            </Style.Triggers>
+            <Setter Property="Foreground" Value="#e05050" />
+        </Style>
+
+        <Style x:Key="AdviceCntStyle" TargetType="Run">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Path=AgentCommentSituation.wAdviceCnt}" Value="0">
+                    <Setter Property="Foreground" Value="Black" />
+                </DataTrigger>
+            </Style.Triggers>
+            <Setter Property="Foreground" Value="#e05050" />
+        </Style>
+
+    </base:BaseCore.Resources>
+
+    <DockPanel>
+        <AdornerDecorator >
+            <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}">
+                <!--概況-->
+                <StackPanel Orientation="Vertical" >
+
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                        <TextBlock Text="{x:Static lang:Lang.txtCommentSubjectStatus}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                    </Border>
+
+                    <Grid HorizontalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Column="0" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtUnhandleComplain}"/>
+                        <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentCommentSituation.wComplaintCnt}" />
+                        <TextBlock Grid.Column="2" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtUnhandleRequest}"/>
+                        <TextBlock Grid.Column="3" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentCommentSituation.wAdviceCnt}"/>
+
+
+                    </Grid>
+                </StackPanel>
+
+        
+                <!--投訴-->
+                <StackPanel>
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="{x:Static lang:Lang.txtComplain}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Cursor="Hand" Command="{Binding ShowComplaintFilterCommand}"/>
+                        </DockPanel>
+                    </Border>
+                    <StackPanel Margin="0,0,0,10">
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}" Margin="0,0,0,10" Height="Auto" Visibility="{Binding IsShowComplaintFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <base:SearchPanelV2View  DataContext="{Binding SearchComplaintPanelV2VM}" HorizontalAlignment="Center" />
+
+                                <Button x:Name="btnSearchComplaint" Margin="50,0,0,0" Padding="2" Command="{Binding SearchComplaintCommand}" MinWidth="24" VerticalAlignment="Top" Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <DockPanel>
+                            <ucChart:UcChartXYBarView DataContext="{Binding UcChartXYBarComplaintVM}" Margin="20,10"/>
+                            <StackPanel>
+                                <b:ListViewEx x:Name="lvAgentComplaint" Tag="" ItemsSource="{Binding AgentComplaintLst}"
+                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                                    <b:ListViewEx.View>
+                                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                            <GridViewColumn>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button  Command="{Binding Path=DataContext.EditComplaint, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_View}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wTranDt,StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wComplaintStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CRMComplaintStatusOptLst.Options}}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wComplainantName}" DisplayMemberBinding="{Binding wComplainantName}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wContent}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding wContent}" Style="{StaticResource TextStyle_CRMAgent_Data}" TextWrapping="Wrap" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtFollower}" DisplayMemberBinding="{Binding wFollowUpByCName}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wDeptFollowed}" DisplayMemberBinding="{Binding wFollowUpByDept,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtAssistant}" DisplayMemberBinding="{Binding wAssistant}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                                    <uc:UcPagerView DataContext="{Binding UcComplaintPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </StackPanel>
+                <!--需求-->
+                <StackPanel>
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="{x:Static lang:Lang.txtRequest}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right"  Cursor="Hand" Command="{Binding ShowRequestFilterCommand}"/>
+                        </DockPanel>
+                    </Border>
+                    <StackPanel Margin="0,0,0,10">
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}" Margin="0,0,0,10" Height="Auto" Visibility="{Binding IsShowRequestFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <base:SearchPanelV2View  DataContext="{Binding SearchRequestPanelV2VM}" HorizontalAlignment="Center" />
+
+                                <Button x:Name="btnSearchRequest" Margin="50,0,0,0" Padding="2" Command="{Binding SearchRequestCommand}" MinWidth="24" VerticalAlignment="Top" Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <DockPanel>
+                            <ucChart:UcChartXYBarView DataContext="{Binding UcChartXYBarRequestVM}"  Margin="20,10"/>
+                            <StackPanel>
+                                <b:ListViewEx x:Name="lvAgentRequest" Tag="" ItemsSource="{Binding AgentRequestLst}"
+                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                                    <b:ListViewEx.View>
+                                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                            <GridViewColumn>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button  Command="{Binding Path=DataContext.EditAdvice, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_View}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wDate ,StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wAdviceStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CRMAdviceStatusOptLst.Options}}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wComplainantName}" DisplayMemberBinding="{Binding wAgentCName}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wContent}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding wContent}" Style="{StaticResource TextStyle_CRMAgent_Data}" TextWrapping="Wrap" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtFollower}" DisplayMemberBinding="{Binding wFollowUpByCName}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.wDeptFollowed}" DisplayMemberBinding="{Binding wFollowUpByDept}" />
+                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtAssistant}" DisplayMemberBinding="{Binding wAssistant}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                                    <uc:UcPagerView DataContext="{Binding UcRequestPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </StackPanel>
+                <!--意見-->
+                <StackPanel>
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="{x:Static lang:Lang.txtComment}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right"  Cursor="Hand" Command="{Binding ShowAdviceFilterCommand}"/>
+                        </DockPanel>
+                    </Border>
+                    <StackPanel Margin="0,0,0,10">
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}" Margin="0,0,0,10" Height="Auto" Visibility="{Binding IsShowAdviceFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <base:SearchPanelV2View  DataContext="{Binding SearchAdvicePanelV2VM}" HorizontalAlignment="Center" />
+
+                                <Button x:Name="btnSearchAdvice" Margin="50,0,0,0" Padding="2" Command="{Binding SearchAdviceCommand}" MinWidth="24" VerticalAlignment="Top" Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <b:ListViewEx x:Name="lvAgentComment" Tag="" ItemsSource="{Binding AgentAdviceLst}"
+                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                            <b:ListViewEx.View>
+                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                    <GridViewColumn>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button  Command="{Binding Path=DataContext.EditAdvice, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_View}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wDate ,StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wAdviceStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CRMAdviceStatusOptLst.Options}}" />
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wComplainantName}" DisplayMemberBinding="{Binding wAgentCName}" />
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wContent}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wContent}" Style="{StaticResource TextStyle_CRMAgent_Data}" TextWrapping="Wrap" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtFollower}" DisplayMemberBinding="{Binding wFollowUpByCName}" />
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wDeptFollowed}" DisplayMemberBinding="{Binding wFollowUpByDept}" />
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtAssistant}" DisplayMemberBinding="{Binding wAssistant}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                            <uc:UcPagerView DataContext="{Binding UcAdvicePagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</base:BaseCore>

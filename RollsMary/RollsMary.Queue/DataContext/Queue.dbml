@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="QueueDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=tempBak_RollsMary_Sync2;Persist Security Info=True;User ID=debug2" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="RollsMary_SyncConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="dbo.spaUpdateApiLog" Method="spaUpdateApiLog">
+    <Parameter Name="pApiRowId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFailCnt" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pPostData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.GetApiLog_ByRowID" Method="GetApiLog_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetApiLog_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wApiName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wPostData" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSrc" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wResponse" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wFailCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wReferRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wActionDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wQueueType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wPriority" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.GetApiLogQueue" Method="GetApiLogQueue">
+    <Parameter Name="pInclusive" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pExclusive" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pPrevDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pCurrDateTime" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <ElementType Name="GetApiLogQueueResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wApiName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wPostData" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSrc" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wResponse" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wFailCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wReferRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wActionDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wQueueType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wPriority" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.spaSyncOperateSettle" Method="spaSyncOperateSettle">
+    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(MAX)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>
