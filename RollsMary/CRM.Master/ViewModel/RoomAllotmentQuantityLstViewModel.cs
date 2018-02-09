@@ -218,7 +218,7 @@ namespace CRM.Master.ViewModel {
 
                 actionResult.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();
 
-                ParamIn.bActionType = ActionType.UPDATE;//中止操作，要这样设置 才会T掉eAllotmentHotelDaily表的相关数据，同时也check 是否可用做中止操作
+                ParamIn.bActionType = ActionType.DELETE;
 
                 ActionAllotmentHotelRt _rt = new ActionAllotmentHotelRt();
                 _rt.bIp = LoginInfo.wCurrentIp;
