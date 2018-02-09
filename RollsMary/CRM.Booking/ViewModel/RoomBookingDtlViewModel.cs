@@ -3592,6 +3592,7 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wOtherReason = string.Empty;
             _setBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
             _setBookingResult.wGiftReasonCd = BookingResultData.wGiftReasonCd;
+            _setBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
 
             if (Status == "RF" || Status == "UQ" || Status == "CL") {
                 _setBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
