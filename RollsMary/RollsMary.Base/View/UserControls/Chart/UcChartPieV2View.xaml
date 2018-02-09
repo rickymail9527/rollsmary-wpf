@@ -116,6 +116,7 @@
             </dxc:ChartControl.Diagram>
             <dxc:ChartControl.Titles>
                 <dxc:Title
+                    Margin="0,10,0,0"
                     HorizontalAlignment="Center"
                     Content="{Binding Path=ChartTitle}"
                     Dock="TOP"

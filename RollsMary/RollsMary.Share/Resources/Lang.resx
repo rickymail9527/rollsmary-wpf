@@ -25687,6 +25687,9 @@
   <data name="txtCopyLastMth" xml:space="preserve">
     <value>複製上月</value>
   </data>
+  <data name="txtTeamMemberCompare" xml:space="preserve">
+    <value>組員比較</value>
+  </data>  
   <data name="typeTEAMMEMBERBYUSRDTL_Core" xml:space="preserve">
     <value>員工組別管理</value>
   </data>
