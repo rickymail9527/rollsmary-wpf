@@ -1692,5 +1692,64 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        public List<GetTeamLst_ByUsrResult> GetTeamLst_ByUsr(GetTeamLst_ByUsrRt pRt, ref string pMsg) {
+            List<GetTeamLst_ByUsrResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamLst_ByUsr(pRt.pUsrRID, pRt.pDeptRID, pRt.pInTeam).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamLst_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<GetTeamMemberLst_ByUsrResult> GetTeamMemberLst_ByUsr(GetTeamMemberLst_ByUsrRt pRt, ref string pMsg) {
+            List<GetTeamMemberLst_ByUsrResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamMemberLst_ByUsr(pRt.pUsrRID, pRt.pDeptRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberLst_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<SetTeamMember_ByUsrResult> SetTeamMember_ByUsr(SetTeamMember_ByUsrRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetTeamMember_ByUsrResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTeamLst_ByUsrResult>(pRt.pLst).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetTeamMember_ByUsr(pXML, pRt.pUsrRID, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTeamMember_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

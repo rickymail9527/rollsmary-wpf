@@ -382,6 +382,7 @@
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
+    <Compile Include="Extend\Master\GetTeamLst_ByUsrResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
@@ -1921,6 +1922,8 @@
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
+    <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
+    <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetUsrSMSTel_BySMSGrpRt.cs" />
     <Compile Include="RequestModels\Master\GetSpecialSMSWorkLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSpecialSMSSetLstRt.cs" />
@@ -1958,6 +1961,7 @@
     <Compile Include="RequestModels\Master\SetQueProcsRt.cs" />
     <Compile Include="RequestModels\Master\SetRoleFunction_ByListModelRt.cs" />
     <Compile Include="RequestModels\Master\SetShiftUserRt.cs" />
+    <Compile Include="RequestModels\Master\SetTeamMember_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamTargetSetRt.cs" />
     <Compile Include="RequestModels\Master\SetSpecialSMSRt.cs" />

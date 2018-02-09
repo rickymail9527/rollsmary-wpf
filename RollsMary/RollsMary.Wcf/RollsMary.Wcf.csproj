@@ -933,6 +933,9 @@
     <Compile Include="ResponseModels\Master\GetSpecialSMSWorkLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableEditRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableLstRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTeamMember_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamMemberLst_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamLst_ByUsrRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamMemberListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamTargetSetRp.cs" />

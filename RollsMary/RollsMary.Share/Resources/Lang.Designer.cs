@@ -28317,6 +28317,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 所在組別.
+        /// </summary>
+        public static string txtInTeam {
+            get {
+                return ResourceManager.GetString("txtInTeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 應派息日期.
         /// </summary>
         public static string txtInterDate {
@@ -59944,6 +59953,24 @@ namespace RollsMary.Share.Resources {
         public static string typeTeamAnalysis_Core {
             get {
                 return ResourceManager.GetString("typeTeamAnalysis_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 員工組別管理.
+        /// </summary>
+        public static string typeTEAMMEMBERBYUSRDTL_Core {
+            get {
+                return ResourceManager.GetString("typeTEAMMEMBERBYUSRDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 員工組別管理.
+        /// </summary>
+        public static string typeTEAMMEMBERBYUSRLST_Core {
+            get {
+                return ResourceManager.GetString("typeTEAMMEMBERBYUSRLST_Core", resourceCulture);
             }
         }
         
