@@ -36685,6 +36685,9 @@ namespace RollsMary.Base.BaseService {
         private string wLabelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -36751,6 +36754,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wLabelField, value) != true)) {
                     this.wLabelField = value;
                     this.RaisePropertyChanged("wLabel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }
