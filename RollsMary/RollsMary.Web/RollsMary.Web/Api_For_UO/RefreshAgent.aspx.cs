@@ -59,15 +59,15 @@ namespace RollsMary.Web.Api_For_UO {
                     }
 
                     _util.HttpContextCurrentAppSet("gbFromUO", "Y");
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "UOApps",
-                        pTranType = "I",
-                        pApiName = "RefreshAgent",
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = _postData,
-                        pFailCnt = 0,
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "UOApps",
+                    //    pTranType = "I",
+                    //    pApiName = "RefreshAgent",
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = _postData,
+                    //    pFailCnt = 0,
+                    //};
 
                     //Sync Once by PUSH API
                     //List<UOAPP_vwAgent> _agentLst = __wcf.GetUOAPP_vwAgent().OrderBy(q => q.wAgentCode).ToList();
@@ -129,7 +129,7 @@ namespace RollsMary.Web.Api_For_UO {
                                 //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
 
                                 _res = PostDataToRESTSimple(__UOAppAddress + "CustomerData/ClearCustomerInformation", "data=" + __responseXml.ToString());
-                                _log.pResponse += _res + Environment.NewLine;
+                                //_log.pResponse += _res + Environment.NewLine;
                             }
 
                         } catch (Exception ex) {
@@ -145,16 +145,17 @@ namespace RollsMary.Web.Api_For_UO {
                         new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME))
                     );
 
-                    //__wcfSync.InserteAPILog(_log);
-                    _WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
-                    //__wcf.SaveChanges();//这个应该是不用处理
+                    ////__wcfSync.InserteAPILog(_log);
+                    //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    ////__wcf.SaveChanges();//这个应该是不用处理
+
                     //Log
-                    _logUtil.LogApi("RefreshAgent", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_UO_Other", "RefreshAgent", "RefreshAgent", __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("RefreshAgent", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "RefreshAgent", "RefreshAgent", __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }

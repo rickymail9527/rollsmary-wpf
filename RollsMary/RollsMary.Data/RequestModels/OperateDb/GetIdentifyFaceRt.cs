@@ -14,5 +14,6 @@ namespace RollsMary.Data.RequestModels.OperateDb {
         [DataMember]
         public int pMax_image_size { get; set; }
 
+
     }
 }

@@ -1531,59 +1531,6 @@
       <Column Name="wErrMessage" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCounterRollingRollTran" Method="GetCounterRollingRollTran">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetCounterRollingRollTranResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wRollCount" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wCustWinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wStatus_Place" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wStatus_SMS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(602)" CanBeNull="true" />
-      <Column Name="wOperateRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wForeignRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wTableType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTelbSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTelebetCustID" Type="System.String" DbType="VarChar(35)" CanBeNull="true" />
-      <Column Name="wIsOtherLineGrpAcc" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsSCGunner" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsLocalCapital" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTips" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRollTranForUpdateByCage" Method="GetRollTranForUpdateByCage">
     <Parameter Name="mainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -2128,6 +2075,60 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetAgentNationResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCounterRollingRollTran" Method="GetCounterRollingRollTran">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetCounterRollingRollTranResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wRollCount" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCustWinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wStatus_Place" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wStatus_SMS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(602)" CanBeNull="true" />
+      <Column Name="wOperateRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wForeignRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTableType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTelbSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTelebetCustID" Type="System.String" DbType="VarChar(35)" CanBeNull="true" />
+      <Column Name="wIsOtherLineGrpAcc" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSCGunner" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsLocalCapital" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTips" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsSkipNation" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

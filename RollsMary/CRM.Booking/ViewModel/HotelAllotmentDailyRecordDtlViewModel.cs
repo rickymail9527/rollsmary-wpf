@@ -3,6 +3,7 @@ using CRM.Booking.Service;
 using CRM.Share.ViewModel;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -222,8 +223,9 @@ namespace CRM.Booking.ViewModel {
                     bPageSize = 999,
                     pwHotelRid = HotelId,
                     pwFromDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate,
-                    pwToDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate
-            };
+                    pwToDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate,
+                    bIp = LoginInfo.wCurrentIp
+                };
                 GetRoomAllotmentDailyRecordRp _u = __repository.GetRoomAllotmentDailyRecord(_rt);
 
                 if (_u.msg == "OK") {

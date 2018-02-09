@@ -155,6 +155,26 @@
     <Reference Include="System.Xaml">
       <RequiredTargetFramework>4.0</RequiredTargetFramework>
     </Reference>
+    <Reference Include="Telerik.Pivot.Core, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL" />
+    <Reference Include="Telerik.Windows.Controls, Version=2018.1.122.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Telerik.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Chart, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Chart.Direct2D, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Charting, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Navigation, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Telerik.Windows.Data, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -197,6 +217,7 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
+    <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
     <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
     <Compile Include="Model\Extend\GetIVRAuthPersonResult.cs" />
@@ -295,6 +316,7 @@
     <Compile Include="Model\TelebetGroupMarkerModel.cs" />
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
+    <Compile Include="Provider\AutoCompleteProvider.cs" />
     <Compile Include="Service References\BaseService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -305,6 +327,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service\CustomHttpBinding.cs" />
     <Compile Include="Service\IIVRRepository.cs" />
     <Compile Include="Service\IVRRepository.cs" />
     <Compile Include="Model\Interfaces\IDragable.cs" />
@@ -395,6 +418,8 @@
     <Compile Include="ViewModel\SearchPanelV2ControlViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelV2ViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartStepLine2DViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedVerticalViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcMDChartTopInfoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartPieViewModel.cs" />
@@ -429,6 +454,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarAgentPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentTripListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
@@ -608,6 +634,15 @@
     <Compile Include="View\SearchPanelView.xaml.cs">
       <DependentUpon>SearchPanelView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartPieV2View.xaml.cs">
+      <DependentUpon>UcChartPieV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartStepLine2DView.xaml.cs">
+      <DependentUpon>UcChartStepLine2DView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartXYStackedBarV2View.xaml.cs">
+      <DependentUpon>UcChartXYStackedBarV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\Chart\UcChartXYStackedVerticalView.xaml.cs">
       <DependentUpon>UcChartXYStackedVerticalView.xaml</DependentUpon>
     </Compile>
@@ -633,6 +668,18 @@
     <Page Include="View\Popup\PopupTeamMemberListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartPieV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartStepLine2DView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartXYStackedBarV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\Chart\UcChartXYStackedVerticalView.xaml">
       <SubType>Designer</SubType>
@@ -734,6 +781,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMTopBarView.xaml.cs">
       <DependentUpon>UcCRMTopBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMDashboard\UCMDAgentListViewV2.xaml.cs">
+      <DependentUpon>UCMDAgentListViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMDashboard\UCMDAgentListView.xaml.cs">
       <DependentUpon>UCMDAgentListView.xaml</DependentUpon>
@@ -1220,6 +1270,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\CRMDashboard\UCMDAgentListViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1661,49 +1715,43 @@
     <None Include="Service References\BaseService\BaseService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1010.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1011.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1012.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1013.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1014.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService104.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService105.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService106.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService107.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService108.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService109.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1212.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1213.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1214.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1215.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1216.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1217.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1218.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1219.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService124.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService125.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService126.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService13.xsd">
@@ -2015,6 +2063,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2022,6 +2073,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFlowSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFollowTeamMember_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummaryRp.datasource">
@@ -2055,6 +2109,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDRp.datasource">

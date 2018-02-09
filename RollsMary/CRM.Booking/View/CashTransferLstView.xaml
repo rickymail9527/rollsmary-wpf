@@ -56,11 +56,11 @@
                                                 Command="{Binding Path=DataContext.EditCashTransferCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
+                                            <!--<Button
                                                 Command="{Binding Path=DataContext.RemoveCashTransferCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
                                                 IsEnabled="{Binding wCashTransferStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />-->
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

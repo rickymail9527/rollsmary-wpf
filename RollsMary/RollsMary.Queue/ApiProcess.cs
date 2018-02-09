@@ -172,6 +172,41 @@ namespace RollsMary.Queue {
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "AGENTTRANLOGSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string pAgentTranLogRowIDStr = "";
+                        long pAgentTranLogRowID;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                pAgentTranLogRowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        pAgentTranLogRowID = Convert.ToInt64(pAgentTranLogRowIDStr);
+                        ProcessAgentTranLogSMS(pAgentTranLogRowID);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "DOCTHUMBNAIL":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pGuid = "";
+
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pGuid")) {
+                                pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessThumbnailPhoto(pGuid);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
                 case "DAILYEXPSMS":
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");

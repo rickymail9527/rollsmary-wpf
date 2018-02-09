@@ -186,13 +186,6 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			return ((ISingleResult<SUNMD_GetAgentTripLstByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetAgentActivityByDate")]
-		public ISingleResult<SUNMD_GetAgentActivityByDateResult> SUNMD_GetAgentActivityByDate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentListXML, pFmDate, pToDate);
-			return ((ISingleResult<SUNMD_GetAgentActivityByDateResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetAgentActivityInfoByAgent")]
 		public ISingleResult<SUNMD_GetAgentActivityInfoByAgentResult> SUNMD_GetAgentActivityInfoByAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML)
 		{
@@ -305,6 +298,20 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SUNMD_SetAgentDatingProcessResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetAgentActivityByDate")]
+		public ISingleResult<SUNMD_GetAgentActivityByDateResult> SUNMD_GetAgentActivityByDate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentListXML, pFmDate, pToDate);
+			return ((ISingleResult<SUNMD_GetAgentActivityByDateResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetHasActivityAgentCountByDate")]
+		public ISingleResult<SUNMD_GetHasActivityAgentCountByDateResult> SUNMD_GetHasActivityAgentCountByDate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentListXML, pFmDate, pToDate);
+			return ((ISingleResult<SUNMD_GetHasActivityAgentCountByDateResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2429,374 +2436,6 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNMD_GetAgentActivityByDateResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<long> _wActivityRid;
-		
-		private string _wIsFullControlBySunpeople;
-		
-		private string _wReminder;
-		
-		private System.Nullable<System.DateTime> _wReminderDatetime;
-		
-		private string _wWholeDay;
-		
-		private string _wCategoryType;
-		
-		private string _wCategoryDetailType;
-		
-		private System.Nullable<System.DateTime> _wDate;
-		
-		private System.Nullable<System.DateTime> _wStartDateTime;
-		
-		private System.Nullable<System.DateTime> _wEndDateTime;
-		
-		private string _wCategoryName;
-		
-		private string _wLocationName;
-		
-		private string _wShortRemark;
-		
-		private string _wRemark;
-		
-		private string _wStatus;
-		
-		private string _wRegionCDLstStr;
-		
-		private string _wRegionLstStr;
-		
-		private System.Nullable<long> _wTripRid;
-		
-		private string _wTripTitle;
-		
-		public SUNMD_GetAgentActivityByDateResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActivityRid", DbType="BigInt")]
-		public System.Nullable<long> wActivityRid
-		{
-			get
-			{
-				return this._wActivityRid;
-			}
-			set
-			{
-				if ((this._wActivityRid != value))
-				{
-					this._wActivityRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFullControlBySunpeople", DbType="VarChar(1)")]
-		public string wIsFullControlBySunpeople
-		{
-			get
-			{
-				return this._wIsFullControlBySunpeople;
-			}
-			set
-			{
-				if ((this._wIsFullControlBySunpeople != value))
-				{
-					this._wIsFullControlBySunpeople = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReminder", DbType="VarChar(1)")]
-		public string wReminder
-		{
-			get
-			{
-				return this._wReminder;
-			}
-			set
-			{
-				if ((this._wReminder != value))
-				{
-					this._wReminder = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReminderDatetime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wReminderDatetime
-		{
-			get
-			{
-				return this._wReminderDatetime;
-			}
-			set
-			{
-				if ((this._wReminderDatetime != value))
-				{
-					this._wReminderDatetime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWholeDay", DbType="VarChar(1)")]
-		public string wWholeDay
-		{
-			get
-			{
-				return this._wWholeDay;
-			}
-			set
-			{
-				if ((this._wWholeDay != value))
-				{
-					this._wWholeDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryType", DbType="VarChar(20)")]
-		public string wCategoryType
-		{
-			get
-			{
-				return this._wCategoryType;
-			}
-			set
-			{
-				if ((this._wCategoryType != value))
-				{
-					this._wCategoryType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryDetailType", DbType="VarChar(20)")]
-		public string wCategoryDetailType
-		{
-			get
-			{
-				return this._wCategoryDetailType;
-			}
-			set
-			{
-				if ((this._wCategoryDetailType != value))
-				{
-					this._wCategoryDetailType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wStartDateTime
-		{
-			get
-			{
-				return this._wStartDateTime;
-			}
-			set
-			{
-				if ((this._wStartDateTime != value))
-				{
-					this._wStartDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wEndDateTime
-		{
-			get
-			{
-				return this._wEndDateTime;
-			}
-			set
-			{
-				if ((this._wEndDateTime != value))
-				{
-					this._wEndDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryName", DbType="NVarChar(20)")]
-		public string wCategoryName
-		{
-			get
-			{
-				return this._wCategoryName;
-			}
-			set
-			{
-				if ((this._wCategoryName != value))
-				{
-					this._wCategoryName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
-		public string wLocationName
-		{
-			get
-			{
-				return this._wLocationName;
-			}
-			set
-			{
-				if ((this._wLocationName != value))
-				{
-					this._wLocationName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShortRemark", DbType="NVarChar(4000)")]
-		public string wShortRemark
-		{
-			get
-			{
-				return this._wShortRemark;
-			}
-			set
-			{
-				if ((this._wShortRemark != value))
-				{
-					this._wShortRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(4000)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="NVarChar(20)")]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCDLstStr", DbType="VarChar(30)")]
-		public string wRegionCDLstStr
-		{
-			get
-			{
-				return this._wRegionCDLstStr;
-			}
-			set
-			{
-				if ((this._wRegionCDLstStr != value))
-				{
-					this._wRegionCDLstStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionLstStr", DbType="NVarChar(50)")]
-		public string wRegionLstStr
-		{
-			get
-			{
-				return this._wRegionLstStr;
-			}
-			set
-			{
-				if ((this._wRegionLstStr != value))
-				{
-					this._wRegionLstStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt")]
-		public System.Nullable<long> wTripRid
-		{
-			get
-			{
-				return this._wTripRid;
-			}
-			set
-			{
-				if ((this._wTripRid != value))
-				{
-					this._wTripRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(50)")]
-		public string wTripTitle
-		{
-			get
-			{
-				return this._wTripTitle;
-			}
-			set
-			{
-				if ((this._wTripTitle != value))
-				{
-					this._wTripTitle = value;
 				}
 			}
 		}
@@ -5447,6 +5086,472 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetAgentActivityByDateResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wDataType;
+		
+		private System.Nullable<long> _wActivityRid;
+		
+		private string _wIsFullControlBySunpeople;
+		
+		private string _wReminder;
+		
+		private System.Nullable<System.DateTime> _wReminderDatetime;
+		
+		private string _wWholeDay;
+		
+		private string _wCategoryType;
+		
+		private string _wCategoryDetailType;
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private System.Nullable<System.DateTime> _wStartDateTime;
+		
+		private System.Nullable<System.DateTime> _wEndDateTime;
+		
+		private string _wCategoryName;
+		
+		private string _wLocationName;
+		
+		private string _wShortRemark;
+		
+		private string _wRemark;
+		
+		private string _wStatus;
+		
+		private string _wRegionCDLstStr;
+		
+		private string _wRegionLstStr;
+		
+		private System.Nullable<long> _wTripRid;
+		
+		private string _wTripTitle;
+		
+		public SUNMD_GetAgentActivityByDateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataType", DbType="VarChar(30)")]
+		public string wDataType
+		{
+			get
+			{
+				return this._wDataType;
+			}
+			set
+			{
+				if ((this._wDataType != value))
+				{
+					this._wDataType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActivityRid", DbType="BigInt")]
+		public System.Nullable<long> wActivityRid
+		{
+			get
+			{
+				return this._wActivityRid;
+			}
+			set
+			{
+				if ((this._wActivityRid != value))
+				{
+					this._wActivityRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFullControlBySunpeople", DbType="VarChar(1)")]
+		public string wIsFullControlBySunpeople
+		{
+			get
+			{
+				return this._wIsFullControlBySunpeople;
+			}
+			set
+			{
+				if ((this._wIsFullControlBySunpeople != value))
+				{
+					this._wIsFullControlBySunpeople = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReminder", DbType="VarChar(1)")]
+		public string wReminder
+		{
+			get
+			{
+				return this._wReminder;
+			}
+			set
+			{
+				if ((this._wReminder != value))
+				{
+					this._wReminder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReminderDatetime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wReminderDatetime
+		{
+			get
+			{
+				return this._wReminderDatetime;
+			}
+			set
+			{
+				if ((this._wReminderDatetime != value))
+				{
+					this._wReminderDatetime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWholeDay", DbType="VarChar(1)")]
+		public string wWholeDay
+		{
+			get
+			{
+				return this._wWholeDay;
+			}
+			set
+			{
+				if ((this._wWholeDay != value))
+				{
+					this._wWholeDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryType", DbType="VarChar(20)")]
+		public string wCategoryType
+		{
+			get
+			{
+				return this._wCategoryType;
+			}
+			set
+			{
+				if ((this._wCategoryType != value))
+				{
+					this._wCategoryType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryDetailType", DbType="VarChar(20)")]
+		public string wCategoryDetailType
+		{
+			get
+			{
+				return this._wCategoryDetailType;
+			}
+			set
+			{
+				if ((this._wCategoryDetailType != value))
+				{
+					this._wCategoryDetailType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wStartDateTime
+		{
+			get
+			{
+				return this._wStartDateTime;
+			}
+			set
+			{
+				if ((this._wStartDateTime != value))
+				{
+					this._wStartDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wEndDateTime
+		{
+			get
+			{
+				return this._wEndDateTime;
+			}
+			set
+			{
+				if ((this._wEndDateTime != value))
+				{
+					this._wEndDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryName", DbType="NVarChar(20)")]
+		public string wCategoryName
+		{
+			get
+			{
+				return this._wCategoryName;
+			}
+			set
+			{
+				if ((this._wCategoryName != value))
+				{
+					this._wCategoryName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
+		public string wLocationName
+		{
+			get
+			{
+				return this._wLocationName;
+			}
+			set
+			{
+				if ((this._wLocationName != value))
+				{
+					this._wLocationName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShortRemark", DbType="NVarChar(4000)")]
+		public string wShortRemark
+		{
+			get
+			{
+				return this._wShortRemark;
+			}
+			set
+			{
+				if ((this._wShortRemark != value))
+				{
+					this._wShortRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(4000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="NVarChar(20)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCDLstStr", DbType="VarChar(30)")]
+		public string wRegionCDLstStr
+		{
+			get
+			{
+				return this._wRegionCDLstStr;
+			}
+			set
+			{
+				if ((this._wRegionCDLstStr != value))
+				{
+					this._wRegionCDLstStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionLstStr", DbType="NVarChar(50)")]
+		public string wRegionLstStr
+		{
+			get
+			{
+				return this._wRegionLstStr;
+			}
+			set
+			{
+				if ((this._wRegionLstStr != value))
+				{
+					this._wRegionLstStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt")]
+		public System.Nullable<long> wTripRid
+		{
+			get
+			{
+				return this._wTripRid;
+			}
+			set
+			{
+				if ((this._wTripRid != value))
+				{
+					this._wTripRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(50)")]
+		public string wTripTitle
+		{
+			get
+			{
+				return this._wTripTitle;
+			}
+			set
+			{
+				if ((this._wTripTitle != value))
+				{
+					this._wTripTitle = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetHasActivityAgentCountByDateResult
+	{
+		
+		private string _wDataType;
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private System.Nullable<int> _wHasActivityAgentCount;
+		
+		private string _wAgentCodeIn;
+		
+		public SUNMD_GetHasActivityAgentCountByDateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataType", DbType="VarChar(30)")]
+		public string wDataType
+		{
+			get
+			{
+				return this._wDataType;
+			}
+			set
+			{
+				if ((this._wDataType != value))
+				{
+					this._wDataType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasActivityAgentCount", DbType="Int")]
+		public System.Nullable<int> wHasActivityAgentCount
+		{
+			get
+			{
+				return this._wHasActivityAgentCount;
+			}
+			set
+			{
+				if ((this._wHasActivityAgentCount != value))
+				{
+					this._wHasActivityAgentCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
 				}
 			}
 		}

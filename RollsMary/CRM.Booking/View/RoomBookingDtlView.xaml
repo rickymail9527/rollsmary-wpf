@@ -82,7 +82,7 @@
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
-                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                    <TextBlock Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
@@ -135,7 +135,7 @@
                                                 Margin="5,0,0,0"
                                                 DisplayMemberPath="Title"
                                                 IsEditable="True"
-                                                IsEnabled="{Binding IsEnableBookingDetails}"
+                                                IsEnabled="{Binding IsPaymentMethod_DC}"
                                                 IsTextSearchEnabled="True"
                                                 ItemsSource="{Binding PaymentMethodLst}"
                                                 SelectedValue="{Binding SelectedPaymentMethod, Mode=TwoWay}"
@@ -645,7 +645,7 @@
 
                     <!--  Additional Expense  -->
                     <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"
@@ -721,7 +721,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravDocType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -825,7 +825,7 @@
                                     </GridViewColumn>-->
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ROOM_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wUpdBy}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -927,7 +927,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod}" Header="{x:Static lang:Lang.wPaymentMethod}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRequestedDepartment}" Header="{x:Static lang:Lang.wRequestedDepartment}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdBy}" Header="{x:Static lang:Lang.wUpdBy}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

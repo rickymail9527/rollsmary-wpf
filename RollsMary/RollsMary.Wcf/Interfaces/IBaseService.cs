@@ -680,7 +680,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummaryPhoto")]
-        GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetByRowIdRt_Base pRt);
+        GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -764,5 +764,21 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCheckIVR")]
         GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByGuid")]
+        GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentList_MDD_V2")]
+        GetMDAgentList_MDD_V2Rp GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFollowTeamMember_ByAgentCodeIn")]
+        GetFollowTeamMember_ByAgentCodeInRp GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
+
     }
 }

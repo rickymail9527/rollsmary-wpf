@@ -46,7 +46,8 @@ AS
 
         WITH    cteSalesAgent
                   AS ( SELECT   DISTINCT
-                                ss.RowID AS wStockSalesRid
+                                ss.RowID AS wStockSalesRid,
+                                @pAgentCodeIn AS wAgentCodeIn
                        FROM     dbo.ePurchase p
                                 RIGHT JOIN dbo.eStockSalesItem ssi ON p.RowID = ssi.wPurchaseRid
                                                                       AND ssi.wStatus = 'A'
@@ -113,7 +114,9 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                ss_t.wDebitCounterRid,
+                                sa.wAgentCodeIn
                        FROM     dbo.eStockSales ss_t
                                 LEFT JOIN cteSalesAgent sa ON sa.wStockSalesRid = ss_t.RowID
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss_t.wDebitAgentCodeIn
@@ -155,6 +158,7 @@ AS
                     c.wRecordCount
             FROM    cteData d ,
                     cteCount c
+            WHERE @pAgentCodeIn = '' OR d.wAgentCodeIn=@pAgentCodeIn
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY

@@ -1479,7 +1479,7 @@ namespace RollsMary.Data.Infos {
             List<GetCreditControlAgentDocumentResult> _rtnList = null;
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetCreditControlAgentDocument(pAgentCodeIn, 'N', 'A', size, 1).ToList();
+                    _rtnList = _dc.GetCreditControlAgentDocument(pAgentCodeIn, 'N', 'A', "O", size, 1).ToList();
                 }
                 //pMsg = "OK";
                 return _rtnList;
@@ -2056,8 +2056,8 @@ namespace RollsMary.Data.Infos {
             string _isEnable = "";
             try {
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _isEnable = _db.GetSysTable_ByItemCode("IS_ENABLE_COMPGROUP_ROLLINGSHARE").Select(s=>s.wValue).FirstOrDefault();
-                    if (_isEnable== "Y") {
+                    _isEnable = _db.GetSysTable_ByItemCode("IS_ENABLE_COMPGROUP_ROLLINGSHARE").Select(s => s.wValue).FirstOrDefault();
+                    if (_isEnable == "Y") {
                         return true;
                     } else {
                         return false;

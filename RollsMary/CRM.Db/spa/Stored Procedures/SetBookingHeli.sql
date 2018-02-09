@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spa].[SetBookingHeli]
+﻿CREATE PROCEDURE [spa].[SetBookingHeli]
     (
       @pXML XML ,
       @pActionType CHAR(1) ,  -- I/U/D
@@ -30,7 +29,7 @@ AS
             @sTicketNo INT = 0 ,
             @vMthEndYearMth VARCHAR(6) ,
             @vDateUsingCRM DATETIME2;
-		    
+            
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 
         SET @sBeginTranCount = @@trancount;
@@ -45,116 +44,116 @@ AS
                              WHERE  b.RowID = @pBookingRid
                            );
 
-	 --   SET @vXMLText = CAST(@pXML AS NVARCHAR(MAX));
-		--EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'SetBookingHeli', @vXMLText, 0 , '';
+     --   SET @vXMLText = CAST(@pXML AS NVARCHAR(MAX));
+        --EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'SetBookingHeli', @vXMLText, 0 , '';
 
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
-	    
-	    --  
+        
+        --  
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
                 *
         INTO    #sDataSet_SetBookingHeli
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (
-				RowID BIGINT ,
-				wBookingRid BIGINT,
-				wTicketId BIGINT,
-				wOrderNo NVARCHAR(20),
-				wBookingLocation VARCHAR(20),
-				wUseBlackCardFlag CHAR(1),
-				wPaymentMethod  VARCHAR(10) ,
-				wReceiptNo NVARCHAR(50),
-				wRouteRid BIGINT,
-				wDepartDt DATETIME2(7),
-				wUnitAmt NUMERIC(18,4),
-				wQuantity INT,
-				wExpAmt NUMERIC(18,4),
-				wTotalAmt NUMERIC(18,4),
-				wCost NUMERIC(18,4),
-				wHandlingFee NUMERIC(18,4),
-				wCurrCode VARCHAR(6),
-				wAdditionalExp NUMERIC(18,4),
-				wRemark NVARCHAR(500),
-				wBookingStatus VARCHAR (30),
-				wUnqualifiedRid BIGINT,
-				wSeqNo INT,
-				
-				wCrtDt  DATETIME2(7),
-				wCrtBy BIGINT,
-				wUpdDt DATETIME2(7),
-				wUpdBy BIGINT,
-				wIsCharteredFlight CHAR(1),
-				wChangeOrderCount INT
-			);
+        WITH (
+                RowID BIGINT ,
+                wBookingRid BIGINT,
+                wTicketId BIGINT,
+                wOrderNo NVARCHAR(20),
+                wBookingLocation VARCHAR(20),
+                wUseBlackCardFlag CHAR(1),
+                wPaymentMethod  VARCHAR(10) ,
+                wReceiptNo NVARCHAR(50),
+                wRouteRid BIGINT,
+                wDepartDt DATETIME2(7),
+                wUnitAmt NUMERIC(18,4),
+                wQuantity INT,
+                wExpAmt NUMERIC(18,4),
+                wTotalAmt NUMERIC(18,4),
+                wCost NUMERIC(18,4),
+                wHandlingFee NUMERIC(18,4),
+                wCurrCode VARCHAR(6),
+                wAdditionalExp NUMERIC(18,4),
+                wRemark NVARCHAR(500),
+                wBookingStatus VARCHAR (30),
+                wUnqualifiedRid BIGINT,
+                wSeqNo INT,
+                
+                wCrtDt  DATETIME2(7),
+                wCrtBy BIGINT,
+                wUpdDt DATETIME2(7),
+                wUpdBy BIGINT,
+                wIsCharteredFlight CHAR(1),
+                wChangeOrderCount INT
+            );
 /*
-			--- Heli Required Field Validation Start
-			DECLARE @errorMsg varchar(max);	
-			IF  @pActionType IN ('I', 'U') BEGIN
-				 select  @errorMsg = case 
-								  when RTRIM(ISNULL(ebh.wOrderNo,'')) = '' then 'Order No is Missing' 
-								  when RTRIM(ISNULL(ebh.wBookingLocation,'')) = '' then 'Supplier is Missing'
-								  when ebh.wRouteRid <= 0  then 'Route is Missing'
-								  when RTRIM(ISNULL(ebh.wCurrCode,'')) = '' then 'Currency is Missing'
-								  when ebh.wDepartDt IS NULL then 'Departure Date Time is Missing'
-								  when RTRIM(ISNULL(ebh.wPaymentMethod,'')) = '' then 'Payment Method is missing'	
-								  when RTRIM(ISNULL(ebh.wBookingStatus,'')) = '' then 'Status is missing'	
-								  when ebh.wTotalAmt<0 then 'Total amount is missing'					 
-								  when ebh.wCost<0 then 'Cost is missing'								  					 
-							end
-				from #sDataSet_SetBookingHeli ebh
-			END
-			IF @errorMsg <> ''
-				throw 50001, @errorMsg, 1;
-			--- Heli Required Field Validation end
+            --- Heli Required Field Validation Start
+            DECLARE @errorMsg varchar(max);	
+            IF  @pActionType IN ('I', 'U') BEGIN
+                 select  @errorMsg = case 
+                                  when RTRIM(ISNULL(ebh.wOrderNo,'')) = '' then 'Order No is Missing' 
+                                  when RTRIM(ISNULL(ebh.wBookingLocation,'')) = '' then 'Supplier is Missing'
+                                  when ebh.wRouteRid <= 0  then 'Route is Missing'
+                                  when RTRIM(ISNULL(ebh.wCurrCode,'')) = '' then 'Currency is Missing'
+                                  when ebh.wDepartDt IS NULL then 'Departure Date Time is Missing'
+                                  when RTRIM(ISNULL(ebh.wPaymentMethod,'')) = '' then 'Payment Method is missing'	
+                                  when RTRIM(ISNULL(ebh.wBookingStatus,'')) = '' then 'Status is missing'	
+                                  when ebh.wTotalAmt<0 then 'Total amount is missing'					 
+                                  when ebh.wCost<0 then 'Cost is missing'								  					 
+                            end
+                from #sDataSet_SetBookingHeli ebh
+            END
+            IF @errorMsg <> ''
+                throw 50001, @errorMsg, 1;
+            --- Heli Required Field Validation end
 
-		 -- Heli Status Management update Field Validation Start
-		 IF  @pActionType = 'U' BEGIN
-			 select  @errorMsg = case 
-								  when eb.wCurrCode<>sb.wCurrCode then 'Can not be updated Currency when booking status is ' +lup.wTitle   
-								  when eb.wPaymentMethod<>sb.wPaymentMethod and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated PaymentMethod when booking status is '+lup.wTitle  
-								  when eb.wIsCharteredFlight<>sb.wIsCharteredFlight and eb.wBookingStatus='C'  then 'Can not be updated Chartered Flight when booking status is '+lup.wTitle  								  
-								  When eb.wBookingStatus in ('RF','CL','UQ') AND  eb.wBookingStatus <> sb.wBookingStatus then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
-								  When eb.wBookingStatus in ('C') AND  sb.wBookingStatus in ('P','CL','UQ') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
-								  When eb.wBookingStatus in ('P') AND  sb.wBookingStatus in ('RF','CO') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus								  
-							end
-			from eBookingHeli eb inner join
-			   #sDataSet_SetBookingHeli sb on eb.wBookingRid=sb.wBookingRid 
-			   INNER JOIN mLookUp lup On lup.wCode = eb.wBookingStatus AND lup.wType = 'HELICOPTER_BOOKING_STATUS' and lup.wlangCd='en-GB'			
-		END
-		ELSE IF @pActionType = 'D' BEGIN
-			select  @errorMsg = case 								  
-								  When sb.wBookingStatus <> ('P') then 'Booking can not be deleted if it not "In-Progress"' 
-							end
-			from eBookingHeli eb inner join
-			   #sDataSet_SetBookingHeli sb on eb.wBookingRid=sb.wBookingRid			   
-		END
+         -- Heli Status Management update Field Validation Start
+         IF  @pActionType = 'U' BEGIN
+             select  @errorMsg = case 
+                                  when eb.wCurrCode<>sb.wCurrCode then 'Can not be updated Currency when booking status is ' +lup.wTitle   
+                                  when eb.wPaymentMethod<>sb.wPaymentMethod and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated PaymentMethod when booking status is '+lup.wTitle  
+                                  when eb.wIsCharteredFlight<>sb.wIsCharteredFlight and eb.wBookingStatus='C'  then 'Can not be updated Chartered Flight when booking status is '+lup.wTitle  								  
+                                  When eb.wBookingStatus in ('RF','CL','UQ') AND  eb.wBookingStatus <> sb.wBookingStatus then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
+                                  When eb.wBookingStatus in ('C') AND  sb.wBookingStatus in ('P','CL','UQ') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
+                                  When eb.wBookingStatus in ('P') AND  sb.wBookingStatus in ('RF','CO') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus								  
+                            end
+            from eBookingHeli eb inner join
+               #sDataSet_SetBookingHeli sb on eb.wBookingRid=sb.wBookingRid 
+               INNER JOIN mLookUp lup On lup.wCode = eb.wBookingStatus AND lup.wType = 'HELICOPTER_BOOKING_STATUS' and lup.wlangCd='en-GB'			
+        END
+        ELSE IF @pActionType = 'D' BEGIN
+            select  @errorMsg = case 								  
+                                  When sb.wBookingStatus <> ('P') then 'Booking can not be deleted if it not "In-Progress"' 
+                            end
+            from eBookingHeli eb inner join
+               #sDataSet_SetBookingHeli sb on eb.wBookingRid=sb.wBookingRid			   
+        END
 
-		IF @errorMsg <> ''
-				throw 50001, @errorMsg, 1;
+        IF @errorMsg <> ''
+                throw 50001, @errorMsg, 1;
 
-		IF EXISTS( SELECT 1 FROM eBookingHeli As HELI INNER JOIN #sDataSet_SetBookingHeli TEMPHELI ON TEMPHELI.wOrderNo = HELI.wOrderNo AND TEMPHELI.wBookingRid != HELI.wBookingRid  )
-				throw 50001, 'Order Number already exist.', 1;		
+        IF EXISTS( SELECT 1 FROM eBookingHeli As HELI INNER JOIN #sDataSet_SetBookingHeli TEMPHELI ON TEMPHELI.wOrderNo = HELI.wOrderNo AND TEMPHELI.wBookingRid != HELI.wBookingRid  )
+                throw 50001, 'Order Number already exist.', 1;		
 
 */
 
-		 --better don't put everything within try, for example
-	     --getting mSysTable value
-	     --getting currency, period, mCompany ...
-	    
-	
+         --better don't put everything within try, for example
+         --getting mSysTable value
+         --getting currency, period, mCompany ...
+        
+    
         SELECT  @vMthEndYearMth = MAX(wYearMth)
-        FROM    RollsMary.dbo.eSettleTran (NOLOCK);
+        FROM    RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';	
         BEGIN TRY
-		    -- Try to make the transaction scope as small as possible to reduce locking
+            -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
 
-			---------------------------------------------------------------------------------------------
-			-- Sync Expense to rollsmary
-			-- 直升機比較特別, 包機先Booking 計數, 一般情況就睇乘客數目來扣數
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Sync Expense to rollsmary
+            -- 直升機比較特別, 包機先Booking 計數, 一般情況就睇乘客數目來扣數
+            ---------------------------------------------------------------------------------------------
             SET @vDateUsingCRM = ( SELECT TOP 1
                                             wValue
                                    FROM     RollsMary.dbo.mSysTable
@@ -175,15 +174,47 @@ AS
                     wDate			DATE,
                     wShift			CHAR(1);
 
+                    --- gen period start -navin 2018-01-19
+                    DECLARE @zRecCount INT = 0,
+                            @zRuningIndex INT = 1,
+                            @zCompNo INT,
+                            @zDate DATE;
+                    SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY tmp.RowID ) ,
+                           sc.wRollexCompNo AS wCompNo, (CASE tmp.wBookingStatus
+                                            WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
+                                            ELSE b.wDebitDt
+                                        END) AS wDate
+                        INTO #s_Period
+                        FROM #sDataSet_SetBookingHeli tmp 
+                             INNER JOIN dbo.eBooking b ON tmp.wBookingRid = b.RowID
+                             LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
+                             LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
+                                                                        AND CASE tmp.wBookingStatus
+                                                                              WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
+                                                                              ELSE b.wDebitDt
+                                                                            END BETWEEN sp.wStartDateTime
+                                                                                AND     sp.wEndDateTime
+                            WHERE sp.wPeriodCodeIn IS NULL;
+
+                    
+                    SELECT @zRecCount = COUNT(1) FROM #s_Period
+
+                    WHILE @zRuningIndex <= @zRecCount BEGIN
+                         SELECT @zCompNo =  wCompNo, @zDate = CAST(wDate AS date) FROM #s_Period WHERE wRowNum = @zRuningIndex;
+                         IF ISNULL(@zCompNo,0) > 0 AND @zDate IS NOT NULL
+                            BEGIN
+                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+                            END
+                        SET @zCompNo = 0;
+                        SET @zDate = NULL;
+                        SET @zRuningIndex = @zRuningIndex + 1;
+                    END	
+
+                    -- end gen period
+
                     UPDATE  tmp
-                    SET     wPeriodCodeIn = ISNULL(sp.wPeriodCodeIn, CONCAT(sc.wRollexCompNo, '_', FORMAT(CASE tmp.wBookingStatus
-                                                                                                            WHEN 'RF' THEN b.wCancelDebitDt
-                                                                                                            ELSE b.wDebitDt
-                                                                                                          END, 'yyyyMM'), '_001')) ,
-                            wYearMth = ISNULL(sp.wYear + sp.wMonth, FORMAT(CASE tmp.wBookingStatus
-                                                                             WHEN 'RF' THEN b.wCancelDebitDt
-                                                                             ELSE b.wDebitDt
-                                                                           END, 'yyyyMM')) ,
+                    SET     wPeriodCodeIn = sp.wPeriodCodeIn,
+                            wYearMth = sp.wYear + sp.wMonth,
                             wDate = ISNULL(cs.wDate, CAST(CASE tmp.wBookingStatus
                                                             WHEN 'RF' THEN b.wCancelDebitDt
                                                             ELSE b.wDebitDt
@@ -213,18 +244,18 @@ AS
                                        AND ISNULL(bh.wBookingStatus, 'P') != 'RF'
                                      )
                                 );
-				
-				-- Check is already Mth end or not	
+                
+                -- Check is already Mth end or not	
                     IF EXISTS ( SELECT  1
                                 FROM    #sDataSet_SetBookingHeli tmp
-                                WHERE   wYearMth < @vMthEndYearMth )
+                                WHERE   wYearMth <= @vMthEndYearMth )
                         BEGIN
                             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
                             THROW 50001, @pErrMsg, 1;
                         END;
 
                     IF @vNow >= @vDateUsingCRM
-				-- Changed Status To CONFIRM, ADD expense tran
+                -- Changed Status To CONFIRM, ADD expense tran
                         SET @vXMLInsertExp = ( SELECT   RowID = 0 ,
                                                         wCompNo = sc.wRollexCompNo ,
                                                         wCageCodeIn = c.wCageCodeIn ,
@@ -323,98 +354,98 @@ AS
                                                XML RAW('Record') ,
                                                    ROOT('DataSet')
                                              );
-				
+                
                     IF @vXMLInsertExp != ''
                         BEGIN
-							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
-								@pActionType = 'I', -- char(1)
-								@pMainCompNo = @pMainCompNo, -- int
-								@pNonceToken = @pNonceToken, -- varchar(64)
-								@pErrCode = @vErrCode OUTPUT, -- int
-								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
-							IF @vErrCode != 0
-								BEGIN
-									SET @pErrMsg = @vErrMsg;
-									THROW 50001, @pErrMsg, 1;
-								END;
+                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+                                @pActionType = 'I', -- char(1)
+                                @pMainCompNo = @pMainCompNo, -- int
+                                @pNonceToken = @pNonceToken, -- varchar(64)
+                                @pErrCode = @vErrCode OUTPUT, -- int
+                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+                            IF @vErrCode != 0
+                                BEGIN
+                                    SET @pErrMsg = @vErrMsg;
+                                    THROW 50001, @pErrMsg, 1;
+                                END;
                         END;
                 END;
 /*
-			IF @pActionType IN ('U') BEGIN
-				-- Temp use for missing RowID case
-				UPDATE tmp SET RowID = bf.RowID FROM #sDataSet_SetBookingHeli tmp INNER JOIN dbo.eBookingHeli bf ON tmp.wBookingRid = bf.wBookingRid WHERE tmp.RowID <= 0;
+            IF @pActionType IN ('U') BEGIN
+                -- Temp use for missing RowID case
+                UPDATE tmp SET RowID = bf.RowID FROM #sDataSet_SetBookingHeli tmp INNER JOIN dbo.eBookingHeli bf ON tmp.wBookingRid = bf.wBookingRid WHERE tmp.RowID <= 0;
 
-				IF @vNow >= @vDateUsingCRM
-				-- Changed Status From CONFIRM TO REFUND, VOID expense tran
-				SET @vXMLRefundExp = (
-					SELECT 
-						RowID = 0, wCompNo = sc.wRollexCompNo, wCageCodeIn = c.wCageCodeIn, wTranNo = '', wDate = tmp.wDate,
-						wCurDateTime = @vNow, wShift = tmp.wShift, wAgentCodeIn = b.wDebitAgentCodeIn, wCardCodeIn = '', wCustName = ISNULL(a.wCName, ''),
-						wShopName = '', wExpTypeCode = 'HP', wExpTargetCode = '', wExpCode = 'HP', wExpSubCode1 = '', wCurCode = tmp.wCurrCode,
-						wRoomNo = '', wRoomCfmCode = '', wRoomBookDt = NULL, wRoomCheckInDt = NULL, wRoomDeptDt = NULL, wNight = 0, wUnit = -1 * tmp.wQuantity,
-						wPrice = tmp.wUnitAmt, wRoomExpAmt = 0, wAmount = (-1 * tmp.wTotalAmt), wExpLocation = sc.wDefaultHotelCode, wVoucherNo = '', wVoucherDt = NULL,
-						wRemark = CONCAT(N'直昇機預訂編號: ', b.wRefNo, N' 退款'), 
-						wPeriodCodeIn = tmp.wPeriodCodeIn, wExpType = 'I', wExpGroup = 'CRM', wDeductType = 'DC', wPrtPage = 0, wPrtRow = 0,
-						wTotSetAmt = 0, wUpdBy = tmp.wUpdBy, wUpdDt = @vNow, wRefRid = tmp.wBookingRid, wReferId = tmp.wBookingRid, wExpSite = '',
-						wReferUpdBy = '', wEliteCodeIn = '', wSettleInstantTranNo = '', wIsAdj = 'N', wForeignTranRefNo = '',
-						wFxRateHKD = 1, wFxRateRMB = 1, 
-						wExpDesc = N'',
-						wExtUpdBy = ISNULL(u.wCName, ''), wInvoiceDateTime_CRM = b.wExpDt, wAmountActual_CRM = (-1 * tmp.wExpAmt), wCardNo_CRM = '', 
-						wAuthorizer_CRM = aAuth.wCName, wExpCategory = N'行', wGuid = '', wRequestAgentCodeIn = b.wReqAgentCodeIn,
-						wIsDeposit = 'N', wIsDepositDone = 'N', wProductCategory = '', wProductDetail = ''
-					FROM
-						#sDataSet_SetBookingHeli tmp
-					INNER JOIN
-						dbo.eBookingHeli bh ON tmp.RowID = bh.RowID
-					LEFT JOIN
-						dbo.eBooking b ON tmp.wBookingRid = b.RowID
-					LEFT JOIN
-						RollsMary.dbo.mAgent a ON b.wReqAgentCodeIn = a.wAgentCodeIn
-					LEFT JOIN
-						RollsMary.dbo.mAgent aAuth ON b.wApprovalAgentCodeIn = aAuth.wAgentCodeIn
-					LEFT JOIN
-						dbo.mServiceCounter sc ON b.wReqCounterRid = sc.RowID
-					LEFT JOIN
-						RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo AND c.wCageCode = '001' AND c.wStatus = 'A'
-					LEFT JOIN
-						RollsMary.dbo.mUsr u ON tmp.wUpdBy = u.RowID
-					WHERE
-						tmp.wBookingStatus = 'RF' AND bh.wBookingStatus = 'C' AND tmp.wPaymentMethod IN ('DA') AND wDebitDt >= @vDateUsingCRM
-					AND
-						tmp.wIsCharteredFlight = 'Y'
-					FOR XML RAW('Record'), ROOT ('DataSet')
-				);
+                IF @vNow >= @vDateUsingCRM
+                -- Changed Status From CONFIRM TO REFUND, VOID expense tran
+                SET @vXMLRefundExp = (
+                    SELECT 
+                        RowID = 0, wCompNo = sc.wRollexCompNo, wCageCodeIn = c.wCageCodeIn, wTranNo = '', wDate = tmp.wDate,
+                        wCurDateTime = @vNow, wShift = tmp.wShift, wAgentCodeIn = b.wDebitAgentCodeIn, wCardCodeIn = '', wCustName = ISNULL(a.wCName, ''),
+                        wShopName = '', wExpTypeCode = 'HP', wExpTargetCode = '', wExpCode = 'HP', wExpSubCode1 = '', wCurCode = tmp.wCurrCode,
+                        wRoomNo = '', wRoomCfmCode = '', wRoomBookDt = NULL, wRoomCheckInDt = NULL, wRoomDeptDt = NULL, wNight = 0, wUnit = -1 * tmp.wQuantity,
+                        wPrice = tmp.wUnitAmt, wRoomExpAmt = 0, wAmount = (-1 * tmp.wTotalAmt), wExpLocation = sc.wDefaultHotelCode, wVoucherNo = '', wVoucherDt = NULL,
+                        wRemark = CONCAT(N'直昇機預訂編號: ', b.wRefNo, N' 退款'), 
+                        wPeriodCodeIn = tmp.wPeriodCodeIn, wExpType = 'I', wExpGroup = 'CRM', wDeductType = 'DC', wPrtPage = 0, wPrtRow = 0,
+                        wTotSetAmt = 0, wUpdBy = tmp.wUpdBy, wUpdDt = @vNow, wRefRid = tmp.wBookingRid, wReferId = tmp.wBookingRid, wExpSite = '',
+                        wReferUpdBy = '', wEliteCodeIn = '', wSettleInstantTranNo = '', wIsAdj = 'N', wForeignTranRefNo = '',
+                        wFxRateHKD = 1, wFxRateRMB = 1, 
+                        wExpDesc = N'',
+                        wExtUpdBy = ISNULL(u.wCName, ''), wInvoiceDateTime_CRM = b.wExpDt, wAmountActual_CRM = (-1 * tmp.wExpAmt), wCardNo_CRM = '', 
+                        wAuthorizer_CRM = aAuth.wCName, wExpCategory = N'行', wGuid = '', wRequestAgentCodeIn = b.wReqAgentCodeIn,
+                        wIsDeposit = 'N', wIsDepositDone = 'N', wProductCategory = '', wProductDetail = ''
+                    FROM
+                        #sDataSet_SetBookingHeli tmp
+                    INNER JOIN
+                        dbo.eBookingHeli bh ON tmp.RowID = bh.RowID
+                    LEFT JOIN
+                        dbo.eBooking b ON tmp.wBookingRid = b.RowID
+                    LEFT JOIN
+                        RollsMary.dbo.mAgent a ON b.wReqAgentCodeIn = a.wAgentCodeIn
+                    LEFT JOIN
+                        RollsMary.dbo.mAgent aAuth ON b.wApprovalAgentCodeIn = aAuth.wAgentCodeIn
+                    LEFT JOIN
+                        dbo.mServiceCounter sc ON b.wReqCounterRid = sc.RowID
+                    LEFT JOIN
+                        RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo AND c.wCageCode = '001' AND c.wStatus = 'A'
+                    LEFT JOIN
+                        RollsMary.dbo.mUsr u ON tmp.wUpdBy = u.RowID
+                    WHERE
+                        tmp.wBookingStatus = 'RF' AND bh.wBookingStatus = 'C' AND tmp.wPaymentMethod IN ('DA') AND wDebitDt >= @vDateUsingCRM
+                    AND
+                        tmp.wIsCharteredFlight = 'Y'
+                    FOR XML RAW('Record'), ROOT ('DataSet')
+                );
 
-				IF @vXMLRefundExp != '' BEGIN
-					EXEC RollsMary.spa.SetExpTran 
-						@pXML = @vXMLRefundExp, -- xml
-					    @pActionType = 'I', -- char(1)
-					    @pMainCompNo = @pMainCompNo, -- int
-					    @pNonceToken = @pNonceToken, -- varchar(64)
-						@pErrCode = @vErrCode OUTPUT, -- int
-					    @pErrMsg = @vErrMsg OUTPUT -- nvarchar(200)
-					
-					IF @vErrCode != 0 BEGIN
-						SET @pErrMsg = @vErrMsg;
-						THROW 50001, @pErrMsg, 1;
-					END
-				END
-			END
+                IF @vXMLRefundExp != '' BEGIN
+                    EXEC RollsMary.spa.SetExpTran 
+                        @pXML = @vXMLRefundExp, -- xml
+                        @pActionType = 'I', -- char(1)
+                        @pMainCompNo = @pMainCompNo, -- int
+                        @pNonceToken = @pNonceToken, -- varchar(64)
+                        @pErrCode = @vErrCode OUTPUT, -- int
+                        @pErrMsg = @vErrMsg OUTPUT -- nvarchar(200)
+                    
+                    IF @vErrCode != 0 BEGIN
+                        SET @pErrMsg = @vErrMsg;
+                        THROW 50001, @pErrMsg, 1;
+                    END
+                END
+            END
 */
-			---------------------------------------------------------------------------------------------
-			-- End Sync Expense
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- End Sync Expense
+            ---------------------------------------------------------------------------------------------
 
-			---------------------------------------------------------------------------------------------
-			-- Add eGift record
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Add eGift record
+            ---------------------------------------------------------------------------------------------
             IF EXISTS ( SELECT  1
                         FROM #sDataSet_SetBookingHeli tmp
                         INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid
                         WHERE ((tmp.wBookingStatus = 'C' AND ISNULL(bh.wBookingStatus, 'P') != 'C' )
                               OR (tmp.wBookingStatus = 'RF' AND ISNULL(bh.wBookingStatus, 'P') != 'RF')
-							  OR (tmp.wBookingStatus = 'C' AND bh.wBookingStatus = 'C')
-							  OR (tmp.wBookingStatus = 'RF' AND bh.wBookingStatus = 'RF'))
+                              OR (tmp.wBookingStatus = 'C' AND bh.wBookingStatus = 'C')
+                              OR (tmp.wBookingStatus = 'RF' AND bh.wBookingStatus = 'RF'))
                            AND tmp.wIsCharteredFlight = 'Y' AND tmp.wPaymentMethod = 'GC' )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
@@ -449,7 +480,8 @@ AS
                                                 ELSE 'U'
                                                 END AS RecordState ,
                                                 b.wGiftReasonCd AS wReasonCd ,
-                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END ,-- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                tmp.wCost
                                      FROM #sDataSet_SetBookingHeli tmp
                                      INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
@@ -466,13 +498,13 @@ AS
                         @pErrCode = 0, -- int
                         @pErrMsg = N''; -- nvarchar(200)     
                 END;               
-				---------------------------------------------------------------------------------------------
-				-- End Add eGift record
-				---------------------------------------------------------------------------------------------
+                ---------------------------------------------------------------------------------------------
+                -- End Add eGift record
+                ---------------------------------------------------------------------------------------------
 
             IF @pActionType = 'I'
                 BEGIN
-				-- Set RowID by Sequence
+                -- Set RowID by Sequence
                     UPDATE  #sDataSet_SetBookingHeli
                     SET     RowID = 0 ,
                             wSeqNo = 0;
@@ -481,7 +513,7 @@ AS
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
                             EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
-					
+                    
                             IF @sSeqNo = 0
                                 BEGIN
                                     SELECT  @sSeqNo = ISNULL(MAX(wSeqNo), 1)
@@ -492,7 +524,7 @@ AS
                                 BEGIN
                                     SET @sSeqNo = @sSeqNo + 1;
                                 END;
-								 
+                                 
                             IF @sTicketNo = 0
                                 BEGIN
                                     SELECT  @sTicketNo = ISNULL(MAX(wTicketId), 1000000)
@@ -510,10 +542,10 @@ AS
                             WHERE   wRowNum = @sRuningIndex;
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;    		        
-						
+                        
                     SET @pTicketId = @sTicketNo;
-										
-				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
+                                        
+                -- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[eBookingHeli]
                             ( RowID ,
                               wBookingRid ,
@@ -544,7 +576,7 @@ AS
                               wUnqualifiedRid ,
                               wIsCharteredFlight ,
                               wChangeOrderCount
-							)
+                            )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
                                     s.wTicketId ,
@@ -610,7 +642,7 @@ AS
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN	
-						
+                        
                             UPDATE  bh
                             SET     bh.wUpdBy = tmp.wUpdBy ,
                                     bh.wUpdDt = @vNow ,
@@ -618,12 +650,12 @@ AS
                                     bh.wStatus = 'T'
                             FROM    dbo.eBookingHeli AS bh
                                     INNER JOIN #sDataSet_SetBookingHeli tmp ON bh.RowID = tmp.RowID;
-														
+                                                        
                         END;
 
-			---------------------------------------------------------------------------------------------
-			-- SetActionAffectedTableLog
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- SetActionAffectedTableLog
+            ---------------------------------------------------------------------------------------------
             SET @sActionAffectedXML = ( SELECT  wActionSp = OBJECT_NAME(@@PROCID) ,
                                                 wActionType = @pActionType ,
                                                 wNonceToken = @pNonceToken ,
@@ -644,7 +676,7 @@ AS
                     COMMIT;
                 END;
 
-			-- Return RowID affected
+            -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 SELECT  RowID
                 FROM    #sDataSet_SetBookingHeli;
@@ -659,18 +691,18 @@ AS
                 @vProcedureName VARCHAR(100) ,
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
-	        
+            
             SET @vErrorNum = ERROR_NUMBER();
             SET @vCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @vProcedureName = OBJECT_NAME(@@PROCID);
-			
+            
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
-			
+            
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
@@ -686,4 +718,6 @@ AS
 
         IF OBJECT_ID('tempdb..#sDataSet_SetBookingHeli') IS NOT NULL
             DROP TABLE #sDataSet_SetBookingHeli;
+        IF OBJECT_ID('tempdb..#s_Period') IS NOT NULL
+            DROP TABLE #s_Period;
     END;

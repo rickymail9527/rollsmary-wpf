@@ -139,6 +139,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
+
             }
 
 
@@ -435,6 +436,8 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -491,6 +494,7 @@ namespace RollsMary.Agent.ViewModel {
 
             SimpleIoc.Default.Unregister<MDAccountDataTrackingViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentContactListViewModel>();
+
         }
     }
 }

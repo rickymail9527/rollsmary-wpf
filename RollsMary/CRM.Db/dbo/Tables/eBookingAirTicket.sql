@@ -24,8 +24,12 @@
     [wFlightType]      VARCHAR (30)    CONSTRAINT [DF_eBookingAirTicket_wFlightType] DEFAULT ((-1)) NOT NULL,
     [wBookingStatus]   VARCHAR (5)     CONSTRAINT [DF_eBookingAirTicket_wStatus] DEFAULT ('P') NOT NULL,
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingAirTicket_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
+    [wPassengerStr]    NVARCHAR (4000) CONSTRAINT [DF_eBookingAirTicket_wPassenger] DEFAULT ('') NOT NULL,
+    [wRouteStr]        NVARCHAR (4000) CONSTRAINT [DF_eBookingAirTicket_wRouteStr] DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eBookingAirTicket] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

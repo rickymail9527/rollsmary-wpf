@@ -7,15 +7,19 @@ using System.Net.NetworkInformation;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
-namespace RollsMary.Share.Global {
+namespace RollsMary.Share.Global
+{
 
-    public static class SysInfo {
+    public static class SysInfo
+    {
         public static string SUPERPWD = "MARCOGOGOGO";
 
         public static string LANGUAGE = "CHN_T";
 
         public const int MAX_NUM_OF_HISTORY = 5;
         public const int MAX_NUM_OF_AGENT_HISTORY = 5;
+        public const string WCF_USERNAME = "RollsmaryWCFUser";
+        public const string WCF_PASSWORD = "@cs7788";
 
         public static string SysVer = "";
 
@@ -50,7 +54,8 @@ namespace RollsMary.Share.Global {
 
         public static OptionLst.CommandTypeLst CommandTypeLst {
             get {
-                if (__commandTypeLst == null) {
+                if (__commandTypeLst == null)
+                {
                     __commandTypeLst = new OptionLst.CommandTypeLst();
                 }
                 return __commandTypeLst;
@@ -175,7 +180,8 @@ namespace RollsMary.Share.Global {
 
         public static List<CurrencyModel> CurrencyList_All {
             get {
-                if (__currencyList_All == null) {
+                if (__currencyList_All == null)
+                {
                     __currencyList_All = new List<CurrencyModel>();
                     __currencyList_All.Add(new CurrencyModel() { wCName = Resources.Lang.global_txtAll, wCurrCode = "" });
                 }
@@ -325,11 +331,14 @@ namespace RollsMary.Share.Global {
             }
         }
 
-        public static void SetCompCtrlTable(List<mSysTableModel> pCompCtrlTable) {
+        public static void SetCompCtrlTable(List<mSysTableModel> pCompCtrlTable)
+        {
             SysInfo.CompControlDict = new Dictionary<string, string>();
             string _key = "";
-            if (pCompCtrlTable != null) {
-                foreach (mSysTableModel _st in pCompCtrlTable) {
+            if (pCompCtrlTable != null)
+            {
+                foreach (mSysTableModel _st in pCompCtrlTable)
+                {
                     _key = _st.wItemCode + ((_st.wCompNo != 0) ? _st.wCompNo.ToString() : "");
                     if (!SysInfo.CompControlDict.Keys.Contains(_key))
                         SysInfo.CompControlDict.Add(_key, _st.wValue);
@@ -337,55 +346,101 @@ namespace RollsMary.Share.Global {
             }
         }
 
-        public static void SetSysTable(List<mSysTableModel> pSysTable) {
+        public static void SetSysTable(List<mSysTableModel> pSysTable)
+        {
             SysInfo.SysDict = new Dictionary<string, string>();
             string _key = "";
-            if (pSysTable != null) {
-                foreach (mSysTableModel _st in pSysTable) {
+            if (pSysTable != null)
+            {
+                foreach (mSysTableModel _st in pSysTable)
+                {
                     _key = _st.wItemCode + ((_st.wCompNo != 0) ? _st.wCompNo.ToString() : "");
-                    if (_st.wItemCode == "COMPANY_GROUP") {
+                    if (_st.wItemCode == "COMPANY_GROUP")
+                    {
                         LoginInfo.wCompGroup = _st.wValue;
-                    } else if (_st.wItemCode == "COMPANY_GROUP_ENG") {
+                    }
+                    else if (_st.wItemCode == "COMPANY_GROUP_ENG")
+                    {
                         LoginInfo.wCompGroupEng = _st.wValue;
-                    } else if (_st.wItemCode == "COMPANY_GROUP_ID") {
+                    }
+                    else if (_st.wItemCode == "COMPANY_GROUP_ID")
+                    {
                         LoginInfo.wCompGroupID = _st.wValue;
-                    } else if (_st.wItemCode == "IS_ENABLE_LICENSE") {
+                    }
+                    else if (_st.wItemCode == "IS_ENABLE_LICENSE")
+                    {
                         LoginInfo.wIsEnableLicense = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "SUPER_ROLE") {
+                    }
+                    else if (_st.wItemCode == "SUPER_ROLE")
+                    {
                         LoginInfo.wSuperRole = _st.wValue;
-                    } else if (_st.wItemCode == "EXTERNAL_IP_SITE_1") {
+                    }
+                    else if (_st.wItemCode == "EXTERNAL_IP_SITE_1")
+                    {
                         LoginInfo.wExternalIPSite1 = _st.wValue;
-                    } else if (_st.wItemCode == "EXTERNAL_IP_SITE_2") {
+                    }
+                    else if (_st.wItemCode == "EXTERNAL_IP_SITE_2")
+                    {
                         LoginInfo.wExternalIPSite2 = _st.wValue;
-                    } else if (_st.wItemCode == "PASS_EXPIRY_DAYS") {
+                    }
+                    else if (_st.wItemCode == "PASS_EXPIRY_DAYS")
+                    {
                         LoginInfo.wPwdExpiryDays = Convert.ToInt32(_st.wValue);
-                    } else if (_st.wItemCode == "ACTIONCODE_EXPIRY_DAYS") {
+                    }
+                    else if (_st.wItemCode == "ACTIONCODE_EXPIRY_DAYS")
+                    {
                         LoginInfo.wACExpiryDays = Convert.ToInt32(_st.wValue);
-                    } else if (_st.wItemCode == "IS_CARD_READER_SOUND_ON") {
+                    }
+                    else if (_st.wItemCode == "IS_CARD_READER_SOUND_ON")
+                    {
                         LoginInfo.wIsCardReaderSoundOn = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "IS_ENABLE_ELITE") {
+                    }
+                    else if (_st.wItemCode == "IS_ENABLE_ELITE")
+                    {
                         LoginInfo.wIsEnabledElite = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "OPERATE_COMPCOMMRATE") {
+                    }
+                    else if (_st.wItemCode == "OPERATE_COMPCOMMRATE")
+                    {
                         LoginInfo.wOperateCompCommRate = Convert.ToDecimal(_st.wValue);
-                    } else if (_st.wItemCode == "IS_ENABLE_CASHROLLSMS") {
+                    }
+                    else if (_st.wItemCode == "IS_ENABLE_CASHROLLSMS")
+                    {
                         LoginInfo.wIsEnableCashRollSMS = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "IS_REPORT_BY_WCF") {
+                    }
+                    else if (_st.wItemCode == "IS_REPORT_BY_WCF")
+                    {
                         LoginInfo.wIsReportByWCF = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "MANILA_COMP") {
+                    }
+                    else if (_st.wItemCode == "MANILA_COMP")
+                    {
                         LoginInfo.wManilaCompNo = _st.wValue;
-                    } else if (_st.wItemCode == "MANILA_LOCGRP") {
+                    }
+                    else if (_st.wItemCode == "MANILA_LOCGRP")
+                    {
                         LoginInfo.wManilaLocationGrp = _st.wValue;
-                    } else if (_st.wItemCode == "ALLSELECT_ROLLMODE_COMP") {
+                    }
+                    else if (_st.wItemCode == "ALLSELECT_ROLLMODE_COMP")
+                    {
                         LoginInfo.wAllSelectRollModeCompNo = _st.wValue;
-                    } else if (_st.wItemCode == "SUPERPWD") {
+                    }
+                    else if (_st.wItemCode == "SUPERPWD")
+                    {
                         SysInfo.SUPERPWD = _st.wValue;
-                    } else if (_st.wItemCode == "IS_ENABLE_BTM_API") {
+                    }
+                    else if (_st.wItemCode == "IS_ENABLE_BTM_API")
+                    {
                         LoginInfo.wIsBTM_Api = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "IS_OPERATE_NEW_DB_FLOW") {
+                    }
+                    else if (_st.wItemCode == "IS_OPERATE_NEW_DB_FLOW")
+                    {
                         LoginInfo.wIsOperateNewDbFlow = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "IS_ENABLE_CRM_AGENT_CONTACT_METHOD") {
+                    }
+                    else if (_st.wItemCode == "IS_ENABLE_CRM_AGENT_CONTACT_METHOD")
+                    {
                         LoginInfo.wIsCRM_AgentContactMethod = _st.wValue == "Y";
-                    } else if (_st.wItemCode == "IS_ENABLE_PLACENOTIFYTRAN_MD") {
+                    }
+                    else if (_st.wItemCode == "IS_ENABLE_PLACENOTIFYTRAN_MD")
+                    {
                         LoginInfo.wIsPlaceNotifyTranMD = _st.wValue == "Y";
                     }
 
@@ -398,15 +453,18 @@ namespace RollsMary.Share.Global {
 
         #region CompCtrl / mSysTable->type = 'SYS'
 
-        public static string GetLoginInfoCtrlParam(string pItemCode) {
+        public static string GetLoginInfoCtrlParam(string pItemCode)
+        {
             if (!SysInfo.CompControlDict.Keys.Contains(pItemCode))
                 return "";
             else
                 return SysInfo.CompControlDict[pItemCode].ToString();
         }
 
-        public static string GetLoginInfoCtrlParam(string pItemCode, string pLineGrp) {
-            if (!string.IsNullOrEmpty(pLineGrp)) {
+        public static string GetLoginInfoCtrlParam(string pItemCode, string pLineGrp)
+        {
+            if (!string.IsNullOrEmpty(pLineGrp))
+            {
                 pItemCode = pItemCode + "_" + pLineGrp;
             }
             if (!SysInfo.CompControlDict.Keys.Contains(pItemCode))
@@ -424,15 +482,18 @@ namespace RollsMary.Share.Global {
             }
         }
 
-        public static string GetLoginInfoSysParam(string pItemCode) {
+        public static string GetLoginInfoSysParam(string pItemCode)
+        {
             if (!SysInfo.CompControlDict.Keys.Contains(pItemCode))
                 return "";
             else
                 return SysInfo.CompControlDict[pItemCode].ToString();
         }
 
-        public static string GetLoginInfoSysParam(string pItemCode, string pLineGrp) {
-            if (!string.IsNullOrEmpty(pLineGrp)) {
+        public static string GetLoginInfoSysParam(string pItemCode, string pLineGrp)
+        {
+            if (!string.IsNullOrEmpty(pLineGrp))
+            {
                 pItemCode = pItemCode + "_" + pLineGrp;
             }
             if (!SysInfo.SysDict.Keys.Contains(pItemCode))
@@ -480,12 +541,15 @@ namespace RollsMary.Share.Global {
         private static bool _isManilaComp;
         private static bool _allSelectRollModeCompNo;
 
-        public static bool IsManilaComp() {
+        public static bool IsManilaComp()
+        {
             return IsManilaComp(LoginInfo.wCompNo);
         }
 
-        public static bool IsManilaComp(Int64 _compNo) {
-            if (LoginInfo.wManilaCompNo != null) {
+        public static bool IsManilaComp(Int64 _compNo)
+        {
+            if (LoginInfo.wManilaCompNo != null)
+            {
                 Int64[] _manilaCompNo = LoginInfo.wManilaCompNo.Split(',').Select(x => Int64.Parse(x)).ToArray();
                 if (_manilaCompNo.Contains(_compNo))
                     return true;
@@ -493,12 +557,15 @@ namespace RollsMary.Share.Global {
             return false;
         }
 
-        public static bool IsAllSelectRollModeComp() {
+        public static bool IsAllSelectRollModeComp()
+        {
             return IsAllSelectRollModeComp(LoginInfo.wCompNo);
         }
 
-        public static bool IsAllSelectRollModeComp(Int64 _compNo) {
-            if (LoginInfo.wAllSelectRollModeCompNo != null) {
+        public static bool IsAllSelectRollModeComp(Int64 _compNo)
+        {
+            if (LoginInfo.wAllSelectRollModeCompNo != null)
+            {
                 Int64[] _allSelectRollModeCompNo = LoginInfo.wAllSelectRollModeCompNo.Split(',').Select(x => Int64.Parse(x)).ToArray();
                 if (_allSelectRollModeCompNo.Contains(_compNo))
                     return true;
@@ -510,9 +577,12 @@ namespace RollsMary.Share.Global {
 
         public static string MacAddress {
             get {
-                if (string.IsNullOrEmpty(__MacAddress)) {
-                    foreach (var nic in NetworkInterface.GetAllNetworkInterfaces()) {
-                        if (nic.NetworkInterfaceType == NetworkInterfaceType.Ethernet && nic.OperationalStatus == OperationalStatus.Up) {
+                if (string.IsNullOrEmpty(__MacAddress))
+                {
+                    foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
+                    {
+                        if (nic.NetworkInterfaceType == NetworkInterfaceType.Ethernet && nic.OperationalStatus == OperationalStatus.Up)
+                        {
                             __MacAddress = string.Join(":", nic.GetPhysicalAddress().GetAddressBytes().Select(q => q.ToString("X2")));
                         }
                     }
@@ -543,7 +613,8 @@ namespace RollsMary.Share.Global {
         public static string HelperPageInfo {
             get { return __HelperPageInfo; }
             set {
-                if ((value ?? "").Contains("PopupRemarkView") || (value ?? "").Contains("PopupActionByView")) {
+                if ((value ?? "").Contains("PopupRemarkView") || (value ?? "").Contains("PopupActionByView"))
+                {
                     return;
                 }
                 __HelperPageInfo = value;
@@ -580,7 +651,8 @@ namespace RollsMary.Share.Global {
             }
         }
 
-        public static bool isManilaLocationGrp(string _locationGrp) {
+        public static bool isManilaLocationGrp(string _locationGrp)
+        {
             string[] _manilaLocationGrp = /*LoginInfo.wManilaLocationGrp*/"".Split(',').ToArray();
             if (_manilaLocationGrp.Contains(_locationGrp))
                 return true;
@@ -593,16 +665,20 @@ namespace RollsMary.Share.Global {
         public static string OP_STR_ENDPOINT { get; set; }
 
         public static string UPDATETOOLS_ENDPOINT { get; set; }
+        public static bool USE_HTTPS { get; set; }
 
-        public static bool IsOK(string msg) {
+        public static bool IsOK(string msg)
+        {
             return "OK" == (msg ?? string.Empty).ToUpper();
         }
 
-        public static bool isTelbComp() {
+        public static bool isTelbComp()
+        {
             return isTelbComp(LoginInfo.wCompNo);
         }
 
-        public static bool isTelbComp(Int64 _compNo) {
+        public static bool isTelbComp(Int64 _compNo)
+        {
             if ((LoginInfo.wTelbCompNoAvailable ?? "").Contains("|" + _compNo.ToString() + "|"))
                 return true;
 
@@ -640,7 +716,8 @@ namespace RollsMary.Share.Global {
 
         public static string RollsMaryForMoniterKey {
             get {
-                if (string.IsNullOrEmpty(__RollsMaryForMoniterKey)) {
+                if (string.IsNullOrEmpty(__RollsMaryForMoniterKey))
+                {
                     __RollsMaryForMoniterKey = Guid.NewGuid().ToString();
                 }
 
@@ -681,9 +758,12 @@ namespace RollsMary.Share.Global {
         public static int RollsMaryLocationWidth {
             get { return __RollsMaryLocationWidth; }
             set {
-                if (value < 500) {
+                if (value < 500)
+                {
                     __RollsMaryLocationWidth = 500;
-                } else {
+                }
+                else
+                {
                     __RollsMaryLocationWidth = value;
                 }
             }
@@ -694,9 +774,12 @@ namespace RollsMary.Share.Global {
         public static int RollsMaryLocationHeight {
             get { return __RollsMaryLocationHeight; }
             set {
-                if (value < 300) {
+                if (value < 300)
+                {
                     __RollsMaryLocationHeight = 300;
-                } else {
+                }
+                else
+                {
                     __RollsMaryLocationHeight = value;
                 }
             }
@@ -751,7 +834,8 @@ namespace RollsMary.Share.Global {
         private static Dictionary<String, BitmapImage> __MDAgentTripListStatusIconList;
         public static Dictionary<String, BitmapImage> MDAgentTripListStatusIconList {
             get {
-                if (__MDAgentTripListStatusIconList == null) {
+                if (__MDAgentTripListStatusIconList == null)
+                {
                     string resourcePath = @"/RollsMary.Share;Component/Resources/images/Marketing/";
                     //Status:  L = Low =  clock,  H = Hight = waring,  N = None = Person
                     //  RollsMary.Share\Resources\Images\Marketing\icon_md_clock.png,   icon_md_waring.png, icon_md_person.png

@@ -1310,6 +1310,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptCompWinLossRollingTranResult> GetRptCompWinLossRollingTran(string pLocation, int pCompNo, string pCageCodeIn, string pYearMth, string pCurrCode) {
+            try {
+                List<GetRptCompWinLossRollingTranResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptCompWinLossRollingTran(pCompNo, pCageCodeIn, pLocation, pYearMth, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetRptCompWinLossTran_RollingResult> GetRptCompWinLossTran_Rolling(string pLocation, int pCompNo, string pYearMth, string pCurrCode) {
             try {
                 List<GetRptCompWinLossTran_RollingResult> _return = null;

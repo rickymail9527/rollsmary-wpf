@@ -269,7 +269,7 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetHotelRoomRt rt = new SetHotelRoomRt();
-
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -309,6 +309,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = 'T',
                     });
                 SetHotelRoomRt rt = new SetHotelRoomRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotelRoom(rt, ActionType.DELETE);
@@ -352,7 +353,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = await __repository.GetHotelAsync(_rt);
 

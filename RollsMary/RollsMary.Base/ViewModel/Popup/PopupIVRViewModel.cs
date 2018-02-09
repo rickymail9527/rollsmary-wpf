@@ -55,7 +55,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool __startedPINUpdate = false;
         private bool __startedPINReset = false;
 
-        private bool __NeedForceUpdateIVRPwd_Check = false; //OP#14145, 1月1日密碼認證長度必須為6-10位
+        private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
         private bool __forceUpdateIVRPwd = false;
 
         /// <summary>
@@ -1946,7 +1946,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                             RaisePropertyChanged("AllowAppIVRAction");
                         }
                     } else {
-                        ShowMessage(DialogType.Error, _rp.msg);
+
+                        switch (_rp.msg) {
+                            case "INACTIVE":
+                                ShowMessage(DialogType.Error, Lang.global_msgSUNAPPS_INACTIVE);
+                                break;
+                            default:
+                                ShowMessage(DialogType.Error, _rp.msg);
+                                break;
+                        }
+
                     }
                 }
 

@@ -93,6 +93,7 @@ namespace CRM.Marketing.ViewModel {
             SearchStr = __spvm.GetSearchStr();
             __corpEventTypeKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -178,7 +179,8 @@ namespace CRM.Marketing.ViewModel {
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageSize = __UcPagerVM.PageSize,
-                    pPageNum = __UcPagerVM.PageNum
+                    pPageNum = __UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetCorpEventLstRp _u = await __repository.GetCorpEventLstAsync(_rt);
@@ -273,7 +275,8 @@ namespace CRM.Marketing.ViewModel {
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod2,
-                        pSeq = 2, pVisibility = true,
+                        pSeq = 2,
+                        pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pDatePeriod_txtDatePeriod = Lang.wDate,
                         pDatePeriod_IsShowDateShift = false,
@@ -320,7 +323,7 @@ namespace CRM.Marketing.ViewModel {
                     break;
             }
         }
-     
+
         #endregion
     }
 }

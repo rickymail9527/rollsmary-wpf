@@ -200,6 +200,7 @@ namespace RollsMary.Agent.ViewModel {
         #region "private function"
         private async void LoadData() {
             UcMDChartTopInfoVM.UsrID = SearchPanelVM.UcStaffVM.wRowId;
+            UcMDChartTopInfoVM.Role = (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "";
             UcMDChartTopInfoVM.pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "";
             UcMDChartTopInfoVM.PreLoad();
 

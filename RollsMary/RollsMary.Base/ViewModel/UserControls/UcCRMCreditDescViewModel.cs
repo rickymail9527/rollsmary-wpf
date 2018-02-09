@@ -503,6 +503,29 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => PHP_To_KRW_Rate, ref __PHP_To_KRW_Rate, value); }
         }
 
+        private decimal __HKD_To_TWD_Rate;
+        public decimal HKD_To_TWD_Rate {
+            get { return __HKD_To_TWD_Rate; }
+            set { Set(() => HKD_To_TWD_Rate, ref __HKD_To_TWD_Rate, value); }
+        }
+
+        private decimal __PHP_To_TWD_Rate;
+        public decimal PHP_To_TWD_Rate {
+            get { return __PHP_To_TWD_Rate; }
+            set { Set(() => PHP_To_TWD_Rate, ref __PHP_To_TWD_Rate, value); }
+        }
+
+        private decimal __TWD_To_AUD_Rate;
+        public decimal TWD_To_AUD_Rate {
+            get { return __TWD_To_AUD_Rate; }
+            set { Set(() => TWD_To_AUD_Rate, ref __TWD_To_AUD_Rate, value); }
+        }
+
+        private decimal __TWD_To_KRW_Rate;
+        public decimal TWD_To_KRW_Rate {
+            get { return __TWD_To_KRW_Rate; }
+            set { Set(() => TWD_To_KRW_Rate, ref __TWD_To_KRW_Rate, value); }
+        }
         #endregion
 
 
@@ -893,6 +916,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 HKD_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 PHP_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 PHP_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+
+                HKD_To_TWD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "TWD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                PHP_To_TWD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "TWD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                TWD_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                TWD_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
             }
         }
         #endregion functions

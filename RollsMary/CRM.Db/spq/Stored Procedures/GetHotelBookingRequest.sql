@@ -6,7 +6,7 @@
       @pRegion VARCHAR(3) ,
       @pIsRejected CHAR(1) ,
       @pHotelRequest VARCHAR(20) ,
-	  @pHotelRequestRid BIGINT,
+      @pHotelRequestRid BIGINT,
       @pNumberOfRoom INT ,
       @pStartDate DATETIME2 ,
       @pFromStartDate DATETIME2 ,
@@ -22,8 +22,8 @@
     )
 AS
     BEGIN
-	-- SET NOCOUNT ON added to prevent extra result sets from
-	-- interfering with SELECT statements.
+    -- SET NOCOUNT ON added to prevent extra result sets from
+    -- interfering with SELECT statements.
         SET NOCOUNT ON;
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
@@ -97,7 +97,7 @@ AS
         FROM    CRM.dbo.mServiceCounter
         WHERE   RowID = @pCounterRid;
 
-		SET @vCompNo = ISNULL(@vCompNo, 10);
+        SET @vCompNo = ISNULL(@vCompNo, 10);
         SELECT  @vYearMth = CONCAT(wYear, wMonth)
         FROM    RollsMary.dbo.mSettlePeriod
         WHERE   wCompNo = @vCompNo
@@ -105,14 +105,14 @@ AS
                                               AND     wEndDateTime
 
     -- Insert statements for procedure here
-	;
+    ;
         WITH    cteRollingAmt
                   AS ( SELECT   wAgentCodeIn ,
-                                wGroupRollingHKD = SUM(wRollingHKD + wRollingInstantSettledHKD) ,
-                                wCompRollingHKD = SUM(CASE WHEN wCompNo = @vCompNo THEN wRollingHKD - wRollingInstantSettledHKD
+                                wGroupRollingHKD = SUM(wRollingAPlayHKD + wRollingBPlayHKD + wRollingInstantSettledAPlayHKD + wRollingInstantSettledBPlayHKD) ,
+                                wCompRollingHKD = SUM(CASE WHEN wCompNo = @vCompNo THEN (wRollingAPlayHKD + wRollingBPlayHKD) - (wRollingInstantSettledAPlayHKD + wRollingInstantSettledBPlayHKD)
                                                            ELSE 0
                                                       END)
-                       FROM     RollsMary.dbo.mAgentBalRollingMth
+                       FROM     RollsMary.dbo.mAgentBalRollingMonth
                        WHERE    wYearMth = @vYearMth
                        GROUP BY wAgentCodeIn
                      ),
@@ -138,41 +138,41 @@ AS
                        FROM     dbo.eHotelRequestDtl
                        GROUP BY wHotelRequestRid
                      ),
-				cteTaskSheetHotel AS (
-					SELECT 
-						hrd.wHotelRequestRid, hrd.wCounterRid, wCounterName = sc.wName, wHotelName = h.wName, 
-						wResponseRemark = REPLACE((SELECT STUFF(( SELECT CONCAT('|||' , h.wName, N': ', x.wRemark)
-																						FROM    dbo.eTaskSheet x
-																						WHERE   x.RowID = MAX(ts.RowId)
-																					  FOR
-																						XML PATH('')
-																					  ), 1, 3, '')), '|||', CONCAT(CHAR(10), CHAR(13), CHAR(10), CHAR(13)))
-					FROM 
-						dbo.eTaskSheet ts 
-					INNER JOIN
-						dbo.eHotelRequestDtl hrd ON ts.wRelatedRid = hrd.RowID
-					INNER JOIN
-						dbo.mHotel h ON hrd.wHotelCode = h.wCode
-					INNER JOIN
-						dbo.mServiceCounter sc ON ts.wCounterRid = sc.RowID
-					WHERE 
-						wRelatedType LIKE 'eHotelRequestDtl'
-					GROUP BY
-						hrd.wHotelRequestRid, hrd.wCounterRid, sc.wName, h.wName
-				), 
-				cteTaskSheetCounter AS (
-					SELECT 
-						wHotelRequestRid,
-						wResponseRemark = cte.wCounterName + CHAR(10) + CHAR(13) + (SELECT STUFF(( SELECT CONCAT(',' , x.wResponseRemark)
-																						FROM    cteTaskSheetHotel x
-																						WHERE	x.wHotelRequestRid = cte.wHotelRequestRid AND x.wCounterRid = cte.wCounterRid
-																					  FOR
-																						XML PATH('')
-																					  ), 1, 1, ''))
-					FROM
-						cteTaskSheetHotel cte
-					GROUP BY
-						cte.wHotelRequestRid, cte.wCounterRid, cte.wCounterName), 
+                cteTaskSheetHotel AS (
+                    SELECT 
+                        hrd.wHotelRequestRid, hrd.wCounterRid, wCounterName = sc.wName, wHotelName = h.wName, 
+                        wResponseRemark = REPLACE((SELECT STUFF(( SELECT CONCAT('|||' , h.wName, N': ', x.wRemark)
+                                                                                        FROM    dbo.eTaskSheet x
+                                                                                        WHERE   x.RowID = MAX(ts.RowId)
+                                                                                      FOR
+                                                                                        XML PATH('')
+                                                                                      ), 1, 3, '')), '|||', CONCAT(CHAR(10), CHAR(13), CHAR(10), CHAR(13)))
+                    FROM 
+                        dbo.eTaskSheet ts 
+                    INNER JOIN
+                        dbo.eHotelRequestDtl hrd ON ts.wRelatedRid = hrd.RowID
+                    INNER JOIN
+                        dbo.mHotel h ON hrd.wHotelCode = h.wCode
+                    INNER JOIN
+                        dbo.mServiceCounter sc ON ts.wCounterRid = sc.RowID
+                    WHERE 
+                        wRelatedType LIKE 'eHotelRequestDtl'
+                    GROUP BY
+                        hrd.wHotelRequestRid, hrd.wCounterRid, sc.wName, h.wName
+                ), 
+                cteTaskSheetCounter AS (
+                    SELECT 
+                        wHotelRequestRid,
+                        wResponseRemark = cte.wCounterName + CHAR(10) + CHAR(13) + (SELECT STUFF(( SELECT CONCAT(',' , x.wResponseRemark)
+                                                                                        FROM    cteTaskSheetHotel x
+                                                                                        WHERE	x.wHotelRequestRid = cte.wHotelRequestRid AND x.wCounterRid = cte.wCounterRid
+                                                                                      FOR
+                                                                                        XML PATH('')
+                                                                                      ), 1, 1, ''))
+                    FROM
+                        cteTaskSheetHotel cte
+                    GROUP BY
+                        cte.wHotelRequestRid, cte.wCounterRid, cte.wCounterName), 
                 tResult
                   AS ( SELECT   ehr.wEventCodeRid ,
                                 0 AS wSeqNo ,
@@ -276,7 +276,7 @@ AS
                                 CASE WHEN @pLangCd = 'en-gb' THEN rqAgent.wEName
                                      ELSE rqAgent.wCName
                                 END AS wReqAgentCodeByName,
-								tsc.wResponseRemark
+                                tsc.wResponseRemark
                        FROM     dbo.eHotelRequest ehr
                                 INNER JOIN RollsMary.dbo.mAgent rqAgent ON rqAgent.wAgentCodeIn = ehr.wReqAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mUsr usr ON usr.RowID = ehr.wUpdBy
@@ -288,7 +288,7 @@ AS
                                 LEFT JOIN @vData_ReqCounterRid v ON v.SelectionItem = ehr.wReqCounterRid
                                 LEFT JOIN @vData_Status vs ON vs.SelectionItem = ehr.wStatus
                                 LEFT JOIN cteHotelRequestDtl ehd ON ehd.wHotelRequestRid = ehr.RowID
-								LEFT JOIN cteTaskSheetCounter tsc ON tsc.wHotelRequestRid = ehr.RowID
+                                LEFT JOIN cteTaskSheetCounter tsc ON tsc.wHotelRequestRid = ehr.RowID
                        WHERE    1 = ( CASE WHEN @pTaskType = 'MA' THEN ( dbo.HasServiceCounterAccessToHotel(@pCounterRid, wHotelCodeSCV) )
                                            WHEN @pTaskType = 'MR' THEN CASE WHEN ehr.wCounterRid = @pCounterRid THEN 1
                                                                             ELSE 0
@@ -333,7 +333,7 @@ AS
                                 AND ( @vStatusCount <= 0
                                       OR vs.SelectionItem IS NOT NULL
                                     )
-							    AND ( @pHotelRequestRid IS NULL OR @pHotelRequestRid = ehr.RowID )
+                                AND ( @pHotelRequestRid IS NULL OR @pHotelRequestRid = ehr.RowID )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(1)
@@ -348,6 +348,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		   FETCH NEXT @pPageSize ROWS ONLY
-			OPTION  ( RECOMPILE );
+           FETCH NEXT @pPageSize ROWS ONLY
+            OPTION  ( RECOMPILE );
     END;

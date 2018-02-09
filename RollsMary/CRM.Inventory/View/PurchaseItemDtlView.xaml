@@ -1,22 +1,31 @@
-﻿<local:BaseCore x:Class="CRM.Inventory.View.PurchaseItemDtlView"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"              
-        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"      
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
-        xmlns:fa="http://schemas.fontawesome.io/icons/">
+﻿<local:BaseCore
+    x:Class="CRM.Inventory.View.PurchaseItemDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:fa="http://schemas.fontawesome.io/icons/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base">
 
     <DockPanel LastChildFill="True">
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
                         <Setter.Value>
@@ -36,20 +45,32 @@
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type TextBox}">
                                 <Grid>
-                                    <Border Background="White" BorderBrush="#FF7D8683" BorderThickness="0,0,0,1"/>
-                                    <ScrollViewer x:Name="PART_ContentHost" Margin="5,0,0,0" VerticalAlignment="Center" />
-                                    <Label Margin="0,0,0,0" x:Name="WaterMarkLabel" Content="{TemplateBinding Tag}" 
-                                           VerticalAlignment="Center" HorizontalAlignment="Center"
-                                            Visibility="Collapsed" Foreground="LightGray" FontSize="16" />
+                                    <Border
+                                        Background="White"
+                                        BorderBrush="#FF7D8683"
+                                        BorderThickness="0,0,0,1" />
+                                    <ScrollViewer
+                                        x:Name="PART_ContentHost"
+                                        Margin="5,0,0,0"
+                                        VerticalAlignment="Center" />
+                                    <Label
+                                        x:Name="WaterMarkLabel"
+                                        Margin="0,0,0,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Content="{TemplateBinding Tag}"
+                                        FontSize="16"
+                                        Foreground="LightGray"
+                                        Visibility="Collapsed" />
                                 </Grid>
                                 <ControlTemplate.Triggers>
                                     <MultiTrigger>
                                         <MultiTrigger.Conditions>
-                                            <Condition Property="Text" Value=""/>
+                                            <Condition Property="Text" Value="" />
                                         </MultiTrigger.Conditions>
-                                        <Setter Property="Visibility" TargetName="WaterMarkLabel" Value="Visible"/>
+                                        <Setter TargetName="WaterMarkLabel" Property="Visibility" Value="Visible" />
                                     </MultiTrigger>
-                                    <Trigger Property="IsEnabled" Value="False" >
+                                    <Trigger Property="IsEnabled" Value="False">
                                         <Setter Property="Foreground" Value="DimGray" />
                                     </Trigger>
                                 </ControlTemplate.Triggers>
@@ -62,10 +83,10 @@
 
         <StackPanel DockPanel.Dock="Top">
             <!--<fa:FontAwesome Icon="Edit" Background="Black"  Width="50" Height="50" FontSize="20" Foreground="Red"/>-->
-            <StackPanel Orientation="Horizontal" >
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" >
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                        <TextBlock Text="{x:Static lang:Lang.typePURCHASEITEMDTL_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typePURCHASEITEMDTL_Core}" />
                     </StackPanel>
 
                 </StackPanel>
@@ -75,7 +96,7 @@
         <AdornerDecorator>
             <DockPanel>
                 <DockPanel.Resources>
-                    <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter"/>
+                    <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                 </DockPanel.Resources>
                 <StackPanel>
                     <StackPanel.Resources>
@@ -86,116 +107,230 @@
                             <Setter Property="MinWidth" Value="100" />
                             <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
                             <Setter Property="Margin" Value="10,0,5,0" />
-                            <Setter Property="Width" Value="200"/>
+                            <Setter Property="Width" Value="200" />
                         </Style>
                     </StackPanel.Resources>
                     <StackPanel>
-                        <!--Row 3-->
+                        <!--  Row 3  -->
                         <StackPanel>
 
-                            <!--Details-->
+                            <!--  Details  -->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsAddMode}" >
-                                            <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchItem}"></TextBlock>
-                                            <TextBox Style="{StaticResource WaterMarkStyle}" Tag="{x:Static lang:Lang.txtSearchByBarcode}"
-                                                 Text="{Binding InputBarcode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  Width="150" FontSize="16" Height="30">
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        IsEnabled="{Binding IsEnable}"
+                                        Orientation="Horizontal">
+                                        <StackPanel IsEnabled="{Binding IsAddMode}" Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchItem}" />
+                                            <TextBox
+                                                Width="150"
+                                                Height="30"
+                                                FontSize="16"
+                                                Style="{StaticResource WaterMarkStyle}"
+                                                Tag="{x:Static lang:Lang.txtSearchByBarcode}"
+                                                Text="{Binding InputBarcode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                                                 <TextBox.InputBindings>
-                                                    <KeyBinding Key="Return" 
-                                                    Command="{Binding SearchBarcodeCmd}"/>
+                                                    <KeyBinding Key="Return" Command="{Binding SearchBarcodeCmd}" />
                                                 </TextBox.InputBindings>
                                             </TextBox>
-                                            <Button Command="{Binding SearchBarcodeCmd}" 
-                                                Background="Transparent" 
-                                                BorderBrush="Transparent" 
-                                                Padding="5,0,10,0" MinWidth="20"
+                                            <Button
+                                                MinWidth="20"
+                                                Padding="5,0,10,0"
+                                                Background="Transparent"
+                                                BorderBrush="Transparent"
+                                                Command="{Binding SearchBarcodeCmd}"
                                                 IsEnabled="{Binding IsAddmode}">
                                                 <Button.Content>
-                                                    <fa:ImageAwesome Icon="Search" Foreground="Blue" Height="20" ToolTip="{x:Static lang:Lang.txtSearchByBarcode}"/>
+                                                    <fa:ImageAwesome
+                                                        Height="20"
+                                                        Foreground="Blue"
+                                                        Icon="Search"
+                                                        ToolTip="{x:Static lang:Lang.txtSearchByBarcode}" />
                                                 </Button.Content>
                                             </Button>
-                                            <TextBox Style="{StaticResource WaterMarkStyle}" Tag="{x:Static lang:Lang.txtSearchBySerialNo}" 
-                                                 Text="{Binding InputSerialNo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="150" FontSize="16" Height="30"
-                                                 IsEnabled="{Binding IsAddmode}">
+                                            <TextBox
+                                                Width="150"
+                                                Height="30"
+                                                FontSize="16"
+                                                IsEnabled="{Binding IsAddmode}"
+                                                Style="{StaticResource WaterMarkStyle}"
+                                                Tag="{x:Static lang:Lang.txtSearchBySerialNo}"
+                                                Text="{Binding InputSerialNo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                                                 <TextBox.InputBindings>
-                                                    <KeyBinding Key="Return" 
-                                                    Command="{Binding SearchSerialNoCmd}"/>
+                                                    <KeyBinding Key="Return" Command="{Binding SearchSerialNoCmd}" />
                                                 </TextBox.InputBindings>
                                             </TextBox>
-                                            <Button Command="{Binding SearchSerialNoCmd}" 
-                                                Background="Transparent" 
-                                                BorderBrush="Transparent" 
-                                                Padding="5,0,10,0" MinWidth="20">
+                                            <Button
+                                                MinWidth="20"
+                                                Padding="5,0,10,0"
+                                                Background="Transparent"
+                                                BorderBrush="Transparent"
+                                                Command="{Binding SearchSerialNoCmd}">
                                                 <Button.Content>
-                                                    <fa:ImageAwesome Icon="Search" Foreground="Blue" Height="20" ToolTip="{x:Static lang:Lang.txtSearchBySerialNo}"/>
+                                                    <fa:ImageAwesome
+                                                        Height="20"
+                                                        Foreground="Blue"
+                                                        Icon="Search"
+                                                        ToolTip="{x:Static lang:Lang.txtSearchBySerialNo}" />
                                                 </Button.Content>
                                             </Button>
                                         </StackPanel>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                        <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}"></TextBlock>
-                                        <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsAddMode}"/>
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        IsEnabled="{Binding IsEnable}"
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}" />
+                                        <editors:AutoCompleteTextBox
+                                            Width="100"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsAddMode}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{Binding ItemCategoryProvider, Mode=OneWay, IsAsync=True}"
+                                            Text="{Binding ItemCategoryName, Mode=TwoWay}"
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedCategory"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                        <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
-                                        <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsAddMode}"/>
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        IsEnabled="{Binding IsEnable}"
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}" />
+                                        <editors:AutoCompleteTextBox
+                                            Width="100"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsAddMode}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{Binding ItemProvider}"
+                                            Text="{Binding ItemName, Mode=TwoWay}"
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedItem"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                        <uc:UcAmountView DataContext="{Binding UcAmountVM}"/>
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        IsEnabled="{Binding IsEnable}"
+                                        Orientation="Horizontal">
+                                        <uc:UcAmountView DataContext="{Binding UcAmountVM}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        IsEnabled="{Binding IsEnable}"
+                                        Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PurchaseDtlResultData.wQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                        <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}"></TextBlock>
-                                        <ComboBox ItemsSource="{Binding StatusLst}" SelectedValue="{Binding SelectedStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnable}">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wValidDate1}" />
+                                        <TextBox
+                                                Width="160"
+                                                Margin="5,0,0,0"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding PurchaseDtlResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        IsEnabled="{Binding IsEnable}"
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{Binding StatusLst}"
+                                            SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
                                     </StackPanel>
                                     <StackPanel Orientation="Vertical" Visibility="{Binding IsVisSerialItem}">
-                                        <StackPanel Orientation="Horizontal" >
-                                            <TextBlock   Style="{StaticResource LabelStyle}" MinWidth="100" TextAlignment ="Left" Height="31" Width="200">
-                                                    <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemSerialNo}"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                Width="200"
+                                                Height="31"
+                                                MinWidth="100"
+                                                Style="{StaticResource LabelStyle}"
+                                                TextAlignment="Left">
+                                                <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemSerialNo}" />
                                             </TextBlock>
-                                            <Button HorizontalAlignment="Right" Margin="0,0,0,0"
-                                                    Command="{Binding NewDtlCmd}"  
-                                                    Background="Transparent" BorderBrush="Transparent"
-                                                    ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                                    IsEnabled="False"
-                                                    Visibility="Collapsed">
+                                            <Button
+                                                Margin="0,0,0,0"
+                                                HorizontalAlignment="Right"
+                                                Background="Transparent"
+                                                BorderBrush="Transparent"
+                                                Command="{Binding NewDtlCmd}"
+                                                IsEnabled="False"
+                                                ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                                Visibility="Collapsed">
                                                 <Button.Content>
-                                                    <fa:ImageAwesome Icon="PlusCircle" Foreground="Gray" Height="20"/>
+                                                    <fa:ImageAwesome
+                                                        Height="20"
+                                                        Foreground="Gray"
+                                                        Icon="PlusCircle" />
                                                 </Button.Content>
                                             </Button>
                                         </StackPanel>
-                                        <b:ListViewEx ItemsSource="{Binding PurchaseItemSerialLstByItemData}"  Margin="0,0,0,20"                                            
-                                              SelectionMode="Single" Tag="ItemSerialListByItemData"  SelectedItem="{Binding ItemSerialLstByItemResult, Mode=TwoWay}"                              
-                                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                              ContextMenu="{StaticResource Template_ContextMenu_All}"
-                                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
-                                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                              VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200">
+                                        <b:ListViewEx
+                                            MinHeight="150"
+                                            MaxHeight="200"
+                                            Margin="0,0,0,20"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                            ContextMenu="{StaticResource Template_ContextMenu_All}"
+                                            ItemsSource="{Binding PurchaseItemSerialLstByItemData}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                            SelectedItem="{Binding ItemSerialLstByItemResult, Mode=TwoWay}"
+                                            SelectionMode="Single"
+                                            Tag="ItemSerialListByItemData">
                                             <b:ListViewEx.View>
                                                 <GridView>
                                                     <GridViewColumn Header="">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <StackPanel Orientation="Horizontal" Visibility="Collapsed">
-                                                                    <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                                                            IsEnabled="{Binding wIsDeny, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"/>
-                                                                    <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" 
-                                                                            IsEnabled="{Binding wIsDeny, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"/>
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        IsEnabled="{Binding wIsDeny, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        IsEnabled="{Binding wIsDeny, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wSerialNo}" DisplayMemberBinding="{Binding wSerialNo}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wSerialNo}" Header="{x:Static lang:Lang.wSerialNo}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

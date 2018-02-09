@@ -82,6 +82,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\OptionLst\RoomAllotmentNameDeptLst.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Messages\EditTaskSheetTypeMessage.cs" />
     <Compile Include="Model\TeamMemberTransaction.cs" />
@@ -110,6 +111,8 @@
     </Compile>
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="Service\IMasterRepository.cs" />
+    <Compile Include="ViewModel\EventDtlViewModel.cs" />
+    <Compile Include="ViewModel\EventLstViewModel.cs" />
     <Compile Include="ViewModel\TravelPackageTypeLstViewModel.cs" />
     <Compile Include="ViewModel\TravelPackageTypeDtlViewModel.cs" />
     <Compile Include="ViewModel\EventCodeDtlViewModel.cs" />
@@ -176,6 +179,12 @@
     <Compile Include="ViewModel\ServiceCounterLstViewModel.cs" />
     <Compile Include="ViewModel\VoucherLstViewModel.cs" />
     <Compile Include="ViewModel\WorkLogLstViewModel.cs" />
+    <Compile Include="View\EventDtlView.xaml.cs">
+      <DependentUpon>EventDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EventLstView.xaml.cs">
+      <DependentUpon>EventLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TravelPackageTypeLstView.xaml.cs">
       <DependentUpon>TravelPackageTypeLstView.xaml</DependentUpon>
     </Compile>
@@ -376,6 +385,14 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\EventDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EventLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TravelPackageTypeLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -669,9 +686,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingAirTicketRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingFerryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -727,6 +741,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseSubtypeRp.datasource">
@@ -882,6 +902,9 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetEventCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetEventRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetExpenseSubtypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -967,14 +990,10 @@
     <None Include="Service References\MasterService\MasterService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1.wsdl" />
     <None Include="Service References\MasterService\MasterService1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
@@ -1033,37 +1052,10 @@
     <None Include="Service References\MasterService\configuration.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\MasterService\MasterService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService94.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService95.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService96.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService97.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService98.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\MasterService\MasterService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

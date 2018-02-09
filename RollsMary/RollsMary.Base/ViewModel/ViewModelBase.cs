@@ -489,7 +489,7 @@ namespace RollsMary.Base.ViewModel {
 
                         _isCheckActionCode2nd = (pCheckType == Action_CheckingType.ActionCode) ? _rf.wChkActionCode == 'Y' : _rf.wChkAuthActionCode == 'Y';
                     } else {
-                        ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pActionType + "_type"));
+                        ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pActionType + "_type"), 6, true);
                         return;
                     }
 

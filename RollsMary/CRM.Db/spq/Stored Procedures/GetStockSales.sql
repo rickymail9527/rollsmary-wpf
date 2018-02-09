@@ -36,7 +36,8 @@ AS
                 ss_t.wCancelDt ,
                 ss_t.wCancelReasonCd ,
                 ss_t.wCancelOtherReason ,
-                'N' AS RecordState
+                'N' AS RecordState,
+                ss_t.wTotalCost
         FROM    dbo.eStockSales ss_t
         WHERE   @pRowID = ss_t.RowID;                                                 
     END;

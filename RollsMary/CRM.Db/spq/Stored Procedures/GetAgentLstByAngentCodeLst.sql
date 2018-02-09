@@ -28,10 +28,10 @@ BEGIN
 	)
 	
     SELECT
-		wAgentCode,
+		wAgentCode=REPLACE(wAgentCode, ' ', ''),
 		a.wAgentCode_Old,
 		a.wAgentCodeIn,
-		wAgentCode_Display,
+		wAgentCode_Display=REPLACE(wAgentCode_Display, ' ', ''),
 		wName = CASE WHEN @pLangCd = 'en-GB' THEN a.wEName ELSE a.wCName END,
 		a.wNickName
     FROM RollsMary.dbo.mAgent AS a

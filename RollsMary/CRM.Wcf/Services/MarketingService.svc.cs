@@ -605,6 +605,23 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+        public SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt) {
+            SetCorpEventImportRp _rp = new SetCorpEventImportRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.SetCorpEventImport(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region "送禮/特批"
@@ -923,6 +940,26 @@ namespace CRM.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
+            return _rp;
+        }
+        #endregion
+
+        #region 活動代碼
+        public GetEventCodeListRp GetEventCodeList(GetEventCodeListRt pRt) {
+            GetEventCodeListRp _rp = new GetEventCodeListRp();
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetEventCodeList(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
         #endregion

@@ -19,8 +19,13 @@
     [wCrtBy]          BIGINT          NOT NULL,
     [wUpdDt]          DATETIME2 (7)   NOT NULL,
     [wUpdBy]          BIGINT          NOT NULL,
+    [wNoticeRecord]   NVARCHAR (300)  NULL,
+    [wStoreLocation]  NVARCHAR (300)  NULL,
+    [wMaturityDate]   DATETIME2 (7)   NULL,
     CONSTRAINT [PK_ePurchase] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

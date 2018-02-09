@@ -145,7 +145,7 @@ SELECT @vErrCode, @vErrMsg
                                 wUpdBy = tmp.wUpdBy
                         FROM    dbo.eCorpEventAgent AS d
                                 INNER JOIN #sDataSet_SetCorpEventAgent tmp ON d.RowID = tmp.RowID
-                        WHERE   d.RowID = tmp.RowID;
+                        WHERE   d.RowID = tmp.RowID AND d.RowID >0;
 
 						--當代理邀請名單的回復不等於參加時，要更新貴賓名單的確認出席人數為0
 						UPDATE  ceg
@@ -155,6 +155,27 @@ SELECT @vErrCode, @vErrMsg
                                 INNER JOIN #sDataSet_SetCorpEventAgent t ON ceg.wCorpEventRid = t.wCorpEventRid
                                 AND ceg.wAgentCodeIn = t.wAgentCodeIn
 						WHERE t.wResponseType='-1' OR t.wResponseType='ABSENT'
+
+                        --更新節目管理列表上的確認出席人數
+                        SELECT  ceg.wCorpEventRid ,
+                                wGuestInvited = ISNULL(SUM(ceg.wGuestInvited), 0) ,
+                                wGuestAttend = ISNULL(SUM(ceg.wGuestAttend), 0),
+                        		wCfmGuestAttend=ISNULL(SUM(ceg.wCfmGuestAttend), 0)
+                        INTO    #tmpCountSummary
+                        FROM    eCorpEventGuest ceg
+                        WHERE   ceg.wCorpEventRid IN (
+                                SELECT  wCorpEventRid
+                                FROM    #sDataSet_SetCorpEventAgent )
+                                AND ceg.wStatus = 'A'
+                        GROUP BY ceg.wCorpEventRid ;
+
+                        UPDATE ce
+                        SET wGuestInvited = tmp.wGuestInvited,
+                            wGuestAttend = tmp.wGuestAttend ,
+                        	wCfmGuestAttend = tmp.wCfmGuestAttend
+                        FROM eCorpEvent ce
+                        INNER JOIN #tmpCountSummary tmp ON ce.RowID = tmp.wCorpEventRid
+
                     END;
                 ELSE
                     IF @pActionType = 'D'
@@ -242,4 +263,6 @@ SELECT @vErrCode, @vErrMsg
         EXEC sp_xml_removedocument @sDocHandle;
         IF OBJECT_ID('tempdb..#sDataSet_SetCorpEventAgent') IS NOT NULL
             DROP TABLE #sDataSet_SetCorpEventAgent;
+        IF OBJECT_ID('tempdb..#tmpCountSummary') IS NOT NULL
+            DROP TABLE #tmpCountSummary;
     END;

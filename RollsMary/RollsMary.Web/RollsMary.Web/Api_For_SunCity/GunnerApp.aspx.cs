@@ -1,20 +1,16 @@
 ﻿//using RollsMary.Data.DataContext.MasterContext;
+using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share.Global.Constants;
 //using RollsMary.Data.RequestModels.Master;
 using RollsMary.Share.Helper;
-using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using RollsMary.Web.Helpers;
 using System;
-using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Xml.Linq;
-using RollsMary.Data.RequestModels.WebApi;
-using RollsMary.Data.DataContext.WebApiContext;
 
 namespace RollsMary.Web.Api_For_SunCity {
     public partial class GunnerApp : System.Web.UI.Page {
@@ -64,23 +60,23 @@ namespace RollsMary.Web.Api_For_SunCity {
 
                     InitSysInfo.Instance.Init();
 
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pApiName = __apiName,
-                        pSrc = "SunCity",
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pFailCnt = 0,
-                        pStatus = "O",
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        //wCurDateTime = DateTime.UtcNow.AddHours(8),
-                        //wSrc = "SunCity",
-                        //wTranType = "I",
-                        //wApiName = __apiName,
-                        //wQueryStr = Util.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        //wPostData = _postData,
-                        //wFailCnt = 0
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pApiName = __apiName,
+                    //    pSrc = "SunCity",
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    //wCurDateTime = DateTime.UtcNow.AddHours(8),
+                    //    //wSrc = "SunCity",
+                    //    //wTranType = "I",
+                    //    //wApiName = __apiName,
+                    //    //wQueryStr = Util.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    //wPostData = _postData,
+                    //    //wFailCnt = 0
+                    //};
 
                     if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
 
@@ -109,16 +105,17 @@ namespace RollsMary.Web.Api_For_SunCity {
                                         );
                     }
 
-                    _log.pResponse = __responseXml.ToString();
+                    //_log.pResponse = __responseXml.ToString();
 
-                    _webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    //_webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("GunnerApp", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_SC", "GunnerApp", __apiName, __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("GunnerApp", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_SC", "GunnerApp", __apiName, __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }

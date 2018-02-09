@@ -219,12 +219,13 @@ namespace CRM.Booking.ViewModel {
 
         private async Task DeleteData(GetTravelAgencyInvoiceResult result) {
             var rt = new SetTravelAgencyInvoiceRt {
+                bIp = LoginInfo.wCurrentIp,
                 bMainCompNo = LoginInfo.wCompMainNo,
                 pLst = new[] {
                     new SetTravelAgencyInvoiceResult {
                         RowID = result.RowID,
                         wStatus = 'T',
-                        wUpdDt = DateTime.Now,
+                        wUpdDt = RollsMary.Share.Utils.Now,
                         wUpdBy = base.UpdateUserRid ?? 0,
                     }
                 }
@@ -284,7 +285,8 @@ namespace CRM.Booking.ViewModel {
                 pIsLoadBaseHotel = '1',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetHotelList(_rt);
@@ -300,7 +302,8 @@ namespace CRM.Booking.ViewModel {
                 pStatus = ' ',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = UcPagerVM.PageNum,
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetTravelAgencyInvoice(_rt);
@@ -340,7 +343,8 @@ namespace CRM.Booking.ViewModel {
                 pTravelAgencyInvoiceRid = -1,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetTravelAgencyInvoice(request);

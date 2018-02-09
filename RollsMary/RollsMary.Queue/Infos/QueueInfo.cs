@@ -11,6 +11,7 @@ using SMSEngine;
 using SMSEngine.Models;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -319,7 +320,7 @@ namespace RollsMary.Queue.Infos {
             List<GetDocumentByRefRid_QueueResult> _rtnList = null;
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory, "O").ToList();
                 }
             } catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
@@ -961,6 +962,7 @@ namespace RollsMary.Queue.Infos {
                         List<Share.Models.SMS.ChipTranStoreModel> _ChipTranStoreLst = new List<Share.Models.SMS.ChipTranStoreModel>();
                         SMSTelbAgentDailySumModel _dataHeader = new SMSTelbAgentDailySumModel();
                         SMSEasyBetAgentDailyModel _EasyBetAgentDaily = new SMSEasyBetAgentDailyModel();
+                        SMSAgentTranLogModel _SMSAgentTranLog = new SMSAgentTranLogModel();
                         List<SMSEasyBetAgentDaily_CustModel> _EasyBetCust = new List<SMSEasyBetAgentDaily_CustModel>();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
@@ -1283,7 +1285,6 @@ namespace RollsMary.Queue.Infos {
                                     _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pExtNo });
                                 }
                                 break;
-
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                                 _EasyBetAgentDaily = _dc.GetEasyBetAgentDailySMSInfo(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetAgentDailyModel>()).FirstOrDefault();
                                 _EasyBetCust = _dc.GetEasyBetAgentDailySMSCustLst(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetAgentDaily_CustModel>()).ToList();
@@ -1302,6 +1303,29 @@ namespace RollsMary.Queue.Infos {
                                     _smsRecipientType = RecipientType.AGENT;
                                     _smsDataObj = _EasyBetAgentDaily;
                                 }
+                                break;
+                            case SMSTemplateType.SMS_AGENTTRAN:
+                                _SMSAgentTranLog = _dc.GetSMSAgentTranLog(pRt.pRowID, 'N').Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSAgentTranLogModel>()).FirstOrDefault();
+
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTTRAN;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTTRAN;
+                                _smsType = SMSTemplateType.SMS_AGENTTRAN.ToString();
+
+                                if (!string.IsNullOrEmpty(_SMSAgentTranLog.wAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(_SMSAgentTranLog.wAgentCodeIn).FirstOrDefault();
+                                    _EasyBetAgentDaily.wWrittenLang = _agent.wWrittenLang;
+                                    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                    _smsEbolaKey = "tranlog";
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _smsDataObj = _SMSAgentTranLog;
+                                }
+
+                                if (!string.IsNullOrEmpty(_SMSAgentTranLog.wLineGrp)) {
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_AGENTTRAN.ToString() + "_" + _SMSAgentTranLog.wLineGrp);
+                                } else {
+                                    ManageSMSTypeList.Add(_smsType);
+                                }
+
                                 break;
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                                 #region SMS_AGENT_FOLLOW_UPD
@@ -1435,7 +1459,9 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                                SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                            }
                             _telStr = "";
                             foreach (eSMSTelDtl _tel in _SMSTelDtl) {
                                 if (!string.IsNullOrEmpty(_telStr))
@@ -2347,5 +2373,57 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetDocumentByGuidResult> ProcessThumbnailPhoto(string pGuid, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+            int? pErrCode = 0;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetDocumentByGuid(pGuid, 'O').ToList();
+
+                    foreach (GetDocumentByGuidResult data in _rtnList) {
+                        string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                        if (_fileExt.Contains(data.wDocExt.ToUpper())) {
+                            GetDocumentByGuidResult dataM = new GetDocumentByGuidResult();
+                            GetDocumentByGuidResult dataS = new GetDocumentByGuidResult();
+                            List<GetDocumentByGuidResult> dataMList = new List<GetDocumentByGuidResult>();
+                            List<GetDocumentByGuidResult> dataSList = new List<GetDocumentByGuidResult>();
+
+                            dataM = data;
+                            dataM.wSizeType = 'M';
+                            dataM.RowID = 0;
+                            dataMList.Add(dataM);
+                            Binary binM = dataM.wFileData;
+
+                            dataS = data;
+                            dataS.wSizeType = 'S';
+                            dataS.RowID = 0;
+                            dataSList.Add(dataS);
+                            Binary binS = dataS.wFileData;
+
+                            XElement pXML_M = null;
+                            string _pXMLStr_M = Transform.ToXML<GetDocumentByGuidResult>(dataMList).InnerXml;
+                            pXML_M = XElement.Parse(_pXMLStr_M);
+
+                            _dc.SetDocument(pXML_M, 'I', data.wCompNo, Utils.ResampleJPG(binM.ToArray(), 750), 'N', "", ref pErrCode, ref pMsg).ToList();
+
+                            XElement pXML_S = null;
+                            string _pXMLStr_S = Transform.ToXML<GetDocumentByGuidResult>(dataSList).InnerXml;
+                            pXML_S = XElement.Parse(_pXMLStr_S);
+
+                            _dc.SetDocument(pXML_M, 'I', data.wCompNo, Utils.ResampleJPG(binM.ToArray(), 75), 'N', "", ref pErrCode, ref pMsg).ToList();
+
+                        }
+                    }
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

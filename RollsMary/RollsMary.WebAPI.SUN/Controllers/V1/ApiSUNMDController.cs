@@ -13,7 +13,11 @@ using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNMDController : ApiController {
+
+        //write db
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        //readonly db
+        public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         [HttpPost]
         public string GetVersion() {
@@ -36,7 +40,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wLst = new List<AgentFollowListDataModel>();
                     List<SUNMD_GetAgentFollowListResult> _lst = new List<SUNMD_GetAgentFollowListResult>();
 
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                         _lst = _dc.SUNMD_GetAgentFollowList(pRt.pUserID).ToList();
                     }
                     if (_lst.Any()) {
@@ -111,7 +115,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     string _pXMLAgentCodeInStr = Transform.ToXML<GetAgentMDInfoRtDataModel>(pRt.pAgentList).InnerXml;
                     pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
 
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                         _tripLst = _dc.SUNMD_GetAgentTripLst(pXMLAgentCodeIn, pRt.pStartDatetime, pRt.pEndDatetime).ToList();
                         _eventLst = _dc.SUNMD_GetAgentEventLst(pXMLAgentCodeIn, pRt.pStartDatetime, pRt.pEndDatetime).ToList();
                         _activitylst = _dc.SUNMD_GetAgentActivityLst(pXMLAgentCodeIn, pRt.pStartDatetime, pRt.pEndDatetime).ToList();
@@ -234,6 +238,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             SUNMD_EditActivityResult _rtn = new SUNMD_EditActivityResult();
 
             List<EditActivityRt> _wLst = new List<EditActivityRt>();
+            pRt.wReminderDt = pRt.wReminder == "N" ? null : pRt.wReminderDt;
             _wLst.Add(pRt);
 
             if (!ModelState.IsValid) {
@@ -277,7 +282,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wLst = new List<RptRollingSumModel>();
                     List<SUNMD_GetRptRollingSumResult> _lst = new List<SUNMD_GetRptRollingSumResult>();
 
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                         _lst = _dc.SUNMD_GetRptRollingSum(pRt.pStartDate, pRt.pEndDate).ToList();
                     }
                     if (_lst.Any()) {
@@ -312,7 +317,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
 
                 //Get Data
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pFromDate, pRt.pToDate).ToList();
 
                     _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
@@ -356,7 +361,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     // Task List
                     List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
-                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn && w.wDataType == "ACTIVITY").ToList();
 
                     List<ActivityModel> _activityList = new List<ActivityModel>();
                     foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {
@@ -452,7 +457,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wLst = new List<GetCurActiveRollTranDataModel>();
                 List<SUNMD_GetCurActiveRollTranResult> _lst = new List<SUNMD_GetCurActiveRollTranResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _lst = _dc.SUNMD_GetCurActiveRollTran(pRt.pAgentCodeIn).ToList();
                 }
                 if (_lst.Any()) {
@@ -482,7 +487,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 List<SUNMD_GetMDContactNoteOptionListResult> _lst = new List<SUNMD_GetMDContactNoteOptionListResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _lst = _dc.SUNMD_GetMDContactNoteOptionList().ToList();
                 }
                 if (_lst.Any()) {
@@ -516,7 +521,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     SUNMD_GetMDContactNotesByRowIDResult _rtn = new SUNMD_GetMDContactNotesByRowIDResult();
                     List<SUNMD_GetMDContactNotesDtlByRowIDResult> _rtndtl = new List<SUNMD_GetMDContactNotesDtlByRowIDResult>();
 
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                         _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
                         _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo, pRt.pRowID).ToList();
                     }
@@ -596,7 +601,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 SUNMD_GetAgentDatingByRowIDResult _result = new SUNMD_GetAgentDatingByRowIDResult();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.SUNMD_GetAgentDatingByRowID(pRt.pRowID, "zh-TW").FirstOrDefault();
 
 
@@ -660,7 +665,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 SUNMD_GetAgentContactByRowIDResult _result = new SUNMD_GetAgentContactByRowIDResult();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.SUNMD_GetAgentContactByRowID(pRt.pRowID).FirstOrDefault();
                 }
 
@@ -835,7 +840,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 List<SUNMD_GetAgentDatingOptionListResult> _lst = new List<SUNMD_GetAgentDatingOptionListResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _lst = _dc.SUNMD_GetAgentDatingOptionList("zh-TW").ToList();
                 }
                 if (_lst.Any()) {
@@ -1057,5 +1062,70 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    return Json(_rp);
         //}
 
+
+
+        #region //3.0 GetHasActivityAgentCountByDate
+        [HttpPost]
+        public JsonResult<GetHasActivityAgentCountByDateRp> GetHasActivityAgentCountByDate(GetHasActivityAgentCountByDateRt pRt) {
+            GetHasActivityAgentCountByDateRp _rp = new GetHasActivityAgentCountByDateRp();
+
+            try {
+                List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    XElement pXML = null;
+                    if (pRt.wAgentCodeInLst != null) {
+                        string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _result = _dc.SUNMD_GetHasActivityAgentCountByDate(pXML, pRt.wFmDate, pRt.wToDate).ToList();
+                }
+
+                if (_result != null && _result.Count() > 0) {
+                    _rp.wResult = (from o in _result.Where(r => r.wDataType == "Group")
+                                   where o.wDate != null
+                                   select new HasActivityAgentCountByDateModel {
+                                       wDate = o.wDate.Value.ToString("yyyy-MM-dd"),
+                                       wHasActivityAgentCount = o.wHasActivityAgentCount ?? 0,
+                                       wAgentCodeInList = GetSubHasActivityAgent(_result.Where(r => r.wDataType == "AgentList").ToList(), o.wDate.Value)
+                                   }).ToList();
+
+
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private List<AgentCodeInModel> GetSubHasActivityAgent(List<SUNMD_GetHasActivityAgentCountByDateResult> pList, DateTime pDate) {
+            List<AgentCodeInModel> _rtnList = new List<AgentCodeInModel>();
+            if (pList != null) {
+                _rtnList = (from o in pList
+                            where o.wDataType == "AgentList" && o.wDate != null && o.wDate.Value == Convert.ToDateTime(pDate)
+                            select new AgentCodeInModel {
+                                wAgentCodeIn = o.wAgentCodeIn
+                            }).ToList();
+            }
+
+            return _rtnList;
+        }
+
+
+        #endregion
+
+
     }
+
+
+
 }

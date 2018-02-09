@@ -316,6 +316,7 @@ namespace CRM.Master.ViewModel {
 
                 SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
                 SetExpenseSubtypeRp _rp = new SetExpenseSubtypeRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -362,6 +363,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = 'A'
                     });
                 SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetExpenseSubtype(rt, ActionType.DELETE);
@@ -403,7 +405,7 @@ namespace CRM.Master.ViewModel {
         private void LoadExpenseTypeData() {
             IsBusy = true;
             try {
-                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ' });
+                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>(_u.wLst.OrderBy(q => q.wCode));
                     ObservableCollection<Option> expenseTypeLst = new ObservableCollection<Option>();

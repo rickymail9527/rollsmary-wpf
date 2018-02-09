@@ -64,6 +64,9 @@ namespace CRM.Inventory.ViewModel {
         private decimal _originalUcAmountVMAmount;
         private string _originalSelectedPurchaseType;
         private string _originalRemarks;
+        private string _originalStoreLocation;
+        private string _originalNoticeRecord;
+        private DateTime? _originalMaturityDate;
         private ObservableCollection<GetPurchaseDtlLstResult> _originalPurchaseDtlLstData;
         #endregion
         public PurchaseDtlViewModel(IInventoryRepository pRepository) {
@@ -181,6 +184,12 @@ namespace CRM.Inventory.ViewModel {
             get { return this._IsCustomerOrder; }
             set {
                 Set(() => IsCustomerOrder, ref _IsCustomerOrder, value);
+                if (!value && PurchaseResultData != null && PurchaseResultData.wMaturityDate != null) {
+                    PurchaseResultData.wMaturityDate = null;
+                }
+                if (SelectedPurchaseStatus == "COMPLETE" && value && PurchaseResultData.wMaturityDate == null)
+                    PurchaseResultData.wMaturityDate = Convert.ToDateTime(DateTime.Now.AddDays(90).ToShortDateString());
+
             }
         }
 
@@ -288,6 +297,8 @@ namespace CRM.Inventory.ViewModel {
             get { return this._SelectedPurchaseStatus; }
             set {
                 Set(() => SelectedPurchaseStatus, ref _SelectedPurchaseStatus, value);
+                if (value == "COMPLETE" && IsCustomerOrder && PurchaseResultData.wMaturityDate == null)
+                    PurchaseResultData.wMaturityDate = Convert.ToDateTime(DateTime.Now.AddDays(90).ToShortDateString());
             }
         }
         private ObservableCollection<Option> __PurchaseStatusLst;
@@ -444,7 +455,7 @@ namespace CRM.Inventory.ViewModel {
             UcAmountVM.IsShowWin = false;
             UcAmountVM.IsShowStore = true;
             UcAmountVM.IsPopup = false;
-            UcAmountVM.IsEnabledwCurrCode = true;
+            UcAmountVM.IsEnabledwCurrCode = false;
             UcAmountVM.VisCompNo = false;
             UcAmountVM.VisCurrCode = Visibility.Visible;
             UcAmountVM.IsTenk = false;
@@ -819,12 +830,12 @@ namespace CRM.Inventory.ViewModel {
             //供應商
             if (SelectedVendorName == null) {
                 if (!string.IsNullOrWhiteSpace(VendorName) && VendorLst != null && VendorLst.Count > 0) {
-                    if (VendorLst.Where(obj => obj.Title == VendorName).ToList().Count == 0) {
+                    if (VendorLst.Count(obj => obj.Title == VendorName) == 0) {
                         VendorName = string.Empty;
                         ShowMessage(DialogType.Warning, Lang.msgSupplierError);
                         return false;
                     } else {
-                        SelectedVendorName = VendorLst.Where(dl => dl.Title == VendorName).FirstOrDefault();
+                        SelectedVendorName = VendorLst.FirstOrDefault(dl => dl.Title == VendorName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(VendorName) && (VendorLst == null || VendorLst.Count == 0)) {
                     VendorName = string.Empty;
@@ -835,12 +846,12 @@ namespace CRM.Inventory.ViewModel {
             //入貨倉庫
             if (Selectedhouse == null) {
                 if (!string.IsNullOrWhiteSpace(HouseName) && WarehouseLst != null && WarehouseLst.Count > 0) {
-                    if (WarehouseLst.Where(obj => obj.Title == HouseName).ToList().Count == 0) {
+                    if (WarehouseLst.Count(obj => obj.Title == HouseName) == 0) {
                         HouseName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wInWarehouse)));
                         return false;
                     } else {
-                        Selectedhouse = WarehouseLst.Where(dl => dl.Title == HouseName).FirstOrDefault();
+                        Selectedhouse = WarehouseLst.FirstOrDefault(dl => dl.Title == HouseName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(HouseName) && (WarehouseLst == null || WarehouseLst.Count == 0)) {
                     HouseName = string.Empty;
@@ -1027,7 +1038,7 @@ namespace CRM.Inventory.ViewModel {
                     _lst[1] = Utils.CastWithPropertyNames<GetPurchaseResult>(PurchaseResultData);
                     _lst[1].RowID = 0;
                     _lst[1].wPurchaseStatus = "OPEN";
-                    _lst[1].wCrtDt = System.DateTime.Now;
+                    _lst[1].wCrtDt = RollsMary.Share.Utils.Now;
                     _lst[1].wUpdDt = _lst[1].wCrtDt;
                     _lst[1].RecordState = "I";
 
@@ -1068,6 +1079,13 @@ namespace CRM.Inventory.ViewModel {
 
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bIp = LoginInfo.wCurrentIp;
+
+                //datime 转string 转到WCF 解决时区
+                if (_rt.pLst != null)
+                    _rt.pLst.Foreach(item => item.wMaturityDt = item.wMaturityDate?.ToString(ConstantString.STR_DATE) ?? null);
+
+                if (_rt.pDtlLst != null)
+                    _rt.pDtlLst.Foreach(item => item.wValidDt = item.wValidDate?.ToString(ConstantString.STR_DATE) ?? null);
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1399,6 +1417,9 @@ namespace CRM.Inventory.ViewModel {
             _originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
             _originalSelectedPurchaseType = SelectedPurchaseType;
             _originalRemarks = PurchaseResultData?.wRemarks ?? "";
+            _originalStoreLocation = PurchaseResultData?.wStoreLocation ?? "";
+            _originalNoticeRecord = PurchaseResultData?.wNoticeRecord ?? "";
+            _originalMaturityDate = PurchaseResultData?.wMaturityDate;
             if (PurchaseDtlLstData != null) {
                 foreach (var item in PurchaseDtlLstData) {
                     var p = (GetPurchaseDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
@@ -1427,6 +1448,12 @@ namespace CRM.Inventory.ViewModel {
             if (_originalSelectedPurchaseType != SelectedPurchaseType)
                 return false;
             if (_originalRemarks != (PurchaseResultData?.wRemarks ?? ""))
+                return false;
+            if (_originalStoreLocation != (PurchaseResultData?.wStoreLocation ?? ""))
+                return false;
+            if (_originalNoticeRecord != (PurchaseResultData?.wNoticeRecord ?? ""))
+                return false;
+            if (_originalMaturityDate != (PurchaseResultData?.wMaturityDate))
                 return false;
             if (_originalPurchaseDtlLstData.Count != (PurchaseDtlLstData?.Count() ?? 0))
                 return false;

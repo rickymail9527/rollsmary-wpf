@@ -5,8 +5,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -23,9 +21,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
         #endregion CLEANUP
 
-        #region PRIVATE VARIABLES
         private IBookingRepository __repository;
-        #endregion PRIVATE VARIABLES
 
         #region PROPERTY
         private DataList<GetCashTransferLst_UserControlResult> __cashTransferLst_UserControlData;
@@ -63,50 +59,34 @@ namespace CRM.Booking.ViewModel.UserControls {
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.UCCASHTRANSFER;
             TitleName = Lang.txtUcCashTransfer;
-            base.Set_ViewModel();
         }
         #endregion OVERRIDE FUNCTIONS
 
-        #region EVENTS
-        private void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    LoadData();
-                    break;
-            }
-        }
-        #endregion EVENTS
-
         #region ASYNC CALLS
         public async Task LoadData() {
-            IsBusy = true;
-            try {
-                GetCashTransferLst_UserControlRt _rt = new GetCashTransferLst_UserControlRt() {
-                    pBookingRid = BookingRid,
-                    pLangCd = LoginInfo.wUsrSysLang
-                };
+            if (BookingRid > 0) {
+                try {
+                    var _rt = new GetCashTransferLst_UserControlRt() {
+                        pBookingRid = BookingRid,
+                        pLangCd = LoginInfo.wUsrSysLang,
+                        bIp = LoginInfo.wCurrentIp
+                    };
 
-                GetCashTransferLst_UserControlRp _u = await __repository.GetCashTransferLst_UserControlAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        List<GetCashTransferLst_UserControlResult> _lst = _u.wLst.ToList();
-
-                        CashTransferLst_UserControlData = new DataList<GetCashTransferLst_UserControlResult>(_lst);
+                    var _rp = await Task.Factory.StartNew(() => __repository.GetCashTransferLst_UserControl(_rt));
+                    if (_rp.msg == "OK") {
+                        if (_rp.wLst?.Length > 0) {
+                            CashTransferLst_UserControlData = new DataList<GetCashTransferLst_UserControlResult>(_rp.wLst);
+                        } else {
+                            CashTransferLst_UserControlData?.Clear();
+                        }
                     } else {
-                        if (CashTransferLst_UserControlData != null)
-                            CashTransferLst_UserControlData.Clear();
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
                 }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            #endregion ASYNC CALLS
         }
-        #endregion ASYNC CALLS
     }
 }

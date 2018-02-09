@@ -164,7 +164,8 @@ namespace CRM.Master.ViewModel {
                     pDate = this.SearchPanelVM.UcDateVM.wDate.GetValueOrDefault(DateTime.Now.Date),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetServiceCounterLogLstRp _u = await __repository.GetServiceCounterLogLstAsync(_rt, LoginInfo.wUsrSysLang);
                 if (_u.msg == "OK") {

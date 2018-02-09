@@ -2058,5 +2058,35 @@ namespace RollsMary.Data.Infos.Telebet {
             }
 
         }
+
+        public List<GetEasyBetGameHistBySessionIDResult> GetEasyBetGameHistBySessionID(GetEasyBetGameHistBySessionIDRt pRt, ref string pMsg) {
+            List<GetEasyBetGameHistBySessionIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetEasyBetGameHistBySessionID(pRt.pSessionID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetEasyBetGameRollingHistBySessionIDResult> GetEasyBetGameRollingHistBySessionID(GetEasyBetGameRollingHistBySessionIDRt pRt, ref string pMsg) {
+            List<GetEasyBetGameRollingHistBySessionIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetEasyBetGameRollingHistBySessionID(pRt.pSessionID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

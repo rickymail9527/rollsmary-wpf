@@ -89,7 +89,7 @@
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
                                     <TextBlock>
-                                        <Run Style="{DynamicResource FontAwesome}" Text="&#xf055;" />
+                                        <Run Style="{StaticResource FontAwesome}" Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
                                 </Button>
@@ -408,7 +408,7 @@
                                         b:GridViewSort.PropertyName="wUpdByCName"
                                         DisplayMemberBinding="{Binding wUpdByCName}"
                                         Header="{x:Static lang:Lang.wUpdBy}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -488,7 +488,7 @@
                                         b:GridViewSort.PropertyName="wUpdByCName"
                                         DisplayMemberBinding="{Binding wUpdByName}"
                                         Header="{x:Static lang:Lang.wUpdBy}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

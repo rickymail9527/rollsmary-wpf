@@ -88,6 +88,9 @@ namespace RollsMary.Agent.ViewModel {
                 __UcAgentCreditLabelVM = null;
             }
 
+            if (_UcDataSummaryByPeriodVM_Rolling != null) {
+                _UcDataSummaryByPeriodVM_Rolling.Cleanup();
+            }
 
 
             base.Cleanup();
@@ -2760,7 +2763,8 @@ namespace RollsMary.Agent.ViewModel {
                     __UcCompanyVM.IsShowCurrCode = false;
                     __UcCompanyVM.IsShowLocation = true;
                     __UcCompanyVM.wCompNo = 0;
-                    __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
+                    //  __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
                 }
                 return __UcCompanyVM;
             }
@@ -4371,19 +4375,20 @@ namespace RollsMary.Agent.ViewModel {
 
         #region Function
 
-        private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCompNo":
-                case "SelectedLocation":
-                    UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-                    UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-                    UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
-                    break;
+        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+        //private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wCompNo":
+        //        case "SelectedLocation":
+        //            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+        //            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+        //            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+        //            break;
 
-                default:
-                    break;
-            }
-        }
+        //        default:
+        //            break;
+        //    }
+        //}
 
         private void Check_HeaderVis() {
             IsShowAgentRemark = Check_RoleFunction("VIEW", "AGENTREMARK");
@@ -4520,9 +4525,11 @@ namespace RollsMary.Agent.ViewModel {
         private void Load_UcDataSummaryByPeriodVM_Rolling() {
             UcDataSummaryByPeriodVM_Rolling.UcDateVM.wYear = __UcDateVM.wYear;
             UcDataSummaryByPeriodVM_Rolling.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+
+            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+            //UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+            //UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+            //UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
             UcDataSummaryByPeriodVM_Rolling.IsShow = true;
         }
 
@@ -4567,6 +4574,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wAgentCName") };
             GridViewColumn _Col_wDnAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wDnAgentCName") };
             GridViewColumn _Col_wBorrower = new GridViewColumn { Header = Lang.global_txtBorrower, DisplayMemberBinding = new Binding("wBorrower") };
+            GridViewColumn _Col_wRealCustName = new GridViewColumn { Header = Lang.txtHasRealCustName, DisplayMemberBinding = new Binding("wRealCustName") };
             GridViewColumn _Col_wCreditDay = new GridViewColumn { Header = Lang.txtNumOfDay, DisplayMemberBinding = new Binding("wCreditDay") };
             GridViewColumn _Col_wDaysPassed = new GridViewColumn { Header = Lang.wDaysPassed, DisplayMemberBinding = new Binding("wDaysPassed") };
 
@@ -4666,11 +4674,11 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wOutstanding_V2_NS = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_NSettle") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding_V2_Store = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //Type
             GridViewColumn _Col_wIOUType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wIOUType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
@@ -4744,7 +4752,7 @@ namespace RollsMary.Agent.ViewModel {
             //修改明細
             GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
             GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
-            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options } };
+            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options_All } };
             GridViewColumn _Col_wDealCName = new GridViewColumn { Header = Lang.global_txtAgentStaffName, DisplayMemberBinding = new Binding("wDealCName") };
             GridViewColumn _Col_wPlayRatio = new GridViewColumn { Header = Lang.global_txtPercentageSign, DisplayMemberBinding = new Binding("wPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
             GridViewColumn _Col_wCapitalRemark = new GridViewColumn { Header = Lang.global_txtCapitalRemark, DisplayMemberBinding = new Binding("wCapitalRemark") };
@@ -7316,6 +7324,7 @@ namespace RollsMary.Agent.ViewModel {
             GridColumn _Dev_Col_wAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wAgentCName") };
             GridColumn _Dev_Col_wDnAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wDnAgentCName") };
             GridColumn _Dev_Col_wBorrower = new GridColumn { Header = Lang.global_txtBorrower, Binding = new Binding("wBorrower") };
+            GridColumn _Dev_Col_wRealCustName = new GridColumn { Header = Lang.txtHasRealCustName, Binding = new Binding("wRealCustName") };
             GridColumn _Dev_Col_wCreditDay = new GridColumn { Header = Lang.txtNumOfDay, Binding = new Binding("wCreditDay") };
             GridColumn _Dev_Col_wDaysPassed = new GridColumn { Header = Lang.wDaysPassed, Binding = new Binding("wDaysPassed") };
 
@@ -7549,6 +7558,7 @@ namespace RollsMary.Agent.ViewModel {
                     _DevGridCol.Add(_Dev_Col_wAgentCName);
                     _DevGridCol.Add(_Dev_Col_wCheckOutDateTime);
                     _DevGridCol.Add(_Dev_Col_wBorrower);
+                    _DevGridCol.Add(_Dev_Col_wRealCustName);
                     _DevGridCol.Add(_Dev_Col_wRefNo);
                     _DevGridCol.Add(_Dev_Col_wAmount);
                     _DevGridCol.Add(_Dev_Col_wOutstanding);
@@ -7567,6 +7577,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
+                    _GridView.Columns.Add(_Col_wRealCustName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);

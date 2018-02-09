@@ -395,6 +395,12 @@
     <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamListByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamMemberList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ReportService\RollsMary.Report.ReportService.OPDB_GetReportOperateCompOptLst_REPORTRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

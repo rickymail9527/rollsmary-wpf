@@ -7,6 +7,7 @@
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 
@@ -211,7 +212,7 @@
                             Width="{TemplateBinding Width}"
                             Padding="5,5,5,0"
                             VerticalAlignment="Bottom"
-                            Style="{DynamicResource FontAwesome}"
+                            Style="{StaticResource FontAwesome}"
                             Text="{TemplateBinding Content}"
                             TextAlignment="Center" />
                     </Border>
@@ -424,7 +425,7 @@
                             x:Name="ContentHeader"
                             Width="{TemplateBinding Width}"
                             Padding="5,5,5,0"
-                            Style="{DynamicResource FontAwesome}"
+                            Style="{StaticResource FontAwesome}"
                             Text="{TemplateBinding Content}"
                             TextAlignment="Left" />
                     </Border>

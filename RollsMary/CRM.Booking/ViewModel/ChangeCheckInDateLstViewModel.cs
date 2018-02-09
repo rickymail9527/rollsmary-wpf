@@ -193,7 +193,8 @@ namespace CRM.Booking.ViewModel {
             var request = new GetHotelChangeCheckInListRt() {
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
             request.pAction = string.IsNullOrWhiteSpace(__spvm.UcList1VM.Key) ? "" : __spvm.UcList1VM.Key;
             try {
