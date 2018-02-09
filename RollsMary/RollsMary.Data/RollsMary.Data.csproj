@@ -1581,6 +1581,7 @@
     <Compile Include="RequestModels\Base\GetMDTeamAnalysisRt.cs" />
     <Compile Include="RequestModels\Base\GetMDTeamContactRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_BaseRt.cs" />
+    <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_V2Rt.cs" />
     <Compile Include="RequestModels\Base\GetTeamMemberList_MDDRt.cs" />
     <Compile Include="RequestModels\Base\SetCalendarInfoRt.cs" />
     <Compile Include="RequestModels\Base\GetCalendarInfoRt.cs" />
