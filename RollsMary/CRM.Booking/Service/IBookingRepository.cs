@@ -537,6 +537,7 @@ namespace CRM.Booking.Service {
         Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
 
         Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt GetBookingTravelPackageRt);
 
         GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
 

@@ -2421,6 +2421,17 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
+        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt getBookingTravelPackageRt) {
+            GetBookingTravelPackageLstRp _rtn = new GetBookingTravelPackageLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBookingTravelPackageLst(getBookingTravelPackageRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
             GetBookingTravelPackageRp _rtn = new GetBookingTravelPackageRp();
