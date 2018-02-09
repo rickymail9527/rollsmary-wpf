@@ -15282,6 +15282,9 @@
   <data name="typeSETTLETRANINSTANTLST_Core" xml:space="preserve">
     <value>即出佣金紀錄</value>
   </data>
+  <data name="typeSETTLEINSTANTMANAGEMENT_Core" xml:space="preserve">
+    <value>即出佣金管理</value>
+  </data>
   <data name="typeSETTLETRANLST_Core" xml:space="preserve">
     <value>出糧管理</value>
   </data>
@@ -26052,5 +26055,38 @@
   </data>
   <data name="typeSETTLEINSTANTCARDSETLST_Core" xml:space="preserve">
     <value>即出咭管理</value>
+  </data>
+  <data name="txtCash_CommRate" xml:space="preserve">
+    <value>現金佣金率</value>
+  </data>
+  <data name="txtCash_PointRate" xml:space="preserve">
+    <value>現金積分率</value>
+  </data>
+  <data name="txtCapital_CommRate" xml:space="preserve">
+    <value>股本佣金率</value>
+  </data>
+  <data name="txtCapital_PointRate" xml:space="preserve">
+    <value>股本積分率</value>
+  </data>
+  <data name="txtIOUPointRate" xml:space="preserve">
+    <value>IOU積分率</value>
+  </data>
+  <data name="txtCompIOUCommRate" xml:space="preserve">
+    <value>公司IOU佣金率</value>
+  </data>
+  <data name="txtCompIOUPointRate" xml:space="preserve">
+    <value>公司IOU積分率</value>
+  </data>
+  <data name="txtInterestCommRate" xml:space="preserve">
+    <value>月息佣金率</value>
+  </data>
+  <data name="txtInterestPointRate" xml:space="preserve">
+    <value>月息積分率</value>
+  </data>
+  <data name="txtHavePoint" xml:space="preserve">
+    <value>有積分</value>
+  </data>
+  <data name="txtPermanentMonSettle" xml:space="preserve">
+    <value>永久即出月結佣</value>
   </data>
 </root>

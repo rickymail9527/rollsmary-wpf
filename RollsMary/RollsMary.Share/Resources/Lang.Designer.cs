@@ -19619,6 +19619,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 股本佣金率.
+        /// </summary>
+        public static string txtCapital_CommRate {
+            get {
+                return ResourceManager.GetString("txtCapital_CommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金(iPad).
         /// </summary>
         public static string txtCapital_iPad {
@@ -19642,6 +19651,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCapital_MRolling_10K {
             get {
                 return ResourceManager.GetString("txtCapital_MRolling_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股本積分率.
+        /// </summary>
+        public static string txtCapital_PointRate {
+            get {
+                return ResourceManager.GetString("txtCapital_PointRate", resourceCulture);
             }
         }
         
@@ -20173,6 +20191,24 @@ namespace RollsMary.Share.Resources {
         public static string txtCash {
             get {
                 return ResourceManager.GetString("txtCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金佣金率.
+        /// </summary>
+        public static string txtCash_CommRate {
+            get {
+                return ResourceManager.GetString("txtCash_CommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金積分率.
+        /// </summary>
+        public static string txtCash_PointRate {
+            get {
+                return ResourceManager.GetString("txtCash_PointRate", resourceCulture);
             }
         }
         
@@ -21255,6 +21291,24 @@ namespace RollsMary.Share.Resources {
         public static string txtCompGroupRollMothlyAmt {
             get {
                 return ResourceManager.GetString("txtCompGroupRollMothlyAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司IOU佣金率.
+        /// </summary>
+        public static string txtCompIOUCommRate {
+            get {
+                return ResourceManager.GetString("txtCompIOUCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司IOU積分率.
+        /// </summary>
+        public static string txtCompIOUPointRate {
+            get {
+                return ResourceManager.GetString("txtCompIOUPointRate", resourceCulture);
             }
         }
         
@@ -27930,6 +27984,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有積分.
+        /// </summary>
+        public static string txtHavePoint {
+            get {
+                return ResourceManager.GetString("txtHavePoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有轉碼.
         /// </summary>
         public static string txtHaveRolling {
@@ -28857,11 +28920,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 月息佣金率.
+        /// </summary>
+        public static string txtInterestCommRate {
+            get {
+                return ResourceManager.GetString("txtInterestCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 應派息日期.
         /// </summary>
         public static string txtInterestDateOpt {
             get {
                 return ResourceManager.GetString("txtInterestDateOpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 月息積分率.
+        /// </summary>
+        public static string txtInterestPointRate {
+            get {
+                return ResourceManager.GetString("txtInterestPointRate", resourceCulture);
             }
         }
         
@@ -29222,6 +29303,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIOUPenaltyTotalDtl {
             get {
                 return ResourceManager.GetString("txtIOUPenaltyTotalDtl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IOU積分率.
+        /// </summary>
+        public static string txtIOUPointRate {
+            get {
+                return ResourceManager.GetString("txtIOUPointRate", resourceCulture);
             }
         }
         
@@ -36596,6 +36686,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPermanentCity {
             get {
                 return ResourceManager.GetString("txtPermanentCity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 永久即出月結佣.
+        /// </summary>
+        public static string txtPermanentMonSettle {
+            get {
+                return ResourceManager.GetString("txtPermanentMonSettle", resourceCulture);
             }
         }
         
@@ -59782,6 +59881,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSETTLEINSTANTLSTRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeSETTLEINSTANTLSTRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 即出佣金管理.
+        /// </summary>
+        public static string typeSETTLEINSTANTMANAGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEINSTANTMANAGEMENT_Core", resourceCulture);
             }
         }
         
