@@ -499,9 +499,11 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (ExpenseTypeResultLst != null && value != null) {
                     if (ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Any()) {
                         ExpenseTypeId = ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Select(s => s.RowID).FirstOrDefault();
+                        ExpenseSubTypeId = 0;
                     }
                 } else {
                     ExpenseTypeId = 0;
+                    ExpenseSubTypeId = 0;
                 }
             }
         }
