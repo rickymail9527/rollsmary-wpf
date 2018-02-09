@@ -1722,7 +1722,10 @@ namespace RollsMary.Marker.ViewModel {
                             wSite = wSite,
                             wAmountForeign = UcAmountVM.wAmount,
                             wBetLocation = wBetLocation,
-                            wFxRateHKD = UcAmountVM.wFxRate
+                            wFxRateHKD = UcAmountVM.wFxRate,
+                            wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
+                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : UcAmountVM.wFxRate
+
                         },
 
                         IOUSourceDtl = _IOUSourceDtl
