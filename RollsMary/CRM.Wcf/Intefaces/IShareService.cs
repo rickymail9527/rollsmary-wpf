@@ -385,5 +385,18 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAirportList")]
         GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt);
         #endregion
+
+        #region
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetUsrSMSTel_ForManage")]
+        CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetUsrSMSGroupBySMSType")]
+        CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt);
+        #endregion
     }
 }

@@ -217,6 +217,7 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
+    <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
     <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
@@ -1786,7 +1787,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService22.xsd">
       <SubType>Designer</SubType>
-    </None>
+    </None>   
     <None Include="Service References\BaseService\BaseService3.xsd">
       <SubType>Designer</SubType>
     </None>

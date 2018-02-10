@@ -1072,6 +1072,31 @@ namespace CRM.Share.Service {
             return _rtn;
         }
         #endregion
+
+        #region 
+        public CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt) {
+            CRM_GetUsrSMSTel_ForManageRp _rtn = new CRM_GetUsrSMSTel_ForManageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CRM_GetUsrSMSTel_ForManage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt) {
+            CRM_GetUsrSMSGroupBySMSTypeRp _rtn = new CRM_GetUsrSMSGroupBySMSTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CRM_GetUsrSMSGroupBySMSType(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }
 

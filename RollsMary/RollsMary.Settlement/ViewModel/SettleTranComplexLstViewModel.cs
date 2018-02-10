@@ -398,6 +398,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override void Run_SearchCommand() {
             // Set UcPagerVM.PageNum in LoadCheckLastMthEndPeriod_BeforeFilter()
+            SearchStr_Org = _spvm.GetSearchStr();
             //_UcPagerVM.PageNum = 1;
             __isCentralLogin = (LoginInfo.wCompNo.ToString() == SysInfo.GetLoginInfoCtrlParam("CENTRALCAGE_ID")) ? true : false;
 
@@ -1078,12 +1079,20 @@ namespace RollsMary.Settlement.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadSettle();
-                    LoadSettleCommSummary();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadSettle();
+                        LoadSettleCommSummary();
+                    }
                     break;
 
                 case "SortParam":
-                    LoadSettle();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadSettle();
+                    }
                     break;
             }
         }

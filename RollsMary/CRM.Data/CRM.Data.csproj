@@ -585,6 +585,7 @@
     <Compile Include="RequestModels\Report\GetRptVoucherRt.cs" />
     <Compile Include="RequestModels\Report\GetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Report\GetTravelAgencyList_ReportRt.cs" />
+    <Compile Include="RequestModels\Share\CRM_GetUsrSMSGroupBySMSTypeRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAirportListForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetBookingRelatedExpTranLstRt.cs" />
@@ -679,6 +680,7 @@
     <Compile Include="RequestModels\Master\SetLookUpRt.cs" />
     <Compile Include="RequestModels\Master\SetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Share\SetDocument_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\CRM_GetUsrSMSTel_ForManageRt.cs" />
     <Compile Include="RequestModels\Share\SetTaskSheetUsr_ShareRt.cs" />
     <Compile Include="RequestModels\Share\SetUnqualifiedRt.cs" />
     <Compile Include="RequestModels\Share\SetCustomQueryColumn_ShareRt.cs" />
