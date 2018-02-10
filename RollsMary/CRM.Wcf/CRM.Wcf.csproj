@@ -460,6 +460,7 @@
     <Compile Include="ResponseModels\Share\GetTaskSheetType_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetUsrLstRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetUsr_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTravelAgencyList_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTravelPackageList_ShareRp.cs" />
     <Compile Include="ResponseModels\Master\GetRoomAllotmentServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Share\GetRoomAllotment_ShareRp.cs" />

@@ -630,6 +630,7 @@
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetType_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetUsrLstRt.cs" />
+    <Compile Include="RequestModels\Share\GetTravelAgencyList_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTravelPackageList_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonRelationshipRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonPreferenceRt.cs" />
