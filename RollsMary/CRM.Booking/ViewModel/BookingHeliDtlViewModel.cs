@@ -547,6 +547,11 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => RouteRID, ref __routeRID, value);
                 GetPriceCostAndHandlingFee();
+
+                //直升機，處理中狀態，修改了大單的出發日期，客戶資料那裡的出發日期要跟著變化
+                // 不能在save那里设置 因为客户会可能修改日期后直接确认消费
+                if (ActionBookingHelicopterResultData.pPassengerDetailsResult?.Count() > 0 && ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P")
+                    ActionBookingHelicopterResultData.pPassengerDetailsResult.Foreach(item => item.wRouteRid = value);
             }
         }
 
@@ -724,11 +729,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private string __statusName;
-        public string StatusName {
-            get { return GetStatus(__statusName); }
+        public string StatusName => GetStatus(Status);
+
+        private string __status;
+        public string Status {
+            get { return __status; }
             set {
-                Set(() => StatusName, ref __statusName, value);
+                Set(() => Status, ref __status, value);
+                this.RaisePropertyChanged("StatusName");
             }
         }
 
@@ -1039,11 +1047,13 @@ namespace CRM.Booking.ViewModel {
         public override bool Before_SaveCommand() {
             string locationName = LoginInfo.wLocationName;
             string location = LoginInfo.wLocation;
-            if (!ValidateBooking()) {
-                return false;
-            }
+            // 臨時改變BookingStatus For Checking
+            var oldBookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
+            ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = Status;
+            var hasError = !ValidateBooking();
+            ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = oldBookingStatus;
 
-            return base.Before_SaveCommand();
+            return hasError ? false : base.Before_SaveCommand();
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
@@ -1122,7 +1132,7 @@ namespace CRM.Booking.ViewModel {
                     if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                         OldVoucherLstData = new ObservableCollection<SeteVoucherResult>();
                         EnableHeliFieldsForTravelPkg();
-                        StatusName = "P";
+                        Status = "P";
                         Quantity = 0;
                         if (ParamIn != null && ParamIn.bData != null) {
                             PaymentMethod = "DA";
@@ -1156,7 +1166,7 @@ namespace CRM.Booking.ViewModel {
                             }
                             Task.WaitAll(_taskList.ToArray());
 
-                            StatusName = GetHeliDetailsByPackageIdResultData.wBookingStatus;
+                            Status = GetHeliDetailsByPackageIdResultData.wBookingStatus;
                             // SMS for checking
                             __originalbookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
 
@@ -1187,7 +1197,7 @@ namespace CRM.Booking.ViewModel {
                     if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                         PaymentMethod = ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod = "DA";
                         BookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "P";
-                        StatusName = "P";
+                        Status = "P";
                         //ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
                         //if (ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode == null) {
                         ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode = "HKD";
@@ -1252,7 +1262,7 @@ namespace CRM.Booking.ViewModel {
                             await UcCashTransferVM.LoadData();
                         }
 
-                        StatusName = BookingHeliResultData.wBookingStatus;
+                        Status = BookingHeliResultData.wBookingStatus;
                         GeteVoucherRp _eVoucherLst = await __repository.GeteVoucherAsync(new GeteVoucherRt() { pwBookingRid = BookingHeliResultData.wBookingRid, bIp = LoginInfo.wCurrentIp });
                         if (_eVoucherLst.wRecordCount > 0) {
                             LoadVocherLst(_eVoucherLst.wLst.ToList());
@@ -1287,8 +1297,8 @@ namespace CRM.Booking.ViewModel {
                             //预订资料
                             LoadHeliBookingDetailDataCopy(tempActionBookingHelicopterResultDataCopy);
                         }
-                        BookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "P";
-                        StatusName = "P";
+                        BookingStatus = "P";
+                        Status = "P";
                         ParamIn.bActionType = ActionType.INSERT;
                     }
                 }
@@ -1343,7 +1353,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_CancelCommand() {
             SetPassangerStatus("CL");
-            StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "CL";
+            Status = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             UCDebitDateVM.Status = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
@@ -1357,7 +1367,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_ChangeOrderCommand() {
-            StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "CO";
+            Status = "CO";
             BookingStatus = "CO";
             IsRouteAndDateEnabled = true; // If LockUnLockFields("CO"); is uncommented, pls delete this line
             //LockUnLockFields("CO");
@@ -1398,7 +1408,7 @@ namespace CRM.Booking.ViewModel {
             }
             if (isSetStatus) {
                 SetPassangerStatus("C");
-                StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "C";
+                Status = "C";
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 UCDebitDateVM.IsCancelVisible = false;
@@ -1485,7 +1495,7 @@ namespace CRM.Booking.ViewModel {
                     Set_CommandEnable(CommandLst.Ext2Command, false);
                     Set_CommandEnable(CommandLst.Ext3Command, false);
                     SetPassangerStatus("CL");
-                    StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "UQ";
+                    Status = "UQ";
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
                     UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     UCDebitDateVM.Status = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
@@ -1823,6 +1833,9 @@ namespace CRM.Booking.ViewModel {
 
         private async Task<bool> SaveBookingResults() {
             try {
+                if (string.IsNullOrWhiteSpace(Status))
+                    Status = "P";
+
                 ActionBookingHelicopterResultData.pBookingHeliResult.wStatus = 'A';
                 ActionBookingHelicopterResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
                 ActionBookingHelicopterResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
@@ -1832,10 +1845,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingHelicopterResultData.pBookingHeliResult.wCrtBy = base.UpdateUserRid ?? 0;
                 ActionBookingHelicopterResultData.pBookingHeliResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingHelicopterResultData.pBookingHeliResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = Status;
 
-                if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == null) {
-                    StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "P";
-                }
                 if (string.IsNullOrWhiteSpace(ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo)) {
                     ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo = string.Empty;
                 }
@@ -1948,7 +1959,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                     if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                         ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = null;
-                        StatusName = string.Empty;
+                        Status = string.Empty;
                     }
                     return false;
                 } else {
@@ -2770,7 +2781,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (!string.IsNullOrEmpty(pStatusCode)) {
-                return HeliStatusLst.Where(x => x.Key == pStatusCode).FirstOrDefault().Title;
+                return HeliStatusLst.FirstOrDefault(x => x.Key == pStatusCode)?.Title;
             }
             return string.Empty;
         }
@@ -4160,7 +4171,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             SetPassangerStatus("RF");
-            StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "RF";
+            Status = "RF";
             UCDebitDateVM.Status = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
             UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
             UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;

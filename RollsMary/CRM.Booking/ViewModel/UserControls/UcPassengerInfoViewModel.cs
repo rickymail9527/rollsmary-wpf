@@ -2280,7 +2280,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             RouteLst = await Task.Factory.StartNew(() => LoadRouteLst());
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                wDepartDt = PassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt;
                 UnitPrice = PassengerInfoModel.wTicketPrice;
                 if (PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount <= 0) {
                     wDepartDt = PassengerInfoModel.wDepartDt;

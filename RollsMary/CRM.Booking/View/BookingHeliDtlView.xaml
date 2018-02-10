@@ -70,7 +70,7 @@
                                     <TextBlock
                                         Margin="5,0,0,0"
                                         Style="{StaticResource TextStyle_Data}"
-                                        Text="{Binding StatusName, Mode=TwoWay}" />
+                                        Text="{Binding StatusName, Mode=OneWay}" />
                                 </StackPanel>
                                 <StackPanel
                                     DockPanel.Dock="Right"
