@@ -1457,26 +1457,26 @@ namespace CRM.Data.Infos.Booking {
                     XElement pXMLTicketCollection = null;
                     XElement pXMLVoucher = null;
 
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDebitDate)) {
-                        pRt.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDebitDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wDebitDate)) {
+                        pRt.pResult.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wDebitDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wCancelDate)) {
-                        pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wCancelDate)) {
+                        pRt.pResult.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wCancelDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wCancelDebitDate)) {
-                        pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wCancelDebitDate)) {
+                        pRt.pResult.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wCancelDebitDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
-                        pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wDepositDebitDate)) {
+                        pRt.pResult.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wDepositDebitDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
-                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wExpDateTime)) {
+                        pRt.pResult.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wExpDateTime);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingShowTicketResult?.wGetTicketDateTime)) {
-                        pRt.pBookingShowTicketResult.wGetTicketTime = Convert.ToDateTime(pRt.pBookingShowTicketResult.wGetTicketDateTime);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingShowTicketResult?.wGetTicketDateTime)) {
+                        pRt.pResult.pBookingShowTicketResult.wGetTicketTime = Convert.ToDateTime(pRt.pResult.pBookingShowTicketResult.wGetTicketDateTime);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingShowTicketResult?.wShowDateTime)) {
-                        pRt.pBookingShowTicketResult.wShowDt = Convert.ToDateTime(pRt.pBookingShowTicketResult.wShowDateTime);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingShowTicketResult?.wShowDateTime)) {
+                        pRt.pResult.pBookingShowTicketResult.wShowDt = Convert.ToDateTime(pRt.pResult.pBookingShowTicketResult.wShowDateTime);
                     }
 
                     var propertyList = from ps in pRt.pResult.GetType().GetProperties()
