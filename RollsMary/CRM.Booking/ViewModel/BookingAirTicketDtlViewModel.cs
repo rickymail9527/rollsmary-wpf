@@ -3005,7 +3005,7 @@ namespace CRM.Booking.ViewModel {
             SetTicketCollectionDetailObject();
             ActionBookingAirTicketResultDataCopy = ActionBookingAirTicketResultData;
             base.Run_CloseCommand();
-            ModelBase _param = new ModelBase() { bData = ActionBookingAirTicketResultDataCopy, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST, bRowID = ParamIn.bRowID };
+            ModelBase _param = new ModelBase() { bData = ActionBookingAirTicketResultDataCopy, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETDTL, bRowID = ParamIn.bRowID };
             CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, _param.bActionType);
         }
 
