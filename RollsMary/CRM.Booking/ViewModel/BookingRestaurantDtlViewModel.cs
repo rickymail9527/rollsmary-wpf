@@ -695,7 +695,7 @@ namespace CRM.Booking.ViewModel {
                         //// Main Booking
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.RowID = existingData.RowID;
                         //ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = existingData.wBookingDt;
-                        ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = Convert.ToDateTime(existingData.wBookingDateTime);
+                        ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = string.IsNullOrEmpty(existingData.wBookingDateTime) ? existingData.wBookingDt : Convert.ToDateTime(existingData.wBookingDateTime);
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid = existingData.wBookingRid;
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wDiningArea = existingData.wDiningArea;
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wReserveName = existingData.wReserveName;
@@ -789,8 +789,7 @@ namespace CRM.Booking.ViewModel {
                         //Load 预订资料
                         if (tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult != null) {
                             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wRestaurantRid = tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wRestaurantRid;
-                            //ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wBookingDt;
-                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = Convert.ToDateTime(tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wBookingDateTime);
+                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wBookingDt;
                             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wReserveName = tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wReserveName;
                             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wIsMinCharge = tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wIsMinCharge;
                             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wDiningArea = tempActionBookingRestaurantResultDataCopy.pSetBookingRestaurantResult.wDiningArea;

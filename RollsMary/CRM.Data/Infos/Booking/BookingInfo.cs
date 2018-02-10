@@ -2454,6 +2454,9 @@ namespace CRM.Data.Infos.Booking {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBookingRestaurant(pRt.pBookingStatus, pRt.bLangCd, pRt.pTravelPackageRid, pRt.pTravelPackageStatus, pRt.pBookingRid).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.wBookingDateTime = item.wBookingDt.ToString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
