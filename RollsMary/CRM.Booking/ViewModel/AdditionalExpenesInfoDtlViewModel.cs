@@ -2543,10 +2543,6 @@ namespace CRM.Booking.ViewModel {
             actionBooking.pBookingResult.wReqUserRid = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested);
             actionBooking.pAdditionalExpenses = new GetAdditionalExpenseResult {
                 RowID = -1,
-                wBookingRid = -1,
-                wRoomBookingRid = -1,
-                wBookingRefRid = -1,
-                wUnqualifiedRid = -1,
                 wStatus = UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatus,
                 wCost = UcAdditionalExpensesDtlVM.Cost,
                 wCurrcode = UcAdditionalExpensesDtlVM.Currency,
@@ -2573,7 +2569,7 @@ namespace CRM.Booking.ViewModel {
                 actionBooking.pAdditionalExpenses.wRestaurantRid = -1;
             }
 
-            ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.ADDITIONALEXPENESINFODTL, bRowID = ParamIn.bRowID };
+            ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.ADDITIONALEXPENESINFODTL, bPageActionType = "ActionAdditionalExpenses", bRowID = ParamIn.bRowID };
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, _param.bActionType);
         }
 
