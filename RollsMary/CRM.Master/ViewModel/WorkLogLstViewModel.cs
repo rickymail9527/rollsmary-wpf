@@ -272,8 +272,8 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_AddCommand() {
             ModelBase param = new TaskSheetModel() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            if (CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.INSERT))
-                this.LoadWorkLog();
+            CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.INSERT);
+            this.LoadWorkLog();
 
             base.Run_AddCommand();
         }
@@ -339,8 +339,8 @@ namespace CRM.Master.ViewModel {
             var booking = await this.LoadRelated(log);
 
             ModelBase param = new ModelBase() { bData = booking, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = log.RowID };
-            if (CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.UPDATE))
-                this.LoadWorkLog();
+            CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.UPDATE);
+            this.LoadWorkLog();
         }
         #endregion
 

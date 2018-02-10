@@ -755,6 +755,8 @@ namespace CRM.Share.ViewModel {
                         ParamIn.bType = "0";
                         return false;
                     } else {
+                        if (ParamIn.bActionType == ActionType.INSERT)
+                            ParamIn.bActionType = ActionType.UPDATE;
                         LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
@@ -791,6 +793,8 @@ namespace CRM.Share.ViewModel {
                             //if (ParamIn.bActionType == ActionType.INSERT) 
                             LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
 
+                            if (ParamIn.bActionType == ActionType.INSERT)
+                                ParamIn.bActionType = ActionType.UPDATE;
                         }
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
