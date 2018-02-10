@@ -1553,46 +1553,47 @@ namespace CRM.Booking.ViewModel {
                         bAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0",
                         bType = "Edit"
                     };
-                    if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
-                        string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
-                        ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
-                            pResult = new ActionHotelRequestRt(),
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
-                            RowID = 0,
-                            wHotelCodeSCV = string.Empty,
-                            wApprovalAgentCodeIn = string.Empty,
-                            wAssBookerTel = string.Empty,
-                            wAsstBooker = string.Empty,
-                            wBedType = string.Empty,
-                            wCrtBy = 0,
-                            wCrtDt = DateTime.Now,
-                            wDayOfStay = 0,
-                            wDebitAgentCodeIn = string.Empty,
-                            wDebitCounterRid = 0,
-                            wDebitCustomerRid = 0,
-                            wEndDate = DateTime.Now,
-                            wIsAgentHotel = 'N',
-                            //wIsLock = 'N',
-                            wLockCounterRid = 0,
-                            wNumberOfRoom = 0,
-                            wRegion = string.Empty,
-                            wRemark = string.Empty,
-                            wReqAgentCodeIn = string.Empty,
-                            wReqCounterRid = 0,
-                            wReqCustomerRid = 0,
-                            wReqDepartment = string.Empty,
-                            wRequestNo = string.Empty,
-                            wReqUserRid = 0,
-                            //wSeqNo = 0,
-                            wStartDate = DateTime.Now,
-                            wStatus = string.Empty,
-                            wUpdBy = 0,
-                            wUpdDt = DateTime.Now,
-                            wCounterRid = LoginInfo.wServiceCounterRid
-                        };
-                        rt.pResult.pSetHotelBookingRequestDtlResult = new[] {
+
+                    CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT);
+                    string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
+                    ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
+                        pResult = new ActionHotelRequestRt(),
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
+                        RowID = 0,
+                        wHotelCodeSCV = string.Empty,
+                        wApprovalAgentCodeIn = string.Empty,
+                        wAssBookerTel = string.Empty,
+                        wAsstBooker = string.Empty,
+                        wBedType = string.Empty,
+                        wCrtBy = 0,
+                        wCrtDt = DateTime.Now,
+                        wDayOfStay = 0,
+                        wDebitAgentCodeIn = string.Empty,
+                        wDebitCounterRid = 0,
+                        wDebitCustomerRid = 0,
+                        wEndDate = DateTime.Now,
+                        wIsAgentHotel = 'N',
+                        //wIsLock = 'N',
+                        wLockCounterRid = 0,
+                        wNumberOfRoom = 0,
+                        wRegion = string.Empty,
+                        wRemark = string.Empty,
+                        wReqAgentCodeIn = string.Empty,
+                        wReqCounterRid = 0,
+                        wReqCustomerRid = 0,
+                        wReqDepartment = string.Empty,
+                        wRequestNo = string.Empty,
+                        wReqUserRid = 0,
+                        //wSeqNo = 0,
+                        wStartDate = DateTime.Now,
+                        wStatus = string.Empty,
+                        wUpdBy = 0,
+                        wUpdDt = DateTime.Now,
+                        wCounterRid = LoginInfo.wServiceCounterRid
+                    };
+                    rt.pResult.pSetHotelBookingRequestDtlResult = new[] {
                             new SetHotelBookingRequestDtlResult() {
                                 //對登錄場館下的指定酒店拒絕派房
                                 RowID = pRecord.RowID,
@@ -1602,15 +1603,14 @@ namespace CRM.Booking.ViewModel {
                                 wUpdDt = DateTime.Now,
                             }
                         };
-                        rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
-                        rt.bMainCompNo = LoginInfo.wCompMainNo;
-                        __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
+                    rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
+                    rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
 
-                        //拒絕派房后不能再進行拒絕派房操作
-                        pRecord.isEnabledReject = false;
-                        this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
-                        this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
-                    }
+                    //拒絕派房后不能再進行拒絕派房操作
+                    pRecord.isEnabledReject = false;
+                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
+                    this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
                 }
             }
         }
@@ -1633,6 +1633,7 @@ namespace CRM.Booking.ViewModel {
                     bType = "Edit"
                 };
 
+                CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT);
                 this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
             }
         }
