@@ -532,6 +532,20 @@ namespace CRM.Data.DataContext.ShareContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReqAgentCodeIn);
 			return ((ISingleResult<GetSMSSendToSunPeopleResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CRM_GetUsrSMSGroupBySMSType")]
+		public ISingleResult<CRM_GetUsrSMSGroupBySMSTypeResult> CRM_GetUsrSMSGroupBySMSType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pSMSType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pCompNo, pSMSType);
+			return ((ISingleResult<CRM_GetUsrSMSGroupBySMSTypeResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CRM_GetUsrSMSTel_ForManage")]
+		public ISingleResult<CRM_GetUsrSMSTel_ForManageResult> CRM_GetUsrSMSTel_ForManage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pSMSType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pLvlAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserLineGrp, pSMSType, pLvlAgentCodeIn, pCompNo);
+			return ((ISingleResult<CRM_GetUsrSMSTel_ForManageResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentAuthListsResult
@@ -1813,7 +1827,7 @@ namespace CRM.Data.DataContext.ShareContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -7291,7 +7305,7 @@ namespace CRM.Data.DataContext.ShareContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -10549,7 +10563,7 @@ namespace CRM.Data.DataContext.ShareContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -17765,6 +17779,202 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wADAccount != value))
 				{
 					this._wADAccount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CRM_GetUsrSMSGroupBySMSTypeResult
+	{
+		
+		private int _wCompNo;
+		
+		private string _wSMSGrp;
+		
+		private string _wDesc;
+		
+		private string _wType;
+		
+		public CRM_GetUsrSMSGroupBySMSTypeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSMSGrp
+		{
+			get
+			{
+				return this._wSMSGrp;
+			}
+			set
+			{
+				if ((this._wSMSGrp != value))
+				{
+					this._wSMSGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(50)")]
+		public string wDesc
+		{
+			get
+			{
+				return this._wDesc;
+			}
+			set
+			{
+				if ((this._wDesc != value))
+				{
+					this._wDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CRM_GetUsrSMSTel_ForManageResult
+	{
+		
+		private string _wTel;
+		
+		private string _wSMSGrp;
+		
+		private char _wIsIntApp;
+		
+		private char _wIsUOApp;
+		
+		private char _wIsUOSMS;
+		
+		private char _wIsSunPeople;
+		
+		public CRM_GetUsrSMSTel_ForManageResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(27)")]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSMSGrp
+		{
+			get
+			{
+				return this._wSMSGrp;
+			}
+			set
+			{
+				if ((this._wSMSGrp != value))
+				{
+					this._wSMSGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsIntApp", DbType="Char(1) NOT NULL")]
+		public char wIsIntApp
+		{
+			get
+			{
+				return this._wIsIntApp;
+			}
+			set
+			{
+				if ((this._wIsIntApp != value))
+				{
+					this._wIsIntApp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsUOApp", DbType="Char(1) NOT NULL")]
+		public char wIsUOApp
+		{
+			get
+			{
+				return this._wIsUOApp;
+			}
+			set
+			{
+				if ((this._wIsUOApp != value))
+				{
+					this._wIsUOApp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsUOSMS", DbType="Char(1) NOT NULL")]
+		public char wIsUOSMS
+		{
+			get
+			{
+				return this._wIsUOSMS;
+			}
+			set
+			{
+				if ((this._wIsUOSMS != value))
+				{
+					this._wIsUOSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSunPeople", DbType="Char(1) NOT NULL")]
+		public char wIsSunPeople
+		{
+			get
+			{
+				return this._wIsSunPeople;
+			}
+			set
+			{
+				if ((this._wIsSunPeople != value))
+				{
+					this._wIsSunPeople = value;
 				}
 			}
 		}

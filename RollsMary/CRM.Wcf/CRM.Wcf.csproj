@@ -452,6 +452,8 @@
     <Compile Include="ResponseModels\Share\GetPassengerDetailListByType_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetPassengerDetailsByBookingId_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetPersonAuth_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\CRM_GetUsrSMSTel_ForManageRp.cs" />
+    <Compile Include="ResponseModels\Share\CRM_GetUsrSMSGroupBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Share\GetRestaurantSettingByName_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetRoomBookingDetailsl_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetRoomBookingRefNoByRid_ShareRp.cs" />

@@ -607,6 +607,29 @@ namespace CRM.Share.ViewModel.Popup {
 
                 __eSMSLst.Add(_sundata);
 
+                //--- 添加 group 的 Dtl 從 db 讀取 sunpeople 的 group id 會靈活很多
+                string _manageSMSType = "SMS_CRM_MDFOLLOW_SUNPEOPLE";
+                List<CRM_GetUsrSMSGroupBySMSTypeResult> _GetUsrSMSGroupBySMSTypeLst = new List<CRM_GetUsrSMSGroupBySMSTypeResult>();
+                _GetUsrSMSGroupBySMSTypeLst = __repository.CRM_GetUsrSMSGroupBySMSType(new CRM_GetUsrSMSGroupBySMSTypeRt() { pType = "MANAGE", pCompNo = 0, pSMSType = _manageSMSType }).wLst?.ToList();
+                //如有管理層
+                if (_GetUsrSMSGroupBySMSTypeLst.Count > 0) {
+                    //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+                    List<CRM_GetUsrSMSTel_ForManageResult> _ManageSMSTelList = new List<CRM_GetUsrSMSTel_ForManageResult>();
+                    _ManageSMSTelList = __repository.CRM_GetUsrSMSTel_ForManage(new ShareService.CRM_GetUsrSMSTel_ForManageRt() { pUserLineGrp = LoginInfo.wLineGrp, pSMSType = _manageSMSType, pLvlAgentCodeIn = __agentCodeIn, pCompNo = LoginInfo.wCompNo }).wLst?.ToList();
+
+                    foreach (var _telRecord in _ManageSMSTelList) {
+                        _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl {
+                            wTelNo = _telRecord.wTel,
+                            wSMSGrp = _telRecord.wSMSGrp,
+                            wIsIntApp = _telRecord.wIsIntApp,
+                            wIsSunPeople = _telRecord.wIsSunPeople,
+                            wIsUOApp = _telRecord.wIsUOApp,
+                            wIsUOSMS = _telRecord.wIsUOSMS
+                        });
+                    }
+                }
+                //--- 添加 group 的 dtl
+
                 RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
                     pDataSMS = __eSMSLst,
                     pDataSMSMsg = __smsMsgLst,
