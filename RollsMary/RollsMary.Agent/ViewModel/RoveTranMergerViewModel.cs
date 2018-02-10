@@ -60,7 +60,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData();
-            SearchStr_Org = _spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }

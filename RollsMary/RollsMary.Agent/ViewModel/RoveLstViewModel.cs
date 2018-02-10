@@ -82,7 +82,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            SearchStr_Org = _spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadRoveData();
 
             base.Run_SearchCommand();
