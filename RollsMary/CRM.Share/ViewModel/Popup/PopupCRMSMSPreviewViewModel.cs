@@ -629,6 +629,12 @@ namespace CRM.Share.ViewModel.Popup {
                     }
                 }
                 //--- 添加 group 的 dtl
+                //為smsdtl的wLang賦值
+                foreach (string _l in _lang) {
+                    foreach (RollsMary.Share.Models.SMS.eSMSTelDtl _agentTel in _eSMSTelDtlLst) {
+                        _agentTel.wLang = _l;
+                    }
+                }
 
                 RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
                     pDataSMS = __eSMSLst,
