@@ -97,6 +97,7 @@ namespace RollsMary.Store.ViewModel {
 
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadData();
             base.Run_SearchCommand();
         }
@@ -321,7 +322,11 @@ namespace RollsMary.Store.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadPagedData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadPagedData();
+                    }
                     break;
             }
         }
