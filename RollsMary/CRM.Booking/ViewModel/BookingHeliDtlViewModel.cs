@@ -323,10 +323,11 @@ namespace CRM.Booking.ViewModel {
             set {
                 if (Set(() => wDepartDt, ref __wDepartDt, value)) {
                     GetPriceCostAndHandlingFee();
-                    //直升機，處理中狀態，修改了大單的出發日期，客戶資料那裡的出發日期要跟著變化
+                    //直升機，處理中狀態，包機更改行程，修改了大單的出發日期，客戶資料那裡的出發日期要跟著變化
                     // 不能在save那里设置 因为客户会可能修改日期后直接确认消费
-                    if (ActionBookingHelicopterResultData.pPassengerDetailsResult?.Count() > 0 && (OldActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P") == "P")
-                        ActionBookingHelicopterResultData.pPassengerDetailsResult.Foreach(x => x.wTakeOffDt = value);
+                    if ((OldActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P") == "P"
+                    || (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "CO" && ActionBookingHelicopterResultData.pBookingHeliResult.wIsCharteredFlight == 'Y'))
+                        ActionBookingHelicopterResultData?.pPassengerDetailsResult?.Foreach(x => x.wTakeOffDt = value);
                 }
             }
         }
@@ -547,10 +548,11 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => RouteRID, ref __routeRID, value);
                 GetPriceCostAndHandlingFee();
-                //直升機，處理中狀態，修改了大單的出發日期，客戶資料的航線要跟著變化
+                //直升機，處理中狀態，包機更改行程，修改了大單的出發日期，客戶資料的航線要跟著變化
                 // 不能在save那里设置 因为客户会可能修改航線后直接确认消费
-                if (ActionBookingHelicopterResultData.pPassengerDetailsResult?.Count() > 0 && (OldActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P") == "P")
-                    ActionBookingHelicopterResultData.pPassengerDetailsResult.Foreach(x => x.wRouteRid = value);
+                if ((OldActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P") == "P"
+                     || (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "CO" && ActionBookingHelicopterResultData.pBookingHeliResult.wIsCharteredFlight == 'Y'))
+                    ActionBookingHelicopterResultData?.pPassengerDetailsResult?.Foreach(x => x.wRouteRid = value);
             }
         }
 
@@ -2668,6 +2670,13 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void EditPassengerInfo(object pRecord) {
+            // 如果包機狀態下，修改行程，沒有保存就Edit小單，在小單Save，但是大單放棄Save，可能會導致航線、出發時間不一致
+            // 此處Popup Message，先保存后才能Edit小單
+            if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "CO") {
+                ShowMessage(DialogType.Caution, Lang.txtChangingHeliOrder);
+                return;
+            }
+
             //Note : This List contains only 2 elements, first, passenger info data,  and second, its copy of original one that can be used to reset data.
             List<UcPassengerInfoModel> _passengerInfoLst = new List<UcPassengerInfoModel>();
 
