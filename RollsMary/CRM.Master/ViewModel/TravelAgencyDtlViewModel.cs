@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -365,6 +366,8 @@ namespace CRM.Master.ViewModel {
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 var s = _repository.SetTravelAgency(rt, ParamIn.bActionType);
+                //有更新就要清空之前的数据 重新Load
+                Common.ClearTravelAgencyList();
                 Run_CloseCommand();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), ex.Message));
