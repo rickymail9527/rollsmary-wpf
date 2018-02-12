@@ -594,10 +594,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 if (!string.IsNullOrEmpty(_AgentReason)) {
                     string[] _AgentReasonList = _AgentReason.Split('\n');
                     _MaxNo = _AgentReasonList.Count();
-                    foreach (var item in _AgentReasonList) {
-                        if (!string.IsNullOrEmpty(item) || !_AgentReason.Contains(item))
-                            _wReasonStr = _wReasonStr == "" ? item.Replace(";", "") : _wReasonStr + Environment.NewLine + item.Replace(";", "");
-                    }
+                    //foreach (var item in _AgentReasonList) {
+                    //    if (!string.IsNullOrEmpty(item) || !_AgentReason.Contains(item))
+                    //        _wReasonStr = _wReasonStr == "" ? item.Replace(";", "") : _wReasonStr + Environment.NewLine + item.Replace(";", "");
+                    //}
+                    _wReasonStr = _AgentReason;
                 }
 
                 if (((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReason != "H") {
