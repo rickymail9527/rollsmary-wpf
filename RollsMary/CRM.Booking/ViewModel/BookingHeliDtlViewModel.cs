@@ -1782,7 +1782,7 @@ namespace CRM.Booking.ViewModel {
                     OriginalGetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(response.wLst);
                     //数量只包含状态：处理中（P）、完成（C）、取消（CL）、退款（RF），不包含删除（DL）
                     Quantity = GetPassengerDetailsByBookingIdResult.Count(r => new string[] { "C", "CL", "P", "RF" }.Contains(r.wPassengerBookingStatus?.ToUpper()));
-                    foreach (var item in GetPassengerDetailsByBookingIdResult) {
+                    foreach (var item in GetPassengerDetailsByBookingIdResult.Foreach(item => item.wTakeOffDtStr.TryParse(item.wTakeOffDt))) {
                         item.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == item.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
                         SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
                         _setPassengerDetailsResult.RowID = item.RowID;
@@ -2365,6 +2365,7 @@ namespace CRM.Booking.ViewModel {
                 _setPassengerDetailsResult.wAirlineId = "";
                 _setPassengerDetailsResult.wDepartFlightNo = "";
                 _setPassengerDetailsResult.wTakeOffDt = PassengerInfoModelData.GetPassengerDetailsResult.wTakeOffDt;
+                _setPassengerDetailsResult.wTakeOffDtStr = PassengerInfoModelData.GetPassengerDetailsResult.wTakeOffDtStr;
                 _setPassengerDetailsResult.wDestination = "";
                 _setPassengerDetailsResult.wPrivatePlaneBookingId = 0;
                 _setPassengerDetailsResult.wClientBookingId = 0;
