@@ -710,8 +710,8 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetAirTicketRouteLst(pRt.pType, pRt.pTypeRid, pRt.pBookingRid, pRt.pStatus, pRt.bLangCd).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wTakeOffDateTime = item.wTakeOffDt.ToString();
-                    item.wArrivalDateTime = item.wArrivalDt.ToString();
+                    item.wTakeOffDateTime = item.wTakeOffDt.ToDateTimeString();
+                    item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1166,9 +1166,9 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetCheckInService(pRt.pBookingRid, pRt.bLangCd, pRt.pPackageId).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wArrivalDateTime = item.wArrivalDt.ToString();
-                    item.wDepartDateTime = item.wDepartDt.ToString();
-                    item.wArrivalDateTimeToG15nG16 = item.wArrivalTimeToG15nG16.ToString();
+                    item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                    item.wDepartDateTime = item.wDepartDt.ToDateTimeString();
+                    item.wArrivalDateTimeToG15nG16 = item.wArrivalTimeToG15nG16.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1302,7 +1302,7 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBookingLeading(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wStartDateTime = item.wStartDt.ToString();
+                    item.wStartDateTime = item.wStartDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1396,8 +1396,8 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBookingShowTicket(pRt.bLangCd, pRt.pBookingRefRid, pRt.pTravelPkgRid).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wGetTicketDateTime = item.wGetTicketTime.ToString();
-                    item.wShowDateTime = item.wShowDt.ToString();
+                    item.wGetTicketDateTime = item.wGetTicketTime.ToDateTimeString();
+                    item.wShowDateTime = item.wShowDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1655,9 +1655,9 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBookingPickUp(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wArrivalDateTime = item.wArrivalDt.ToString();
-                    item.wDepartDateTime = item.wDepartDt.ToString();
-                    item.wApplyDateTime = item.wApplyDt.ToString();
+                    item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                    item.wDepartDateTime = item.wDepartDt.ToDateTimeString();
+                    item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1789,7 +1789,7 @@ namespace CRM.Data.Infos.Booking {
                     //_rtnList = _dc.GetBookingFerry(pRt.pStatus, 9999, 1, pRt.bLangCd, pRt.pBookingRefRid).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wDepartDateTime = item.wDepartDt.ToString();
+                    item.wDepartDateTime = item.wDepartDt?.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2016,7 +2016,7 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBooking(pRt.pBookingId).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wExpDateTime = item.wExpDt.ToString();
+                    item.wExpDateTime = item.wExpDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2196,7 +2196,7 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetTicketCollection(pRt.pwBookingRid).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wCollDateTime = item.wCollDate.ToString();
+                    item.wCollDateTime = item.wCollDate?.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3136,7 +3136,7 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.pwLangCd, pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wApplyDateTime = item.wApplyDt.ToString();
+                    item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3271,7 +3271,7 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetVisaCollection(pRt.pwBookingRid).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wCollDateTime = item.wCollDate.ToString();
+                    item.wCollDateTime = item.wCollDate?.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3489,8 +3489,8 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetPrivatePlaneRouteDtlLst(pRt.pBookingPrivatePlaneRid, pRt.pStatus, pRt.bLangCd).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.ArrivalDateTime = item.wArrivalDt.ToString();
-                    item.DepartureDateTime = item.wTakeOffDt.ToString();
+                    item.ArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                    item.DepartureDateTime = item.wTakeOffDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -4578,8 +4578,8 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetAirticketDetailsByOrderNo(pRt.pOrderNo, pRt.bLangCd).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wArrivalDt = item.wArrivalDateTime.ToString();
-                    item.wDepartDt = item.wDepartureDateTime.ToString();
+                    item.wArrivalDt = item.wArrivalDateTime?.ToDateTimeString();
+                    item.wDepartDt = item.wDepartureDateTime?.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
