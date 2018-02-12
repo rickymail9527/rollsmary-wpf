@@ -49,7 +49,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         AxisXTitle = "(" + Lang.txtDiningType + ")",
                         AxisYTitle = "(" + "飯局數" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
-                        ChartHeight = 450,
+                        ChartHeight = 400,
                         ChartWidth = 800
                     };
                 }
@@ -65,8 +65,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieDinnerTypeVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtDiningType,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDiningColor,
-                        ChartWidth = 450,
-                        ChartHeight = 450,
+                        // ChartWidth = 450,
+                        //ChartHeight = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

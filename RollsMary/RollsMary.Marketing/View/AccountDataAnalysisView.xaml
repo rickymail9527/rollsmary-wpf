@@ -256,7 +256,7 @@
                                     <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaVM}" />
                                     <ucChart:UcChartPieView DataContext="{Binding UcChartPieProductVM}" />
                                     <ucChart:UcChartPieView DataContext="{Binding UcChartPieRollingCashVM}" />
-                                    <ucChart:UcChartXYBarView DataContext="{Binding UcChartXYBarForeignTourVM}" />
+                                    <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYBarForeignTourVM}" />
                                 </StackPanel>
 
                                 <!--

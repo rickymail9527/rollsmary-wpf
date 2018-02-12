@@ -102,7 +102,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtTeamPlayerDistribute,
                         ColorOptList = _color,
                         ChartWidth = 500,
-                        ChartHeight = 450,
+                        ChartHeight = 400,
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         AxisYTitle = "(" + Lang.txtTeam + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
@@ -131,7 +131,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtTeamAgentDistribute,
                         ColorOptList = _color,
                         ChartWidth = 550,
-                        ChartHeight = 450,
+                        ChartHeight = 400,
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         AxisYTitle = "(" + Lang.txtTeam + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
@@ -154,8 +154,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAgentChange,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 600,
-                        ChartHeight = 430,
+                       // ChartWidth = 600,
+                        //ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

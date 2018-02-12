@@ -1,0 +1,6 @@
+﻿OP#16386, 員工組別管理, David, 09/02/2018
+SP: 
+spq.GetTeamLst_ByUsr
+spq.GetTeamMemberLst_ByUsr
+spa.SetTeamMember_ByUsr
+===============================================

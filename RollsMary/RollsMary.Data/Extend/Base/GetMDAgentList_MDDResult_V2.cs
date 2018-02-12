@@ -52,6 +52,21 @@ namespace RollsMary.Data.DataContext.BaseContext {
             }
         }
 
+        private bool _wIsLoadedToolTips = false;
+        [DataMember]
+        public bool wIsLoadedToolTips {
+            get {
+
+                return _wIsLoadedToolTips;
+            }
+            set {
+                _wIsLoadedToolTips = value;
+            }
+        }
+
+
+
+
 
 
 
