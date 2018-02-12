@@ -46710,6 +46710,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 茶資份數.
+        /// </summary>
+        public static string txtTeaTimeInfoRatio {
+            get {
+                return ResourceManager.GetString("txtTeaTimeInfoRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電話.
         /// </summary>
         public static string txtTel {

@@ -9,7 +9,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System;
-
+using GalaSoft.MvvmLight.Command;
+using System.Windows.Controls;
 
 namespace RollsMary.Accounting.ViewModel {
     public class IncomeDtlViewModel : ViewModelBase {
@@ -117,6 +118,15 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<IncomeRowItemModel> _AccountingIncomeTitle_Tips_Distribute;
+
+        public ObservableCollection<IncomeRowItemModel> AccountingIncomeTitle_Tips_Distribute {
+            get { return _AccountingIncomeTitle_Tips_Distribute; }
+            set {
+                Set(() => AccountingIncomeTitle_Tips_Distribute, ref _AccountingIncomeTitle_Tips_Distribute, value);
+            }
+        }
+
         private ObservableCollection<IncomeRowItemModel> _AccountingIncomeList_WinLoss;
         public ObservableCollection<IncomeRowItemModel> AccountingIncomeList_WinLoss {
             get { return _AccountingIncomeList_WinLoss; }
@@ -135,6 +145,26 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<IncomeRowItemModel> _AccountingIncomeList_Tips_Distribute;
+        public ObservableCollection<IncomeRowItemModel> AccountingIncomeList_Tips_Distribute {
+            get { return _AccountingIncomeList_Tips_Distribute; }
+            set {
+                Set(() => AccountingIncomeList_Tips_Distribute, ref _AccountingIncomeList_Tips_Distribute, value);
+                RaisePropertyChanged("AccountingIncomeList_Tips_Distribute");
+            }
+        }
+
+        /* private RelayCommand<object> __exportIncomeTitleWinLossCommand;
+
+         public RelayCommand<object> ExportIncomeTitleWinLossCommand {
+             get {
+                 if (__exportIncomeTitleWinLossCommand == null) {
+                     __exportIncomeTitleWinLossCommand = new RelayCommand<object>((pListView) => OnExportIncomeTitleWinLossCommand(pListView));
+                 }
+                 return __exportIncomeTitleWinLossCommand;
+             }
+         }*/
+
         #endregion
 
         #region private function        
@@ -145,6 +175,8 @@ namespace RollsMary.Accounting.ViewModel {
             LoadIncomeData_WinLoss();
             LoadIncomeTitle_Tips();
             LoadIncomeData_Tips();
+            LoadIncomeTitle_Tips_Distribute();
+            LoadIncomeData_Tips_Distribute();
         }
 
         private void LoadIncomeData() {
@@ -196,6 +228,11 @@ namespace RollsMary.Accounting.ViewModel {
 
         }
 
+        /*private void OnExportIncomeTitleWinLossCommand(object pListView) {
+            if (pListView is ListView) {
+                Share.Helper.Report.ExportToExcel.ExportFromListView<IncomeRowItemModel>(pListView as ListView);
+            }
+        }*/
         private void LoadIncomeTitle_Tips() {
             AccountingIncomeTitle_Tips = new ObservableCollection<IncomeRowItemModel>();
             var _grpLst = IncomeLst.Where(q => q.wAccountingIncomeItemType == "TIPS").ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
@@ -237,12 +274,44 @@ namespace RollsMary.Accounting.ViewModel {
             ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
             foreach (var item in IncomeItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
                 _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
-                foreach (var comp in AccountingIncomeTitle_WinLoss[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                foreach (var comp in AccountingIncomeTitle_Tips[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
                     _value = IncomeLst.Where(q => q.wAccountingIncomeItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
                     _rid = IncomeLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
                     _titleColumns.Add(new IncomeColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingIncomeItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
                 }
                 AccountingIncomeList_Tips.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
+        private void LoadIncomeTitle_Tips_Distribute() {
+            AccountingIncomeTitle_Tips_Distribute = new ObservableCollection<IncomeRowItemModel>();
+            var _grpLst = IncomeLst.Where(q => q.wAccountingIncomeItemType == "TIPS_DISTRIBUTE").ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                          .Select(cl => new {
+                              wCompNo = cl.First().wCompNo,
+                              wCompName = cl.First().wCompName,
+                              wCurrCode = cl.First().wCurrCode,
+                              wSortSeq = cl.First().wSortSeq
+                          }).ToList();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in _grpLst.OrderBy(s => s.wSortSeq)) {
+                _titleColumns.Add(new IncomeColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wSortSeq = item.wSortSeq });
+            }
+            AccountingIncomeTitle_Tips_Distribute.Add(new IncomeRowItemModel() { wItemRid = 0, CompList = _titleColumns });
+        }
+        private void LoadIncomeData_Tips_Distribute() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "TIPS_DISTRIBUTE";
+            AccountingIncomeList_Tips_Distribute = new ObservableCollection<IncomeRowItemModel>();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in IncomeItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+                foreach (var comp in AccountingIncomeTitle_Tips_Distribute[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                    _value = IncomeLst.Where(q => q.wAccountingIncomeItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = IncomeLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new IncomeColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingIncomeItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingIncomeList_Tips_Distribute.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
             }
         }
         private bool SaveData(ActionType _actionType) {
@@ -252,6 +321,44 @@ namespace RollsMary.Accounting.ViewModel {
                 GetAccountingIncomeResult _rc = new GetAccountingIncomeResult();
 
                 foreach (IncomeRowItemModel _rec in AccountingIncomeList_WinLoss.ToList()) {
+                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                        _rc = new GetAccountingIncomeResult();
+                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                        _rc.RowID = _dtlLst.wRid;
+                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                        _rc.wCompNo = _dtlLst.wCompNo;
+                        _rc.wYearMth = __curYearMth;
+                        _rc.wCurrCode = _dtlLst.wCurrCode;
+                        _rc.wAmt = _dtlLst.wAmt;
+                        _rc.wStatus = 'A';
+                        _rc.wCrtBy = (long)base.UpdateUserRid;
+                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                        _rc.wUpdby = (long)base.UpdateUserRid;
+                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                        _lst.Add(_rc);
+                    }
+                }
+
+                foreach (IncomeRowItemModel _rec in AccountingIncomeList_Tips.ToList()) {
+                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                        _rc = new GetAccountingIncomeResult();
+                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                        _rc.RowID = _dtlLst.wRid;
+                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                        _rc.wCompNo = _dtlLst.wCompNo;
+                        _rc.wYearMth = __curYearMth;
+                        _rc.wCurrCode = _dtlLst.wCurrCode;
+                        _rc.wAmt = _dtlLst.wAmt;
+                        _rc.wStatus = 'A';
+                        _rc.wCrtBy = (long)base.UpdateUserRid;
+                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                        _rc.wUpdby = (long)base.UpdateUserRid;
+                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                        _lst.Add(_rc);
+                    }
+                }
+
+                foreach (IncomeRowItemModel _rec in AccountingIncomeList_Tips_Distribute .ToList()) {
                     foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                         _rc = new GetAccountingIncomeResult();
                         _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");

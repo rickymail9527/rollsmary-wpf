@@ -26053,4 +26053,7 @@
   <data name="txtTeaTimeInfo" xml:space="preserve">
     <value>茶資</value>
   </data>
+  <data name="txtTeaTimeInfoRatio" xml:space="preserve">
+    <value>茶資份數</value>
+  </data>
 </root>
