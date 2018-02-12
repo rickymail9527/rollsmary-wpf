@@ -612,6 +612,7 @@ namespace CRM.Booking.ViewModel {
             await LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
+                HotelRequestResultData.RowID = ParamIn.bRowID;
                 long pHotelRequestRid = ParamIn.bRowID;
 
                 await LoadData(pHotelRequestRid);
