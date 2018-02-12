@@ -114,6 +114,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set {
                 Set(() => wSourceFxRate, ref _wSourceFxRate, value);
                 RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
             }
         }
 
@@ -124,6 +125,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => wAmount, ref _wAmount, value);
                 RaisePropertyChanged("wAmountHKD");
                 RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
                 RaisePropertyChanged("wAmount_Ttl");
             }
         }
@@ -152,6 +154,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("VisSource");
                 RaisePropertyChanged("SourceCurrCodeResult");
                 RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
             }
         }
 
@@ -161,6 +164,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set {
                 Set(() => wSourceCurrCode, ref _wSourceCurrCode, value);
                 RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
             }
         }
 

@@ -51,17 +51,19 @@
                             SelectedValue="{Binding wCurrCode}"
                             SelectedValuePath="wCurrCode" />
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Width="220" Visibility="{Binding VisSource}">
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Visibility="{Binding VisSource}">
+                    <StackPanel Orientation="Horizontal" Width="220">
                         <TextBlock Text="{Binding wTxtSourceCurrCode}" Style="{StaticResource LabelStyle}"/>
                         <ComboBox SelectedValue="{Binding wSourceCurrCode}" SelectedValuePath="wToCurrCode" DisplayMemberPath="wToCName" ItemsSource="{Binding SourceCurrCodeResult}" IsEnabled="{Binding IsEnabledwCurrCode}" />
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Visibility="{Binding VisFxRate, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtFxRate}" />
                         <TextBox
                             IsReadOnly="{Binding IsReadOnlywFxRate}"
                             PreviewTextInput="NumberValidationTextBox"
                             Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding wFxRate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
+                            Text="{Binding wSourceFxRate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" />
                     </StackPanel>
                 </StackPanel>
 
