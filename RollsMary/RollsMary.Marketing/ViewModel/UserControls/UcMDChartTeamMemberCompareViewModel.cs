@@ -221,8 +221,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPITotal.ChartVM.ConstantLineValue = _ChartKPITotal.ChartVM.isShowConstantLine ? (_KPITotalAvg ?? 0) : 0;
             _ChartKPITotal.ChartVM.ConstantLineText = _KPITotalAvg.ToString() + Lang.cent;
             _ChartKPITotal.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPITotalLst, MDChartGroupType.TeamMemberCompare);
-            _ChartKPITotal.ChartVM.ChartHeight = 300;
-            _ChartKPITotal.ChartVM.ChartWidth = 500;
+            //_ChartKPITotal.ChartVM.ChartHeight = 300;
+            //_ChartKPITotal.ChartVM.ChartWidth = 500;
             _ChartKPITotal.ChartVM.HorizontalBar = false;
             _ChartKPITotal.ChartName = "KPITotal";
             _ChartKPITotal.VisChart = true;
@@ -237,8 +237,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartOnDuty.ChartVM.ConstantLineValue = _ChartOnDuty.ChartVM.isShowConstantLine ? (_KPIOnDutyAvg ?? 0) : 0;
             _ChartOnDuty.ChartVM.ConstantLineText = _KPIOnDutyAvg.ToString() + Lang.cent;
             _ChartOnDuty.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartOnDutyLst, MDChartGroupType.TeamMemberCompare);
-            _ChartOnDuty.ChartVM.ChartHeight = 300;
-            _ChartOnDuty.ChartVM.ChartWidth = 500;
+            //_ChartOnDuty.ChartVM.ChartHeight = 300;
+            //_ChartOnDuty.ChartVM.ChartWidth = 500;
             _ChartOnDuty.ChartVM.HorizontalBar = false;
             _ChartOnDuty.ChartName = "KPIOnDuty";
             _ChartOnDuty.VisChart = true;
@@ -254,8 +254,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIInPlace.ChartVM.ConstantLineText = _KPIInPlaceAvg.ToString() + Lang.cent;
             _ChartKPIInPlace.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIInPlaceLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIInPlace.ChartName = "KPIInPlace";
-            _ChartKPIInPlace.ChartVM.ChartHeight = 300;
-            _ChartKPIInPlace.ChartVM.ChartWidth = 500;
+            //_ChartKPIInPlace.ChartVM.ChartHeight = 300;
+            //_ChartKPIInPlace.ChartVM.ChartWidth = 500;
             _ChartKPIInPlace.ChartVM.HorizontalBar = false;
             _ChartKPIInPlace.VisChart = true;
 
@@ -286,8 +286,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIArea.ChartVM.ConstantLineText = _KPIAreaAvg.ToString() + Lang.cent;
             _ChartKPIArea.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIAreaLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIArea.ChartName = "KPIArea";
-            _ChartKPIArea.ChartVM.ChartHeight = 300;
-            _ChartKPIArea.ChartVM.ChartWidth = 500;
+            //_ChartKPIArea.ChartVM.ChartHeight = 300;
+            //_ChartKPIArea.ChartVM.ChartWidth = 500;
             _ChartKPIArea.ChartVM.HorizontalBar = false;
             _ChartKPIArea.VisChart = true;
 
@@ -302,8 +302,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIProduct.ChartVM.ConstantLineText = _KPIProductAvg.ToString() + Lang.cent;
             _ChartKPIProduct.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIProductLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIProduct.ChartName = "KPIProduct";
-            _ChartKPIProduct.ChartVM.ChartHeight = 300;
-            _ChartKPIProduct.ChartVM.ChartWidth = 500;
+            //_ChartKPIProduct.ChartVM.ChartHeight = 300;
+            //_ChartKPIProduct.ChartVM.ChartWidth = 500;
             _ChartKPIProduct.ChartVM.HorizontalBar = false;
             _ChartKPIProduct.VisChart = true;
 
@@ -318,8 +318,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIBonus.ChartVM.ConstantLineText = __KPIBonusAvg.ToString() + Lang.cent;
             _ChartKPIBonus.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIBonusLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIBonus.ChartName = "KPIBonus";
-            _ChartKPIBonus.ChartVM.ChartHeight = 300;
-            _ChartKPIBonus.ChartVM.ChartWidth = 500;
+            //_ChartKPIBonus.ChartVM.ChartHeight = 300;
+            //_ChartKPIBonus.ChartVM.ChartWidth = 500;
             _ChartKPIBonus.ChartVM.HorizontalBar = false;
             _ChartKPIBonus.VisChart = true;
 
@@ -334,8 +334,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIKPINewMarkerAgent.ChartVM.ConstantLineText = KPIKPINewMarkerAgentAvg.ToString() + Lang.cent;
             _ChartKPIKPINewMarkerAgent.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIKPINewMarkerAgentLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIKPINewMarkerAgent.ChartName = "KPIKPINewMarkerAgent";
-            _ChartKPIKPINewMarkerAgent.ChartVM.ChartHeight = 300;
-            _ChartKPIKPINewMarkerAgent.ChartVM.ChartWidth = 500;
+            //_ChartKPIKPINewMarkerAgent.ChartVM.ChartHeight = 300;
+            //_ChartKPIKPINewMarkerAgent.ChartVM.ChartWidth = 500;
             _ChartKPIKPINewMarkerAgent.ChartVM.HorizontalBar = false;
             _ChartKPIKPINewMarkerAgent.VisChart = true;
 
@@ -350,8 +350,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIRollingRatio.ChartVM.ConstantLineText = KPIRollingRatioAvg.ToString() + Lang.cent;
             _ChartKPIRollingRatio.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIRollingRatioLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIRollingRatio.ChartName = "KPIRollingRatio";
-            _ChartKPIRollingRatio.ChartVM.ChartHeight = 300;
-            _ChartKPIRollingRatio.ChartVM.ChartWidth = 500;
+            //_ChartKPIRollingRatio.ChartVM.ChartHeight = 300;
+            //_ChartKPIRollingRatio.ChartVM.ChartWidth = 500;
             _ChartKPIRollingRatio.ChartVM.HorizontalBar = false;
             _ChartKPIRollingRatio.VisChart = true;
 
@@ -366,8 +366,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartKPIMarkerRtnRatio.ChartVM.ConstantLineText = KPIMarkerRtnRatioAvg.ToString() + Lang.cent;
             _ChartKPIMarkerRtnRatio.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartKPIMarkerRtnRatioLst, MDChartGroupType.TeamMemberCompare);
             _ChartKPIMarkerRtnRatio.ChartName = "KPIMarkerRtnRatio";
-            _ChartKPIMarkerRtnRatio.ChartVM.ChartHeight = 300;
-            _ChartKPIMarkerRtnRatio.ChartVM.ChartWidth = 500;
+            //_ChartKPIMarkerRtnRatio.ChartVM.ChartHeight = 300;
+            //_ChartKPIMarkerRtnRatio.ChartVM.ChartWidth = 500;
             _ChartKPIMarkerRtnRatio.ChartVM.HorizontalBar = false;
             _ChartKPIMarkerRtnRatio.VisChart = true;
 
@@ -382,8 +382,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartTotalAgentCnt.ChartVM.ConstantLineText = wTotalAgentCntAvg.ToString() + Lang.global_txtAgent;
             _ChartTotalAgentCnt.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartTotalAgentCntLst, MDChartGroupType.TeamMemberCompare);
             _ChartTotalAgentCnt.ChartName = "TotalAgentCnt";
-            _ChartTotalAgentCnt.ChartVM.ChartHeight = 300;
-            _ChartTotalAgentCnt.ChartVM.ChartWidth = 500;
+            //_ChartTotalAgentCnt.ChartVM.ChartHeight = 300;
+            //_ChartTotalAgentCnt.ChartVM.ChartWidth = 500;
             _ChartTotalAgentCnt.ChartVM.HorizontalBar = false;
             _ChartTotalAgentCnt.VisChart = true;
 
@@ -398,8 +398,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             _ChartActiveAgentCnt.ChartVM.ConstantLineText = ActiveAgentCntAvg.ToString() + Lang.global_txtAgent;
             _ChartActiveAgentCnt.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_ChartActiveAgentCntLst, MDChartGroupType.TeamMemberCompare);
             _ChartActiveAgentCnt.ChartName = "ActiveAgentCnt";
-            _ChartActiveAgentCnt.ChartVM.ChartHeight = 300;
-            _ChartActiveAgentCnt.ChartVM.ChartWidth = 500;
+            //_ChartActiveAgentCnt.ChartVM.ChartHeight = 300;
+            //_ChartActiveAgentCnt.ChartVM.ChartWidth = 500;
             _ChartActiveAgentCnt.ChartVM.HorizontalBar = false;
             _ChartActiveAgentCnt.VisChart = true;
 

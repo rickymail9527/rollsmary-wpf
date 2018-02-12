@@ -44,7 +44,7 @@
                         <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaForeignProductVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartXYBarView DataContext="{Binding UcChartXYBarForeignTourVM}" />
+                        <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYBarForeignTourVM}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

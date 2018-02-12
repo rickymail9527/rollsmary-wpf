@@ -77,8 +77,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaCreditVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtCreditAccount,
                         ColorOptList = MDChartMarkerColorOptLst.OptionsColor,
-                        ChartHeight = 470,
-                        ChartWidth = 470,
+                      //  ChartHeight = 470,
+                      //  ChartWidth = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -98,8 +98,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaOverdueVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.global_txtTtlExpireOutstanding + Lang.global_txtAmt,
                         ColorOptList = MDChartMarkerColorOptLst.OptionsColor,
-                        ChartHeight = 470,
-                        ChartWidth = 470,
+                       // ChartHeight = 470,
+                        //ChartWidth = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -119,8 +119,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaDayPassVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtCRMMaxOverdueDay,
                         ColorOptList = MDChartMarkerColorOptLst.OptionsColor,
-                        ChartHeight = 470,
-                        ChartWidth = 470,
+                        //ChartHeight = 470,
+                       // ChartWidth = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -140,8 +140,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaRollingRatioVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtCurrentMonth + Lang.txtCashType_Credit + Lang.txtForeignExtraRollTime,
                         ColorOptList = MDChartMarkerColorOptLst.OptionsColor,
-                        ChartHeight = 470,
-                        ChartWidth = 470,
+                       // ChartHeight = 470,
+                       // ChartWidth = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -178,8 +178,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieNewCreditAgentUsageVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtNewCreditAgentUsage,
                         ColorOptList = MDChartMarkerColorOptLst.OptionsColor,
-                        ChartHeight = 470,
-                        ChartWidth = 470,
+                       // ChartHeight = 470,
+                       // ChartWidth = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
