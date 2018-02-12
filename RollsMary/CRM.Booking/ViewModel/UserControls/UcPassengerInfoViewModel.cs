@@ -1272,6 +1272,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     wAirlineId = string.IsNullOrEmpty(_ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId) ? string.Empty : _ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId,
                     wDepartFlightNo = string.IsNullOrEmpty(_ucPassengerInfoModel.GetPassengerDetailsResult.wDepartFlightNo) ? string.Empty : _ucPassengerInfoModel.GetPassengerDetailsResult.wDepartFlightNo,
                     wTakeOffDt = _ucPassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt,
+                    wTakeOffDtStr = _ucPassengerInfoModel.GetPassengerDetailsResult.wTakeOffDtStr,
                     wDestination = string.IsNullOrEmpty(_ucPassengerInfoModel.GetPassengerDetailsResult.wDestination) ? string.Empty : _ucPassengerInfoModel.GetPassengerDetailsResult.wDestination,
                     wPrivatePlaneBookingId = _ucPassengerInfoModel.GetPassengerDetailsResult.wPrivatePlaneBookingId,
                     wClientBookingId = _ucPassengerInfoModel.GetPassengerDetailsResult.wClientBookingId,
@@ -2098,6 +2099,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (BookingType == BookingType.CHECKINSERVICE || BookingType == BookingType.PICKUPSERVICE) {
                 if (wDepartDt != null && wDepartDt != DateTime.MinValue) {
                     _getPassengerDetailsResult.wTakeOffDt = wDepartDt;
+                    _getPassengerDetailsResult.wTakeOffDtStr = wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
                 }
                 //由於相關機票編號不是必填, 所以要check null
                 if (PassengerDetailsData != null) {
@@ -2119,6 +2121,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _getPassengerDetailsResult.wType = PASSENGER_TYPE.HELI;
                 _getPassengerDetailsResult.wChangeOrderCount = PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount;
                 _getPassengerDetailsResult.wTakeOffDt = wDepartDt;
+                _getPassengerDetailsResult.wTakeOffDtStr = wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
                 _getPassengerDetailsResult.wRouteRid = RouteRid == 0 ? -1 : RouteRid;// PassengerInfoModel.GetPassengerDetailsResult.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.GetPassengerDetailsResult.wRouteRid;
             } else if (BookingType == BookingType.FERRY) {
                 _getPassengerDetailsResult.wType = PASSENGER_TYPE.FERRY;
