@@ -65,8 +65,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieDatingTypeVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtDatingType,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDatingColor,
-                        ChartWidth = 450,
-                        ChartHeight = 450,
+                        //ChartWidth = 450,
+                        //ChartHeight = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

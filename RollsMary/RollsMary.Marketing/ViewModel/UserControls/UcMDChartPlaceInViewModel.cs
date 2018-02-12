@@ -67,8 +67,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieAreaCurYearMthPlaceInVM == null) {
                     _UcChartPieAreaCurYearMthPlaceInVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMthCheckIn,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        //ChartHeight = 470,
                         ChartRotation = 45,
                         ColorOptList = MDChartPlaceInColorOptLst.OptionsColor2,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
@@ -90,8 +90,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieAreaCreditPlaceInVM == null) {
                     _UcChartPieAreaCreditPlaceInVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.RollSourceType_CREDIT + Lang.txtCheckIn,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        //  ChartWidth = 470,
+                        //   ChartHeight = 470,
                         ChartRotation = 45,
                         ColorOptList = MDChartPlaceInColorOptLst.OptionsColor3,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
@@ -112,8 +112,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieAreaCashAndMarkerPlaceInVM == null) {
                     _UcChartPieAreaCashAndMarkerPlaceInVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_CashAndMarkerPlaceIn,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        //ChartWidth = 470,
+                        //  ChartHeight = 470,
                         ChartRotation = 45,
                         ColorOptList = MDChartPlaceInColorOptLst.OptionsColor4,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
@@ -135,8 +135,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieAreaTripTypePlaceInVM == null) {
                     _UcChartPieAreaTripTypePlaceInVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.global_txtType,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        //  ChartHeight = 470,
                         ChartRotation = 45,
                         ColorOptList = MDChartPlaceInColorOptLst.OptionsColor3,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
@@ -158,8 +158,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieAreaPlaceInGiftVM == null) {
                     _UcChartPieAreaPlaceInGiftVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtCheckIn + Lang.txtCOMP,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        // ChartHeight = 470,
                         ColorOptList = MDChartPlaceInColorOptLst.OptionsColor2,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
@@ -179,8 +179,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieAreaPlaceInRecordVM == null) {
                     _UcChartPieAreaPlaceInRecordVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.typeENTER_LEAVE_GAME_RECORD_Core,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        //  ChartHeight = 470,
                         ColorOptList = MDChartPlaceInColorOptLst.OptionsColor,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };

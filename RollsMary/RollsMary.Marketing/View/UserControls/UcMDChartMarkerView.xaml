@@ -33,7 +33,7 @@
                         <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaRollingRatioVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYBarNewCreditAgentCntVM}" />
+                        <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYBarNewCreditAgentCntVM}" />
                     </StackPanel>
                     <StackPanel>
                         <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieNewCreditAgentUsageVM}" />

@@ -76,7 +76,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         AxisYTitle = "(" + Lang.global_txtYearMth + ")",
                         AxisXTitle = "(" + "%" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
-                        ChartHeight = 250,
+                        ChartHeight = 400,
                         ChartWidth = 500,
                         HorizontalBar = false,
                         IsShowLegend = false,
@@ -117,8 +117,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieIOURtnRatioVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtIOURtnRatio,
                         ColorOptList = MDCharIOURtnRatioColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 250,
+                        // ChartWidth = 470,
+                        // ChartHeight = 250,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

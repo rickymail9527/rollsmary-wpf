@@ -46,8 +46,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieNoOfDaysVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtNoOfDays,
                         ColorOptList = MDChartNoOfDaysColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                       // ChartWidth = 470,
+                       // ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -62,7 +62,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartLineDayTrendVM = new UcChartStepLine2DViewModel() {
                         ChartTitle = Lang.txtPlaceInDayTrend,
                         ChartWidth = 1000,
-                        ChartHeight = 430
+                        ChartHeight = 400
                     };
                 }
                 return _UcChartLineDayTrendVM;

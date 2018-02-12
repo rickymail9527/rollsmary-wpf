@@ -2106,6 +2106,12 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_BaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndCurrListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

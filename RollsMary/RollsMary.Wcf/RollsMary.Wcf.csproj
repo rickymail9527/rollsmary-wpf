@@ -506,6 +506,8 @@
     <Compile Include="ResponseModels\Base\GetMDTeamAnalysisRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDTeamContactRp.cs" />
     <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_BaseRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />
     <Compile Include="ResponseModels\Base\GetMthEndCurrListRp.cs" />
     <Compile Include="ResponseModels\Base\GetBFPointSummary_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetHtmlRp.cs" />

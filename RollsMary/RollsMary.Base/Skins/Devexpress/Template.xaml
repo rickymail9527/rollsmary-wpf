@@ -478,7 +478,7 @@
 
 
     <DataTemplate x:Key="Template_ChartPieText_V2">
-        <StackPanel Margin="10" Width="115">
+        <StackPanel >
             <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Left">
                 <Ellipse
                     Canvas.Left="0"
@@ -491,8 +491,12 @@
                 </Ellipse>
                 <Label
                     Padding="0"
-                    Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointName'}"
-                    FontSize="12" >
+                    >
+                    <TextBlock Text="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointName'}"
+                               TextWrapping="Wrap" Width="80" FontSize="12" HorizontalAlignment="Left"></TextBlock>
+                               
+                   
+
                 </Label>
                 <StackPanel Margin="0" Orientation="Vertical">
                     <Label
