@@ -1763,7 +1763,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService15.xsd">
       <SubType>Designer</SubType>
-    </None>
+    </None>   
     <None Include="Service References\BaseService\BaseService16.xsd">
       <SubType>Designer</SubType>
     </None>

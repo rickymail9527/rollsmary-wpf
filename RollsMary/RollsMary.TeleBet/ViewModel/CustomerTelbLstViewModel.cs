@@ -300,6 +300,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             _UcPagerVMV2.PageNum = 1;
             base.Run_SearchCommand();
@@ -486,7 +487,11 @@ namespace RollsMary.TeleBet.ViewModel {
                 switch (e.PropertyName) {
                     case "PageNum":
                     case "PageSize":
-                        LoadData();
+                        if (SearchStr_Org != _spvm.GetSearchStr()) {
+                            Run_Base_Command(CommandLst.SearchCommand);
+                        } else {
+                            LoadData();
+                        }
                         break;
                 }
             }
@@ -497,7 +502,11 @@ namespace RollsMary.TeleBet.ViewModel {
                 switch (e.PropertyName) {
                     case "PageNum":
                     case "PageSize":
-                        LoadDataV2();
+                        if (SearchStr_Org != _spvm.GetSearchStr()) {
+                            Run_Base_Command(CommandLst.SearchCommand);
+                        } else {
+                            LoadDataV2();
+                        }
                         break;
                 }
             }

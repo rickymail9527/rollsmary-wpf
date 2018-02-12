@@ -104,6 +104,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = _spvm.GetSearchStr();
             //Set_Transfer(new Share.Models.TransferModel(), true);
             _UcPagerVM.PageNum = 1;
             //LoadData();
@@ -201,7 +202,11 @@ namespace RollsMary.Master.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }

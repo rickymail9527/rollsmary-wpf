@@ -177,6 +177,7 @@ namespace RollsMary.EMI.ViewModel {
 
         public override void Run_SearchCommand() {
             //Set_Transfer(new Share.Models.TransferModel(), true);
+            SearchStr_Org = _spvm.GetSearchStr();
             UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -319,7 +320,11 @@ namespace RollsMary.EMI.ViewModel {
             if (e.PropertyName == "PageNum"
                 || e.PropertyName == "PageSize"
                 || e.PropertyName == "SortParam") {
-                LoadData();
+                if (SearchStr_Org != _spvm.GetSearchStr()) {
+                    Run_Base_Command(CommandLst.SearchCommand);
+                } else {
+                    LoadData();
+                }
             }
         }
 
