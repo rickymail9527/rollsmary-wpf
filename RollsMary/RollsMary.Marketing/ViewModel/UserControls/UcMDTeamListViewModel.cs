@@ -53,6 +53,12 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
         private string _sort = "DEFAULT";
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
 
+        private long __TeamRID;
+        public long TeamRID {
+            get { return __TeamRID; }
+            set { Set(() => TeamRID, ref __TeamRID, value); }
+        }
+
         private Visibility __IsShowDtlColumns = Visibility.Collapsed;
         public Visibility IsShowDtlColumns { get { return __IsShowDtlColumns; } set { Set(() => IsShowDtlColumns, ref __IsShowDtlColumns, value); } }
 
@@ -307,7 +313,7 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
                 GetMDTeamList_MDD_V2Rp _rp = await __repository.GetMDTeamList_MDD_V2Async(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        DataSet_TeamLst_FULL = new ObservableCollection<GetMDTeamList_MDD_V2Result>(_rp.wLst);
+                        DataSet_TeamLst_FULL = new ObservableCollection<GetMDTeamList_MDD_V2Result>(_rp.wLst.Where(m => m.wTeamRID == TeamRID || TeamRID == 0));
                         UcPagerVM.RecordCount = DataSet_TeamLst_FULL.Count;
 
                         DataSetFilter(DataSet_TeamLst_FULL);

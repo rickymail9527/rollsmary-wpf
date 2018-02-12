@@ -721,7 +721,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             ResetUI();
 
-            var _taskA = Task.Run(()=>LoadTopInfoData());
+            var _taskA = Task.Run(() => LoadTopInfoData());
             var _taskB = Task.Run(() => LoadAgentList());
             var _taskC = Task.Run(() => LoadTeamList());
             var _taskD = Task.Run(() => LoadAccountStructure());
@@ -759,7 +759,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartAccountStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
 
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcMDChartAccountStructureVM.LoadData(); });
-            
+
             UCMDAgentListVM.Title = GetAgentListTitle("ACCOUNTSTRUCTURE");
             IsMeetingOrDinner = true;
         }
@@ -799,6 +799,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDTeamListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UcMDTeamListVM.Role = Role;
             UcMDTeamListVM.Sort = _sort;
+            UcMDTeamListVM.TeamRID = TeamRID;
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcMDTeamListVM.SearchLstCommand.Execute(null); });
             //UcMDTeamListVM.SearchLstCommand.Execute(null);
         }
@@ -913,7 +914,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.TeamStructure;
 
 
-
+            UcMDChartTeamGroupStructureVM.TeamRID = TeamRID;
             UcMDChartTeamGroupStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, pType);
             UcMDChartTeamGroupStructureVM.LoadData();
 
