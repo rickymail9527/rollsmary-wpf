@@ -11,5 +11,7 @@ namespace CRM.Data.DataContext.BookingDataContext {
         public string wCancelDate { get; set; }
         [DataMember]
         public string wDebitDate { get; set; }
+        [DataMember]
+        public string wExpDateTime { get; set; }
     }
 }

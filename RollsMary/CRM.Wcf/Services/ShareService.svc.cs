@@ -1134,6 +1134,25 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
         #endregion
+
+        #region GetTravelAgencyList
+        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
+            GetTravelAgencyList_ShareRp _rp = new GetTravelAgencyList_ShareRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetTravelAgencyList(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
+
         private Tout Convert<Tin, Tout>(Tin obj) {
             return Newtonsoft.Json.JsonConvert.DeserializeObject<Tout>(Newtonsoft.Json.JsonConvert.SerializeObject(obj));
         }

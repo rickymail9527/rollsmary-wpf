@@ -289,17 +289,8 @@ namespace CRM.Master.Service {
         GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
         Task<GetRoomBookingRefNoByRidRp> GetRoomBookingRefNoByRidAsync(GetRoomBookingRefNoByRidRt pRt);
 
-        GetAdditionalExpensesByRowIdRp GetAdditionalExpensesByRowId(GetAdditionalExpensesByRowIdRt pRt);
-        Task<GetAdditionalExpensesByRowIdRp> GetAdditionalExpensesByRowIdAsync(GetAdditionalExpensesByRowIdRt pRt);
-
-        GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt);
-        Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt pRt);
-
         GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
         Task<GetCheckInServiceRp> GetCheckInServiceAsync(GetCheckInServiceRt pRt);
-
-        GetBookingFerryRp GetBookingFerry(GetBookingFerryRt pRt);
-        Task<GetBookingFerryRp> GetBookingFerryAsync(GetBookingFerryRt pRt);
 
         GetBookingHeliRp GetBookingHeli(GetBookingHeliRt pRt);
         Task<GetBookingHeliRp> GetBookingHeliAsync(GetBookingHeliRt pRt);

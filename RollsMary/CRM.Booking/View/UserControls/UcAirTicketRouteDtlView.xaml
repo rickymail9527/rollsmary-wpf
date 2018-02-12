@@ -25,6 +25,7 @@
             <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
             <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+            <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
             <providers:AirlineSuggestionProvider x:Key="AirlineSuggestionProviderKey" />
             <providers:AirportSuggestionProvider x:Key="AirportSuggestionProviderKey" />
 
@@ -131,7 +132,7 @@
                                     <TextBox
                                         Width="220"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wTakeOffDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding wTakeOffDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>
@@ -182,7 +183,7 @@
                                     <TextBox
                                         Width="220"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>

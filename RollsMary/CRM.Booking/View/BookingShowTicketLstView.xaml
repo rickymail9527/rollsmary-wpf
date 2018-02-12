@@ -17,6 +17,7 @@
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -129,7 +130,7 @@
                             <!--  附加節目名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wOtherName}" Header="{x:Static lang:Lang.txtQueryOtherName}" />
                             <!--  日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wShowDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryShowDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wShowDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryShowDt}" />
                             <!--  數量  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wTotalQuantity}" Header="{x:Static lang:Lang.txtQueryTotalQuantity}" />
                             <!--  總值  -->
@@ -148,7 +149,7 @@
                             <!--  經手日期  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                 Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  活動代碼  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />

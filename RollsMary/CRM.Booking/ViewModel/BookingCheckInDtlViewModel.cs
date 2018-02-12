@@ -1201,6 +1201,7 @@ namespace CRM.Booking.ViewModel {
             ActionCheckInServiceDtlResultData.pGetCheckInServiceResult = new BookingService.GetCheckInServiceResult();
             ActionCheckInServiceDtlResultData.pTicketCollectionResult = new SetTicketCollectionResult();
 
+            IsShowCopy = Visibility.Hidden;
             this.IsCheckInServiceId = false;
             CreatedBy = LoginInfo.wUserId;
             List<Task> _taskList = new List<Task>();
@@ -1227,7 +1228,7 @@ namespace CRM.Booking.ViewModel {
                     PaymentMethod = "DA";
                 }
                 UCDebitDateVM.wDebitDate = DateTime.Now.Date;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 // Set the Currency of the Logged In User's service counter's currency code.
                 //ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
                 //if (ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCurrCode == null) {
@@ -1244,14 +1245,16 @@ namespace CRM.Booking.ViewModel {
                 IsExpAmtEnable = true;
                 IsRemarkEnable = true;
                 IsTicketCollectionEnabled = true;
-                CheckInServiceResult.wDepartDt = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalTimeToG15nG16 = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalDt = RollsMary.Share.Utils.Now;
+                CheckInServiceResult.wDepartDt = DateTime.Now; ;
+                CheckInServiceResult.wArrivalTimeToG15nG16 = DateTime.Now;
+                CheckInServiceResult.wArrivalDt = DateTime.Now;
                 TotalAmount = 1000;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 // To get Check-In Service list data.
                 //暂时隐藏
-                //IsShowCopy = Visibility.Visible;
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                    IsShowCopy = Visibility.Visible;
+                }
                 GetCheckInServiceRp _rpChekinService = __repository.GetCheckinServiceAirTicket(new GetCheckInServiceRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 if (_rpChekinService.msg.Equals("OK") && _rpChekinService.wRecordCount > 0) {
                     CheckInServiceResult = _rpChekinService.wLst.FirstOrDefault();
@@ -1293,6 +1296,12 @@ namespace CRM.Booking.ViewModel {
                     IsBusy = false;
                 }
 
+                //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                if (BookingResultData?.wDepositAmt == 0 && CheckInServiceResult?.wBookingStatus == "P") {
+                    BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                    UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                }
+
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.RowID = CheckInServiceResult.RowID;
                 _taskList = new List<Task>();
                 _taskList.Add(Task.Factory.StartNew(() => LoadTicketCollectionData(CheckInServiceResult)));
@@ -1309,7 +1318,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UCDebitDateVM.IsEnable = true;
                 PaymentMethod = "DA";
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 CheckInServiceResult = new GetCheckInServiceResult();
                 IsCurrencyEnable = true;
                 IsEnable = true;
@@ -1523,7 +1532,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             IsTicketCollectionEnabled = true;
             IsTicketCollectedEnable = true;
-            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = DateTime.Now;
             TicketCollectionResultData.wIsCollected = "true";
             ValidateTicketCollectionObject();
             //if (ActionCheckInServiceDtlResultData != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult != null) {
@@ -1875,6 +1884,11 @@ namespace CRM.Booking.ViewModel {
 
                     }
                 }
+                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                _rt.pGetCheckInServiceResult.wArrivalDateTime = _rt.pGetCheckInServiceResult.wArrivalDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                _rt.pGetCheckInServiceResult.wDepartDateTime = _rt.pGetCheckInServiceResult.wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                _rt.pGetCheckInServiceResult.wArrivalDateTimeToG15nG16 = _rt.pGetCheckInServiceResult.wArrivalTimeToG15nG16.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                _rt.pTicketCollectionResult.wCollDateTime = _rt.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
 
                 ActionCheckInServiceRp _rp = await Task.Factory.StartNew(() => __repository.ActionCheckInService(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -2884,8 +2898,8 @@ namespace CRM.Booking.ViewModel {
                 Destination = null;
                 SelectedDepartAirport = null;
                 SelectedDestination = null;
-                CheckInServiceResult.wDepartDt = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalDt = RollsMary.Share.Utils.Now;
+                CheckInServiceResult.wDepartDt = DateTime.Now;
+                CheckInServiceResult.wArrivalDt = DateTime.Now;
                 FlightNo = null;
                 return;
             }
@@ -2908,13 +2922,14 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 if (GetAirticketDetailsResult.wDepartureDateTime != null) {
-                    CheckInServiceResult.wDepartDt = (DateTime)GetAirticketDetailsResult.wDepartureDateTime;
+                    //CheckInServiceResult.wDepartDt = (DateTime)GetAirticketDetailsResult.wDepartureDateTime;
+                    CheckInServiceResult.wDepartDt = string.IsNullOrEmpty(GetAirticketDetailsResult.wDepartDt) ? (DateTime)GetAirticketDetailsResult.wDepartureDateTime : Convert.ToDateTime(GetAirticketDetailsResult.wDepartDt);
                 }
 
                 if (GetAirticketDetailsResult.wArrivalDateTime != null) {
-                    CheckInServiceResult.wArrivalDt = (DateTime)GetAirticketDetailsResult.wArrivalDateTime;
+                    //CheckInServiceResult.wArrivalDt = (DateTime)GetAirticketDetailsResult.wArrivalDateTime;
+                    CheckInServiceResult.wArrivalDt = string.IsNullOrEmpty(GetAirticketDetailsResult.wArrivalDt) ? (DateTime)GetAirticketDetailsResult.wArrivalDateTime : Convert.ToDateTime(GetAirticketDetailsResult.wArrivalDt);
                 }
-
                 FlightNo = GetAirticketDetailsResult.wFlightNo;
                 //UcArrivalDt.wDate = GetAirticketDetailsResult.wArrivalDateTime;
                 //UcArrivalDt.wTime = GetAirticketDetailsResult.wArrivalDateTime;
@@ -2930,8 +2945,8 @@ namespace CRM.Booking.ViewModel {
                 Destination = null;
                 SelectedDepartAirport = null;
                 SelectedDestination = null;
-                CheckInServiceResult.wDepartDt = RollsMary.Share.Utils.Now;
-                CheckInServiceResult.wArrivalDt = RollsMary.Share.Utils.Now;
+                CheckInServiceResult.wDepartDt = DateTime.Now; ;
+                CheckInServiceResult.wArrivalDt = DateTime.Now;
                 FlightNo = null;
             }
         }
@@ -2955,7 +2970,8 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.wAssistantBookerPhn = BookingResultData.wAssBookerTel;
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
-                UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                //UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                UCDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                 UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
                 UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
                 UCDebitDateVM.wCancelReason = BookingResultData.wCancelReasonCd;
@@ -3117,7 +3133,8 @@ namespace CRM.Booking.ViewModel {
                             SelectedCollPoint = TicketCollectionPointLst.Where(dl => dl.Key == TicketCollectionResultData.wTicCollPoint).FirstOrDefault();
                         }
                         if (TicketCollectionResultData.wIsCollected == "true") {
-                            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = TicketCollectionResultData.wCollDate;
+                            //ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = TicketCollectionResultData.wCollDate;
+                            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = string.IsNullOrEmpty(TicketCollectionResultData.wCollDateTime) ? TicketCollectionResultData.wCollDate : Convert.ToDateTime(TicketCollectionResultData.wCollDateTime);
                             ActionCheckInServiceDtlResultData.pTicketCollectionResult.wIsCollected = "true";
                             ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollStaff = TicketCollectionResultData.wCollStaff;
                         }

@@ -12,180 +12,171 @@
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:CRMDateConverter x:Key="DateConverterKey" />
-                <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-                <Style
-                    x:Key="UnEnabledButtonStyle"
-                    BasedOn="{StaticResource ButtonStyle_Default}"
-                    TargetType="{x:Type Button}">
-                    <Style.Triggers>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Background" Value="Gray" />
-                        </Trigger>
-                    </Style.Triggers>
-                </Style>
-                <Style
-                    x:Key="UnEnabledTextBoxStyle"
-                    BasedOn="{StaticResource TextBoxStyle_Text}"
-                    TargetType="{x:Type TextBox}">
-                    <Style.Triggers>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="Gray" />
-                            <Setter Property="BorderBrush" Value="Gray" />
-                        </Trigger>
-                    </Style.Triggers>
-                </Style>
-            </ResourceDictionary>
-        </DockPanel.Resources>
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:CRMDateConverter x:Key="DateConverterKey" />
+        <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <Style
+            x:Key="UnEnabledButtonStyle"
+            BasedOn="{StaticResource ButtonStyle_Default}"
+            TargetType="{x:Type Button}">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="Gray" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style
+            x:Key="UnEnabledTextBoxStyle"
+            BasedOn="{StaticResource TextBoxStyle_Text}"
+            TargetType="{x:Type TextBox}">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="Gray" />
+                    <Setter Property="BorderBrush" Value="Gray" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="Width" Value="160" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
 
-        <TextBlock
-            Margin="10,0,0,0"
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.wHotelRequestAssign}" />
+        <Style x:Key="LabelValueStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="TextAlignment" Value="Left" />
+            <Setter Property="Width" Value="220" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
 
-        <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
-            <StackPanel
-                Margin="0,0,0,5"
-                DockPanel.Dock="Right"
-                Orientation="Horizontal">
-                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
-                <TextBlock
-                    Margin="5,0,10,0"
-                    Style="{StaticResource TextStyle_Data}"
-                    Text="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRequestNo}" />
-                <TextBlock Margin="5,0,5,0" Style="{StaticResource TextStyle_Data}">
-                    <Run Text="{Binding RequestNumber}" />
-                </TextBlock>
-                <TextBlock
-                    Margin="7,0,0,0"
-                    Style="{StaticResource LabelStyle}"
-                    TextAlignment="Left"
-                    Visibility="{Binding IsLocked, Converter={StaticResource VisiblityConverter}}">
-                    <Run Foreground="Red" Text="{Binding LockMessage}" />
-                </TextBlock>
-            </StackPanel>
-        </DockPanel>
+        <Style x:Key="StackPanelMargin" TargetType="StackPanel">
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
 
-        <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+        <Style
+            x:Key="TextBoxDerivedStyle"
+            BasedOn="{StaticResource TextBoxStyle}"
+            TargetType="TextBox">
+            <Setter Property="MinWidth" Value="220" />
+        </Style>
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock
                 DockPanel.Dock="Top"
-                FontWeight="Bold"
-                Style="{StaticResource TextStyle_Data}"
-                Text="{x:Static lang:Lang.wCreateDate}" />
-            <Border
-                Margin="0,4,10,4"
-                VerticalAlignment="Top"
-                BorderBrush="Black"
-                BorderThickness="0,2,0,0"
-                DockPanel.Dock="Top" />
-            <UniformGrid Columns="2" Rows="1">
-                <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
-                <StackPanel
-                    DockPanel.Dock="Right"
-                    Orientation="Vertical"
-                    Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <StackPanel IsEnabled="False" Orientation="Horizontal">
-                        <TextBlock
-                            Width="64"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.CancelDate}"
-                            Visibility="Visible" />
-                        <DatePicker
-                            Width="220"
-                            SelectedDate="{Binding wCancelDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
-                            Style="{StaticResource DatePickerStyle}" />
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock
-                            Width="64"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.CancelReason}"
-                            Visibility="Visible" />
-                        <ComboBox
-                            Width="220"
-                            DisplayMemberPath="Title"
-                            ItemsSource="{Binding UnQualifiedReasonLst}"
-                            SelectedValue="{Binding wCancelReason, Mode=TwoWay}"
-                            SelectedValuePath="Key" />
-                    </StackPanel>
-                    <StackPanel
-                        Margin="0,0,0,5"
-                        Orientation="Horizontal"
-                        Visibility="{Binding IsOtherReasonVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <TextBlock
-                            Width="64"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wOtherReason}">
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
-                        <TextBox
-                            Width="220"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding wOtherReason}" />
-                    </StackPanel>
-                </StackPanel>
-            </UniformGrid>
-        </DockPanel>
+                Padding="10,0,0,10"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.wHotelRequestAssign}" />
 
-        <AdornerDecorator>
+            <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+                <TextBlock
+                    DockPanel.Dock="Right"
+                    Padding="0,0,0,5"
+                    Style="{StaticResource TextStyle_Data}">
+                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                    <Run Text="   " />
+                    <Run Text="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" />
+                </TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRequestNo}" />
+                    <TextBlock
+                        Margin="5,0,5,0"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{Binding RequestNumber}" />
+                    <TextBlock
+                        Margin="7,0,0,0"
+                        Style="{StaticResource LabelStyle}"
+                        TextAlignment="Left"
+                        Foreground="Red"
+                        Visibility="{Binding IsLocked, Converter={StaticResource VisiblityConverter}}"
+                        Text="{Binding LockMessage}" />
+                </StackPanel>
+            </DockPanel>
+
+            <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+                <TextBlock
+                    DockPanel.Dock="Top"
+                    FontWeight="Bold"
+                    Style="{StaticResource TextStyle_Data}"
+                    Text="{x:Static lang:Lang.wCreateDate}" />
+                <Rectangle
+                    Margin="0,4,10,4"
+                    VerticalAlignment="Top"
+                    Fill="Black"
+                    Height="2"
+                    DockPanel.Dock="Top" />
+                <UniformGrid Columns="2" Rows="1">
+                    <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+                    <StackPanel
+                        DockPanel.Dock="Right"
+                        Orientation="Vertical"
+                        Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel IsEnabled="False" Orientation="Horizontal">
+                            <TextBlock
+                                Width="64"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.CancelDate}"
+                                Visibility="Visible" />
+                            <DatePicker
+                                Width="220"
+                                SelectedDate="{Binding wCancelDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                                Style="{StaticResource DatePickerStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Width="64"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.CancelReason}"
+                                Visibility="Visible" />
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding UnQualifiedReasonLst}"
+                                SelectedValue="{Binding wCancelReason, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,0,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsOtherReasonVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock
+                                Width="64"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.wOtherReason}">
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding wOtherReason}" />
+                        </StackPanel>
+                    </StackPanel>
+                </UniformGrid>
+            </DockPanel>
+
             <StackPanel
                 x:Name="LayoutRoot"
                 HorizontalAlignment="Left"
                 Orientation="Horizontal">
-                <StackPanel.Resources>
-                    <Style x:Key="LabelStyle" TargetType="TextBlock">
-                        <Setter Property="Margin" Value="0,0,5,0" />
-                        <Setter Property="FontSize" Value="16" />
-                        <Setter Property="VerticalAlignment" Value="Center" />
-                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
-                        <Setter Property="TextAlignment" Value="Right" />
-                        <Setter Property="Width" Value="160" />
-                        <Setter Property="Padding" Value="5" />
-                        <Setter Property="TextWrapping" Value="Wrap" />
-                    </Style>
-
-                    <Style x:Key="LabelValueStyle" TargetType="TextBlock">
-                        <Setter Property="Margin" Value="0,0,5,0" />
-                        <Setter Property="FontSize" Value="16" />
-                        <Setter Property="VerticalAlignment" Value="Center" />
-                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
-                        <Setter Property="TextAlignment" Value="Left" />
-                        <Setter Property="Width" Value="220" />
-                        <Setter Property="Padding" Value="5" />
-                        <Setter Property="TextWrapping" Value="Wrap" />
-                    </Style>
-
-                    <Style x:Key="StackPanelMargin" TargetType="StackPanel">
-                        <Setter Property="Margin" Value="0,2,0,0" />
-                    </Style>
-
-                    <Style
-                        x:Key="TextBoxDerivedStyle"
-                        BasedOn="{StaticResource TextBoxStyle}"
-                        TargetType="TextBox">
-                        <Setter Property="MinWidth" Value="220" />
-                    </Style>
-                </StackPanel.Resources>
-                <DockPanel
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    DockPanel.Dock="Top">
-                    <StackPanel DockPanel.Dock="Top" IsEnabled="False">
-                        <ucShare:UcStrCounterAndAccountView DataContext="{Binding UcStrCounterAndAccountVM}" />
-                    </StackPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <ucShare:UcStrCounterAndAccountView
+                        DockPanel.Dock="Top"
+                        IsEnabled="False"
+                        DataContext="{Binding UcStrCounterAndAccountVM}" />
 
                     <DockPanel Margin="10,10,0,0" DockPanel.Dock="Top">
                         <TextBlock
@@ -286,10 +277,7 @@
                             IsEnabled="False"
                             Orientation="Horizontal"
                             Style="{StaticResource StackPanelMargin}">
-                            <TextBlock Style="{StaticResource LabelStyle}">
-                                <Run Text="{x:Static lang:Lang.wAuOtherRemark}" />
-                            </TextBlock>
-
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAuOtherRemark}" />
                             <TextBox
                                 Width="220"
                                 Height="120"
@@ -672,6 +660,6 @@
                     </DockPanel>
                 </DockPanel>
             </StackPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

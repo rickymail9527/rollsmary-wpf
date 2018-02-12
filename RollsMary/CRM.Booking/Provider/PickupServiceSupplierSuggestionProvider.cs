@@ -12,27 +12,26 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     internal class PickupServiceSupplierSuggestionProvider : ISuggestionProvider {
-
-        public PickupServiceSupplierSuggestionProvider() {
+        private IEnumerable<Option> __supplierLst { get; set; }
+        public void LoadData() {
             var repository = new BookingRepository();
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
+            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
             var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (rsponse.msg.Equals("OK") && rsponse.wRecordCount > 0) {
+            if (rsponse?.msg == "OK" && rsponse.wLst?.Length > 0) {
                 foreach (var item in rsponse.wLst.Where(obj => obj.wIsPickup == 'Y'))
                     travelAgencyList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
             }
-            SupplierLst = travelAgencyList;
+            __supplierLst = travelAgencyList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return SupplierLst;
+            if (string.IsNullOrWhiteSpace(filter)) return __supplierLst;
 
-            return SupplierLst
+            return __supplierLst
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
 
-        public IEnumerable<Option> SupplierLst { get; set; }
+
     }
 }

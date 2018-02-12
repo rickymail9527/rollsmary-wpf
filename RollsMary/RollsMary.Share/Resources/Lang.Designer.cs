@@ -20475,6 +20475,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 改票中，請先保存。.
+        /// </summary>
+        public static string txtChangingHeliOrder {
+            get {
+                return ResourceManager.GetString("txtChangingHeliOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 圖表.
         /// </summary>
         public static string txtChart {
