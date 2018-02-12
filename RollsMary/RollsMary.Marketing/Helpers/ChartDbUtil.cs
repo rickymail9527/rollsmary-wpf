@@ -716,7 +716,7 @@ namespace RollsMary.Marketing.Helpers {
                     case MDChartGroupType.TeamMemberCompare:
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = Convert.ToInt32(s.wGroupAmtHKD),
-                            wBarDesc = s.wGroupAmtHKD.ToString(),
+                            wBarDesc = (s.wGroupAmtHKD??0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT),
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                             //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
