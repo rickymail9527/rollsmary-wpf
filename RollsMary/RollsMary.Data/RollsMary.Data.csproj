@@ -1991,6 +1991,9 @@
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLstRt.cs" />

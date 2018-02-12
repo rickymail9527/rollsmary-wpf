@@ -639,5 +639,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCardSetProcess")]
         ResponseModels.OnlyMsgRp SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantCardSetLst_ByAgent")]
+        GetSettleInstantCardSetLst_ByAgentRp GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantRollingV3")]
+        GetSettleInstantRollingV3Rp GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantV3")]
+        SetSettleInstantV3Rp SetSettleInstantV3(SetSettleInstantV3Rt pRt);
     }
 }

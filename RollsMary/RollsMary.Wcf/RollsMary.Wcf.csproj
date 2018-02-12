@@ -333,8 +333,8 @@
     <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
-<Content Include="ExcelTemplate\RptAgentType.xlsx" />
-<Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentType.xlsx" />
+    <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
@@ -1191,13 +1191,16 @@
     <Compile Include="ResponseModels\Settlement\GetMthEndServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetOutstandingBFPointListByAgent_SettlementRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantCardSetLstRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantCardSetLst_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantCommSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantPointExpenseRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantPrintOutV2Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingDtlRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV2Rp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleItemDrinkSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranByGuidRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantInfoRp.cs" />

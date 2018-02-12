@@ -7,6 +7,9 @@ namespace RollsMary.Data.RequestModels.Settlement {
         public string pLocation { get; set; }
 
         [DataMember]
+        public int pCompNo { get; set; }
+
+        [DataMember]
         public string pCageCodeIn { get; set; }
 
         [DataMember]
@@ -20,5 +23,14 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public string pSettleType { get; set; }
+
+        [DataMember]
+        public string pCurrCode { get; set; }
+
+        [DataMember]
+        public string pChipCode { get; set; }
+
+        [DataMember]
+        public string pPlayType { get; set; }
     }
 }

@@ -2019,5 +2019,56 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+        public GetSettleInstantCardSetLst_ByAgentRp GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt) {
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            var _rtn = new GetSettleInstantCardSetLst_ByAgentRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rtn.wLst = _info.GetSettleInstantCardSetLst_ByAgent(pRt, ref _msg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
+        public GetSettleInstantRollingV3Rp GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt) {
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            var _rtn = new GetSettleInstantRollingV3Rp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rtn.wLst = _info.GetSettleInstantRollingV3(pRt, ref _msg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
+        public SetSettleInstantV3Rp SetSettleInstantV3(SetSettleInstantV3Rt pRt) {
+            SetSettleInstantV3Rp _rp = new SetSettleInstantV3Rp();
+            string _msg = string.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.SetSettleInstantV3(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Source ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }
