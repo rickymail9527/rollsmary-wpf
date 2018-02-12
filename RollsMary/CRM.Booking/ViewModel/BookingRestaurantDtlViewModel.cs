@@ -695,7 +695,7 @@ namespace CRM.Booking.ViewModel {
                         //// Main Booking
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.RowID = existingData.RowID;
                         //ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = existingData.wBookingDt;
-                        ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = string.IsNullOrEmpty(existingData.wBookingDateTime) ? existingData.wBookingDt : Convert.ToDateTime(existingData.wBookingDateTime);
+                        ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = existingData.wBookingDateTime.TryParse<DateTime>(existingData.wBookingDt);
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid = existingData.wBookingRid;
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wDiningArea = existingData.wDiningArea;
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wReserveName = existingData.wReserveName;

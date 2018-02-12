@@ -2455,7 +2455,7 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBookingRestaurant(pRt.pBookingStatus, pRt.bLangCd, pRt.pTravelPackageRid, pRt.pTravelPackageStatus, pRt.pBookingRid).ToList();
                 }
                 foreach (var item in _rtnList) {
-                    item.wBookingDateTime = item.wBookingDt.ToString();
+                    item.wBookingDateTime = item.wBookingDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
