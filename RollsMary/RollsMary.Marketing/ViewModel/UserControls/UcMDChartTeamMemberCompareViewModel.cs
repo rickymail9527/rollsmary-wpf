@@ -166,7 +166,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 _ChartKPIBonusLst.Add(new GetMD_AgentDataAnalysisV2Result() {
                     wGroupCode = item.wUsrRiD.ToString(), //Usrid
                     wGroupName = item.wUsrName,//Usrname
-                    wGroupAmtHKD = item.wKPIProduct ?? 0,//amount
+                    wGroupAmtHKD = item.wKPIBonus ?? 0,//amount
                     wGroupType = "TeamMemberCompare"
                 });
 
