@@ -20106,6 +20106,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 刷卡數.
+        /// </summary>
+        public static string txtCardAmount {
+            get {
+                return ResourceManager.GetString("txtCardAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 取卡地點.
         /// </summary>
         public static string txtCardCollection {
@@ -24934,6 +24943,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績分紅.
+        /// </summary>
+        public static string txtDividendsAmount {
+            get {
+                return ResourceManager.GetString("txtDividendsAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 文件.
         /// </summary>
         public static string txtDocument {
@@ -25786,6 +25804,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExpenseAmt {
             get {
                 return ResourceManager.GetString("txtExpenseAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 咭消費數.
+        /// </summary>
+        public static string txtExpenseCardAmount {
+            get {
+                return ResourceManager.GetString("txtExpenseCardAmount", resourceCulture);
             }
         }
         
@@ -49555,6 +49582,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWinLossCurrMonth {
             get {
                 return ResourceManager.GetString("txtWinLossCurrMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 殺數分紅份數.
+        /// </summary>
+        public static string txtWinLossDividendsAmount {
+            get {
+                return ResourceManager.GetString("txtWinLossDividendsAmount", resourceCulture);
             }
         }
         

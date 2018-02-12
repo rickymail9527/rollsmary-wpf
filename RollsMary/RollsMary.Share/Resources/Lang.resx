@@ -26053,7 +26053,19 @@
   <data name="txtTeaTimeInfo" xml:space="preserve">
     <value>茶資</value>
   </data>
+  <data name="txtCardAmount" xml:space="preserve">
+    <value>刷卡數</value>
+  </data>
+  <data name="txtDividendsAmount" xml:space="preserve">
+    <value>業績分紅</value>
+  </data>
+  <data name="txtExpenseCardAmount" xml:space="preserve">
+    <value>咭消費數</value>
+  </data>
   <data name="txtTeaTimeInfoRatio" xml:space="preserve">
     <value>茶資份數</value>
+  </data>
+  <data name="txtWinLossDividendsAmount" xml:space="preserve">
+    <value>殺數分紅份數</value>
   </data>
 </root>
