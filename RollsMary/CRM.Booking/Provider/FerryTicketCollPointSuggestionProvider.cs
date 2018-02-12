@@ -4,22 +4,17 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class FerryTicketCollPointSuggestionProvider : ISuggestionProvider {
+    public class FerryTicketCollPointSuggestionProvider : ISuggestionProvider {
 
         private IEnumerable<Option> __ticketCollectionPointLst;
 
-        public FerryTicketCollPointSuggestionProvider() {
-            this.LoadData();
-        }
-
-        private async void LoadData() {
+        public void LoadData() {
             var ticketCollectionPointList = new List<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
-            var lst = await Task.Factory.StartNew(() => Common.GetTicketCollectionPointLst());
+            var lst = Common.GetTicketCollectionPointLst();
             if (lst?.Count > 0)
                 ticketCollectionPointList.AddRange(lst.Where(item => item.wHasFerryTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
 

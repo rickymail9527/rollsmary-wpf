@@ -668,12 +668,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.ActionStrCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAdditionalExpenseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAdditionalExpensesByRowIdRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAgentAuthList_ByAgentCodeInForPassengerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -684,9 +678,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingFerryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHeliRp.datasource">

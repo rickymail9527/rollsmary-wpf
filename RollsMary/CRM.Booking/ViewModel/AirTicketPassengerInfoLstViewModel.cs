@@ -526,6 +526,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCost = result.wCost;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wIsWaiting = result.wIsWaiting;
                 _ucPassengerInfoModel.BookingRefNo = string.Format("{0}-{1}", result.wRefNo, ((int)result.wSeqNo).ToString("D3"));
+                _ucPassengerInfoModel.GetPassengerDetailsResult.wRemark = result.wRemark;
             }
             return _ucPassengerInfoModel;
         }

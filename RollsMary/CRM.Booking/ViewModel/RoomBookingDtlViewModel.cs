@@ -1312,7 +1312,9 @@ namespace CRM.Booking.ViewModel {
                     __IsCheckAvailability = true;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    //IsShowCopy = Visibility.Visible;
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                        IsShowCopy = Visibility.Visible;
+                    }
                     UCDebitDateVM.Status = RoomBookingDetailsResultData.wBookingStatus;
                     UcStrCounterAndAccountVM.IsEditMode = true;
                     Status = RoomBookingDetailsResultData.wBookingStatus.Trim();
@@ -1381,6 +1383,13 @@ namespace CRM.Booking.ViewModel {
                     //所以场馆的人都可以編輯，就不要lock單，
                     //IsLockPage = LoginInfo.wServiceCounterRid != (ParamIn.bData as GetRoomBookingDetailsResult).wReqCounterRid;
                     __IsCheckAvailability = Status == "P";
+
+                    //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                    if (BookingResultData?.wDepositAmt == 0 && RoomBookingDetailsResultData?.wBookingStatus == "P") {
+                        BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                        UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                    }
+
                     Set_ViewModel();
                 } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
                     LoadServiceCounterData();
@@ -1618,7 +1627,7 @@ namespace CRM.Booking.ViewModel {
                 _taskSheet.wTaskType = "002";
                 _taskSheet.wSubTaskType = "002999";
                 _taskSheet.wRemark = string.Format(Lang.txtCollectKeyRemarkTemplate.Replace("\\r\\n", Environment.NewLine),
-                    RollsMary.Share.Utils.Now.ToString(ConstantString.STR_DATETIME),
+                    DateTime.Now.ToString(ConstantString.STR_DATETIME),
                     RoomBookingDetailsResultData.wGetKeyMethod == "1" ? Lang.txtServiceCollectKeyRemark : RoomBookingDetailsResultData.wGetKeyMethod == "2" ? Lang.txtHotelCollectKeyRemark : Lang.txtServiceCollectKeyRemark,
                     RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
                     LoginInfo.wCName, LoginInfo.wUserId);
@@ -1704,7 +1713,7 @@ namespace CRM.Booking.ViewModel {
                 _taskSheet.wTaskType = "002";
                 _taskSheet.wSubTaskType = "002998";
                 _taskSheet.wRemark = string.Format(Lang.txtCollectKeyRemarkTemplate.Replace("\\r\\n", Environment.NewLine),
-                    RollsMary.Share.Utils.Now.ToString(ConstantString.STR_DATETIME),
+                    DateTime.Now.ToString(ConstantString.STR_DATETIME),
                    Lang.txtClientCollectKeyRemark,
                    RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
                    LoginInfo.wCName, LoginInfo.wUserId);
@@ -2152,8 +2161,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
                 _rt.pSetRoomBookingDetailsResult.wStartDt = _rt.pSetRoomBookingDetailsResult.wStartDate.ToString(ConstantString.STR_DATE) ?? null;
                 _rt.pSetRoomBookingDetailsResult.wEndDt = _rt.pSetRoomBookingDetailsResult.wEndtDate.ToString(ConstantString.STR_DATE) ?? null;
-
-
+                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME) ?? null;
 
                 ActionRoomBookingDetailsRp _rp = await Task.Factory.StartNew(() => __repository.ActionRoomBookingDetails(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -2233,6 +2241,7 @@ namespace CRM.Booking.ViewModel {
                                 RoomBookingDetailsResultData.wRefNo = BookingNumber?.Contains("-") == true ? BookingNumber : $"{BookingNumber}-{wSeqNo.ToString("D3")}";
                                 RoomBookingDetailsResultData.wBookingSeqNo = wSeqNo;
                             }
+                            await this.LoadBookingData(true);
                             LoadChangeCheckInDateData(_rp.RoomBookingRid.GetValueOrDefault(-1));
                             LoadCheckInRecordData(RoomBookingDetailsResultData.RowID);
                             RoomBookingDetailsResultData.wBookingStatus = Status;
@@ -3583,6 +3592,7 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wOtherReason = string.Empty;
             _setBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
             _setBookingResult.wGiftReasonCd = BookingResultData.wGiftReasonCd;
+            _setBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
 
             if (Status == "RF" || Status == "UQ" || Status == "CL") {
                 _setBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
@@ -3674,7 +3684,8 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.SetOldObject();
                     UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
-                    UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                    //UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                    UCDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                 }
             }
         }

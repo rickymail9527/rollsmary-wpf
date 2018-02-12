@@ -653,7 +653,7 @@ namespace CRM.Booking.ViewModel {
                             UcTravelPackageVM.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
                             ActionBookingRestaurantResultData.pBookingResult.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
                             await LoadBookingDetailsByTravelPackage(ActionBookingTravelPkgResultData);
-                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = RollsMary.Share.Utils.Now;
+                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
                         }
                     }
                     StatusText = GetStatusTextFromCode("P");
@@ -669,7 +669,7 @@ namespace CRM.Booking.ViewModel {
                     IsBookingRestDetails = true;
                     IsNotCancelled = true;
                     StatusText = GetStatusTextFromCode("P");
-                    ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = RollsMary.Share.Utils.Now;
+                    ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
                 } else {
                     //UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Collapsed, true, false);
                     UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
@@ -680,7 +680,9 @@ namespace CRM.Booking.ViewModel {
                 }
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     ////暂时隐藏
-                    //IsShowCopy = Visibility.Visible;
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                        IsShowCopy = Visibility.Visible;
+                    }
                     var existingData = __repository.GetBookingRestaurant(new GetBookingRestaurantRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }).wLst.FirstOrDefault();
 
                     // Load data from the data featched from the database.
@@ -692,7 +694,8 @@ namespace CRM.Booking.ViewModel {
                         GetDocumentByRefTableRt.pRefTable = "eBooking";
                         //// Main Booking
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.RowID = existingData.RowID;
-                        ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = existingData.wBookingDt;
+                        //ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = existingData.wBookingDt;
+                        ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = existingData.wBookingDateTime.TryParse<DateTime>(existingData.wBookingDt);
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid = existingData.wBookingRid;
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wDiningArea = existingData.wDiningArea;
                         ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wReserveName = existingData.wReserveName;
@@ -1211,6 +1214,8 @@ namespace CRM.Booking.ViewModel {
                 _rt.pResult.pBookingResult.wDepositDebitDate = _rt.pResult.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
                 _rt.pResult.pBookingResult.wCancelDebitDate = _rt.pResult.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
                 _rt.pResult.pBookingResult.wDebitDate = _rt.pResult.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pResult.pSetBookingRestaurantResult.wBookingDateTime = _rt.pResult.pSetBookingRestaurantResult.wBookingDt.ToString(ConstantString.STR_DATETIME) ?? null;
+                _rt.pResult.pBookingResult.wExpDateTime = _rt.pResult.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME) ?? null;
 
                 ActionBookingRestaurantRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {

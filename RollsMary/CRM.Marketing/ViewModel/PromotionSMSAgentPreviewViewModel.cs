@@ -108,11 +108,11 @@ namespace CRM.Marketing.ViewModel {
                     wCageCodeIn = LoginInfo.wCageCodeIn,
                     wLineGrp = LoginInfo.wLineGrp,
                     wDate = _item.wDate.AddHours(8),
-                    wCurDateTime = _item.wDate.AddHours(8),
+                    wCurDateTime = System.DateTime.UtcNow.AddHours(8),
                     wMessage = _item.wMessage,
                     wSendGrp = (_item.wSMSTel != "" || _item.wSMSTel == null) ? _item.wSMSTel + ";" : "",
                     wRelatedAgentCodeIn = "",
-                    wSendDateTime = _item.wDate.AddHours(8),
+                    wSendDateTime = _item.wDate,
                     wShift = LoginInfo.wInputShift,
                     wType = SMSTemplateType.SMS_CRM_PROMOTIONSMSAGENTPREVIEW.ToString(),
                     wStatus = _smsStatus,
@@ -120,9 +120,9 @@ namespace CRM.Marketing.ViewModel {
                     wIsSentUpLvl = 'N',
                     wBatchNo = _item.wDate.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
                     wReferRid = 0,
-                    wActionDt = null,
+                    wActionDt = _item.wDate,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = _item.wDate.AddHours(8),
+                    wUpdDt = System.DateTime.UtcNow.AddHours(8),
                     wSendType = "AGENT"
                 });
 

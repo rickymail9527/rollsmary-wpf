@@ -25,7 +25,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-
     internal class HotelBookingRequestLstViewModel : ViewModelBase {
         #region CLEANUP
         //Cleanup Action
@@ -81,17 +80,20 @@ namespace CRM.Booking.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel {
+                        PageSize = 100,
+                        PageNum = 1
+                    };
                     __ucPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
                 return __ucPagerVM;
             }
         }
 
-        private bool _isAllSelected;
+        private bool __isAllSelected;
         public bool IsAllSelected {
-            get { return this._isAllSelected; }
-            set { Set(() => IsAllSelected, ref _isAllSelected, value); }
+            get { return __isAllSelected; }
+            set { Set(() => IsAllSelected, ref __isAllSelected, value); }
         }
 
         private DataList<Option> __hotelRequestLst;
@@ -138,13 +140,13 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
+            get { return __statusLst; }
             set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
         private ObservableCollection<Option> __taskTypeLst;
         public ObservableCollection<Option> TaskTypeLst {
-            get { return this.__taskTypeLst; }
+            get { return __taskTypeLst; }
             set { Set(() => TaskTypeLst, ref __taskTypeLst, value); }
         }
 
@@ -237,11 +239,12 @@ namespace CRM.Booking.ViewModel {
 
         private async void OnLoaded() {
             this.IsBusy = true;
-            await this.LoadDropDown();
-            //Custom Query
+
+            await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SearchPanelVM.ShowShortSearchPanel();
             await this.LoadData();
-            base.Preload();
+
             this.IsBusy = false;
         }
 
@@ -748,7 +751,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async Task LoadDropDown() {
+        private async Task LoadSearchPanelData() {
             try {
                 DataList<Option> _reqCounterLst = null;
                 DataList<Option> _regionLst = null;

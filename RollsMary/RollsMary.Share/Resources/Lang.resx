@@ -26101,6 +26101,7 @@
   <data name="txtTeamMemberCompare" xml:space="preserve">
     <value>組員比較</value>
   </data>
-
-  
+  <data name="txtChangingHeliOrder" xml:space="preserve">
+    <value>改票中，請先保存。</value>
+  </data>
 </root>

@@ -17,9 +17,9 @@ namespace CRM.Booking.Provider {
             var repository = new BookingRepository();
             var _rt = new GetShowRt() {
                 pwName = "",
-                pwStatus = "",
+                pwStatus = "A",
                 bPageNum = 1,
-                bPageSize = 99,
+                bPageSize = int.MaxValue,
                 pLangcd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

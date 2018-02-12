@@ -25,10 +25,10 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <providers:AirportSuggestionProvider x:Key="AirportSuggestionProvider" />
-                <providers:PickupServiceSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -178,7 +178,7 @@
                                             IsEnabled="{Binding IsBookingCompleted}"
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
+                                            Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                             Text="{Binding SupplierName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
@@ -265,7 +265,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="{Binding IsBookingCompleted}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding BookingPickUpResultData.wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding BookingPickUpResultData.wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
@@ -278,7 +278,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="{Binding IsBookingCompleted}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding BookingPickUpResultData.wDepartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding BookingPickUpResultData.wDepartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
@@ -292,7 +292,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="{Binding IsFieldDisable}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding BookingPickUpResultData.wApplyDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding BookingPickUpResultData.wApplyDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>

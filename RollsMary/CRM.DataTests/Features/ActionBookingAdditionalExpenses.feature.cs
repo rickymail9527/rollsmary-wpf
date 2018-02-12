@@ -32,8 +32,7 @@ namespace CRM.DataTests.Features
         public virtual void FeatureSetup()
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
-            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "ActionBookingAdditionalExpenses", "\tIn order to avoid silly mistakes\r\n\tAs a math idiot\r\n\tI want to be told the sum o" +
-                    "f two numbers", ProgrammingLanguage.CSharp, new string[] {
+            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "ActionBookingAdditionalExpenses", null, ProgrammingLanguage.CSharp, new string[] {
                         "ActionBookingAdditionalExpenses"});
             testRunner.OnFeatureStart(featureInfo);
         }
@@ -68,8 +67,8 @@ namespace CRM.DataTests.Features
         
         public virtual void FeatureBackground()
         {
-#line 9
-#line 10
+#line 6
+#line 7
     testRunner.Given("setup db instance for ActionBookingAdditionalExpenses", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
         }
@@ -79,37 +78,37 @@ namespace CRM.DataTests.Features
         public virtual void TestActionBookingAdditionalExpenses()
         {
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Test ActionBookingAdditionalExpenses", ((string[])(null)));
-#line 12
-this.ScenarioSetup(scenarioInfo);
 #line 9
+this.ScenarioSetup(scenarioInfo);
+#line 6
 this.FeatureBackground();
-#line 13
+#line 10
  testRunner.Given("Load DropDown Data", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
-#line 14
+#line 11
     testRunner.And("Set AgentCode \'AA1\'", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line 15
+#line 12
     testRunner.And("Set BookingDetailObject", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line 16
+#line 13
     testRunner.And("Set AdditionalExpensesDetails", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line 17
+#line 14
     testRunner.And("Set VoucherList", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line 18
+#line 15
  testRunner.When("I press save", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
-#line 19
+#line 16
  testRunner.Then("the result should return Booking Id", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
-#line 20
+#line 17
  testRunner.Given("load voucher list for adding", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
-#line 21
+#line 18
  testRunner.And("add task sheet for booking", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line 22
+#line 19
  testRunner.Then("I press save again", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
-#line 23
+#line 20
  testRunner.Given("load record by booking id for unqualify", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
-#line 24
+#line 21
  testRunner.And("set Unqualified record", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
-#line 25
+#line 22
  testRunner.When("I unquilifed the booking", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
-#line 26
+#line 23
  testRunner.Then("the result of unquilify should be OK", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             this.ScenarioCleanup();
