@@ -1055,6 +1055,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptGAccountRateDiff(__valCollect);
                     break;
 
+                //澳門區各項攤分
+                case "COMMDTL":
+                    _rpt = new ExRptCommDtl(__valCollect);
+                    break;
                 #endregion Accounting Report
 
                 #region GrpReport_Operate

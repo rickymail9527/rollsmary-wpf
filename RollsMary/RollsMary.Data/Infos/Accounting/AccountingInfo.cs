@@ -719,5 +719,21 @@ namespace RollsMary.Data.Infos.Accounting {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptCommDtlResult> GetRptCommDtl(string pYearMth) {
+            try {
+                List<GetRptCommDtlResult> _return = null;
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _return = _dc.GetRptCommDtl(pYearMth).ToList();
+                }
+                return _return;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+           
+
     }
 }

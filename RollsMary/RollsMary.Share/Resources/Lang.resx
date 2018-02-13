@@ -26068,4 +26068,7 @@
   <data name="txtWinLossDividendsAmount" xml:space="preserve">
     <value>殺數分紅份數</value>
   </data>
+  <data name="typeCOMMDTL_Report" xml:space="preserve">
+    <value>澳門區各項攤分</value>
+  </data>
 </root>
