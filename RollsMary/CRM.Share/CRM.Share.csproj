@@ -421,6 +421,15 @@
     <None Include="Service References\ShareService\ShareService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\ShareService\ShareService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\ShareService\ShareService2.xsd">
       <SubType>Designer</SubType>
     </None>
