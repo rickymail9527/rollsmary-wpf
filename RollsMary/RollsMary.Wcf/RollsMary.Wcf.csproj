@@ -516,6 +516,7 @@
     <Compile Include="ResponseModels\Base\GetHtmlRp.cs" />
     <Compile Include="ResponseModels\Base\GetNameCardLstRp.cs" />
     <Compile Include="ResponseModels\Base\GetNameCardRp.cs" />
+    <Compile Include="ResponseModels\Base\GetRollComboRp.cs" />
     <Compile Include="ResponseModels\Base\GetTeamList_BaseRp.cs" />
     <Compile Include="ResponseModels\Base\GetTeamMemberList_Base.cs" />
     <Compile Include="ResponseModels\Base\GetTeamMemberList_MDDRp.cs" />

@@ -780,5 +780,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetFollowTeamMember_ByAgentCodeIn")]
         GetFollowTeamMember_ByAgentCodeInRp GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollCombo")]
+        GetRollComboRp GetRollCombo(GetRollComboRt pRt);
     }
 }

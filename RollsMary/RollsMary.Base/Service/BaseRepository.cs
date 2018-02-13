@@ -2212,5 +2212,19 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
+            GetRollComboRp _rtn = new GetRollComboRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRollCombo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

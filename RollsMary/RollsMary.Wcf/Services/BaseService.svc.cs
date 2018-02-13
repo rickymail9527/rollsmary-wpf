@@ -2686,5 +2686,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
+            GetRollComboRp _rp = new GetRollComboRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetRollCombo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

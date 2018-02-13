@@ -36,7 +36,7 @@
             </StackPanel>
             <!--設定-->
             <StackPanel Orientation="Horizontal">
-                <uc:UcListView DataContext="{Binding UcTypeListVM}" IsEnabled="False"/>
+                <uc:UcListView DataContext="{Binding UcSettleTypeListVM}"/>
             </StackPanel>
             <!--參考設定-->
             <StackPanel Visibility="{Binding IsShowAgentUc, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">

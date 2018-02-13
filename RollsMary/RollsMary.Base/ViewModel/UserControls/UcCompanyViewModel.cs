@@ -1,5 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -19,11 +21,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private bool __UpdateCageLock = false;
+        private IBaseRepository __repository;
 
         //Constructor
         public UcCompanyViewModel() {
             wCageCodeIn = Share.Global.LoginInfo.wCageCodeIn;
             wLocation = Share.Global.LoginInfo.wLocation;
+            __repository = new BaseRepository();
         }
 
 
@@ -243,6 +247,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => CanSetCurrCodeResult, ref __canSetCurrCodeResult, value); }
         }
 
+        public bool IsPlayTypeFollowRollComp { get; set; } = false;
         #endregion
 
         #region Visibility
@@ -322,8 +327,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Visibility VisPlayType {
             //get { return _VisPlayType; }
             //fix set IsShowPlayType will ont influence the value of VisChipType
-            get { return _VisPlayType == Visibility.Visible || IsShowPlayType ? Visibility.Visible : Visibility.Collapsed; }
-            set { Set(() => VisPlayType, ref _VisPlayType, IsShowPlayType ? value : Visibility.Collapsed); }
+            get { return IsPlayTypeFollowRollComp ? _VisPlayType : (_VisPlayType == Visibility.Visible || IsShowPlayType ? Visibility.Visible : Visibility.Collapsed); }
+            set { Set(() => VisPlayType, ref _VisPlayType, IsPlayTypeFollowRollComp ? value : (IsShowPlayType ? value : Visibility.Collapsed)); }
         }
 
         #endregion
@@ -691,7 +696,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //    VisChipType = Visibility.Collapsed;
                 //    _ChipTypeResult = null;
                 //}
-
                 return _ChipTypeResult;
             }
             set {
@@ -713,7 +717,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 // DailyScrum@2015-11-17, agreed to show all options
                 //if (Share.Global.SysInfo.IsManilaComp(wCompNo)) {
                 //IsShowPlayType = true;
-                VisPlayType = Visibility.Visible;
+                if (IsPlayTypeFollowRollComp) {
+                    var lst = __repository.GetRollCombo(new GetRollComboRt() { pCompNo = wCompNo }).wLst;
+                    if (lst.Where(x => x.wChipCode == wChipCode && x.wCurrCode == wCurrCode
+                            && !string.IsNullOrEmpty(x.wPlayType)).Select(x => x.wPlayType).Any())
+                        VisPlayType = Visibility.Visible;
+                    else
+                        VisPlayType = Visibility.Collapsed;
+                } else {
+                    VisPlayType = Visibility.Visible;
+                }
                 _PlayTypeResult = Share.Global.OptionLst.RollPlayTypeLst.OptionsAll.ToList();
                 //wCurrCode = UcCompanyLst.Where(c => c.wCompNo == wCompNo).FirstOrDefault().wCurrCode;
                 //} else {
@@ -721,7 +734,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //    VisPlayType = Visibility.Collapsed;
                 //    _PlayTypeResult = null;
                 //}
-
                 return _PlayTypeResult;
             }
             set {

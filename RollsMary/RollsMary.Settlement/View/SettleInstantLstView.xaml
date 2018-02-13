@@ -24,7 +24,7 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyDefCtrl" />
         </DockPanel.Resources>
-        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtRptSettleItemSet}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeSETTLEINSTANTSETLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
         </StackPanel>

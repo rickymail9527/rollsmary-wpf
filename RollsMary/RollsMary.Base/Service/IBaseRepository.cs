@@ -303,5 +303,7 @@ namespace RollsMary.Base.Service {
 
         Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
         Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
+
+        GetRollComboRp GetRollCombo(GetRollComboRt pRt);
     }
 }

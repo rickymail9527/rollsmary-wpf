@@ -1045,6 +1045,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pConditionXML, pAgentListXML, pYearMth, pSort, pRole, pTeamRID, pSizeType, pPageNum, pPageSize);
 			return ((ISingleResult<GetMDAgentList_MDD_V2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollCombo")]
+		public ISingleResult<GetRollComboResult> GetRollCombo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
+			return ((ISingleResult<GetRollComboResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -45868,6 +45875,212 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wPhotoSizeType != value))
 				{
 					this._wPhotoSizeType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRollComboResult
+	{
+		
+		private int _wCompNo;
+		
+		private string _wLocationGrp;
+		
+		private string _wPlayType;
+		
+		private string _wChipCode;
+		
+		private string _wCurrCode;
+		
+		private string _wShowType;
+		
+		private string _wCounterChipCode;
+		
+		private string _wIOUCurrCode;
+		
+		private string _wRollComboCName;
+		
+		private string _wRollComboEName;
+		
+		private string _wRollCombo;
+		
+		public GetRollComboResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wLocationGrp
+		{
+			get
+			{
+				return this._wLocationGrp;
+			}
+			set
+			{
+				if ((this._wLocationGrp != value))
+				{
+					this._wLocationGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlayType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wPlayType
+		{
+			get
+			{
+				return this._wPlayType;
+			}
+			set
+			{
+				if ((this._wPlayType != value))
+				{
+					this._wPlayType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChipCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wChipCode
+		{
+			get
+			{
+				return this._wChipCode;
+			}
+			set
+			{
+				if ((this._wChipCode != value))
+				{
+					this._wChipCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowType", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wShowType
+		{
+			get
+			{
+				return this._wShowType;
+			}
+			set
+			{
+				if ((this._wShowType != value))
+				{
+					this._wShowType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCounterChipCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wCounterChipCode
+		{
+			get
+			{
+				return this._wCounterChipCode;
+			}
+			set
+			{
+				if ((this._wCounterChipCode != value))
+				{
+					this._wCounterChipCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUCurrCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wIOUCurrCode
+		{
+			get
+			{
+				return this._wIOUCurrCode;
+			}
+			set
+			{
+				if ((this._wIOUCurrCode != value))
+				{
+					this._wIOUCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollComboCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wRollComboCName
+		{
+			get
+			{
+				return this._wRollComboCName;
+			}
+			set
+			{
+				if ((this._wRollComboCName != value))
+				{
+					this._wRollComboCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollComboEName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wRollComboEName
+		{
+			get
+			{
+				return this._wRollComboEName;
+			}
+			set
+			{
+				if ((this._wRollComboEName != value))
+				{
+					this._wRollComboEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollCombo", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wRollCombo
+		{
+			get
+			{
+				return this._wRollCombo;
+			}
+			set
+			{
+				if ((this._wRollCombo != value))
+				{
+					this._wRollCombo = value;
 				}
 			}
 		}
