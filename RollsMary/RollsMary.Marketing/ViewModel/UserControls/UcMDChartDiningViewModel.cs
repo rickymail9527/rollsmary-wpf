@@ -11,7 +11,6 @@ using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.ViewModel.UserControls {
     public class UcMDChartDiningViewModel : ViewModelBase {
@@ -89,26 +88,26 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             };
         }
 
-        public async Task LoadData() {
-            await LoadDining();
-        }
+        // public async Task LoadData() {
+        //   await LoadDining();
+        // }
 
-        private async Task LoadDining() {
-            if (__request == null)
-                return;
+        public void LoadDining(List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> pList) {
+           // if (__request == null)
+             //   return;
 
             try {
                 IsBusy = true;
-                GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(__request);
+                // GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(__request);
                 ResultList = new List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>();
-                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
-                    ResultList = _u.wLst.ToList();
+                if (pList.Count() > 0) {
+                    ResultList = pList;
 
                     UcChartXYBarDinnerTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.Dinner, wColorCnt: UcChartXYBarDinnerTypeOverviewVM.ColorOptList.Count());
                     LoadPieChart(ResultList);
 
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                    // ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
                     List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(new List<GetMD_AgentDataAnalysisV2Result>(), MDChartGroupType.Dinner, MDChartGroupPercentBy.GroupAgentCnt, true);
                     UcChartPieDinnerTypeVM.PieDataList = _DataList;
                 }

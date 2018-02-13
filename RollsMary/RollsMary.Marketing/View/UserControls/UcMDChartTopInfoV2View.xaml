@@ -44,6 +44,8 @@
                 <uc:UcBusyCtrl x:Key="ContactBusyCtrl" />
                 <uc:UcBusyCtrl x:Key="KPIRankBusyCtrl" />
                 <uc:UcBusyCtrl x:Key="KPIRankBusy2Ctrl" />
+                <uc:UcBusyCtrl x:Key="KPIMeetingBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="KPIDinningBusyCtrl" />
                 <converter:AmountConvertor x:Key="AmountConvertor" />
                 <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
                 <converter:BoolToMDChartTopColumnColorConverter x:Key="BoolToMDChartTopColumnColorConverter" />
@@ -1080,7 +1082,7 @@
                             Width="150"
                             Margin="1"
                             Style="{StaticResource BorderStyle_MDChart_Rating}"
-                            b:AdornerBehaviour.Control="{StaticResource Manager3BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
+                            b:AdornerBehaviour.Control="{StaticResource Manager3BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding MeetingBusy}"
                             >
                             <StackPanel
                                 HorizontalAlignment="Center"
@@ -1140,7 +1142,7 @@
                             Width="150"
                             Margin="1"
                             Style="{StaticResource BorderStyle_MDChart_Rating}"
-                            b:AdornerBehaviour.Control="{StaticResource Manager4BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
+                            b:AdornerBehaviour.Control="{StaticResource Manager4BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding DinningBusy}"
                             >
                             <StackPanel
                                 HorizontalAlignment="Center"

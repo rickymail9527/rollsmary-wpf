@@ -478,7 +478,7 @@
 
 
     <DataTemplate x:Key="Template_ChartPieText_V2">
-        <StackPanel >
+        <StackPanel Margin="0,0,0,5">
             <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Left">
                 <Ellipse
                     Canvas.Left="0"

@@ -30834,9 +30834,6 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<long> wInOutPeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsLoadedToolTipsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30889,6 +30886,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wReasonStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReasonStr_OrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRolling_OPField;
@@ -31309,19 +31309,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsLoadedToolTips {
-            get {
-                return this.wIsLoadedToolTipsField;
-            }
-            set {
-                if ((this.wIsLoadedToolTipsField.Equals(value) != true)) {
-                    this.wIsLoadedToolTipsField = value;
-                    this.RaisePropertyChanged("wIsLoadedToolTips");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLang1 {
             get {
                 return this.wLang1Field;
@@ -31551,6 +31538,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wReasonStrField, value) != true)) {
                     this.wReasonStrField = value;
                     this.RaisePropertyChanged("wReasonStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReasonStr_Org {
+            get {
+                return this.wReasonStr_OrgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReasonStr_OrgField, value) != true)) {
+                    this.wReasonStr_OrgField = value;
+                    this.RaisePropertyChanged("wReasonStr_Org");
                 }
             }
         }
