@@ -1212,11 +1212,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             };
 
             LoadAgent();
-            if (IsMember) LoadUserInfo(); else { LoadMangerInfo(); LoadMangerPart2Info(); };
+            if (IsMember) {
+                LoadUserInfo();
+                LoadKPIRank();
+            } else {
+                LoadMangerInfo();
+                LoadMangerPart2Info();
+            };
             LoadPlaceIn();
             LoadContact();
             LoadMarker();
-            LoadKPIRank();
             LoadAchieve();
         }
 
