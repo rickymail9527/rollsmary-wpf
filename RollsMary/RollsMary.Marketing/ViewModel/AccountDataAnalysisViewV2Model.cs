@@ -695,9 +695,9 @@ namespace RollsMary.Marketing.ViewModel {
             ModuleTitle = Lang.typeMD_ACCOUNTDATAANALYSISV2_Core;
             TitleName = Lang.typeMD_ACCOUNTDATAANALYSISV2_Core;
 
-            UsrRID = 1000002989;
+            //UsrRID = 1000002989;
             //TeamRID = 10000000010039;
-            IsMember = false;
+            //IsMember = false;
 
             base.Set_ViewModel();
         }
