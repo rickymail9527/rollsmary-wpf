@@ -169,13 +169,13 @@ namespace RollsMary.Data.Infos.Report {
                 _r.wTranGroup = ((_r.wTranGroup == "S") ? langDict["txtIOUTranType_S"] : (_r.wTranGroup == "I") ? langDict["txtTranGroupI"] : (_r.wTranGroup == "CI") ? langDict["txtTranGroupCI"] : _r.wTranGroup);
             }
 
-            if (pLangCode == "en-GB") {
+          //  if (pLangCode == "en-GB") {
                 if (pLocation == "")   // Select All
                     pLocationName = langDict["txtSelectAll"];
                 else {
                     pLocationName = _info.GetRptLookUpList(pShowLineGrp, "COUNTRY", pLocation, "Y").FirstOrDefault().wDescr ?? pLocationName;
                 }
-            }
+            //}
 
             int[] _compNoAry = { };
             try {
