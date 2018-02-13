@@ -1103,5 +1103,38 @@ namespace CRM.Data.Infos.Share {
             }
         }
         #endregion
+
+        #region
+        public List<CRM_GetUsrSMSTel_ForManageResult> CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt, ref string pMsg) {
+            List<CRM_GetUsrSMSTel_ForManageResult> _rtn = null;
+            try {
+                using (var _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.CRM_GetUsrSMSTel_ForManage(pRt.pUserLineGrp, pRt.pSMSType, pRt.pLvlAgentCodeIn, pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CRM_GetUsrSMSTel_ForManage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<CRM_GetUsrSMSGroupBySMSTypeResult> CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt, ref string pMsg) {
+            List<CRM_GetUsrSMSGroupBySMSTypeResult> _rtn = null;
+            try {
+                using (var _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.CRM_GetUsrSMSGroupBySMSType(pRt.pType, pRt.pCompNo, pRt.pSMSType).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CRM_GetUsrSMSGroupBySMSType", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

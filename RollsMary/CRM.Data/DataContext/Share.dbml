@@ -1450,4 +1450,29 @@
       <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.CRM_GetUsrSMSGroupBySMSType" Method="CRM_GetUsrSMSGroupBySMSType">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="CRM_GetUsrSMSGroupBySMSTypeResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.CRM_GetUsrSMSTel_ForManage" Method="CRM_GetUsrSMSTel_ForManage">
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CRM_GetUsrSMSTel_ForManageResult">
+      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsIntApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsUOApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsUOSMS" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSunPeople" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
