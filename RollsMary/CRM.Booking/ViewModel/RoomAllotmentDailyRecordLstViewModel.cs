@@ -26,244 +26,298 @@ namespace CRM.Booking.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (__UcPagerVM != null) {
-                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
-                __UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
-            __spvm.Cleanup();
+            SearchPanelVM.Cleanup();
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentDailyRecordLstViewModel>(TypeKey);
             /**************************************************************/
         }
-        private IBookingRepository __repository;
 
-        private UcPagerViewModel __UcPagerVM;
+        #region FIELDS
+        private IBookingRepository __repository;
+        #endregion
+
+        #region PROPERTY
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__searchPanelVM == null) {
+                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                    __searchPanelVM.ShowShortSearchPanel();
+                }
+                return __searchPanelVM;
+            }
+            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+        }
+
+        private UcPagerViewModel __ucPagerVM;
         public UcPagerViewModel UcPagerVM {
             get {
-                if (__UcPagerVM == null) {
-                    __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageSize = 100;
-                    __UcPagerVM.PageNum = 1;
-                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel {
+                        PageNum = 1,
+                        PageSize = 100
+                    };
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
-                return __UcPagerVM;
+                return __ucPagerVM;
             }
         }
 
+        private List<Option> __statusLst;
+        public List<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private List<GetHotelRoom_BookingResult> __hotelRoomList;
+        public List<GetHotelRoom_BookingResult> HotelRoomList {
+            get { return __hotelRoomList; }
+            set { Set(() => HotelRoomList, ref __hotelRoomList, value); }
+        }
+
+        private List<GetRoomAllotmentNotServiceCounter_BookingResult> __hotelroomAllotmentLst;
+        public List<GetRoomAllotmentNotServiceCounter_BookingResult> HotelRoomAllotmentLst {
+            get { return __hotelroomAllotmentLst; }
+            set { Set(() => HotelRoomAllotmentLst, ref __hotelroomAllotmentLst, value); }
+        }
+
+        private List<Option> __hotelLstt;
+        public List<Option> HotelLst {
+            get { return __hotelLstt; }
+            set { Set(() => HotelLst, ref __hotelLstt, value); }
+        }
+
+        private List<Option> __roomLst;
+        public List<Option> RoomLst {
+            get { return __roomLst; }
+            set { Set(() => RoomLst, ref __roomLst, value); }
+        }
+
+        private List<Option> __serviceCounterLst;
+        public List<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
+        }
+
+        private List<Option> __roomAllotmentLst;
+        public List<Option> RoomAllotmentLst {
+            get { return __roomAllotmentLst; }
+            set { Set(() => RoomAllotmentLst, ref __roomAllotmentLst, value); }
+        }
+
+        private bool __isReturnBusy;
+        public bool IsReturnBusy {
+            get { return __isReturnBusy; }
+            set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
+        }
+
+        private ObservableCollection<GetRoomAllotmentDailyRecordResult> __RoomAllotmentDailyRecordResult;
+        public ObservableCollection<GetRoomAllotmentDailyRecordResult> RoomAllotmentDailyRecordResult {
+            get { return __RoomAllotmentDailyRecordResult; }
+            set { Set(() => RoomAllotmentDailyRecordResult, ref __RoomAllotmentDailyRecordResult, value); }
+        }
+        #endregion
+
+        #region ICOMMAND
+        private ICommand __editRoomAllotmentDailyRecord;
+        public ICommand editRoomAllotmentDailyRecord {
+            get { return __editRoomAllotmentDailyRecord ?? (__editRoomAllotmentDailyRecord = new RelayCommand<object>((param) => EditRoomAllotmentDailyRecord(param))); }
+        }
+
+        private ICommand __removeRoomAllotmentDailyRecord;
+        public ICommand removeRoomAllotmentDailyRecord {
+            get { return __removeRoomAllotmentDailyRecord ?? (__removeRoomAllotmentDailyRecord = new RelayCommand<object>((param) => RemoveRoomAllotmentDailyRecord(param))); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
         public RoomAllotmentDailyRecordLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDLST;
             ModuleTitle = "ROOMALLOTMENTDAILYRECORDLST";
             TitleName = Lang.typeROOMALLOTMENTDAILYRECORDLST_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            LoadRoomAllotmentDailyRecordData();
+
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
+            await LoadSearchPanelData();
+            SearchPanelVM.ShowShortSearchPanel();
+            await LoadRoomAllotmentDailyRecordData();
+
             base.Preload();
+            this.IsBusy = false;
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
             var list = await this.LoadRoomAllotmentDailyRecordData(1, int.MaxValue);
-            if (list?.Any() == true) {
+            if (list?.Length >= 0)
                 ExportToExcel.ExportFromListView<GetRoomAllotmentDailyRecordResult>(pListView as ListView, list);
-            }
 
             base.Run_ListViewExportAllCommand(pListView);
 
             this.IsBusy = false;
         }
 
-        #region Command
-
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                //__spvm.Reset();
-                __spvm.UcList2VM.SelectedItem = null;
-                __spvm.UcList3VM.SelectedItem = null;
-                __spvm.UcList4VM.SelectedItem = null;
-                __spvm.UcList1VM.SelectedItem = null;
-                __spvm.UcDateVM.wDate = null;
-                __spvm.UcDate2VM.wDate = null;
+        public override async void Run_ResetCommand() {
+            if (SearchPanelVM != null) {
+                SearchPanelVM.UcList2VM.SelectedItem = null;
+                SearchPanelVM.UcList3VM.SelectedItem = null;
+                SearchPanelVM.UcList4VM.SelectedItem = null;
+                SearchPanelVM.UcList1VM.SelectedItem = null;
+                SearchPanelVM.UcDateVM.wDate = null;
+                SearchPanelVM.UcDate2VM.wDate = null;
             }
-            LoadRoomAllotmentDailyRecordData();
-            //Run_Base_Command(CommandLst.SearchCommand);
-            base.Run_ResetCommand();
+            this.IsBusy = true;
+            await this.LoadRoomAllotmentDailyRecordData();
+            this.IsBusy = false;
         }
-        #endregion
 
-        #region SearchCommand
         public override bool Before_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
             return base.Before_SearchCommand();
         }
 
         public override void Run_SearchCommand() {
-            __UcPagerVM.PageNum = 1;
-            //LoadRoomAllotmentDailyRecordData(); This command is run inside __UcPagerVM Property Changed.            
+            UcPagerVM.PageNum = 1;
+            //LoadRoomAllotmentDailyRecordData(); This command is run inside UcPagerVM Property Changed.            
             base.Run_SearchCommand();
         }
 
-        public override void Run_AddCommand() {
+        public override async void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = RoomAllotmentDailyRecordResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
             CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.INSERT);
-            LoadRoomAllotmentDailyRecordData();
-            base.Run_AddCommand();
+            this.IsBusy = true;
+            await this.LoadRoomAllotmentDailyRecordData();
+            this.IsBusy = false;
         }
 
-        #endregion
-
-        #region Command
-
-        #region EditRoomAllotmentDailyRecord
-        private ICommand __editRoomAllotmentDailyRecord;
-        public ICommand editRoomAllotmentDailyRecord {
-            get {
-                if (__editRoomAllotmentDailyRecord == null) {
-                    __editRoomAllotmentDailyRecord = new RelayCommand<object>((param) => EditRoomAllotmentDailyRecord(param));
-                }
-                return __editRoomAllotmentDailyRecord;
-            }
-        }
-
-        private void EditRoomAllotmentDailyRecord(object pRecord) {
-
-            GetRoomAllotmentDailyRecordResult _result = pRecord as GetRoomAllotmentDailyRecordResult;
-            ModelBase _param = new ModelBase() { bRowID = _result.RowId, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
-            CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.UPDATE);
-            LoadRoomAllotmentDailyRecordData();
-        }
-        #endregion
-
-        #region RemoveRoomAllotmentDailyRecord
-        private ICommand __removeRoomAllotmentDailyRecord;
-        public ICommand removeRoomAllotmentDailyRecord {
-            get {
-                if (__removeRoomAllotmentDailyRecord == null)
-                    __removeRoomAllotmentDailyRecord = new RelayCommand<object>((param) => RemoveRoomAllotmentDailyRecord(param));
-                return __removeRoomAllotmentDailyRecord;
-            }
-        }
-
-        private void RemoveRoomAllotmentDailyRecord(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-            }
-        }
-
-        private void OnDeleteData(GetRoomAllotmentDailyRecordResult pRecord) {
-            IsBusy = true;
-            try {
-                GetRoomAllotmentDailyRecordResult result = pRecord;
-                List<SetRoomAllotmentDailyRecordResult> list = new List<SetRoomAllotmentDailyRecordResult>();
-                list.Add(
-                    new SetRoomAllotmentDailyRecordResult {
-                        RowId = result.RowId,
-                        //wUpdBy = (long)LoginInfo.wUserRid,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wStatus = 'T',
-                        wIsCustomized = '0'
-                    });
-                SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                rt.bIp = LoginInfo.wCurrentIp;
-                __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-            LoadRoomAllotmentDailyRecordData();
-        }
-
-        #region ProcessAction
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             OnDeleteData(pParam.bData as GetRoomAllotmentDailyRecordResult);
         }
         #endregion
 
-        #endregion
+        #region Load Data
+        private async Task LoadSearchPanelData() {
+            try {
+                List<Option> _statusLst = null;
+                List<Option> _hotelLst = null;
+                List<GetHotelRoom_BookingResult> _roomLst = null;
 
-        #endregion
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS").ToList(),
+                        () => _hotelLst = LoadHotel(),
+                        () => _roomLst = LoadRoom());
+                });
 
-        #endregion
+                StatusLst = _statusLst;
+                HotelLst = _hotelLst;
+                HotelRoomList = _roomLst;
 
-        private bool __isReturnBusy = false;
-        public bool IsReturnBusy {
-            get { return __isReturnBusy; }
-            set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
+                RoomLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
+                RoomAllotmentLst = new List<Option> { new Option { Title = string.Empty, Key = "" } };
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
         }
 
-        #region Data Binding
-        private ObservableCollection<GetRoomAllotmentDailyRecordResult> __RoomAllotmentDailyRecordResult;
-        public ObservableCollection<GetRoomAllotmentDailyRecordResult> RoomAllotmentDailyRecordResult {
-            get { return __RoomAllotmentDailyRecordResult; }
-            set { Set(() => RoomAllotmentDailyRecordResult, ref __RoomAllotmentDailyRecordResult, value); }
-        }
+        private List<Option> LoadHotel() {
+            var _hotelLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
+            var _rt = new GetHotelListRt() {
+                pIsLoadBaseHotel = '1',
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-        #endregion
-
-        #region Function
-        private async void LoadRoomAllotmentDailyRecordData() {
-            this.IsBusy = true;
-
-            var list = await this.LoadRoomAllotmentDailyRecordData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
-            if (list?.Any() == true) {
-                RoomAllotmentDailyRecordResult = new ObservableCollection<GetRoomAllotmentDailyRecordResult>(list);
-                __UcPagerVM.RecordCount = RoomAllotmentDailyRecordResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                if (__spvm != null) {
-                    __spvm.ShowShortSearchPanel();
-                }
-            } else {
-                if (RoomAllotmentDailyRecordResult != null)
-                    RoomAllotmentDailyRecordResult.Clear();
-
-                __UcPagerVM.RecordCount = 0;
+            var _rp = __repository.GetHotelList(_rt);
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
             }
 
-            this.IsBusy = false;
+            return _hotelLst;
+        }
+
+        private List<GetHotelRoom_BookingResult> LoadRoom() {
+            var _roomLst = new List<Option>();
+            var _rt = new GetHotelRoomRt() {
+                pStatus = ' ',
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = __repository.GetHotelRoom(_rt);
+            return _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp.wLst.ToList() : new List<GetHotelRoom_BookingResult>();
+        }
+
+        private async Task LoadRoomAllotmentDailyRecordData() {
+            var list = await this.LoadRoomAllotmentDailyRecordData(UcPagerVM.PageNum, UcPagerVM.PageSize);
+            if (list?.Length > 0) {
+                RoomAllotmentDailyRecordResult = new ObservableCollection<GetRoomAllotmentDailyRecordResult>(list);
+                UcPagerVM.RecordCount = RoomAllotmentDailyRecordResult.Select(item => item.wRecordCount).FirstOrDefault() ?? 0;
+                SearchPanelVM.ShowShortSearchPanel();
+            } else {
+                RoomAllotmentDailyRecordResult?.Clear();
+                UcPagerVM.RecordCount = 0;
+            }
         }
 
         private async Task<GetRoomAllotmentDailyRecordResult[]> LoadRoomAllotmentDailyRecordData(int pageNum, int pageSize) {
-            GetRoomAllotmentDailyRecordRt request = new GetRoomAllotmentDailyRecordRt() {
+            var _rt = new GetRoomAllotmentDailyRecordRt() {
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            if (!string.IsNullOrEmpty(__spvm.UcList1VM.Key))
-                request.pwStatus = Convert.ToChar(string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? "" : __spvm.UcList1VM.Key);
-            if (!string.IsNullOrEmpty(__spvm.UcList2VM.Key))
-                request.pwHotelRid = Convert.ToInt64(__spvm.UcList2VM.Key);
-            if (!string.IsNullOrEmpty(__spvm.UcList3VM.Key))
-                request.pwRoomRid = Convert.ToInt64(__spvm.UcList3VM.Key);
-            if (!string.IsNullOrEmpty(__spvm.UcList4VM.Key))
-                request.pwAllotmentGroupRid = Convert.ToInt64(__spvm.UcList4VM.Key);
-            if (__spvm.UcDateVM.wDate.HasValue)
-                request.pwFromDate = __spvm.UcDateVM.wDate;
-            if (__spvm.UcDate2VM.wDate.HasValue)
-                request.pwToDate = __spvm.UcDate2VM.wDate;
+            if (!string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key))
+                _rt.pwStatus = Convert.ToChar(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "" : SearchPanelVM.UcList1VM.Key);
+            if (!string.IsNullOrEmpty(SearchPanelVM.UcList2VM.Key))
+                _rt.pwHotelRid = Convert.ToInt64(SearchPanelVM.UcList2VM.Key);
+            if (!string.IsNullOrEmpty(SearchPanelVM.UcList3VM.Key))
+                _rt.pwRoomRid = Convert.ToInt64(SearchPanelVM.UcList3VM.Key);
+            if (!string.IsNullOrEmpty(SearchPanelVM.UcList4VM.Key))
+                _rt.pwAllotmentGroupRid = Convert.ToInt64(SearchPanelVM.UcList4VM.Key);
+            if (SearchPanelVM.UcDateVM.wDate.HasValue)
+                _rt.pwFromDate = SearchPanelVM.UcDateVM.wDate;
+            if (SearchPanelVM.UcDate2VM.wDate.HasValue)
+                _rt.pwToDate = SearchPanelVM.UcDate2VM.wDate;
 
             try {
-                var response = await __repository.GetRoomAllotmentDailyRecordAsync(request);
-                if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
-                        var list = response.wLst;
-                        string _sort = __UcPagerVM.SortParam ?? "";
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRoomAllotmentDailyRecord(_rt));
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        var list = _rp.wLst;
+                        string _sort = UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {
 
                             if (_sort.IndexOf("|wHotelName_DESC|") == 0) {//wHotelName
@@ -368,7 +422,7 @@ namespace CRM.Booking.ViewModel {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + response.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -376,167 +430,86 @@ namespace CRM.Booking.ViewModel {
 
             return null;
         }
+
+        private async void OnDeleteData(GetRoomAllotmentDailyRecordResult pRecord) {
+            try {
+                IsBusy = true;
+                GetRoomAllotmentDailyRecordResult result = pRecord;
+                List<SetRoomAllotmentDailyRecordResult> list = new List<SetRoomAllotmentDailyRecordResult>();
+                list.Add(
+                    new SetRoomAllotmentDailyRecordResult {
+                        RowId = result.RowId,
+                        //wUpdBy = (long)LoginInfo.wUserRid,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wStatus = 'T',
+                        wIsCustomized = '0'
+                    });
+                SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
+                rt.pLst = list.ToArray();
+                rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
+                await Task.Factory.StartNew(() => __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE));
+                await this.LoadRoomAllotmentDailyRecordData();
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadRoomAllotmentNameLst() {
+            HotelRoomAllotmentLst?.Clear();
+            var _rt = new GetRoomAllotmentRt() {
+                pStatus = ' ',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                pwHotelRid = Convert.ToInt64(SearchPanelVM.UcList2VM.Key),
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = __repository.GetRoomAllotmentNoServiceCounter(_rt);
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
+                HotelRoomAllotmentLst = _rp.wLst.ToList();
+
+            var _roomAllotmentLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
+            if (HotelRoomAllotmentLst != null) {
+                foreach (var item in HotelRoomAllotmentLst) {
+                    if ((_roomAllotmentLst != null && _roomAllotmentLst.Where(s => s.Key == item.RowID.ToString()).FirstOrDefault() == null)) {
+                        _roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                    }
+                }
+            }
+
+            RoomAllotmentLst = _roomAllotmentLst;
+            SearchPanelVM.UcList4VM.ItemList = _roomAllotmentLst;
+        }
         #endregion
 
-        #region UC
-        //Search Panel Binding
-        private SearchPanelViewModel __spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
-
-                    LoadFilterData();
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wStatus,
-                           pVisibility = true,
-                           pSeq = 6,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = StatusLst,
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-
-                    __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList2,
-                          pUcList_ItemListName = Lang.wHotel,
-                          pVisibility = true,
-                          pSeq = 1,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemList = HotelLst,
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
-                      });
-
-                    __spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
-
-                    __spvm.SearchPanelModel.Add(
-                     new SearchPanelModel {
-                         pControl = SearchControl.UcList3,
-                         pUcList_ItemListName = Lang.wRoomName,
-                         pVisibility = true,
-                         pSeq = 2,
-                         pParentPanel = ParentPanel.NormalPanel,
-                         pUcList_ItemList = RoomLst,
-                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                         pUcList_ShowType = UcListShowType.ComboBox
-                     });
-
-                    __spvm.UcList3VM.PropertyChanged += UcList3VM_PropertyChanged;
-
-                    __spvm.SearchPanelModel.Add(
-                     new SearchPanelModel {
-                         pControl = SearchControl.UcList4,
-                         pUcList_ItemListName = Lang.wAllotment,
-                         pVisibility = true,
-                         pSeq = 3,
-                         pParentPanel = ParentPanel.NormalPanel,
-                         pUcList_ItemList = RoomAllotmentLst,
-                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                         pUcList_ShowType = UcListShowType.ComboBox
-                     });
-
-                    __spvm.SearchPanelModel.Add(
-                   new SearchPanelModel {
-                       pControl = SearchControl.Date,
-                       pUcList_ItemListName = Lang.wDateFrom,
-                       pDate_DateText = Lang.wDateFrom,
-                       pVisibility = true,
-                       pSeq = 4,
-                       pParentPanel = ParentPanel.NormalPanel,
-                       pDateIsShowDate = true
-                   });
-
-                    __spvm.SearchPanelModel.Add(
-                    new SearchPanelModel {
-                        pControl = SearchControl.Date2,
-                        pUcList_ItemListName = Lang.wDateTo,
-                        pDate_DateText = Lang.wDateTo,
-                        pVisibility = true,
-                        pSeq = 5,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pDateIsShowDate = true
-                    });
-                }
-                return __spvm;
+        #region PROPERTY CHANGED EVENT
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    this.IsBusy = true;
+                    await LoadRoomAllotmentDailyRecordData();
+                    this.IsBusy = false;
+                    break;
             }
         }
-
-        private List<Option> __statusLst;
-        public List<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-
-        private List<GetHotelRoom_BookingResult> __hotelRoomList;
-        public List<GetHotelRoom_BookingResult> HotelRoomList {
-            get { return __hotelRoomList; }
-            set { Set(() => HotelRoomList, ref __hotelRoomList, value); }
-        }
-
-        private List<GetRoomAllotmentNotServiceCounter_BookingResult> __hotelroomAllotmentLst;
-        public List<GetRoomAllotmentNotServiceCounter_BookingResult> HotelRoomAllotmentLst {
-            get { return __hotelroomAllotmentLst; }
-            set { Set(() => HotelRoomAllotmentLst, ref __hotelroomAllotmentLst, value); }
-        }
-
-
-        private List<Option> __hotelLstt;
-        public List<Option> HotelLst {
-            get { return __hotelLstt; }
-            set { Set(() => HotelLst, ref __hotelLstt, value); }
-        }
-
-        private List<Option> __roomLst;
-        public List<Option> RoomLst {
-            get { return __roomLst; }
-            set {
-                Set(() => RoomLst, ref __roomLst, value);
-                RaisePropertyChanged("RoomLst");
-            }
-        }
-
-        private List<Option> __serviceCounterLst;
-        public List<Option> ServiceCounterLst {
-            get { return __serviceCounterLst; }
-            set {
-                Set(() => ServiceCounterLst, ref __serviceCounterLst, value);
-                RaisePropertyChanged("ServiceCounterLst");
-            }
-        }
-
-        private List<Option> __roomAllotmentLst;
-        public List<Option> RoomAllotmentLst {
-            get { return __roomAllotmentLst; }
-            set {
-                Set(() => RoomAllotmentLst, ref __roomAllotmentLst, value);
-                RaisePropertyChanged("RoomAllotmentLst");
-            }
-        }
-
 
         private void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "SelectedItem") {
                 if (sender != null) {
-                    if (__spvm.UcList2VM.SelectedItem != null && HotelRoomList != null && HotelRoomList.Count > 0) {
-                        __roomLst = new List<Option>();
-                        __roomLst.Add(new Option { Title = string.Empty, Key = "" });
+                    if (SearchPanelVM.UcList2VM.SelectedItem != null && HotelRoomList != null && HotelRoomList.Count > 0) {
+                        var _roomLst = new List<Option> { new Option { Title = string.Empty, Key = "" } };
                         foreach (var item in HotelRoomList) {
-                            if (item.wHotelRid.ToString().Equals(__spvm.UcList2VM.SelectedItem.Key)) {
-                                __roomLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                            if (item.wHotelRid.ToString().Equals(SearchPanelVM.UcList2VM.SelectedItem.Key)) {
+                                _roomLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
                             }
                         }
-                        RoomLst = __roomLst;
-                        __spvm.UcList3VM.ItemList = RoomLst;
-                        LoadRoomAllotmentNameList();
+                        RoomLst = _roomLst;
+                        SearchPanelVM.UcList3VM.ItemList = _roomLst;
+                        LoadRoomAllotmentNameLst();
                     }
                 }
             }
@@ -545,130 +518,121 @@ namespace CRM.Booking.ViewModel {
         private void UcList3VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "SelectedItem") {
                 if (sender != null) {
-                    if (__spvm.UcList3VM.SelectedItem != null && HotelRoomAllotmentLst != null && HotelRoomAllotmentLst.Count > 0) {
-                        __roomAllotmentLst = new List<Option>();
-                        __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
-                        foreach (GetRoomAllotmentNotServiceCounter_BookingResult item in HotelRoomAllotmentLst) {
-                            if (item.wRoomRid.ToString().Equals(__spvm.UcList3VM.SelectedItem.Key)) {
-                                __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                    if (SearchPanelVM.UcList3VM.SelectedItem != null && HotelRoomAllotmentLst != null && HotelRoomAllotmentLst.Count > 0) {
+                        var _roomAllotmentLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
+                        foreach (var item in HotelRoomAllotmentLst) {
+                            if (item.wRoomRid.ToString().Equals(SearchPanelVM.UcList3VM.SelectedItem.Key)) {
+                                _roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
                             }
-                            if (__spvm.UcList3VM.SelectedItem.Key == "") {
-                                if ((__roomAllotmentLst != null && __roomAllotmentLst.Where(s => s.Key == item.RowID.ToString()).FirstOrDefault() == null)) {
-                                    __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                            if (SearchPanelVM.UcList3VM.SelectedItem.Key == "") {
+                                if ((_roomAllotmentLst != null && _roomAllotmentLst.Where(s => s.Key == item.RowID.ToString()).FirstOrDefault() == null)) {
+                                    _roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
                                 }
                             }
                         }
-                        RoomAllotmentLst = __roomAllotmentLst;
-                        __spvm.UcList4VM.ItemList = RoomAllotmentLst;
+                        RoomAllotmentLst = _roomAllotmentLst;
+                        SearchPanelVM.UcList4VM.ItemList = _roomAllotmentLst;
                     }
                 }
             }
         }
-
-
-        private void LoadFilterData() {
-            IsBusy = true;
-            try {
-                LoadStatusDropDown();
-                LoadHotelDropDown();
-                LoadRoomDropDown();
-
-                __roomAllotmentLst = new List<Option>();
-                __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
-                RoomAllotmentLst = __roomAllotmentLst;
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadStatusDropDown() {
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS").ToList();
-        }
-
-        private void LoadHotelDropDown() {
-            __hotelLstt = new List<Option>();
-            __hotelLstt.Add(new Option { Title = string.Empty, Key = "" });
-            GetHotelListRt _rt = new GetHotelListRt() {
-                pIsLoadBaseHotel = '1',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = 999,
-                bIp = LoginInfo.wCurrentIp
-            };
-            GetHotelListRp _u = __repository.GetHotelList(_rt);
-            if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
-                foreach (GetHotelListResult item in _u.wLst) {
-                    __hotelLstt.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-                }
-                HotelLst = __hotelLstt;
-            }
-        }
-
-        private void LoadRoomDropDown() {
-            List<GetHotelRoom_BookingResult> _hotelRoomLst = new List<GetHotelRoom_BookingResult>();
-            GetHotelRoomRt _rt = new GetHotelRoomRt() {
-                pStatus = ' ',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = 999,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var response = __repository.GetHotelRoom(_rt);
-            if (response.msg.Equals("OK") && response.wLst.Count() > 0) {
-                HotelRoomList = response.wLst.ToList();
-            }
-            __roomLst = new List<Option>();
-            __roomLst.Add(new Option { Title = string.Empty, Key = "" });
-            RoomLst = __roomLst;
-
-        }
-
-        private void LoadRoomAllotmentNameList() {
-            GetRoomAllotmentRt _rt = new GetRoomAllotmentRt() {
-                pStatus = ' ',
-                bPageNum = 1,
-                bPageSize = 999,
-                pwHotelRid = Convert.ToInt64(__spvm.UcList2VM.Key),
-                bIp = LoginInfo.wCurrentIp
-            };
-            var response = __repository.GetRoomAllotmentNoServiceCounter(_rt);
-            __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
-            if (HotelRoomAllotmentLst != null) {
-                HotelRoomAllotmentLst.Clear();
-            }
-            if (response.msg.Equals("OK") && response.wRecordCount > 0) {
-                HotelRoomAllotmentLst = response.wLst.ToList();
-
-            }
-            __roomAllotmentLst = new List<Option>();
-            __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
-
-            foreach (GetRoomAllotmentNotServiceCounter_BookingResult item in HotelRoomAllotmentLst) {
-                if ((__roomAllotmentLst != null && __roomAllotmentLst.Where(s => s.Key == item.RowID.ToString()).FirstOrDefault() == null)) {
-                    __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
-                }
-
-            }
-            RoomAllotmentLst = __roomAllotmentLst;
-            __spvm.UcList4VM.ItemList = RoomAllotmentLst;
-
-        }
-
         #endregion
 
-        #region UcPagerVM
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    LoadRoomAllotmentDailyRecordData();
-                    break;
+        #region PRIVATE FUNCTIONS
+        private void RemoveRoomAllotmentDailyRecord(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
             }
+        }
+
+        private async void EditRoomAllotmentDailyRecord(object pRecord) {
+            var _result = pRecord as GetRoomAllotmentDailyRecordResult;
+            ModelBase _param = new ModelBase() { bRowID = _result.RowId, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
+            CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.UPDATE);
+            this.IsBusy = true;
+            await LoadRoomAllotmentDailyRecordData();
+            this.IsBusy = false;
+        }
+
+        private SearchPanelViewModel GetSearchPanelVM() {
+            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
+                SearchPanelModel = new List<SearchPanelModel>()
+            };
+
+            _spvm.SearchPanelModel.Add(
+               new SearchPanelModel {
+                   pControl = SearchControl.UcList1,
+                   pUcList_ItemListName = Lang.wStatus,
+                   pVisibility = true,
+                   pSeq = 6,
+                   pParentPanel = ParentPanel.NormalPanel,
+                   pUcList_ItemList = StatusLst,
+                   pUcList_SelectionMode = SelectionMode.Single,
+                   pUcList_ShowType = UcListShowType.ComboBox
+               });
+
+            _spvm.SearchPanelModel.Add(
+              new SearchPanelModel {
+                  pControl = SearchControl.UcList2,
+                  pUcList_ItemListName = Lang.wHotel,
+                  pVisibility = true,
+                  pSeq = 1,
+                  pParentPanel = ParentPanel.NormalPanel,
+                  pUcList_ItemList = HotelLst,
+                  pUcList_SelectionMode = SelectionMode.Single,
+                  pUcList_ShowType = UcListShowType.ComboBox
+              });
+
+            _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
+
+            _spvm.SearchPanelModel.Add(
+             new SearchPanelModel {
+                 pControl = SearchControl.UcList3,
+                 pUcList_ItemListName = Lang.wRoomName,
+                 pVisibility = true,
+                 pSeq = 2,
+                 pParentPanel = ParentPanel.NormalPanel,
+                 pUcList_ItemList = RoomLst,
+                 pUcList_SelectionMode = SelectionMode.Single,
+                 pUcList_ShowType = UcListShowType.ComboBox
+             });
+
+            _spvm.UcList3VM.PropertyChanged += UcList3VM_PropertyChanged;
+
+            _spvm.SearchPanelModel.Add(
+             new SearchPanelModel {
+                 pControl = SearchControl.UcList4,
+                 pUcList_ItemListName = Lang.wAllotment,
+                 pVisibility = true,
+                 pSeq = 3,
+                 pParentPanel = ParentPanel.NormalPanel,
+                 pUcList_ItemList = RoomAllotmentLst,
+                 pUcList_SelectionMode = SelectionMode.Single,
+                 pUcList_ShowType = UcListShowType.ComboBox
+             });
+
+            _spvm.SearchPanelModel.Add(
+               new SearchPanelModel {
+                   pControl = SearchControl.Date,
+                   pUcList_ItemListName = Lang.wDateFrom,
+                   pDate_DateText = Lang.wDateFrom,
+                   pVisibility = true,
+                   pSeq = 4,
+                   pParentPanel = ParentPanel.NormalPanel,
+                   pDateIsShowDate = true
+               });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.Date2,
+                    pUcList_ItemListName = Lang.wDateTo,
+                    pDate_DateText = Lang.wDateTo,
+                    pVisibility = true,
+                    pSeq = 5,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pDateIsShowDate = true
+                });
+            return _spvm;
         }
         #endregion
     }

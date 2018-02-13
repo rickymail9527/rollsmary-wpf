@@ -152,43 +152,6 @@
       <Column Name="wLineGrpCompEName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetVoucher" Method="GetVoucher">
-    <Parameter Name="pCounterRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCorporateRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pVoucherRefNo" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pVoucherType" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pwStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pFromVoucherRefNo" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pToVoucherRefNo" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetVoucherResult">
-      <Column Name="wSeqNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wBookingType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCounterRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCounterCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCorporateRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCorporateCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wVoucherRefNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wVoucherType" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wVoucherValue" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wVoucherCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrencyName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wVoucherValueStr" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="wVoucherStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsSelected" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetTravelPackageList" Method="GetTravelPackageList">
     <Parameter Name="pwStatus" Type="System.Char" DbType="Char(1)" />
     <ElementType Name="GetTravelPackageListResult">
@@ -1473,6 +1436,65 @@
       <Column Name="wIsUOApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsUOSMS" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsSunPeople" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVoucher" Method="GetVoucher">
+    <Parameter Name="pCounterRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCorporateRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pVoucherRefNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pVoucherType" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pFromVoucherRefNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pToVoucherRefNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetVoucherResult">
+      <Column Name="wSeqNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wBookingType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCounterRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCounterCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCorporateRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCorporateCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wVoucherRefNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVoucherType" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wVoucherValue" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wVoucherCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrencyName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wVoucherValueStr" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wVoucherStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSelected" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTravelAgencyListForShare" Method="GetTravelAgencyListForShare">
+    <Parameter Name="pwCode" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pwName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pwStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetTravelAgencyListForShareResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsHotel" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsAirTic" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsShowTic" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsTourGuide" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsLeading" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsPickup" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

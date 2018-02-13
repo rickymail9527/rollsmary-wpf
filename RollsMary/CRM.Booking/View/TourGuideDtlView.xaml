@@ -34,6 +34,7 @@
                 <convert:CRMStatusToVisibilityConverter x:Key="StatusToVisibilityConverter" />
                 <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -249,7 +250,7 @@
                                         Margin="5,0,0,0"
                                         IsEnabled="{Binding IsBookingCompleted}"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding BookingTourResultData.wStartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding BookingTourResultData.wStartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>
@@ -270,7 +271,7 @@
                                         Margin="5,0,0,0"
                                         IsEnabled="{Binding IsBookingCompleted}"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding BookingTourResultData.wEndtDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding BookingTourResultData.wEndtDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>

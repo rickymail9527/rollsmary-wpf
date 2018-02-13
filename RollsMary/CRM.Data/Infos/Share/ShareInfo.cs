@@ -1136,5 +1136,23 @@ namespace CRM.Data.Infos.Share {
             }
         }
         #endregion
+
+        #region GetTravelAgencyList
+        public List<GetTravelAgencyListForShareResult> GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt, ref string pMsg) {
+            List<GetTravelAgencyListForShareResult> _rtnList = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = dc.GetTravelAgencyListForShare(pRt.pwCode, pRt.pName, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTravelAgencyList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

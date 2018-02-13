@@ -157,5 +157,42 @@ namespace CRM.Share.Global {
         }
 
         #endregion
+
+        #region 供应商
+
+        private static ObservableCollection<Option> __travelAgencyList;
+        public static void ClearTravelAgencyList() {
+            __travelAgencyList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static ObservableCollection<Option> GetTravelAgencyList(string wType = "") {
+            ObservableCollection<Option> tmptravelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            if (__travelAgencyList?.Any() != true) {
+                __travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+                var _repository = new ShareRepository();
+                var _rp = _repository.GetTravelAgencyList(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                if (_rp?.wLst?.Length > 0) {
+                    switch (wType) {
+                        case "wIsHotel":
+                            __travelAgencyList.AddRange(_rp.wLst.Where(result => result.wIsHotel == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+                            break;
+                        case "wIsAirTic":
+                            __travelAgencyList.AddRange(_rp.wLst.Where(result => result.wIsAirTic == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+                            break;
+                        case "wIsTourGuide":
+                            __travelAgencyList.AddRange(_rp.wLst.Where(result => result.wIsTourGuide == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+                            break;
+                        default:
+                            __travelAgencyList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+                            break;
+                    }
+                }
+            }
+            return __travelAgencyList;
+        }
+
+        #endregion
+
     }
 }

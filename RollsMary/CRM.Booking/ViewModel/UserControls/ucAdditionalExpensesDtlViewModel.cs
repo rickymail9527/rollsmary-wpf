@@ -499,9 +499,11 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (ExpenseTypeResultLst != null && value != null) {
                     if (ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Any()) {
                         ExpenseTypeId = ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Select(s => s.RowID).FirstOrDefault();
+                        ExpenseSubTypeId = 0;
                     }
                 } else {
                     ExpenseTypeId = 0;
+                    ExpenseSubTypeId = 0;
                 }
             }
         }
@@ -2092,7 +2094,6 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private async void LoadSubExpenseType(long expenseTypeRid) {
-            ExpenseSubTypeLst = await Task.Factory.StartNew(() => this.LoadExpenseSubType(expenseTypeRid));
 
             IsShowExpenseTypeSetting = false;
             if (!string.IsNullOrWhiteSpace(ExpenseTypeName)) {
@@ -2122,6 +2123,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsShowExpenseTypeSetting = false;
                 }
             }
+            ExpenseSubTypeLst = await Task.Factory.StartNew(() => this.LoadExpenseSubType(expenseTypeRid));
         }
 
         public void RefreshAdditionalExpensesDtlModel(AdditionalExpensesModel additionalExpensesModel) {

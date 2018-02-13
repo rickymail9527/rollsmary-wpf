@@ -700,6 +700,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             // 異步方法
             LoadCasinoList(passengerInfo.GetPassengerDetailsResult.wPersonRid);
+            UCDebitDateVM.Status = BookingClientStatus;
 
             switch (BookingType) {
                 case BookingType.AIRTICKET:
@@ -844,7 +845,6 @@ namespace CRM.Booking.ViewModel.UserControls {
                     break;
             }
 
-            UCDebitDateVM.Status = BookingClientStatus;
             if (PersonTravelDocListResult?.Count > 0)
                 IsAllTravelDocSelected = PersonTravelDocListResult.All(item => item.IsSelected == "Y") ? "Y" : "N";
             LockUnLockFields();
@@ -2185,6 +2185,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         item.SelectedDepartureAirport = this.__airportLst.FirstOrDefault(x => x.Key == item.wDepartureAirportRid.ToString());
                         item.SelectedArrivalAirport = this.__airportLst.FirstOrDefault(x => x.Key == item.wArrivalAirportRid.ToString());
                         item.SelectedAirline = this.__airLineLst.FirstOrDefault(x => x.Key == item.wAirline.ToString());
+                        item.IsWtAndExpiryDtVisible = BookingClientStatus != "P" ? true : false;
+                        item.IsExpiryDtVisible = item.wIsWaiting == 'Y' ? true : false;
                     });
                 }
             }
@@ -2278,7 +2280,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             RouteLst = await Task.Factory.StartNew(() => LoadRouteLst());
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                wDepartDt = PassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt;
                 UnitPrice = PassengerInfoModel.wTicketPrice;
                 if (PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount <= 0) {
                     wDepartDt = PassengerInfoModel.wDepartDt;

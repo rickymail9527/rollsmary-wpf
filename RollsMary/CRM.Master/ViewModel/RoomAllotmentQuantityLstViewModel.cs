@@ -208,11 +208,12 @@ namespace CRM.Master.ViewModel {
                     wStartDate = result.wStartDt,
                     wEndDate = result.wEndDt,
                     wSeqNo = result.wSeqNo,
-                    wStatus = 'A',
+                    wStatus = 'T',
                     wCrtDt = DateTime.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = DateTime.Now,
+                    wDepartment = result.wDepartment
                 };
 
                 actionResult.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();

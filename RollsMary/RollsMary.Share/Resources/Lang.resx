@@ -26047,4 +26047,7 @@
   <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
     <value>新增批額使用狀況 - 已用</value>
   </data>
+  <data name="txtChangingHeliOrder" xml:space="preserve">
+    <value>改票中，請先保存。</value>
+  </data>
 </root>

@@ -11,5 +11,13 @@ namespace CRM.Data.Infos {
             DateTime dt;
             return DateTime.TryParse(s, out dt);
         }
+
+        public static string ToDateTimeString(this DateTime dateTime) {
+            return dateTime.ToString("yyyy-MM-dd HH:mm:ss");
+        }
+
+        public static string ToDateString(this DateTime dateTime) {
+            return dateTime.ToString("yyyy-MM-dd");
+        }
     }
 }

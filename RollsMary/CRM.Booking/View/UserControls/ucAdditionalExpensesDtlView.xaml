@@ -62,7 +62,7 @@
                         HorizontalAlignment="Right"
                         Command="{Binding CopyOrder}"
                         ToolTip="{x:Static lang:Lang.global_txtCopy}"
-                        Visibility="Hidden">
+                        Visibility="{Binding IsShowCopy}">
                         <TextBlock Style="{StaticResource FontAwesome}">
                             <Run Text="&#xf055;" />
                             <Run Text="{x:Static lang:Lang.global_txtCopy}" />

@@ -1819,19 +1819,6 @@ namespace CRM.Booking.Service {
         #endregion ActionRoomBookingDetails
 
         #region Hotel And Room Allotment Daily Record
-
-        public async Task<GetRoomAllotmentDailyRecordRp> GetRoomAllotmentDailyRecordAsync(GetRoomAllotmentDailyRecordRt getRoomAllotmentDailyRecordRt) {
-            GetRoomAllotmentDailyRecordRp _rtn = new GetRoomAllotmentDailyRecordRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRoomAllotmentDailyRecordAsync(getRoomAllotmentDailyRecordRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt getRoomAllotmentDailyRecordRt) {
             GetRoomAllotmentDailyRecordRp _rtn = new GetRoomAllotmentDailyRecordRp();
             using (var _client = CreateClient()) {
@@ -1933,18 +1920,6 @@ namespace CRM.Booking.Service {
                     _rtn = await _client.GetHotelRequestPriorityHotelsAsync(getHotelRequestRt);
                 } catch {
                     throw;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetLockServiceCounterForHotelRequestRp> GetLockServiceCounterForHotelRequestAsync(GetLockServiceCounterForHotelRequestRt GetLockServiceCounterForHotelRequestRt) {
-            GetLockServiceCounterForHotelRequestRp _rtn = new GetLockServiceCounterForHotelRequestRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetLockServiceCounterForHotelRequestAsync(GetLockServiceCounterForHotelRequestRt);
-                } catch (Exception ex) {
-                    throw ex;
                 }
             }
             return _rtn;
@@ -2421,6 +2396,17 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
+        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt getBookingTravelPackageRt) {
+            GetBookingTravelPackageLstRp _rtn = new GetBookingTravelPackageLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBookingTravelPackageLst(getBookingTravelPackageRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
             GetBookingTravelPackageRp _rtn = new GetBookingTravelPackageRp();
@@ -2768,26 +2754,10 @@ namespace CRM.Booking.Service {
             return response;
         }
 
-        public async Task<GetPersonListRp> GetPersonListAsync() {
-            var response = new GetPersonListRp();
-            using (var client = CreateClient()) {
-                response = await client.GetPersonListAsync();
-            }
-            return response;
-        }
-
         public GetHotelRp GetHotel(GetHotelRt pRt) {
             var response = new GetHotelRp();
             using (var client = CreateClient()) {
                 response = client.GetHotel(pRt);
-            }
-            return response;
-        }
-
-        public async Task<GetHotelRp> GetHotelAsync(GetHotelRt pRt) {
-            var response = new GetHotelRp();
-            using (var client = CreateClient()) {
-                response = await client.GetHotelAsync(pRt);
             }
             return response;
         }

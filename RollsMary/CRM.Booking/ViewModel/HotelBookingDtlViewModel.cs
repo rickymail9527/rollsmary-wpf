@@ -594,7 +594,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 PaymentMethod = "DA";
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 if (__statusList == null)
                     __statusList = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false, false);
                 if (string.IsNullOrEmpty(Status)) { DisplayStatus("P"); }
@@ -607,7 +607,7 @@ namespace CRM.Booking.ViewModel {
                 } else {
                     HotelRequestID = ParamIn.bRowID;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     IsUseTravelAgency = IsUseAgentHotel = (ParamIn.bData as GetHotelBookingRequestResult).wIsAgentHotel == 'Y' ? true : false;
 
                     IsBusy = true;
@@ -642,7 +642,9 @@ namespace CRM.Booking.ViewModel {
                 KeepOldValues();
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                //IsShowCopy = Visibility.Visible;
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                    IsShowCopy = Visibility.Visible;
+                }
                 UcStrCounterAndAccountVM.IsEnable = true;
                 HotelBookingRId = ParamIn.bRowID;
                 HotelRequestID = (ParamIn.bData as GetHotelBookingRequestResult).RowID;
@@ -756,7 +758,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 UCDebitDateVM.IsEnable = true;
                 UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 if (__statusList == null)
                     __statusList = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false, false);
                 if (string.IsNullOrEmpty(Status)) { DisplayStatus("P"); }
@@ -915,6 +917,7 @@ namespace CRM.Booking.ViewModel {
             _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
             _rt.pBookingHotelResult.wStartDt = _rt.pBookingHotelResult.wStartDate.ToString(ConstantString.STR_DATE) ?? null;
             _rt.pBookingHotelResult.wEndDt = _rt.pBookingHotelResult.wEndDate.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME) ?? null;
 
             //SetDefualtValue(_rt);
             ActionBookingHotelRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingHotel(_rt, ParamIn.bActionType));
@@ -1316,7 +1319,8 @@ namespace CRM.Booking.ViewModel {
                         UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
 
                         UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
-                        UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                        //UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                        UCDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
 
                         UcStrCounterAndAccountVM.SetOldObject();
                     }
