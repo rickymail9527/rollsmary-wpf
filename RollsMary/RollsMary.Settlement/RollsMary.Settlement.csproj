@@ -99,8 +99,10 @@
     <Compile Include="Service\SettlementRepository.cs" />
     <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAddSettleInstantCommViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSettleListViewModel.cs" />
     <Compile Include="ViewModel\SettleInstantCardSetLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantLstViewModel.cs" />
     <Compile Include="ViewModel\SettleItemDrinkSetDtlViewModel.cs" />
     <Compile Include="ViewModel\SettleItemDrinkSetLstViewModel.cs" />
     <Compile Include="ViewModel\BonusPointsApproveViewModel.cs" />
@@ -142,6 +144,9 @@
     <Compile Include="View\GroupMarkerSettleLstView.xaml.cs">
       <DependentUpon>GroupMarkerSettleLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupAddSettleInstantCommView.xaml.cs">
+      <DependentUpon>PopupAddSettleInstantCommView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupCustomerLstView.xaml.cs">
       <DependentUpon>PopupCustomerLstView.xaml</DependentUpon>
     </Compile>
@@ -150,6 +155,9 @@
     </Compile>
     <Compile Include="View\SettleInstantCardSetLstView.xaml.cs">
       <DependentUpon>SettleInstantCardSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantLstView.xaml.cs">
+      <DependentUpon>SettleInstantLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleItemDrinkSetDtlView.xaml.cs">
       <DependentUpon>SettleItemDrinkSetDtlView.xaml</DependentUpon>
@@ -278,6 +286,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\Popup\PopupAddSettleInstantCommView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\Popup\PopupCustomerLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -289,6 +301,10 @@
     <Page Include="View\SettleInstantCardSetLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\SettleItemDrinkSetDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -619,6 +635,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLst_ByAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCommSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -638,6 +657,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV3Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
@@ -730,6 +752,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleItemSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -761,12 +786,6 @@
     <None Include="Service References\SettlementService\SettlementService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SettlementService\SettlementService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -789,12 +808,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService94.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

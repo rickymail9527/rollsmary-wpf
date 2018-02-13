@@ -256,6 +256,6 @@ namespace RollsMary.Settlement.Service {
 
         Task<OnlyMsgRp> SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt);
 
-        Task<OnlyMsgRp> SetSettleInstantCommSetProcessRt(SetSettleInstantCommSetProcessRt pRt);
+        Task<OnlyMsgRp> SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt);
     }
 }

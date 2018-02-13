@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Serialization;
 
-namespace RollsMary.Settlement.Service {
+namespace RollsMary.Settlement.SettlementService {
     public partial class GetSettleInstantCommSetLstResult {
 
         [OnDeserialized()]
@@ -9,5 +9,9 @@ namespace RollsMary.Settlement.Service {
         }
 
         public bool wIsModify { get; set; }
+
+        public object Clone() {
+            return this.MemberwiseClone();
+        }
     }
 }

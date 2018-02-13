@@ -1647,7 +1647,7 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
-        public async Task<OnlyMsgRp> SetSettleInstantCommSetProcessRt(SetSettleInstantCommSetProcessRt pRt) {
+        public async Task<OnlyMsgRp> SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt) {
             var _rtn = new OnlyMsgRp();
             using (var _client = CreateClient()) {
                 try {

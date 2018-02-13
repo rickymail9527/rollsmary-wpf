@@ -506,6 +506,7 @@
     <Compile Include="Extend\Settlement\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndInfoSubmitJobModel.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCardSetLstResult.cs" />
+    <Compile Include="Extend\Settlement\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleItemSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleTranMgmDtlResult.cs" />

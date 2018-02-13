@@ -26089,4 +26089,7 @@
   <data name="txtPermanentMonSettle" xml:space="preserve">
     <value>永久即出月結佣</value>
   </data>
+  <data name="txtRefSetting" xml:space="preserve">
+    <value>參考設定</value>
+  </data>
 </root>

@@ -187,6 +187,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool __isChipAll = true;
+        public bool IsChipAll {
+            get { return __isChipAll; }
+            set {
+                Set(() => IsChipAll, ref __isChipAll, value);
+                RaisePropertyChanged("IsChipAll");
+            }
+        }
+
         private bool __isShowAllLocation = true;
         public bool IsShowAllLocation {
             get { return __isShowAllLocation; }
@@ -614,6 +623,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 List<ChipModel> _chipModelLst = new List<ChipModel>();
                 List<RollComboModel> _tmpLst = new List<RollComboModel>();
                 __chipCodeResult = new List<Option>();
+
                 if (IsShowDropDownComp) {
                     if (Share.Global.SysInfo.IsAllSelectRollModeComp(wCompNo)) {
                         //IsShowChipCode = true;
@@ -648,6 +658,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         }
                     }
                 }
+
+                if (!IsChipAll)
+                    __chipCodeResult.Remove(__chipCodeResult.Where(x => x.Key == "").FirstOrDefault());
 
                 return __chipCodeResult;
             }
