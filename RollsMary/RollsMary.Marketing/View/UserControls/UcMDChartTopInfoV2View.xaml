@@ -561,7 +561,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiTotalColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiTotal, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}">
+                                    Text="{Binding KpiTotal, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
@@ -594,7 +594,7 @@
                                     <TextBlock
                                     Foreground="{Binding KpiBounsColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiBouns, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiBouns, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     >
                                     <!--<TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
@@ -649,7 +649,7 @@
                                     Foreground="{Binding KpiTotalColor}"
                                     FontSize="30"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiTotal, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}">
+                                    Text="{Binding KpiTotal, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
@@ -691,7 +691,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiOnDutyColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiOnDuty, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiOnDuty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
@@ -725,7 +725,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiAreaColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiArea, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiArea, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     TextDecorations="Underline" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
@@ -757,7 +757,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiProductColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiProduct, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiProduct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="PRODUCT" MouseAction="LeftClick" />
@@ -792,7 +792,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiInPlaceColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiInPlace, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiInPlace, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
@@ -826,7 +826,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiNewMarkerAgentColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiNewMarkerAgent, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiNewMarkerAgent, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="CREDIT" MouseAction="LeftClick" />
@@ -886,7 +886,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiBookingRatioColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiBookingRatio, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiBookingRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="BOOKINGRATIO" MouseAction="LeftClick" />
