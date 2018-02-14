@@ -150,11 +150,9 @@ namespace RollsMary.Accounting.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<SearchPanelModel>();
-
                     LoadLocation();
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pUcList_ItemListName = Lang.txtLocation, pVisibility = true, pSeq = 1, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = LocationLst.ToList(), pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pDateIsShowYearMth = true, pDateIsShowDate = false, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-
                 }
                 return _spvm;
             }
@@ -171,7 +169,6 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-
         private ObservableCollection<GetAccountingIncomeLstResult> _IncomeLst;
         public ObservableCollection<GetAccountingIncomeLstResult> IncomeLst {
             get {
@@ -181,7 +178,6 @@ namespace RollsMary.Accounting.ViewModel {
                 Set(() => IncomeLst, ref _IncomeLst, value);
             }
         }
-
 
         private ObservableCollection<GetAccountingIncomeItemResult> _IncomeItemLst;
         public ObservableCollection<GetAccountingIncomeItemResult> IncomeItemLst {
@@ -329,7 +325,7 @@ namespace RollsMary.Accounting.ViewModel {
                     _locationGrp = ((GetAccountingIncomeLstResult)pParam.bData).wLocationGrp;
                 }
 
-                GetAccountingIncomeRp _rp = __repository.GetAccountingIncome(new GetAccountingIncomeRt() { pYearMth = _yearMth, pLocationGrp = _locationGrp, pStatus = 'A' });
+                GetAccountingIncomeRp _rp = __repository.GetAccountingIncome(new GetAccountingIncomeRt() { pYearMth = _yearMth, pLocationGrp = _locationGrp, pGroup = __curGrp, pStatus = 'A' });
                 string _type = pParam.bType;
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
