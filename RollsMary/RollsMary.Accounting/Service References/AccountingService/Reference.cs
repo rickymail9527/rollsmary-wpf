@@ -3069,6 +3069,9 @@ namespace RollsMary.Accounting.AccountingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountingIncomeItemGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wAccountingIncomeItemRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3142,6 +3145,19 @@ namespace RollsMary.Accounting.AccountingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountingIncomeItemGroup {
+            get {
+                return this.wAccountingIncomeItemGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountingIncomeItemGroupField, value) != true)) {
+                    this.wAccountingIncomeItemGroupField = value;
+                    this.RaisePropertyChanged("wAccountingIncomeItemGroup");
                 }
             }
         }
@@ -3819,6 +3835,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingIncomeItemRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3826,6 +3845,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocationGrp {
@@ -3865,6 +3894,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingIncomeLstRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3878,6 +3910,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocationGrp {
@@ -3937,6 +3979,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingIncomeRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3944,6 +3989,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocationGrp {
@@ -7696,6 +7751,9 @@ namespace RollsMary.Accounting.AccountingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wItemCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7745,6 +7803,19 @@ namespace RollsMary.Accounting.AccountingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroup {
+            get {
+                return this.wGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupField, value) != true)) {
+                    this.wGroupField = value;
+                    this.RaisePropertyChanged("wGroup");
                 }
             }
         }

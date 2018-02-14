@@ -11,6 +11,7 @@ using System.Linq;
 using System;
 using GalaSoft.MvvmLight.Command;
 using System.Windows.Controls;
+using System.Windows;
 
 namespace RollsMary.Accounting.ViewModel {
     public class IncomeDtlViewModel : ViewModelBase {
@@ -25,6 +26,7 @@ namespace RollsMary.Accounting.ViewModel {
         private IAccountingRepository __repository = new AccountingRepository();
         private string __curYearMth = "";
         private string __curLocationGrp = "";
+        private string __curGrp = "INCOME";
         #endregion
 
         #region Constructor
@@ -41,11 +43,21 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
+            //Set_CommandEnable(CommandLst.SearchCommand, false);
+
             if (ParamIn != null && ParamIn.bData != null) {
                 GetAccountingIncomeLstResult _rc = new GetAccountingIncomeLstResult();
                 _rc = (GetAccountingIncomeLstResult)ParamIn.bData;
                 __curLocationGrp = _rc.wLocationGrp;
                 __curYearMth = _rc.wYearMth;
+                if (__curLocationGrp == "mac01") {
+                    IsVisCard = Visibility.Visible;
+                    IsVisWinLossDividends = Visibility.Visible;
+                } else if (__curLocationGrp == "philip02") {
+                    IsVisCard = Visibility.Collapsed;
+                    IsVisWinLossDividends = Visibility.Collapsed;
+                }
+
                 LoadData();
             }
             IsInitState = false;
@@ -153,6 +165,8 @@ namespace RollsMary.Accounting.ViewModel {
                 RaisePropertyChanged("AccountingIncomeTitle_WinLossDividends");
             }
         }
+
+
         private ObservableCollection<IncomeRowItemModel> _AccountingIncomeTitle_Dividends;
         public ObservableCollection<IncomeRowItemModel> AccountingIncomeTitle_Dividends {
             get { return _AccountingIncomeTitle_Dividends; }
@@ -215,6 +229,7 @@ namespace RollsMary.Accounting.ViewModel {
                 RaisePropertyChanged("AccountingIncomeList_WinLossDividends");
             }
         }
+
         private ObservableCollection<IncomeRowItemModel> _AccountingIncomeList_Dividends;
         public ObservableCollection<IncomeRowItemModel> AccountingIncomeList_Dividends {
             get { return _AccountingIncomeList_Dividends; }
@@ -224,6 +239,21 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private Visibility _IsVisCard = Visibility.Collapsed;
+        public Visibility IsVisCard {
+            get { return _IsVisCard; }
+            set {
+                Set(() => IsVisCard, ref _IsVisCard, value);
+            }
+        }
+
+        private Visibility _IsVisWinLossDividends = Visibility.Collapsed;
+        public Visibility IsVisWinLossDividends {
+            get { return _IsVisWinLossDividends; }
+            set {
+                Set(() => IsVisWinLossDividends, ref _IsVisWinLossDividends, value);
+            }
+        }
 
         #endregion
 
@@ -231,18 +261,23 @@ namespace RollsMary.Accounting.ViewModel {
         private void LoadData() {
             LoadIncomeData();
             LoadIncomeItemData();
-            LoadIncomeTitle_WinLoss();            
+            LoadIncomeTitle_WinLoss();
             LoadIncomeData_WinLoss();
             LoadIncomeTitle_Tips();
             LoadIncomeData_Tips();
             LoadIncomeTitle_Tips_Distribute();
             LoadIncomeData_Tips_Distribute();
-            LoadIncomeTitle_Card();
-            LoadIncomeData_Card();
+
             LoadIncomeTitle_ExpenseCard();
             LoadIncomeData_ExpenseCard();
-            LoadIncomeTitle_WinLossDividends();
-            LoadIncomeData_WinLossDividends();
+
+            if (__curLocationGrp != "philip02") {
+                LoadIncomeTitle_Card();
+                LoadIncomeData_Card();
+                LoadIncomeTitle_WinLossDividends();
+                LoadIncomeData_WinLossDividends();
+            }
+
             LoadIncomeTitle_Dividends();
             LoadIncomeData_Dividends();
         }
@@ -251,7 +286,7 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
                 IncomeLst = new List<GetAccountingIncomeResult>();
-                GetAccountingIncomeRp _u = __repository.GetAccountingIncome(new GetAccountingIncomeRt { pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingIncomeRp _u = __repository.GetAccountingIncome(new GetAccountingIncomeRt { pLocationGrp = __curLocationGrp, pGroup = __curGrp, pYearMth = __curYearMth, pStatus = 'A' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     IncomeLst = _u.wLst.ToList();
                 }
@@ -267,7 +302,7 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
                 IncomeItemLst = new List<GetAccountingIncomeItemResult>();
-                GetAccountingIncomeItemRp _u = __repository.GetAccountingIncomeItem(new GetAccountingIncomeItemRt { pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingIncomeItemRp _u = __repository.GetAccountingIncomeItem(new GetAccountingIncomeItemRt { pLocationGrp = __curLocationGrp, pGroup = __curGrp, pYearMth = __curYearMth, pStatus = 'A' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     IncomeItemLst = _u.wLst.ToList();
                 }
@@ -481,6 +516,25 @@ namespace RollsMary.Accounting.ViewModel {
                 AccountingIncomeList_WinLossDividends.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
             }
         }
+
+        private void LoadIncomeData_Other() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "WINLOSS_DIVIDENDS";
+            AccountingIncomeList_WinLossDividends = new ObservableCollection<IncomeRowItemModel>();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in IncomeItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+
+                foreach (var comp in AccountingIncomeTitle_WinLossDividends[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                    _value = IncomeLst.Where(q => q.wAccountingIncomeItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = IncomeLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new IncomeColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingIncomeItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingIncomeList_WinLossDividends.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
 
         private void LoadIncomeTitle_Dividends() {
             AccountingIncomeTitle_Dividends = new ObservableCollection<IncomeRowItemModel>();

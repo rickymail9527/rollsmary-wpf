@@ -628,17 +628,17 @@ namespace RollsMary.Data.Infos.Accounting {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
-        }        
+        }
 
         public List<SetAccountingMiscResult> SetAccountingMisc(SetAccountingMiscRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetAccountingMiscResult> _rtnLst = null;
-            try {                
+            try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;                                        
-                    string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;                   
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetAccountingMisc(pXML, pRt.bMainCompNo,  'N', pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetAccountingMisc(pXML, pRt.bMainCompNo, 'N', pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -656,7 +656,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingIncomeItem(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetAccountingIncomeItem(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus).ToList();
                 }
                 pMsg = "OK";
 
@@ -672,7 +672,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingIncomeLst(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetAccountingIncomeLst(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -688,7 +688,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingIncome(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetAccountingIncome(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -727,13 +727,12 @@ namespace RollsMary.Data.Infos.Accounting {
                     _return = _dc.GetRptCommDtl(pYearMth).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
-           
+
 
     }
 }

@@ -35,6 +35,7 @@ namespace RollsMary.Accounting.ViewModel {
         #region properties
 
         private IAccountingRepository __repository = new AccountingRepository();
+        private string __curGrp = "INCOME";
 
         #endregion
 
@@ -90,7 +91,7 @@ namespace RollsMary.Accounting.ViewModel {
                 return false;
             }
 
-            GetAccountingIncomeLstRp _rp = __repository.GetAccountingIncomeLst(new GetAccountingIncomeLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+            GetAccountingIncomeLstRp _rp = __repository.GetAccountingIncomeLst(new GetAccountingIncomeLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pLocationGrp = _spvm.UcList1VM.SelectedValue, pGroup = __curGrp, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
             if (_rp != null && _rp.wLst.Count() > 0) {
                 ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
                 return false;
@@ -234,6 +235,7 @@ namespace RollsMary.Accounting.ViewModel {
             try {
                 GetAccountingIncomeLstRt _rt = new GetAccountingIncomeLstRt {
                     pLocationGrp = _spvm.UcList1VM.SelectedValue,
+                    pGroup = __curGrp,
                     pYearMth = _spvm.UcDateVM.wYearMth,
                     pStatus = 'A',
                     pPageNum = _UcPagerVM.PageNum,
@@ -294,7 +296,7 @@ namespace RollsMary.Accounting.ViewModel {
 
                 IncomeItemLst = new ObservableCollection<GetAccountingIncomeItemResult>();
 
-                GetAccountingIncomeItemRp _u = __repository.GetAccountingIncomeItem(new GetAccountingIncomeItemRt { pLocationGrp = "", pYearMth = "", pStatus = 'A' });
+                GetAccountingIncomeItemRp _u = __repository.GetAccountingIncomeItem(new GetAccountingIncomeItemRt { pLocationGrp = "", pGroup = __curGrp, pYearMth = "", pStatus = 'A' });
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         IncomeItemLst = new ObservableCollection<GetAccountingIncomeItemResult>(_u.wLst);

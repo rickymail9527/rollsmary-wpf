@@ -35,7 +35,7 @@ namespace RollsMary.Accounting.ViewModel {
         #region properties
 
         private IAccountingRepository __repository = new AccountingRepository();
-
+        private string __curGrp = "CENTRE_SUPPORT";
         #endregion
 
         #region public function
@@ -51,8 +51,7 @@ namespace RollsMary.Accounting.ViewModel {
 
             if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
                 _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-            }
-            else {
+            } else {
                 _spvm.UcList1VM.SelectedValue = "";
             }
             Run_Base_Command(CommandLst.SearchCommand);
@@ -73,8 +72,7 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Run_ResetCommand() {
             if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
                 _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-            }
-            else {
+            } else {
                 _spvm.UcList1VM.SelectedValue = "";
             }
             _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
@@ -87,13 +85,12 @@ namespace RollsMary.Accounting.ViewModel {
             if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
                 return false;
-            }
-            else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
+            } else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
                 return false;
             }
 
-            GetAccountingIncomeLstRp _rp = __repository.GetAccountingIncomeLst(new GetAccountingIncomeLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+            GetAccountingIncomeLstRp _rp = __repository.GetAccountingIncomeLst(new GetAccountingIncomeLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pLocationGrp = _spvm.UcList1VM.SelectedValue, pGroup = __curGrp, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
             if (_rp != null && _rp.wLst.Count() > 0) {
                 ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
                 return false;
@@ -237,6 +234,7 @@ namespace RollsMary.Accounting.ViewModel {
             try {
                 GetAccountingIncomeLstRt _rt = new GetAccountingIncomeLstRt {
                     pLocationGrp = _spvm.UcList1VM.SelectedValue,
+                    pGroup = "CENTER_SUPPORT",
                     pYearMth = _spvm.UcDateVM.wYearMth,
                     pStatus = 'A',
                     pPageNum = _UcPagerVM.PageNum,
@@ -248,16 +246,14 @@ namespace RollsMary.Accounting.ViewModel {
                     if (_u.wRecordCount > 0) {
                         IncomeLst = new ObservableCollection<GetAccountingIncomeLstResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
-                    }
-                    else {
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
                         if (IncomeLst != null) {
                             IncomeLst.Clear();
                         }
                         _UcPagerVM.RecordCount = 0;
                     }
-                }
-                else {
+                } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     if (IncomeLst != null) {
                         IncomeLst.Clear();
@@ -265,8 +261,7 @@ namespace RollsMary.Accounting.ViewModel {
                     _UcPagerVM.RecordCount = 0;
                 }
 
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -318,11 +313,9 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                 }
 
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -335,7 +328,7 @@ namespace RollsMary.Accounting.ViewModel {
                     _locationGrp = ((GetAccountingIncomeLstResult)pParam.bData).wLocationGrp;
                 }
 
-                GetAccountingIncomeRp _rp = __repository.GetAccountingIncome(new GetAccountingIncomeRt() { pYearMth = _yearMth, pLocationGrp = _locationGrp, pStatus = 'A' });
+                GetAccountingIncomeRp _rp = __repository.GetAccountingIncome(new GetAccountingIncomeRt() { pYearMth = _yearMth, pLocationGrp = _locationGrp, pGroup = __curGrp, pStatus = 'A' });
                 string _type = pParam.bType;
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
@@ -355,8 +348,7 @@ namespace RollsMary.Accounting.ViewModel {
                     if (_rtn.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
                         LoadData();
-                    }
-                    else {
+                    } else {
                         ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
                     }
                 }

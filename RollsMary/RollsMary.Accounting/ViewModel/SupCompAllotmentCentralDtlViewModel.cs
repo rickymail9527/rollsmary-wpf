@@ -22,6 +22,7 @@ namespace RollsMary.Accounting.ViewModel {
         private IAccountingRepository __repository = new AccountingRepository();
         private string __curYearMth = "";
         private string __curLocationGrp = "";
+        private string __curGrp = "CENTRE_SUPPORT";
         #endregion
 
         #region Constructor
@@ -62,11 +63,9 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                     LoadData();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Income Detail", ParamIn.bActionType.ToString(), ex.Message));
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
             base.Run_SaveCommand();
@@ -250,16 +249,14 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
                 IncomeLst = new List<GetAccountingIncomeResult>();
-                GetAccountingIncomeRp _u = __repository.GetAccountingIncome(new GetAccountingIncomeRt { pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingIncomeRp _u = __repository.GetAccountingIncome(new GetAccountingIncomeRt { pLocationGrp = __curLocationGrp, pGroup = __curGrp, pYearMth = __curYearMth, pStatus = 'A' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     IncomeLst = _u.wLst.ToList();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Income Details(Load)", ParamIn.bActionType.ToString(), ex.Message));
                 IsBusy = false;
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -268,16 +265,14 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
                 IncomeItemLst = new List<GetAccountingIncomeItemResult>();
-                GetAccountingIncomeItemRp _u = __repository.GetAccountingIncomeItem(new GetAccountingIncomeItemRt { pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingIncomeItemRp _u = __repository.GetAccountingIncomeItem(new GetAccountingIncomeItemRt { pLocationGrp = __curLocationGrp, pGroup = __curGrp, pYearMth = __curYearMth, pStatus = 'A' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     IncomeItemLst = _u.wLst.ToList();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Income Item Details(Load)", ParamIn.bActionType.ToString(), ex.Message));
                 IsBusy = false;
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -665,14 +660,12 @@ namespace RollsMary.Accounting.ViewModel {
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Income. Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
-                }
-                else {
+                } else {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Income. Details(Save)", ParamIn.bActionType.ToString(), ex.Message));
                 return false;
             }
