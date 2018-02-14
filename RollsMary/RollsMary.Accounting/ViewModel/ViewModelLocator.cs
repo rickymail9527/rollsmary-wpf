@@ -50,6 +50,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<MiscDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeLstViewModel>();
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
+                SimpleIoc.Default.Register<SupCompAllotmentCentralLstViewModel>();
+                SimpleIoc.Default.Register<SupCompAllotmentCentralDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -73,6 +75,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<MiscDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeLstViewModel>();
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
+                SimpleIoc.Default.Register<SupCompAllotmentCentralLstViewModel>();
+                SimpleIoc.Default.Register<SupCompAllotmentCentralDtlViewModel>();
             }
         }
 
@@ -215,6 +219,20 @@ namespace RollsMary.Accounting.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static SupCompAllotmentCentralLstViewModel SupCompAllotmentCentralLst(string pKey) {
+            string _key = Func.Get_RealKey<SupCompAllotmentCentralLstViewModel>(pKey);
+            SupCompAllotmentCentralLstViewModel _vm = ServiceLocator.Current.GetInstance<SupCompAllotmentCentralLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SupCompAllotmentCentralDtlViewModel SupCompAllotmentCentralDtl(string pKey) {
+            string _key = Func.Get_RealKey<SupCompAllotmentCentralDtlViewModel>(pKey);
+            SupCompAllotmentCentralDtlViewModel _vm = ServiceLocator.Current.GetInstance<SupCompAllotmentCentralDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -241,6 +259,8 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<MiscDtlViewModel>();
             SimpleIoc.Default.Unregister<IncomeLstViewModel>();
             SimpleIoc.Default.Unregister<IncomeDtlViewModel>();
+            SimpleIoc.Default.Unregister<SupCompAllotmentCentralLstViewModel>();
+            SimpleIoc.Default.Unregister<SupCompAllotmentCentralDtlViewModel>();
         }
     }
 }

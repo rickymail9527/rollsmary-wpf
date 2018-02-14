@@ -123,6 +123,8 @@
     <Compile Include="ViewModel\FxRateDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfitAndLossStandardViewModel.cs" />
     <Compile Include="ViewModel\ProfitAndLossViewModel.cs" />
+    <Compile Include="ViewModel\SupCompAllotmentCentralDtlViewModel.cs" />
+    <Compile Include="ViewModel\SupCompAllotmentCentralLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcChartOfAccViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\VouDtlViewModel.cs" />

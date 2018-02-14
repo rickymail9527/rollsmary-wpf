@@ -684,6 +684,8 @@
         public const string INCOMELST = "INCOMELST";
         public const string INCOMEDTL = "INCOMEDTL";
 
+        public const string SUPCOMPALLOTMENTCENTRAL = "SUPCOMPALLOTMENTCENTRAL";
+
         //目標轉碼數
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";
         public const string TARGETROLLINGDTL = "TARGETROLLINGDTL";

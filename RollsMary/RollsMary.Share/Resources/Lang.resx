@@ -26071,4 +26071,7 @@
   <data name="typeCOMMDTL_Report" xml:space="preserve">
     <value>澳門區各項攤分</value>
   </data>
+  <data name="typeSUPCOMPALLOTMENTCENTRAL_Core" xml:space="preserve">
+    <value>中央部(支援各館分配表)</value>
+  </data>
 </root>

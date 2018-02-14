@@ -60890,6 +60890,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 中央部(支援各館分配表).
+        /// </summary>
+        public static string typeSUPCOMPALLOTMENTCENTRAL_Core {
+            get {
+                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENTRAL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 系統SMS修改.
         /// </summary>
         public static string typeSYSSMSEDIT_Core {
