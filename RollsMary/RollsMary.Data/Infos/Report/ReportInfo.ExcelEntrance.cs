@@ -1059,6 +1059,12 @@ namespace RollsMary.Data.Infos {
                 case "COMMDTL":
                     _rpt = new ExRptCommDtl(__valCollect);
                     break;
+
+                //薪金調整表
+                case "RINCOMEREPORT":
+                    _rpt = new ExRptIncomeReport(__valCollect);
+                    break;
+
                 #endregion Accounting Report
 
                 #region GrpReport_Operate

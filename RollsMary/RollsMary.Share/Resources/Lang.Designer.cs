@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -19373,6 +19373,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBuyChipCurrMthRpt {
             get {
                 return ResourceManager.GetString("txtBuyChipCurrMthRpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賣永利積分佣金.
+        /// </summary>
+        public static string txtBuyWynnPointComm {
+            get {
+                return ResourceManager.GetString("txtBuyWynnPointComm", resourceCulture);
             }
         }
         
@@ -58708,6 +58717,24 @@ namespace RollsMary.Share.Resources {
         public static string typeRGAMINGCOMMISRPT_Report {
             get {
                 return ResourceManager.GetString("typeRGAMINGCOMMISRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 薪金調整表.
+        /// </summary>
+        public static string typeRINCOMEREPORT_Core {
+            get {
+                return ResourceManager.GetString("typeRINCOMEREPORT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 薪金調整表.
+        /// </summary>
+        public static string typeRINCOMEREPORT_Report {
+            get {
+                return ResourceManager.GetString("typeRINCOMEREPORT_Report", resourceCulture);
             }
         }
         

@@ -594,6 +594,7 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptCommDtl.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptGAccountRateDiff.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptIncomeReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport_Standard.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveCODReport.cs" />

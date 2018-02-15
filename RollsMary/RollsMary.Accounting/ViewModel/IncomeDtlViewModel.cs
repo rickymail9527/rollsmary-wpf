@@ -53,9 +53,11 @@ namespace RollsMary.Accounting.ViewModel {
                 if (__curLocationGrp == "mac01") {
                     IsVisCard = Visibility.Visible;
                     IsVisWinLossDividends = Visibility.Visible;
+                    IsVisWynnPointComm = Visibility.Visible;
                 } else if (__curLocationGrp == "philip02") {
                     IsVisCard = Visibility.Collapsed;
                     IsVisWinLossDividends = Visibility.Collapsed;
+                    IsVisWynnPointComm = Visibility.Collapsed;
                 }
 
                 LoadData();
@@ -157,6 +159,15 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<IncomeRowItemModel> _AccountingIncomeTitle_WynnPointComm;
+        public ObservableCollection<IncomeRowItemModel> AccountingIncomeTitle_WynnPointComm {
+            get { return _AccountingIncomeTitle_WynnPointComm; }
+            set {
+                Set(() => AccountingIncomeTitle_WynnPointComm, ref _AccountingIncomeTitle_WynnPointComm, value);
+                RaisePropertyChanged("AccountingIncomeTitle_WynnPointComm");
+            }
+        }
+
         private ObservableCollection<IncomeRowItemModel> _AccountingIncomeTitle_WinLossDividends;
         public ObservableCollection<IncomeRowItemModel> AccountingIncomeTitle_WinLossDividends {
             get { return _AccountingIncomeTitle_WinLossDividends; }
@@ -230,6 +241,15 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<IncomeRowItemModel> _AccountingIncomeList_WynnPointComm;
+        public ObservableCollection<IncomeRowItemModel> AccountingIncomeList_WynnPointComm {
+            get { return _AccountingIncomeList_WynnPointComm; }
+            set {
+                Set(() => AccountingIncomeList_WynnPointComm, ref _AccountingIncomeList_WynnPointComm, value);
+                RaisePropertyChanged("AccountingIncomeList_WynnPointComm");
+            }
+        }
+
         private ObservableCollection<IncomeRowItemModel> _AccountingIncomeList_WinLossDividends;
         public ObservableCollection<IncomeRowItemModel> AccountingIncomeList_WinLossDividends {
             get { return _AccountingIncomeList_WinLossDividends; }
@@ -265,6 +285,14 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private Visibility _IsVisWynnPointComm = Visibility.Collapsed;
+        public Visibility IsVisWynnPointComm {
+            get { return _IsVisWynnPointComm; }
+            set {
+                Set(() => IsVisWynnPointComm, ref _IsVisWynnPointComm, value);
+            }
+        }
+
         private Visibility _IsVisWinLossDividends = Visibility.Collapsed;
         public Visibility IsVisWinLossDividends {
             get { return _IsVisWinLossDividends; }
@@ -290,6 +318,8 @@ namespace RollsMary.Accounting.ViewModel {
             LoadIncomeData_ExpenseCard();
 
             if (__curLocationGrp != "philip02") {
+                LoadIncomeTitle_WynnPointComm();
+                LoadIncomeData_WynnPointComm();
                 LoadIncomeTitle_Card();
                 LoadIncomeData_Card();
                 LoadIncomeTitle_WinLossDividends();
@@ -454,6 +484,22 @@ namespace RollsMary.Accounting.ViewModel {
             }
             AccountingIncomeTitle_Card.Add(new IncomeRowItemModel() { wItemRid = 0, CompList = _titleColumns });
         }
+
+        private void LoadIncomeTitle_WynnPointComm() {
+            AccountingIncomeTitle_WynnPointComm = new ObservableCollection<IncomeRowItemModel>();
+            var _grpLst = IncomeLst.Where(q => q.wAccountingIncomeItemType == "WYNN_POINT_COMM").ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                          .Select(cl => new {
+                              wCompNo = cl.First().wCompNo,
+                              wCompName = cl.First().wCompName,
+                              wCurrCode = cl.First().wCurrCode,
+                              wSortSeq = cl.First().wSortSeq
+                          }).ToList();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in _grpLst.OrderBy(s => s.wSortSeq)) {
+                _titleColumns.Add(new IncomeColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wSortSeq = item.wSortSeq });
+            }
+            AccountingIncomeTitle_WynnPointComm.Add(new IncomeRowItemModel() { wItemRid = 0, CompList = _titleColumns });
+        }
         private void LoadIncomeData_Card() {
             decimal _value = 0;
             long _rid = 0;
@@ -502,6 +548,24 @@ namespace RollsMary.Accounting.ViewModel {
                     _titleColumns.Add(new IncomeColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingIncomeItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
                 }
                 AccountingIncomeList_ExpenseCard.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
+        private void LoadIncomeData_WynnPointComm() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "WYNN_POINT_COMM";
+            AccountingIncomeList_WynnPointComm = new ObservableCollection<IncomeRowItemModel>();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in IncomeItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+
+                foreach (var comp in AccountingIncomeTitle_WynnPointComm[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                    _value = IncomeLst.Where(q => q.wAccountingIncomeItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = IncomeLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new IncomeColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingIncomeItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingIncomeList_WynnPointComm.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
             }
         }
 
@@ -705,6 +769,25 @@ namespace RollsMary.Accounting.ViewModel {
                             _lst.Add(_rc);
                         }
                     }
+
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_WynnPointComm.ToList()) {
+                        foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingIncomeResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
                 }
 
                 foreach (IncomeRowItemModel _rec in AccountingIncomeList_ExpenseCard.ToList()) {
@@ -725,6 +808,7 @@ namespace RollsMary.Accounting.ViewModel {
                         _lst.Add(_rc);
                     }
                 }
+
 
 
                 foreach (IncomeRowItemModel _rec in AccountingIncomeList_Dividends.ToList()) {
