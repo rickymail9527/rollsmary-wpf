@@ -98,7 +98,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCash_CommRate}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wCommRate_C}" />
+                                        <TextBox Text="{Binding wCommRate_C}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -107,7 +107,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCash_PointRate}" Width="{Binding WidthCashPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wDrinkRate_C}" />
+                                        <TextBox Text="{Binding wDrinkRate_C}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -116,7 +116,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCapital_CommRate}" Width="{Binding WidthCapitalCommCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wCommRate_S}" />
+                                        <TextBox Text="{Binding wCommRate_S}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -125,7 +125,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCapital_PointRate}" Width="{Binding WidthCapitalPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wDrinkRate_S}" />
+                                        <TextBox Text="{Binding wDrinkRate_S}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -134,7 +134,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOUCommRate}" Width="{Binding WidthIOUCommCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wCommRate_I}" />
+                                        <TextBox Text="{Binding wCommRate_I}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -143,7 +143,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOUPointRate}" Width="{Binding WidthIOUPointCol}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wDrinkRate_I}" />
+                                        <TextBox Text="{Binding wDrinkRate_I}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -152,7 +152,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCompIOUCommRate}" Width="{Binding WidthCompIOUCommCol}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wCommRate_CI}" />
+                                        <TextBox Text="{Binding wCommRate_CI}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -161,7 +161,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCompIOUPointRate}" Width="{Binding WidthCompIOUPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wDrinkRate_CI}" />
+                                        <TextBox Text="{Binding wDrinkRate_CI}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -170,7 +170,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtInterestCommRate}">
                                   <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wCommRate_MI}" />
+                                        <TextBox Text="{Binding wCommRate_MI}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -179,7 +179,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtInterestPointRate}" Width="{Binding WidthMonthPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox TextWrapping="Wrap" Text="{Binding wDrinkRate_MI}" />
+                                        <TextBox Text="{Binding wDrinkRate_MI}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

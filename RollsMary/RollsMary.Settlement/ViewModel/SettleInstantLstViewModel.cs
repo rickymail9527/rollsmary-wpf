@@ -301,8 +301,8 @@ namespace RollsMary.Settlement.ViewModel {
             WidthCapitalPointCol = 100;
             WidthIOUCommCol = 100;
             WidthIOUPointCol = 100;
-            WidthCompIOUCommCol = 110;
-            WidthCompIOUPointCol = 110;
+            WidthCompIOUCommCol = 120;
+            WidthCompIOUPointCol = 120;
             WidthHavePointCol = 90;
             WidthMonthPointCol = 100;
             WidthPermanentMonSettleCol = 140;
