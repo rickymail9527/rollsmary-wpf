@@ -94,7 +94,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pControl = SearchControl.UcList5,
                         pVisibility = true,
                         pSeq = 1,
-                        pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDept,
+                        pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptAll,
                         pUcList_ItemListName = Lang.global_txtDept,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
@@ -105,8 +105,8 @@ namespace RollsMary.Marketing.ViewModel {
                         pControl = SearchControl.UcList3,
                         pVisibility = true,
                         pSeq = 2,
-                        //pUcList_ItemList = new List<Option>(),
-                        pUcList_ItemList = LoadTeamOptionList(22),
+                        pUcList_ItemList = new List<Option>(),
+                        //pUcList_ItemList = LoadTeamOptionList(2),
                         pUcList_ItemListName = Lang.txtTeam,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
@@ -477,7 +477,7 @@ namespace RollsMary.Marketing.ViewModel {
         #region "private function"
         private void InitControl() {
 
-            _spvm.UcList5VM.SelectedItem = Share.Global.OptionLst.DepartmentLst.OptionsForRealDept.Where(x => x.KeyID == 22).FirstOrDefault();
+
 
             if (_spvm.UcList4VM.ItemList != null) {
                 _spvm.UcList4VM.ItemList.Clear();
