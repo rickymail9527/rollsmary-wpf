@@ -1,0 +1,8 @@
+﻿==============================================================================================
+OP#15839, 停止Sync戶口進/離場記錄到 Dynamic CRM, David, 15/02/2018
+SP: 
+spa.SetCounterRollingCheckOut
+spa.SetRollTran_Offline
+spa.CounterRollOutSide
+spa.SetRollTran
+==============================================================================================
