@@ -26071,7 +26071,16 @@
   <data name="typeCOMMDTL_Report" xml:space="preserve">
     <value>澳門區各項攤分</value>
   </data>
-  <data name="typeSUPCOMPALLOTMENTCENTRAL_Core" xml:space="preserve">
+  <data name="typeSUPCOMPALLOTMENTCENTRALLST_Core" xml:space="preserve">
+    <value>中央部(支援各館分配表管理)</value>
+  </data>
+  <data name="typeSUPCOMPALLOTMENTCENTRALDTL_Core" xml:space="preserve">
+    <value>中央部(支援各館分配表記錄)</value>
+  </data>
+  <data name="txtSupCompTips" xml:space="preserve">
+    <value>支援場館(水錢)</value>
+  </data>
+  <data name="typeSUPCOMPALLOTMENTCENT_Report" xml:space="preserve">
     <value>中央部(支援各館分配表)</value>
   </data>
   <data name="txtBuyWynnPointComm" xml:space="preserve">

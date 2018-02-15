@@ -45864,6 +45864,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 支援場館(水錢).
+        /// </summary>
+        public static string txtSupCompTips {
+            get {
+                return ResourceManager.GetString("txtSupCompTips", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 豪華位.
         /// </summary>
         public static string txtSuper {
@@ -60919,9 +60928,27 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 中央部(支援各館分配表).
         /// </summary>
-        public static string typeSUPCOMPALLOTMENTCENTRAL_Core {
+        public static string typeSUPCOMPALLOTMENTCENT_Report {
             get {
-                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENTRAL_Core", resourceCulture);
+                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 中央部(支援各館分配表記錄).
+        /// </summary>
+        public static string typeSUPCOMPALLOTMENTCENTRALDTL_Core {
+            get {
+                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENTRALDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 中央部(支援各館分配表管理).
+        /// </summary>
+        public static string typeSUPCOMPALLOTMENTCENTRALLST_Core {
+            get {
+                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENTRALLST_Core", resourceCulture);
             }
         }
         

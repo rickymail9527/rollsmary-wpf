@@ -181,6 +181,12 @@
     <Compile Include="View\ProfitAndLossView.xaml.cs">
       <DependentUpon>ProfitAndLossView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\SupCompAllotmentCentralDtlView.xaml.cs">
+      <DependentUpon>SupCompAllotmentCentralDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SupCompAllotmentCentralLstView.xaml.cs">
+      <DependentUpon>SupCompAllotmentCentralLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcChartOfAccView.xaml.cs">
       <DependentUpon>UcChartOfAccView.xaml</DependentUpon>
     </Compile>
@@ -272,6 +278,14 @@
     <Page Include="View\ProfitAndLossView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SupCompAllotmentCentralDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SupCompAllotmentCentralLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\UcChartOfAccView.xaml">
       <SubType>Designer</SubType>

@@ -1065,6 +1065,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptIncomeReport(__valCollect);
                     break;
 
+
+                //中央部(支援各館分配表)
+                case "SUPCOMPALLOTMENTCENT":
+                    _rpt = new ExRptCommDtl(__valCollect);
+                    break;
                 #endregion Accounting Report
 
                 #region GrpReport_Operate
