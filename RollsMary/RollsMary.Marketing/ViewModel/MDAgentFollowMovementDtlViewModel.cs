@@ -131,8 +131,8 @@ namespace RollsMary.Marketing.ViewModel {
                     //_spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
                     //_spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
 
-                    //_spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
-                    //_spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
+                    _spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
+                    _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
 
 
                     _spvm.UcList3VM.PropertyChanged -= UcList3VM_PropertyChanged;
