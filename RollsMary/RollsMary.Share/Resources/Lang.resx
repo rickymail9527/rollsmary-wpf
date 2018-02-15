@@ -25699,4 +25699,8 @@
   <data name="txtInTeam" xml:space="preserve">
     <value>所在組別</value>
   </data>
+  <data name="txtExportSample" xml:space="preserve">
+    <value>匯出樣板</value>
+  </data>
+  
 </root>

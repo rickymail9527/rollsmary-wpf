@@ -711,6 +711,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />

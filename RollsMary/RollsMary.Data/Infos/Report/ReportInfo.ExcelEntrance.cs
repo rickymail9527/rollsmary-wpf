@@ -1190,6 +1190,12 @@ namespace RollsMary.Data.Infos {
                     break;
 
 
+                case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
+                    _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
+
+                    break;
+
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

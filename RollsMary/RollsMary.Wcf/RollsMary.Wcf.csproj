@@ -333,6 +333,7 @@
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
     <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

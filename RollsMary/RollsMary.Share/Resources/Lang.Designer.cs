@@ -25553,6 +25553,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯出樣板.
+        /// </summary>
+        public static string txtExportSample {
+            get {
+                return ResourceManager.GetString("txtExportSample", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 尚欠費用.
         /// </summary>
         public static string txtExpOutstanding {

@@ -6,6 +6,7 @@ using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -53,45 +54,59 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    //戶口
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.AgentCode,
-                        pSeq = 1,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel
-                    });
-                    //記錄
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList1,
-                        pSeq = 2,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.MDAgentFollowRecordTypeOptLst.Options,
-                        pUcList_ItemListName = Lang.txtMDRecord
-                    });
+                    ////戶口
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    //    pControl = SearchControl.AgentCode,
+                    //    pSeq = 1,
+                    //    pVisibility = true,
+                    //    pParentPanel = ParentPanel.NormalPanel
+                    //});
+                    ////記錄
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel {
+                    //    pControl = SearchControl.UcList1,
+                    //    pSeq = 2,
+                    //    pVisibility = true,
+                    //    pParentPanel = ParentPanel.NormalPanel,
+                    //    pUcList_ItemList = Share.Global.OptionLst.MDAgentFollowRecordTypeOptLst.Options,
+                    //    pUcList_ItemListName = Lang.txtMDRecord
+                    //});
+
                     //修改類型
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList2,
-                        pSeq = 3,
+                        pSeq = 4,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = Share.Global.OptionLst.MDAgentFollowEditTypeOptLst.Options,
                         pUcList_ItemListName = Lang.global_btnEdit + Lang.txtType
                     });
-                    //未有跟進
+                    ////未有跟進
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    //    pControl = SearchControl.CheckBox1,
+                    //    pSeq = 4,
+                    //    pVisibility = true,
+                    //    pParentPanel = ParentPanel.NormalPanel,
+                    //    pCheckBox_Text = Lang.txtMDNoFollow
+                    //});
+
+                    //部門
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.CheckBox1,
-                        pSeq = 4,
+                        pControl = SearchControl.UcList5,
                         pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pCheckBox_Text = Lang.txtMDNoFollow
+                        pSeq = 1,
+                        pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDept,
+                        pUcList_ItemListName = Lang.global_txtDept,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        pParentPanel = ParentPanel.NormalPanel
                     });
+
                     //組別
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList3,
                         pVisibility = true,
-                        pSeq = 5,
-                        pUcList_ItemList = LoadTeamOptionList(),
+                        pSeq = 2,
+                        //pUcList_ItemList = new List<Option>(),
+                        pUcList_ItemList = LoadTeamOptionList(22),
                         pUcList_ItemListName = Lang.txtTeam,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
@@ -100,7 +115,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList4,
                         pVisibility = true,
-                        pSeq = 6,
+                        pSeq = 3,
                         pUcList_ItemList = new List<Option>(),
                         pUcList_ItemListName = Lang.global_txtTeamMember,
                         pUcList_ShowType = UcListShowType.ComboBox,
@@ -119,11 +134,15 @@ namespace RollsMary.Marketing.ViewModel {
                     //_spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
                     //_spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
 
-                    //_spvm.UcList4VM.PropertyChanged -= UcList4VM_PropertyChanged;
-                    //_spvm.UcList4VM.PropertyChanged += UcList4VM_PropertyChanged;
 
                     _spvm.UcList3VM.PropertyChanged -= UcList3VM_PropertyChanged;
                     _spvm.UcList3VM.PropertyChanged += UcList3VM_PropertyChanged;
+
+                    _spvm.UcList4VM.PropertyChanged -= UcList4VM_PropertyChanged;
+                    _spvm.UcList4VM.PropertyChanged += UcList4VM_PropertyChanged;
+
+                    _spvm.UcList5VM.PropertyChanged -= UcList5VM_PropertyChanged;
+                    _spvm.UcList5VM.PropertyChanged += UcList5VM_PropertyChanged;
 
                     //_spvm.PropertyChanged -= _spvm_PropertyChanged;
                     //_spvm.PropertyChanged += _spvm_PropertyChanged;
@@ -198,6 +217,14 @@ namespace RollsMary.Marketing.ViewModel {
             get { return _IsSaveEnabled; }
             set { Set(() => IsSaveEnabled, ref _IsSaveEnabled, value); }
         }
+
+        private Visibility _VisFunctionKey;
+        public Visibility VisFunctionKey {
+            get { return _VisFunctionKey; }
+            set { Set(() => VisFunctionKey, ref _VisFunctionKey, value); }
+        }
+
+
 
         private List<GetMDAgentFollowMovementDtl_ImportResult> _MDAgentFollowMovementDtlAllList_Import = new List<GetMDAgentFollowMovementDtl_ImportResult>();
 
@@ -337,6 +364,19 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _ExportSampleCommand;
+
+        public ICommand ExportSampleCommand {
+            get {
+                if (_ExportSampleCommand == null) {
+                    _ExportSampleCommand = new RelayCommand(OnExcelReport);
+                }
+                return _ExportSampleCommand;
+            }
+        }
+
+
+
         #endregion "Command"
 
         #region "public function"
@@ -344,6 +384,7 @@ namespace RollsMary.Marketing.ViewModel {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL;
             TitleName = Lang.typeMDAGENTFOLLOWMOVEMENTDTL_Core;
+
             base.Set_ViewModel();
         }
 
@@ -362,9 +403,15 @@ namespace RollsMary.Marketing.ViewModel {
                     };
                     VisApproveStatus = Visibility.Collapsed;
                     VistxtComplete = Visibility.Collapsed;
+
                     IsStatusEnabled = true;
+
+
                 } else {
+                    this.Set_CommandEnable(CommandLst.SaveCommand, false);
+                    VisFunctionKey = Visibility.Collapsed;
                     LoadMDAgentFollowMovementData();
+
                 }
 
                 LoadTeamList();
@@ -383,7 +430,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Run_ResetCommand() {
             InitControl();
-            Run_Base_Command(CommandLst.SearchCommand);
+            //Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -429,11 +476,32 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region "private function"
         private void InitControl() {
+
+            _spvm.UcList5VM.SelectedItem = Share.Global.OptionLst.DepartmentLst.OptionsForRealDept.Where(x => x.KeyID == 22).FirstOrDefault();
+
             if (_spvm.UcList4VM.ItemList != null) {
                 _spvm.UcList4VM.ItemList.Clear();
             }
 
             _spvm.Reset();
+
+
+        }
+
+        private void UcList5VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedItem":
+                    if (sender != null && _spvm.UcList5VM != null && _spvm.UcList5VM.SelectedItem != null) {
+                        long _rowID = 0;
+                        long.TryParse(_spvm.UcList5VM.SelectedItem.Key, out _rowID);
+                        _spvm.UcList3VM.ItemList = LoadTeamOptionList(_rowID);
+                    }
+                    break;
+                default:
+                    break;
+            }
+
+
         }
 
         private void UcList3VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -443,6 +511,8 @@ namespace RollsMary.Marketing.ViewModel {
                         long _rowID = 0;
                         long.TryParse(_spvm.UcList3VM.SelectedItem.Key, out _rowID);
                         _spvm.UcList4VM.ItemList = LoadTeamMemberOptionList(_rowID);
+
+                        FilterPageList();
                     }
                     break;
                 default:
@@ -453,11 +523,13 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void UcList4VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            LoadData();
+            //   LoadData();
+            FilterPageList();
         }
 
         private void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            LoadData();
+            //LoadData();
+            FilterPageList();
         }
 
         private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -541,6 +613,30 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private void FilterPageList() {
+
+            long _UsrId = 0;
+            long _TeamId = 0;
+            char _type = ' ';
+            if (_spvm.UcList3VM.SelectedItem != null && _spvm.UcList3VM.SelectedItem.Key != "")
+                _TeamId = Convert.ToInt64(_spvm.UcList3VM.SelectedItem.Key);
+            if (_spvm.UcList4VM.SelectedItem != null && _spvm.UcList4VM.SelectedItem.Key != "")
+                _UsrId = Convert.ToInt64(_spvm.UcList4VM.SelectedItem.Key);
+            if (_spvm.UcList2VM.SelectedItem.Key != "")
+                _type = Convert.ToChar(_spvm.UcList2VM.SelectedItem.Key);
+
+            if (MDAgentFollowMovementDtlAllList != null || MDAgentFollowMovementDtlAllList.Count > 0) {
+                var _filterLst = this.MDAgentFollowMovementDtlAllList.Where(x => (x.wUsrRid_org == _UsrId || _UsrId == 0)
+                                                                                        && (x.wTeamRid_org == _TeamId || _TeamId == 0)
+                                                                                        && (x.wAction == _type || _type == ' ')
+                                                                                        );
+                MDAgentFollowMovementDtPageList = new DataList<GetMDAgentFollowMovementDtlResult>(_filterLst);
+
+                //ResetIndexOfPageList(true);
+                LoadPagerFilterAndSetPageNum(true);
+            }
+
+        }
 
         private async void LoadMDAgentFollowMovementDtlListData() {
             try {
@@ -583,18 +679,18 @@ namespace RollsMary.Marketing.ViewModel {
             try {
                 IsBusy = true;
                 if (MDAgentFollowMovementDtlAllList != null) {
-                    string _agentCodeInFiter = _spvm.UcAgentCodeVM.wAgentCodeIn;
-                    string _isRecordEdit = _spvm.UcList1VM.SelectedItem.Key; //記錄
+                    //string _agentCodeInFiter = _spvm.UcAgentCodeVM.wAgentCodeIn;
+                    //string _isRecordEdit = _spvm.UcList1VM.SelectedItem.Key; //記錄
                     char _editType = ' ';
                     if (_spvm.UcList2VM.SelectedItem != null) {
                         char.TryParse(_spvm.UcList2VM.SelectedItem.Key, out _editType);//修改類型
                     }
 
-                    string _isFollowed = _spvm.wCheckBox1; //未有跟進
-                    long _groupRid = 0;
-                    if (_spvm.UcList3VM.SelectedItem != null) {
-                        long.TryParse(_spvm.UcList3VM.SelectedItem.Key, out _groupRid);//組別
-                    }
+                    //string _isFollowed = _spvm.wCheckBox1; //未有跟進
+                    //long _groupRid = 0;
+                    //if (_spvm.UcList3VM.SelectedItem != null) {
+                    //    long.TryParse(_spvm.UcList3VM.SelectedItem.Key, out _groupRid);//組別
+                    //}
 
                     long _staffRid = 0;
                     if (_spvm.UcList4VM.SelectedItem != null) {
@@ -604,30 +700,30 @@ namespace RollsMary.Marketing.ViewModel {
 
                     List<GetMDAgentFollowMovementDtlResult> _filterList = new List<GetMDAgentFollowMovementDtlResult>(MDAgentFollowMovementDtlAllList);
 
-                    if (!string.IsNullOrEmpty(_agentCodeInFiter)) {
-                        _filterList = _filterList.Where(r => r.wAgentCodeIn == _agentCodeInFiter).ToList();
-                    }
+                    //if (!string.IsNullOrEmpty(_agentCodeInFiter)) {
+                    //  _filterList = _filterList.Where(r => r.wAgentCodeIn == _agentCodeInFiter).ToList();
+                    //}
                     if (_editType.ToString() != "\0") {
                         _filterList = _filterList.Where(r => r.wAction == _editType).ToList();
                     }
-                    if (_isFollowed == "Y") { //未有跟進
-                        _filterList = _filterList.Where(r => string.IsNullOrEmpty(r.wTeamRid.ToString()) && string.IsNullOrEmpty(r.wTeamRid_org.ToString())).ToList();
-                    }
-                    if (_groupRid > 0) {
-                        _filterList = _filterList.Where(r => r.wTeamRid == _groupRid || r.wTeamRid_org == _groupRid).ToList();
-                    }
+                    //if (_isFollowed == "Y") { //未有跟進
+                    //    _filterList = _filterList.Where(r => string.IsNullOrEmpty(r.wTeamRid.ToString()) && string.IsNullOrEmpty(r.wTeamRid_org.ToString())).ToList();
+                    //}
+                    //if (_groupRid > 0) {
+                    //    _filterList = _filterList.Where(r => r.wTeamRid == _groupRid || r.wTeamRid_org == _groupRid).ToList();
+                    //}
                     if (_staffRid > 0) {
                         _filterList = _filterList.Where(r => r.wUsrRid == _staffRid || r.wUsrRid_org == _staffRid).ToList();
                     }
 
-                    //記錄-ALL
-                    if (!string.IsNullOrEmpty(_isRecordEdit)) {
-                        if (_isRecordEdit == "Y") {
-                            _filterList = _filterList.Where(r => !string.IsNullOrEmpty(r.wAction.ToString())).ToList();
-                        } else if (_isRecordEdit == "N") {
-                            _filterList = _filterList.Where(r => string.IsNullOrEmpty(r.wAction.ToString())).ToList();
-                        }
-                    }
+                    ////記錄-ALL
+                    //if (!string.IsNullOrEmpty(_isRecordEdit)) {
+                    //    if (_isRecordEdit == "Y") {
+                    //        _filterList = _filterList.Where(r => !string.IsNullOrEmpty(r.wAction.ToString())).ToList();
+                    //    } else if (_isRecordEdit == "N") {
+                    //        _filterList = _filterList.Where(r => string.IsNullOrEmpty(r.wAction.ToString())).ToList();
+                    //    }
+                    //}
 
                     MDAgentFollowMovementDtPageList = new DataList<GetMDAgentFollowMovementDtlResult>(_filterList);
                     ResetIndexOfPageList(true);
@@ -798,10 +894,10 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
-        private List<Option> LoadTeamOptionList() {
+        private List<Option> LoadTeamOptionList(long pDeptId) {
             List<Option> _opLst = new List<Option>();
             try {
-                GetTeamList_MarketingRt _rt = new GetTeamList_MarketingRt() { pLineGrp = LoginInfo.wLineGrp, pStatus = "A" };
+                GetTeamList_MarketingRt _rt = new GetTeamList_MarketingRt() { pLineGrp = LoginInfo.wLineGrp, pStatus = "A", pDeptRID = pDeptId };
                 GetTeamList_MarketingRp _rp = _repository.GetTeamList_Marketing(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
@@ -965,6 +1061,9 @@ namespace RollsMary.Marketing.ViewModel {
 
                         }
                         if (e.PropertyName == "wUsrRid") {
+
+                            MDAgentFollowMovementDtlAllList.Where(x => x.wIndex == _model.wIndex).FirstOrDefault().wUsrRid = MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().wUsrRid ?? 0;
+
                             if (MDAgentFollowMovementDtPageList.Where(r => (r.wAgentCodeIn == _model.wAgentCodeIn && !string.IsNullOrEmpty(_model.wAgentCodeIn)) && (r.wTeamRid == _model.wTeamRid && _model.wTeamRid > 0) && (r.wUsrRid == _model.wUsrRid && _model.wUsrRid > 0)).Count() > 1) {
                                 ShowMessage(DialogType.Information, Lang.global_msgInfoSameStaffWithAgentAndTeam);
                             }
@@ -1026,7 +1125,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (MDAgentFollowMovementData.wStatus == 'C' || MDAgentFollowMovementData.wStatus == 'T') {
                 IsPageLstEnabled = false;
             } else {
-                IsPageLstEnabled = false;
+                IsPageLstEnabled = true;
             }
 
             if (MDAgentFollowMovementData.wStatus == 'P') {
@@ -1088,6 +1187,7 @@ namespace RollsMary.Marketing.ViewModel {
                         //}
 
                         AgentFollowImportModel data = new AgentFollowImportModel();
+                        data.wAgentCodeIn = (string)myReader["業績歸屬戶口編號"].ToString();
                         data.wAgentCode = (string)myReader["業績歸屬戶口號碼"].ToString();
                         data.wAgentName = (string)myReader["業績歸屬中文名稱"].ToString();
                         data.wTeamName_Org = (string)myReader["原跟進組別"].ToString();
@@ -1251,6 +1351,42 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
+
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+
+            strExtend = string.Format("pReport={0}"
+                                                , "ExMDAGENTFOLLOWMOVEMENTDTL_Template"
+                                                );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
 
 
     }
