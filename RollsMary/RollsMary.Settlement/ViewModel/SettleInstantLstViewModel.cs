@@ -17,7 +17,7 @@ namespace RollsMary.Settlement.ViewModel {
     public class SettleInstantLstViewModel : ViewModelBase {
         public override void Cleanup() {
             if (_spvm != null) {
-                _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+                _spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
                 _spvm.Cleanup();
             }
             base.Cleanup();
@@ -25,7 +25,7 @@ namespace RollsMary.Settlement.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SettleInstantLstViewModel>(TypeKey);
         }
 
-        #region private properties
+        #region Private Properties
         private ISettlementRepository _repository;
         #endregion
 
@@ -57,7 +57,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
         #endregion
 
-        #region public function
+        #region Public Function
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.SETTLEINSTANTMANAGEMENT;
@@ -74,20 +74,37 @@ namespace RollsMary.Settlement.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
 
             _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+            _spvm.UcCompanyVM2.PropertyChanged += UcCompanyVM2_PropertyChanged;
             base.Preload();
+        }
+
+        private void UcCompanyVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            ResetIsDownLevelListVM();
         }
 
         private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (SearchPanelVM.UcList1VM.SelectedValue == "D") {
                 SearchPanelVM.SearchPanelModel.Where(x => x.pControl == SearchControl.AgentCode).FirstOrDefault().pVisibility = false;
                 SearchPanelVM.UcAgentCodeVM.Reset();
-            } else
+            } else {
                 SearchPanelVM.SearchPanelModel.Where(x => x.pControl == SearchControl.AgentCode).FirstOrDefault().pVisibility = true;
+            }
+            ResetIsDownLevelListVM();
             _spvm.RefreshLayout();
         }
 
+        private void ResetIsDownLevelListVM() {
+            if (SearchPanelVM.UcCompanyVM2.SelectedCompany.wCompNo == 0 && SearchPanelVM.UcList1VM.SelectedValue == "I") {
+                SearchPanelVM.UcList2VM.wIsEnabled = false;
+                SearchPanelVM.UcList2VM.SelectedValue = "N";
+            } else {
+                SearchPanelVM.UcList2VM.wIsEnabled = true;
+                SearchPanelVM.UcList2VM.SelectedValue = "Y";
+            }
+        }
+
         public override bool Before_SearchCommand() {
-            return base.Before_SearchCommand();
+            return base.Before_SearchCommand() && ValidateSearchRule();
         }
 
         public override void Run_SearchCommand() {
@@ -107,7 +124,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         #endregion
 
-        #region Data binding
+        #region Data Binding
         private bool __isBusy;
         public bool IsBusy { get { return __isBusy; } set { Set(() => IsBusy, ref __isBusy, value); } }
 
@@ -205,7 +222,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
         #endregion
 
-        #region private functions
+        #region Private Functions
 
         private async void LoadData() {
             try {
@@ -272,9 +289,9 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-
         private void SetInitSearchPanel() {
             _spvm.UcCompanyVM2.IsShowCurrCode = false;
+            _spvm.UcCompanyVM2.IsShowAllLocation = false;
         }
 
         private void SetGridColWidth() {
@@ -324,6 +341,18 @@ namespace RollsMary.Settlement.ViewModel {
 
         private void OnHavePointCommand(GetSettleInstantCommSetLstResult param) {
             SettleInstantCommSetLst.Where(x => x.wAgentCodeIn == param.wAgentCodeIn).Select(x => { x.wHavePoint = param.wHavePoint; return x; }).ToList();
+        }
+
+        private bool ValidateSearchRule() {
+            if (string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn) && _spvm.UcList2VM.SelectedValue == "Y" && _spvm.UcList1VM.SelectedValue == "I") {
+                ShowMessage(DialogType.Warning, Lang.msgErrMustInputAgentIfDownLvSelected);
+                return false;
+            } else if (_spvm.UcCompanyVM2.SelectedCompany.wCompNo == 0 && _spvm.UcList1VM.SelectedValue == "I") {
+                ShowMessage(DialogType.Warning, Lang.msgErrMustInputAgentIfGroupIndividualSelected);
+                return false;
+            } else {
+                return true;
+            }
         }
         #endregion
     }

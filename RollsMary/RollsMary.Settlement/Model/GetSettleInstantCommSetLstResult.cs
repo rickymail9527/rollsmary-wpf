@@ -9,5 +9,10 @@ namespace RollsMary.Settlement.SettlementService {
         }
 
         public bool wIsModify { get; set; }
+
+        //深克隆
+        public object Clone() {
+            return base.MemberwiseClone();
+        }
     }
 }

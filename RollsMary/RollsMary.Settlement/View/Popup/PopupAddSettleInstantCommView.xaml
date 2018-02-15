@@ -39,25 +39,10 @@
                 <uc:UcListView DataContext="{Binding UcSettleTypeListVM}"/>
             </StackPanel>
             <!--參考設定-->
-            <StackPanel Visibility="{Binding IsShowAgentUc, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
+            <StackPanel Visibility="{Binding IsRefSettingEnable, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                 <TextBlock Text="{x:Static lang:Lang.txtRefSetting}" Style="{StaticResource LabelStyle}"/>
-                <uc:UcAgentView DataContext="{Binding UcAgentCodeVM2}" />
+                <uc:UcAgentView DataContext="{Binding UcAgentCodeVM2}"/>
             </StackPanel>
-            <!--Currency-->
-            <!--<StackPanel Orientation="Horizontal">
-            <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}"/>
-            <ComboBox ItemsSource="{x:Static opt:CurrCodeLst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wCurrCode}"/>
-        </StackPanel>-->
-            <!--Chip-->
-            <!--<StackPanel Orientation="Horizontal">
-            <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}"/>
-            <ComboBox ItemsSource="{x:Static opt:ChipCodeTypeLst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wChipCode}"/>
-        </StackPanel>-->
-            <!--投注方法-->
-            <!--<StackPanel Orientation="Horizontal">
-                <TextBlock Text="{x:Static lang:Lang.global_txtBettingMethod}" Style="{StaticResource LabelStyle}"/>
-                <ComboBox ItemsSource="{x:Static opt:PlayTypeCodeLst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wPlayType}"/>
-            </StackPanel>-->
             <!--永久即出用結佣-->
             <StackPanel Visibility="{Binding IsShowAgentUc, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                 <TextBlock Text="{x:Static lang:Lang.txtPermanentMonSettle}" Style="{StaticResource LabelStyle}"/>

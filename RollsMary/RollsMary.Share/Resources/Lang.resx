@@ -26092,4 +26092,10 @@
   <data name="txtRefSetting" xml:space="preserve">
     <value>參考設定</value>
   </data>
+  <data name="msgErrMustInputAgentIfDownLvSelected" xml:space="preserve">
+    <value>連下線必需入地區、公司、戶口</value>
+  </data>
+  <data name="msgErrMustInputAgentIfGroupIndividualSelected" xml:space="preserve">
+    <value>選集團 + 個人，必需入戶口</value>
+  </data>  
 </root>
