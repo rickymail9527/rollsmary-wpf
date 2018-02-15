@@ -750,11 +750,27 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void OnRightBarClickCommand() {
-            ShowPLCRightBar = !ShowPLCRightBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowPLCRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowPLCRightBar = !ShowPLCRightBar;
+                }
+            } else {
+                ShowPLCRightBar = !ShowPLCRightBar;
+            }
         }
 
         private void OnTopBarClickCommand() {
-            ShowPLCTopBar = !ShowPLCTopBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowPLCTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowPLCTopBar = !ShowPLCTopBar;
+                }
+            } else {
+                ShowPLCTopBar = !ShowPLCTopBar;
+            }
         }
 
         private ObservableCollection<GetCustomerMemberClub_CompanyResult> __CustomerMemberClubLst;
@@ -1191,9 +1207,15 @@ namespace RollsMary.Place.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //vwCustWinLossTranDisplay _data = ((vwCustWinLossTranDisplay)DataContext);
+                    if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                        ShowPLCTopBar = false;
+                        ShowPLCRightBar = false;
+                        Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
 
-                    //Load Agent Html Info
-                    ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+                    } else {
+                        //Load Agent Html Info
+                        ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+                    }
 
                     // load BPlayTranDtl
                     if (!string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay)) {
@@ -1440,6 +1462,15 @@ namespace RollsMary.Place.ViewModel {
                 if (!string.IsNullOrEmpty(pParam.bMsg)) {
                     UpdateCustWinLossRemark_CopyAll(pParam.bMsg);
                 }
+            }
+
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowPLCRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowPLCTopBar = true;
+                }
+                ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
             }
         }
 
