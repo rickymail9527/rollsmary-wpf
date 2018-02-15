@@ -11,7 +11,6 @@ using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.ViewModel.UserControls {
     public class UcMDChartDatingViewModel : ViewModelBase {
@@ -90,26 +89,26 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             };
         }
 
-        public async Task LoadData() {
-            await LoadDating();
-        }
+        //public async Task LoadData() {
+        //  await LoadDating();
+        //}
 
-        private async Task LoadDating() {
-            if (__request == null)
-                return;
+        public void LoadDating(List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> pList) {
+            //if (__request == null)
+            //  return;
 
             try {
-                IsBusy = true;
-                GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(__request);
+                //  IsBusy = true;
+                //GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(__request);
                 DatingDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult>();
-                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
-                    DatingDataLst = _u.wLst.ToList();
+                if (pList.Count() > 0) {
+                    DatingDataLst = pList;
 
                     UcChartXYBarDatingTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(DatingDataLst, MDChartGroupType.Dating, wColorCnt: UcChartXYBarDatingTypeOverviewVM.ColorOptList.Count());
                     LoadPieChar(DatingDataLst);
 
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                    // ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
 
 
                     List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(new List<GetMD_AgentDataAnalysisV2Result>(), MDChartGroupType.Dating, MDChartGroupPercentBy.GroupAgentCnt, true);
@@ -249,7 +248,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
-            int a = 0;
+            //int a = 0;
             //if (this.DatingDataLst != null && DatingDataLst.Count > 0 && int.TryParse(_message.wGroupTypeCode, out a))
             //    LoadPieCharList(DatingDataLst.Where(x => x.wYearMth == _message.wGroupTypeCode).FirstOrDefault());
         }

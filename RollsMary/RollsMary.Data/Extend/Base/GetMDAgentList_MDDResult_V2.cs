@@ -52,15 +52,15 @@ namespace RollsMary.Data.DataContext.BaseContext {
             }
         }
 
-        private bool _wIsLoadedToolTips = false;
+        private string _wReasonStr_Org;
         [DataMember]
-        public bool wIsLoadedToolTips {
+        public string wReasonStr_Org {
             get {
 
-                return _wIsLoadedToolTips;
+                return _wReasonStr_Org;
             }
             set {
-                _wIsLoadedToolTips = value;
+                _wReasonStr_Org = value;
             }
         }
 

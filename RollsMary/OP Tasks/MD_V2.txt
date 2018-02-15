@@ -1,19 +1,8 @@
-﻿OP#16386, 員工組別管理, David, 09/02/2018
+﻿==============================================================================================
+OP#16382, KPI管理報表加入 "己回M轉碼數", David, 14/02/2018
 SP: 
-spq.GetTeamLst_ByUsr
-spq.GetTeamMemberLst_ByUsr
-spa.SetTeamMember_ByUsr
-==============================================================================================
-OP#16540, Management View 跟 Team View 數據不一致, David, 12/02/2018
-SP: 
-spq.GetMD_AgentDataAnalysis_V2_Top_Contact
-spq.GetMD_AgentDataAnalysis_V2_Top_KPI_V2
-spq.GetMD_AgentDataAnalysis_V2_Top_PlaceIn
-spq.GetMDTeamList_MDD_V2
-spq.GetMDTeamMemberList_MDD_V2
-spq.GetRptMDKPI
-spa.SetTeamTargetSet
-Table
+spq.GetRptMDKPI_Manage
+spq.GetRptMDKPI_ByTeam
 ==============================================================================================
 OP#16316, 部門組別管理 - 工作總分不能計算, David, 12/02/2018
 SP: 
@@ -27,9 +16,23 @@ dbo.eTeamTarget
 View:
 arch.vwTeamTarget
 ==============================================================================================
-
-
-
+OP#16540, Management View 跟 Team View 數據不一致, David, 12/02/2018
+SP: 
+spq.GetMD_AgentDataAnalysis_V2_Top_Contact
+spq.GetMD_AgentDataAnalysis_V2_Top_KPI_V2
+spq.GetMD_AgentDataAnalysis_V2_Top_PlaceIn
+spq.GetMDTeamList_MDD_V2
+spq.GetMDTeamMemberList_MDD_V2
+spq.GetRptMDKPI
+spa.SetTeamTargetSet
+Table
+==============================================================================================
+OP#16386, 員工組別管理, David, 09/02/2018
+SP: 
+spq.GetTeamLst_ByUsr
+spq.GetTeamMemberLst_ByUsr
+spa.SetTeamMember_ByUsr
+==============================================================================================
 
 
 
