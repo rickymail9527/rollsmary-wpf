@@ -5,6 +5,7 @@ using RollsMary.Accounting.View;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -32,7 +33,7 @@ namespace RollsMary.Accounting.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SupCompAllotmentCentralLstViewModel>(TypeKey);
         }
 
-        #region properties
+        #region private properties
 
         private IAccountingRepository __repository = new AccountingRepository();
         private string __curGrp = "CENTRE_SUPPORT";
@@ -140,6 +141,11 @@ namespace RollsMary.Accounting.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             //LoadData();
             Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        public override void Run_ExportCommand() {
+            OnExportData();
+            base.Run_ExportCommand();
         }
 
         #endregion public function
@@ -359,6 +365,72 @@ namespace RollsMary.Accounting.ViewModel {
                 }
             }
         }
+
+        private void OnExportData() {
+            //pLocationGrp = _spvm.UcList1VM.SelectedValue,
+            //        pGroup = __curGrp,
+            //        pYearMth = _spvm.UcDateVM.wYearMth,
+            //        pStatus = 'A',
+            //        pPageNum = _UcPagerVM.PageNum,
+            //        pPageSize = _UcPagerVM.PageSize
+            string strExtend = string.Format("pReport=SUPCOMPALLOTMENTCENTRAL&pLocationGrp={0}&pGroup={1}&pYearMth={2}&pStatus={3}",
+            _spvm.UcList1VM.SelectedValue, __curGrp, _spvm.UcDateVM.wYearMth,"A");
+            // Call_ExcelExport("pReport=SUPCOMPALLOTMENTCENTRALLST&pLocationGrp=mac01&pYearMth=201801", base.FunctionCd);
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GetExcelExportRp _grp = new GetExcelExportRp();
+
+                string _taskKey = Variable.Get_IncrementTaskKey("Report");
+                bool _isNoData = false;
+                try {
+                    GenAccessTokenRp _rp = await __repository.GenAccessToken(pParam);
+                    if (_rp == null) return;
+                    if (_rp.msg == ConstantString.STR_OK) {
+                        this.IsBusy = true;
+                        SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
+
+                        _grp = await __repository.GetExcelExport(_rp.bToken);
+                        if (_grp.msg == "OK") {
+                            if (_grp.pData == null || _grp.pData.Length == 0) {
+                                _isNoData = true;
+                                throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
+                            }
+                            Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                        }
+                        else {
+                            _isNoData = true;
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                        }
+                    }
+                    else {
+                        //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                    }
+                }
+                catch (Share.Helper.CustomException _ce) {
+                    _isNoData = true;
+                    ShowMessage(_ce.dialogType, _ce.Message);
+                }
+                catch (Exception ex) {
+                    _isNoData = true;
+                    throw ex;
+                }
+                finally {
+                    this.IsBusy = false;
+                    bool _isShowMsg = (_isNoData) ? false : true;
+                    bool _isRemoveProgress = (_isNoData) ? true : false;
+                    SetTaskInProgress(false, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.EXPORT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
+
+                }
+            }
+            finally {
+                IsBusy = false;
+            }
+        }
+
         #endregion
     }
 }

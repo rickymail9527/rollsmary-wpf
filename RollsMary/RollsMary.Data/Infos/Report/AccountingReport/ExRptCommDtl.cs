@@ -101,13 +101,14 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["N" + _startRow].Value = _bfRoomExp * percentage;
                         _ws.Cells["O" + _startRow].Value = _info.GetCompany(Int32.Parse(rowVal.wItemCd)).wCName;
                         _ws.Cells["P" + _startRow].Value = percentage;
+                        // Method GetThousand(Value) not value/1000 is value/10000
                         _ws.Cells["Q" + _startRow].Value = GetThousand(rowVal.wAmt.Value);
 
                         _ws.Cells["S" + _startRow].Value = bpCdAndBalValue * percentage;
                         _startRow++;
                         _startRow++;
                     }
-
+                    // Method GetThousand(Value) not value/1000 is value/10000
                     _ws.Cells["R" + _startRow].Value = GetThousand(rctValue);
                     _ws.Cells["S" + _startRow].Value = "此數用作計分配各館之總R數";
 

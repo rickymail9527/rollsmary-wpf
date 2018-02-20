@@ -1067,8 +1067,8 @@ namespace RollsMary.Data.Infos {
 
 
                 //中央部(支援各館分配表)
-                case "SUPCOMPALLOTMENTCENT":
-                    _rpt = new ExRptCommDtl(__valCollect);
+                case "SUPCOMPALLOTMENTCENTRAL":
+                    _rpt = new ExRptSupCompAllotmentCentral(__valCollect);
                     break;
                 #endregion Accounting Report
 
