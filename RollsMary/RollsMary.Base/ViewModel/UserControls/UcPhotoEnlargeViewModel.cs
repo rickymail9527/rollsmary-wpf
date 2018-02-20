@@ -73,7 +73,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
             IsManage = (ParamIn.bActionType == ActionType.EDIT) ? true : false;
             //LoadPhoto();
-            DisplayOrgSize(ImageLst.FirstOrDefault().wGuid, ImageLst.FirstOrDefault().RowID);
+            DisplayOrgSize(wPhotoGuid, RowID);
 
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
                 Set_CommandEnable(command, true, false);
