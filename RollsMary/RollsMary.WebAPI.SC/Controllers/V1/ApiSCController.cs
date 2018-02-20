@@ -1389,7 +1389,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy                            
+                            wUpdBy = hdr.wUpdBy
                         });
 
                         List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);
@@ -1674,6 +1674,58 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         //    }
         //    return _rtn;
         //}
+
+        /// <summary>
+        /// 1.5 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetResetAgentLockRtn SetResetAgentLock(string pData) {
+            {
+
+                bool _isValid = true;
+
+                SC_SetResetAgentLockRt _rt = JsonConvert.DeserializeObject<SC_SetResetAgentLockRt>(pData);
+
+                SC_SetResetAgentLockRtn _rtn = new SC_SetResetAgentLockRtn();
+                try {
+                    //checking parameters
+                    if (_rt != null) {
+                        if (string.IsNullOrEmpty(_rt.agent_codein)) {
+                            _rtn.wMsgNo = 301;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: agent_codein";
+                            _isValid = false;
+                        }
+                    }
+                    if (_isValid) {
+
+                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(_rt.agent_codein, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+
+                            _rtn.wMsgNo = 0;
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg = "Success";
+
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
 
 
         private string Convert_10K(decimal? pvalue) {

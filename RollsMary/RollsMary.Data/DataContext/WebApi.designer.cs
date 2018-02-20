@@ -3935,6 +3935,15 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SUN_SetBindingSunAppTelResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SC_SetResetAgentLock")]
+		public ISingleResult<SC_SetResetAgentLockResult> SC_SetResetAgentLock([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SC_SetResetAgentLockResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -149162,6 +149171,32 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._Column1 != value))
 				{
 					this._Column1 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_SetResetAgentLockResult
+	{
+		
+		private long _wRequestID;
+		
+		public SC_SetResetAgentLockResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestID", DbType="BigInt NOT NULL")]
+		public long wRequestID
+		{
+			get
+			{
+				return this._wRequestID;
+			}
+			set
+			{
+				if ((this._wRequestID != value))
+				{
+					this._wRequestID = value;
 				}
 			}
 		}

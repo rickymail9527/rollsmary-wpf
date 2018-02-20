@@ -2560,6 +2560,7 @@
     <Compile Include="RequestModels\WebApi\SC_GetUserListRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_SetComplaintAndFollowRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetLookUpByTypeListRt.cs" />
+    <Compile Include="RequestModels\WebApi\SC_SetResetAgentLockRt.cs" />
     <Compile Include="RequestModels\WebApi\SetAgentCardApplicationRt.cs" />
     <Compile Include="RequestModels\WebApi\SetAgentCard_BNURt.cs" />
     <Compile Include="RequestModels\WebApi\OP_SetDocumentRt.cs" />
