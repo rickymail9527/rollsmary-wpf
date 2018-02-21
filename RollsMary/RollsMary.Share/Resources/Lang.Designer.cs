@@ -20457,6 +20457,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已變更為優惠天期.
+        /// </summary>
+        public static string txtChangedPromoDay {
+            get {
+                return ResourceManager.GetString("txtChangedPromoDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 平級.
         /// </summary>
         public static string txtChangeLevel {
@@ -25954,6 +25963,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExportPDFVersion {
             get {
                 return ResourceManager.GetString("txtExportPDFVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯出樣板.
+        /// </summary>
+        public static string txtExportSample {
+            get {
+                return ResourceManager.GetString("txtExportSample", resourceCulture);
             }
         }
         
