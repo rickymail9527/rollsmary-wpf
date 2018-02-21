@@ -142,6 +142,14 @@
             <Style x:Key="BorderStyle_Header_Summary" TargetType="Border" BasedOn="{StaticResource BorderStyle_Header}">
                 <Setter Property="Cursor" Value="Hand" />
             </Style>
+
+            <Style
+                x:Key="ListBoxItemStyle_Currency"
+                BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                TargetType="ListBoxItem">
+                <Setter Property="Width" Value="80" />
+            </Style>
+
         </ResourceDictionary>
     </base:BaseCore.Resources>
 
@@ -969,7 +977,8 @@
                     </StackPanel>
 
 
-
+                  
+                    
                     <StackPanel Visibility="{Binding IsShowReturnRecords, Converter={StaticResource BoolToVisibilityConverter}}" >
 
                         <DockPanel MaxHeight="{Binding ReturnPanelHeight}" Height="{Binding ReturnPanelHeight}" DockPanel.Dock="Top">
@@ -1026,9 +1035,21 @@
                                         <TextBlock Text="{x:Static lang:Lang.GrpMarker}" Style="{StaticResource TextStyle_Data}"/>
                                     </TabItem.Header>
                                     <AdornerDecorator>
+
                                         <StackPanel Orientation="Vertical" b:AdornerBehaviour.ShowAdorner="{Binding IsCreditStatusBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}">
                                             <StackPanel Orientation="Horizontal">
-                                                <dxg:GridControl ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V2}" MaxHeight="{Binding PanelHeight}" Height="{Binding PanelHeight}" Style="{StaticResource Dev_GridControlStyle}" b:IgnoreMouseWheelBehaviorGridCtr.IgnoreMouseWheel="True" Visibility="Visible" SnapsToDevicePixels="True"  ContextMenu="{StaticResource Template_GridControlContextMenu}" >
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.displayCurrency}"/>
+                                                <b:ListBoxEx
+                                    DisplayMemberPath="Title"
+                                    ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
+                                    ItemsSource="{x:Static opt:CurrCodeLst.OptionsCurrencyConvert}"
+                                    SelectedValue="{Binding SelectedCurrency}"
+                                    SelectedValuePath="Key"
+                                    Style="{StaticResource ListBoxStyle}"
+                                    />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <dxg:GridControl ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V3}" MaxHeight="{Binding PanelHeight}" Height="{Binding PanelHeight}" Style="{StaticResource Dev_GridControlStyle}" b:IgnoreMouseWheelBehaviorGridCtr.IgnoreMouseWheel="True" Visibility="Visible" SnapsToDevicePixels="True"  ContextMenu="{StaticResource Template_GridControlContextMenu}" >
                                                     <dxg:GridControl.Columns>
                                                         <dxg:GridColumn Width="200" Header="{x:Static lang:Lang.global_txtAgent}" FieldName="wAgentCode_Display" Binding="{Binding RowData.Row.wAgentCode_Display}" >
                                                             <dxg:GridColumn.CellTemplate>
@@ -2580,3 +2601,5 @@
     </DockPanel>
 </base:BaseCore>
 
+
+    

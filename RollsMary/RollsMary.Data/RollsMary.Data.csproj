@@ -351,7 +351,9 @@
     <Compile Include="Extend\Agent\GetRoveDtlListResult.cs" />
     <Compile Include="Extend\Agent\GetStaffFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetUsrSMSTel_ByAgentCodeInResult.cs" />
+    <Compile Include="Extend\Base\GetAgentSummaryCredit_Dtl_V3Result.cs" />
     <Compile Include="Extend\Base\GetAgentSummaryCredit_Dtl_V2Result.cs" />
+    <Compile Include="Extend\Base\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Base\GetAgentSummaryCredit_UpLvl_V2Result.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\Base\GetIVRAuthPersonResult.cs" />
@@ -1569,6 +1571,7 @@
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3Rt.cs" />
     <Compile Include="RequestModels\Base\GetAgentSummaryPhotoRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />

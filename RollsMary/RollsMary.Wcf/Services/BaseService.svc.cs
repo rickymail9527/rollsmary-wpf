@@ -1345,6 +1345,28 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentSummaryCredit_UpLvl_V3Rp GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
+        {
+            GetAgentSummaryCredit_UpLvl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_V3Rp();
+            string _msg = string.Empty;
+
+            try
+            {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentSummaryCredit_UpLvl_V3(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            }
+            catch (Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+
         public GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_UpLvl_Dtl_V2Rp _rp = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rp();
             string _msg = string.Empty;
@@ -1362,6 +1384,28 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
+        {
+            GetAgentSummaryCredit_UpLvl_Dtl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_Dtl_V3Rp();
+            string _msg = string.Empty;
+
+            try
+            {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            }
+            catch (Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+
         public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_Dtl_V2Rp _rp = new GetAgentSummaryCredit_Dtl_V2Rp();
             string _msg = string.Empty;
@@ -1378,6 +1422,30 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
+        {
+            GetAgentSummaryCredit_Dtl_V3Rp _rp = new GetAgentSummaryCredit_Dtl_V3Rp();
+            string _msg = string.Empty;
+
+            try
+            {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentSummaryCredit_Dtl_V3(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            }
+            catch (Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+
+
 
         public GetAgentSummaryCredit_FreezeDtlRp GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt pRt) {
             GetAgentSummaryCredit_FreezeDtlRp _rp = new GetAgentSummaryCredit_FreezeDtlRp();
