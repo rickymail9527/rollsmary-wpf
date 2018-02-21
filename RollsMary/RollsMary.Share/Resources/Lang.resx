@@ -26116,4 +26116,8 @@
   <data name="txtChangingHeliOrder" xml:space="preserve">
     <value>改票中，請先保存。</value>
   </data>
+  <data name="txtExportSample" xml:space="preserve">
+    <value>匯出樣板</value>
+  </data>
+  
 </root>
