@@ -550,6 +550,7 @@ namespace RollsMary.Marker.ViewModel {
         private void _UcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (IsEnabled) {
                 switch (e.PropertyName) {
+                    case "wSourceCurrCode":
                     case "wCurrCode":
                         Cal_wHoldStoreRate();
 
@@ -2366,11 +2367,18 @@ namespace RollsMary.Marker.ViewModel {
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Count() > 0) {
                     if (wRateType == 'D') {
                         wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate ?? 1;
+
+                        wHoldStoreRate = 1 / wHoldStoreRate;
                     } else {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate_Mth ?? 1;
+                        if (UcAmountVM_Hold.wCurrCode == UcAmountVM.wSourceCurrCode) {
+                            wHoldStoreRate = UcAmountVM.wSourceFxRate;
+                        } else {
+                            wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wSourceCurrCode).FirstOrDefault().wFxRate ?? 1;
+
+                            wHoldStoreRate = 1 / wHoldStoreRate;
+                        }
                     }
 
-                    wHoldStoreRate = 1 / wHoldStoreRate;
                 } else {
                     wHoldStoreRate = 1;
                 }

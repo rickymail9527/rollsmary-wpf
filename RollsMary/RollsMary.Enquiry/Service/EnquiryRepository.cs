@@ -201,6 +201,20 @@ namespace RollsMary.Enquiry.Service {
 
                                 }
                             }
+
+                            if (_row.wStatusCode == "1200") {
+
+
+                                Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                                _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+                                string[] _a = new string[] { "QZmfEwJiszs+AVy6a4kBRQ=="};
+                                foreach (var item in _a) {
+                                    _row.wDTMFInput = _row.wDTMFInput + " | " + _symCrpt.Decrypt(item);
+                                }
+                                
+
+                            }
                         }
 
                     }
