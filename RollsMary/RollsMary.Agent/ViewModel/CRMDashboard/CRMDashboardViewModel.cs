@@ -898,7 +898,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                             __CRMDashboardAgentCreditViewModel = new CRMDashboardAgentCreditViewModel(__repository) { TypeKey = TypeKey };
                         }
                         CRMDashboardAgentCreditViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-                        CRMDashboardAgentCreditViewModel.Load_AgentSummary_CreditInfo_V2(AgentSummaryData.wAgentCodeIn, AgentSummaryData.wCreditExpiryDate, AgentSummaryData.wCommCondition);
+                        CRMDashboardAgentCreditViewModel.Load_AgentSummary_CreditInfo_V3(AgentSummaryData.wAgentCodeIn, AgentSummaryData.wCreditExpiryDate, AgentSummaryData.wCommCondition);
                         //CRMDashboardAgentCreditViewModel.LoadAgentPaymentSolution(AgentSummaryData.wAgentCodeIn);
                         //CRMDashboardAgentCreditViewModel.Load_AgentSummary_ALLIOUTrace(AgentSummaryData.wAgentCodeIn);
                         //CRMDashboardAgentCreditViewModel.LoadAgentCreditControl(AgentSummaryData.wAgentCodeIn);

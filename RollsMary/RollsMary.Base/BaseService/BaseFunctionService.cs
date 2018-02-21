@@ -724,12 +724,27 @@ namespace RollsMary.Base.ViewModel {
             return await _repository.GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
         }
 
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
+        {
+            return await _repository.GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
+        }
+
         public GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
+        {
+            return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3(_pRt);
+        }
+
         public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt) {
             return _repository.GetAgentSummaryCredit_Dtl_V2(_pRt);
+        }
+
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
+        {
+            return _repository.GetAgentSummaryCredit_Dtl_V3(_pRt);
         }
 
         public GetAgentSummaryCredit_FreezeDtlRp GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt _pRt) {

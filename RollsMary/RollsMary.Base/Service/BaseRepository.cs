@@ -1150,6 +1150,25 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
+        {
+            GetAgentSummaryCredit_UpLvl_V3Rp _rtn = new GetAgentSummaryCredit_UpLvl_V3Rp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = await _client.GetAgentSummaryCredit_UpLvl_V3Async(pRt);
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
         public GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_UpLvl_Dtl_V2Rp _rtn = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rp();
             using (var _client = CreateClient()) {
@@ -1163,13 +1182,54 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
+        {
+            GetAgentSummaryCredit_UpLvl_Dtl_V3Rp _rtn = new GetAgentSummaryCredit_UpLvl_Dtl_V3Rp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt);
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt)
+        {
             GetAgentSummaryCredit_Dtl_V2Rp _rtn = new GetAgentSummaryCredit_Dtl_V2Rp();
-            using (var _client = CreateClient()) {
-                try {
+            using (var _client = CreateClient())
+            {
+                try
+                {
                     pRt.bUserLineGrp = LoginInfo.wLineGrp;
                     _rtn = _client.GetAgentSummaryCredit_Dtl_V2(pRt);
-                } catch (Exception) {
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
+        {
+            GetAgentSummaryCredit_Dtl_V3Rp _rtn = new GetAgentSummaryCredit_Dtl_V3Rp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetAgentSummaryCredit_Dtl_V3(pRt);
+                }
+                catch (Exception)
+                {
                     throw;
                 }
             }

@@ -333,8 +333,8 @@
     <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
-<Content Include="ExcelTemplate\RptAgentType.xlsx" />
-<Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentType.xlsx" />
+    <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
@@ -487,6 +487,9 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_Dtl_V3Rp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3Rp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_UpLvl_V3Rp.cs" />
     <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />

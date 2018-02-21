@@ -279,9 +279,9 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => SPIOUTranResult, ref __SPIOUTranResult, value); }
         }
 
-        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> __AgentSummaryCredit;
+        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> __AgentSummaryCredit;
 
-        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit {
+        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit {
             get { return __AgentSummaryCredit; }
             set {
                 Set(() => AgentSummaryCredit, ref __AgentSummaryCredit, value);
@@ -2164,7 +2164,7 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private async void LoadAgentCreditSummary(string pAgentCodeIn) {
-            Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp _rp = await GetAgentSummaryCredit_UpLvl_V2Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A' });
+            Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode="HKD" });
 
             if (_rp.msg == "OK") {
                 MarkerCreditTabItem = new ObservableCollection<TabItem>();
@@ -2176,13 +2176,13 @@ namespace RollsMary.Marker.ViewModel {
                     MarkerCreditTabSelectedItem = MarkerCreditTabItem.FirstOrDefault();
                 }
 
-                AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
+                AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
 
                 //======================================================================
 
                 //AgentCreditLstResult = new ObservableCollection<AgentCreditModel>();
                 //if (_rp.wRecordCount > 0) {
-                //    Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result _agentCredit = _rp.wLst.Where(q => q.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
+                //    Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result _agentCredit = _rp.wLst.Where(q => q.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
                 //    if (_agentCredit != null) {
                 //        decimal _totCredit = _agentCredit.wCredit_Sum;
                 //        decimal _totDebit = _agentCredit.wRealOutstanding_Sum;
@@ -2720,7 +2720,7 @@ namespace RollsMary.Marker.ViewModel {
                     bool _wIsDirectCreditAcc = false;
                     bool _Over = false;
 
-                    GetAgentSummaryCredit_UpLvl_V2Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
+                    GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
                     _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
                     wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
@@ -2880,7 +2880,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                     //如果批額..轉為借上線-----> 直接授信
                                     //搵直接授信/ 如果無就第三層
-                                    GetAgentSummaryCredit_UpLvl_V2Result _tmpAgentSummaryCredit = null;
+                                    GetAgentSummaryCredit_UpLvl_V3Result _tmpAgentSummaryCredit = null;
 
                                     if (AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).Count() > 0) {
                                         _tmpAgentSummaryCredit = AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).OrderByDescending(o => o.wAgentLevel).FirstOrDefault();
@@ -3211,7 +3211,7 @@ namespace RollsMary.Marker.ViewModel {
                     bool _wIsDirectCreditAcc = false;
                     bool _Over = false;
 
-                    GetAgentSummaryCredit_UpLvl_V2Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
+                    GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
                     _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
                     wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
@@ -3343,7 +3343,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                     //如果批額..轉為借上線-----> 直接授信
                                     //搵直接授信/ 如果無就第三層
-                                    GetAgentSummaryCredit_UpLvl_V2Result _tmpAgentSummaryCredit = null;
+                                    GetAgentSummaryCredit_UpLvl_V3Result _tmpAgentSummaryCredit = null;
 
                                     if (AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).Count() > 0) {
                                         _tmpAgentSummaryCredit = AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).OrderByDescending(o => o.wAgentLevel).FirstOrDefault();

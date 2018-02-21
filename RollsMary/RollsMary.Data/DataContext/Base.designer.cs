@@ -1045,6 +1045,27 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pConditionXML, pAgentListXML, pYearMth, pSort, pRole, pTeamRID, pSizeType, pPageNum, pPageSize);
 			return ((ISingleResult<GetMDAgentList_MDD_V2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummaryCredit_UpLvl_Dtl_V3")]
+		public ISingleResult<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> GetAgentSummaryCredit_UpLvl_Dtl_V3([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsUpAgent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIsUpAgent, pType, pMode, pCurrCode);
+			return ((ISingleResult<GetAgentSummaryCredit_UpLvl_Dtl_V3Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummaryCredit_UpLvl_V3")]
+		public ISingleResult<GetAgentSummaryCredit_UpLvl_V3Result> GetAgentSummaryCredit_UpLvl_V3([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsUpAgent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCreditType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIsUpAgent, pCreditType, pCurrCode);
+			return ((ISingleResult<GetAgentSummaryCredit_UpLvl_V3Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummaryCredit_Dtl_V3")]
+		public ISingleResult<GetAgentSummaryCredit_Dtl_V3Result> GetAgentSummaryCredit_Dtl_V3([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pDeduction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCreditType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAddToTop, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeduction, pCreditType, pAddToTop, pCurrCode);
+			return ((ISingleResult<GetAgentSummaryCredit_Dtl_V3Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -45868,6 +45889,5268 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wPhotoSizeType != value))
 				{
 					this._wPhotoSizeType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummaryCredit_UpLvl_Dtl_V3Result
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		private System.Nullable<int> _wAgentLevel;
+		
+		private string _wSite;
+		
+		private string _wCompCName;
+		
+		private string _wCageCName;
+		
+		private string _wRefNo;
+		
+		private System.Nullable<long> _wRefRID;
+		
+		private string _wMType;
+		
+		private string _wRollSource;
+		
+		private System.Nullable<System.DateTime> _wCurDateTime;
+		
+		private System.Nullable<System.DateTime> _wCheckOutDateTime;
+		
+		private string _wBorrower;
+		
+		private string _wRemark;
+		
+		private string _wSysRemark;
+		
+		private System.Nullable<int> _wCreditDay;
+		
+		private System.Nullable<int> _wDaysPassed;
+		
+		private System.Nullable<int> _wDaysLeft;
+		
+		private string _wUpdBy;
+		
+		private string _wIOUType;
+		
+		private System.Nullable<decimal> _wAmount;
+		
+		private System.Nullable<decimal> _wAmountOrg;
+		
+		private System.Nullable<decimal> _wOutstanding;
+		
+		private System.Nullable<decimal> _wOutstandingOrg;
+		
+		private System.Nullable<decimal> _wHoldIOUAmount;
+		
+		private System.Nullable<decimal> _wHoldIOUOutstanding;
+		
+		private System.Nullable<decimal> _wHoldIOUAmountDiff;
+		
+		private System.Nullable<decimal> _wHoldIOUOutstandingDiff;
+		
+		private string _wRealCustName;
+		
+		private string _wCurrCode;
+		
+		public GetAgentSummaryCredit_UpLvl_Dtl_V3Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(40)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(60)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(60)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
+		public System.Nullable<int> wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSite", DbType="NVarChar(15)")]
+		public string wSite
+		{
+			get
+			{
+				return this._wSite;
+			}
+			set
+			{
+				if ((this._wSite != value))
+				{
+					this._wSite = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(60)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(60)")]
+		public string wCageCName
+		{
+			get
+			{
+				return this._wCageCName;
+			}
+			set
+			{
+				if ((this._wCageCName != value))
+				{
+					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(15)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRID", DbType="BigInt")]
+		public System.Nullable<long> wRefRID
+		{
+			get
+			{
+				return this._wRefRID;
+			}
+			set
+			{
+				if ((this._wRefRID != value))
+				{
+					this._wRefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMType", DbType="VarChar(5)")]
+		public string wMType
+		{
+			get
+			{
+				return this._wMType;
+			}
+			set
+			{
+				if ((this._wMType != value))
+				{
+					this._wMType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSource", DbType="VarChar(15)")]
+		public string wRollSource
+		{
+			get
+			{
+				return this._wRollSource;
+			}
+			set
+			{
+				if ((this._wRollSource != value))
+				{
+					this._wRollSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckOutDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCheckOutDateTime
+		{
+			get
+			{
+				return this._wCheckOutDateTime;
+			}
+			set
+			{
+				if ((this._wCheckOutDateTime != value))
+				{
+					this._wCheckOutDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBorrower", DbType="NVarChar(60)")]
+		public string wBorrower
+		{
+			get
+			{
+				return this._wBorrower;
+			}
+			set
+			{
+				if ((this._wBorrower != value))
+				{
+					this._wBorrower = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(3000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysRemark", DbType="NVarChar(3000)")]
+		public string wSysRemark
+		{
+			get
+			{
+				return this._wSysRemark;
+			}
+			set
+			{
+				if ((this._wSysRemark != value))
+				{
+					this._wSysRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditDay", DbType="Int")]
+		public System.Nullable<int> wCreditDay
+		{
+			get
+			{
+				return this._wCreditDay;
+			}
+			set
+			{
+				if ((this._wCreditDay != value))
+				{
+					this._wCreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDaysPassed", DbType="Int")]
+		public System.Nullable<int> wDaysPassed
+		{
+			get
+			{
+				return this._wDaysPassed;
+			}
+			set
+			{
+				if ((this._wDaysPassed != value))
+				{
+					this._wDaysPassed = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDaysLeft", DbType="Int")]
+		public System.Nullable<int> wDaysLeft
+		{
+			get
+			{
+				return this._wDaysLeft;
+			}
+			set
+			{
+				if ((this._wDaysLeft != value))
+				{
+					this._wDaysLeft = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="NVarChar(60)")]
+		public string wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUType", DbType="VarChar(5)")]
+		public string wIOUType
+		{
+			get
+			{
+				return this._wIOUType;
+			}
+			set
+			{
+				if ((this._wIOUType != value))
+				{
+					this._wIOUType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmount
+		{
+			get
+			{
+				return this._wAmount;
+			}
+			set
+			{
+				if ((this._wAmount != value))
+				{
+					this._wAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountOrg", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountOrg
+		{
+			get
+			{
+				return this._wAmountOrg;
+			}
+			set
+			{
+				if ((this._wAmountOrg != value))
+				{
+					this._wAmountOrg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOutstanding
+		{
+			get
+			{
+				return this._wOutstanding;
+			}
+			set
+			{
+				if ((this._wOutstanding != value))
+				{
+					this._wOutstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstandingOrg", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOutstandingOrg
+		{
+			get
+			{
+				return this._wOutstandingOrg;
+			}
+			set
+			{
+				if ((this._wOutstandingOrg != value))
+				{
+					this._wOutstandingOrg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldIOUAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHoldIOUAmount
+		{
+			get
+			{
+				return this._wHoldIOUAmount;
+			}
+			set
+			{
+				if ((this._wHoldIOUAmount != value))
+				{
+					this._wHoldIOUAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldIOUOutstanding", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHoldIOUOutstanding
+		{
+			get
+			{
+				return this._wHoldIOUOutstanding;
+			}
+			set
+			{
+				if ((this._wHoldIOUOutstanding != value))
+				{
+					this._wHoldIOUOutstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldIOUAmountDiff", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHoldIOUAmountDiff
+		{
+			get
+			{
+				return this._wHoldIOUAmountDiff;
+			}
+			set
+			{
+				if ((this._wHoldIOUAmountDiff != value))
+				{
+					this._wHoldIOUAmountDiff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldIOUOutstandingDiff", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHoldIOUOutstandingDiff
+		{
+			get
+			{
+				return this._wHoldIOUOutstandingDiff;
+			}
+			set
+			{
+				if ((this._wHoldIOUOutstandingDiff != value))
+				{
+					this._wHoldIOUOutstandingDiff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealCustName", DbType="NVarChar(60)")]
+		public string wRealCustName
+		{
+			get
+			{
+				return this._wRealCustName;
+			}
+			set
+			{
+				if ((this._wRealCustName != value))
+				{
+					this._wRealCustName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummaryCredit_UpLvl_V3Result
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private System.Nullable<int> _wAgentLevel;
+		
+		private System.Nullable<char> _wIsDirectCreditAcc;
+		
+		private string _wUpLvlAgentCodeIn;
+		
+		private string _wUpLvlAgentCode_Display;
+		
+		private string _wUpLvlCName;
+		
+		private string _wURemark;
+		
+		private decimal _wCreditAmt;
+		
+		private decimal _wCapitalAmt;
+		
+		private decimal _wMthInterestAmt;
+		
+		private decimal _wCreditCapitalAmt;
+		
+		private decimal _wCashLoanAmt;
+		
+		private decimal _wMasterCasinoCreditAmt;
+		
+		private decimal _wEXPCreditAmt;
+		
+		private decimal _wTTLEXPCreditAmt;
+		
+		private decimal _wCreditAmtYellow;
+		
+		private decimal _wCreditAmtForeign;
+		
+		private decimal _wFreezeAmt;
+		
+		private decimal _wTTLFreezeAmt;
+		
+		private decimal _wIOUFreezeAmt;
+		
+		private decimal _wIOUFreezeAmt_OD;
+		
+		private decimal _wTTLIOUFreezeAmt;
+		
+		private decimal _wTTLIOUFreezeAmt_OD;
+		
+		private decimal _wOutstanding_CAP;
+		
+		private decimal _wOutstanding_MTH;
+		
+		private decimal _wOutstanding_MASTER;
+		
+		private decimal _wOutstanding_CREDIT;
+		
+		private decimal _wOutstanding_IOU;
+		
+		private decimal _wOutstanding_CIO;
+		
+		private decimal _wOutstanding_CH;
+		
+		private decimal _wOutstanding_Y;
+		
+		private decimal _wOutstanding_Y_loan;
+		
+		private decimal _wOutstanding_Y_Store;
+		
+		private decimal _wOutstanding_Y_NSettle;
+		
+		private decimal _wOutstanding_F;
+		
+		private decimal _wOutstanding_F_loan;
+		
+		private decimal _wOutstanding_F_Store;
+		
+		private decimal _wOutstanding_F_NSettle;
+		
+		private decimal _wOutstanding_CAP_N;
+		
+		private decimal _wOutstanding_MTH_N;
+		
+		private decimal _wOutstanding_MASTER_N;
+		
+		private decimal _wOutstanding_CREDIT_N;
+		
+		private decimal _wOutstanding_IOU_N;
+		
+		private decimal _wOutstanding_CIO_N;
+		
+		private decimal _wOutstanding_CH_N;
+		
+		private decimal _wOutstanding_Y_N;
+		
+		private decimal _wOutstanding_Y_N_loan;
+		
+		private decimal _wOutstanding_F_N;
+		
+		private decimal _wOutstanding_F_N_loan;
+		
+		private decimal _wOutstanding_CAP_OD;
+		
+		private decimal _wOutstanding_MTH_OD;
+		
+		private decimal _wOutstanding_MASTER_OD;
+		
+		private decimal _wOutstanding_CREDIT_OD;
+		
+		private decimal _wOutstanding_IOU_OD;
+		
+		private decimal _wOutstanding_CIO_OD;
+		
+		private decimal _wOutstanding_CH_OD;
+		
+		private decimal _wOutstanding_Y_OD;
+		
+		private decimal _wOutstanding_Y_OD_loan;
+		
+		private decimal _wOutstanding_F_OD;
+		
+		private decimal _wOutstanding_F_OD_loan;
+		
+		private decimal _wTTLOutstanding_CAP;
+		
+		private decimal _wTTLOutstanding_MTH;
+		
+		private decimal _wTTLOutstanding_MASTER;
+		
+		private decimal _wTTLOutstanding_CREDIT;
+		
+		private decimal _wTTLOutstanding_IOU;
+		
+		private decimal _wTTLOutstanding_CIO;
+		
+		private decimal _wTTLOutstanding_CH;
+		
+		private decimal _wTTLOutstanding_Y;
+		
+		private decimal _wTTLOutstanding_Y_loan;
+		
+		private decimal _wTTLOutstanding_Y_Store;
+		
+		private decimal _wTTLOutstanding_Y_NSettle;
+		
+		private decimal _wTTLOutstanding_F;
+		
+		private decimal _wTTLOutstanding_F_loan;
+		
+		private decimal _wTTLOutstanding_F_Store;
+		
+		private decimal _wTTLOutstanding_F_NSettle;
+		
+		private decimal _wTTLOutstanding_CAP_N;
+		
+		private decimal _wTTLOutstanding_MTH_N;
+		
+		private decimal _wTTLOutstanding_MASTER_N;
+		
+		private decimal _wTTLOutstanding_CREDIT_N;
+		
+		private decimal _wTTLOutstanding_IOU_N;
+		
+		private decimal _wTTLOutstanding_CIO_N;
+		
+		private decimal _wTTLOutstanding_CH_N;
+		
+		private decimal _wTTLOutstanding_Y_N;
+		
+		private decimal _wTTLOutstanding_Y_N_loan;
+		
+		private decimal _wTTLOutstanding_F_N;
+		
+		private decimal _wTTLOutstanding_F_N_loan;
+		
+		private decimal _wTTLOutstanding_CAP_OD;
+		
+		private decimal _wTTLOutstanding_MTH_OD;
+		
+		private decimal _wTTLOutstanding_MASTER_OD;
+		
+		private decimal _wTTLOutstanding_CREDIT_OD;
+		
+		private decimal _wTTLOutstanding_IOU_OD;
+		
+		private decimal _wTTLOutstanding_CIO_OD;
+		
+		private decimal _wTTLOutstanding_CH_OD;
+		
+		private decimal _wTTLOutstanding_Y_OD;
+		
+		private decimal _wTTLOutstanding_Y_OD_loan;
+		
+		private decimal _wTTLOutstanding_F_OD;
+		
+		private decimal _wTTLOutstanding_F_OD_loan;
+		
+		private decimal _wRealOutstanding_CAP;
+		
+		private decimal _wRealOutstanding_MTH;
+		
+		private decimal _wRealOutstanding_MASTER;
+		
+		private decimal _wRealOutstanding_CREDIT;
+		
+		private decimal _wRealOutstanding_IOU;
+		
+		private decimal _wRealOutstanding_CIO;
+		
+		private decimal _wRealOutstanding_CH;
+		
+		private decimal _wRealOutstanding_Y;
+		
+		private decimal _wRealOutstanding_F;
+		
+		private decimal _wRealOutstanding_CAP_N;
+		
+		private decimal _wRealOutstanding_MTH_N;
+		
+		private decimal _wRealOutstanding_MASTER_N;
+		
+		private decimal _wRealOutstanding_CREDIT_N;
+		
+		private decimal _wRealOutstanding_IOU_N;
+		
+		private decimal _wRealOutstanding_CIO_N;
+		
+		private decimal _wRealOutstanding_CH_N;
+		
+		private decimal _wRealOutstanding_Y_N;
+		
+		private decimal _wRealOutstanding_F_N;
+		
+		private decimal _wRealOutstanding_CAP_OD;
+		
+		private decimal _wRealOutstanding_MTH_OD;
+		
+		private decimal _wRealOutstanding_MASTER_OD;
+		
+		private decimal _wRealOutstanding_CREDIT_OD;
+		
+		private decimal _wRealOutstanding_IOU_OD;
+		
+		private decimal _wRealOutstanding_CIO_OD;
+		
+		private decimal _wRealOutstanding_CH_OD;
+		
+		private decimal _wRealOutstanding_Y_OD;
+		
+		private decimal _wRealOutstanding_F_OD;
+		
+		private decimal _wIOUPenalty;
+		
+		private decimal _wIOUPenalty_Y;
+		
+		private decimal _wIOUPenalty_F;
+		
+		private decimal _wTTLIOUPenalty;
+		
+		private decimal _wTTLIOUPenalty_Y;
+		
+		private decimal _wTTLIOUPenalty_F;
+		
+		private string _wDnLvlAgentCodeIn;
+		
+		public GetAgentSummaryCredit_UpLvl_V3Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(40)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(60)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(60)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
+		public System.Nullable<int> wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsDirectCreditAcc", DbType="Char(1)")]
+		public System.Nullable<char> wIsDirectCreditAcc
+		{
+			get
+			{
+				return this._wIsDirectCreditAcc;
+			}
+			set
+			{
+				if ((this._wIsDirectCreditAcc != value))
+				{
+					this._wIsDirectCreditAcc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCodeIn", DbType="VarChar(14)")]
+		public string wUpLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wUpLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCodeIn != value))
+				{
+					this._wUpLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCode_Display", DbType="NVarChar(60)")]
+		public string wUpLvlAgentCode_Display
+		{
+			get
+			{
+				return this._wUpLvlAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCode_Display != value))
+				{
+					this._wUpLvlAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlCName", DbType="NVarChar(60)")]
+		public string wUpLvlCName
+		{
+			get
+			{
+				return this._wUpLvlCName;
+			}
+			set
+			{
+				if ((this._wUpLvlCName != value))
+				{
+					this._wUpLvlCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wURemark", DbType="VarChar(20)")]
+		public string wURemark
+		{
+			get
+			{
+				return this._wURemark;
+			}
+			set
+			{
+				if ((this._wURemark != value))
+				{
+					this._wURemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmt
+		{
+			get
+			{
+				return this._wCreditAmt;
+			}
+			set
+			{
+				if ((this._wCreditAmt != value))
+				{
+					this._wCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthInterestAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMthInterestAmt
+		{
+			get
+			{
+				return this._wMthInterestAmt;
+			}
+			set
+			{
+				if ((this._wMthInterestAmt != value))
+				{
+					this._wMthInterestAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditCapitalAmt
+		{
+			get
+			{
+				return this._wCreditCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCreditCapitalAmt != value))
+				{
+					this._wCreditCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashLoanAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCashLoanAmt
+		{
+			get
+			{
+				return this._wCashLoanAmt;
+			}
+			set
+			{
+				if ((this._wCashLoanAmt != value))
+				{
+					this._wCashLoanAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMasterCasinoCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMasterCasinoCreditAmt
+		{
+			get
+			{
+				return this._wMasterCasinoCreditAmt;
+			}
+			set
+			{
+				if ((this._wMasterCasinoCreditAmt != value))
+				{
+					this._wMasterCasinoCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEXPCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wEXPCreditAmt
+		{
+			get
+			{
+				return this._wEXPCreditAmt;
+			}
+			set
+			{
+				if ((this._wEXPCreditAmt != value))
+				{
+					this._wEXPCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLEXPCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLEXPCreditAmt
+		{
+			get
+			{
+				return this._wTTLEXPCreditAmt;
+			}
+			set
+			{
+				if ((this._wTTLEXPCreditAmt != value))
+				{
+					this._wTTLEXPCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmtYellow", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmtYellow
+		{
+			get
+			{
+				return this._wCreditAmtYellow;
+			}
+			set
+			{
+				if ((this._wCreditAmtYellow != value))
+				{
+					this._wCreditAmtYellow = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmtForeign", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmtForeign
+		{
+			get
+			{
+				return this._wCreditAmtForeign;
+			}
+			set
+			{
+				if ((this._wCreditAmtForeign != value))
+				{
+					this._wCreditAmtForeign = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wFreezeAmt
+		{
+			get
+			{
+				return this._wFreezeAmt;
+			}
+			set
+			{
+				if ((this._wFreezeAmt != value))
+				{
+					this._wFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLFreezeAmt
+		{
+			get
+			{
+				return this._wTTLFreezeAmt;
+			}
+			set
+			{
+				if ((this._wTTLFreezeAmt != value))
+				{
+					this._wTTLFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUFreezeAmt
+		{
+			get
+			{
+				return this._wIOUFreezeAmt;
+			}
+			set
+			{
+				if ((this._wIOUFreezeAmt != value))
+				{
+					this._wIOUFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUFreezeAmt_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUFreezeAmt_OD
+		{
+			get
+			{
+				return this._wIOUFreezeAmt_OD;
+			}
+			set
+			{
+				if ((this._wIOUFreezeAmt_OD != value))
+				{
+					this._wIOUFreezeAmt_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUFreezeAmt
+		{
+			get
+			{
+				return this._wTTLIOUFreezeAmt;
+			}
+			set
+			{
+				if ((this._wTTLIOUFreezeAmt != value))
+				{
+					this._wTTLIOUFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUFreezeAmt_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUFreezeAmt_OD
+		{
+			get
+			{
+				return this._wTTLIOUFreezeAmt_OD;
+			}
+			set
+			{
+				if ((this._wTTLIOUFreezeAmt_OD != value))
+				{
+					this._wTTLIOUFreezeAmt_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CAP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CAP
+		{
+			get
+			{
+				return this._wOutstanding_CAP;
+			}
+			set
+			{
+				if ((this._wOutstanding_CAP != value))
+				{
+					this._wOutstanding_CAP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MTH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MTH
+		{
+			get
+			{
+				return this._wOutstanding_MTH;
+			}
+			set
+			{
+				if ((this._wOutstanding_MTH != value))
+				{
+					this._wOutstanding_MTH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MASTER", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MASTER
+		{
+			get
+			{
+				return this._wOutstanding_MASTER;
+			}
+			set
+			{
+				if ((this._wOutstanding_MASTER != value))
+				{
+					this._wOutstanding_MASTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CREDIT", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CREDIT
+		{
+			get
+			{
+				return this._wOutstanding_CREDIT;
+			}
+			set
+			{
+				if ((this._wOutstanding_CREDIT != value))
+				{
+					this._wOutstanding_CREDIT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_IOU", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_IOU
+		{
+			get
+			{
+				return this._wOutstanding_IOU;
+			}
+			set
+			{
+				if ((this._wOutstanding_IOU != value))
+				{
+					this._wOutstanding_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CIO", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CIO
+		{
+			get
+			{
+				return this._wOutstanding_CIO;
+			}
+			set
+			{
+				if ((this._wOutstanding_CIO != value))
+				{
+					this._wOutstanding_CIO = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CH
+		{
+			get
+			{
+				return this._wOutstanding_CH;
+			}
+			set
+			{
+				if ((this._wOutstanding_CH != value))
+				{
+					this._wOutstanding_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y
+		{
+			get
+			{
+				return this._wOutstanding_Y;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y != value))
+				{
+					this._wOutstanding_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_loan
+		{
+			get
+			{
+				return this._wOutstanding_Y_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_loan != value))
+				{
+					this._wOutstanding_Y_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_Store
+		{
+			get
+			{
+				return this._wOutstanding_Y_Store;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_Store != value))
+				{
+					this._wOutstanding_Y_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_NSettle
+		{
+			get
+			{
+				return this._wOutstanding_Y_NSettle;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_NSettle != value))
+				{
+					this._wOutstanding_Y_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F
+		{
+			get
+			{
+				return this._wOutstanding_F;
+			}
+			set
+			{
+				if ((this._wOutstanding_F != value))
+				{
+					this._wOutstanding_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_loan
+		{
+			get
+			{
+				return this._wOutstanding_F_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_loan != value))
+				{
+					this._wOutstanding_F_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_Store
+		{
+			get
+			{
+				return this._wOutstanding_F_Store;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_Store != value))
+				{
+					this._wOutstanding_F_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_NSettle
+		{
+			get
+			{
+				return this._wOutstanding_F_NSettle;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_NSettle != value))
+				{
+					this._wOutstanding_F_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CAP_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CAP_N
+		{
+			get
+			{
+				return this._wOutstanding_CAP_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CAP_N != value))
+				{
+					this._wOutstanding_CAP_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MTH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MTH_N
+		{
+			get
+			{
+				return this._wOutstanding_MTH_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_MTH_N != value))
+				{
+					this._wOutstanding_MTH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MASTER_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MASTER_N
+		{
+			get
+			{
+				return this._wOutstanding_MASTER_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_MASTER_N != value))
+				{
+					this._wOutstanding_MASTER_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CREDIT_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CREDIT_N
+		{
+			get
+			{
+				return this._wOutstanding_CREDIT_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CREDIT_N != value))
+				{
+					this._wOutstanding_CREDIT_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_IOU_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_IOU_N
+		{
+			get
+			{
+				return this._wOutstanding_IOU_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_IOU_N != value))
+				{
+					this._wOutstanding_IOU_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CIO_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CIO_N
+		{
+			get
+			{
+				return this._wOutstanding_CIO_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CIO_N != value))
+				{
+					this._wOutstanding_CIO_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CH_N
+		{
+			get
+			{
+				return this._wOutstanding_CH_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CH_N != value))
+				{
+					this._wOutstanding_CH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_N
+		{
+			get
+			{
+				return this._wOutstanding_Y_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_N != value))
+				{
+					this._wOutstanding_Y_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_N_loan
+		{
+			get
+			{
+				return this._wOutstanding_Y_N_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_N_loan != value))
+				{
+					this._wOutstanding_Y_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_N
+		{
+			get
+			{
+				return this._wOutstanding_F_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_N != value))
+				{
+					this._wOutstanding_F_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_N_loan
+		{
+			get
+			{
+				return this._wOutstanding_F_N_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_N_loan != value))
+				{
+					this._wOutstanding_F_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CAP_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CAP_OD
+		{
+			get
+			{
+				return this._wOutstanding_CAP_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CAP_OD != value))
+				{
+					this._wOutstanding_CAP_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MTH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MTH_OD
+		{
+			get
+			{
+				return this._wOutstanding_MTH_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_MTH_OD != value))
+				{
+					this._wOutstanding_MTH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MASTER_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MASTER_OD
+		{
+			get
+			{
+				return this._wOutstanding_MASTER_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_MASTER_OD != value))
+				{
+					this._wOutstanding_MASTER_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CREDIT_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CREDIT_OD
+		{
+			get
+			{
+				return this._wOutstanding_CREDIT_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CREDIT_OD != value))
+				{
+					this._wOutstanding_CREDIT_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_IOU_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_IOU_OD
+		{
+			get
+			{
+				return this._wOutstanding_IOU_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_IOU_OD != value))
+				{
+					this._wOutstanding_IOU_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CIO_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CIO_OD
+		{
+			get
+			{
+				return this._wOutstanding_CIO_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CIO_OD != value))
+				{
+					this._wOutstanding_CIO_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CH_OD
+		{
+			get
+			{
+				return this._wOutstanding_CH_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CH_OD != value))
+				{
+					this._wOutstanding_CH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_OD
+		{
+			get
+			{
+				return this._wOutstanding_Y_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_OD != value))
+				{
+					this._wOutstanding_Y_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_OD_loan
+		{
+			get
+			{
+				return this._wOutstanding_Y_OD_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_OD_loan != value))
+				{
+					this._wOutstanding_Y_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_OD
+		{
+			get
+			{
+				return this._wOutstanding_F_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_OD != value))
+				{
+					this._wOutstanding_F_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_OD_loan
+		{
+			get
+			{
+				return this._wOutstanding_F_OD_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_OD_loan != value))
+				{
+					this._wOutstanding_F_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CAP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CAP
+		{
+			get
+			{
+				return this._wTTLOutstanding_CAP;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CAP != value))
+				{
+					this._wTTLOutstanding_CAP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MTH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MTH
+		{
+			get
+			{
+				return this._wTTLOutstanding_MTH;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MTH != value))
+				{
+					this._wTTLOutstanding_MTH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MASTER", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MASTER
+		{
+			get
+			{
+				return this._wTTLOutstanding_MASTER;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MASTER != value))
+				{
+					this._wTTLOutstanding_MASTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CREDIT", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CREDIT
+		{
+			get
+			{
+				return this._wTTLOutstanding_CREDIT;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CREDIT != value))
+				{
+					this._wTTLOutstanding_CREDIT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_IOU", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_IOU
+		{
+			get
+			{
+				return this._wTTLOutstanding_IOU;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_IOU != value))
+				{
+					this._wTTLOutstanding_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CIO", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CIO
+		{
+			get
+			{
+				return this._wTTLOutstanding_CIO;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CIO != value))
+				{
+					this._wTTLOutstanding_CIO = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CH
+		{
+			get
+			{
+				return this._wTTLOutstanding_CH;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CH != value))
+				{
+					this._wTTLOutstanding_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y != value))
+				{
+					this._wTTLOutstanding_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_loan != value))
+				{
+					this._wTTLOutstanding_Y_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_Store
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_Store;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_Store != value))
+				{
+					this._wTTLOutstanding_Y_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_NSettle
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_NSettle;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_NSettle != value))
+				{
+					this._wTTLOutstanding_Y_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F
+		{
+			get
+			{
+				return this._wTTLOutstanding_F;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F != value))
+				{
+					this._wTTLOutstanding_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_loan != value))
+				{
+					this._wTTLOutstanding_F_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_Store
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_Store;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_Store != value))
+				{
+					this._wTTLOutstanding_F_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_NSettle
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_NSettle;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_NSettle != value))
+				{
+					this._wTTLOutstanding_F_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CAP_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CAP_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CAP_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CAP_N != value))
+				{
+					this._wTTLOutstanding_CAP_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MTH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MTH_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_MTH_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MTH_N != value))
+				{
+					this._wTTLOutstanding_MTH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MASTER_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MASTER_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_MASTER_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MASTER_N != value))
+				{
+					this._wTTLOutstanding_MASTER_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CREDIT_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CREDIT_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CREDIT_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CREDIT_N != value))
+				{
+					this._wTTLOutstanding_CREDIT_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_IOU_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_IOU_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_IOU_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_IOU_N != value))
+				{
+					this._wTTLOutstanding_IOU_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CIO_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CIO_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CIO_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CIO_N != value))
+				{
+					this._wTTLOutstanding_CIO_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CH_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CH_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CH_N != value))
+				{
+					this._wTTLOutstanding_CH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_N != value))
+				{
+					this._wTTLOutstanding_Y_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_N_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_N_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_N_loan != value))
+				{
+					this._wTTLOutstanding_Y_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_N != value))
+				{
+					this._wTTLOutstanding_F_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_N_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_N_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_N_loan != value))
+				{
+					this._wTTLOutstanding_F_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CAP_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CAP_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CAP_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CAP_OD != value))
+				{
+					this._wTTLOutstanding_CAP_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MTH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MTH_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_MTH_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MTH_OD != value))
+				{
+					this._wTTLOutstanding_MTH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MASTER_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MASTER_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_MASTER_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MASTER_OD != value))
+				{
+					this._wTTLOutstanding_MASTER_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CREDIT_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CREDIT_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CREDIT_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CREDIT_OD != value))
+				{
+					this._wTTLOutstanding_CREDIT_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_IOU_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_IOU_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_IOU_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_IOU_OD != value))
+				{
+					this._wTTLOutstanding_IOU_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CIO_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CIO_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CIO_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CIO_OD != value))
+				{
+					this._wTTLOutstanding_CIO_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CH_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CH_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CH_OD != value))
+				{
+					this._wTTLOutstanding_CH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_OD != value))
+				{
+					this._wTTLOutstanding_Y_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_OD_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_OD_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_OD_loan != value))
+				{
+					this._wTTLOutstanding_Y_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_OD != value))
+				{
+					this._wTTLOutstanding_F_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_OD_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_OD_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_OD_loan != value))
+				{
+					this._wTTLOutstanding_F_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CAP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CAP
+		{
+			get
+			{
+				return this._wRealOutstanding_CAP;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CAP != value))
+				{
+					this._wRealOutstanding_CAP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MTH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MTH
+		{
+			get
+			{
+				return this._wRealOutstanding_MTH;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MTH != value))
+				{
+					this._wRealOutstanding_MTH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MASTER", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MASTER
+		{
+			get
+			{
+				return this._wRealOutstanding_MASTER;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MASTER != value))
+				{
+					this._wRealOutstanding_MASTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CREDIT", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CREDIT
+		{
+			get
+			{
+				return this._wRealOutstanding_CREDIT;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CREDIT != value))
+				{
+					this._wRealOutstanding_CREDIT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_IOU", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_IOU
+		{
+			get
+			{
+				return this._wRealOutstanding_IOU;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_IOU != value))
+				{
+					this._wRealOutstanding_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CIO", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CIO
+		{
+			get
+			{
+				return this._wRealOutstanding_CIO;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CIO != value))
+				{
+					this._wRealOutstanding_CIO = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CH
+		{
+			get
+			{
+				return this._wRealOutstanding_CH;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CH != value))
+				{
+					this._wRealOutstanding_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_Y
+		{
+			get
+			{
+				return this._wRealOutstanding_Y;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_Y != value))
+				{
+					this._wRealOutstanding_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_F
+		{
+			get
+			{
+				return this._wRealOutstanding_F;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_F != value))
+				{
+					this._wRealOutstanding_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CAP_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CAP_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CAP_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CAP_N != value))
+				{
+					this._wRealOutstanding_CAP_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MTH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MTH_N
+		{
+			get
+			{
+				return this._wRealOutstanding_MTH_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MTH_N != value))
+				{
+					this._wRealOutstanding_MTH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MASTER_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MASTER_N
+		{
+			get
+			{
+				return this._wRealOutstanding_MASTER_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MASTER_N != value))
+				{
+					this._wRealOutstanding_MASTER_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CREDIT_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CREDIT_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CREDIT_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CREDIT_N != value))
+				{
+					this._wRealOutstanding_CREDIT_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_IOU_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_IOU_N
+		{
+			get
+			{
+				return this._wRealOutstanding_IOU_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_IOU_N != value))
+				{
+					this._wRealOutstanding_IOU_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CIO_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CIO_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CIO_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CIO_N != value))
+				{
+					this._wRealOutstanding_CIO_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CH_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CH_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CH_N != value))
+				{
+					this._wRealOutstanding_CH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_Y_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_Y_N
+		{
+			get
+			{
+				return this._wRealOutstanding_Y_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_Y_N != value))
+				{
+					this._wRealOutstanding_Y_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_F_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_F_N
+		{
+			get
+			{
+				return this._wRealOutstanding_F_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_F_N != value))
+				{
+					this._wRealOutstanding_F_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CAP_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CAP_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CAP_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CAP_OD != value))
+				{
+					this._wRealOutstanding_CAP_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MTH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MTH_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_MTH_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MTH_OD != value))
+				{
+					this._wRealOutstanding_MTH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MASTER_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MASTER_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_MASTER_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MASTER_OD != value))
+				{
+					this._wRealOutstanding_MASTER_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CREDIT_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CREDIT_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CREDIT_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CREDIT_OD != value))
+				{
+					this._wRealOutstanding_CREDIT_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_IOU_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_IOU_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_IOU_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_IOU_OD != value))
+				{
+					this._wRealOutstanding_IOU_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CIO_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CIO_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CIO_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CIO_OD != value))
+				{
+					this._wRealOutstanding_CIO_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CH_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CH_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CH_OD != value))
+				{
+					this._wRealOutstanding_CH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_Y_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_Y_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_Y_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_Y_OD != value))
+				{
+					this._wRealOutstanding_Y_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_F_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_F_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_F_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_F_OD != value))
+				{
+					this._wRealOutstanding_F_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenalty", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUPenalty
+		{
+			get
+			{
+				return this._wIOUPenalty;
+			}
+			set
+			{
+				if ((this._wIOUPenalty != value))
+				{
+					this._wIOUPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenalty_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUPenalty_Y
+		{
+			get
+			{
+				return this._wIOUPenalty_Y;
+			}
+			set
+			{
+				if ((this._wIOUPenalty_Y != value))
+				{
+					this._wIOUPenalty_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenalty_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUPenalty_F
+		{
+			get
+			{
+				return this._wIOUPenalty_F;
+			}
+			set
+			{
+				if ((this._wIOUPenalty_F != value))
+				{
+					this._wIOUPenalty_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUPenalty", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUPenalty
+		{
+			get
+			{
+				return this._wTTLIOUPenalty;
+			}
+			set
+			{
+				if ((this._wTTLIOUPenalty != value))
+				{
+					this._wTTLIOUPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUPenalty_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUPenalty_Y
+		{
+			get
+			{
+				return this._wTTLIOUPenalty_Y;
+			}
+			set
+			{
+				if ((this._wTTLIOUPenalty_Y != value))
+				{
+					this._wTTLIOUPenalty_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUPenalty_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUPenalty_F
+		{
+			get
+			{
+				return this._wTTLIOUPenalty_F;
+			}
+			set
+			{
+				if ((this._wTTLIOUPenalty_F != value))
+				{
+					this._wTTLIOUPenalty_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnLvlAgentCodeIn", DbType="VarChar(14)")]
+		public string wDnLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wDnLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wDnLvlAgentCodeIn != value))
+				{
+					this._wDnLvlAgentCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummaryCredit_Dtl_V3Result
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		private System.Nullable<int> _wAgentLevel;
+		
+		private string _wUpLvlAgentCodeIn;
+		
+		private string _wUpLvlAgentCode_Display;
+		
+		private string _wUpLvlCName;
+		
+		private decimal _wCreditAmt;
+		
+		private decimal _wCapitalAmt;
+		
+		private decimal _wMthInterestAmt;
+		
+		private decimal _wCreditCapitalAmt;
+		
+		private decimal _wCashLoanAmt;
+		
+		private decimal _wMasterCasinoCreditAmt;
+		
+		private decimal _wEXPCreditAmt;
+		
+		private decimal _wTTLEXPCreditAmt;
+		
+		private decimal _wCreditAmtYellow;
+		
+		private decimal _wCreditAmtForeign;
+		
+		private decimal _wFreezeAmt;
+		
+		private decimal _wTTLFreezeAmt;
+		
+		private decimal _wIOUFreezeAmt;
+		
+		private decimal _wIOUFreezeAmt_OD;
+		
+		private decimal _wTTLIOUFreezeAmt;
+		
+		private decimal _wTTLIOUFreezeAmt_OD;
+		
+		private decimal _wOutstanding_CAP;
+		
+		private decimal _wOutstanding_MTH;
+		
+		private decimal _wOutstanding_MASTER;
+		
+		private decimal _wOutstanding_CREDIT;
+		
+		private decimal _wOutstanding_IOU;
+		
+		private decimal _wOutstanding_CIO;
+		
+		private decimal _wOutstanding_CH;
+		
+		private decimal _wOutstanding_Y;
+		
+		private decimal _wOutstanding_Y_loan;
+		
+		private decimal _wOutstanding_Y_Store;
+		
+		private decimal _wOutstanding_Y_NSettle;
+		
+		private decimal _wOutstanding_F;
+		
+		private decimal _wOutstanding_F_loan;
+		
+		private decimal _wOutstanding_F_Store;
+		
+		private decimal _wOutstanding_F_NSettle;
+		
+		private decimal _wOutstanding_CAP_N;
+		
+		private decimal _wOutstanding_MTH_N;
+		
+		private decimal _wOutstanding_MASTER_N;
+		
+		private decimal _wOutstanding_CREDIT_N;
+		
+		private decimal _wOutstanding_IOU_N;
+		
+		private decimal _wOutstanding_CIO_N;
+		
+		private decimal _wOutstanding_CH_N;
+		
+		private decimal _wOutstanding_Y_N;
+		
+		private decimal _wOutstanding_Y_N_loan;
+		
+		private decimal _wOutstanding_F_N;
+		
+		private decimal _wOutstanding_F_N_loan;
+		
+		private decimal _wOutstanding_CAP_OD;
+		
+		private decimal _wOutstanding_MTH_OD;
+		
+		private decimal _wOutstanding_MASTER_OD;
+		
+		private decimal _wOutstanding_CREDIT_OD;
+		
+		private decimal _wOutstanding_IOU_OD;
+		
+		private decimal _wOutstanding_CIO_OD;
+		
+		private decimal _wOutstanding_CH_OD;
+		
+		private decimal _wOutstanding_Y_OD;
+		
+		private decimal _wOutstanding_Y_OD_loan;
+		
+		private decimal _wOutstanding_F_OD;
+		
+		private decimal _wOutstanding_F_OD_loan;
+		
+		private decimal _wTTLOutstanding_CAP;
+		
+		private decimal _wTTLOutstanding_MTH;
+		
+		private decimal _wTTLOutstanding_MASTER;
+		
+		private decimal _wTTLOutstanding_CREDIT;
+		
+		private decimal _wTTLOutstanding_IOU;
+		
+		private decimal _wTTLOutstanding_CIO;
+		
+		private decimal _wTTLOutstanding_CH;
+		
+		private decimal _wTTLOutstanding_Y;
+		
+		private decimal _wTTLOutstanding_Y_loan;
+		
+		private decimal _wTTLOutstanding_Y_Store;
+		
+		private decimal _wTTLOutstanding_Y_NSettle;
+		
+		private decimal _wTTLOutstanding_F;
+		
+		private decimal _wTTLOutstanding_F_loan;
+		
+		private decimal _wTTLOutstanding_F_Store;
+		
+		private decimal _wTTLOutstanding_F_NSettle;
+		
+		private decimal _wTTLOutstanding_CAP_N;
+		
+		private decimal _wTTLOutstanding_MTH_N;
+		
+		private decimal _wTTLOutstanding_MASTER_N;
+		
+		private decimal _wTTLOutstanding_CREDIT_N;
+		
+		private decimal _wTTLOutstanding_IOU_N;
+		
+		private decimal _wTTLOutstanding_CIO_N;
+		
+		private decimal _wTTLOutstanding_CH_N;
+		
+		private decimal _wTTLOutstanding_Y_N;
+		
+		private decimal _wTTLOutstanding_Y_N_loan;
+		
+		private decimal _wTTLOutstanding_F_N;
+		
+		private decimal _wTTLOutstanding_F_N_loan;
+		
+		private decimal _wTTLOutstanding_CAP_OD;
+		
+		private decimal _wTTLOutstanding_MTH_OD;
+		
+		private decimal _wTTLOutstanding_MASTER_OD;
+		
+		private decimal _wTTLOutstanding_CREDIT_OD;
+		
+		private decimal _wTTLOutstanding_IOU_OD;
+		
+		private decimal _wTTLOutstanding_CIO_OD;
+		
+		private decimal _wTTLOutstanding_CH_OD;
+		
+		private decimal _wTTLOutstanding_Y_OD;
+		
+		private decimal _wTTLOutstanding_Y_OD_loan;
+		
+		private decimal _wTTLOutstanding_F_OD;
+		
+		private decimal _wTTLOutstanding_F_OD_loan;
+		
+		private decimal _wRealOutstanding_CAP;
+		
+		private decimal _wRealOutstanding_MTH;
+		
+		private decimal _wRealOutstanding_MASTER;
+		
+		private decimal _wRealOutstanding_CREDIT;
+		
+		private decimal _wRealOutstanding_IOU;
+		
+		private decimal _wRealOutstanding_CIO;
+		
+		private decimal _wRealOutstanding_CH;
+		
+		private decimal _wRealOutstanding_Y;
+		
+		private decimal _wRealOutstanding_F;
+		
+		private decimal _wRealOutstanding_CAP_N;
+		
+		private decimal _wRealOutstanding_MTH_N;
+		
+		private decimal _wRealOutstanding_MASTER_N;
+		
+		private decimal _wRealOutstanding_CREDIT_N;
+		
+		private decimal _wRealOutstanding_IOU_N;
+		
+		private decimal _wRealOutstanding_CIO_N;
+		
+		private decimal _wRealOutstanding_CH_N;
+		
+		private decimal _wRealOutstanding_Y_N;
+		
+		private decimal _wRealOutstanding_F_N;
+		
+		private decimal _wRealOutstanding_CAP_OD;
+		
+		private decimal _wRealOutstanding_MTH_OD;
+		
+		private decimal _wRealOutstanding_MASTER_OD;
+		
+		private decimal _wRealOutstanding_CREDIT_OD;
+		
+		private decimal _wRealOutstanding_IOU_OD;
+		
+		private decimal _wRealOutstanding_CIO_OD;
+		
+		private decimal _wRealOutstanding_CH_OD;
+		
+		private decimal _wRealOutstanding_Y_OD;
+		
+		private decimal _wRealOutstanding_F_OD;
+		
+		public GetAgentSummaryCredit_Dtl_V3Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(40)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(60)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(100)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
+		public System.Nullable<int> wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCodeIn", DbType="VarChar(14)")]
+		public string wUpLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wUpLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCodeIn != value))
+				{
+					this._wUpLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCode_Display", DbType="NVarChar(60)")]
+		public string wUpLvlAgentCode_Display
+		{
+			get
+			{
+				return this._wUpLvlAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCode_Display != value))
+				{
+					this._wUpLvlAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlCName", DbType="NVarChar(60)")]
+		public string wUpLvlCName
+		{
+			get
+			{
+				return this._wUpLvlCName;
+			}
+			set
+			{
+				if ((this._wUpLvlCName != value))
+				{
+					this._wUpLvlCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmt
+		{
+			get
+			{
+				return this._wCreditAmt;
+			}
+			set
+			{
+				if ((this._wCreditAmt != value))
+				{
+					this._wCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthInterestAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMthInterestAmt
+		{
+			get
+			{
+				return this._wMthInterestAmt;
+			}
+			set
+			{
+				if ((this._wMthInterestAmt != value))
+				{
+					this._wMthInterestAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditCapitalAmt
+		{
+			get
+			{
+				return this._wCreditCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCreditCapitalAmt != value))
+				{
+					this._wCreditCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashLoanAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCashLoanAmt
+		{
+			get
+			{
+				return this._wCashLoanAmt;
+			}
+			set
+			{
+				if ((this._wCashLoanAmt != value))
+				{
+					this._wCashLoanAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMasterCasinoCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMasterCasinoCreditAmt
+		{
+			get
+			{
+				return this._wMasterCasinoCreditAmt;
+			}
+			set
+			{
+				if ((this._wMasterCasinoCreditAmt != value))
+				{
+					this._wMasterCasinoCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEXPCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wEXPCreditAmt
+		{
+			get
+			{
+				return this._wEXPCreditAmt;
+			}
+			set
+			{
+				if ((this._wEXPCreditAmt != value))
+				{
+					this._wEXPCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLEXPCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLEXPCreditAmt
+		{
+			get
+			{
+				return this._wTTLEXPCreditAmt;
+			}
+			set
+			{
+				if ((this._wTTLEXPCreditAmt != value))
+				{
+					this._wTTLEXPCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmtYellow", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmtYellow
+		{
+			get
+			{
+				return this._wCreditAmtYellow;
+			}
+			set
+			{
+				if ((this._wCreditAmtYellow != value))
+				{
+					this._wCreditAmtYellow = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmtForeign", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmtForeign
+		{
+			get
+			{
+				return this._wCreditAmtForeign;
+			}
+			set
+			{
+				if ((this._wCreditAmtForeign != value))
+				{
+					this._wCreditAmtForeign = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wFreezeAmt
+		{
+			get
+			{
+				return this._wFreezeAmt;
+			}
+			set
+			{
+				if ((this._wFreezeAmt != value))
+				{
+					this._wFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLFreezeAmt
+		{
+			get
+			{
+				return this._wTTLFreezeAmt;
+			}
+			set
+			{
+				if ((this._wTTLFreezeAmt != value))
+				{
+					this._wTTLFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUFreezeAmt
+		{
+			get
+			{
+				return this._wIOUFreezeAmt;
+			}
+			set
+			{
+				if ((this._wIOUFreezeAmt != value))
+				{
+					this._wIOUFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUFreezeAmt_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUFreezeAmt_OD
+		{
+			get
+			{
+				return this._wIOUFreezeAmt_OD;
+			}
+			set
+			{
+				if ((this._wIOUFreezeAmt_OD != value))
+				{
+					this._wIOUFreezeAmt_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUFreezeAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUFreezeAmt
+		{
+			get
+			{
+				return this._wTTLIOUFreezeAmt;
+			}
+			set
+			{
+				if ((this._wTTLIOUFreezeAmt != value))
+				{
+					this._wTTLIOUFreezeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUFreezeAmt_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUFreezeAmt_OD
+		{
+			get
+			{
+				return this._wTTLIOUFreezeAmt_OD;
+			}
+			set
+			{
+				if ((this._wTTLIOUFreezeAmt_OD != value))
+				{
+					this._wTTLIOUFreezeAmt_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CAP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CAP
+		{
+			get
+			{
+				return this._wOutstanding_CAP;
+			}
+			set
+			{
+				if ((this._wOutstanding_CAP != value))
+				{
+					this._wOutstanding_CAP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MTH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MTH
+		{
+			get
+			{
+				return this._wOutstanding_MTH;
+			}
+			set
+			{
+				if ((this._wOutstanding_MTH != value))
+				{
+					this._wOutstanding_MTH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MASTER", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MASTER
+		{
+			get
+			{
+				return this._wOutstanding_MASTER;
+			}
+			set
+			{
+				if ((this._wOutstanding_MASTER != value))
+				{
+					this._wOutstanding_MASTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CREDIT", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CREDIT
+		{
+			get
+			{
+				return this._wOutstanding_CREDIT;
+			}
+			set
+			{
+				if ((this._wOutstanding_CREDIT != value))
+				{
+					this._wOutstanding_CREDIT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_IOU", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_IOU
+		{
+			get
+			{
+				return this._wOutstanding_IOU;
+			}
+			set
+			{
+				if ((this._wOutstanding_IOU != value))
+				{
+					this._wOutstanding_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CIO", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CIO
+		{
+			get
+			{
+				return this._wOutstanding_CIO;
+			}
+			set
+			{
+				if ((this._wOutstanding_CIO != value))
+				{
+					this._wOutstanding_CIO = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CH
+		{
+			get
+			{
+				return this._wOutstanding_CH;
+			}
+			set
+			{
+				if ((this._wOutstanding_CH != value))
+				{
+					this._wOutstanding_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y
+		{
+			get
+			{
+				return this._wOutstanding_Y;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y != value))
+				{
+					this._wOutstanding_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_loan
+		{
+			get
+			{
+				return this._wOutstanding_Y_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_loan != value))
+				{
+					this._wOutstanding_Y_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_Store
+		{
+			get
+			{
+				return this._wOutstanding_Y_Store;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_Store != value))
+				{
+					this._wOutstanding_Y_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_NSettle
+		{
+			get
+			{
+				return this._wOutstanding_Y_NSettle;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_NSettle != value))
+				{
+					this._wOutstanding_Y_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F
+		{
+			get
+			{
+				return this._wOutstanding_F;
+			}
+			set
+			{
+				if ((this._wOutstanding_F != value))
+				{
+					this._wOutstanding_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_loan
+		{
+			get
+			{
+				return this._wOutstanding_F_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_loan != value))
+				{
+					this._wOutstanding_F_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_Store
+		{
+			get
+			{
+				return this._wOutstanding_F_Store;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_Store != value))
+				{
+					this._wOutstanding_F_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_NSettle
+		{
+			get
+			{
+				return this._wOutstanding_F_NSettle;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_NSettle != value))
+				{
+					this._wOutstanding_F_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CAP_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CAP_N
+		{
+			get
+			{
+				return this._wOutstanding_CAP_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CAP_N != value))
+				{
+					this._wOutstanding_CAP_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MTH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MTH_N
+		{
+			get
+			{
+				return this._wOutstanding_MTH_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_MTH_N != value))
+				{
+					this._wOutstanding_MTH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MASTER_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MASTER_N
+		{
+			get
+			{
+				return this._wOutstanding_MASTER_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_MASTER_N != value))
+				{
+					this._wOutstanding_MASTER_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CREDIT_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CREDIT_N
+		{
+			get
+			{
+				return this._wOutstanding_CREDIT_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CREDIT_N != value))
+				{
+					this._wOutstanding_CREDIT_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_IOU_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_IOU_N
+		{
+			get
+			{
+				return this._wOutstanding_IOU_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_IOU_N != value))
+				{
+					this._wOutstanding_IOU_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CIO_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CIO_N
+		{
+			get
+			{
+				return this._wOutstanding_CIO_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CIO_N != value))
+				{
+					this._wOutstanding_CIO_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CH_N
+		{
+			get
+			{
+				return this._wOutstanding_CH_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_CH_N != value))
+				{
+					this._wOutstanding_CH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_N
+		{
+			get
+			{
+				return this._wOutstanding_Y_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_N != value))
+				{
+					this._wOutstanding_Y_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_N_loan
+		{
+			get
+			{
+				return this._wOutstanding_Y_N_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_N_loan != value))
+				{
+					this._wOutstanding_Y_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_N
+		{
+			get
+			{
+				return this._wOutstanding_F_N;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_N != value))
+				{
+					this._wOutstanding_F_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_N_loan
+		{
+			get
+			{
+				return this._wOutstanding_F_N_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_N_loan != value))
+				{
+					this._wOutstanding_F_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CAP_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CAP_OD
+		{
+			get
+			{
+				return this._wOutstanding_CAP_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CAP_OD != value))
+				{
+					this._wOutstanding_CAP_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MTH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MTH_OD
+		{
+			get
+			{
+				return this._wOutstanding_MTH_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_MTH_OD != value))
+				{
+					this._wOutstanding_MTH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_MASTER_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_MASTER_OD
+		{
+			get
+			{
+				return this._wOutstanding_MASTER_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_MASTER_OD != value))
+				{
+					this._wOutstanding_MASTER_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CREDIT_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CREDIT_OD
+		{
+			get
+			{
+				return this._wOutstanding_CREDIT_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CREDIT_OD != value))
+				{
+					this._wOutstanding_CREDIT_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_IOU_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_IOU_OD
+		{
+			get
+			{
+				return this._wOutstanding_IOU_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_IOU_OD != value))
+				{
+					this._wOutstanding_IOU_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CIO_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CIO_OD
+		{
+			get
+			{
+				return this._wOutstanding_CIO_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CIO_OD != value))
+				{
+					this._wOutstanding_CIO_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_CH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_CH_OD
+		{
+			get
+			{
+				return this._wOutstanding_CH_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_CH_OD != value))
+				{
+					this._wOutstanding_CH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_OD
+		{
+			get
+			{
+				return this._wOutstanding_Y_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_OD != value))
+				{
+					this._wOutstanding_Y_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_Y_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_Y_OD_loan
+		{
+			get
+			{
+				return this._wOutstanding_Y_OD_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_Y_OD_loan != value))
+				{
+					this._wOutstanding_Y_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_OD
+		{
+			get
+			{
+				return this._wOutstanding_F_OD;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_OD != value))
+				{
+					this._wOutstanding_F_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstanding_F_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutstanding_F_OD_loan
+		{
+			get
+			{
+				return this._wOutstanding_F_OD_loan;
+			}
+			set
+			{
+				if ((this._wOutstanding_F_OD_loan != value))
+				{
+					this._wOutstanding_F_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CAP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CAP
+		{
+			get
+			{
+				return this._wTTLOutstanding_CAP;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CAP != value))
+				{
+					this._wTTLOutstanding_CAP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MTH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MTH
+		{
+			get
+			{
+				return this._wTTLOutstanding_MTH;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MTH != value))
+				{
+					this._wTTLOutstanding_MTH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MASTER", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MASTER
+		{
+			get
+			{
+				return this._wTTLOutstanding_MASTER;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MASTER != value))
+				{
+					this._wTTLOutstanding_MASTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CREDIT", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CREDIT
+		{
+			get
+			{
+				return this._wTTLOutstanding_CREDIT;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CREDIT != value))
+				{
+					this._wTTLOutstanding_CREDIT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_IOU", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_IOU
+		{
+			get
+			{
+				return this._wTTLOutstanding_IOU;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_IOU != value))
+				{
+					this._wTTLOutstanding_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CIO", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CIO
+		{
+			get
+			{
+				return this._wTTLOutstanding_CIO;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CIO != value))
+				{
+					this._wTTLOutstanding_CIO = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CH
+		{
+			get
+			{
+				return this._wTTLOutstanding_CH;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CH != value))
+				{
+					this._wTTLOutstanding_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y != value))
+				{
+					this._wTTLOutstanding_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_loan != value))
+				{
+					this._wTTLOutstanding_Y_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_Store
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_Store;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_Store != value))
+				{
+					this._wTTLOutstanding_Y_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_NSettle
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_NSettle;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_NSettle != value))
+				{
+					this._wTTLOutstanding_Y_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F
+		{
+			get
+			{
+				return this._wTTLOutstanding_F;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F != value))
+				{
+					this._wTTLOutstanding_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_loan != value))
+				{
+					this._wTTLOutstanding_F_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_Store", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_Store
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_Store;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_Store != value))
+				{
+					this._wTTLOutstanding_F_Store = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_NSettle", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_NSettle
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_NSettle;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_NSettle != value))
+				{
+					this._wTTLOutstanding_F_NSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CAP_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CAP_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CAP_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CAP_N != value))
+				{
+					this._wTTLOutstanding_CAP_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MTH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MTH_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_MTH_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MTH_N != value))
+				{
+					this._wTTLOutstanding_MTH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MASTER_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MASTER_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_MASTER_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MASTER_N != value))
+				{
+					this._wTTLOutstanding_MASTER_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CREDIT_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CREDIT_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CREDIT_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CREDIT_N != value))
+				{
+					this._wTTLOutstanding_CREDIT_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_IOU_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_IOU_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_IOU_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_IOU_N != value))
+				{
+					this._wTTLOutstanding_IOU_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CIO_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CIO_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CIO_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CIO_N != value))
+				{
+					this._wTTLOutstanding_CIO_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CH_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_CH_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CH_N != value))
+				{
+					this._wTTLOutstanding_CH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_N != value))
+				{
+					this._wTTLOutstanding_Y_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_N_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_N_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_N_loan != value))
+				{
+					this._wTTLOutstanding_Y_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_N
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_N;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_N != value))
+				{
+					this._wTTLOutstanding_F_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_N_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_N_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_N_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_N_loan != value))
+				{
+					this._wTTLOutstanding_F_N_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CAP_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CAP_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CAP_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CAP_OD != value))
+				{
+					this._wTTLOutstanding_CAP_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MTH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MTH_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_MTH_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MTH_OD != value))
+				{
+					this._wTTLOutstanding_MTH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_MASTER_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_MASTER_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_MASTER_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_MASTER_OD != value))
+				{
+					this._wTTLOutstanding_MASTER_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CREDIT_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CREDIT_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CREDIT_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CREDIT_OD != value))
+				{
+					this._wTTLOutstanding_CREDIT_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_IOU_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_IOU_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_IOU_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_IOU_OD != value))
+				{
+					this._wTTLOutstanding_IOU_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CIO_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CIO_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CIO_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CIO_OD != value))
+				{
+					this._wTTLOutstanding_CIO_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_CH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_CH_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_CH_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_CH_OD != value))
+				{
+					this._wTTLOutstanding_CH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_OD != value))
+				{
+					this._wTTLOutstanding_Y_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_Y_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_Y_OD_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_Y_OD_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_Y_OD_loan != value))
+				{
+					this._wTTLOutstanding_Y_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_OD
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_OD;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_OD != value))
+				{
+					this._wTTLOutstanding_F_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLOutstanding_F_OD_loan", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLOutstanding_F_OD_loan
+		{
+			get
+			{
+				return this._wTTLOutstanding_F_OD_loan;
+			}
+			set
+			{
+				if ((this._wTTLOutstanding_F_OD_loan != value))
+				{
+					this._wTTLOutstanding_F_OD_loan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CAP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CAP
+		{
+			get
+			{
+				return this._wRealOutstanding_CAP;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CAP != value))
+				{
+					this._wRealOutstanding_CAP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MTH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MTH
+		{
+			get
+			{
+				return this._wRealOutstanding_MTH;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MTH != value))
+				{
+					this._wRealOutstanding_MTH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MASTER", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MASTER
+		{
+			get
+			{
+				return this._wRealOutstanding_MASTER;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MASTER != value))
+				{
+					this._wRealOutstanding_MASTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CREDIT", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CREDIT
+		{
+			get
+			{
+				return this._wRealOutstanding_CREDIT;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CREDIT != value))
+				{
+					this._wRealOutstanding_CREDIT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_IOU", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_IOU
+		{
+			get
+			{
+				return this._wRealOutstanding_IOU;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_IOU != value))
+				{
+					this._wRealOutstanding_IOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CIO", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CIO
+		{
+			get
+			{
+				return this._wRealOutstanding_CIO;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CIO != value))
+				{
+					this._wRealOutstanding_CIO = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CH
+		{
+			get
+			{
+				return this._wRealOutstanding_CH;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CH != value))
+				{
+					this._wRealOutstanding_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_Y", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_Y
+		{
+			get
+			{
+				return this._wRealOutstanding_Y;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_Y != value))
+				{
+					this._wRealOutstanding_Y = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_F", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_F
+		{
+			get
+			{
+				return this._wRealOutstanding_F;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_F != value))
+				{
+					this._wRealOutstanding_F = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CAP_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CAP_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CAP_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CAP_N != value))
+				{
+					this._wRealOutstanding_CAP_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MTH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MTH_N
+		{
+			get
+			{
+				return this._wRealOutstanding_MTH_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MTH_N != value))
+				{
+					this._wRealOutstanding_MTH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MASTER_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MASTER_N
+		{
+			get
+			{
+				return this._wRealOutstanding_MASTER_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MASTER_N != value))
+				{
+					this._wRealOutstanding_MASTER_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CREDIT_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CREDIT_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CREDIT_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CREDIT_N != value))
+				{
+					this._wRealOutstanding_CREDIT_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_IOU_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_IOU_N
+		{
+			get
+			{
+				return this._wRealOutstanding_IOU_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_IOU_N != value))
+				{
+					this._wRealOutstanding_IOU_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CIO_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CIO_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CIO_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CIO_N != value))
+				{
+					this._wRealOutstanding_CIO_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CH_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CH_N
+		{
+			get
+			{
+				return this._wRealOutstanding_CH_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CH_N != value))
+				{
+					this._wRealOutstanding_CH_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_Y_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_Y_N
+		{
+			get
+			{
+				return this._wRealOutstanding_Y_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_Y_N != value))
+				{
+					this._wRealOutstanding_Y_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_F_N", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_F_N
+		{
+			get
+			{
+				return this._wRealOutstanding_F_N;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_F_N != value))
+				{
+					this._wRealOutstanding_F_N = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CAP_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CAP_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CAP_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CAP_OD != value))
+				{
+					this._wRealOutstanding_CAP_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MTH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MTH_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_MTH_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MTH_OD != value))
+				{
+					this._wRealOutstanding_MTH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_MASTER_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_MASTER_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_MASTER_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_MASTER_OD != value))
+				{
+					this._wRealOutstanding_MASTER_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CREDIT_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CREDIT_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CREDIT_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CREDIT_OD != value))
+				{
+					this._wRealOutstanding_CREDIT_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_IOU_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_IOU_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_IOU_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_IOU_OD != value))
+				{
+					this._wRealOutstanding_IOU_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CIO_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CIO_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CIO_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CIO_OD != value))
+				{
+					this._wRealOutstanding_CIO_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_CH_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_CH_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_CH_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_CH_OD != value))
+				{
+					this._wRealOutstanding_CH_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_Y_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_Y_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_Y_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_Y_OD != value))
+				{
+					this._wRealOutstanding_Y_OD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealOutstanding_F_OD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRealOutstanding_F_OD
+		{
+			get
+			{
+				return this._wRealOutstanding_F_OD;
+			}
+			set
+			{
+				if ((this._wRealOutstanding_F_OD != value))
+				{
+					this._wRealOutstanding_F_OD = value;
 				}
 			}
 		}
