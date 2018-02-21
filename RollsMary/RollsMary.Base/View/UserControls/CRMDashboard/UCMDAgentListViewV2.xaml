@@ -176,6 +176,7 @@
                             CellStyle="{StaticResource DataGridCell_MD_Local}"
                             ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD_Local}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
                             GridLinesVisibility="None"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD_Local}"
