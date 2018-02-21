@@ -285,6 +285,8 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                             SettleInstantCommSet.wAgentCName = UcAgentCodeVM.wAgentCName;
                             SettleInstantCommSet.wUpdDt = DateTime.UtcNow.AddHours(8);
                             SettleInstantCommSet.wUpdBy = LoginInfo.wUserRid;
+
+                            SettleInstantCommSet.wSettleType = "I";//New Setting Record Should Not Have Month Instant Option
                         }
                     }
                     if (string.IsNullOrEmpty(_UcAgentCodeVM2.wAgentCodeIn))
