@@ -195,6 +195,7 @@
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowLstViewModel.cs" />
@@ -305,6 +306,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupAgentContactListView.xaml.cs">
       <DependentUpon>PopupAgentContactListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupMarkerCalculatorView.xaml.cs">
+      <DependentUpon>PopupMarkerCalculatorView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\StaffFollowDtlView.xaml.cs">
       <DependentUpon>StaffFollowDtlView.xaml</DependentUpon>
@@ -510,6 +514,10 @@
     <Page Include="View\Popup\PopupAgentContactListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupMarkerCalculatorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\StaffFollowDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>

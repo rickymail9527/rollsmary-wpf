@@ -34429,6 +34429,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 需致電.
+        /// </summary>
+        public static string txtNeedCalling {
+            get {
+                return ResourceManager.GetString("txtNeedCalling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 需要提前聯絡.
         /// </summary>
         public static string txtNeedContactBeforehand {

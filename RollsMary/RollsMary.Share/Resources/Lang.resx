@@ -26002,4 +26002,7 @@
   <data name="USD" xml:space="preserve">
     <value>USD</value>
   </data>
+  <data name="txtNeedCalling" xml:space="preserve">
+    <value>需致電</value>
+  </data>
 </root>
