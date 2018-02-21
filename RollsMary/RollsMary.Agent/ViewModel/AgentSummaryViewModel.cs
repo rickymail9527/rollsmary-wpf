@@ -451,8 +451,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private string __SelectedCurrency = "HKD";
         public string SelectedCurrency {
-            get
-            {
+            get {
                 return __SelectedCurrency;
             }
             set {
@@ -1745,14 +1744,12 @@ namespace RollsMary.Agent.ViewModel {
         public List<GetAgentSummaryCredit_UpLvl_DtlResult> AgentSummaryCredit_UpLvl_Dtl_Filter { get { return __agentSummaryCredit_UpLvl_Dtl_Filter; } set { Set(() => AgentSummaryCredit_UpLvl_Dtl_Filter, ref __agentSummaryCredit_UpLvl_Dtl_Filter, value); } }
 
         //<!--信貸額概況 CreditStatus V2-->
-        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2
-        {
+        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2 {
             get { return __agentSummaryCredit_Summary_UpLv_V2; }
             set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); }
         }
 
-        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit_Summary_UpLv_V3
-        {
+        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit_Summary_UpLv_V3 {
             get { return __agentSummaryCredit_Summary_UpLv_V3; }
             set { Set(() => AgentSummaryCredit_Summary_UpLv_V3, ref __agentSummaryCredit_Summary_UpLv_V3, value); }
         }
@@ -1823,11 +1820,9 @@ namespace RollsMary.Agent.ViewModel {
 
         private string __CreditStatusItemV3 = "ALL";
 
-        public string CreditStatusItemV3
-        {
+        public string CreditStatusItemV3 {
             get { return __CreditStatusItemV3; }
-            set
-            {
+            set {
                 Set(() => CreditStatusItemV3, ref __CreditStatusItemV3, value);
                 Load_AgentSummary_CreditInfo_V3();
             }
@@ -3370,15 +3365,12 @@ namespace RollsMary.Agent.ViewModel {
         //    }
         //}
 
-        private async void Load_AgentSummary_CreditInfo_V3(string pCurrency = "HKD")
-        {
+        private async void Load_AgentSummary_CreditInfo_V3(string pCurrency = "HKD") {
             IsCreditStatus_V2Busy = true;
-            try
-            {
+            try {
                 string _wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
 
-                Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt()
-                { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV3.First(), pCurrCode = pCurrency };
+                Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV3.First(), pCurrCode = pCurrency };
 
                 Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _u = await GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
 
@@ -3386,15 +3378,11 @@ namespace RollsMary.Agent.ViewModel {
 
                 AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
 
-            }
-            catch (Exception)
-            {
+            } catch (Exception) {
                 AgentSummaryCredit_Summary_UpLv_V3 = null;
 
                 ShowMessage(DialogType.Error, Lang.global_msgError);
-            }
-            finally
-            {
+            } finally {
                 IsCreditStatus_V2Busy = false;
             }
         }
@@ -4588,7 +4576,7 @@ namespace RollsMary.Agent.ViewModel {
                     IsShowCreditStatus_V2Dtl = !IsShowCreditStatus_V2Dtl;
                     break;
 
-               
+
 
 
 
@@ -7376,6 +7364,11 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     break;
 
+                case "PopMarkerCalculator":
+                    CreatePopup(typeof(View.Popup.PopupMarkerCalculatorView), "", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn },
+                          true, ActionType.NONE, true, true, true, ScrollBarVisibility.Auto);
+                    break;
+
             }
             #endregion Call Popup
 
@@ -8418,10 +8411,8 @@ namespace RollsMary.Agent.ViewModel {
             });
         }
 
-        private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode)
-        {
-            return GetAgentSummaryCredit_UpLvl_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt()
-            {
+        private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
+            return GetAgentSummaryCredit_UpLvl_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
                 pAgentCodeIn = pAgentCodeIn,
                 pIsUpAgent = pIsUpAgent,
                 pType = pType,

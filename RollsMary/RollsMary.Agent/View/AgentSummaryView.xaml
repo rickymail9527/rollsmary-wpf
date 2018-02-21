@@ -4733,7 +4733,26 @@
                                     Style="{StaticResource ListBoxStyle}"
                                     
                                     />
-                                
+
+                                <TextBlock Style="{DynamicResource FontAwesome}" FontSize="18" Margin="2,0,0,0" Cursor="Hand">
+                                        <Run Text="&#xf1ec;" />
+                                            <i:Interaction.Triggers>
+
+                                            <i:EventTrigger EventName="MouseEnter">
+
+                                                <i:InvokeCommandAction Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}">
+                                                    <i:InvokeCommandAction.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="PopMarkerCalculator" />
+                                                    </MultiBinding>
+                                                    </i:InvokeCommandAction.CommandParameter>
+                                                </i:InvokeCommandAction>
+
+                                            </i:EventTrigger>
+
+                                        </i:Interaction.Triggers>
+                                </TextBlock>
+
                             </StackPanel>
 
                             <dxg:GridControl

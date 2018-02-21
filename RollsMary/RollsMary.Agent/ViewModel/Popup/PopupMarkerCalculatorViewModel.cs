@@ -1,12 +1,11 @@
-﻿using RollsMary.Agent.Service;
+﻿using RollsMary.Agent.Model;
+using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Data.DataContext.AgentContext;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -30,7 +29,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private AgentRepository __repository = new AgentRepository();
         private bool __isOnlyUpdatePhoto = false;
 
-        private List<GetAgentAuthByCodeInResult> __AuthLst = new List<GetAgentAuthByCodeInResult>();
+        //private List<GetAgentAuthByCodeInResult> __AuthLst = new List<GetAgentAuthByCodeInResult>();
 
         private string __wYear = string.Empty;
         private string __wMonth = string.Empty;
@@ -214,6 +213,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
+        private ObservableCollection<IOUSplitModel> __IOUSplitLst = null;
+
+        public ObservableCollection<IOUSplitModel> IOUSplitLst {
+            get { return __IOUSplitLst; }
+            set { Set(() => IOUSplitLst, ref __IOUSplitLst, value); }
+        }
+
         public bool IsPageActionNew { get { return PageActionType == ActionType.INSERT; } }
 
         private string __wIOUType = "IOU";
@@ -375,6 +381,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public override void Preload() {
             if (ParamIn != null) {
                 //LoadContactLst();
+                UcAgentVM.wAgentCodeIn = ((ModelBase)ParamIn).bAgentCodeIn;
             }
 
             base.Preload();
