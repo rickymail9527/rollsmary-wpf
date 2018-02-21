@@ -75,8 +75,8 @@
                             </GridViewColumn>-->
 
                             <!-- 0 -->
-                            <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" Width="{Binding WidthAgentCodeCol}"
-                                            DisplayMemberBinding="{Binding wAgentCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" Width="{Binding WidthAgentCodeCol}"
+                                            CellTemplate="{StaticResource Template_AgentCode}"/>
 
                             <!-- 1 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtComp}"
@@ -92,7 +92,7 @@
 
                             <!-- 4 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"
-                                            DisplayMemberBinding="{Binding wPlayType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
+                                            DisplayMemberBinding="{Binding wPlayType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.Options}}"/>
 
                             <!-- 5 -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtCash_CommRate}">

@@ -178,6 +178,7 @@
 
         public const string SETTLEINSTANT = "SETTLEINSTANT";
         public const string SETTLEINSTANTV2 = "SETTLEINSTANTV2";
+        public const string SETTLEINSTANT_V3 = "SETTLEINSTANT_V3";
 
         public const string POPUPREMARK = "POPUPREMARK";
         public const string POPUPCUSTOMERREMARK = "POPUPCUSTOMERREMARK";

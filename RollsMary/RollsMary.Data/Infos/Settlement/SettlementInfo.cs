@@ -2595,7 +2595,7 @@ namespace RollsMary.Data.Infos.Settlement {
 
                     _rtn = _dc.SetSettleInstantV3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pShowType,
                         pRt.pCreateRec, pRt.pMode, pRt.pSettleTranNo, pRt.pUpdBy, pRt.pDeductExpOpt, pRt.pInstantCardCodeIn, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _XML, _XMLRate).ToList();
+                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _XML, _XMLRate, pRt.pGuid).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

@@ -297,6 +297,8 @@ namespace RollsMary.Settlement.ViewModel {
                         GetSettleTranInstantResult _data = pParam.bData as GetSettleTranInstantResult;
                         if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" && _data.wInstantVersion == "V2")
                             DeleteDataV2(_data);
+                        else if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" && _data.wInstantVersion == "V3")
+                            DeleteDataV3(_data);
                         else
                             DeleteData(_data);
 
@@ -432,6 +434,8 @@ namespace RollsMary.Settlement.ViewModel {
                 if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" && _data.wInstantVersion == "V2") {
                     strReportName = "rSettleTranInstantV2";
 
+                } else if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" && _data.wInstantVersion == "V3") {
+                    strReportName = "rSettleTranInstantV3";
                 } else {
                     strReportName = "rSettleTranInstant";
                     if (_data.wCompLocationGrp != "mac01")
@@ -550,6 +554,13 @@ namespace RollsMary.Settlement.ViewModel {
                 strExtend = "";
                 if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" && _data.wInstantVersion == "V2") {
                     strReportName = "rSettleTranInstantV2";
+                    if (_data.wPaidBy.ToString() == "")
+                        sUpdBy = LoginInfo.wUserRid;
+                    else
+                        sUpdBy = _data.wPaidBy;
+                } else if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" && _data.wInstantVersion == "V3") {
+                    strReportName = "rSettleTranInstantV3";
+
                     if (_data.wPaidBy.ToString() == "")
                         sUpdBy = LoginInfo.wUserRid;
                     else
@@ -750,6 +761,65 @@ namespace RollsMary.Settlement.ViewModel {
             };
             //GetSettleInstantInfoRp _u = await __repository.GetSettleInstantInfo(_rt);
             SetSettleInstantV2Rp _u = await __repository.SetSettleInstantV2(_rt);
+            if (_u.wRecordCount > 0) {
+                if (_u.wLst.FirstOrDefault().wRtnStatus == "OK") {
+                    ShowMessage(DialogType.Information, Lang.txtFinished);
+
+                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    //_smsModel.wAgentCodeIn = _data.wAgentCodeIn;
+                    _smsModel.pSettleTranNo = pData.wSettleTranNo;
+                    _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                    //.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).ToList();
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+
+                    LoadData();
+                } else {
+                    ShowMessage(DialogType.Error, _u.wLst.FirstOrDefault().wRtnStatus);
+                    IsBusy = false;
+                }
+            } else {
+                ShowMessage(DialogType.Information, Lang.txtProcessFailed);
+                IsBusy = false;
+            }
+        }
+
+        private async void DeleteDataV3(GetSettleTranInstantResult pData) {
+            //GetSettleInstantInfoRt _rt = new GetSettleInstantInfoRt() {          
+            //spqGetSettleInstantInfoRt _rt = new spqGetSettleInstantInfoRt() {
+            SetSettleInstantV3Rt _rt = new SetSettleInstantV3Rt() {
+                pCompNo = LoginInfo.wCompNo,
+                pCageCodeIn = LoginInfo.wCageCodeIn,
+                pDate = LoginInfo.wInputDate,
+                pShift = LoginInfo.wInputShift,
+                pYearMth = LoginInfo.wYearMth,
+                pAgentCodeIn = pData.wAgentCodeIn,
+                pLineGrp = pData.wLineGrp,
+                pShowType = "D",
+                pCreateRec = "N",
+                pMode = "X",
+                pSettleTranNo = pData.wSettleTranNo,
+                pUpdBy = __updByUserRID,
+                pDeductExpOpt = 9,
+                pInstantCardCodeIn = "",
+                pLocationGrp = pData.wCompLocationGrp,
+                pGlobalPointFxRate = 0,
+                pCustomerRid = 0,
+                pAuthBy = __authByUserRID,
+                pCounter = "1",
+                pRemark = __remarkCancel,
+                pSettleType = string.Empty,
+                pHavePoint = "",
+                pCurrLst = null,
+                pCommLst = null,
+                pGuid = ""
+            };
+            //GetSettleInstantInfoRp _u = await __repository.GetSettleInstantInfo(_rt);
+            SetSettleInstantV3Rp _u = await __repository.SetSettleInstantV3(_rt);
             if (_u.wRecordCount > 0) {
                 if (_u.wLst.FirstOrDefault().wRtnStatus == "OK") {
                     ShowMessage(DialogType.Information, Lang.txtFinished);

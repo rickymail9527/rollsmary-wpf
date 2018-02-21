@@ -238,6 +238,7 @@ namespace RollsMary.Settlement.ViewModel {
                     pSettleType = _spvm.UcList3VM.SelectedValue
                 });
                 if (_rp.wLst == null || _rp.wLst.Count() == 0) {
+                    SettleInstantCommSetLst = new DataList<GetSettleInstantCommSetLstResult>();
                     ShowMessage(DialogType.Information, Lang.txtNoData);
                 } else {
                     SettleInstantCommSetLst = new DataList<GetSettleInstantCommSetLstResult>(_rp.wLst);
@@ -347,7 +348,7 @@ namespace RollsMary.Settlement.ViewModel {
             if (string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn) && _spvm.UcList2VM.SelectedValue == "Y" && _spvm.UcList1VM.SelectedValue == "I") {
                 ShowMessage(DialogType.Warning, Lang.msgErrMustInputAgentIfDownLvSelected);
                 return false;
-            } else if (_spvm.UcCompanyVM2.SelectedCompany.wCompNo == 0 && _spvm.UcList1VM.SelectedValue == "I") {
+            } else if (_spvm.UcCompanyVM2.SelectedCompany.wCompNo == 0 && _spvm.UcList1VM.SelectedValue == "I" && string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Warning, Lang.msgErrMustInputAgentIfGroupIndividualSelected);
                 return false;
             } else {

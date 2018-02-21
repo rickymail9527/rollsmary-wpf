@@ -240,6 +240,7 @@ namespace RollsMary.Agent.ViewModel {
             NewAuthorizeCommand = new RelayCommand(OnNewAuthorizeCommand);
             AddNewIOUCommand = new RelayCommand(OnAddNewIOUCommand);
             SettleTranCommand = new RelayCommand(OnSettleTranCommand);
+            SettleTran_V3Command = new RelayCommand(OnSettleTran_V3Command);
             CreateLIMOBookingCommand = new RelayCommand(OnCreateLIMOBookingCommand);
             AddNewExpCommand = new RelayCommand(OnAddNewExpCommand);
             EditCreditCommand = new RelayCommand(OnEditCreditCommand);
@@ -284,6 +285,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand NewAuthorizeCommand { get; private set; }
         public RelayCommand AddNewIOUCommand { get; private set; }
         public RelayCommand SettleTranCommand { get; private set; }
+        public RelayCommand SettleTran_V3Command { get; private set; }
         public RelayCommand CreateLIMOBookingCommand { get; private set; }
         public RelayCommand AddNewExpCommand { get; private set; }
         public RelayCommand EditCreditCommand { get; private set; }
@@ -2247,6 +2249,7 @@ namespace RollsMary.Agent.ViewModel {
                                 VisEditCredit = VisNewUnderAgent = Visibility.Visible;
                             } else {
                                 VisSettleTranInstant = Visibility.Visible;
+                                VisSettleTranInstant_V3 = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" ? Visibility.Visible : Visibility.Collapsed;
                             }
                         } else if (AgentSummaryData.wType == "STORE") {
                             VisEditAgent = VisWithdrawChipBook = Visibility.Visible;
@@ -3858,6 +3861,10 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void OnSettleTran_V3Command() {
+            CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3View", ViewModelCode.SETTLEINSTANT, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bData = UcTopDateVM.wYearMth }, ActionType.EDIT);
+        }
+
         private void OnCreateLIMOBookingCommand() {
             CreatePopup("RollsMary.Others.dll", "RollsMary.Others.View.LIMOBookingView", "", new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn }, true, ActionType.NONE);
         }
@@ -4337,6 +4344,9 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility _VisSettleTranInstant = Visibility.Collapsed;
         public Visibility VisSettleTranInstant { get { return _VisSettleTranInstant; } set { Set(() => VisSettleTranInstant, ref _VisSettleTranInstant, value); } }
+
+        private Visibility _VisSettleTranInstant_V3 = Visibility.Collapsed;
+        public Visibility VisSettleTranInstant_V3 { get { return _VisSettleTranInstant_V3; } set { Set(() => VisSettleTranInstant_V3, ref _VisSettleTranInstant_V3, value); } }
 
         private Visibility _VisCreateLIMO = Visibility.Collapsed;
         public Visibility VisCreateLIMO { get { return _VisCreateLIMO; } set { Set(() => VisCreateLIMO, ref _VisCreateLIMO, value); } }

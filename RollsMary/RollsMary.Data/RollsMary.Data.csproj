@@ -608,6 +608,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSalarySummary_SelectReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstantReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstantV2Report.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstantV3Report.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstant_ForeginReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptForeignCompWLReportV2.cs" />
@@ -1400,6 +1401,30 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV2.Designer.cs">
       <DependentUpon>AtRptSettleTranInstantV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.Designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3_CommSub.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3_DrinkSub.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3_PointSub.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstant_Foreign.cs">
       <SubType>Component</SubType>
@@ -4222,6 +4247,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV2.resx">
       <DependentUpon>AtRptSettleTranInstantV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.resx">
+      <DependentUpon>AtRptSettleTranInstantV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.resx">
+      <DependentUpon>AtRptSettleTranInstantV3_CommSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.resx">
+      <DependentUpon>AtRptSettleTranInstantV3_DrinkSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.resx">
+      <DependentUpon>AtRptSettleTranInstantV3_PointSub.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstant_Foreign.resx">
       <DependentUpon>AtRptSettleTranInstant_Foreign.cs</DependentUpon>

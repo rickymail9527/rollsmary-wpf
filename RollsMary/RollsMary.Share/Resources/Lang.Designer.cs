@@ -25274,6 +25274,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投即出咭戶口.
+        /// </summary>
+        public static string txtEasyBetInstantCardAgent {
+            get {
+                return ResourceManager.GetString("txtEasyBetInstantCardAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 好E投月結未離場報表.
         /// </summary>
         public static string txtEasyBetMth {
@@ -41325,11 +41334,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 公司IOU轉碼(萬).
+        /// </summary>
+        public static string txtRolling_CI_10K {
+            get {
+                return ResourceManager.GetString("txtRolling_CI_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IOU轉碼(萬).
+        /// </summary>
+        public static string txtRolling_I_10K {
+            get {
+                return ResourceManager.GetString("txtRolling_I_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 月息轉碼(萬).
         /// </summary>
         public static string txtRolling_MI_10K {
             get {
                 return ResourceManager.GetString("txtRolling_MI_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股本轉碼(萬).
+        /// </summary>
+        public static string txtRolling_S_10K {
+            get {
+                return ResourceManager.GetString("txtRolling_S_10K", resourceCulture);
             }
         }
         
@@ -59890,6 +59926,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSETTLEINSTANT_Core {
             get {
                 return ResourceManager.GetString("typeSETTLEINSTANT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 即出佣金V3.
+        /// </summary>
+        public static string typeSETTLEINSTANT_V3_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEINSTANT_V3_Core", resourceCulture);
             }
         }
         

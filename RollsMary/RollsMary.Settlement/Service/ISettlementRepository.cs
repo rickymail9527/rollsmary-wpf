@@ -257,5 +257,11 @@ namespace RollsMary.Settlement.Service {
         Task<OnlyMsgRp> SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt);
 
         Task<OnlyMsgRp> SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt);
+
+        Task<GetSettleInstantCardSetLst_ByAgentRp> GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt);
+
+        Task<GetSettleInstantRollingV3Rp> GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt);
+
+        Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt);
     }
 }

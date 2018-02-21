@@ -79,6 +79,9 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public List<eCommRateLstV3> pCommLst { get; set; }
+
+        [DataMember]
+        public string pGuid { get; set; }
     }
 
     [DataContract]

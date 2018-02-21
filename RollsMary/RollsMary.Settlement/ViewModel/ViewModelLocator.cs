@@ -71,6 +71,7 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
                 SimpleIoc.Default.Register<SettleInstantLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
+                SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
 
@@ -118,6 +119,7 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
                 SimpleIoc.Default.Register<SettleInstantLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
+                SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
             }
 
         }
@@ -410,6 +412,13 @@ namespace RollsMary.Settlement.ViewModel {
             return _vm;
         }
 
+        public static SettleInstantV3ViewModel SettleInstantV3(string pKey) {
+            string _key = Func.Get_RealKey<SettleInstantV3ViewModel>(pKey);
+            SettleInstantV3ViewModel _vm = ServiceLocator.Current.GetInstance<SettleInstantV3ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -457,6 +466,7 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopCustomerLstViewModel>();
             SimpleIoc.Default.Unregister<SettleInstantLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAddSettleInstantCommViewModel>();
+            SimpleIoc.Default.Unregister<SettleInstantV3ViewModel>();
         }
     }
 }

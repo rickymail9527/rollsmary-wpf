@@ -26097,5 +26097,23 @@
   </data>
   <data name="msgErrMustInputAgentIfGroupIndividualSelected" xml:space="preserve">
     <value>選集團 + 個人，必需入戶口</value>
-  </data>  
+  </data>
+  <data name="txtEasyBetInstantCardAgent" xml:space="preserve">
+   <value>好E投即出咭戶口</value>
+ </data>
+  <data name="txtHavePoint" xml:space="preserve">
+   <value>有積分</value>
+ </data>
+  <data name="txtRolling_S_10K" xml:space="preserve">
+    <value>股本轉碼(萬)</value>
+  </data>
+  <data name="txtRolling_I_10K" xml:space="preserve">
+    <value>IOU轉碼(萬)</value>
+  </data>
+  <data name="txtRolling_CI_10K" xml:space="preserve">
+    <value>公司IOU轉碼(萬)</value>
+  </data>
+  <data name="typeSETTLEINSTANT_V3_Core" xml:space="preserve">
+    <value>即出佣金V3</value>
+  </data>
 </root>
