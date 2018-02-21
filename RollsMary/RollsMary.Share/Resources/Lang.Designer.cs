@@ -64918,7 +64918,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 確認積分HKD.
+        ///   Looks up a localized string similar to 確認積分.
         /// </summary>
         public static string wConfirmPoint {
             get {
