@@ -397,6 +397,9 @@ namespace CRM.Master.ViewModel {
             } else if (RoomAllotmentQuantityResultData.wStatus == null || RoomAllotmentQuantityResultData.wStatus == '\0') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wStatus)));
                 return false;
+            } else if (IsSPeriod && wEndDate == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wEndDate)));
+                return false;
             }
 
             if (IsSPeriod) {
@@ -448,6 +451,11 @@ namespace CRM.Master.ViewModel {
                 };
 
                 actionResult.pAllotmentHotelDtlResults = LoadRoomAllotmentQuantityDtlLst(RoomAllotmentQuantityDtlData).ToArray();
+
+                //中止操作，要这样设置 才会T掉eAllotmentHotelDaily表的相关数据，同时也check 是否可用做中止操作
+                if (RoomAllotmentQuantityResultData.wStatus == 'T') {
+                    actionResult.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();
+                }
 
                 // ParamIn.bActionType = ActionType.DELETE;
 

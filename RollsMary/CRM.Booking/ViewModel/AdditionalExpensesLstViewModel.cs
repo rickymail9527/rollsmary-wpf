@@ -504,7 +504,7 @@ namespace CRM.Booking.ViewModel {
             }
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wStatus = 'T';
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = RollsMary.Share.Utils.Now;
 
             ActionAdditionalExpensesResultData.pBookingResult = new SetBookingResult();
             ActionAdditionalExpensesResultData.pBookingResult.RowID = result.wBookingRefRid;

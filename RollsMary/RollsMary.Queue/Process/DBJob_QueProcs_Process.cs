@@ -96,6 +96,19 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessThumbnailPhoto(string pGuid) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+
+            try {
+                __info.ProcessThumbnailPhoto(pGuid, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
 
         public void SetChipTranIntSMSRequest(string pYear, string pMonth) {
             string pMsg = "";

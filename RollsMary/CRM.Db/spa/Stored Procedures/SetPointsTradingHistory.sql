@@ -41,7 +41,26 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('ePointsTradingHistory', '', 'Y', '', '', '')
-			RowID BIGINT, wPointsTradingRid BIGINT, wAgentCodeIn VARCHAR(14), wPointsType VARCHAR(30), wTradingType VARCHAR(30), wDiscountRatio NUMERIC(18,4), wPoint NUMERIC(18,4), wTradingDate DATE, wCurrCode VARCHAR(3), wMoneyAmt NUMERIC(18,4), wProfit NUMERIC(18,4), wPaymentStatus VARCHAR(30), wRemark NVARCHAR(200), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			RowID BIGINT, 
+            wPointsTradingRid BIGINT, 
+            wAgentCodeIn VARCHAR(14), 
+            wPointsType VARCHAR(30), 
+            wTradingType VARCHAR(30), 
+            wDiscountRatio NUMERIC(18,4), 
+            wPoint NUMERIC(18,4), 
+            wTradingDate DATE, 
+            wCurrCode VARCHAR(3), 
+            wMoneyAmt NUMERIC(18,4), 
+            wProfit NUMERIC(18,4), 
+            wPaymentStatus VARCHAR(30), 
+            wRemark NVARCHAR(200), 
+            wStatus CHAR(1), 
+            wCrtDt DATETIME2, 
+            wCrtBy BIGINT, 
+            wUpdDt DATETIME2, 
+            wUpdBy BIGINT,
+            wPaymentTime DATETIME2(7),
+            wDelReason NVARCHAR(500)
 		);		 
 	    
         BEGIN TRY		               
@@ -87,7 +106,9 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wPaymentTime,
+                              wDelReason
                             )
                             SELECT
 									-- PRINT [dbo].[fnGetAllFieldNameInTable]('ePointsTradingHistory', '', 'N', '', 'Y', 's')
@@ -108,7 +129,9 @@ AS
                                     wCrtDt = dbo.fnUTC8Now() ,
                                     wCrtBy = s.wCrtBy ,
                                     wUpdDt = dbo.fnUTC8Now() ,
-                                    wUpdBy = s.wUpdBy
+                                    wUpdBy = s.wUpdBy,
+                                    wPaymentTime=s.wPaymentTime,
+                                    wDelReason=s.wDelReason
                             FROM    #sDataSet_SetPointsTradingHistory s;
                 END;
             ELSE
@@ -132,7 +155,9 @@ AS
                                 wCrtDt = tmp.wCrtDt ,
                                 wCrtBy = tmp.wCrtBy ,
                                 wUpdDt = dbo.fnUTC8Now() ,
-                                wUpdBy = tmp.wUpdBy
+                                wUpdBy = tmp.wUpdBy,
+                                wPaymentTime=tmp.wPaymentTime,
+                                wDelReason=tmp.wDelReason
                         FROM    dbo.ePointsTradingHistory AS d
                                 INNER JOIN #sDataSet_SetPointsTradingHistory tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;
@@ -141,7 +166,10 @@ AS
                     IF @pActionType = 'D'
                         BEGIN						
                             UPDATE  d
-                            SET     wStatus = 'T'
+                            SET wStatus = 'T',
+                                wDelReason=t.wDelReason, 
+                                wUpdBy= t.wUpdBy, 
+                                wUpdDt = dbo.fnUTC8Now()
                             FROM    dbo.ePointsTradingHistory d
                                     INNER JOIN #sDataSet_SetPointsTradingHistory t ON d.RowID = t.RowID;
                         END;

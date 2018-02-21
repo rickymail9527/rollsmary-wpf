@@ -377,6 +377,8 @@ namespace CRM.Booking.ViewModel {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void OnUcList12VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            // 此處要先設置為空再Update，否則更新不了ListView
+            VisibleCustomColumn = null;
             VisibleCustomColumn = sender as Option;
         }
 
@@ -534,7 +536,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid = _result.wBookingRid;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wIsRefund = _result.wIsRefund;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = DateTime.Now;
+                ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpiryDt = _result.wExpiryDt;
             }
         }

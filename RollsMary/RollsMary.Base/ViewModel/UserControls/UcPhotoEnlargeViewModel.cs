@@ -582,20 +582,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     byte[] imageData = _ImageBin.ToArray();
                     BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
 
-                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
 
 
 
                     //_myImage.Width = 128;
                     //_myImage.Stretch = Stretch.Uniform;
                     _myImage.Source = bitmap;
-                    _myPanel.Children.Add(_myImage);
-
-                    _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
-                    _myPanel.Arrange(new Rect(new Point(0, 0), _myPanel.DesiredSize));
-
-                    _dialog.PrintVisual(_myPanel, "Print Image");
+                } else {
+                    _myImage.Source = wPhoto;
                 }
+                _myPanel.Children.Add(_myImage);
+
+                _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
+                _myPanel.Arrange(new Rect(new Point(0, 0), _myPanel.DesiredSize));
+
+                _dialog.PrintVisual(_myPanel, "Print Image");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             }
@@ -614,48 +616,38 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //MemoryStream _ms = new MemoryStream();
                 //JpegBitmapEncoder encoder = new JpegBitmapEncoder();
 
+                MemoryStream _ms = new MemoryStream();
+                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
 
                 GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
                     pSizeType = 'O',
                     pGuid = this.wPhotoGuid
 
                 });
-                if (_PhotoRp.wRecordCount > 0) {
-                    Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
-                    byte[] imageData = _ImageBin.ToArray();
-                    BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
+                try {
+                    if (_PhotoRp.wRecordCount > 0) {
+                        Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
+                        byte[] imageData = _ImageBin.ToArray();
+                        ImageSourceConverter c = new ImageSourceConverter();
+                        BitmapSource bitmap = (BitmapSource)c.ConvertFrom(imageData);
 
-                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+                        bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
 
-                    MemoryStream _ms = new MemoryStream();
-                    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-
-                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    } else {
+                        encoder.Frames.Add(BitmapFrame.Create(wPhoto));
+                    }
                     encoder.Save(_ms);
 
                     using (var stream = dialog.OpenFile()) {
                         var writer = new BinaryWriter(stream);
                         writer.Write(_ms.ToArray());
                     }
-
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
                 }
-
-
-                //encoder.Frames.Add(BitmapFrame.Create(wPhoto));
-                //encoder.Save(_ms);
-
-                //using (var stream = dialog.OpenFile()) {
-                //    var writer = new BinaryWriter(stream);
-                //    writer.Write(_ms.ToArray());
-                //}
-
-
-
             }
         }
-
-
-
 
         private void OnCloseCommand() {
 

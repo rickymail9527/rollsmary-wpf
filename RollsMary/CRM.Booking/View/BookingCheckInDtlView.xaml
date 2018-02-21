@@ -30,6 +30,7 @@
                 <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -282,7 +283,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="{Binding IsNotCancelled}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding CheckInServiceResult.wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding CheckInServiceResult.wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
@@ -295,7 +296,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="{Binding IsNotCancelled}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding CheckInServiceResult.wDepartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding CheckInServiceResult.wDepartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
@@ -318,7 +319,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="{Binding IsNotCancelled}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding CheckInServiceResult.wArrivalTimeToG15nG16, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding CheckInServiceResult.wArrivalTimeToG15nG16, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
@@ -524,7 +525,7 @@
                                             Width="220"
                                             Margin="5,0,0,0"
                                             IsEnabled="False"
-                                            SelectedDate="{Binding ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                            SelectedDate="{Binding ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                             Style="{StaticResource DatePickerStyle}" />
 
                                         <TextBlock
@@ -643,7 +644,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravDocType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wDocumentNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

@@ -101,6 +101,8 @@
 
 
 
+
+
 GO
 
 
@@ -178,4 +180,16 @@ CREATE NONCLUSTERED INDEX [PI_eBookingRoom_02]
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'是否選擇旅遊套票', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingRoom', @level2type = N'COLUMN', @level2name = N'wUseTravelPkg';
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_05]
+    ON [dbo].[eBookingRoom]([wStatus] ASC, [wBookingRid] ASC)
+    INCLUDE([RowID], [wBookingStatus], [wEndtDate], [wStartDate]);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_04]
+    ON [dbo].[eBookingRoom]([wStatus] ASC, [wEndtDate] ASC, [wBookingStatus] ASC)
+    INCLUDE([RowID], [wBookingRid], [wStartDate]);
 

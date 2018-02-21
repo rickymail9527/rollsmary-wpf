@@ -225,6 +225,7 @@ namespace RollsMary.Expense.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
+                    //不能更改搜尋KeyWords, So不用加上SearchStr_Org, 
                     LoadData();
                     break;
             }

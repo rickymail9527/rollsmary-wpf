@@ -416,6 +416,13 @@ namespace CRM.Data.Infos.Inventory {
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                             XElement pXML = null;
                             string _pXMLStr = string.Empty;
+
+                            if (pRt.pLst != null)
+                                pRt.pLst.ForEach(item => item.wMaturityDate = !string.IsNullOrEmpty(item?.wMaturityDt) ? Convert.ToDateTime(item.wMaturityDt) : item.wMaturityDate);
+
+                            if (pRt.pDtlLst != null)
+                                pRt.pDtlLst.ForEach(item => item.wValidDate = !string.IsNullOrEmpty(item?.wValidDt) ? Convert.ToDateTime(item.wValidDt) : item.wValidDate);
+
                             if (pRt.pDtlLst != null) {
                                 List<GetPurchaseDtlResult> _dtl = pRt.pDtlLst.Where(q => q.RecordState != "I").ToList();
                                 if (_dtl != null && _dtl.Count > 0) {

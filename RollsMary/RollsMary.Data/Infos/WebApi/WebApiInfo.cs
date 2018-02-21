@@ -1771,6 +1771,22 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<GetAgentByAgentCode_WebApiResult> GetAgentByAgentCode_WebApi(GetAgentByAgentCodeRt pRt, ref string pMsg) {
+            var _rtnList = new List<GetAgentByAgentCode_WebApiResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentByAgentCode_WebApi(pRt.pLineGrp, pRt.pAgentCode, pRt.pAgentCodeIn, pRt.pCompNo, pRt.pUserRid, pRt.pIncludeTerminate, pRt.pLocation).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentByAgentCode_WebApi", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public void Telb_SetAgentPassword(Telb_SetAgentPasswordRt pRt, ref string pReturnCode, ref int? pErrCode, ref string pMsg) {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
@@ -6849,6 +6865,26 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        // 1.16  Get CHIPI Detail (存單明細)
+        public List<SUN_GetChipiDtlResult> SUN_GetChipiDtl(SUN_GetCHIPIDetailRt pRt, ref string pMsg) {
+            List<SUN_GetChipiDtlResult> _rtnList = new List<SUN_GetChipiDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+
+                    _dc.CommandTimeout = 180;
+
+                    _rtnList = _dc.SUN_GetChipiDtl(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUN_GetChipiDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
         public List<SUN_GetShareRollingRankResult> SUN_GetShareRollingRank(SUN_ShareRollingRankRt pRt, ref string pMsg) {
             List<SUN_GetShareRollingRankResult> _rtnList = new List<SUN_GetShareRollingRankResult>();
@@ -8756,6 +8792,22 @@ namespace RollsMary.Data.Infos.WebApi {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetVLineAgentScene", _ex);
                 throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUN_SetBindingSunAppTelResult> SUN_SetBindingSunAppTel(string pAgentCodeIn, string pBindingSunAppTel, ref int? pErrCode, ref string pMsg) {
+            List<SUN_SetBindingSunAppTelResult> _rtnLst = new List<SUN_SetBindingSunAppTelResult>();
+
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.SUN_SetBindingSunAppTel(pAgentCodeIn, pBindingSunAppTel, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception ex) {
+                pMsg = ex.Message;
+                AcsUtils.WriteEvtLog("SUN_SetBindingSunAppTel", ex);
+                throw new Exception(ex.Message);
             }
         }
 		

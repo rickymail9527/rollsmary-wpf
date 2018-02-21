@@ -60,6 +60,21 @@
                             IsEnabled="{Binding IsActive}"
                             Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wDept}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding DepartmentLst}"
+                                SelectedValue="{Binding RoomAllotmentResultData.wDept, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel
+                            DockPanel.Dock="Top"
+                            IsEnabled="{Binding IsActive}"
+                            Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.txtRoomAllotmentName}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>

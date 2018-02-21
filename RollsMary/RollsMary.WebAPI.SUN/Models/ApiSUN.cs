@@ -392,6 +392,33 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string currency_code { get; set; }
         public decimal net_point { get; set; }
     }
+    // 1.16  Get CHIPI Detail (存單明細)
+    public class CHIPIDtlLst : WsMsg {
+        public List<CHIPIData> data { get; set; }
+        public CHIPIDtlLst() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+            data = new List<CHIPIData>();
+        }
+    }
+
+    public class CHIPIData {
+        public string process_type_TT { get; set; }
+        public string process_type { get; set; }
+        public DateTime? process_time { get; set; }
+        public string company_no_TT { get; set; }
+        public int company_no { get; set; }
+        public string company_name { get; set; }
+        public string depositor { get; set; }
+        public string reference_no { get; set; }
+        public string currency_code_TT { get; set; }
+        public string currency_code { get; set; }
+        public decimal freeze_deposit { get; set; }
+        public string remark { get; set; }
+
+    }
 
     // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
     public class ShareRollingRankLst : WsMsg {

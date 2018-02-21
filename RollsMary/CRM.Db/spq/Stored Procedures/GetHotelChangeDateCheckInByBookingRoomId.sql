@@ -42,7 +42,7 @@ AS
                         CASE WHEN @pLangCd = 'en-gb' THEN USR.wName
                              ELSE USR.wCName
                         END AS wStaffReqForAmendments ,
-                        CAST(GETDATE() AS DATETIME2) AS wDebitDate ,
+                        CAST(CAST(GETDATE() AS DATE) AS DATETIME2) AS wDebitDate ,
                         CAST(COALESCE(EBK.wAsstBooker, '') AS NVARCHAR(200)) AS [wAssistanceBookerName] ,
                         EBK.wAssBookerTel AS [wAssistanceBookerPhone] ,
                         BR.[wStartDate] AS wNewStartDate ,

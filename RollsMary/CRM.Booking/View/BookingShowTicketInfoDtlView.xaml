@@ -32,6 +32,7 @@
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -258,7 +259,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="True"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                             Visibility="{Binding IsShowFullDay, Converter={convert:ComparisonConverter CompareType=Contains}, ConverterParameter='False'}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
@@ -269,7 +270,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="True"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
                                             Visibility="{Binding IsShowFullDay, Converter={convert:ComparisonConverter CompareType=Contains}, ConverterParameter='True'}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
@@ -342,7 +343,7 @@
                                             Margin="5,0,0,0"
                                             IsEnabled="False"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+                                            Text="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
 
                                         <!--<DatePicker
                                                 Width="220"
@@ -564,7 +565,7 @@
                                             Width="220"
                                             Margin="5,0,0,0"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
                                         <!--<uc:UcDateView x:Name="dpGetDate" DataContext="{Binding UcGetTicketTimeVM}" />-->
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Visibility="Hidden">
@@ -690,7 +691,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

@@ -86,5 +86,38 @@ namespace CRM.Booking.Helper {
             }
         }));
         #endregion
+
+        #region 日期是否可以為空，如果不允許為空，當值為空時，選擇上一次的有效值
+        private static DateTime? GetSelectedDate(DependencyObject obj) => (DateTime?)obj.GetValue(SelectedDateProperty);
+        private static void SetSelectedDate(DependencyObject obj, DateTime? value) => obj.SetValue(SelectedDateProperty, value);
+        private static readonly DependencyProperty SelectedDateProperty = DependencyProperty.RegisterAttached("SelectedDate", typeof(DateTime?), typeof(CalendarUtils), new FrameworkPropertyMetadata(DateTime.Now));
+
+        public static bool GetAllowNull(DependencyObject obj) => (bool)obj.GetValue(AllowNullProperty);
+        public static void SetAllowNull(DependencyObject obj, bool value) => obj.SetValue(AllowNullProperty, value);
+        public static readonly DependencyProperty AllowNullProperty = DependencyProperty.RegisterAttached("AllowNull", typeof(bool), typeof(CalendarUtils), new FrameworkPropertyMetadata(true, (sender, e) => {
+            var datePicker = sender as DatePicker;
+            if (datePicker != null) {
+                datePicker.SelectedDateChanged -= DatePicker_SelectedDateChanged;
+                datePicker.LostFocus -= DatePicker_LostFocus;
+
+                if (!(bool)e.NewValue) {
+                    datePicker.SelectedDateChanged += DatePicker_SelectedDateChanged;
+                    datePicker.LostFocus += DatePicker_LostFocus;
+                }
+            }
+        }));
+
+        private static void DatePicker_SelectedDateChanged(object sender, SelectionChangedEventArgs e) {
+            if (e.AddedItems.Count > 0) {
+                SetSelectedDate(sender as DependencyObject, (DateTime)e.AddedItems[0]);
+            }
+        }
+
+        private static void DatePicker_LostFocus(object sender, RoutedEventArgs e) {
+            var datePicker = sender as DatePicker;
+            if (datePicker.SelectedDate == null)
+                datePicker.SelectedDate = GetSelectedDate(datePicker);
+        }
+        #endregion
     }
 }

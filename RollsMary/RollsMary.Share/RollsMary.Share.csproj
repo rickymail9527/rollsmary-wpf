@@ -102,8 +102,19 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartLocationColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureV2ColorOptLst .cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAgentChangeColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartProductColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartTeamCompareColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\EasyBetGameHistBetResultLst.cs" />
+    <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -158,6 +169,7 @@
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
@@ -588,6 +600,7 @@
     <Compile Include="Helper\Converters\StatusStrConverter.cs" />
     <Compile Include="Helper\Converters\StatusSymbolConverter.cs" />
     <Compile Include="Helper\Converters\SumValue10KNoLangConverter.cs" />
+    <Compile Include="Helper\Converters\RoleTargetTypeToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\TeamTargetTypeToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ValueDataSummaryPeriodConverter.cs" />
     <Compile Include="Helper\Converters\ValueToDivisorConverter.cs" />
@@ -681,6 +694,8 @@
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
+    <Compile Include="Models\Chart\ChartStepLineDisplayModel.cs" />
+    <Compile Include="Models\Chart\ChartStepLineModel.cs" />
     <Compile Include="Models\Chart\ChartXYBarDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartXYBarModel.cs" />
     <Compile Include="Models\Chart\ChartXYRankBarDisplayModel.cs" />
@@ -787,6 +802,7 @@
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
+    <Compile Include="Models\SMS\SMSCustWinLossGamblersTripModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
@@ -1388,6 +1404,39 @@
     <Resource Include="Resources\Images\Calendar_OtherV2.png" />
     <Resource Include="Resources\Images\Calendar_Today.png" />
     <Resource Include="Resources\Images\Calendar_Transport.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_lostCnt_bg.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_rating_bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\compare-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\1-reports-icon.png" />
+    <Resource Include="Resources\Images\Marketing\kpi-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\icon-chat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_rating_bg_hover.png" />
+    <Resource Include="Resources\Images\Marketing\MD_PEOPLE.png" />
+    <Resource Include="Resources\Images\Marketing\MD_STAR.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_lostCnt_bg_hover.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_main_achieve_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_contact_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_marker_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_placein_over.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_A.png" />
+    <Resource Include="Resources\Images\Card_G.png" />
+    <Resource Include="Resources\Images\Card_S.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

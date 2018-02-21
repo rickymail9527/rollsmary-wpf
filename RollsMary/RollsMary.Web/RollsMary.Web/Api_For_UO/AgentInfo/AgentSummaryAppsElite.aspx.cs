@@ -4,11 +4,8 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Web.Helpers;
 using System;
-using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
 
@@ -189,28 +186,29 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                                         new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME))
                                         );
                     }
-                    WriteApiLogRt pRt = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pApiName = __apiName,
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pSrc = "UOAppsEli",
-                        pResponse = __responseXml.ToString(),
-                        pReferRID = null,
-                        pStatus = "O",
-                        pActionDt = null,
-                        pType = ""
-                    };
+                    //WriteApiLogRt pRt = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pApiName = __apiName,
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pSrc = "UOAppsEli",
+                    //    pResponse = __responseXml.ToString(),
+                    //    pReferRID = null,
+                    //    pStatus = "O",
+                    //    pActionDt = null,
+                    //    pType = ""
+                    //};
 
-                    _webApiInfo.WriteApiLog(pRt, ref __errCode, ref __errMsg);
+                    //_webApiInfo.WriteApiLog(pRt, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("AgentSummaryAppsElite", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_UOAppElite", "AgentSummaryAppsElite", __apiName, __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("AgentSummaryAppsElite", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UOAppElite", "AgentSummaryAppsElite", __apiName, __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }

@@ -440,15 +440,16 @@ namespace RollsMary.Web.Api_For_SunCity {
                                         );
                     }
 
-                    //Log
-                    _logUtil.LogApi("Telebet", __startCallDate, __valCollect, __responseXml);
+                    //Log                    
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, __responseXml);
+
                     //_log.wResponse = __responseXml.ToString();
                     Response.Write(__responseXml.ToString());
                     //__wcf.WriteApiLog(99, _log.wApiName, _log.wQueryStr, _log.wPostData, _log.wTranType, _log.wSrc, _log.wResponse, _log.wReferRID);
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("Telebet", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, "", ex);
                 }
             }
         }
@@ -1915,7 +1916,7 @@ namespace RollsMary.Web.Api_For_SunCity {
             List<GetUsrSMSTel_ByUser_WebApiResult> _newSMSTelByUserLst = new List<GetUsrSMSTel_ByUser_WebApiResult>();
             GetCustomer_ByRowID_WebApiResult _cust = new GetCustomer_ByRowID_WebApiResult();
             __resultCode = "0001";
-            string[] _platformLst = { "SCM", "SCDN" };
+            string[] _platformLst = { "SCM", "SCDN", "SCPP" };
             if (string.IsNullOrEmpty(__platform))
                 __platform = "SCM";
 
@@ -3011,12 +3012,12 @@ namespace RollsMary.Web.Api_For_SunCity {
 
         private void GetAgentDetails() {
             try {
-                GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();
+                GetAgentByAgentCode_WebApiResult _agent = new GetAgentByAgentCode_WebApiResult();
                 if (string.IsNullOrEmpty(__agentLoginID)) {
                     __resultCode = "1000";
                     __errMsg = "Invalid Input.";
                 } else {
-                    _agent = _webApiInfo.GetAgentByAgentCode(
+                    _agent = _webApiInfo.GetAgentByAgentCode_WebApi(
                                             new GetAgentByAgentCodeRt {
                                                 pLineGrp = "",
                                                 pAgentCode = __agentLoginID,
@@ -3052,6 +3053,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                     new XElement("wAgentCode_Old", _agent.wAgentCode_Old),
                                     new XElement("wCName", _agent.wCName),
                                     new XElement("wEName", _agent.wEName),
+                                    new XElement("nationality", _agent.wNationality),
                                     new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                     );
 

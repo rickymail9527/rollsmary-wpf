@@ -365,6 +365,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wPlayType = selectedRollTran.wPlayType;
                     wShowType = selectedRollTran.wShowType;
                     wIsLocalCapital = selectedRollTran.wIsLocalCapital ?? 'N';
+                    wIsSkipNation = (selectedRollTran.wIsSkipNation ?? 'N').ToString();
                     // Replaced by rolltran one, so that can read dtl async
                     //if (RollingTranDtlData != null) {
                     //    if (RollingTranDtlData.Count > 0) {
@@ -474,6 +475,7 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
                 }
 
+                wIsSkipNation = "N";
                 _ProvinceCode_Org = "";
                 _CountyCode_Org = "";
                 _CityCode_Org = "";
@@ -2124,7 +2126,8 @@ namespace RollsMary.Rolling.ViewModel {
                     wGuid = __Guid,
                     wShowType = wShowType,
                     wPassShowTypeCheck = wPassShowTypeCheck,
-                    wRollTranRolling = _ttlRolling + ((wSetType) ? ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0)) : (wAmount ?? 0))
+                    wRollTranRolling = _ttlRolling + ((wSetType) ? ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0)) : (wAmount ?? 0)),
+                    wIsSkipNation = Convert.ToChar(wIsSkipNation)
                 };
 
                 LogFatal(
@@ -2177,7 +2180,7 @@ namespace RollsMary.Rolling.ViewModel {
                     }
                     if (UcNationVM.EnteredCity != null) {
                         _nationModel.wCityCode = UcNationVM.EnteredCity.wCountryCode;
-                        _action = _isNew ? "I" : _CountyCode_Org != UcNationVM.EnteredCity.wCountryCode ? "U" : "";
+                        _action = _isNew ? "I" : _CityCode_Org != UcNationVM.EnteredCity.wCountryCode ? "U" : "";
                     }
 
                     if (wIsSkipNation == "Y")
@@ -2506,7 +2509,8 @@ namespace RollsMary.Rolling.ViewModel {
                     wGuid = __Guid,
                     wShowType = wShowType,
                     wPassShowTypeCheck = wPassShowTypeCheck,
-                    wRollTranRolling = _ttlRolling + ((wSetType) ? ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0)) : (wAmount ?? 0))
+                    wRollTranRolling = _ttlRolling + ((wSetType) ? ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0)) : (wAmount ?? 0)),
+                    wIsSkipNation = Convert.ToChar(wIsSkipNation)
                 };
 
                 decimal _CapitalKey = ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0));

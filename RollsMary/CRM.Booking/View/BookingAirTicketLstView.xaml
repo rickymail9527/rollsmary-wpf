@@ -13,6 +13,8 @@
         <ResourceDictionary>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+            <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
         </ResourceDictionary>
     </local:BaseCore.Resources>
 
@@ -108,7 +110,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
                             <!--  第一程出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
                             <!--  第一程出發航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
                             <!--  第二程/回程目的地  -->
@@ -158,7 +160,7 @@
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  狀態  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_TICKET_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                             <!--  活動代碼  -->

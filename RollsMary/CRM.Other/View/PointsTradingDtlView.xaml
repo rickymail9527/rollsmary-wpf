@@ -106,6 +106,12 @@
                                                     Text="{Binding PointsTradingResultData.wAmtDone, Mode=TwoWay,
                                                     StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" IsEnabled="False"/>
                                     </StackPanel>
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
+                                        <TextBlock   Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOutstandAmt}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                                    Text="{Binding PointsTradingResultData.wOutstandAmt, Mode=TwoWay,
+                                                    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>
+                                    </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" IsEnabled="{Binding IsEnable_Agent}"/>
                                     </StackPanel>
@@ -211,7 +217,8 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.wTranDateTime}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtTransactionValue}" DisplayMemberBinding="{Binding wMoneyAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wProfitAmt}" DisplayMemberBinding="{Binding wProfit, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>                                                    
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wProfitAmt}" DisplayMemberBinding="{Binding wProfit, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wPaymentTime}" DisplayMemberBinding="{Binding wPaymentTime,  StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wPaymentStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_HISTORY_STATUS'}"/>                                                    
                                                     <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}" />
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtOwner}" DisplayMemberBinding="{Binding wUpdByName}" />

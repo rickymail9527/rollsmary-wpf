@@ -109,6 +109,9 @@
         /// 滿意度問卷, UcQuestionnaireView.xaml
         /// </summary>
         UC_QUE,
-
+        /// <summary>
+        /// Search Panel
+        /// </summary>
+        UC_SEARCH
     }
 }

@@ -1050,6 +1050,43 @@ namespace RollsMary.Operate.Service {
             return _rtn;
         }
 
+        public async Task<GetCustomerMappingByCustRIDRp> GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt) {
+            GetCustomerMappingByCustRIDRp _rp = new GetCustomerMappingByCustRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCustomerMappingByCustRIDAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<GetCustomerMappingLstRp> GetCustomerMappingLst(GetCustomerMappingLstRt pRt) {
+            GetCustomerMappingLstRp _rp = new GetCustomerMappingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCustomerMappingLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+        public async Task<OnlyMsgRp> SetCustomerMapping(SetCustomerMappingRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCustomerMappingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
 
         #region 調用WS_OP Service
         public async Task<GetRouteListRp> GetRouteList(GetRouteListRt pRt) {

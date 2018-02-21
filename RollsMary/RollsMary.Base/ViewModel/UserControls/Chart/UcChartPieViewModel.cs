@@ -37,7 +37,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         }
 
 
-        private int _chartWidth = 430;
+        private int _chartWidth = 400;
         /// <summary>
         /// 寬度
         /// </summary>
@@ -46,7 +46,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => ChartWidth, ref _chartWidth, value); }
         }
 
-        private int _chartHeight = 430;
+        private int _chartHeight = 400;
         /// <summary>
         /// 高度
         /// </summary>
@@ -148,7 +148,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             try {
                 ChartPieDisplayModel _pieDisplay = JsonConvert.DeserializeObject<ChartPieDisplayModel>(Obj.ToString());
 
-                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _pieDisplay.wGroupTypeCode };
+                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _pieDisplay.wGroupTypeCode, wGroupAgentList = _pieDisplay.wGroupAgentList };
                 GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
 
                 // Pop_Page(_pieDisplay);

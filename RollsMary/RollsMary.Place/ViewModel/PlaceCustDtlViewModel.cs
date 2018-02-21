@@ -750,11 +750,27 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void OnRightBarClickCommand() {
-            ShowPLCRightBar = !ShowPLCRightBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowPLCRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowPLCRightBar = !ShowPLCRightBar;
+                }
+            } else {
+                ShowPLCRightBar = !ShowPLCRightBar;
+            }
         }
 
         private void OnTopBarClickCommand() {
-            ShowPLCTopBar = !ShowPLCTopBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowPLCTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowPLCTopBar = !ShowPLCTopBar;
+                }
+            } else {
+                ShowPLCTopBar = !ShowPLCTopBar;
+            }
         }
 
         private ObservableCollection<GetCustomerMemberClub_CompanyResult> __CustomerMemberClubLst;
@@ -1191,9 +1207,15 @@ namespace RollsMary.Place.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //vwCustWinLossTranDisplay _data = ((vwCustWinLossTranDisplay)DataContext);
+                    if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                        ShowPLCTopBar = false;
+                        ShowPLCRightBar = false;
+                        Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
 
-                    //Load Agent Html Info
-                    ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+                    } else {
+                        //Load Agent Html Info
+                        ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+                    }
 
                     // load BPlayTranDtl
                     if (!string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay)) {
@@ -1440,6 +1462,15 @@ namespace RollsMary.Place.ViewModel {
                 if (!string.IsNullOrEmpty(pParam.bMsg)) {
                     UpdateCustWinLossRemark_CopyAll(pParam.bMsg);
                 }
+            }
+
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowPLCRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowPLCTopBar = true;
+                }
+                ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
             }
         }
 
@@ -1982,6 +2013,28 @@ namespace RollsMary.Place.ViewModel {
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;
 
                     smsModelList.Add(_smsModel);
+
+                    //場面玩家行程SMS(R#43084,OP#15883)
+                    bool _isEnbale_CustWinLoss_Gamblers_Trip = SysInfo.mSysTable.Where(m => m.wItemCode == "IS_ENABLE_CUSTWINLOSS_GAMBLERS_TRIP").Select(s => s.wValue).FirstOrDefault() == "Y";
+                    if (_isEnbale_CustWinLoss_Gamblers_Trip) {
+                        Share.Models.SMS.SetSMSModel _sms_GamblersModel = new Share.Models.SMS.SetSMSModel();
+                        _sms_GamblersModel.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
+                        _sms_GamblersModel.wCurrCode = pCustWinLossData.wCurrCode;
+                        _sms_GamblersModel.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
+                        _sms_GamblersModel.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP;//場面玩家行程SMS(R#43084,OP#15883)
+                        _sms_GamblersModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _sms_GamblersModel.ActionType = pAction;
+                        _sms_GamblersModel.RowID = pCustWinLossRowID;
+                        _sms_GamblersModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        _sms_GamblersModel.pRolling = CapitalAmt * 10000;
+                        _sms_GamblersModel.pPrevStatus = PrevStatus;
+                        _sms_GamblersModel.pIsAddCapital = pIsAddCapital;
+                        _sms_GamblersModel.pIsPreStatusAddCap = _isPreStatusAddCap;
+                        _sms_GamblersModel.pCustWinLossDiffStr = pSmsDiff;
+
+                        smsModelList.Add(_sms_GamblersModel);
+                    }
+
                     BaseSetSMS(smsModelList);
                 }
                 //    } else {

@@ -89,10 +89,18 @@ namespace CRM.Master.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
+        private ObservableCollection<Option> __departmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get {
+                if (__departmentLst == null) {
+                    __departmentLst = Helper.OptionLst.RoomAllotmentNameDeptLst.Get();
+                }
 
+                return __departmentLst;
+            }
+        }
         public RoomAllotmentNameDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
@@ -131,6 +139,7 @@ namespace CRM.Master.ViewModel {
                     RoomAllotmentResultData.wSeqNo = _roomAllotmentResult.wSeqNo;
                     SequenceNo = _roomAllotmentResult.wSeqNo;
                     RoomAllotmentResultData.wStatus = _roomAllotmentResult.wStatus;
+                    RoomAllotmentResultData.wDept = _roomAllotmentResult.wDept;
                     UcUpdatedbyVM.wUpdByCName = _roomAllotmentResult.wUpdByCName;
                     UcUpdatedbyVM.wUpdDt = _roomAllotmentResult.wUpdDt;
                     UcUpdatedbyVM.wCreateDate = _roomAllotmentResult.wCrtDt;
@@ -174,6 +183,8 @@ namespace CRM.Master.ViewModel {
             else if (_oldRoomAllotmentResult.wStatus != RoomAllotmentResultData.wStatus)
                 return true;
             else if (_oldRoomAllotmentResult.wSeqNo != SequenceNo)
+                return true;
+            else if (_oldRoomAllotmentResult.wDept != RoomAllotmentResultData.wDept)
                 return true;
 
             return false;
@@ -249,7 +260,8 @@ namespace CRM.Master.ViewModel {
                     wCrtDt = DateTime.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = DateTime.Now,
+                    wDept = RoomAllotmentResultData.wDept
                 };
 
                 // if (ParamIn.bActionType == ActionType.INSERT)

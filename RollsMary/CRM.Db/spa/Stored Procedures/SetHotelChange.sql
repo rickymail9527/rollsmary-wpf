@@ -239,7 +239,7 @@ AS
                 -- 只會新增, 每次新增記錄就係確認好, 所以永遠都係insert, 做正負數
                 ---------------------------------------------------------------------------------------------
                     SELECT  @vMthEndYearMth = MAX(wYearMth)
-                    FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
+                    FROM    RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';
                     SET @vDateUsingCRM = ( SELECT TOP 1
                                                     wValue
                                            FROM     RollsMary.dbo.mSysTable

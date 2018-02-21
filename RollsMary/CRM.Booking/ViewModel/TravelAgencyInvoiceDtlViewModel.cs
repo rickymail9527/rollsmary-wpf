@@ -327,13 +327,15 @@ namespace CRM.Booking.ViewModel {
                          wTravelAgencyRid = TravelAgencyRid < 1 ? -1 : TravelAgencyRid,
                          wStatus = 'A',
                          wCrtBy = LoginInfo.wUserRid.GetValueOrDefault(),
-                         wCrtDt = DateTime.Now,
-                         wUpdDt = DateTime.Now,
+                         wCrtDt = RollsMary.Share.Utils.Now,
+                         wUpdDt = RollsMary.Share.Utils.Now,
                          wUpdBy = base.UpdateUserRid ?? 0,
                          wPersonName = string.IsNullOrEmpty(TravelAgencyInvoiceResult.wPersonName) ? string.Empty : TravelAgencyInvoiceResult.wPersonName,
                          wHotelRid = TravelAgencyInvoiceResult.wHotelRid < 1 ? -1 : TravelAgencyInvoiceResult.wHotelRid,
                          wStartDate = TravelAgencyInvoiceResult.wStartDate == null ? DateTime.MinValue : TravelAgencyInvoiceResult.wStartDate,
+                         wStartDt=TravelAgencyInvoiceResult.wStartDate == null ? DateTime.MinValue.ToString(ConstantString.STR_DATE) : TravelAgencyInvoiceResult.wStartDate.ToString(ConstantString.STR_DATE),
                          wEndDate = TravelAgencyInvoiceResult.wEndDate == null ? DateTime.MinValue : TravelAgencyInvoiceResult.wEndDate,
+                         wEndDt= TravelAgencyInvoiceResult.wEndDate == null ? DateTime.MinValue.ToString(ConstantString.STR_DATE) : TravelAgencyInvoiceResult.wEndDate.ToString(ConstantString.STR_DATE),
                          wDayOfStay = TravelAgencyInvoiceResult.wDayOfStay,
                          wNumberOfRoom = TravelAgencyInvoiceResult.wNumberOfRoom,
                          wRemark = string.IsNullOrEmpty(TravelAgencyInvoiceResult.wRemark) ? string.Empty : TravelAgencyInvoiceResult.wRemark,
@@ -394,7 +396,7 @@ namespace CRM.Booking.ViewModel {
                     new SetTravelAgencyInvoiceResult {
                          RowID = result.RowID,
                          wStatus = 'T',
-                         wUpdDt = DateTime.Now,
+                         wUpdDt = RollsMary.Share.Utils.Now,
                          wUpdBy = base.UpdateUserRid ?? 0,
                      }
                 };

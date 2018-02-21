@@ -420,7 +420,8 @@ namespace CRM.Booking.ViewModel {
                         bookingHeliData = _bookingHeliDetails.wLst[0];
                         _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerBookingStatus = bookingHeliData.wBookingStatus;
                         _ucPassengerInfoModel.BookingStatus = bookingHeliData.wBookingStatus;
-                        //_ucPassengerInfoModel.wRouteRid = bookingHeliData.wRouteRid;
+                        _ucPassengerInfoModel.wRouteRid = bookingHeliData.wRouteRid;
+                        _ucPassengerInfoModel.wDepartDt = bookingHeliData.wDepartDt;
                         _ucPassengerInfoModel.wTicketPrice = bookingHeliData.wUnitAmt;
                         _ucPassengerInfoModel.wHandlingFee = bookingHeliData.wHandlingFee;
                         _ucPassengerInfoModel.IsCharteredFlight = bookingHeliData.wIsCharteredFlight == 'Y';

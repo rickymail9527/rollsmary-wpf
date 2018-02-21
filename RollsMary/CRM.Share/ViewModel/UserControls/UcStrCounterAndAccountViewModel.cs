@@ -43,6 +43,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #region PRIVATE FIELD
+        private Task __loadTask;
         private IShareRepository __repository;
         private List<GetAgentAuthListsResult> __tmpassistantBookerLst;
         private List<GetAgentAuthListsResult> __tmpClientRequestLst;
@@ -275,7 +276,7 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => wDepositAmt, ref __wDepositAmt, value); }
         }
 
-        private DateTime? __wDepositDebitDate = DateTime.Now;
+        private DateTime? __wDepositDebitDate = DateTime.Now.Date;
         public DateTime? wDepositDebitDate {
             get { return __wDepositDebitDate; }
             set { Set(() => wDepositDebitDate, ref __wDepositDebitDate, value); }
@@ -1112,7 +1113,9 @@ namespace CRM.Share.ViewModel.UserControls {
 
         public void LoadData(bool isUpdate) {
             try {
-                Task.Factory.StartNew(() => {
+                // 每次只能有一個線程在LoadData，否則可能會產生線程衝突
+                this.__loadTask?.Wait();
+                this.__loadTask = Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => this.LoadServiceCounter(),
                         () => this.LoadDepartment(),
@@ -1399,6 +1402,10 @@ namespace CRM.Share.ViewModel.UserControls {
                     string pAssBookerTel, long pReqCustomerRid, string pReqDepartment, long pReqUserRid, long pDebitCustomerRid, string pApprovalAgentCodeIn,
                     //long pEventCodeRid,
                     string pAsstBookerEmail = "", string pDeptFollwedCd = "", long pStaffFollowRid = -1, string pStaffTelephone = "", string pOwnerAuthTelephone = "", decimal pDepositAmt = 0, DateTime? pDepositDebitDt = null) {
+            // 必須LoadData完成后才能運行後面的值，否則有可能會被 初始化數據覆蓋
+            if (this.__loadTask != null)
+                await this.__loadTask;
+
             wDebitStrCounter = pDebitCounterRid.ToString();
             if (!string.IsNullOrEmpty(wDebitStrCounter) && DepartmentLst?.Count > 0) {
                 SelectedDebitStrCounter = ServiceCountLst.FirstOrDefault(item => item.Key == wDebitStrCounter);

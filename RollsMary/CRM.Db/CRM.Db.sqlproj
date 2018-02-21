@@ -879,8 +879,6 @@
     <Build Include="spa\Stored Procedures\SetEvent.sql" />
     <Build Include="spq\Stored Procedures\GetRollingAndWinLossForThreeMonth.sql" />
     <Build Include="spq\Stored Procedures\GetDeptRoomCalendarSummary.sql" />
-    <Build Include="spq\Stored Procedures\GetRoomRequestSummaryLst.sql" />
-    <Build Include="spq\Stored Procedures\GetEventLstForCalendar.sql" />
     <Build Include="spq\Stored Procedures\GetEventCalendarSummary.sql" />
     <Build Include="spq\Stored Procedures\GetDeptResponseRoomLst.sql" />
     <Build Include="spq\Stored Procedures\GetDeptRequestRoomLst.sql" />
@@ -890,6 +888,9 @@
     <Build Include="spa\Stored Procedures\SetDeptResponseRoom.sql" />
     <Build Include="spa\Stored Procedures\SetDeptRequsetRoom.sql" />
     <Build Include="dbo\Functions\fnGetBookingTypeName.sql" />
+    <Build Include="dbo\Functions\fnGetErroMsg.sql" />
+    <Build Include="spq\Stored Procedures\GetDeptRoomRequestSummaryLst.sql" />
+    <Build Include="spq\Stored Procedures\GetDeptRoomRequestHotelLst.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ACSCompare.scmp" />

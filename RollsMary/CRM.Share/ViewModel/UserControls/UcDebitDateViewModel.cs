@@ -6,7 +6,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace CRM.Share.ViewModel.UserControls {
 
@@ -29,9 +28,9 @@ namespace CRM.Share.ViewModel.UserControls {
             FunctionCd = ViewModelCode.UCDEBITDATE;
             ModuleTitle = "Uc Debit Date";
             IsEnable = true;
-            wDebitDate = DateTime.Now;
-            wExpenseDateTime = DateTime.Now;
-            LoadCancelReasonDropDown(true);
+            wDebitDate = DateTime.Now.Date;
+            wExpenseDateTime = RollsMary.Share.Utils.Now;
+            LoadCancelReasonDropDown();
         }
 
         #region "getters and setters"
@@ -41,7 +40,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return _status; }
             set {
                 Set(() => Status, ref _status, value);
-                LoadCancelReasonDropDown(false);
+                LoadCancelReasonDropDown();
             }
         }
 
@@ -170,21 +169,12 @@ namespace CRM.Share.ViewModel.UserControls {
         #endregion "getters and setters"
 
         #region private methods
-
-        private async void LoadCancelReasonDropDown(bool isAsync) {
-            if (isAsync)
-                UnQualifiedReasonLst = await Task.Factory.StartNew(() => this.LoadCancelReasonDropDown());
-            else
-                UnQualifiedReasonLst = this.LoadCancelReasonDropDown();
-        }
-
-        private List<Option> LoadCancelReasonDropDown() {
-            string reasonTypeName = "UNQUALIFIED_REASON";
+        private void LoadCancelReasonDropDown() {
+            string reasonTypeName = null;
             switch (Status?.Trim().ToUpper()) {
                 case "UQ":
                     reasonTypeName = "UNQUALIFIED_REASON";
                     break;
-
                 case "CL":
                 case "RF":
                 case "R":
@@ -192,11 +182,11 @@ namespace CRM.Share.ViewModel.UserControls {
                     break;
             }
             var _unQualifiedReasonLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
-            if (SysInfo.mCRMDBLookup?.Count > 0) {
+            if (SysInfo.mCRMDBLookup?.Count > 0 && !string.IsNullOrWhiteSpace(reasonTypeName)) {
                 _unQualifiedReasonLst.AddRange(SysInfo.mCRMDBLookup.Where(item => item.wType == reasonTypeName).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }));
             }
 
-            return _unQualifiedReasonLst;
+            UnQualifiedReasonLst = _unQualifiedReasonLst;
         }
         #endregion private methods
 

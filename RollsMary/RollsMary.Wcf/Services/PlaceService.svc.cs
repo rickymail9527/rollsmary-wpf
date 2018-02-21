@@ -1580,6 +1580,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetAgentFollowMD_ByAgentCodeInRp GetAgentFollowMD_ByAgentCodeIn(GetAgentFollowMD_ByAgentCodeInRt pRt) {
+            GetAgentFollowMD_ByAgentCodeInRp _rp = new GetAgentFollowMD_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentFollowMD_ByAgentCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
 
 
 

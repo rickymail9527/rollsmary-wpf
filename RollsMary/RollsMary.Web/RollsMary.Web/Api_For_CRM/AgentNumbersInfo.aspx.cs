@@ -117,16 +117,16 @@ namespace RollsMary.Web.Api_For_CRM {
                     if (__valCollect["lessThan"] is string) decimal.TryParse(__valCollect["lessThan"].ToString(), out __lessThan);
                     if (__valCollect["condition"] is string) __condition = __valCollect["condition"].ToString();
 
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pApiName = __apiName,
-                        pSrc = "CRM",
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pFailCnt = 0,
-                        pStatus = "O",
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pApiName = __apiName,
+                    //    pSrc = "CRM",
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //};
 
                     if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
                         _util.HttpContextCurrentAppSet("gbFromUO", "Y");
@@ -367,11 +367,12 @@ namespace RollsMary.Web.Api_For_CRM {
                                         );
                     }
 
-                    _log.pResponse = __responseXml.ToString();
+                    //_log.pResponse = __responseXml.ToString();
 
-                    _webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    //_webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //LogApi
-                    _logUtil.LogApi(__apiName, __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_CRM", "AgentNumbersInfo", __apiName, __startCallDate, __valCollect, __responseXml);
 
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
@@ -383,7 +384,7 @@ namespace RollsMary.Web.Api_For_CRM {
                                       new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME))
                                       );
                     //LogApi
-                    _logUtil.LogApi(__apiName, __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_CRM", "AgentNumbersInfo", __apiName, __startCallDate, __valCollect, string.Empty, ex);
 
                     //return
                     Response.Write(__responseXml.ToString());

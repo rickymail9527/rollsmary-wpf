@@ -1,5 +1,6 @@
 ﻿using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.ViewModel.DeptRequestRoom;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
@@ -29,6 +30,7 @@ namespace CRM.Booking.ViewModels {
                     __calendarVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__calendarVM.SelectedDate):
+                                this.RoomRequestVM.SetCheckInDate(__calendarVM.SelectedDate ?? DateTime.Now);
                                 this.RoomRequestSummaryVM.SetRequestDate(__calendarVM.SelectedDate ?? DateTime.Now);
                                 break;
                             case nameof(__calendarVM.IsBusy):
@@ -51,11 +53,19 @@ namespace CRM.Booking.ViewModels {
                     __roomRequestSummaryVM = new RoomRequestSummaryViewModel();
                     __roomRequestSummaryVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
-                            case nameof(__roomRequestSummaryVM.SelectedHotel):
-                                this.CalendarVM.SetRequestHotel(__roomRequestSummaryVM.SelectedHotel);
-                                break;
                             case nameof(__roomRequestSummaryVM.SelectedRegion):
                                 this.CalendarVM.SetHotelRegion(__roomRequestSummaryVM.SelectedRegion);
+                                break;
+                            case nameof(__roomRequestSummaryVM.SelectedHotelType):
+                                this.CalendarVM.SetHotelType(__roomRequestSummaryVM.SelectedHotelType);
+                                break;
+                            case nameof(__roomRequestSummaryVM.SelectedHotel):
+                                this.CalendarVM.SetRequestHotelRoom(__roomRequestSummaryVM.SelectedHotel, null);
+                                break;
+                            case nameof(__roomRequestSummaryVM.SelectedRoomReqSummary):
+                                var hotel = new Option { KeyID = __roomRequestSummaryVM.SelectedRoomReqSummary?.HotelRid, Title = __roomRequestSummaryVM.SelectedRoomReqSummary?.HotelName };
+                                var room = new Option { KeyID = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid, Title = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomName };
+                                this.CalendarVM.SetRequestHotelRoom(hotel, __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid > 0 ? room : null);
                                 break;
                             case nameof(__roomRequestSummaryVM.IsBusy):
                                 this.SetIsBusy();
@@ -80,8 +90,8 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestVM.IsBusy):
                                 this.SetIsBusy();
                                 break;
-                            case nameof(__roomRequestVM.EventStartDate):
-                                var startDate = __roomRequestVM.EventStartDate;
+                            case nameof(__roomRequestVM.SelectedDate):
+                                var startDate = __roomRequestVM.SelectedDate;
                                 this.CalendarVM.SetYearMonth(startDate.Year, startDate.Month, startDate);
                                 break;
                             default:
@@ -122,6 +132,11 @@ namespace CRM.Booking.ViewModels {
             this.IsBusy = true;
 
             this.SelectedDept = this.DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? this.DeptLst.First();
+
+            Messenger.Default.Unregister<string>(typeof(RoomRequestViewModel));
+            Messenger.Default.Unregister<string>(typeof(RoomResponseViewModel));
+            Messenger.Default.Register<string>(typeof(RoomRequestViewModel), typeof(RoomRequestViewModel), this.RecievedDeptRoomMessage);
+            Messenger.Default.Register<string>(typeof(RoomResponseViewModel), typeof(RoomResponseViewModel), this.RecievedDeptRoomMessage);
         }
 
         #region Events
@@ -133,6 +148,7 @@ namespace CRM.Booking.ViewModels {
             this.RoomRequestSummaryVM.LoadData();
             this.RoomRequestVM.LoadData();
         }
+        #endregion
 
         private void SetIsBusy() {
             if (this.ShowBusyCtrl) {
@@ -140,6 +156,16 @@ namespace CRM.Booking.ViewModels {
                 this.ShowBusyCtrl = this.IsBusy;
             }
         }
-        #endregion
+
+        private void RecievedDeptRoomMessage(string message) {
+            switch (message) {
+                case "Saved_Command":
+                    this.CalendarVM.LoadData();
+                    this.RoomRequestSummaryVM.LoadData();
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 }

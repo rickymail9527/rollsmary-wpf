@@ -148,5 +148,9 @@ namespace RollsMary.Master.Service {
         Task<SetSpecialSMSRp> SetSpecialSMS(SetSpecialSMSRt pRt);
         Task<GetUsrSMSTel_BySMSGrpRp> GetUsrSMSTel_BySMSGrp(GetUsrSMSTel_BySMSGrpRt pRt);
 
+        Task<GetTeamLst_ByUsrRp> GetTeamLst_ByUsrAsync(GetTeamLst_ByUsrRt pRt);
+        Task<GetTeamMemberLst_ByUsrRp> GetTeamMemberLst_ByUsrAsync(GetTeamMemberLst_ByUsrRt pRt);
+        Task<SetTeamMember_ByUsrRp> SetTeamMember_ByUsrAsync(SetTeamMember_ByUsrRt pRt);
+
     }
 }
