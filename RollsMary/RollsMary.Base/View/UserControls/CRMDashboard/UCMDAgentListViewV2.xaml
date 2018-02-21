@@ -162,7 +162,7 @@
                         </StackPanel>
                         <DataGrid
                             
-                            Height="{Binding GridHeight}"
+                            
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
