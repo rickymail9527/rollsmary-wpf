@@ -13,7 +13,6 @@
         xmlns:optMarker="clr-namespace:RollsMary.Share.Global.OptionLst.Marker;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:ctrl="clr-namespace:RollsMary.Marker.View.UserControls"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
@@ -37,6 +36,7 @@
                     <ColumnDefinition  />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -69,29 +69,371 @@
                     </Border>
                 </Border>
 
+                <!--Row 2 凍結金額-->
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2" Height="auto" Visibility="{Binding Vis_HoldStoreAmt,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border Style="{StaticResource BorderStyle_Label}">
+                    </Border>
+                </Border>
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="3" Height="auto" Visibility="{Binding Vis_HoldStoreAmt,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border Style="{StaticResource BorderStyle_OddRow}">
+                        <uc:UcAmountView DataContext="{Binding UcAmountVM_Hold}" Margin="0,5,0,0" HorizontalAlignment="Left" IsEnabled="{Binding Path=DataContext.IsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
+                    </Border>
+                </Border>
 
-                <!--Row 2 借款金額-->
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2" Height="auto">
+
+                <!--Row 3 借款金額-->
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3" Height="auto">
                     <Border Style="{StaticResource BorderStyle_Label}"/>
                 </Border>
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2"  Height="auto">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3"  Height="auto">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                         <uc:UcAmountView DataContext="{Binding UcAmountVM}" Margin="0,5,0,0" HorizontalAlignment="Left" IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
                     </Border>
                 </Border>
 
-                <!--Row 3 需致電-->
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3" Height="auto">
+                <!--Row 4 需致電-->
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="4" Height="auto">
                     <Border Style="{StaticResource BorderStyle_Label}">
                         <TextBlock Text="{x:Static lang:Lang.txtNeedCalling}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3"  Height="auto">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4"  Height="auto">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                        
                     </Border>
                 </Border>
 
+
+                
+                
+                
+                <StackPanel Grid.Column="2" Grid.Row="1" Grid.RowSpan="5">
+                <!--限額-->
+                <TextBlock Text="{x:Static lang:Lang.txtLimit}" VerticalAlignment="Center" FontWeight="Bold" Margin="0,10,0,0"/>
+
+                <TabControl ItemsSource="{Binding MarkerCreditTabItem}" SelectedItem="{Binding MarkerCreditTabSelectedItem}"  HorizontalAlignment="Left">
+                    <TabControl.Resources>
+                        <Style TargetType="{x:Type TabItem}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="HorizontalAlignment" Value="Left"/>
+
+                            <Setter Property="HeaderTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <Border x:Name="grid" Background="Transparent">
+                                            <ContentPresenter>
+                                                <ContentPresenter.Content>
+                                                    <TextBlock Margin="4" Text="{TemplateBinding Content}" Style="{StaticResource TextStyle_Data}"/>
+                                                </ContentPresenter.Content>
+                                            </ContentPresenter>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Content.wIsDirectCreditAcc, RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type TabItem}}, Converter={converter:BoolYNConverter}}" Value="True">
+                                                <Setter TargetName="grid" Property="Background" Value="LightGreen"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TabControl.Resources>
+
+                    <TabControl.ContentTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="150" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                    </Grid.RowDefinitions>
+
+
+
+                                    <!--Row 12-->
+                                    <Border Grid.Row="12" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 0-->
+                                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <!--<Button Style="{StaticResource ButtonStyle_TextBoxSearch}" Width="25" Height="25" Background="Transparent" BorderThickness="0" Cursor="Hand" Command="{Binding SearchTypeCommand}" Margin="0,0,5,0" />-->
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTypeCode}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wTotalCredit_10K}" Width="150"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wOutstandingGroup}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wTotalCreditLeftGroup}" Width="150"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Start Row 1 Column 0-->
+
+                                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIOUTran_SO}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCapitalTranM}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCasinoCreditAmt}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtCredit}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="5" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCreditAmtU}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding wURemark, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="6" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_optCashType_CH}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="7" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIOUFreeze}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="8" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtExpCreditAmt}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="9" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtForeign}" />
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="10" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtOperate}" />
+                                        </Border>
+                                    </Border>
+
+                                    <!--Start Row 1 Column 1 金額-->
+                                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="6" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wIOUFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wEXPCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}" ToolTip="{x:Static lang:Lang.txtToolTip_EXPCREDITAMT}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="9" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wCreditAmtForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="10" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wCreditAmtYellow, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Start Row 1 Column 4 已簽額-->
+                                    <Border Grid.Row="1" Grid.Column="2" Grid.RowSpan="4" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}" Background="{Binding wCIOOverdueColor}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="6" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="9" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="10" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+
+
+                                    <!--Start Row 1 Column 3 可用餘額-->
+                                    <!--股本-->
+                                    <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding wRealOutstanding_CAP_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <!--月息-->
+                                    <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding wRealOutstanding_MTHINT_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <!--娛樂場額-->
+                                    <Border Grid.Row="3" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding wRealOutstanding_MASTER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <!--批額-->
+                                    <Border Grid.Row="4" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding wRealOutstanding_CREDIT_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <!--IOU-->
+                                    <Border Grid.Row="5" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wRealOutstanding_IO_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="6" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wRealOutstanding_CH_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="9" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wRealOutstanding_F_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+                                    <Border Grid.Row="10" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wRealOutstanding_Y_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" Style="{StaticResource TextStyle_Data}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Border>
+
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </TabControl.ContentTemplate>
+                </TabControl>
+                </StackPanel>
 
 
 
