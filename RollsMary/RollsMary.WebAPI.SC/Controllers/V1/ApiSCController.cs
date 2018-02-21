@@ -1701,7 +1701,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     }
                     if (_isValid) {
 
-                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(_rt.agent_codein, ref __errNo, ref __errMsg);
+                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(_rt.agent_codein, _rt.agent_codein_auth, ref __errNo, ref __errMsg);
 
                         if (__errNo != 0) {
                             _rtn.wMsgNo = __errNo ?? 999;

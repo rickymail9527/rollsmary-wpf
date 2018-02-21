@@ -3937,11 +3937,11 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SC_SetResetAgentLock")]
-		public ISingleResult<SC_SetResetAgentLockResult> SC_SetResetAgentLock([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		public ISingleResult<SC_SetResetAgentLockResult> SC_SetResetAgentLock([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn_Auth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
-			pErrMsg = ((string)(result.GetParameterValue(2)));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCodeIn_Auth, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SC_SetResetAgentLockResult>)(result.ReturnValue));
 		}
 	}
@@ -149179,24 +149179,24 @@ namespace RollsMary.Data.DataContext.WebApiContext
 	public partial class SC_SetResetAgentLockResult
 	{
 		
-		private long _wRequestID;
+		private System.Nullable<long> _RowID;
 		
 		public SC_SetResetAgentLockResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestID", DbType="BigInt NOT NULL")]
-		public long wRequestID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
 		{
 			get
 			{
-				return this._wRequestID;
+				return this._RowID;
 			}
 			set
 			{
-				if ((this._wRequestID != value))
+				if ((this._RowID != value))
 				{
-					this._wRequestID = value;
+					this._RowID = value;
 				}
 			}
 		}

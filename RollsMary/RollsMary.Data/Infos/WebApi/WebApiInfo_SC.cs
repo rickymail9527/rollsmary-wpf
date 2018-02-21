@@ -777,12 +777,12 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
-        public SC_SetResetAgentLockResult SC_SetResetAgentLock(string pAgentCodeIn, ref int? pErrCode, ref string pMsg) {
+        public SC_SetResetAgentLockResult SC_SetResetAgentLock(string pAgentCodeIn, string pAgentCodeIn_Auth, ref int? pErrCode, ref string pMsg) {
             SC_SetResetAgentLockResult _tr = new SC_SetResetAgentLockResult();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
 
-                    _tr = _dc.SC_SetResetAgentLock(pAgentCodeIn, ref pErrCode, ref pMsg).FirstOrDefault();
+                    _tr = _dc.SC_SetResetAgentLock(pAgentCodeIn, pAgentCodeIn_Auth, ref pErrCode, ref pMsg).FirstOrDefault();
 
 
                 }
