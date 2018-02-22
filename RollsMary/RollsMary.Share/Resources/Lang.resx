@@ -26119,5 +26119,16 @@
   <data name="txtExportSample" xml:space="preserve">
     <value>匯出樣板</value>
   </data>
-  
+  <data name="type_CounterChipCode_USDA" xml:space="preserve">
+    <value>美金A</value>
+  </data>
+  <data name="type_CounterChipCode_USDB" xml:space="preserve">
+    <value>美金B</value>
+  </data>
+  <data name="type_CounterChipCode_HKDCNYTA" xml:space="preserve">
+    <value>電港/人A</value>
+  </data>
+  <data name="type_CounterChipCode_HKDCNYTB" xml:space="preserve">
+    <value>電港/人B</value>
+  </data>
 </root>

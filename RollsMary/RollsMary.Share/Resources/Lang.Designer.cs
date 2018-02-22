@@ -50156,6 +50156,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電港/人A.
+        /// </summary>
+        public static string type_CounterChipCode_HKDCNYTA {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_HKDCNYTA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 電港/人B.
+        /// </summary>
+        public static string type_CounterChipCode_HKDCNYTB {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_HKDCNYTB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 韓幣.
         /// </summary>
         public static string type_CounterChipCode_KRW {
@@ -50197,6 +50215,24 @@ namespace RollsMary.Share.Resources {
         public static string type_CounterChipCode_TWDB {
             get {
                 return ResourceManager.GetString("type_CounterChipCode_TWDB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 美金A.
+        /// </summary>
+        public static string type_CounterChipCode_USDA {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_USDA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 美金B.
+        /// </summary>
+        public static string type_CounterChipCode_USDB {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_USDB", resourceCulture);
             }
         }
         
