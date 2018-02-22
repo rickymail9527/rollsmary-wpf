@@ -26092,4 +26092,7 @@
   <data name="typeRINCOMEREPORT_Report" xml:space="preserve">
     <value>薪金調整表</value>
   </data>
+  <data name="typeBONUSRATESETLST_Core" xml:space="preserve">
+    <value>股東分紅比例設定</value>
+  </data>
 </root>

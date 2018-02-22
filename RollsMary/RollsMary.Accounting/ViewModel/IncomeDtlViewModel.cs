@@ -38,7 +38,6 @@ namespace RollsMary.Accounting.ViewModel {
         #region public function
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.INCOMEDTL;
-            SetDtlTitleName(Lang.typeINCOMEDTL_Core);
             base.Set_ViewModel();
         }
 
@@ -50,6 +49,8 @@ namespace RollsMary.Accounting.ViewModel {
                 _rc = (GetAccountingIncomeLstResult)ParamIn.bData;
                 __curLocationGrp = _rc.wLocationGrp;
                 __curYearMth = _rc.wYearMth;
+                SetDtlTitleName(Lang.typeINCOMEDTL_Core + ":" + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+
                 if (__curLocationGrp == "mac01") {
                     IsVisCard = Visibility.Visible;
                     IsVisWinLossDividends = Visibility.Visible;

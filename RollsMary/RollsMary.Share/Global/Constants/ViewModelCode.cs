@@ -684,6 +684,10 @@
         public const string INCOMELST = "INCOMELST";
         public const string INCOMEDTL = "INCOMEDTL";
 
+        //股東分紅比例設定表 
+        public const string BONUSRATESETLST = "BONUSRATESETLST";
+        public const string BONUSRATESETDTL = "BONUSRATESETDTL";
+
         //支援各館分配表
         public const string RACCOUNTINGSUPPORTCOMPLST = "RACCOUNTINGSUPPORTCOMPLST";
         public const string RACCOUNTINGSUPPORTCOMPDTL = "RACCOUNTINGSUPPORTCOMPDTL";

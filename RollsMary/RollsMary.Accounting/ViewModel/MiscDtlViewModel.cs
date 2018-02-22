@@ -46,7 +46,6 @@ namespace RollsMary.Accounting.ViewModel {
         #region public function
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.MISCDTL;
-            SetDtlTitleName(Lang.typeMISCDTL_Core);
             base.Set_ViewModel();
         }
 
@@ -71,6 +70,9 @@ namespace RollsMary.Accounting.ViewModel {
                     IsVisGroup = Visibility.Visible;
                     LoadMiscTitle();
                 }
+
+                SetDtlTitleName(Lang.typeMISCDTL_Core + ":" + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+
                 LoadData();
             }
             IsInitState = false;
@@ -492,7 +494,7 @@ namespace RollsMary.Accounting.ViewModel {
                         _rec.ItemList = _titleColumns;
                         AccountingMiscListBySpecial_Old.Add(_rec);
                     }
-                } else {                   
+                } else {
                     foreach (var _rc in AccountingMiscListByGroup) {
                         MiscRowItemModel _rec = new MiscRowItemModel();
                         MiscColumnItemModel _recDtl = new MiscColumnItemModel();

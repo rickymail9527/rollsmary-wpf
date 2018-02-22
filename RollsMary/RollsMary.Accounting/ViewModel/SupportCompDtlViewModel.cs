@@ -34,7 +34,7 @@ namespace RollsMary.Accounting.ViewModel {
         #region public function
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.RACCOUNTINGSUPPORTCOMPDTL;
-            SetDtlTitleName(Lang.typeRACCOUNTINGSUPPORTCOMPDTL_Core);
+            //SetDtlTitleName(Lang.typeRACCOUNTINGSUPPORTCOMPDTL_Core);
             base.Set_ViewModel();
         }
 
@@ -54,7 +54,7 @@ namespace RollsMary.Accounting.ViewModel {
                 //    IsVisCard = Visibility.Collapsed;
                 //    IsVisWinLossDividends = Visibility.Collapsed;
                 //}
-
+                SetDtlTitleName(Lang.typeRACCOUNTINGSUPPORTCOMPDTL_Core + ":" + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
                 LoadData();
             }
             IsInitState = false;

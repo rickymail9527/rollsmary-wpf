@@ -51566,6 +51566,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 股東分紅比例設定.
+        /// </summary>
+        public static string typeBONUSRATESETLST_Core {
+            get {
+                return ResourceManager.GetString("typeBONUSRATESETLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預訂.
         /// </summary>
         public static string typeBOOKING_Core {

@@ -253,7 +253,7 @@ namespace RollsMary.Accounting.ViewModel {
                         _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
                     }
                     else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
                         if (IncomeLst != null) {
                             IncomeLst.Clear();
                         }

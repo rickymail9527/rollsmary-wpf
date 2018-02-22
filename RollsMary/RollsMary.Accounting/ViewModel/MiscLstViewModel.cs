@@ -335,7 +335,7 @@ namespace RollsMary.Accounting.ViewModel {
                         MiscLst = new ObservableCollection<GetAccountingMiscLstResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
                         if (MiscLst != null) {
                             MiscLst.Clear();
                         }
@@ -370,7 +370,7 @@ namespace RollsMary.Accounting.ViewModel {
                         MiscLstByGrp = new ObservableCollection<GetAccountingMiscLstByGrpResult>(_u.wLst);
                         _UcPagerVM_Group.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.CompanyGroup);
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.CompanyGroup);
                         if (MiscLstByGrp != null) {
                             MiscLstByGrp.Clear();
                         }

@@ -255,7 +255,7 @@ namespace RollsMary.Accounting.ViewModel {
                         IncomeLst = new ObservableCollection<GetAccountingIncomeLstResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
                         if (IncomeLst != null) {
                             IncomeLst.Clear();
                         }

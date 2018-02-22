@@ -112,6 +112,7 @@
     <Compile Include="ViewModel\IncomeDtlViewModel.cs" />
     <Compile Include="ViewModel\IncomeLstViewModel.cs" />
     <Compile Include="ViewModel\MiscDtlViewModel.cs" />
+    <Compile Include="ViewModel\BonusRateSetLstViewModel.cs" />
     <Compile Include="ViewModel\MiscLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\ActionVouDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareDtlViewModel.cs" />
@@ -130,6 +131,9 @@
     <Compile Include="ViewModel\VouDtlViewModel.cs" />
     <Compile Include="ViewModel\VouLstViewModel.cs" />
     <Compile Include="ViewModel\VouDtlLstEnquiryViewModel.cs" />
+    <Compile Include="View\BonusRateSetLstView.xaml.cs">
+      <DependentUpon>BonusRateSetLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\SupportCompDtlView.xaml.cs">
       <DependentUpon>SupportCompDtlView.xaml</DependentUpon>
     </Compile>
@@ -208,6 +212,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BonusRateSetLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
