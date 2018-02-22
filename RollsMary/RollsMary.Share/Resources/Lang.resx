@@ -25058,19 +25058,23 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床房型</value>
+    <value>大床
+房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床房型</value>
+    <value>雙床
+房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間數量</value>
+    <value>房間
+數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住天數</value>
+    <value>入住
+天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25103,10 +25107,12 @@
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後修改人</value>
+    <value>最後
+修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後修改日期</value>
+    <value>最後
+修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -25984,7 +25990,7 @@
   <data name="CNY" xml:space="preserve">
     <value>CNY</value>
   </data>
-  <data name="displayCurrency" xml:space="preserve">
+  <data name="txtDisplayCurrency" xml:space="preserve">
     <value>顯示貨幣</value>
   </data>
   <data name="HKD" xml:space="preserve">
@@ -26011,4 +26017,21 @@
   <data name="txtNotCalled" xml:space="preserve">
     <value>未電</value>
   </data>
+
+  <data name="OriginalBorrowAmount" xml:space="preserve">
+    <value>原借款(萬)</value>
+  </data>
+  <data name="OriginalCurrCode" xml:space="preserve">
+    <value>原貨幣(萬)</value>
+  </data>
+  <data name="OriginalOutstanding" xml:space="preserve">
+    <value>原倘欠(萬)</value>
+  </data>
+  <data name="txtNeedCalling" xml:space="preserve">
+    <value>需致電</value>
+  </data>
+  <data name="wtxtDiscount" xml:space="preserve">
+    <value>折</value>
+  </data>
+  
 </root>

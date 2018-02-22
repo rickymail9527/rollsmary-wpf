@@ -1038,7 +1038,7 @@
 
                                         <StackPanel Orientation="Vertical" b:AdornerBehaviour.ShowAdorner="{Binding IsCreditStatusBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}">
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.displayCurrency}"/>
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDisplayCurrency}"/>
                                                 <b:ListBoxEx
                                     DisplayMemberPath="Title"
                                     ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"

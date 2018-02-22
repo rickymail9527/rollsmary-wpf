@@ -4723,7 +4723,7 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.displayCurrency}"/>
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDisplayCurrency}"/>
                                 <b:ListBoxEx
                                     DisplayMemberPath="Title"
                                     ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
@@ -4818,14 +4818,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--  總信貸額  -->
-
-                                    <!--  已簽額  -->
-
-                                    <!--  過期  -->
-
-                                    <!--  未結算  -->
-
+                                   
                                     <!--  暫存未取  -->
                                     <!--<dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />-->
                                     <dxg:GridColumn
@@ -4833,7 +4826,7 @@
                                         FieldName="wCName"
                                         Header="AAA"
                                         ReadOnly="True" />
-
+                                    <!--  總信貸額  -->
                                     <!--<dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
@@ -4872,13 +4865,14 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
+                                    <!--  已簽額  -->
                                     <dxg:GridColumn
                                         Width="140"
                                         Binding="{Binding wOverOutstanding, Converter={StaticResource Amount10kConvertor}}"
                                         EditSettings="{StaticResource Mask_Num4}"
                                         FieldName="wOverOutstanding"
                                         Header="{x:Static lang:Lang.wOverOutstanding_10K}" />
-
+                                    <!--  過期  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wExpireOutstanding_10K}" DisplayMemberBinding="{Binding wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
@@ -4904,7 +4898,7 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
-
+                                    <!--  未結算  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" DisplayMemberBinding="{Binding wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
@@ -4927,7 +4921,7 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
-
+                                    <!--  暫存未取  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wIOUStore_10K}" DisplayMemberBinding="{Binding wOutstanding_Store, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"

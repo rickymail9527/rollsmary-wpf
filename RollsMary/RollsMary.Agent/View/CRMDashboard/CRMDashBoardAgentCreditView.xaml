@@ -187,7 +187,7 @@
                             <!--Group Grid-->
 
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.displayCurrency}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtDisplayCurrency}"/>
                                 <b:ListBoxEx
                                     DisplayMemberPath="Title"
                                     ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
