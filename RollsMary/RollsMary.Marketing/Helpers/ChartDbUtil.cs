@@ -657,7 +657,7 @@ namespace RollsMary.Marketing.Helpers {
                         if (!pIsBar2) {
                             _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                                 wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5需
-                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
+                                wBarDesc = string.Format("{0}{1}，{2}{3}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                                 wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                                 wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
@@ -666,7 +666,7 @@ namespace RollsMary.Marketing.Helpers {
                             //bar2
                             _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                                 wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5需
-                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
+                                wBarDesc = string.Format("{0}{1}，{2}{3}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                                 wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                                 wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
@@ -716,7 +716,7 @@ namespace RollsMary.Marketing.Helpers {
                     case MDChartGroupType.TeamMemberCompare:
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = Convert.ToInt32(s.wGroupAmtHKD),
-                            wBarDesc = (s.wGroupAmtHKD??0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT),
+                            wBarDesc = (s.wGroupAmtHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT),
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                             //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
