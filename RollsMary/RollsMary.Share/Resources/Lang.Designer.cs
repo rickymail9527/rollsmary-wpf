@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -52853,15 +52853,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 澳門區各項攤分.
-        /// </summary>
-        public static string typeCOMMDTL_Report {
-            get {
-                return ResourceManager.GetString("typeCOMMDTL_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 換更.
         /// </summary>
         public static string typeCOMP_SHIFTCUT_Core {
@@ -58019,11 +58010,47 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 澳門區各項攤分.
+        /// </summary>
+        public static string typeRACCOUNTINGSHAREDITEM_Report {
+            get {
+                return ResourceManager.GetString("typeRACCOUNTINGSHAREDITEM_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會計總表.
         /// </summary>
         public static string typeRACCOUNTINGSUMMARYRPT_Report {
             get {
                 return ResourceManager.GetString("typeRACCOUNTINGSUMMARYRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 支援各館分配表.
+        /// </summary>
+        public static string typeRACCOUNTINGSUPPORTCOMP_Report {
+            get {
+                return ResourceManager.GetString("typeRACCOUNTINGSUPPORTCOMP_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 支援各館分配表記錄.
+        /// </summary>
+        public static string typeRACCOUNTINGSUPPORTCOMPDTL_Core {
+            get {
+                return ResourceManager.GetString("typeRACCOUNTINGSUPPORTCOMPDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 支援各館分配表管理.
+        /// </summary>
+        public static string typeRACCOUNTINGSUPPORTCOMPLST_Core {
+            get {
+                return ResourceManager.GetString("typeRACCOUNTINGSUPPORTCOMPLST_Core", resourceCulture);
             }
         }
         
@@ -60922,33 +60949,6 @@ namespace RollsMary.Share.Resources {
         public static string typeSUGTRANSTATRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeSUGTRANSTATRPT_ReportGrp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 中央部(支援各館分配表).
-        /// </summary>
-        public static string typeSUPCOMPALLOTMENTCENT_Report {
-            get {
-                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENT_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 中央部(支援各館分配表記錄).
-        /// </summary>
-        public static string typeSUPCOMPALLOTMENTCENTRALDTL_Core {
-            get {
-                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENTRALDTL_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 中央部(支援各館分配表管理).
-        /// </summary>
-        public static string typeSUPCOMPALLOTMENTCENTRALLST_Core {
-            get {
-                return ResourceManager.GetString("typeSUPCOMPALLOTMENTCENTRALLST_Core", resourceCulture);
             }
         }
         

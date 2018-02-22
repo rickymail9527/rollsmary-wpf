@@ -684,8 +684,9 @@
         public const string INCOMELST = "INCOMELST";
         public const string INCOMEDTL = "INCOMEDTL";
 
-        public const string SUPCOMPALLOTMENTCENTRALLST = "SUPCOMPALLOTMENTCENTRALLST";
-        public const string SUPCOMPALLOTMENTCENTRALDTL = "SUPCOMPALLOTMENTCENTRALDTL";
+        //支援各館分配表
+        public const string RACCOUNTINGSUPPORTCOMPLST = "RACCOUNTINGSUPPORTCOMPLST";
+        public const string RACCOUNTINGSUPPORTCOMPDTL = "RACCOUNTINGSUPPORTCOMPDTL";
 
         //目標轉碼數
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";

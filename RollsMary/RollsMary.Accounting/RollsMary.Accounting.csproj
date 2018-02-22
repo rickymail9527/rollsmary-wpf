@@ -123,13 +123,19 @@
     <Compile Include="ViewModel\FxRateDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfitAndLossStandardViewModel.cs" />
     <Compile Include="ViewModel\ProfitAndLossViewModel.cs" />
-    <Compile Include="ViewModel\SupCompAllotmentCentralDtlViewModel.cs" />
-    <Compile Include="ViewModel\SupCompAllotmentCentralLstViewModel.cs" />
+    <Compile Include="ViewModel\SupportCompDtlViewModel.cs" />
+    <Compile Include="ViewModel\SupportCompLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcChartOfAccViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\VouDtlViewModel.cs" />
     <Compile Include="ViewModel\VouLstViewModel.cs" />
     <Compile Include="ViewModel\VouDtlLstEnquiryViewModel.cs" />
+    <Compile Include="View\SupportCompDtlView.xaml.cs">
+      <DependentUpon>SupportCompDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SupportCompLstView.xaml.cs">
+      <DependentUpon>SupportCompLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BalanceSheetView.xaml.cs">
       <DependentUpon>BalanceSheetView.xaml</DependentUpon>
     </Compile>
@@ -181,12 +187,6 @@
     <Compile Include="View\ProfitAndLossView.xaml.cs">
       <DependentUpon>ProfitAndLossView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\SupCompAllotmentCentralDtlView.xaml.cs">
-      <DependentUpon>SupCompAllotmentCentralDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\SupCompAllotmentCentralLstView.xaml.cs">
-      <DependentUpon>SupCompAllotmentCentralLstView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\UserControls\UcChartOfAccView.xaml.cs">
       <DependentUpon>UcChartOfAccView.xaml</DependentUpon>
     </Compile>
@@ -210,6 +210,14 @@
     <Page Include="Skins\MainSkin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SupportCompDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SupportCompLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\BalanceSheetView.xaml">
       <SubType>Designer</SubType>
@@ -278,14 +286,6 @@
     <Page Include="View\ProfitAndLossView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\SupCompAllotmentCentralDtlView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\SupCompAllotmentCentralLstView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\UcChartOfAccView.xaml">
       <SubType>Designer</SubType>

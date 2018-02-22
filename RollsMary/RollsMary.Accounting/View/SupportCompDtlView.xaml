@@ -1,4 +1,4 @@
-﻿<local:BaseCore x:Class="RollsMary.Accounting.View.SupCompAllotmentCentralDtlView"
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.SupportCompDtlView"
                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -209,10 +209,10 @@
                             </ItemsControl>
                         </ScrollViewer>
 
-                      
 
-                       
-                    
+
+
+
 
 
                     </StackPanel>
@@ -220,4 +220,4 @@
             </DockPanel>
         </StackPanel>
     </DockPanel>
-    </local:BaseCore>
+</local:BaseCore>

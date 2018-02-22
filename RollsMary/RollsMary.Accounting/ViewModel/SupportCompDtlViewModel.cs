@@ -11,11 +11,11 @@ using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace RollsMary.Accounting.ViewModel {
-    public class SupCompAllotmentCentralDtlViewModel : ViewModelBase {
+    public class SupportCompDtlViewModel : ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SupCompAllotmentCentralDtlViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SupportCompDtlViewModel>(TypeKey);
         }
 
         #region private properties
@@ -26,15 +26,15 @@ namespace RollsMary.Accounting.ViewModel {
         #endregion
 
         #region Constructor
-        public SupCompAllotmentCentralDtlViewModel() {
+        public SupportCompDtlViewModel() {
 
         }
         #endregion Constructor
 
         #region public function
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SUPCOMPALLOTMENTCENTRALDTL;
-            SetDtlTitleName(Lang.typeSUPCOMPALLOTMENTCENTRALDTL_Core);
+            FunctionCd = ViewModelCode.RACCOUNTINGSUPPORTCOMPDTL;
+            SetDtlTitleName(Lang.typeRACCOUNTINGSUPPORTCOMPDTL_Core);
             base.Set_ViewModel();
         }
 
@@ -155,7 +155,7 @@ namespace RollsMary.Accounting.ViewModel {
             LoadIncomeTitle_TipsWaterFreq();
             LoadIncomeData_TipsWaterFreq();
 
- 
+
         }
 
         private void LoadIncomeData() {
@@ -259,7 +259,7 @@ namespace RollsMary.Accounting.ViewModel {
                 AccountingIncomeList_TipsWaterFreq.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
             }
         }
-        
+
 
         private bool SaveData(ActionType _actionType) {
 
@@ -305,7 +305,7 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                 }
 
-             
+
                 SetAccountingIncomeRt _rt = new SetAccountingIncomeRt();
                 _rt.pLst = _lst.ToArray();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;

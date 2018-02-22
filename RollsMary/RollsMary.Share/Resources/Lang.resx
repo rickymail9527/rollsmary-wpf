@@ -26068,20 +26068,20 @@
   <data name="txtWinLossDividendsAmount" xml:space="preserve">
     <value>殺數分紅份數</value>
   </data>
-  <data name="typeCOMMDTL_Report" xml:space="preserve">
+  <data name="typeRACCOUNTINGSHAREDITEM_Report" xml:space="preserve">
     <value>澳門區各項攤分</value>
   </data>
-  <data name="typeSUPCOMPALLOTMENTCENTRALLST_Core" xml:space="preserve">
-    <value>中央部(支援各館分配表管理)</value>
+  <data name="typeRACCOUNTINGSUPPORTCOMPLST_Core" xml:space="preserve">
+    <value>支援各館分配表管理</value>
   </data>
-  <data name="typeSUPCOMPALLOTMENTCENTRALDTL_Core" xml:space="preserve">
-    <value>中央部(支援各館分配表記錄)</value>
+  <data name="typeRACCOUNTINGSUPPORTCOMPDTL_Core" xml:space="preserve">
+    <value>支援各館分配表記錄</value>
   </data>
   <data name="txtSupCompTips" xml:space="preserve">
     <value>支援場館(水錢)</value>
   </data>
-  <data name="typeSUPCOMPALLOTMENTCENT_Report" xml:space="preserve">
-    <value>中央部(支援各館分配表)</value>
+  <data name="typeRACCOUNTINGSUPPORTCOMP_Report" xml:space="preserve">
+    <value>支援各館分配表</value>
   </data>
   <data name="txtBuyWynnPointComm" xml:space="preserve">
     <value>賣永利積分佣金</value>

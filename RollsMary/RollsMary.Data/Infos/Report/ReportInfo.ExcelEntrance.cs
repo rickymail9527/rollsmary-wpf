@@ -1056,8 +1056,8 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 //澳門區各項攤分
-                case "COMMDTL":
-                    _rpt = new ExRptCommDtl(__valCollect);
+                case "RACCOUNTINGSHAREDITEM":
+                    _rpt = new ExRptSharedItem(__valCollect);
                     break;
 
                 //薪金調整表
@@ -1066,9 +1066,9 @@ namespace RollsMary.Data.Infos {
                     break;
 
 
-                //中央部(支援各館分配表)
-                case "SUPCOMPALLOTMENTCENTRAL":
-                    _rpt = new ExRptSupCompAllotmentCentral(__valCollect);
+                //支援各館分配表
+                case "RACCOUNTINGSUPPORTCOMP":
+                    _rpt = new ExRptSupportComp(__valCollect);
                     break;
                 #endregion Accounting Report
 

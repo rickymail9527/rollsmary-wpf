@@ -336,8 +336,8 @@
     <Content Include="ExcelTemplate\RptAgentType.xlsx" />
     <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
-    <Content Include="ExcelTemplate\RptAccountingCommDtl.xlsx" />
-    <Content Include="ExcelTemplate\RptAccountingSupCompAllotmentCentral.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingSharedItem.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingSupportComp.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

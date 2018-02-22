@@ -592,12 +592,12 @@
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
-    <Compile Include="Infos\Report\AccountingReport\ExRptCommDtl.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptSharedItem.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptGAccountRateDiff.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport_Standard.cs" />
-    <Compile Include="Infos\Report\AccountingReport\ExRptSupCompAllotmentCentral.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptSupportComp.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveCODReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRollingCardPrintOutReport.cs" />

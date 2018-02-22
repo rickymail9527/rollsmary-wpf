@@ -50,8 +50,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<MiscDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeLstViewModel>();
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
-                SimpleIoc.Default.Register<SupCompAllotmentCentralLstViewModel>();
-                SimpleIoc.Default.Register<SupCompAllotmentCentralDtlViewModel>();
+                SimpleIoc.Default.Register<SupportCompLstViewModel>();
+                SimpleIoc.Default.Register<SupportCompDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -75,8 +75,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<MiscDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeLstViewModel>();
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
-                SimpleIoc.Default.Register<SupCompAllotmentCentralLstViewModel>();
-                SimpleIoc.Default.Register<SupCompAllotmentCentralDtlViewModel>();
+                SimpleIoc.Default.Register<SupportCompLstViewModel>();
+                SimpleIoc.Default.Register<SupportCompDtlViewModel>();
             }
         }
 
@@ -220,16 +220,16 @@ namespace RollsMary.Accounting.ViewModel {
             return _vm;
         }
 
-        public static SupCompAllotmentCentralLstViewModel SupCompAllotmentCentralLst(string pKey) {
-            string _key = Func.Get_RealKey<SupCompAllotmentCentralLstViewModel>(pKey);
-            SupCompAllotmentCentralLstViewModel _vm = ServiceLocator.Current.GetInstance<SupCompAllotmentCentralLstViewModel>(_key);
+        public static SupportCompLstViewModel SupportCompLst(string pKey) {
+            string _key = Func.Get_RealKey<SupportCompLstViewModel>(pKey);
+            SupportCompLstViewModel _vm = ServiceLocator.Current.GetInstance<SupportCompLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
 
-        public static SupCompAllotmentCentralDtlViewModel SupCompAllotmentCentralDtl(string pKey) {
-            string _key = Func.Get_RealKey<SupCompAllotmentCentralDtlViewModel>(pKey);
-            SupCompAllotmentCentralDtlViewModel _vm = ServiceLocator.Current.GetInstance<SupCompAllotmentCentralDtlViewModel>(_key);
+        public static SupportCompDtlViewModel SupportCompDtl(string pKey) {
+            string _key = Func.Get_RealKey<SupportCompDtlViewModel>(pKey);
+            SupportCompDtlViewModel _vm = ServiceLocator.Current.GetInstance<SupportCompDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -259,8 +259,8 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<MiscDtlViewModel>();
             SimpleIoc.Default.Unregister<IncomeLstViewModel>();
             SimpleIoc.Default.Unregister<IncomeDtlViewModel>();
-            SimpleIoc.Default.Unregister<SupCompAllotmentCentralLstViewModel>();
-            SimpleIoc.Default.Unregister<SupCompAllotmentCentralDtlViewModel>();
+            SimpleIoc.Default.Unregister<SupportCompLstViewModel>();
+            SimpleIoc.Default.Unregister<SupportCompDtlViewModel>();
         }
     }
 }

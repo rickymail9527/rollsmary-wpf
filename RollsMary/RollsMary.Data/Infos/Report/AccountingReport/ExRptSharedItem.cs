@@ -1,6 +1,5 @@
 ﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext;
-using RollsMary.Data.Infos.Accounting;
+using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
@@ -9,33 +8,39 @@ using System.Collections.Specialized;
 using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
-    public class ExRptCommDtl : BaseExcelReport, IExcelReport {
-        public ExRptCommDtl(NameValueCollection valCollect) {
+    public class ExRptSharedItem : BaseExcelReport, IExcelReport {
+        public ExRptSharedItem(NameValueCollection valCollect) {
             __valCollect = valCollect;
             base.InitParam();
         }
 
         public byte[] ExportExcelReport() {
 
+            //int _tenThousand = 10000;
+
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
-            string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingCommDtl.xlsx";
+            string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingSharedItem.xlsx";
 
             try {
 
                 ReportInfo _info = new ReportInfo();
-                AccountingInfo _accountInfo = new AccountingInfo();
+                
 
-                List<GetRptCommDtlResult> Lst = new List<GetRptCommDtlResult>();
+                List<GetRptAccountingSharedItemResult> Lst = new List<GetRptAccountingSharedItemResult>();
 
-                Lst = _accountInfo.GetRptCommDtl(pYearMth);
+                Lst = _info.GetRptAccountingSharedItem(pYearMth);
+                //Lst.Where(x => x.wType == 3).ToList().foreach (x => XlsLoadOptions) {
+
+                //}
+                
 
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 //Set report info 
-                _ws.Cells["A1"].Value = Lang.typeCOMMDTL_Report;
+                _ws.Cells["A1"].Value = Lang.typeRACCOUNTINGSHAREDITEM_Report;
                 _ws.Cells["A2"].Value += pYearMth;
                 _ws.Cells["J3"].Value += __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 _ws.Cells["J4"].Value = __compMainName;
@@ -45,6 +50,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 //Init data 
                 var _uo = Lst.Where(x => x.wType == 1 && x.wItemCd == "UO").Select(x => x.wAmt.Value).FirstOrDefault();
+                ///var _uo = Lst.Where(x => x.wType == 1 && x.wItemCd == "UO").Select(x => x.wAmt.Value).FirstOrDefault() ?? 0M;
                 var _starMoonTravel = Lst.Where(x => x.wType == 1 && x.wItemCd == "STARMOONTRAVEL").Select(x => x.wAmt.Value).FirstOrDefault();
                 var _energyTravel = Lst.Where(x => x.wType == 1 && x.wItemCd == "ENERGYTRAVEL").Select(x => x.wAmt.Value).FirstOrDefault();
                 var _newMacTravel = Lst.Where(x => x.wType == 1 && x.wItemCd == "NEWMACTRAVEL").Select(x => x.wAmt.Value).FirstOrDefault();
@@ -63,7 +69,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 if (Lst != null && !Lst.Count.Equals(0)) {
-                    List<GetRptCommDtlResult> _dataLst = Lst.Where(x => x.wType.Value == 3).OrderBy(x => x.wSeqNo).ToList();
+                    List<GetRptAccountingSharedItemResult> _dataLst = Lst.Where(x => x.wType.Value == 3).OrderBy(x => x.wSeqNo).ToList();
 
                     _ws.Cells["S" + 5].Value = bpCdAndBalValue;
 
@@ -82,7 +88,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["M" + 6].Value = _expCard;
                     _ws.Cells["N" + 6].Value = _bfRoomExp;
 
-                    foreach (GetRptCommDtlResult rowVal in _dataLst) {
+                    foreach (GetRptAccountingSharedItemResult rowVal in _dataLst) {
                         var percentage = rowVal.wAmt / rctValue;
 
                         _ws.Cells["A" + _startRow].Value = _uo * percentage;
@@ -102,14 +108,16 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["O" + _startRow].Value = _info.GetCompany(Int32.Parse(rowVal.wItemCd)).wCName;
                         _ws.Cells["P" + _startRow].Value = percentage;
                         // Method GetThousand(Value) not value/1000 is value/10000
-                        _ws.Cells["Q" + _startRow].Value = GetThousand(rowVal.wAmt.Value);
+                        //_ws.Cells["Q" + _startRow].Value = GetThousand(rowVal.wAmt.Value);
+                        _ws.Cells["Q" + _startRow].Value = rowVal.wAmt.Value/10000;
 
                         _ws.Cells["S" + _startRow].Value = bpCdAndBalValue * percentage;
                         _startRow++;
                         _startRow++;
                     }
                     // Method GetThousand(Value) not value/1000 is value/10000
-                    _ws.Cells["R" + _startRow].Value = GetThousand(rctValue);
+                    //_ws.Cells["R" + _startRow].Value = GetThousand(rctValue);
+                    _ws.Cells["R" + _startRow].Value = rctValue/10000;
                     _ws.Cells["S" + _startRow].Value = "此數用作計分配各館之總R數";
 
 
