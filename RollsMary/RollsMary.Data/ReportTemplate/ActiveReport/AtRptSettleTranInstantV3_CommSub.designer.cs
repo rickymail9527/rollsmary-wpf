@@ -25,13 +25,6 @@
         private void InitializeComponent() {
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.detail = new DataDynamics.ActiveReports.Detail();
-            this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
-            this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
-            this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
-            this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
-            this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
-            this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
-            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.wRpt_Philip_TWD = new DataDynamics.ActiveReports.TextBox();
             this.wRpt_Viet_CNY = new DataDynamics.ActiveReports.TextBox();
             this.wRpt_Viet_HKD = new DataDynamics.ActiveReports.TextBox();
@@ -67,6 +60,13 @@
             this.line27 = new DataDynamics.ActiveReports.Line();
             this.line15 = new DataDynamics.ActiveReports.Line();
             this.line1 = new DataDynamics.ActiveReports.Line();
+            this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
+            this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
+            this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
+            this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
+            this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
+            this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
+            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             ((System.ComponentModel.ISupportInitialize)(this.wRpt_Philip_TWD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRpt_Viet_CNY)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wRpt_Viet_HKD)).BeginInit();
@@ -133,45 +133,6 @@
             this.detail.Height = 0.2505002F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
-            // 
-            // pageFooter
-            // 
-            this.pageFooter.Height = 0F;
-            this.pageFooter.Name = "pageFooter";
-            // 
-            // groupHeader1
-            // 
-            this.groupHeader1.Height = 0F;
-            this.groupHeader1.Name = "groupHeader1";
-            // 
-            // groupFooter1
-            // 
-            this.groupFooter1.Height = 0F;
-            this.groupFooter1.Name = "groupFooter1";
-            // 
-            // groupHeader2
-            // 
-            this.groupHeader2.Height = 0F;
-            this.groupHeader2.Name = "groupHeader2";
-            this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
-            // 
-            // groupFooter2
-            // 
-            this.groupFooter2.Height = 0F;
-            this.groupFooter2.Name = "groupFooter2";
-            // 
-            // reportHeader1
-            // 
-            this.reportHeader1.Height = 0F;
-            this.reportHeader1.Name = "reportHeader1";
-            this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
-            // 
-            // reportFooter1
-            // 
-            this.reportFooter1.Height = 0F;
-            this.reportFooter1.KeepTogether = true;
-            this.reportFooter1.Name = "reportFooter1";
-            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
             // wRpt_Philip_TWD
             // 
@@ -371,12 +332,12 @@
             // txtExpRemainDedByComm
             // 
             this.txtExpRemainDedByComm.Height = 0.242F;
-            this.txtExpRemainDedByComm.Left = 0.08F;
+            this.txtExpRemainDedByComm.Left = 0.08000001F;
             this.txtExpRemainDedByComm.Name = "txtExpRemainDedByComm";
             this.txtExpRemainDedByComm.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtExpRemainDedByComm.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
             this.txtExpRemainDedByComm.Text = "調配佣金";
-            this.txtExpRemainDedByComm.Top = 0F;
+            this.txtExpRemainDedByComm.Top = 0.03F;
             this.txtExpRemainDedByComm.Width = 1.137F;
             // 
             // line5
@@ -625,6 +586,45 @@
             this.line1.X2 = 10.191F;
             this.line1.Y1 = 0.242F;
             this.line1.Y2 = 0.242F;
+            // 
+            // pageFooter
+            // 
+            this.pageFooter.Height = 0F;
+            this.pageFooter.Name = "pageFooter";
+            // 
+            // groupHeader1
+            // 
+            this.groupHeader1.Height = 0F;
+            this.groupHeader1.Name = "groupHeader1";
+            // 
+            // groupFooter1
+            // 
+            this.groupFooter1.Height = 0F;
+            this.groupFooter1.Name = "groupFooter1";
+            // 
+            // groupHeader2
+            // 
+            this.groupHeader2.Height = 0F;
+            this.groupHeader2.Name = "groupHeader2";
+            this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
+            // 
+            // groupFooter2
+            // 
+            this.groupFooter2.Height = 0F;
+            this.groupFooter2.Name = "groupFooter2";
+            // 
+            // reportHeader1
+            // 
+            this.reportHeader1.Height = 0F;
+            this.reportHeader1.Name = "reportHeader1";
+            this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
+            // 
+            // reportFooter1
+            // 
+            this.reportFooter1.Height = 0F;
+            this.reportFooter1.KeepTogether = true;
+            this.reportFooter1.Name = "reportFooter1";
+            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
             // AtRptSettleTranInstantV3_CommSub
             // 
