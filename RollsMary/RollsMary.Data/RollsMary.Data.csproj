@@ -336,6 +336,7 @@
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_AgentAuthResult.cs" />
     <Compile Include="Extend\Agent\GetAgent_ByKeyResult.cs" />
     <Compile Include="Extend\Agent\GetCRMAgentSMSPreferenceResult.cs" />
@@ -1490,6 +1491,7 @@
     <Compile Include="RequestModels\Agent\GetAgentFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentSummaryCredit_UpLvl_Dtl_V3Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingLvRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_AllIOUTrace_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_MDBossRt.cs" />
@@ -1539,6 +1541,8 @@
     <Compile Include="RequestModels\Agent\GetExpenseDtl_BFRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_CurrMTHRt.cs" />
     <Compile Include="RequestModels\Agent\GetGroupMarkerSetRt.cs" />
+    <Compile Include="RequestModels\Agent\GetIOUContractNoRt.cs" />
+    <Compile Include="RequestModels\Agent\GetIOUTran_ByGuidRt.cs" />
     <Compile Include="RequestModels\Agent\GetMDAgentSearchRt.cs" />
     <Compile Include="RequestModels\Agent\GetMDWinLossMthDtl_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetQuestByAgentCodeInRt.cs" />

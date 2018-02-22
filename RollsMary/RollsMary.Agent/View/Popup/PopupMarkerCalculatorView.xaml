@@ -427,8 +427,10 @@
 
         
         </DockPanel>
-        <b:ListViewEx ItemsSource="{Binding IOUSplitLst}" VerticalAlignment="Stretch" HorizontalAlignment="Left" 
-                                            base:ListViewBehavior.HideColumns="{Binding SourceHideColumns}" >
+        
+        
+        
+        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
             <b:ListViewEx.View>
                 <GridView>
                     

@@ -1,11 +1,15 @@
-﻿using RollsMary.Agent.Model;
+﻿using RollsMary.Agent.AgentService;
+using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -145,38 +149,38 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private void _UcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (IsEnabled) {
-                switch (e.PropertyName) {
-                    case "wCurrCode":
-                        Cal_wHoldStoreRate();
 
-                        if (AmountTrigger) {
-                            AmountTrigger = false;
-                            UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
-                            AmountTrigger = true;
-                        }
+            switch (e.PropertyName) {
+                case "wCurrCode":
+                    Cal_wHoldStoreRate();
 
-                        // LoadIOUCreditSummary();
-                        //Cal_RollSource();
+                    if (AmountTrigger) {
+                        AmountTrigger = false;
+                        UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
+                        AmountTrigger = true;
+                    }
 
-                        break;
+                    // LoadIOUCreditSummary();
+                    Cal_RollSource();
 
-                    case "wAmount":
-                        Cal_wHoldStoreRate();
+                    break;
 
-                        if (AmountTrigger) {
-                            AmountTrigger = false;
-                            UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
-                            AmountTrigger = true;
-                        }
+                case "wAmount":
+                    Cal_wHoldStoreRate();
 
-                        // Cal_RollSource();
-                        break;
+                    if (AmountTrigger) {
+                        AmountTrigger = false;
+                        UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
+                        AmountTrigger = true;
+                    }
 
-                    default:
-                        break;
-                }
+                    Cal_RollSource();
+                    break;
+
+                default:
+                    break;
             }
+
         }
 
         private UcAmountViewModel __UcAmountVM_Hold;
@@ -315,15 +319,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
 
-
-
-        private string __SourceHideColumns = "";
-
-        public string SourceHideColumns {
-            get { return __SourceHideColumns; }
-            set { Set(() => SourceHideColumns, ref __SourceHideColumns, value); }
-        }
-
         private bool __IsReturnRecord = false;
 
         public bool IsReturnRecord {
@@ -331,16 +326,104 @@ namespace RollsMary.Agent.ViewModel.Popup {
             set {
                 Set(() => IsReturnRecord, ref __IsReturnRecord, value);
 
-                if (value) {
-                    SourceHideColumns = "6";
-                } else {
-                    SourceHideColumns = "5";
-                }
+                //if (value) {
+                //    SourceHideColumns = "6";
+                //} else {
+                //    SourceHideColumns = "5";
+                //}
 
                 UcAmountVM.wTxtAmount = txtAmount;
                 RaisePropertyChanged("txtDate");
                 RaisePropertyChanged("txtBorrower");
                 RaisePropertyChanged("txtAmount");
+            }
+        }
+
+        //public GetIOUTran_ByRowIDResult IOUTranResult {
+        //    get { return __IOUTranResult; }
+        //    set { Set(() => IOUTranResult, ref __IOUTranResult, value); }
+        //}
+
+        //private GetSpecialIOUTran_ByRowIdResult __SPIOUTranResult;
+
+        //public GetSpecialIOUTran_ByRowIdResult SPIOUTranResult {
+        //    get { return __SPIOUTranResult; }
+        //    set { Set(() => SPIOUTranResult, ref __SPIOUTranResult, value); }
+        //}
+
+        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> __AgentSummaryCredit;
+
+        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit {
+            get { return __AgentSummaryCredit; }
+            set {
+                Set(() => AgentSummaryCredit, ref __AgentSummaryCredit, value);
+
+                if (value != null && IsPageActionNew) {
+                    List<Option> _rtn = new List<Option>();
+
+                    foreach (var item in AgentSummaryCredit.Where(q => q.wAgentLevel >= 3)) {
+                        _rtn.Add(new Option() { Key = item.wAgentCodeIn, Title = item.wAgentCode_Display });
+                    }
+
+                    //AgentLst = _rtn;
+                }
+
+                Cal_RollSource();
+            }
+        }
+
+        private ObservableCollection<GetIOUContractNoResult> __IOUConTractNoResult = new ObservableCollection<GetIOUContractNoResult>();
+
+        public ObservableCollection<GetIOUContractNoResult> IOUConTractNoResult {
+            get { return __IOUConTractNoResult; }
+            set {
+                Set(() => IOUConTractNoResult, ref __IOUConTractNoResult, value);
+            }
+        }
+
+        private ObservableCollection<RollSourceModel> _IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource);
+
+        public ObservableCollection<RollSourceModel> IOUSourceOptList {
+            get { return _IOUSourceOptList; }
+            set { Set(() => IOUSourceOptList, ref _IOUSourceOptList, value); }
+        }
+
+        private string __MarkerActionType = "IOU";
+
+        public string MarkerActionType {
+            get { return __MarkerActionType; }
+            set {
+                Set(() => MarkerActionType, ref __MarkerActionType, value);
+
+                switch (value) {
+                    case "IOU":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource);
+                        break;
+
+                    case "HOLD_STORE":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Hold_Store);
+                        break;
+
+                    case "HOLD_COMM":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Hold_Comm);
+                        break;
+
+                    case "HOLD_MAXIOU":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource);
+                        break;
+                }
+
+                //UcAgentVM.Reset();
+                //UcAgentVM_Rolling.Reset();
+
+                //wTTLMaxIOUHoldAmt = 0;
+                UcAmountVM.wAmount = 0;
+                UcAmountVM_Hold.wAmount = 0;
+
+                Cal_RollSource();
+                RaisePropertyChanged("Vis_HoldStoreAmt");
+                RaisePropertyChanged("Vis_MaxIOUHoldAmt");
+                RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
             }
         }
 
@@ -415,7 +498,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
 
         private async void LoadAgentCreditSummary(string pAgentCodeIn) {
-            Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
+            // GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
+
 
             if (_rp.msg == "OK") {
                 MarkerCreditTabItem = new ObservableCollection<TabItem>();
@@ -427,13 +511,564 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     MarkerCreditTabSelectedItem = MarkerCreditTabItem.FirstOrDefault();
                 }
 
-                //AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
+                AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
 
                 //======================================================================
 
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
+        }
+
+
+        //private async void LoadIOUTran_ByGuid(string pGuid) {
+        //    GetIOUTran_ByGuidRp _rp = await __repository.GetIOUTran_ByGuidAsync(new GetIOUTran_ByGuidRt() { pGuid = pGuid });
+        //    if (_rp.msg == "OK") {
+        //        if (_rp.wRecordCount > 0) {
+
+
+        //            foreach (var item in _rp.wLst) {
+        //                IOUSplitLst.Add(new IOUSplitModel() {
+        //                    wAgentCodeIn = item.wAgentCodeIn,
+        //                    wAgentCode_Display = item.wAgentCode_Display,
+        //                    RowID = item.RowID,
+        //                    wRefNo = item.wRefNo,
+        //                    wDisplayAmount = item.wDisplayAmount,
+        //                    wAmount = item.wAmount,
+        //                    wPendingAmount = item.wPendingAmount,
+        //                    wPenaltyRtnAmount = item.wPenaltyRtnAmount,
+        //                    wPenaltyAmount = item.wPenaltyAmount,
+        //                    wTTLPendingAmount = item.wTTLPendingAmount,
+        //                    wMaxIOUHoldAmt = item.wMaxIOUHoldAmt,
+        //                    wTTLMaxIOUHoldAmt = item.wTTLMaxIOUHoldAmt,
+        //                    wTranType = item.wTranType,
+        //                    wRollSource = item.wRollSource,
+        //                    wContractNo = item.wContractNo,
+
+        //                    wCreditDay = item.wCreditDay,
+        //                    wPenaltyRate = item.wPenaltyRate,
+        //                    wBadDebt = item.wBadDebt,
+
+        //                    wConditionType = item.wConditionType
+        //                });
+
+        //            }
+
+
+
+
+        //        } else {
+        //            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+        //        }
+        //    }
+        //}
+
+
+        private void Cal_RollSource() {
+            /*
+
+            Marker 自動計算借貸來源 計法
+
+            以唱M 數(五大類)基數
+            計算出個人五類借貸後
+
+            以 股本 > 月息 > 娛樂場額 > 批額 > IOU > 公U 次序
+            作為借貸來源
+            1.如該額不足, 則自動拆多單, 以其他批額作借貸來源
+            2.如個人所有額不足則以上線為借貸來源
+
+            檢查公U 有否過期
+            冇:
+            以 股本 > 月息 > 娛樂場額 > 批額 > IOU > 公U 次序
+            **批額 > IOU > 公U 只有直接授信可以簽
+
+            有:
+            特例1 修正版
+
+            --------------------------------------------------------
+            特例1 修正版 : AGENT 如公U有過期, 雖重新計以唱M 大數順序再扣 (股本 > 月息), 餘額可出M, 不足額全數為 公U
+            特別case2: 營運, 海外, 個人借貸固定為IOU
+
+            */
+
+            // if (IsEnabled) {
+            //Create_IOUSplitLst();
+
+            if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) && UcAmountVM.wAmount > 0 && AgentSummaryCredit != null) {
+                int _startAgentLv = 0;
+                string _wContractNo = "";
+                //decimal _TtlIOUAmountHKD = Math.Floor(UcAmountVM.wAmountHKD / 10000) * 10000; //總數
+                decimal _TtlIOUAmountHKD = UcAmountVM.wAmountHKD; //總數
+                decimal _TtlIOUAmount = UcAmountVM.wAmount;
+                decimal _tmpTTLIOUAmountHKD = 0; //已扣數
+                decimal _tmpIOUAmountHKD = 0;
+                decimal _OutStandingAmountHKD = 0; //餘數
+                decimal _Bal = 0;
+                decimal _wRealAmount = 0; //實借金額
+                decimal _finalAmount = 0; //尾數
+                string _wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                string _wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
+                string _wRollSource = "";
+                bool _wIsDirectCreditAcc = false;
+                bool _Over = false;
+
+                GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
+                _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
+                //wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                //wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
+
+                if (PageMarkerType == MarkerType.IOU) {
+
+                    #region IOU
+
+                    if (MarkerActionType == "HOLD_STORE") {
+                        _wRollSource = "HOLD_STORE";
+                    } else if (MarkerActionType == "HOLD_COMM") {
+                        _wRollSource = "HOLD_COMM";
+                    } else {
+                        for (int i = _startAgentLv; i > 2; i--) {
+                            _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == i).FirstOrDefault();
+                            _wIsDirectCreditAcc = _AgentSummaryCredit.wIsDirectCreditAcc == 'Y';
+                            _wCreditAgentCodeIn = _AgentSummaryCredit.wAgentCodeIn;
+                            _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
+                            _OutStandingAmountHKD = _TtlIOUAmountHKD - _tmpTTLIOUAmountHKD;
+                            _wContractNo = "";
+
+                            #region 股本
+
+                            _Bal = 0;
+                            _Bal = _AgentSummaryCredit.wRealOutstanding_CAP_Bal;
+
+                            if (_AgentSummaryCredit.wIOUOverDue) {
+                                _Bal = 0;
+                                _Bal = _AgentSummaryCredit.wCapitalAmt - _AgentSummaryCredit.wRealOutstanding_Sum;
+                            }
+                            //else if(_Bal > 0 && _AgentSummaryCredit.wRealOutstanding_MTHINT_Bal < 0){
+                            //    //如果月息負數,要先扣
+                            //    _Bal = _Bal + _AgentSummaryCredit.wRealOutstanding_MTHINT_Bal;
+                            //}
+
+                            _wRealAmount = 0;
+                            if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                _wRollSource = _startAgentLv != i ? "CAPITAL_M" : "CAPITAL";
+
+                                _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+
+                                Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                    _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                }
+
+                                if (_wRealAmount > 0) {
+                                    IOUSplitLst.Add(new IOUSplitModel() {
+                                        wAgentCodeIn = _wCreditAgentCodeIn,
+                                        wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wDisplayAmount = _wRealAmount,
+                                        wAmount = _wRealAmount,
+                                        wPendingAmount = _wRealAmount,
+                                        wRollSource = _wRollSource,
+                                        wContractNo = _wContractNo
+                                    });
+                                }
+                            }
+
+                            #endregion 股本
+
+                            #region 月息
+
+                            _Bal = 0;
+                            _Bal = _AgentSummaryCredit.wRealOutstanding_MTHINT_Bal;
+
+                            if (_AgentSummaryCredit.wIOUOverDue) {
+                                _Bal = 0;
+                                _Bal = (_AgentSummaryCredit.wCapitalAmt - _AgentSummaryCredit.wRealOutstanding_Sum);
+                                _Bal = _Bal > 0 ? 0 : _Bal;
+                                _Bal = _AgentSummaryCredit.wMthInterestAmt + _Bal;
+                            }
+                            //else if (_Bal > 0 && _AgentSummaryCredit.wRealOutstanding_CAP_Bal < 0) {
+                            //    //如果股本負數,要先扣
+                            //    _Bal = _Bal + _AgentSummaryCredit.wRealOutstanding_CAP_Bal;
+                            //}
+
+                            _wRealAmount = 0;
+
+                            if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                _wRollSource = _startAgentLv != i ? "MTHINT_M" : "MTHINT";
+
+                                _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                    _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                }
+
+                                if (_wRealAmount > 0) {
+                                    IOUSplitLst.Add(new IOUSplitModel() {
+                                        wAgentCodeIn = _wCreditAgentCodeIn,
+                                        wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wDisplayAmount = _wRealAmount,
+                                        wAmount = _wRealAmount,
+                                        wPendingAmount = _wRealAmount,
+                                        wRollSource = _wRollSource,
+                                        wContractNo = _wContractNo
+                                    });
+                                }
+                            }
+
+                            #endregion 月息
+
+                            //直接授信---------------------------------------------------------------------------------------------------------------------------------------
+
+                            #region 娛樂場額
+
+                            _Bal = 0;
+                            _Bal = _AgentSummaryCredit.wRealOutstanding_MASTER;
+
+                            if (_AgentSummaryCredit.wIOUOverDue) {
+                                _Bal = 0;
+                            }
+
+                            _wRealAmount = 0;
+
+                            if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                                _wRollSource = "MASTER";
+
+                                _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                    _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                }
+
+                                if (_wRealAmount > 0) {
+                                    IOUSplitLst.Add(new IOUSplitModel() {
+                                        wAgentCodeIn = _wCreditAgentCodeIn,
+                                        wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wDisplayAmount = _wRealAmount,
+                                        wAmount = _wRealAmount,
+                                        wPendingAmount = _wRealAmount,
+                                        wRollSource = _wRollSource,
+                                        wContractNo = _wContractNo
+                                    });
+                                }
+                            }
+
+                            #endregion 娛樂場額
+
+                            #region 批額
+
+                            _Bal = 0;
+                            _Bal = _AgentSummaryCredit.wRealOutstanding_CREDIT_Bal;
+                            _wRealAmount = 0;
+
+                            if (_AgentSummaryCredit.wIOUOverDue) {
+                                _Bal = 0;
+                            }
+
+                            if (_OutStandingAmountHKD > 0
+                                && _Bal > 0 && _wIsDirectCreditAcc) {
+                                _wRollSource = "CREDIT";
+
+                                //如果批額..轉為借上線-----> 直接授信
+                                //搵直接授信/ 如果無就第三層
+                                GetAgentSummaryCredit_UpLvl_V3Result _tmpAgentSummaryCredit = null;
+
+                                if (AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).Count() > 0) {
+                                    _tmpAgentSummaryCredit = AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).OrderByDescending(o => o.wAgentLevel).FirstOrDefault();
+                                } else {
+                                    _tmpAgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == 3).FirstOrDefault();
+                                }
+
+                                ////如果批額已經用過..(即下線已用) 需要先扣除, 而BAL 不能 大過 直接授信批額
+                                ////批額不能大過上線 總可借批額
+                                //decimal _MaxCreditBal = _tmpAgentSummaryCredit.wRealOutstanding_CREDIT_Bal;
+                                //if (IOUSplitLst.Where(q => q.wAgentCodeIn == _tmpAgentSummaryCredit.wAgentCodeIn && q.wRollSource == _wRollSource).Count() > 0) {
+                                //    _MaxCreditBal = _MaxCreditBal - IOUSplitLst.Where(q => q.wAgentCodeIn == _tmpAgentSummaryCredit.wAgentCodeIn && q.wRollSource == _wRollSource).FirstOrDefault().wAmount;
+                                //}
+
+                                //if (_Bal > _MaxCreditBal) {
+                                //    _Bal = _MaxCreditBal;
+                                //}
+
+                                if (_Bal > 0) {
+                                    _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                    Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                    if (IOUConTractNoResult.Where(qq => qq.wLvlAgentCodeIn == _tmpAgentSummaryCredit.wAgentCodeIn).Count() > 0) {
+                                        _wContractNo = IOUConTractNoResult.Where(qq => qq.wLvlAgentCodeIn == _tmpAgentSummaryCredit.wAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                    }
+
+                                    if (_wRealAmount > 0) {
+                                        if (IOUSplitLst.Where(q => q.wAgentCodeIn == _tmpAgentSummaryCredit.wAgentCodeIn && q.wRollSource == _wRollSource).Count() > 0) {
+                                            IOUSplitModel _tmpIOUSplitLst = IOUSplitLst.Where(q => q.wAgentCodeIn == _tmpAgentSummaryCredit.wAgentCodeIn && q.wRollSource == _wRollSource).FirstOrDefault();
+                                            _tmpIOUSplitLst.wAmount = _tmpIOUSplitLst.wAmount + _wRealAmount;
+                                            _tmpIOUSplitLst.wPendingAmount = _tmpIOUSplitLst.wPendingAmount + _wRealAmount;
+                                        } else {
+                                            IOUSplitLst.Add(new IOUSplitModel() {
+                                                wAgentCodeIn = _tmpAgentSummaryCredit.wAgentCodeIn,
+                                                wAgentCode_Display = _tmpAgentSummaryCredit.wAgentCode_Display,
+                                                wDisplayAmount = _wRealAmount,
+                                                wAmount = _wRealAmount,
+                                                wPendingAmount = _wRealAmount,
+                                                wRollSource = _wRollSource,
+                                                wContractNo = _wContractNo
+                                            });
+                                        }
+                                    }
+                                }
+                            }
+
+                            #endregion 批額
+
+                            #region IOU
+
+                            _Bal = 0;
+                            _Bal = _AgentSummaryCredit.wRealOutstanding_IO_Bal;
+                            _wRealAmount = 0;
+
+                            if (_AgentSummaryCredit.wIOUOverDue) {
+                                _Bal = 0;
+                            }
+
+                            if (_OutStandingAmountHKD > 0
+                                && _Bal > 0
+                                && (i == 3 || _wIsDirectCreditAcc)) {
+                                //可以用批額ge條件係一定要係 直接授信 / 第三層 中左其中一個就係真批額 (其他有批額的要睇上線簽緊咩去顯示)
+                                if (_AgentSummaryCredit.wURemark == "CIOU") {
+                                    _wRollSource = "CIO";
+                                } else {
+                                    _wRollSource = "IOU";
+                                }
+
+                                _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                                Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                                if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                    _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                                }
+                                if (_wRealAmount > 0) {
+                                    IOUSplitLst.Add(new IOUSplitModel() {
+                                        wAgentCodeIn = _wCreditAgentCodeIn,
+                                        wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wDisplayAmount = _wRealAmount,
+                                        wAmount = _wRealAmount,
+                                        wPendingAmount = _wRealAmount,
+                                        wRollSource = _wRollSource,
+                                        wContractNo = _wContractNo
+                                    });
+                                }
+                                _wRollSource = "";
+                            }
+
+                            #endregion IOU
+
+                            //只去到直接授信
+                            if (_OutStandingAmountHKD == 0 || _wIsDirectCreditAcc) {
+                                i = 0;
+                            }
+                        }
+                    }
+
+                    //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+                    //凍卡出M | 凍佣出M | 凍柴出M
+                    if (new string[] { "HOLD_STORE", "HOLD_COMM", "CIO" }.Contains(_wRollSource)) {
+                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                        }
+
+                        IOUSplitLst.Add(new IOUSplitModel() {
+                            wAgentCodeIn = _wCreditAgentCodeIn,
+                            wAgentCode_Display = _wCreditAgentCode_Display,
+                            wDisplayAmount = _TtlIOUAmount,
+                            wAmount = _TtlIOUAmount,
+                            wPendingAmount = _TtlIOUAmount,
+                            wRollSource = _wRollSource,
+                            wContractNo = _wContractNo
+                        });
+                    }
+
+                    //最後一層 如果乜都冇出公U
+                    if (_OutStandingAmountHKD > 0) {
+                        _Over = true;
+                        _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == 3 || q.wIsDirectCreditAcc == 'Y').OrderByDescending(o => o.wAgentLevel).FirstOrDefault();
+                        _wCreditAgentCodeIn = _AgentSummaryCredit.wAgentCodeIn;
+                        _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
+
+                        _wRollSource = "CIO";
+
+                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                        }
+
+                        _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+
+                        if (IOUSplitLst.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wRollSource == _wRollSource).Count() > 0) {
+                            IOUSplitModel _tmpIOUSplitLst = IOUSplitLst.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wRollSource == _wRollSource).FirstOrDefault();
+
+                            _tmpIOUSplitLst.wAmount = _tmpIOUSplitLst.wAmount + _finalAmount;
+                            _tmpIOUSplitLst.wPendingAmount = _tmpIOUSplitLst.wPendingAmount + _finalAmount;
+                            _tmpIOUSplitLst.wDisplayAmount = _tmpIOUSplitLst.wDisplayAmount + _finalAmount;
+
+                            //_tmpIOUSplitLst.wAmount = _tmpIOUSplitLst.wAmount + Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD));
+                            //_tmpIOUSplitLst.wPendingAmount = _tmpIOUSplitLst.wPendingAmount + Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD));
+                            //_tmpIOUSplitLst.wDisplayAmount = _tmpIOUSplitLst.wDisplayAmount + Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD));
+                        } else {
+                            IOUSplitLst.Add(new IOUSplitModel() {
+                                wAgentCodeIn = _wCreditAgentCodeIn,
+                                wAgentCode_Display = _wCreditAgentCode_Display,
+                                wDisplayAmount = _finalAmount,
+                                wAmount = _finalAmount,
+                                wPendingAmount = _finalAmount,
+                                //wDisplayAmount = Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD)),
+                                //wAmount = Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD)),
+                                //wPendingAmount = Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD)),
+                                wRollSource = _wRollSource,
+                                wContractNo = _wContractNo
+                            });
+                        }
+                    }
+
+                    #endregion IOU
+                } else if (new MarkerType[] { MarkerType.CH, MarkerType.Y, MarkerType.F }.Contains(PageMarkerType)) {
+
+                    #region CH
+
+                    if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == UcAgentVM.wAgentCodeIn).Count() > 0) {
+                        _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                    }
+
+                    IOUSplitLst.Add(new IOUSplitModel() {
+                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                        wAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display,
+                        wDisplayAmount = UcAmountVM.wAmount,
+                        wAmount = UcAmountVM.wAmount,
+                        wPendingAmount = UcAmountVM.wAmount,
+                        wRollSource = "IOU",
+                        wContractNo = _wContractNo
+                    });
+
+                    #endregion CH
+                } else if (1 == 2) /* 2016-0815 改為全部出自己IOU */{
+
+                    #region 海外 | 營運
+
+                    for (int i = _startAgentLv; i > 2; i--) {
+                        _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == i).FirstOrDefault();
+                        _wCreditAgentCodeIn = _AgentSummaryCredit.wAgentCodeIn;
+                        _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
+                        _OutStandingAmountHKD = _TtlIOUAmountHKD - _tmpTTLIOUAmountHKD;
+                        _wContractNo = "";
+
+                        decimal _FY_Bal = PageMarkerType == MarkerType.Y ? _AgentSummaryCredit.wRealOutstanding_Y_Bal : _AgentSummaryCredit.wRealOutstanding_F_Bal;
+
+                        //如果股本細過 0 即為爆數, 咁只會用海外額
+                        if (_AgentSummaryCredit.wRealOutstanding_CAP_Bal
+                            + _AgentSummaryCredit.wRealOutstanding_MASTER_Bal
+                            + _AgentSummaryCredit.wRealOutstanding_MTHINT_Bal
+                            + _AgentSummaryCredit.wRealOutstanding_CREDIT_Bal
+                            < 0) {
+                            _Bal = _FY_Bal;
+                        } else {
+                            //其他額只加正數, 因為負數會比之後額扣掉
+                            _Bal = _AgentSummaryCredit.wRealOutstanding_CAP_Bal +
+                                (_AgentSummaryCredit.wRealOutstanding_MASTER_Bal > 0 ? _AgentSummaryCredit.wRealOutstanding_MASTER_Bal : 0) +
+                                (_AgentSummaryCredit.wRealOutstanding_MTHINT_Bal > 0 ? _AgentSummaryCredit.wRealOutstanding_MTHINT_Bal : 0) +
+                                (_AgentSummaryCredit.wRealOutstanding_CREDIT_Bal > 0 ? _AgentSummaryCredit.wRealOutstanding_CREDIT_Bal : 0) +
+                                (_AgentSummaryCredit.wRealOutstanding_IO_Bal > 0 && (_AgentSummaryCredit.wURemark == "CIOU" || _AgentSummaryCredit.wIsDirectCreditAcc == 'Y') ? _AgentSummaryCredit.wRealOutstanding_IO_Bal : 0) +
+                                _FY_Bal;
+                        }
+
+                        if (_OutStandingAmountHKD > 0 && _Bal > 0) {
+                            _tmpIOUAmountHKD = _Bal >= _OutStandingAmountHKD ? _OutStandingAmountHKD : _Bal;
+                            Cal_RealAmount(_TtlIOUAmount, _TtlIOUAmountHKD, _Bal, _tmpIOUAmountHKD, _tmpTTLIOUAmountHKD, out _wRealAmount, out _tmpTTLIOUAmountHKD, out _OutStandingAmountHKD);
+
+                            if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                                _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                            }
+                            if (_wRealAmount > 0) {
+                                IOUSplitLst.Add(new IOUSplitModel() {
+                                    wAgentCodeIn = _wCreditAgentCodeIn,
+                                    wAgentCode_Display = _wCreditAgentCode_Display,
+                                    wDisplayAmount = _wRealAmount,
+                                    wAmount = _wRealAmount,
+                                    wPendingAmount = _wRealAmount,
+                                    wRollSource = "IOU",
+                                    wContractNo = _wContractNo
+                                });
+                            }
+                        }
+                    }
+
+                    //最後一層 如果乜都冇出第三層IOU
+                    if (_OutStandingAmountHKD > 0) {
+                        _Over = true;
+                        _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == 3).FirstOrDefault();
+                        _wCreditAgentCodeIn = _AgentSummaryCredit.wAgentCodeIn;
+                        _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
+
+                        _wRollSource = "CIO";
+
+                        if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
+                            _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
+                        }
+
+                        _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+
+                        IOUSplitLst.Add(new IOUSplitModel() {
+                            wAgentCodeIn = _wCreditAgentCodeIn,
+                            wAgentCode_Display = _wCreditAgentCode_Display,
+
+                            wDisplayAmount = _finalAmount,
+                            wAmount = _finalAmount,
+                            wPendingAmount = _finalAmount,
+
+                            //wDisplayAmount = Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD)),
+                            //wAmount = Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD)),
+                            //wPendingAmount = Math.Floor(_TtlIOUAmount * (_OutStandingAmountHKD / _TtlIOUAmountHKD)),
+                            wRollSource = _wRollSource,
+                            wContractNo = _wContractNo
+                        });
+                    }
+
+                    #endregion 海外 | 營運
+                }
+
+                //foreach (var item in IOUSplitLst) {
+                //    item.wTranType = RollSource.Options_RollSource_All.Where(q => q.Key == item.wRollSource).FirstOrDefault().wTranType;
+                //    item.wMaxIOUHoldAmt = wTTLMaxIOUHoldAmt * item.wPendingAmount / UcAmountVM.wAmount;
+                //}
+
+                if (_Over) {
+                    ShowDialogMessage(Lang.msgOverCredit, DialogType.Warning);
+                }
+            }
+            // Cal_IOUSource();
+            /// UpdateCreditDay("");
+            //}
+        }
+
+        private void Cal_RealAmount(decimal pTtlIOUAmount, decimal pTtlIOUAmountHKD, decimal pBal, decimal ptmpIOUAmountHKD, decimal ptmpTTLIOUAmountHKD, out decimal oRealAmount, out decimal otmpTTLIOUAmountHKD, out decimal oOutStandingAmountHKD) {
+            oRealAmount = pTtlIOUAmount * (ptmpIOUAmountHKD / pTtlIOUAmountHKD);
+            oRealAmount = Math.Round(oRealAmount);
+            //oRealAmount = Math.Floor(oRealAmount / 10000) * 10000;
+
+            // 如果有餘額需要+1萬
+            if (ptmpTTLIOUAmountHKD + (pTtlIOUAmountHKD * ((oRealAmount + 10000) / pTtlIOUAmount)) <= pTtlIOUAmountHKD
+                && (pTtlIOUAmountHKD * ((oRealAmount + 10000) / pTtlIOUAmount)) <= pBal) {
+                oRealAmount = oRealAmount + 10000;
+            }
+
+            //如果 剩餘扣數額 > 0 需 CUT 致萬位
+            if (pTtlIOUAmountHKD - (ptmpTTLIOUAmountHKD + (pTtlIOUAmountHKD * (oRealAmount / pTtlIOUAmount))) > 0) {
+                oRealAmount = Math.Floor(oRealAmount / 10000) * 10000;
+            }
+
+            ptmpIOUAmountHKD = pTtlIOUAmountHKD * (oRealAmount / pTtlIOUAmount);
+
+            otmpTTLIOUAmountHKD = ptmpTTLIOUAmountHKD + ptmpIOUAmountHKD;
+            oOutStandingAmountHKD = pTtlIOUAmountHKD - otmpTTLIOUAmountHKD;
         }
 
 

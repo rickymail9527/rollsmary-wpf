@@ -400,6 +400,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentSummaryCredit_UpLvl_V3Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_RollingLvRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_AllIOUTrace_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_CheckInDetailRp.cs" />
@@ -445,6 +446,8 @@
     <Compile Include="ResponseModels\Agent\GetExpenseDtl_EXPRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpenseTotalAmountRp.cs" />
     <Compile Include="ResponseModels\Agent\GetGroupMarkerSetRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetIOUContractNoRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetIOUTran_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Agent\GetMDAgentList_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetMDAgentNewAssignList_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetMDAgentTransferList_MDDRp.cs" />

@@ -150,6 +150,7 @@
     <Compile Include="Model\GetAgentAuthByCodeInResult.cs" />
     <Compile Include="Model\GetCustomerAgentCodeInResult.cs" />
     <Compile Include="Model\IDataService.cs" />
+    <Compile Include="Model\IOUSplitModel.cs" />
     <Compile Include="Model\MarkerModel.cs" />
     <Compile Include="Model\Messages\MthCalendarSelectedMessage.cs" />
     <Compile Include="Model\Messages\EditAgentManagerMessage.cs" />
@@ -932,6 +933,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryCredit_UpLvl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1157,6 +1161,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetImagesWithoutThumbRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUContractNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUPenalty_ByMTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1164,6 +1171,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUPenalty_Grp_AgentTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUTran_ByGuidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetJunketLstRp.datasource">
