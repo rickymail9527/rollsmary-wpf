@@ -52,6 +52,21 @@ namespace RollsMary.Data.DataContext.BaseContext {
             }
         }
 
+        private string _wReasonStr_Org;
+        [DataMember]
+        public string wReasonStr_Org {
+            get {
+
+                return _wReasonStr_Org;
+            }
+            set {
+                _wReasonStr_Org = value;
+            }
+        }
+
+
+
+
 
 
 

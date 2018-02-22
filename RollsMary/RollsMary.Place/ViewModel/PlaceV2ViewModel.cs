@@ -1325,7 +1325,14 @@ namespace RollsMary.Place.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowCRMRightBar = true;
+                    UcCRMRightBarVM.UpdateAuthorized(null);
+                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                    LoadCRMBAR(__selectedAgentCodeIn);
+                }
+            }
             if (pFunctionCd == "CRMBAR_SCHEDULE" && pActionType == "VIEW") {
                 UpdateCRMBarAuthorized();
 
@@ -2012,9 +2019,14 @@ namespace RollsMary.Place.ViewModel {
                 __selectedAgentCodeIn = SelectedRollTranInForPlaceByCageV2.wAgentCodeIn;
 
                 if (ShowCRMRightBar == true) {
-                    UcCRMRightBarVM.UpdateAuthorized(null);
-                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
-                    LoadCRMBAR(__selectedAgentCodeIn);
+                    if (CheckCRMBar_Special_Right(__selectedAgentCodeIn)) {
+                        ShowCRMRightBar = false;
+                        Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                    } else {
+                        UcCRMRightBarVM.UpdateAuthorized(null);
+                        UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                        LoadCRMBAR(__selectedAgentCodeIn);
+                    }
                 }
             } else {
                 __selectedAgentCodeIn = "";
@@ -2046,9 +2058,14 @@ namespace RollsMary.Place.ViewModel {
             //wMaxWidth = ShowCRMRightBar ? 1050 : 1500;
 
             if (ShowCRMRightBar == true) {
-                UcCRMRightBarVM.UpdateAuthorized(null);
-                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
-                LoadCRMBAR(__selectedAgentCodeIn);
+                if (CheckCRMBar_Special_Right(__selectedAgentCodeIn)) {
+                    ShowCRMRightBar = false;
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    UcCRMRightBarVM.UpdateAuthorized(null);
+                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                    LoadCRMBAR(__selectedAgentCodeIn);
+                }
             }
         }
 

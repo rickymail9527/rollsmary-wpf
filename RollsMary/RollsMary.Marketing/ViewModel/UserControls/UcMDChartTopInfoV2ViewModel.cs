@@ -888,6 +888,17 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _KPIRankBusy; }
             set { Set(() => KPIRankBusy, ref _KPIRankBusy, value); }
         }
+        private bool _MeetingBusy = false;
+        public bool MeetingBusy {
+            get { return _MeetingBusy; }
+            set { Set(() => MeetingBusy, ref _MeetingBusy, value); }
+        }
+
+        private bool _DinningBusy = false;
+        public bool DinningBusy {
+            get { return _DinningBusy; }
+            set { Set(() => DinningBusy, ref _DinningBusy, value); }
+        }
         #endregion
 
         private async void LoadAchieve() {
@@ -1029,10 +1040,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     wIOURtnRatio = (ManageInfoLst.wLst.FirstOrDefault().wIOURtnRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
                     KpiTotal = ManageInfoLst.wLst.Select(x => x.wKPI_Total).FirstOrDefault() ?? 0;
                     wStandardTitle = ManageInfoLst.wLst.Select(x => x.wKPI_Desc).FirstOrDefault();
-                    wMeeting_Complete = ManageInfoLst.wLst.Select(x => x.wMeeting_Complete).FirstOrDefault() ?? 0;
-                    wMeeting_Incomplete = ManageInfoLst.wLst.Select(x => x.wMeeting_Incomplete).FirstOrDefault() ?? 0;
-                    wDinner_Complete = ManageInfoLst.wLst.Select(x => x.wDinner_Complete).FirstOrDefault() ?? 0;
-                    wDinner_Incomplete = ManageInfoLst.wLst.Select(x => x.wDinner_Incomplete).FirstOrDefault() ?? 0;
+                    //wMeeting_Complete = ManageInfoLst.wLst.Select(x => x.wMeeting_Complete).FirstOrDefault() ?? 0;
+                    //wMeeting_Incomplete = ManageInfoLst.wLst.Select(x => x.wMeeting_Incomplete).FirstOrDefault() ?? 0;
+                    //wDinner_Complete = ManageInfoLst.wLst.Select(x => x.wDinner_Complete).FirstOrDefault() ?? 0;
+                    //wDinner_Incomplete = ManageInfoLst.wLst.Select(x => x.wDinner_Incomplete).FirstOrDefault() ?? 0;
 
                 }
 
@@ -1201,11 +1212,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             };
 
             LoadAgent();
-            if (IsMember) LoadUserInfo(); else { LoadMangerInfo(); LoadMangerPart2Info(); };
+            if (IsMember) {
+                LoadUserInfo();
+                LoadKPIRank();
+            } else {
+                LoadMangerInfo();
+                LoadMangerPart2Info();
+            };
             LoadPlaceIn();
             LoadContact();
             LoadMarker();
-            LoadKPIRank();
             LoadAchieve();
         }
 

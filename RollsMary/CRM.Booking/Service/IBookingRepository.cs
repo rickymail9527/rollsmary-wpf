@@ -413,9 +413,6 @@ namespace CRM.Booking.Service {
         #endregion ActionRoomBookingDetails
 
         #region RoomAllotmentDailyRecord
-
-        Task<GetRoomAllotmentDailyRecordRp> GetRoomAllotmentDailyRecordAsync(GetRoomAllotmentDailyRecordRt getRoomAllotmentDailyRecordRt);
-
         GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt getRoomAllotmentDailyRecordRt);
 
         SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType);
@@ -433,8 +430,6 @@ namespace CRM.Booking.Service {
         GetHotelRequestDtlRp GetHotelRequestDtl(GetHotelRequestDtlRt getHotelRequestDtlRt);
 
         GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt);
-
-        Task<GetLockServiceCounterForHotelRequestRp> GetLockServiceCounterForHotelRequestAsync(GetLockServiceCounterForHotelRequestRt GetLockServiceCounterForHotelRequestRt);
 
         GetLockServiceCounterForHotelRequestRp GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt getLockServiceCounterForHotelRequestRt);
 
@@ -537,6 +532,7 @@ namespace CRM.Booking.Service {
         Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
 
         Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt GetBookingTravelPackageRt);
 
         GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
 
@@ -641,11 +637,7 @@ namespace CRM.Booking.Service {
 
         GetPersonListRp GetPersonList();
 
-        Task<GetPersonListRp> GetPersonListAsync();
-
         GetHotelRp GetHotel(GetHotelRt pRt);
-
-        Task<GetHotelRp> GetHotelAsync(GetHotelRt pRt);
 
         GetHotelRoomRp GetHotelRoom(GetHotelRoomRt pRt);
 

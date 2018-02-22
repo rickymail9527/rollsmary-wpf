@@ -1097,6 +1097,20 @@ namespace CRM.Share.Service {
             return _rtn;
         }
         #endregion
+
+        #region GetTravelAgencyList
+        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
+            GetTravelAgencyList_ShareRp _rtn = new GetTravelAgencyList_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTravelAgencyList(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }
 

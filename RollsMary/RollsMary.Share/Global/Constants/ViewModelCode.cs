@@ -799,6 +799,9 @@
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
 
+        public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
+        public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
+
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
         public const string LOOKUPDTL_RELATE = "LOOKUPDTL_RELATE";

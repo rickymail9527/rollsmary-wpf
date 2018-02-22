@@ -774,6 +774,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetChild_ByParentRIDRp.datasource" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetCounterRp.datasource" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetCRMLookUpRp.datasource" />
@@ -913,14 +914,6 @@
     <WCFMetadataStorage Include="Service References\BookingService\" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Resources\cs-people-icon.png" />
-    <Resource Include="Resources\datepicker-icon.png" />
-    <Resource Include="Resources\md-people-icon.png" />
-    <Resource Include="Resources\phone-button.png" />
-    <Resource Include="Resources\save-icon.png" />
-    <Resource Include="Resources\sun-logo.png" />
-    <Resource Include="Resources\sunchat_icon.png" />
-    <Resource Include="Resources\updated-icon.png" />
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingAdditionalExpensesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1507,7 +1500,14 @@
     <None Include="Service References\BookingService\configuration.svcinfo" />
     <None Include="Service References\BookingService\configuration91.svcinfo" />
     <None Include="Service References\BookingService\BookingService.disco" />
-    <None Include="app.config" />
+    <Resource Include="Resources\cs-people-icon.png" />
+    <Resource Include="Resources\datepicker-icon.png" />
+    <Resource Include="Resources\md-people-icon.png" />
+    <Resource Include="Resources\phone-button.png" />
+    <Resource Include="Resources\save-icon.png" />
+    <Resource Include="Resources\sun-logo.png" />
+    <Resource Include="Resources\sunchat_icon.png" />
+    <Resource Include="Resources\updated-icon.png" />
     <Content Include="BookingReceipt\BookingReceiptTemplate.xlsx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

@@ -700,6 +700,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             // 異步方法
             LoadCasinoList(passengerInfo.GetPassengerDetailsResult.wPersonRid);
+            UCDebitDateVM.Status = BookingClientStatus;
 
             switch (BookingType) {
                 case BookingType.AIRTICKET:
@@ -844,7 +845,6 @@ namespace CRM.Booking.ViewModel.UserControls {
                     break;
             }
 
-            UCDebitDateVM.Status = BookingClientStatus;
             if (PersonTravelDocListResult?.Count > 0)
                 IsAllTravelDocSelected = PersonTravelDocListResult.All(item => item.IsSelected == "Y") ? "Y" : "N";
             LockUnLockFields();
@@ -1272,6 +1272,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     wAirlineId = string.IsNullOrEmpty(_ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId) ? string.Empty : _ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId,
                     wDepartFlightNo = string.IsNullOrEmpty(_ucPassengerInfoModel.GetPassengerDetailsResult.wDepartFlightNo) ? string.Empty : _ucPassengerInfoModel.GetPassengerDetailsResult.wDepartFlightNo,
                     wTakeOffDt = _ucPassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt,
+                    wTakeOffDtStr = _ucPassengerInfoModel.GetPassengerDetailsResult.wTakeOffDtStr,
                     wDestination = string.IsNullOrEmpty(_ucPassengerInfoModel.GetPassengerDetailsResult.wDestination) ? string.Empty : _ucPassengerInfoModel.GetPassengerDetailsResult.wDestination,
                     wPrivatePlaneBookingId = _ucPassengerInfoModel.GetPassengerDetailsResult.wPrivatePlaneBookingId,
                     wClientBookingId = _ucPassengerInfoModel.GetPassengerDetailsResult.wClientBookingId,
@@ -2098,6 +2099,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (BookingType == BookingType.CHECKINSERVICE || BookingType == BookingType.PICKUPSERVICE) {
                 if (wDepartDt != null && wDepartDt != DateTime.MinValue) {
                     _getPassengerDetailsResult.wTakeOffDt = wDepartDt;
+                    _getPassengerDetailsResult.wTakeOffDtStr = wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
                 }
                 //由於相關機票編號不是必填, 所以要check null
                 if (PassengerDetailsData != null) {
@@ -2119,6 +2121,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _getPassengerDetailsResult.wType = PASSENGER_TYPE.HELI;
                 _getPassengerDetailsResult.wChangeOrderCount = PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount;
                 _getPassengerDetailsResult.wTakeOffDt = wDepartDt;
+                _getPassengerDetailsResult.wTakeOffDtStr = wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
                 _getPassengerDetailsResult.wRouteRid = RouteRid == 0 ? -1 : RouteRid;// PassengerInfoModel.GetPassengerDetailsResult.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.GetPassengerDetailsResult.wRouteRid;
             } else if (BookingType == BookingType.FERRY) {
                 _getPassengerDetailsResult.wType = PASSENGER_TYPE.FERRY;
@@ -2185,6 +2188,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         item.SelectedDepartureAirport = this.__airportLst.FirstOrDefault(x => x.Key == item.wDepartureAirportRid.ToString());
                         item.SelectedArrivalAirport = this.__airportLst.FirstOrDefault(x => x.Key == item.wArrivalAirportRid.ToString());
                         item.SelectedAirline = this.__airLineLst.FirstOrDefault(x => x.Key == item.wAirline.ToString());
+                        item.IsWtAndExpiryDtVisible = BookingClientStatus != "P" ? true : false;
+                        item.IsExpiryDtVisible = item.wIsWaiting == 'Y' ? true : false;
                     });
                 }
             }
@@ -2278,7 +2283,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             RouteLst = await Task.Factory.StartNew(() => LoadRouteLst());
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                wDepartDt = PassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt;
                 UnitPrice = PassengerInfoModel.wTicketPrice;
                 if (PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount <= 0) {
                     wDepartDt = PassengerInfoModel.wDepartDt;

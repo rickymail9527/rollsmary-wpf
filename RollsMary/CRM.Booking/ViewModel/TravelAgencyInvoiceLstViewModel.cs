@@ -136,7 +136,7 @@ namespace CRM.Booking.ViewModel {
 
         public async void OnLoaded() {
             this.IsBusy = true;
-            await this.LoadDropDown();
+            await this.LoadSearchPanelData();
             await this.LoadData();
             base.Preload();
             this.IsBusy = false;
@@ -240,7 +240,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async Task LoadDropDown() {
+        private async Task LoadSearchPanelData() {
             try {
                 //先Get完數據再統一Update UI Binding Property
                 ObservableCollection<Option> statusLst = null;

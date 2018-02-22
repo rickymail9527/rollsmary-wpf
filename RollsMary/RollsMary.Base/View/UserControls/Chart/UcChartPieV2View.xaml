@@ -103,7 +103,7 @@
                             >
                             <dxc:PieSeries2D.Label>
                                 <dxc:SeriesLabel
-                                    dxc:PieSeries.LabelPosition="Outside"
+                                    dxc:PieSeries.LabelPosition="TwoColumns"
                                     ElementTemplate="{StaticResource Template_ChartPieText_V2}"
                                     RenderMode="Rectangle"
                                     ResolveOverlappingMode="{Binding ChartResolveOverlappingMode}"
