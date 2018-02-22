@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -55751,6 +55751,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 薪金調整表.
+        /// </summary>
+        public static string typeINCOMELST_Report {
+            get {
+                return ResourceManager.GetString("typeINCOMELST_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存款利息.
         /// </summary>
         public static string typeINTERESTRATEDTL_Core {
@@ -58753,15 +58762,6 @@ namespace RollsMary.Share.Resources {
         public static string typeRGAMINGCOMMISRPT_Report {
             get {
                 return ResourceManager.GetString("typeRGAMINGCOMMISRPT_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 薪金調整表.
-        /// </summary>
-        public static string typeRINCOMEREPORT_Core {
-            get {
-                return ResourceManager.GetString("typeRINCOMEREPORT_Core", resourceCulture);
             }
         }
         

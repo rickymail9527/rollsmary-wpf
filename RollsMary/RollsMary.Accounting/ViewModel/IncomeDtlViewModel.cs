@@ -337,7 +337,7 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
                 IncomeLst = new List<GetAccountingIncomeResult>();
-                GetAccountingIncomeRp _u = __repository.GetAccountingIncome(new GetAccountingIncomeRt { pLocationGrp = __curLocationGrp, pGroup = __curGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingIncomeRp _u = __repository.GetAccountingIncome(new GetAccountingIncomeRt { pLocationGrp = __curLocationGrp, pGroup = __curGrp, pYearMth = __curYearMth, pStatus = 'A', pIsReport = 'N' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     IncomeLst = _u.wLst.ToList();
                 }

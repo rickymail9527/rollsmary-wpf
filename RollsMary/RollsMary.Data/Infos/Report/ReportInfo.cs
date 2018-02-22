@@ -2086,11 +2086,24 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetAccountingIncomeResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetAccountingIncome(pLocationGrp, pGroup,pYearMth, pStatus).ToList();
+                    _return = _dc.GetAccountingIncome(pLocationGrp, pGroup,pYearMth, pStatus, 'Y').ToList();
                 }
                 return _return;
             }
             catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAccountingIncomeItemResult> GetRptAccountingIncomeItem(string pLocationGrp, string pGroup, string pYearMth, char pStatus) {
+            try {
+                List<GetAccountingIncomeItemResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetAccountingIncomeItem(pLocationGrp, pGroup, pYearMth, pStatus).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }

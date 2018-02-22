@@ -338,6 +338,7 @@
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingSharedItem.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingSupportComp.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingIncome.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

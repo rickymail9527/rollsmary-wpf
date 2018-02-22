@@ -11,5 +11,7 @@ namespace RollsMary.Data.RequestModels.Accounting {
         public string pYearMth { get; set; }
         [DataMember]
         public char pStatus { get; set; }
+        [DataMember]
+        public char pIsReport { get; set; }
     }
 }

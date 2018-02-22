@@ -3069,6 +3069,9 @@ namespace RollsMary.Accounting.AccountingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountingIncomeItemCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAccountingIncomeItemGroupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3090,7 +3093,7 @@ namespace RollsMary.Accounting.AccountingService {
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
+        private System.Nullable<System.DateTime> wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
@@ -3102,10 +3105,10 @@ namespace RollsMary.Accounting.AccountingService {
         private int wSortSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
+        private System.Nullable<char> wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
+        private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdbyField;
@@ -3145,6 +3148,19 @@ namespace RollsMary.Accounting.AccountingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountingIncomeItemCd {
+            get {
+                return this.wAccountingIncomeItemCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountingIncomeItemCdField, value) != true)) {
+                    this.wAccountingIncomeItemCdField = value;
+                    this.RaisePropertyChanged("wAccountingIncomeItemCd");
                 }
             }
         }
@@ -3241,7 +3257,7 @@ namespace RollsMary.Accounting.AccountingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
+        public System.Nullable<System.DateTime> wCrtDt {
             get {
                 return this.wCrtDtField;
             }
@@ -3293,7 +3309,7 @@ namespace RollsMary.Accounting.AccountingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
+        public System.Nullable<char> wStatus {
             get {
                 return this.wStatusField;
             }
@@ -3306,7 +3322,7 @@ namespace RollsMary.Accounting.AccountingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
+        public System.Nullable<System.DateTime> wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -3982,6 +3998,9 @@ namespace RollsMary.Accounting.AccountingService {
         private string pGroupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsReportField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3997,6 +4016,16 @@ namespace RollsMary.Accounting.AccountingService {
             }
             set {
                 this.pGroupField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsReport {
+            get {
+                return this.pIsReportField;
+            }
+            set {
+                this.pIsReportField = value;
             }
         }
         

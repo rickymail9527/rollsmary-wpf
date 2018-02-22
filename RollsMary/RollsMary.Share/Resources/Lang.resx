@@ -26086,7 +26086,7 @@
   <data name="txtBuyWynnPointComm" xml:space="preserve">
     <value>賣永利積分佣金</value>
   </data>
-  <data name="typeRINCOMEREPORT_Core" xml:space="preserve">
+  <data name="typeINCOMELST_Report" xml:space="preserve">
     <value>薪金調整表</value>
   </data>
   <data name="typeRINCOMEREPORT_Report" xml:space="preserve">
