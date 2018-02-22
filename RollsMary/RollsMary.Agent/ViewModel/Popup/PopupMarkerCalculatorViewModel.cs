@@ -51,6 +51,17 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private string __HeaderText = Lang.typeMarkerDtlV2_Core;
         public string HeaderText { get { return __HeaderText; } set { Set(() => HeaderText, ref __HeaderText, value); } }
 
+        private UcMarkerCallingListViewModel __UcMarkerCallingListVM;
+        public UcMarkerCallingListViewModel UcMarkerCallingListVM {
+            get {
+                if (__UcMarkerCallingListVM == null) {
+                    __UcMarkerCallingListVM = new UcMarkerCallingListViewModel();
+
+                }
+                return __UcMarkerCallingListVM;
+            }
+        }
+
         private UcAgentViewModel __UcAgentVM;
 
         public UcAgentViewModel UcAgentVM {
@@ -498,7 +509,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
 
         private async void LoadAgentCreditSummary(string pAgentCodeIn) {
-            // GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
+            GetAgentSummaryCredit_UpLvl_V3Rp _rp = await __repository.GetAgentSummaryCredit_UpLvl_V3Async(new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
 
 
             if (_rp.msg == "OK") {
@@ -612,6 +623,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 bool _wIsDirectCreditAcc = false;
                 bool _Over = false;
 
+                IOUSplitLst = new ObservableCollection<IOUSplitModel>();
                 GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
                 _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
                 //wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;

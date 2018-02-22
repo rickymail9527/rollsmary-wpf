@@ -22,11 +22,42 @@
         <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <Style
+        x:Key="ButtonStyle_Called"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+            <Setter Property="Width" Value="100" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Background" Value="#22b14c" />
+            <Setter Property="Margin" Value="0,10,10,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Content" Value="{x:Static lang:Lang.txtCalled}"/>
+        </Style>
+        <Style
+        x:Key="ButtonStyle_NotCalled"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+            <Setter Property="Width" Value="100" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Background" Value="#ed1c24" />
+            <Setter Property="Margin" Value="0,10,10,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Content" Value="{x:Static lang:Lang.txtNotCalled}"/>
+        </Style>
     </local:BaseCore.Resources>
 
     <!--<ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">-->
     <DockPanel>
+        <Border Style="{StaticResource BorderStyle_Header}" DockPanel.Dock="Top">
+         
+                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtPointsStatus}" />
+            
+        </Border>
         <DockPanel DockPanel.Dock="Top">
+            
+            
 
         <DockPanel DockPanel.Dock="Right">
                 <!--限額-->
@@ -362,7 +393,8 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition  />
                     <ColumnDefinition  />
-                    <ColumnDefinition  />
+                    
+                    
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
@@ -379,7 +411,7 @@
                         <TextBlock Text="{x:Static lang:Lang.txtIOUAgent}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="0" MaxWidth="500">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="0" MaxWidth="550">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
                     </Border>
@@ -416,7 +448,30 @@
                 </Border>
                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3"  Height="auto">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <b:ListViewEx ItemsSource="{Binding CallingList, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
+                            <b:ListViewEx.View>
+                                <GridView>
 
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" />
+                                    <GridViewColumn  >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <Button Style="{StaticResource ButtonStyle_Called}" Command="{Binding PhoneCallCommand}" Visibility="{Binding IsCalled, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    <Button Style="{StaticResource ButtonStyle_NotCalled}" Command="{Binding PhoneCallCommand}" Visibility="{Binding IsCalled, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+
+
+
+
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
                     </Border>
                 </Border>
 
@@ -427,10 +482,10 @@
 
         
         </DockPanel>
-        
-        
-        
-        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
+
+
+      
+        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" Width="550">
             <b:ListViewEx.View>
                 <GridView>
                     

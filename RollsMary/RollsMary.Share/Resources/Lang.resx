@@ -26005,4 +26005,10 @@
   <data name="txtNeedCalling" xml:space="preserve">
     <value>需致電</value>
   </data>
+  <data name="txtCalled" xml:space="preserve">
+    <value>已電</value>
+  </data>
+  <data name="txtNotCalled" xml:space="preserve">
+    <value>未電</value>
+  </data>
 </root>

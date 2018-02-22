@@ -457,6 +457,7 @@
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMDataSummaryByPeriodViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMPhotoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMarkerCallingListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcNameCardViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcNationViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoUploadViewModel.cs" />
@@ -845,6 +846,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcCRMPhotoView.xaml.cs">
       <DependentUpon>UcCRMPhotoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMarkerCallingListView.xaml.cs">
+      <DependentUpon>UcMarkerCallingListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcNameCardView.xaml.cs">
       <DependentUpon>UcNameCardView.xaml</DependentUpon>
@@ -1483,6 +1487,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcCRMPhotoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMarkerCallingListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -19556,6 +19556,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已電.
+        /// </summary>
+        public static string txtCalled {
+            get {
+                return ResourceManager.GetString("txtCalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 柬埔寨.
         /// </summary>
         public static string txtCambodia {
@@ -35046,6 +35055,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotAnswerCall {
             get {
                 return ResourceManager.GetString("txtNotAnswerCall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未電.
+        /// </summary>
+        public static string txtNotCalled {
+            get {
+                return ResourceManager.GetString("txtNotCalled", resourceCulture);
             }
         }
         
