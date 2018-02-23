@@ -1025,13 +1025,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetOpSettlePeriod_ByYearMthResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBFPointSummary_Report")]
-		public ISingleResult<GetBFPointSummary_ReportResult> GetBFPointSummary_Report([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pMonth);
-			return ((ISingleResult<GetBFPointSummary_ReportResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPlaceCust")]
 		public ISingleResult<GetRptPlaceCustResult> GetRptPlaceCust([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pPlaceExcludeLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
 		{
@@ -2699,6 +2692,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pTryRunMode);
 			return ((ISingleResult<GetSettleTranSummary_ReportResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBFPointSummary_Report")]
+		public ISingleResult<GetBFPointSummary_ReportResult> GetBFPointSummary_Report([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pMonth);
+			return ((ISingleResult<GetBFPointSummary_ReportResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -52959,194 +52959,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wEndDate != value))
 				{
 					this._wEndDate = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetBFPointSummary_ReportResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wYearMth;
-		
-		private string _wExpirePeriod;
-		
-		private System.Nullable<decimal> _wHKD_SharePoint;
-		
-		private System.Nullable<decimal> _wCNY_SharePoint;
-		
-		private System.Nullable<decimal> _wPHP_SharePoint;
-		
-		private System.Nullable<decimal> _wHKD_NonSharePoint;
-		
-		private System.Nullable<decimal> _wCNY_NonSharePoint;
-		
-		private System.Nullable<decimal> _wAUD_AustPoint;
-		
-		private System.Nullable<decimal> _wCNY_AustPoint;
-		
-		public GetBFPointSummary_ReportResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
-		public string wYearMth
-		{
-			get
-			{
-				return this._wYearMth;
-			}
-			set
-			{
-				if ((this._wYearMth != value))
-				{
-					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpirePeriod", DbType="VarChar(6)")]
-		public string wExpirePeriod
-		{
-			get
-			{
-				return this._wExpirePeriod;
-			}
-			set
-			{
-				if ((this._wExpirePeriod != value))
-				{
-					this._wExpirePeriod = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_SharePoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wHKD_SharePoint
-		{
-			get
-			{
-				return this._wHKD_SharePoint;
-			}
-			set
-			{
-				if ((this._wHKD_SharePoint != value))
-				{
-					this._wHKD_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_SharePoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wCNY_SharePoint
-		{
-			get
-			{
-				return this._wCNY_SharePoint;
-			}
-			set
-			{
-				if ((this._wCNY_SharePoint != value))
-				{
-					this._wCNY_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPHP_SharePoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wPHP_SharePoint
-		{
-			get
-			{
-				return this._wPHP_SharePoint;
-			}
-			set
-			{
-				if ((this._wPHP_SharePoint != value))
-				{
-					this._wPHP_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_NonSharePoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wHKD_NonSharePoint
-		{
-			get
-			{
-				return this._wHKD_NonSharePoint;
-			}
-			set
-			{
-				if ((this._wHKD_NonSharePoint != value))
-				{
-					this._wHKD_NonSharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_NonSharePoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wCNY_NonSharePoint
-		{
-			get
-			{
-				return this._wCNY_NonSharePoint;
-			}
-			set
-			{
-				if ((this._wCNY_NonSharePoint != value))
-				{
-					this._wCNY_NonSharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAUD_AustPoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wAUD_AustPoint
-		{
-			get
-			{
-				return this._wAUD_AustPoint;
-			}
-			set
-			{
-				if ((this._wAUD_AustPoint != value))
-				{
-					this._wAUD_AustPoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_AustPoint", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wCNY_AustPoint
-		{
-			get
-			{
-				return this._wCNY_AustPoint;
-			}
-			set
-			{
-				if ((this._wCNY_AustPoint != value))
-				{
-					this._wCNY_AustPoint = value;
 				}
 			}
 		}
@@ -150207,6 +150019,212 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wAmountHKD != value))
 				{
 					this._wAmountHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetBFPointSummary_ReportResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wYearMth;
+		
+		private string _wExpirePeriod;
+		
+		private System.Nullable<decimal> _wHKD_SharePoint;
+		
+		private System.Nullable<decimal> _wCNY_SharePoint;
+		
+		private System.Nullable<decimal> _wPHP_SharePoint;
+		
+		private System.Nullable<decimal> _wAUD_SharePoint;
+		
+		private System.Nullable<decimal> _wTWD_SharePoint;
+		
+		private System.Nullable<decimal> _wUSD_SharePoint;
+		
+		private System.Nullable<decimal> _wHKD_NonSharePoint;
+		
+		private System.Nullable<decimal> _wCNY_NonSharePoint;
+		
+		public GetBFPointSummary_ReportResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpirePeriod", DbType="VarChar(6)")]
+		public string wExpirePeriod
+		{
+			get
+			{
+				return this._wExpirePeriod;
+			}
+			set
+			{
+				if ((this._wExpirePeriod != value))
+				{
+					this._wExpirePeriod = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_SharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHKD_SharePoint
+		{
+			get
+			{
+				return this._wHKD_SharePoint;
+			}
+			set
+			{
+				if ((this._wHKD_SharePoint != value))
+				{
+					this._wHKD_SharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_SharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCNY_SharePoint
+		{
+			get
+			{
+				return this._wCNY_SharePoint;
+			}
+			set
+			{
+				if ((this._wCNY_SharePoint != value))
+				{
+					this._wCNY_SharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPHP_SharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPHP_SharePoint
+		{
+			get
+			{
+				return this._wPHP_SharePoint;
+			}
+			set
+			{
+				if ((this._wPHP_SharePoint != value))
+				{
+					this._wPHP_SharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAUD_SharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAUD_SharePoint
+		{
+			get
+			{
+				return this._wAUD_SharePoint;
+			}
+			set
+			{
+				if ((this._wAUD_SharePoint != value))
+				{
+					this._wAUD_SharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTWD_SharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTWD_SharePoint
+		{
+			get
+			{
+				return this._wTWD_SharePoint;
+			}
+			set
+			{
+				if ((this._wTWD_SharePoint != value))
+				{
+					this._wTWD_SharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUSD_SharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wUSD_SharePoint
+		{
+			get
+			{
+				return this._wUSD_SharePoint;
+			}
+			set
+			{
+				if ((this._wUSD_SharePoint != value))
+				{
+					this._wUSD_SharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_NonSharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHKD_NonSharePoint
+		{
+			get
+			{
+				return this._wHKD_NonSharePoint;
+			}
+			set
+			{
+				if ((this._wHKD_NonSharePoint != value))
+				{
+					this._wHKD_NonSharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_NonSharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCNY_NonSharePoint
+		{
+			get
+			{
+				return this._wCNY_NonSharePoint;
+			}
+			set
+			{
+				if ((this._wCNY_NonSharePoint != value))
+				{
+					this._wCNY_NonSharePoint = value;
 				}
 			}
 		}
