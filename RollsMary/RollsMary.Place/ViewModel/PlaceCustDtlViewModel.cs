@@ -1513,6 +1513,7 @@ namespace RollsMary.Place.ViewModel {
                         }
                     }
                 }
+                //C=加彩  G=加彩跟進  P=加彩巨額  F=跟進    Y=巨額
                 bool _isPreStatusAddCap = false;
                 CustWinLossData.wUpdBy = this.UpdateUserRid;
                 CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
@@ -1530,9 +1531,9 @@ namespace RollsMary.Place.ViewModel {
                         _isPotentialSMS = true;
                         if (CustWinLossData.wPotentialSMS == 'C' || CustWinLossData.wPotentialSMS == 'G') {
                             _isPreStatusAddCap = true;
-                            CustWinLossData.wPotentialSMS = 'P';
+                            CustWinLossData.wPotentialSMS = 'P';   //前加彩 轉 巨額
                         } else
-                            CustWinLossData.wPotentialSMS = 'Y';
+                            CustWinLossData.wPotentialSMS = 'Y';  //直接 巨額
                     }
                 }
 
