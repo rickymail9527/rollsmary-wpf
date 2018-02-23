@@ -22,10 +22,11 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingSharedItem.xlsx";
 
+
             try {
 
                 ReportInfo _info = new ReportInfo();
-                
+
 
                 List<GetRptAccountingSharedItemResult> Lst = new List<GetRptAccountingSharedItemResult>();
 
@@ -33,7 +34,7 @@ namespace RollsMary.Data.Infos.Report {
                 //Lst.Where(x => x.wType == 3).ToList().foreach (x => XlsLoadOptions) {
 
                 //}
-                
+
 
 
                 __excel = ExcelFile.Load(_templatePath);
@@ -109,7 +110,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["P" + _startRow].Value = percentage;
                         // Method GetThousand(Value) not value/1000 is value/10000
                         //_ws.Cells["Q" + _startRow].Value = GetThousand(rowVal.wAmt.Value);
-                        _ws.Cells["Q" + _startRow].Value = rowVal.wAmt.Value/10000;
+                        _ws.Cells["Q" + _startRow].Value = rowVal.wAmt.Value / 10000;
 
                         _ws.Cells["S" + _startRow].Value = bpCdAndBalValue * percentage;
                         _startRow++;
@@ -117,7 +118,7 @@ namespace RollsMary.Data.Infos.Report {
                     }
                     // Method GetThousand(Value) not value/1000 is value/10000
                     //_ws.Cells["R" + _startRow].Value = GetThousand(rctValue);
-                    _ws.Cells["R" + _startRow].Value = rctValue/10000;
+                    _ws.Cells["R" + _startRow].Value = rctValue / 10000;
                     _ws.Cells["S" + _startRow].Value = "此數用作計分配各館之總R數";
 
 
