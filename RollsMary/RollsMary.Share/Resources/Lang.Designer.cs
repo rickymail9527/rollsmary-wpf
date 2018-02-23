@@ -7360,6 +7360,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 公司預設(柬埔寨).
+        /// </summary>
+        public static string global_txtCompanySetCambodia {
+            get {
+                return ResourceManager.GetString("global_txtCompanySetCambodia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 公司預設（會員卡）.
         /// </summary>
         public static string global_txtCompanySetCar {
@@ -8220,6 +8229,15 @@ namespace RollsMary.Share.Resources {
         public static string global_txtIndividualAgentSet {
             get {
                 return ResourceManager.GetString("global_txtIndividualAgentSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 個別戶口線設定(柬埔寨).
+        /// </summary>
+        public static string global_txtIndividualAgentSetCambodia {
+            get {
+                return ResourceManager.GetString("global_txtIndividualAgentSetCambodia", resourceCulture);
             }
         }
         
