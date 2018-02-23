@@ -6112,30 +6112,6 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptAgentLock" Method="GetRptAgentLock">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pActionCode" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="GetRptAgentLockResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wActionCode" Type="System.String" DbType="VarChar(80)" CanBeNull="true" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAuthID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAuthCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuthUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wUpdUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptBonusGift" Method="GetRptBonusGift">
     <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
     <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
@@ -11196,6 +11172,32 @@
       <Column Name="wUSD_SharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wHKD_NonSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wCNY_NonSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptAgentLock" Method="GetRptAgentLock">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pActionCode" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="GetRptAgentLockResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wActionCode" Type="System.String" DbType="VarChar(80)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAuthID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAuthCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSkipAuthCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wSkipAuthUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUpdUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
