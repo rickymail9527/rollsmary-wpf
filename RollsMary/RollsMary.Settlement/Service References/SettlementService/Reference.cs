@@ -31829,7 +31829,7 @@ namespace RollsMary.Settlement.SettlementService {
         private string CageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
@@ -31847,7 +31847,7 @@ namespace RollsMary.Settlement.SettlementService {
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompShortNameField;
@@ -31880,7 +31880,10 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wSortSeqField;
+        private System.Nullable<decimal> wRewardsCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wSortSeqField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -31906,7 +31909,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -31984,7 +31987,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -32127,7 +32130,20 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wSortSeq {
+        public System.Nullable<decimal> wRewardsCommRate {
+            get {
+                return this.wRewardsCommRateField;
+            }
+            set {
+                if ((this.wRewardsCommRateField.Equals(value) != true)) {
+                    this.wRewardsCommRateField = value;
+                    this.RaisePropertyChanged("wRewardsCommRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wSortSeq {
             get {
                 return this.wSortSeqField;
             }

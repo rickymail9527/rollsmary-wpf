@@ -168,6 +168,7 @@ namespace RollsMary.Settlement.ViewModel {
                                 wCompCName = _data.wCageShortName,
                                 wCompCommRate = (int)_data.wCommRate,
                                 wCompDrinkRate = (int)_data.wDrinkRate,
+                                wCompRewardsCommRate = (int)_data.wRewardsCommRate,
                                 wDisplayType = _data.wDisplayType,
                                 wChipCode = _data.wChipCode,
                                 wCurrCode = _data.wCurrCode,
@@ -326,6 +327,8 @@ namespace RollsMary.Settlement.ViewModel {
         public string wPlayType { get; set; }
         public int wCompCommRate { get; set; }
         public int wCompDrinkRate { get; set; }
+
+        public int wCompRewardsCommRate { get; set; }
 
         public RateCheckList() {
             isChecked = false;

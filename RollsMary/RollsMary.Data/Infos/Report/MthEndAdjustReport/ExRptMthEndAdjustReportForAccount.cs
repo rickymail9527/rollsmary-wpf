@@ -122,11 +122,19 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws0.Cells["I" + _rowNumStr].Value = _row.wCS_DiffRateComm;
                                 _ws0.Cells["J" + _rowNumStr].Value = _row.wCS_TotDefComm;
                                 _ws0.Cells["K" + _rowNumStr].Value = _row.wCS_CommDiff;
+
                                 // Drink
                                 _ws0.Cells["L" + _rowNumStr].Value = _row.wCS_TotDrink;
                                 _ws0.Cells["M" + _rowNumStr].Value = _row.wCS_DrinkDiff;
                                 _ws0.Cells["N" + _rowNumStr].Value = _row.wCS_TotDefDrink;
                                 _ws0.Cells["O" + _rowNumStr].Value = _row.wCS_DiffRateDrink;
+
+                                // Rewards
+                                _ws0.Cells["P" + _rowNumStr].Value = _row.wCS_TotRewards;
+                                _ws0.Cells["Q" + _rowNumStr].Value = _row.wCS_RewardsDiff;
+                                _ws0.Cells["R" + _rowNumStr].Value = _row.wCS_TotDefRewards;
+                                _ws0.Cells["S" + _rowNumStr].Value = _row.wCS_DiffRateRewards;
+
                                 //--------------------------------
                                 foreach (char _c in _ALChars) {
                                     _ws0.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -193,6 +201,13 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws1.Cells["P" + _rowNumStr].Value = _row.wDrink;
                                 _ws1.Cells["Q" + _rowNumStr].Value = _row.wDefDrink;
                                 _ws1.Cells["R" + _rowNumStr].Value = _row.wDrinkDiff;
+
+                                // Rewards
+                                _ws1.Cells["S" + _rowNumStr].Value = _row.wRewardsRate;
+                                _ws1.Cells["T" + _rowNumStr].Value = _row.wDefRewardsRate;
+                                _ws1.Cells["U" + _rowNumStr].Value = _row.wRewards;
+                                _ws1.Cells["V" + _rowNumStr].Value = _row.wDefRewards;
+                                _ws1.Cells["W" + _rowNumStr].Value = _row.wRewardsDiff;
                                 //--------------------------------
                                 foreach (char _c in _ALChars) {
                                     _ws1.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -249,6 +264,13 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws1.Cells["P" + _rowNumStr].Value = _row.wDrink;
                                 _ws1.Cells["Q" + _rowNumStr].Value = _row.wDefDrink;
                                 _ws1.Cells["R" + _rowNumStr].Value = _row.wDrinkDiff;
+
+                                // Rewards
+                                _ws1.Cells["S" + _rowNumStr].Value = _row.wRewardsRate;
+                                _ws1.Cells["T" + _rowNumStr].Value = _row.wDefRewardsRate;
+                                _ws1.Cells["U" + _rowNumStr].Value = _row.wRewards;
+                                _ws1.Cells["V" + _rowNumStr].Value = _row.wDefRewards;
+                                _ws1.Cells["W" + _rowNumStr].Value = _row.wRewardsDiff;
                                 //--------------------------------
                                 foreach (char _c in _ALChars) {
                                     _ws1.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
