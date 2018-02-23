@@ -551,9 +551,9 @@ namespace RollsMary.Marketing.ViewModel {
         private UcMDChartIOURtnRatioViewModel _UcMDChartIOURtnRatioVM;
         public UcMDChartIOURtnRatioViewModel UcMDChartIOURtnRatioVM {
             get {
-                if (_UcMDChartIOURtnRatioVM == null) {
-                    _UcMDChartIOURtnRatioVM = new UcMDChartIOURtnRatioViewModel();
-                }
+                //if (_UcMDChartIOURtnRatioVM == null) {
+                //    _UcMDChartIOURtnRatioVM = new UcMDChartIOURtnRatioViewModel();
+                //}
                 return _UcMDChartIOURtnRatioVM;
             }
             set { Set(() => UcMDChartIOURtnRatioVM, ref _UcMDChartIOURtnRatioVM, value); }
@@ -1020,6 +1020,8 @@ namespace RollsMary.Marketing.ViewModel {
             VisFirstPage = true;
             FirstPageName = FirstPageTitle + Lang.txtIOURtnRatio;
             FirstPageLocation = MDChartGroupType.IOURtnRatio;
+
+            UcMDChartIOURtnRatioVM = new UcMDChartIOURtnRatioViewModel();
 
             if (UcMDTeamListVM.SelectedDataSetTeam != null) _TeamId = UcMDTeamListVM.SelectedDataSetTeam.wTeamRID ?? 0;
 
