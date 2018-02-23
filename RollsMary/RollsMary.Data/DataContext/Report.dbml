@@ -11200,4 +11200,17 @@
       <Column Name="wUpdUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSettleTranRewardsSummary_Report" Method="GetSettleTranRewardsSummary_Report">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTryRunMode" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetSettleTranRewardsSummary_ReportResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDataType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

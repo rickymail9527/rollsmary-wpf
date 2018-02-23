@@ -26137,4 +26137,7 @@
   <data name="global_txtIndividualAgentSetCambodia" xml:space="preserve">
     <value>個別戶口線設定(柬埔寨)</value>
   </data>
+  <data name="global_txtIsIncludeRewards" xml:space="preserve">
+    <value>禮遇金</value>
+  </data>
 </root>

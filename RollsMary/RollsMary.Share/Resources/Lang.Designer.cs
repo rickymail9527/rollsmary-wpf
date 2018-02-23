@@ -8539,6 +8539,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 禮遇金.
+        /// </summary>
+        public static string global_txtIsIncludeRewards {
+            get {
+                return ResourceManager.GetString("global_txtIsIncludeRewards", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 下線佣金收益表.
         /// </summary>
         public static string global_txtIsIncludeSummaryDownDtl {

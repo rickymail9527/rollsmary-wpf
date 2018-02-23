@@ -1418,8 +1418,8 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public List<GetRptAgentTypeResult> GetRptAgentType(string pAgentCodeIn, string pYear, string pMonth, int pNumOfMonth) {
+
+        public List<GetRptAgentTypeResult> GetRptAgentType(string pAgentCodeIn, string pYear, string pMonth, int pNumOfMonth) {
             List<GetRptAgentTypeResult> _rtnList = new List<GetRptAgentTypeResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
@@ -1430,6 +1430,19 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetSettleTranRewardsSummary_ReportResult> GetSettleTranRewardsSummary_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
+            try {
+                List<GetSettleTranRewardsSummary_ReportResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSettleTranRewardsSummary_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSettleTranRewardsSummary_Report", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

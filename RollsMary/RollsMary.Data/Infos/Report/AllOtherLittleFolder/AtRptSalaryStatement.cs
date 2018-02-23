@@ -62,6 +62,7 @@ namespace RollsMary.Data.Infos.Report {
             string pIsIncludeMarkerRpt = "Y";
             string pIsIncludeExpenseBF = "Y";
             string pIsIncludeMthEndExpense = "Y";
+            string pIsIncludeRewards = "Y";
             string pLocationGrpDtl = "";
             //  string _txtTitleName, _txtFullName, _txtC_Comm, _txtS_Comm, _txtI_Comm, _txtTotal;
 
@@ -79,6 +80,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pIsIncludeMarkerRpt"] is string) pIsIncludeMarkerRpt = __valCollect["pIsIncludeMarkerRpt"].ToString();
             if (__valCollect["pIsIncludeExpenseBF"] is string) pIsIncludeExpenseBF = __valCollect["pIsIncludeExpenseBF"].ToString();
             if (__valCollect["pIsIncludeMthEndExpense"] is string) pIsIncludeMthEndExpense = __valCollect["pIsIncludeMthEndExpense"].ToString();
+            if (__valCollect["pIsIncludeRewards"] is string) pIsIncludeRewards = __valCollect["pIsIncludeRewards"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pLocationGrpDtl"] is string) pLocationGrpDtl = __valCollect["pLocationGrpDtl"].ToString();
 
@@ -796,6 +798,18 @@ namespace RollsMary.Data.Infos.Report {
             }
             #endregion
 
+            if (pIsIncludeRewards == "Y") {
+                #region 禮遇金
+                NameValueCollection _queryStringForRewardsSummary = new NameValueCollection();
+                _queryStringForRewardsSummary.Add("pTryRunMode", pTryRunMode);
+
+                Document _doc = ExportAtRptRewardsSummaryReport(_queryStringForRewardsSummary, false);
+                if (!_doc.Equals(new Document())) {
+                    rptSalaryStatementSummary.Document.Pages.AddRange(_doc.Pages);
+                }
+                #endregion
+            }
+
             return ExportPDF(rptSalaryStatementSummary.Document);
         }
 
@@ -1149,6 +1163,49 @@ namespace RollsMary.Data.Infos.Report {
                 return _rtn;
             }
 
+            return new Document();
+        }
+
+        private Document ExportAtRptRewardsSummaryReport(NameValueCollection _valCollect, Boolean export = true) {
+            // MultiLang
+            string _langCode = pLangCode;
+            string pTryRunMode = "Y";
+
+            if (_valCollect["pTryRunMode"] is string) pTryRunMode = _valCollect["pTryRunMode"].ToString();
+            //__langList = __info.GetRptLang(_langCode, "rMarkerReport").ToList();
+
+            List<GetSettleTranRewardsSummary_ReportResult> _expenseSumLst = __info.GetSettleTranRewardsSummary_Report(pYearMth, pAgentCodeIn, pTryRunMode);
+
+            if (_expenseSumLst.Count() > 0) {
+                AtRptSalaryStatement_RewardsSummary rptRewardsSum = new AtRptSalaryStatement_RewardsSummary();
+
+                // Get lang list record
+                __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_Summary");
+
+                try {
+                    rptRewardsSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                    rptRewardsSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                    rptRewardsSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                    rptRewardsSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                    rptRewardsSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+
+                    rptRewardsSum.SetParam(_expenseSumLst, __langList, __langCode);
+
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog(ex.Message, ex);
+                }
+
+                if (!string.IsNullOrEmpty(pWatermark)) rptRewardsSum.Watermark = __watermark;
+                rptRewardsSum.Run(false);
+                if (export) {
+                    ExportPDF(rptRewardsSum.Document);
+                } else {
+                    return rptRewardsSum.Document;
+                }
+            } else {
+                Document _rtn = new Document();
+                return _rtn;
+            }
             return new Document();
         }
 

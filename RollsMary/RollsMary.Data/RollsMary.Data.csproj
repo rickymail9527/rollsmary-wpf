@@ -1271,6 +1271,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl_PointSub.designer.cs">
       <DependentUpon>AtRptSalaryStatement_PointExpDtl_PointSub.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -4153,6 +4159,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl_PointSub.resx">
       <DependentUpon>AtRptSalaryStatement_PointExpDtl_PointSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.resx">
+      <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.resx">
       <DependentUpon>AtRptSalaryStatement_Summary.cs</DependentUpon>
