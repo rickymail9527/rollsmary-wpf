@@ -9,6 +9,9 @@ using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
+    /// <summary>
+    /// 支援各館分配表
+    /// </summary>
     public class ExRptSupportComp : BaseExcelReport, IExcelReport {
         public ExRptSupportComp(NameValueCollection valCollect) {
             __valCollect = valCollect;
@@ -34,7 +37,6 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetAccountingIncomeResult> Lst = new List<GetAccountingIncomeResult>();
 
                 Lst = _info.GetRptAccountingIncome(pLocationGrp, pGroup, pYearMth, pStatus);
-                Lst = _info.GetRptAccountingIncome(pLocationGrp, pGroup, pYearMth, pStatus);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -42,7 +44,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (Lst != null && !Lst.Count.Equals(0)) {
 
                     //Set report info 
-                    _ws.Cells["A1"].Value = Lang.typeRACCOUNTINGSUPPORTCOMP_Report;
+                    _ws.Cells["A1"].Value = Lang.typeACCOUNTINGSUPPORTCOMPLST_Report;
                     _ws.Cells["B2"].Value = pYearMth;
                     _ws.Cells["B3"].Value = _info.GetRptFnLocationGrpCName(pLocationGrp);
                     _ws.Cells["J2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
@@ -93,73 +95,74 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region Temp
                     //total comp count   //
-                    var tTotalComp = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ").Count();
+                    var _totalCompCount = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ").Count();
                     //集團水錢每份
-                    decimal tEachCompTipsAmt = 7710;
-                    _ws.Cells["B25"].Value = tEachCompTipsAmt;
-                    _ws.Cells["L25"].Value = tEachCompTipsAmt;
+                    //decimal _compTipsEachAmt = Lst.Where(x => x.wAccountingIncomeItemCd == "GROUP_FOREACH_WATER").Select(x => x.wAmt).FirstOrDefault();
+                    decimal _compTipsEachAmt = 7710;
+                    _ws.Cells["B25"].Value = _compTipsEachAmt;
+                    _ws.Cells["L25"].Value = _compTipsEachAmt;
 
                     //賬房中央及海外隊(水錢)份數
-                    decimal tCentralAndOverseaTipsTotal = 134.26M;
-                    _ws.Cells["B27"].Value = tCentralAndOverseaTipsTotal;
-                    _ws.Cells["G27"].Value = tCentralAndOverseaTipsTotal;
+                    decimal _centralAndOverseaTipsTotal = 134.26M;
+                    _ws.Cells["B27"].Value = _centralAndOverseaTipsTotal;
+                    _ws.Cells["G27"].Value = _centralAndOverseaTipsTotal;
 
                     //集團刷咭每份
-                    decimal tPerCompCardAmt = 238;
-                    _ws.Cells["G25"].Value = tPerCompCardAmt;
-                    _ws.Cells["Q25"].Value = tPerCompCardAmt;
+                    decimal _compCardEachAmt = 238;
+                    _ws.Cells["G25"].Value = _compCardEachAmt;
+                    _ws.Cells["Q25"].Value = _compCardEachAmt;
 
                     //貴賓廳海外隊	
-                    decimal tOverseaVipTotal = 9;
-                    _ws.Cells["L27"].Value = tOverseaVipTotal;
-                    _ws.Cells["Q27"].Value = tOverseaVipTotal;
+                    decimal _overseaVipTotal = 9;
+                    _ws.Cells["L27"].Value = _overseaVipTotal;
+                    _ws.Cells["Q27"].Value = _overseaVipTotal;
 
 
                     //在各館抽取之(水錢)總銀碼
-                    decimal tTakeTipsAmtTotal = Math.Round(tEachCompTipsAmt * tCentralAndOverseaTipsTotal, 0);
-                    _ws.Cells["B29"].Value = tTakeTipsAmtTotal;
+                    decimal _takeCompTipsTotalAmt = Math.Round(_compTipsEachAmt * _centralAndOverseaTipsTotal, 0);
+                    _ws.Cells["B29"].Value = _takeCompTipsTotalAmt;
 
                     //每1次支援水錢
-                    decimal tEachTipsAmt = tTakeTipsAmtTotal / (_totalSupFreq + _totalNoneSupFreq);
-                    _ws.Cells["B33"].Value = tEachTipsAmt;
+                    decimal _supTipsEachAmt = _takeCompTipsTotalAmt / (_totalSupFreq + _totalNoneSupFreq);
+                    _ws.Cells["B33"].Value = _supTipsEachAmt;
 
                     //在各館抽取之(刷咭)總銀碼
-                    decimal tCompTakeCardAmtTotal = tPerCompCardAmt * tCentralAndOverseaTipsTotal;
-                    _ws.Cells["G29"].Value = tCompTakeCardAmtTotal;
+                    decimal _takeCompCardTotalAmt = _compCardEachAmt * _centralAndOverseaTipsTotal;
+                    _ws.Cells["G29"].Value = _takeCompCardTotalAmt;
 
                     //刷咭總支援次數
-                    decimal tCradSupportAmtTotal = _totalSupFreq;
-                    _ws.Cells["G30"].Value = tCradSupportAmtTotal;
+                    decimal _totalSupCradFreq = _totalSupFreq;
+                    _ws.Cells["G30"].Value = _totalSupCradFreq;
 
                     //每1次支援刷咭
-                    decimal tEachSupportCardAmt = tCompTakeCardAmtTotal / tCradSupportAmtTotal;
-                    _ws.Cells["G33"].Value = tEachSupportCardAmt;
+                    decimal _supCardEachAmt = _takeCompCardTotalAmt / _totalSupCradFreq;
+                    _ws.Cells["G33"].Value = _supCardEachAmt;
 
                     //各館必須承擔之總(水錢)
-                    decimal tCompTipsPayTotal = _totalNoneSupFreq * tEachTipsAmt;
-                    _ws.Cells["B30"].Value = tCompTipsPayTotal;
-                    _ws.Cells["d30"].Value = tCompTipsPayTotal / tTotalComp;
+                    decimal _eachCompTipsPayTotal = _totalNoneSupFreq * _supTipsEachAmt;
+                    _ws.Cells["B30"].Value = _eachCompTipsPayTotal;
+                    _ws.Cells["d30"].Value = _eachCompTipsPayTotal / _totalCompCount;
 
                     //各館按支援次數承擔之總(水錢)
-                    decimal tCompSupportTipsTotal = tEachTipsAmt * _totalSupFreq;
-                    _ws.Cells["B31"].Value = tCompSupportTipsTotal;
+                    decimal _compSupTipsTotal = _supTipsEachAmt * _totalSupFreq;
+                    _ws.Cells["B31"].Value = _compSupTipsTotal;
 
 
                     //在各館抽取之(水錢)總銀碼 (海外)
-                    decimal tOverseaTakeTipsAmtTotal = tEachCompTipsAmt * tOverseaVipTotal;
-                    _ws.Cells["L29"].Value = tOverseaTakeTipsAmtTotal;
+                    decimal _overseaCompTakeTipsTotalAmt = _compTipsEachAmt * _overseaVipTotal;
+                    _ws.Cells["L29"].Value = _overseaCompTakeTipsTotalAmt;
 
                     //各館必須承擔之每份水錢 (海外)
-                    decimal tEachOverseaCompPayTipsAmt = tOverseaTakeTipsAmtTotal / tTotalComp;
-                    _ws.Cells["L31"].Value = tEachOverseaCompPayTipsAmt;
+                    decimal _overseaCompPayTipsEachAmt = _overseaCompTakeTipsTotalAmt / _totalCompCount;
+                    _ws.Cells["L31"].Value = _overseaCompPayTipsEachAmt;
 
                     //在各館抽取之(刷咭)總銀碼
-                    decimal tOverseaCompTakeCardAmtTotal = tPerCompCardAmt * tOverseaVipTotal;
-                    _ws.Cells["Q29"].Value = tOverseaCompTakeCardAmtTotal;
+                    decimal _overseaCompTakeCardTotalAmt = _compCardEachAmt * _overseaVipTotal;
+                    _ws.Cells["Q29"].Value = _overseaCompTakeCardTotalAmt;
 
                     //各館必須承擔之每份刷咭
-                    decimal tOverseaEachCompPayCardAmt = tOverseaCompTakeCardAmtTotal / tTotalComp;
-                    _ws.Cells["Q31"].Value = tOverseaEachCompPayCardAmt;
+                    decimal _overseaCompPayCardEachAmt = _overseaCompTakeCardTotalAmt / _totalCompCount;
+                    _ws.Cells["Q31"].Value = _overseaCompPayCardEachAmt;
 
 
                     #endregion
@@ -236,11 +239,6 @@ namespace RollsMary.Data.Infos.Report {
 
                     //loop 支援場館 水錢
                     foreach (GetAccountingIncomeResult _tipsWaterFreq in _tipsWaterFreqLst) {
-                        //cell style
-                        //_ws.Cells[_TipsStartRow, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(228, 223, 236), Color.FromArgb(228, 223, 236));
-                        // _ws.Cells[_TipsStartRow, _TipsStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        //_ws.Cells[_TipsStartRow + 1, _TipsStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        //_ws.Cells[_TipsStartRow, _TipsStartCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Medium);
 
                         //cell style
                         _ws.Cells[_TipsStartRow, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(228, 223, 236), Color.FromArgb(228, 223, 236));
@@ -254,20 +252,18 @@ namespace RollsMary.Data.Infos.Report {
 
                         //value
                         _ws.Cells[_TipsStartRow, _TipsStartCol].Value = _tipsWaterFreq.wCompName;
-                        _ws.Cells[_TipsStartRow + 1, _TipsStartCol].Value = tCompTipsPayTotal / tTotalComp;
-                        _ws.Cells[_TipsStartRow + 2, _TipsStartCol].Value = _tipsWaterFreq.wAmt * tEachTipsAmt;
-                        _ws.Cells[_TipsStartRow + 3, _TipsStartCol].Value = tEachOverseaCompPayTipsAmt;
-                        _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Value = (tCompTipsPayTotal / tTotalComp) + (_tipsWaterFreq.wAmt * tEachTipsAmt) + tEachOverseaCompPayTipsAmt;
+                        _ws.Cells[_TipsStartRow + 1, _TipsStartCol].Value = _eachCompTipsPayTotal / _totalCompCount;
+                        _ws.Cells[_TipsStartRow + 2, _TipsStartCol].Value = _tipsWaterFreq.wAmt * _supTipsEachAmt;
+                        _ws.Cells[_TipsStartRow + 3, _TipsStartCol].Value = _overseaCompPayTipsEachAmt;
+                        _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Value = (_eachCompTipsPayTotal / _totalCompCount) + (_tipsWaterFreq.wAmt * _supTipsEachAmt) + _overseaCompPayTipsEachAmt;
 
                         //cell style
                         _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(204, 153, 255), Color.FromArgb(204, 153, 255));
-                        //cell style
-                        //_ws.Cells[_TipsStartRow + 4, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(204, 153, 255), Color.FromArgb(204, 153, 255));
 
-                        _sumTipsBasicAmt += tCompTipsPayTotal / tTotalComp;
-                        _sumTipsSupportAmt += _tipsWaterFreq.wAmt * tEachTipsAmt;
-                        _sumTipsVipAmt += tEachOverseaCompPayTipsAmt;
-                        _sumTipsTotalAmt += (tCompTipsPayTotal / tTotalComp) + (_tipsWaterFreq.wAmt * tEachTipsAmt) + tEachOverseaCompPayTipsAmt;
+                        _sumTipsBasicAmt += _eachCompTipsPayTotal / _totalCompCount;
+                        _sumTipsSupportAmt += _tipsWaterFreq.wAmt * _supTipsEachAmt;
+                        _sumTipsVipAmt += _overseaCompPayTipsEachAmt;
+                        _sumTipsTotalAmt += (_eachCompTipsPayTotal / _totalCompCount) + (_tipsWaterFreq.wAmt * _supTipsEachAmt) + _overseaCompPayTipsEachAmt;
 
                         _TipsStartCol++;
                     }
@@ -312,8 +308,6 @@ namespace RollsMary.Data.Infos.Report {
                     decimal _sumCardVipAmt = 0;
                     decimal _sumCardTotalAmt = 0;
 
-                    int _cardRowLength = 5;
-
                     //cell style
                     _ws.Cells[_CardStartRow, _CardStartCol - 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(183, 222, 232), Color.FromArgb(183, 222, 232));
                     _ws.Cells[_CardStartRow + 4, _CardStartCol - 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(183, 222, 232), Color.FromArgb(183, 222, 232));
@@ -346,18 +340,18 @@ namespace RollsMary.Data.Infos.Report {
                         //value
                         _ws.Cells[_CardStartRow, _CardStartCol].Value = _tipsWaterFreq.wCompName;
                         _ws.Cells[_CardStartRow + 1, _CardStartCol].Value = _tipsWaterFreq.wAmt;
-                        _ws.Cells[_CardStartRow + 2, _CardStartCol].Value = _tipsWaterFreq.wAmt * tEachSupportCardAmt;
-                        _ws.Cells[_CardStartRow + 3, _CardStartCol].Value = tOverseaEachCompPayCardAmt;
-                        _ws.Cells[_CardStartRow + 4, _CardStartCol].Value = _tipsWaterFreq.wAmt * tEachSupportCardAmt + tOverseaEachCompPayCardAmt;
+                        _ws.Cells[_CardStartRow + 2, _CardStartCol].Value = _tipsWaterFreq.wAmt * _supCardEachAmt;
+                        _ws.Cells[_CardStartRow + 3, _CardStartCol].Value = _overseaCompPayCardEachAmt;
+                        _ws.Cells[_CardStartRow + 4, _CardStartCol].Value = _tipsWaterFreq.wAmt * _supCardEachAmt + _overseaCompPayCardEachAmt;
 
                         //cell style
                         _ws.Cells[_CardStartRow + 4, _CardStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(183, 222, 232), Color.FromArgb(183, 222, 232));
 
 
                         _sumCardFreq += _tipsWaterFreq.wAmt;
-                        _sumCardAmt += _tipsWaterFreq.wAmt * tEachSupportCardAmt;
-                        _sumCardVipAmt += tOverseaEachCompPayCardAmt;
-                        _sumCardTotalAmt += _tipsWaterFreq.wAmt * tEachSupportCardAmt + tOverseaEachCompPayCardAmt;
+                        _sumCardAmt += _tipsWaterFreq.wAmt * _supCardEachAmt;
+                        _sumCardVipAmt += _overseaCompPayCardEachAmt;
+                        _sumCardTotalAmt += _tipsWaterFreq.wAmt * _supCardEachAmt + _overseaCompPayCardEachAmt;
 
                         _CardStartCol++;
                     }

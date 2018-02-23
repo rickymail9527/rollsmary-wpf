@@ -26071,10 +26071,10 @@
   <data name="typeRACCOUNTINGSHAREDITEM_Report" xml:space="preserve">
     <value>澳門區各項攤分</value>
   </data>
-  <data name="typeRACCOUNTINGSUPPORTCOMPLST_Core" xml:space="preserve">
+  <data name="typeACCOUNTINGSUPPORTCOMPLST_Core" xml:space="preserve">
     <value>支援各館分配表管理</value>
   </data>
-  <data name="typeRACCOUNTINGSUPPORTCOMPDTL_Core" xml:space="preserve">
+  <data name="typeACCOUNTINGSUPPORTCOMPDTL_Core" xml:space="preserve">
     <value>支援各館分配表記錄</value>
   </data>
   <data name="txtSupCompTips" xml:space="preserve">
@@ -26094,5 +26094,8 @@
   </data>
   <data name="typeBONUSRATESETLST_Core" xml:space="preserve">
     <value>股東分紅比例設定</value>
+  </data>
+  <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
+    <value>支援各館分配表</value>
   </data>
 </root>

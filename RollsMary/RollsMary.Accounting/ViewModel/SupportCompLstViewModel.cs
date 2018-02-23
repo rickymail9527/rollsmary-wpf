@@ -42,8 +42,8 @@ namespace RollsMary.Accounting.ViewModel {
         #region public function
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.RACCOUNTINGSUPPORTCOMPLST;
-            TitleName = Lang.typeRACCOUNTINGSUPPORTCOMPLST_Core;
+            FunctionCd = ViewModelCode.ACCOUNTINGSUPPORTCOMPLST;
+            TitleName = Lang.typeACCOUNTINGSUPPORTCOMPLST_Core;
             base.Set_ViewModel();
         }
 
@@ -114,7 +114,7 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         private void CreatePageDtl(ModelBase pParam) {
-            CreatePage(typeof(SupportCompDtlView).Module.Name, typeof(SupportCompDtlView).FullName, "RACCOUNTINGSUPPORTCOMPDTL", pParam, pParam.bActionType);
+            CreatePage(typeof(SupportCompDtlView).Module.Name, typeof(SupportCompDtlView).FullName, "ACCOUNTINGSUPPORTCOMPDTL", pParam, pParam.bActionType);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -367,15 +367,8 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         private void OnExportData() {
-            //pLocationGrp = _spvm.UcList1VM.SelectedValue,
-            //        pGroup = __curGrp,
-            //        pYearMth = _spvm.UcDateVM.wYearMth,
-            //        pStatus = 'A',
-            //        pPageNum = _UcPagerVM.PageNum,
-            //        pPageSize = _UcPagerVM.PageSize
             string strExtend = string.Format("pReport=RACCOUNTINGSUPPORTCOMP&pLocationGrp={0}&pGroup={1}&pYearMth={2}&pStatus={3}",
             _spvm.UcList1VM.SelectedValue, __curGrp, _spvm.UcDateVM.wYearMth, "A");
-            // Call_ExcelExport("pReport=SUPCOMPALLOTMENTCENTRALLST&pLocationGrp=mac01&pYearMth=201801", base.FunctionCd);
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
 
