@@ -1,0 +1,73 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.Popup.View.PopupDocPreviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"             
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"   
+             xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+             xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+             mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="UcBusy"/>
+        <Style x:Key="RightAlignStyle" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right" />
+        </Style>
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource UcBusy}"
+                    MinHeight="{Binding MinHeight}" MinWidth="{Binding MinWidth}">
+
+            <StackPanel Visibility="{Binding PhotoDocVisibility}">
+                <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="560">
+                    <Image x:Name="PrintImage" HorizontalAlignment="Right" Source="{Binding wPhoto}" MaxWidth="980" />
+                </ScrollViewer>
+            </StackPanel>
+
+            <StackPanel Visibility="{Binding WebDocVisibility}">
+                <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="560">
+                    <ContentControl Content="{Binding WebDoc}"/>
+                </ScrollViewer>
+            </StackPanel>
+
+            <StackPanel Visibility="{Binding RecordDocVisibility}">
+                <ContentControl Content="{Binding MediaElementObject}"/>
+                <StackPanel Orientation="Horizontal" Margin="5,5,0,0">
+                    <Button Content="{x:Static lang:Lang.txtPlay}" MinWidth="80" Margin="5,0,0,0" Height="32" Command="{Binding PlayCommand}" Visibility="{Binding PlayVisibility}" />
+                    <Button Content="{x:Static lang:Lang.txtPause}" MinWidth="80" Margin="5,0,0,0" Height="32" Command="{Binding PauseCommand}" Visibility="{Binding PlayVisibility}" />
+                    <Button Content="{x:Static lang:Lang.txtStop}" MinWidth="80" Margin="5,0,0,0" Height="32" Command="{Binding StopCommand}" Visibility="{Binding PlayVisibility}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="5,5,5,5">
+                    <StackPanel>
+                        <StatusBar>
+                            <StatusBar.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ItemsPanelTemplate>
+                            </StatusBar.ItemsPanel>
+                            <StatusBarItem>
+                                <TextBlock Text="{Binding ProgressStatus}" Width="Auto"/>
+                            </StatusBarItem>
+                            <StatusBarItem Grid.Column="1" HorizontalContentAlignment="Stretch">
+                                <ContentControl Content="{Binding SliProgress}"/>
+                            </StatusBarItem>
+                        </StatusBar>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </AdornerDecorator>
+</local:BaseCore>
