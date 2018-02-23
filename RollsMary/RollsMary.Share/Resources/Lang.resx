@@ -25366,6 +25366,9 @@
   <data name="txtTeamTargetType_KPI_Area_Australia" xml:space="preserve">
     <value>KPI地區 - 澳洲開工率</value>
   </data>
+  <data name="txtTeamTargetType_KPI_Area_Cambodia" xml:space="preserve">
+    <value>KPI地區 - 柬埔寨開工率</value>
+  </data>
   <data name="txtTeamTargetType_KPI_Area_ForeignArea" xml:space="preserve">
     <value>KPI地區 - 海外區數目</value>
   </data>

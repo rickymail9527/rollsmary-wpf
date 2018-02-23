@@ -46446,6 +46446,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to KPI地區 - 柬埔寨開工率.
+        /// </summary>
+        public static string txtTeamTargetType_KPI_Area_Cambodia {
+            get {
+                return ResourceManager.GetString("txtTeamTargetType_KPI_Area_Cambodia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to KPI地區 - 海外區數目.
         /// </summary>
         public static string txtTeamTargetType_KPI_Area_ForeignArea {

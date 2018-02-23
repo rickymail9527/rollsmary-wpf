@@ -57,6 +57,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "KPI_AREA_KOREA", Title = Lang.txtTeamTargetType_KPI_Area_Korea, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_VIETNAM", Title = Lang.txtTeamTargetType_KPI_Area_Vietnam, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_AUSTRALIA", Title = Lang.txtTeamTargetType_KPI_Area_Australia, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AREA_CAMBODIA", Title = Lang.txtTeamTargetType_KPI_Area_Cambodia, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_FOREIGNTOUR", Title = Lang.txtTeamTargetType_KPI_Area_ForeignTour, wDescr = TeamTargetTypeUnit.Person.ToString() });
             #endregion
 
