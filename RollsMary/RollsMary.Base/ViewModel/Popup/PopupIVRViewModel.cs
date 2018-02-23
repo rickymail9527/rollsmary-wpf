@@ -1297,7 +1297,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     ((Model.ActionByModel)ParamIn).pToken = __wToken;
                                     ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
                                     ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                                    ((Model.ActionByModel)ParamIn).pIVRpw = _rp.wLst.FirstOrDefault().pwd;
+                                    ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_rp.wLst.FirstOrDefault().pwd);
 
                                     //Update IVR
                                     SysInfo.IVR = new IVRModel();
@@ -1411,7 +1411,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     ((Model.ActionByModel)ParamIn).pToken = __wToken;
                                     ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
                                     ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                                    ((Model.ActionByModel)ParamIn).pIVRpw = _rp.wLst.FirstOrDefault().pwd;
+                                    ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_rp.wLst.FirstOrDefault().pwd);
 
                                     //Update IVR
                                     SysInfo.IVR = new IVRModel();
@@ -2769,7 +2769,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ((Model.ActionByModel)ParamIn).pToken = __wToken;
                 ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
                 ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                ((Model.ActionByModel)ParamIn).pIVRpw = _decryptedPIN;
+                ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_decryptedPIN);
 
                 SysInfo.IVR = new IVRModel();
                 SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
