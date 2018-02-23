@@ -50165,20 +50165,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電港/人A.
+        ///   Looks up a localized string similar to 電港/人.
         /// </summary>
-        public static string type_CounterChipCode_HKDCNYTA {
+        public static string type_CounterChipCode_HKDCNYT {
             get {
-                return ResourceManager.GetString("type_CounterChipCode_HKDCNYTA", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電港/人B.
-        /// </summary>
-        public static string type_CounterChipCode_HKDCNYTB {
-            get {
-                return ResourceManager.GetString("type_CounterChipCode_HKDCNYTB", resourceCulture);
+                return ResourceManager.GetString("type_CounterChipCode_HKDCNYT", resourceCulture);
             }
         }
         
