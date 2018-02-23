@@ -26131,4 +26131,10 @@
   <data name="type_CounterChipCode_HKDCNYT" xml:space="preserve">
     <value>電港/人</value>
   </data>
+  <data name="global_txtCompanySetCambodia" xml:space="preserve">
+    <value>公司預設(柬埔寨)</value>
+  </data>
+  <data name="global_txtIndividualAgentSetCambodia" xml:space="preserve">
+    <value>個別戶口線設定(柬埔寨)</value>
+  </data>
 </root>
