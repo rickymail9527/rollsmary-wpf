@@ -21,7 +21,6 @@ namespace RollsMary.WebAPI.Api_For_UO {
         string __systemId = string.Empty;
         string __licenseKey = string.Empty;
         string __apiName = string.Empty;
-        string __agentCode = string.Empty;
         string __agentCodeIn = string.Empty;
         string __cardNo = string.Empty;
         int __compNo = 0;
@@ -55,7 +54,7 @@ namespace RollsMary.WebAPI.Api_For_UO {
                     if (__valCollect["systemId"] is string) __systemId = __valCollect["systemId"].ToString();
                     if (__valCollect["licenseKey"] is string) __licenseKey = __valCollect["licenseKey"].ToString();
                     if (__valCollect["apiName"] is string) __apiName = __valCollect["apiName"].ToString();
-                    if (__valCollect["agentCode"] is string) __agentCode = __valCollect["agentCode"].ToString();
+                    if (__valCollect["agentCodeIn"] is string) __agentCodeIn = __valCollect["agentCodeIn"].ToString();
                     if (__valCollect["cardNo"] is string) __cardNo = __valCollect["cardNo"].ToString();
                     if (__valCollect["compNo"] is string) int.TryParse(__valCollect["compNo"].ToString(), out __compNo);
                     if (__valCollect["amount"] is string) decimal.TryParse(__valCollect["amount"].ToString(), out __amount);
@@ -116,10 +115,9 @@ namespace RollsMary.WebAPI.Api_For_UO {
             decimal _totalAmount = 0;
             string _yearMth = DateTime.UtcNow.AddHours(8).ToString("yyyyMM");
 
-            if (!string.IsNullOrEmpty(__agentCode)) {
-                List<GetAgentByCodeResult> _mAgent = _webApiInfo.GetAgentByCode(new GetAgentByCodeRt() { pAgentCode = __agentCode, pLineGrp = "" }, ref __errMsg);
+            if (!string.IsNullOrEmpty(__agentCodeIn)) {
+                List<GetAgentByCodeResult> _mAgent = _webApiInfo.GetAgentByCode(new GetAgentByCodeRt() { pAgentCode = __agentCodeIn, pLineGrp = "" }, ref __errMsg);
                 if (_mAgent.Any()) {
-                    __agentCodeIn = _mAgent.Select(s => s.wAgentCodeIn).FirstOrDefault();
                     __lineGrp = _mAgent.Select(s => s.wLineGrp).FirstOrDefault();
                 }
             }
