@@ -732,7 +732,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
-        [HttpPost]
+        [HttpPost, HttpGet]
         public AgentSummaryInHKDLst GetAgentSummaryInHKD(string pData) {
             AgentSummaryInHKDLst _rtn = new AgentSummaryInHKDLst();
             List<AgentSummaryInHKD> _list = new List<AgentSummaryInHKD>();
@@ -810,8 +810,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                     nonShareNetPoint = 0,
                                 });
                             }
-                            _list.ForEach(r => r.shareNetPoint = _ExpLst.Sum(s => s.shareNetPoint));
-                            _list.ForEach(r => r.nonShareNetPoint = _ExpLst.Sum(s => s.nonShareNetPoint));
+                            _list.ForEach(r => r.shareNetPoint = Math.Round(_ExpLst.Sum(s => s.shareNetPoint), 4));
+                            _list.ForEach(r => r.nonShareNetPoint = Math.Round(_ExpLst.Sum(s => s.nonShareNetPoint), 4));
                         }
                     }
 
