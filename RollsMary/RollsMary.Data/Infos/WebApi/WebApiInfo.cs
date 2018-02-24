@@ -4676,7 +4676,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<UO_GetAgentExpenseDetailResult> _rtnList = new List<UO_GetAgentExpenseDetailResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.UO_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    _rtnList = _dc.UO_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -4724,7 +4724,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<UO_GetAgentBFSummaryResult> _rtnList = new List<UO_GetAgentBFSummaryResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.UO_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth).ToList();
+                    _rtnList = _dc.UO_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -6640,7 +6640,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<SUN_GetAgentExpenseDetailResult> _rtnList = new List<SUN_GetAgentExpenseDetailResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.SUN_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    _rtnList = _dc.SUN_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -6688,7 +6688,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<SUN_GetAgentBFSummaryResult> _rtnList = new List<SUN_GetAgentBFSummaryResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.SUN_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth).ToList();
+                    _rtnList = _dc.SUN_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

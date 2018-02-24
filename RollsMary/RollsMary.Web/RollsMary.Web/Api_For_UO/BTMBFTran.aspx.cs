@@ -144,7 +144,7 @@ namespace RollsMary.WebAPI.Api_For_UO {
                         GetMthEndCurrListRt _getMthEndCurrListRt = new GetMthEndCurrListRt() { pYearMth = _yearMth };
                         List<GetMthEndCurrListResult> _getMthEndCurrList = _webApiInfo.GetMthEndCurrList(_getMthEndCurrListRt, ref _errMsg_wcf);
 
-                        if (_errMsg_wcf == "OK") {
+                        if (_errMsg_wcf == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
                             foreach (string _currCode in _data.GroupBy(g => g.wCurrCode).Select(s => s.Key)) {
                                 decimal _fxRate = _getMthEndCurrList.Where(r => r.wCurrCode == _currCode && r.wToCurrCode == __currCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
                                 _totalAmount = _totalAmount + _data.Where(r => r.wCurrCode == _currCode).Sum(s => s.wAmount_Share).GetValueOrDefault() / (_fxRate == 0 ? 1 : _fxRate);

@@ -15,6 +15,8 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public int points_type { get; set; }
         [DataMember]
         public string yearmth { get; set; }
-
+        //把欠前消費拆開前累欠費和前累卡欠費顯示 BFCardExp:卡消費,BFExp:消費 . API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180223
+        [DataMember]
+        public string exp_type { get; set; }
     }
 }
