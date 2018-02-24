@@ -84,5 +84,18 @@ namespace RollsMary.Share.Global.OptionLst {
             }
         }
 
+        public static List<Option> Options_B_CounterBal {
+            get {
+                List<Option> __lst = new List<Option>();
+
+                foreach (var item in __lst_org.Where(q => q.Item3 == "B" && q.Item1 == LoginInfo.wCompLocationGrp && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
+                    if (LoginInfo.wCompNo == 52 && item.Item2 == "HKDCNYT") //柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+                        continue;
+                    __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
+                }
+
+                return __lst;
+            }
+        }
     }
 }
