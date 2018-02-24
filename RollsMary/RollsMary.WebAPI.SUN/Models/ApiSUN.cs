@@ -355,6 +355,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public decimal expense { get; set; }
+        //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        public decimal shareNetPoint { get; set; }
+        //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        public decimal nonShareNetPoint { get; set; }
     }
 
     // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)

@@ -76,7 +76,7 @@ namespace RollsMary.WebAPI.Api_For_UO {
                     if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
 
 
-                        if (__expType == "外消費") {
+                        if (__expType == "E") {
                             __errCode = 2;
                             __errMsg = "REQUEST NOT FOR 外消費";
                         } else if (string.IsNullOrEmpty(__currCode)) {
