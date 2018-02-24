@@ -1747,8 +1747,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_dataHeader.wIsGrpFirst == "Y" && IsMDDeptOnly == true)
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_FIRST);
 
-                                //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I') //#11697
-                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
+                                //OP#16735 SunPeople越南峴港內部訊息優化
+                                if (pRt.pLocation == "vietnam" && (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM"))
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION_TEL.ToString());
+                                else
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
 
                                 if (pRt.pLocation != "macau")
                                     ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");

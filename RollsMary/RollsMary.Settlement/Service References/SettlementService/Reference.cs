@@ -43356,6 +43356,15 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wRpt_Aust_HKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRpt_Camb_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRpt_Camb_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRpt_Camb_USDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRpt_ItemCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43384,6 +43393,9 @@ namespace RollsMary.Settlement.SettlementService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRpt_Philip_PHPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRpt_Philip_TWDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRpt_Viet_CNYField;
@@ -44608,6 +44620,45 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRpt_Camb_CNY {
+            get {
+                return this.wRpt_Camb_CNYField;
+            }
+            set {
+                if ((this.wRpt_Camb_CNYField.Equals(value) != true)) {
+                    this.wRpt_Camb_CNYField = value;
+                    this.RaisePropertyChanged("wRpt_Camb_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRpt_Camb_HKD {
+            get {
+                return this.wRpt_Camb_HKDField;
+            }
+            set {
+                if ((this.wRpt_Camb_HKDField.Equals(value) != true)) {
+                    this.wRpt_Camb_HKDField = value;
+                    this.RaisePropertyChanged("wRpt_Camb_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRpt_Camb_USD {
+            get {
+                return this.wRpt_Camb_USDField;
+            }
+            set {
+                if ((this.wRpt_Camb_USDField.Equals(value) != true)) {
+                    this.wRpt_Camb_USDField = value;
+                    this.RaisePropertyChanged("wRpt_Camb_USD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRpt_ItemCode {
             get {
                 return this.wRpt_ItemCodeField;
@@ -44733,6 +44784,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wRpt_Philip_PHPField.Equals(value) != true)) {
                     this.wRpt_Philip_PHPField = value;
                     this.RaisePropertyChanged("wRpt_Philip_PHP");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRpt_Philip_TWD {
+            get {
+                return this.wRpt_Philip_TWDField;
+            }
+            set {
+                if ((this.wRpt_Philip_TWDField.Equals(value) != true)) {
+                    this.wRpt_Philip_TWDField = value;
+                    this.RaisePropertyChanged("wRpt_Philip_TWD");
                 }
             }
         }
