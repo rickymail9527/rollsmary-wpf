@@ -16612,6 +16612,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 折算HKD.
+        /// </summary>
+        public static string txtAmountToHKD {
+            get {
+                return ResourceManager.GetString("txtAmountToHKD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣除凍結數.
         /// </summary>
         public static string txtAmtWithoutFreeze {
@@ -69980,6 +69989,15 @@ namespace RollsMary.Share.Resources {
         public static string wSumAmount {
             get {
                 return ResourceManager.GetString("wSumAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 折算HKD總額.
+        /// </summary>
+        public static string wSumAmountHKD {
+            get {
+                return ResourceManager.GetString("wSumAmountHKD", resourceCulture);
             }
         }
         

@@ -107,7 +107,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["M" + _rowNumStr].Style.NumberFormat = "#,###.0;-#,###.0";
 
                         _ws.Cells["N" + _rowNumStr].Value = item.wCurCode;
-                        _ws.Cells["O" + _rowNumStr].Value = item.wAmount * (item.wFxRateHKD ?? 1);
+                        _ws.Cells["O" + _rowNumStr].Value = item.wAmountHKD;//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
 
                         _ws.Cells["P" + _rowNumStr].Value = (item.wVoucherDt == null) ? "" : ((DateTime)item.wVoucherDt).ToString(ConstantString.STR_DATE);
                         _ws.Cells["Q" + _rowNumStr].Value = item.wRoomNo;

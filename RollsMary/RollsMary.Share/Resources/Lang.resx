@@ -24258,4 +24258,10 @@
   <data name="txtMthInterestTrasnsfer" xml:space="preserve">
     <value>月息調配</value>
   </data>
+  <data name="txtAmountToHKD" xml:space="preserve">
+    <value>折算HKD</value>
+  </data>
+  <data name="wSumAmountHKD" xml:space="preserve">
+    <value>折算HKD總額</value>
+  </data>
 </root>

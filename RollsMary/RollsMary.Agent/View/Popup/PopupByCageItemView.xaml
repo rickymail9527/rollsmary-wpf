@@ -312,6 +312,14 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAmountToHKD}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wAmountHKD, Converter={StaticResource ProperDecimalConverter}, ConverterParameter=N2}" Style="{StaticResource RightAlignStyle}" MinWidth="70"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
                         <GridViewColumn Header="{x:Static lang:Lang.txtCurrentSettleAmt_MthEnd_Inst}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
