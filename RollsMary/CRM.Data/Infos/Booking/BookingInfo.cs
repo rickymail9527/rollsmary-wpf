@@ -612,6 +612,8 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetPassengerDetailsByBookingId_Booking(pRt.pBookingRid, pRt.pwType, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+
+                    _rtnList?.ForEach(item => item.wTakeOffDtStr = item.wTakeOffDt.ToDateTimeString());
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1522,7 +1524,7 @@ namespace CRM.Data.Infos.Booking {
                 return result;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("ActionBookingHeli", _ex);
+                AcsUtils.WriteEvtLog("ActionBookingShowTicket", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -4897,6 +4899,12 @@ namespace CRM.Data.Infos.Booking {
 
         private XElement GetXmlForPassengerDetailsResult(List<SetPassengerDetailsResult> pLstPassengerDetailsResult) {
             if (pLstPassengerDetailsResult != null && pLstPassengerDetailsResult.Count > 0) {
+                foreach (var item in pLstPassengerDetailsResult) {
+                    DateTime wTakeOffDt;
+                    if (DateTime.TryParse(item.wTakeOffDtStr, out wTakeOffDt))
+                        item.wTakeOffDt = wTakeOffDt;
+                }
+
                 XmlDocument xmlDocument = new XmlDocument();
                 XmlNode xmlRootNode = xmlDocument.CreateElement("DataSet");
                 xmlDocument.AppendChild(xmlRootNode);

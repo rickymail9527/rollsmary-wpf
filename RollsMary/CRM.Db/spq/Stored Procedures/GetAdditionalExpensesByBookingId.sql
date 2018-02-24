@@ -56,12 +56,9 @@ AS
                                 ae.wSpaRid ,
                                 ae.wRestaurantRid ,
                                 ae.wTravelAgencyRid ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
-                                     ELSE usr.wCName
-                                END AS wUpdByCName ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
-                                     ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END,
+                                wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
+                                b.wGiftReasonCd -- 送禮原因
                        FROM     dbo.eAdditionalExpense ae
                                 INNER JOIN dbo.eBooking b ON b.RowID = ae.wBookingRefRid
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = b.wDebitAgentCodeIn

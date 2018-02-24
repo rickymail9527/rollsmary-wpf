@@ -374,12 +374,15 @@
     <Compile Include="Extend\Foreign\GetForeignTranDtlRollResult.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtlV2Result.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtl_ByRefNoResult.cs" />
+    <Compile Include="Extend\Marketing\GetRoleTargetDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
     <Compile Include="Extend\Marketing\GetMDTeamList_MDD_V2Result.cs" />
+    <Compile Include="Extend\Marketing\GetMDTeamMemberList_MDD_V2Result.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
+    <Compile Include="Extend\Master\GetTeamLst_ByUsrResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
@@ -709,6 +712,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />
@@ -1583,6 +1587,7 @@
     <Compile Include="RequestModels\Base\GetMDTeamAnalysisRt.cs" />
     <Compile Include="RequestModels\Base\GetMDTeamContactRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_BaseRt.cs" />
+    <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_V2Rt.cs" />
     <Compile Include="RequestModels\Base\GetTeamMemberList_MDDRt.cs" />
     <Compile Include="RequestModels\Base\SetCalendarInfoRt.cs" />
     <Compile Include="RequestModels\Base\GetCalendarInfoRt.cs" />
@@ -1885,6 +1890,7 @@
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
     <Compile Include="RequestModels\Marker\SetIOUTranRoveRefNoRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetRoleTargetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
@@ -1915,6 +1921,7 @@
     <Compile Include="RequestModels\Marketing\GetTeamList_MarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\SetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetRoleTargetSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetTripDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessTripRt.cs" />
     <Compile Include="RequestModels\Master\CloneRoleAndRoleProgRt.cs" />
@@ -1922,6 +1929,8 @@
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
+    <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
+    <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetUsrSMSTel_BySMSGrpRt.cs" />
     <Compile Include="RequestModels\Master\GetSpecialSMSWorkLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSpecialSMSSetLstRt.cs" />
@@ -1959,6 +1968,7 @@
     <Compile Include="RequestModels\Master\SetQueProcsRt.cs" />
     <Compile Include="RequestModels\Master\SetRoleFunction_ByListModelRt.cs" />
     <Compile Include="RequestModels\Master\SetShiftUserRt.cs" />
+    <Compile Include="RequestModels\Master\SetTeamMember_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamTargetSetRt.cs" />
     <Compile Include="RequestModels\Master\SetSpecialSMSRt.cs" />

@@ -386,7 +386,7 @@ namespace CRM.Wcf.Interfaces {
         GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt);
         #endregion
 
-        #region
+        #region get mary sms tel for manager
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetUsrSMSTel_ForManage")]
@@ -398,7 +398,7 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetUsrSMSGroupBySMSType")]
         CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt);
         #endregion
-		
+
         #region GetTravelAgencyList
         [OperationInspectorBehavior]
         [OperationContract]

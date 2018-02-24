@@ -14,6 +14,8 @@
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -104,6 +106,7 @@
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Windows.Forms" />
@@ -128,6 +131,8 @@
   <ItemGroup>
     <Compile Include="Helpers\ChartDbDemoRepository.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
+    <Compile Include="Model\BarChartModel.cs" />
+    <Compile Include="Model\Extend\GetRoleTargetDtlResult.cs" />
     <Compile Include="Model\MDPopupModel.cs" />
     <Compile Include="Model\CalendarSelectedMessage.cs" />
     <Compile Include="Model\Extend\GetMDAgentFollowMovementDtlResult.cs" />
@@ -160,10 +165,20 @@
     <Compile Include="ViewModel\AccountDataAnalysisViewV2Model.cs" />
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
+    <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
+    <Compile Include="View\RoleTargetDtlView.xaml.cs">
+      <DependentUpon>RoleTargetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleTargetLstView.xaml.cs">
+      <DependentUpon>RoleTargetLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\MDAgentFollowMovementDtlViewModel.cs" />
     <Compile Include="ViewModel\MDWinLossViewModel.cs" />
     <Compile Include="ViewModel\MonthlyReportViewModel.cs" />
     <Compile Include="ViewModel\MDAgentFollowPreviewViewModel.cs" />
+    <Compile Include="ViewModel\RoleTargetLstViewModel.cs" />
     <Compile Include="ViewModel\TeamAnalysisViewModel.cs" />
     <Compile Include="ViewModel\TripDtlRelateViewModel.cs" />
     <Compile Include="ViewModel\TripDtlViewModel.cs" />
@@ -226,6 +241,12 @@
     </Compile>
     <Compile Include="View\TripLstView.xaml.cs">
       <DependentUpon>TripLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml.cs">
+      <DependentUpon>UcMDChartTeamMemberCompareView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcRoleTargetSettingView.xaml.cs">
+      <DependentUpon>UcRoleTargetSettingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcMDChartAccountStructureView.xaml.cs">
       <DependentUpon>UcMDChartAccountStructureView.xaml</DependentUpon>
@@ -294,7 +315,10 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -514,6 +538,12 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentSpecialIdentityDataAnalysisRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetLst_ByHeaderRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -553,6 +583,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetRoleTargetSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
@@ -572,6 +605,14 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\RoleTargetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoleTargetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AccountDataAnalysisV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -617,6 +658,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TripLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcRoleTargetSettingView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -728,6 +777,13 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" /> -->
+  <!-- <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild"> -->
+  <!-- <PropertyGroup> -->
+  <!-- <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText> -->
+  <!-- </PropertyGroup> -->
+  <!-- <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" /> -->
+  <!-- </Target> -->
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

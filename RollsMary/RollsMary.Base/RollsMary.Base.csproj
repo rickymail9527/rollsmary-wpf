@@ -1743,7 +1743,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService15.xsd">
       <SubType>Designer</SubType>
-    </None>
+    </None>   
     <None Include="Service References\BaseService\BaseService16.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1767,7 +1767,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService22.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2120,6 +2120,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndCurrListRp.datasource">

@@ -62,8 +62,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieCreditVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtNewCredit,
                         ColorOptList = MDChartCreditColorOptLst.OptionsColor,
-                        ChartWidth = 600,
-                        ChartHeight = 600,
+                        // ChartWidth = 600,
+                        //ChartHeight = 600,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

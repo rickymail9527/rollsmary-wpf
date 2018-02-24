@@ -985,5 +985,41 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetTeamLst_ByUsrRp> GetTeamLst_ByUsrAsync(GetTeamLst_ByUsrRt pRt) {
+            GetTeamLst_ByUsrRp _rtn = new GetTeamLst_ByUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamLst_ByUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamMemberLst_ByUsrRp> GetTeamMemberLst_ByUsrAsync(GetTeamMemberLst_ByUsrRt pRt) {
+            GetTeamMemberLst_ByUsrRp _rtn = new GetTeamMemberLst_ByUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamMemberLst_ByUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTeamMember_ByUsrRp> SetTeamMember_ByUsrAsync(SetTeamMember_ByUsrRt pRt) {
+            SetTeamMember_ByUsrRp _rtn = new SetTeamMember_ByUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTeamMember_ByUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

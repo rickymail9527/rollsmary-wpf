@@ -21,10 +21,10 @@ BEGIN
     --SELECT COUNT(*) AS wRecordCount  FROM eBookingRoom
 
     DECLARE	@sBeginTranCount INT = 0 ,
-        @sBookingStatus VARCHAR(5), 
         @sUseAgencyAlloment CHAR(1),
         @sUseExtraAllotment CHAR(1),
         @sOldBookingStatus VARCHAR(5),
+        @sNewBookingStatus VARCHAR(5), 
         @sHasAlloment INT = 0, --- 大於 0 就代表有 alloment
         @sXMLHotelCheckIn XML;
          
@@ -400,10 +400,20 @@ BEGIN
                             b.value('@wUpdBy[1]', 'bigint') AS wUpdBy
                   FROM		@pXMLHotelCheckIn.nodes('//DataSet/GetHotelDailyCheckInRecordByRoombookingIdResult') a ( b )
                 );
+
         SELECT @sOldBookingStatus = wBookingStatus FROM dbo.eBookingRoom WHERE RowID = @pRoomBookingDetailRid;
-        SELECT	@sBookingStatus = wBookingStatus, @sUseAgencyAlloment = wUseAgencyAllotment, @sUseExtraAllotment = wUseExtraAllotment FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
+        SELECT	@sNewBookingStatus = wBookingStatus, @sUseAgencyAlloment = wUseAgencyAllotment, @sUseExtraAllotment = wUseExtraAllotment FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
+        
+        -- 由P --> C，CL，UQ，RF，按金必須為0，退按金（房間完成后依然可以設按金，P->C不可以設置按金，如果要設，必須完成單后，再設；如果確認消費時有輸入按金，自動變0）
+        SET @sOldBookingStatus = ISNULL(@sOldBookingStatus, '');
+        SET @sNewBookingStatus = ISNULL(@sNewBookingStatus, '');
+        IF(@pXMLBooking IS NOT NULL AND ((@sOldBookingStatus = 'P' AND @sNewBookingStatus = 'C') OR @sNewBookingStatus IN ('CL', 'UQ', 'RF')))
+        BEGIN
+            SET @pXMLBooking.modify('replace value of(/DataSet[1]/SetBookingResult[1]/@wDepositAmt) with ("0")')
+        END;
+
         -- P状态下不Check房额
-        IF @sBookingStatus != 'P' AND @sBookingStatus != 'RF' AND @sBookingStatus != 'CL' AND @sBookingStatus != 'UQ'
+        IF @sNewBookingStatus != 'P' AND @sNewBookingStatus != 'RF' AND @sNewBookingStatus != 'CL' AND @sNewBookingStatus != 'UQ'
         BEGIN
             SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
                 INNER JOIN dbo.eAllotmentHotel AS ah ON t.wHotelRid = ah.wHotelRid AND t.wHotelRoomRid = ah.wRoomRid
@@ -427,14 +437,14 @@ BEGIN
                     THROW 50001, N'沒有足夠房額', 1;
             END
         END
-        UPDATE	@tblCheckIn	SET	wBookingStatus = @sBookingStatus, wRoomBookingRid = @pRoomBookingDetailRid;
+        UPDATE	@tblCheckIn	SET	wBookingStatus = @sNewBookingStatus, wRoomBookingRid = @pRoomBookingDetailRid;
 
         SET @sXMLHotelCheckIn = ( SELECT	*
                                   FROM		@tblCheckIn
                                   FOR XML RAW('GetHotelDailyCheckInRecordByRoombookingIdResult') , ROOT('DataSet')
                                 );
                                 
-        IF ((@sBookingStatus = @sOldBookingStatus AND @sOldBookingStatus = 'C') OR @sBookingStatus = 'RF') AND @sUseAgencyAlloment = 'Y'
+        IF ((@sNewBookingStatus = @sOldBookingStatus AND @sOldBookingStatus = 'C') OR @sNewBookingStatus = 'RF') AND @sUseAgencyAlloment = 'Y'
         BEGIN
             DECLARE @sOldPrice numeric(18,4), @sOldCost numeric(18,4), @sNewPrice numeric(18,4), @sNewCost numeric(18,4);
             SELECT @sOldPrice = SUM(ISNULL(wAmountChange,0)), @sOldCost = SUM(ISNULL(wCostChange,0)) FROM dbo.eHotelChange WHERE wRoomBookingRid = @pRoomBookingDetailRid;

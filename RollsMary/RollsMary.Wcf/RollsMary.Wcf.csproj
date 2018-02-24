@@ -333,9 +333,10 @@
     <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
-<Content Include="ExcelTemplate\RptAgentType.xlsx" />
-<Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentType.xlsx" />
+    <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -511,6 +512,8 @@
     <Compile Include="ResponseModels\Base\GetMDTeamAnalysisRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDTeamContactRp.cs" />
     <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_BaseRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />
     <Compile Include="ResponseModels\Base\GetMthEndCurrListRp.cs" />
     <Compile Include="ResponseModels\Base\GetBFPointSummary_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetHtmlRp.cs" />
@@ -850,6 +853,8 @@
     <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoleTargetDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoleTargetLst_ByHeaderRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCalendarInfoList_ByTripRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentCredit_AgentCodeInRp.cs" />
@@ -907,6 +912,7 @@
     <Compile Include="ResponseModels\Marketing\GetTeamList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTrip_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompVIPMembershipClubRp.cs" />
@@ -935,6 +941,9 @@
     <Compile Include="ResponseModels\Master\GetSpecialSMSWorkLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableEditRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableLstRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTeamMember_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamMemberLst_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamLst_ByUsrRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamMemberListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamTargetSetRp.cs" />

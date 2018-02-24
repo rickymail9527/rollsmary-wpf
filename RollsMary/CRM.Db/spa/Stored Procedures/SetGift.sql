@@ -265,10 +265,21 @@ AS
                     WHERE   tmp.RecordState = 'D';
                 END;          
 			
-			-- 【Calendar】-->【Mary】
-			IF @sRowID IS NOT NULL AND @sRowID > 0 BEGIN
-				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
-			END;
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetGift WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_Gift CURSOR FOR SELECT RowID FROM #sDataSet_SetGift WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_Gift;
+                FETCH NEXT FROM c_Gift INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
+
+                    FETCH NEXT FROM c_Gift INTO @sRowID;
+                END;
+                CLOSE c_Gift;
+                DEALLOCATE c_Gift;
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

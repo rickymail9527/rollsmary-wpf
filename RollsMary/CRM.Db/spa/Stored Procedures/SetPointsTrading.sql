@@ -125,9 +125,11 @@ AS
                                     wTradingType = s.wTradingType ,
                                     wTradingStatus = s.wTradingStatus ,
                                     wStatus = s.wStatus ,
-                                    wCrtDt = s.wCrtDt ,
+                                    --wCrtDt = s.wCrtDt ,
+                                    dbo.fnUTC8Now(),
                                     wCrtBy = s.wCrtBy ,
-                                    wUpdDt = s.wUpdDt ,
+                                    --wUpdDt = s.wUpdDt ,
+                                    dbo.fnUTC8Now(),
                                     wUpdBy = s.wUpdBy,
                                     wOutstandAmt=s.wOutstandAmt,
                                     wFollowStaffRid=s.wFollowStaffRid
@@ -148,9 +150,10 @@ AS
                                 wTradingType = tmp.wTradingType ,
                                 wTradingStatus = tmp.wTradingStatus ,
                                 wStatus = tmp.wStatus ,
-                                wCrtDt = tmp.wCrtDt ,
+                                --wCrtDt = tmp.wCrtDt ,
                                 wCrtBy = tmp.wCrtBy ,
-                                wUpdDt = tmp.wUpdDt ,
+                                --wUpdDt = tmp.wUpdDt ,
+                                wUpdDt =dbo.fnUTC8Now(),
                                 wUpdBy = tmp.wUpdBy,
                                 wOutstandAmt=tmp.wOutstandAmt,
                                 wFollowStaffRid=tmp.wFollowStaffRid
@@ -162,7 +165,7 @@ AS
                     IF @pActionType = 'D'
                         BEGIN						
                             UPDATE  d
-                            SET     wStatus = 'T'
+                            SET     wStatus = 'T',wUpdDt =dbo.fnUTC8Now()
                             FROM    dbo.ePointsTrading d
                                     INNER JOIN #sDataSet_SetPointsTrading t ON d.RowID = t.RowID;
                         END;

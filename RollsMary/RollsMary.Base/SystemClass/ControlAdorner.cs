@@ -36,8 +36,10 @@ namespace RollsMary.Base.SystemClass {
         }
 
         public void SetLayer(AdornerLayer layer) {
-            mLayer = layer;
-            mLayer.Add(this);
+            if (layer != null) {
+                mLayer = layer;
+                mLayer.Add(this);
+            }
         }
 
         public void RemoveLayer() {

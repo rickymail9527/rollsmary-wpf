@@ -178,6 +178,19 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
+        private RelayCommand<object> __ShowReasonCommand;
+
+        public RelayCommand<object> ShowReasonCommand {
+            get {
+                if (__ShowReasonCommand == null) {
+                    __ShowReasonCommand = new RelayCommand<object>((param) => OnShowReasonCommand(param));
+                }
+                return __ShowReasonCommand;
+            }
+        }
+
+
+
 
         #endregion commands
 
@@ -207,11 +220,35 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private ObservableCollection<GetMDAgentList_MDD_V2Result> __DataSet_AgentLst;
         public ObservableCollection<GetMDAgentList_MDD_V2Result> DataSet_AgentLst { get { return __DataSet_AgentLst; } set { Set(() => DataSet_AgentLst, ref __DataSet_AgentLst, value); } }
 
+        private List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> __DatingDataLst;
+        public List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> DatingDataLst {
+            get {
+                if (__DatingDataLst == null) __DatingDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult>();
+                return __DatingDataLst;
+            }
+            set { Set(() => DatingDataLst, ref __DatingDataLst, value); }
+        }
+
+
+        private List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> __DinnerDataLst;
+        public List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> DinnerDataLst {
+            get {
+                if (__DinnerDataLst == null) __DinnerDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>();
+                return __DinnerDataLst;
+            }
+            set { Set(() => DinnerDataLst, ref __DinnerDataLst, value); }
+        }
+
+
         private int __RecordCount = 0;
         public int RecordCount { get { return __RecordCount; } set { Set(() => RecordCount, ref __RecordCount, value); } }
 
         private string __YearMth;
         public string YearMth { get { return __YearMth; } set { Set(() => YearMth, ref __YearMth, value); } }
+
+        private int __GridHeight = 430;
+        public int GridHeight { get { return __GridHeight; } set { Set(() => GridHeight, ref __GridHeight, value); } }
+
 
         private string __agentListForMeetingAndDinner = string.Empty;
         public string AgentListForMeetingAndDinner { get { return __agentListForMeetingAndDinner; } set { Set(() => AgentListForMeetingAndDinner, ref __agentListForMeetingAndDinner, value); } }
@@ -262,17 +299,20 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             get { return __agentListStr; }
             set {
                 Set(() => AgentListStr, ref __agentListStr, value);
-                if(AgentListStr == "")
+                if (AgentListStr == "")
                     DataSetFilter(DataSet_AgentLst_FULL, false);
                 else
                     UcPagerVM.PageNum = 1;
-                
+
             }
         }
 
         private void onSearchAgentLstCommand() {
             UcPagerVM.PageNum = 1;
             LoadAgentLst();
+            //LoadDating();
+            //LoadDining();
+
         }
 
         private void onShowDetailsCommand() {
@@ -293,7 +333,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    DataSetFilter(DataSet_AgentLst_FULL,true);
+                    DataSetFilter(DataSet_AgentLst_FULL, true);
                     break;
             }
         }
@@ -337,6 +377,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     }
 
                     LoadDateTime = DateTime.UtcNow.AddHours(8);
+
+                    //LoadDating();
+                    //LoadDining();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -345,6 +388,54 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 this.IsBusy = false;
             }
         }
+
+        //private async void LoadDating() {
+
+        //    GetMD_AgentDataAnalysis_V2Rt __request = new GetMD_AgentDataAnalysis_V2Rt() {
+        //        pUsrRid = Convert.ToInt64(UsrID),
+        //        pYearMonth = YearMth,
+        //        pLineGrp = LoginInfo.wLineGrp,
+        //        pRole = Role
+        //    };
+
+
+        //    try {
+
+        //        GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(__request);
+        //        DatingDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult>();
+        //        if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+        //            DatingDataLst = _u.wLst.ToList();
+
+        //        }
+        //    } catch (System.Exception _ex) {
+        //        ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+        //    }
+        //}
+
+        //private async void LoadDining() {
+        //    GetMD_AgentDataAnalysis_V2Rt __request = new GetMD_AgentDataAnalysis_V2Rt() {
+        //        pUsrRid = Convert.ToInt64(UsrID),
+        //        pYearMonth = YearMth,
+        //        pLineGrp = LoginInfo.wLineGrp,
+        //        pRole = Role
+        //    };
+
+
+        //    try {
+
+        //        GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(__request);
+        //        DinnerDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>();
+        //        if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+        //            DinnerDataLst = _u.wLst.ToList();
+
+
+        //        }
+        //    } catch (System.Exception _ex) {
+        //        ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+        //    }
+        //}
+
+
 
         private BitmapImage LoadImage(System.Data.Linq.Binary imageBin) {
             BitmapImage wPhoto;
@@ -429,6 +520,21 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
         }
 
+        public void SetViewSize(bool pIsShowChart) {
+
+            if (pIsShowChart) {
+                GridHeight = 340;
+                UcPagerVM.PageSize = 10;
+
+            } else {
+
+                GridHeight = 545;
+                UcPagerVM.PageSize = 17;
+            }
+
+            UcPagerVM.PageNum = 1;
+        }
+
         private void DataSetFilter(ObservableCollection<GetMDAgentList_MDD_V2Result> pDataSet_AgentLst_FULL, bool pIsReload = false) {
             if (pDataSet_AgentLst_FULL != null) {
 
@@ -483,6 +589,62 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         //    }
         //    IsBusy = false;
         //}
+        private void OnShowReasonCommand(object pData) {
+            if (string.IsNullOrEmpty(((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReasonStr_Org))
+                ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReasonStr_Org = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReasonStr;
+
+            string _wAgentCodeIn = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wAgentCodeIn;
+            string _AgentReason = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReasonStr_Org;
+            int _MaxNo = 0;
+            string _wReasonStr = "";
+
+            if (!string.IsNullOrEmpty(_AgentReason)) {
+                string[] _AgentReasonList = _AgentReason.Split('\n');
+                _MaxNo = _AgentReasonList.Count();
+                //foreach (var item in _AgentReasonList) {
+                //    if (!string.IsNullOrEmpty(item) || !_AgentReason.Contains(item))
+                //        _wReasonStr = _wReasonStr == "" ? item.Replace(";", "") : _wReasonStr + Environment.NewLine + item.Replace(";", "");
+                //}
+                _wReasonStr = _AgentReason;
+            }
+
+            if (((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReason == "L") {
+                if (this.DatingDataLst != null && this.DatingDataLst.Count > 0) {
+                    if (this.DatingDataLst.Where(x => x.wGroupAgentList.Contains(_wAgentCodeIn)).Any()) {
+                        var _DatingReasonLst = this.DatingDataLst.Where(x => x.wGroupAgentList.Contains(_wAgentCodeIn)).Select(x => x.wFirstGroupName).Distinct().ToList();
+                        //var _DatingReasonLst = this.DatingDataLst.Select(x => x.wFirstGroupName).Distinct().ToList();
+                        foreach (var item in _DatingReasonLst) {
+                            if (!_wReasonStr.Contains(item)) {
+                                if (!string.IsNullOrEmpty(item) || !_AgentReason.Contains(item)) {
+                                    _MaxNo++;
+                                    _wReasonStr = _wReasonStr == "" ? _MaxNo.ToString() + item.Replace(";", "") : _wReasonStr + Environment.NewLine + _MaxNo.ToString() + ". " + item.Replace(";", "");
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (this.DinnerDataLst != null && this.DinnerDataLst.Count > 0) {
+                    if (this.DinnerDataLst.Where(x => x.wGroupAgentList.Contains(_wAgentCodeIn)).Any()) {
+                        var _DinnerReasonLst = this.DinnerDataLst.Where(x => x.wGroupAgentList.Contains(_wAgentCodeIn)).Select(x => x.wFirstGroupName).Distinct().ToList();
+                        // var _DinnerReasonLst = this.DinnerDataLst.Select(x => x.wFirstGroupName).Distinct().ToList();
+                        foreach (var item in _DinnerReasonLst) {
+                            if (!_wReasonStr.Contains(item)) {
+                                if (!string.IsNullOrEmpty(item) || !_AgentReason.Contains(item)) {
+                                    _MaxNo++;
+                                    _wReasonStr = _wReasonStr == "" ? _MaxNo.ToString() + item.Replace(";", "") : _wReasonStr + Environment.NewLine + _MaxNo.ToString() + ". " + item.Replace(";", "");
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+
+            ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wReasonStr = _wReasonStr;
+
+
+        }
 
         private async void OnShowPhotoCommand(object pData) {
 

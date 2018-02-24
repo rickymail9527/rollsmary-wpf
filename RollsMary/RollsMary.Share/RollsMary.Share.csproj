@@ -114,6 +114,7 @@
     <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -599,6 +600,7 @@
     <Compile Include="Helper\Converters\StatusStrConverter.cs" />
     <Compile Include="Helper\Converters\StatusSymbolConverter.cs" />
     <Compile Include="Helper\Converters\SumValue10KNoLangConverter.cs" />
+    <Compile Include="Helper\Converters\RoleTargetTypeToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\TeamTargetTypeToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ValueDataSummaryPeriodConverter.cs" />
     <Compile Include="Helper\Converters\ValueToDivisorConverter.cs" />

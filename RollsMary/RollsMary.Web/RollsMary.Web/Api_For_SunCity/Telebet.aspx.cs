@@ -1916,7 +1916,7 @@ namespace RollsMary.Web.Api_For_SunCity {
             List<GetUsrSMSTel_ByUser_WebApiResult> _newSMSTelByUserLst = new List<GetUsrSMSTel_ByUser_WebApiResult>();
             GetCustomer_ByRowID_WebApiResult _cust = new GetCustomer_ByRowID_WebApiResult();
             __resultCode = "0001";
-            string[] _platformLst = { "SCM", "SCDN" };
+            string[] _platformLst = { "SCM", "SCDN", "SCPP" };
             if (string.IsNullOrEmpty(__platform))
                 __platform = "SCM";
 

@@ -76,7 +76,9 @@ namespace RollsMary.Marketing.Service {
         Task<GetMDTeamContactRp> GetMDTeamContact(GetMDTeamContactRt pRt);
         Task<GetMDTeamContactByTeamRp> GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt);
 
-
+        Task<GetRoleTargetLst_ByHeaderRp> GetRoleTargetLst_ByHeaderAsync(GetRoleTargetRt pRt);
+        Task<GetRoleTargetDtlRp> GetRoleTargetDtlAsync(GetRoleTargetRt pRt);
+        Task<SetRoleTargetSetRp> SetRoleTargetSetAsync(SetRoleTargetSetRt pRt);
 
 
 

@@ -799,6 +799,9 @@
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
 
+        public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
+        public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
+
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
         public const string LOOKUPDTL_RELATE = "LOOKUPDTL_RELATE";
@@ -1059,5 +1062,9 @@
         //事件管理功能
         public const string CRMEVENTDTL = "CRMEVENTDTL";
         public const string CRMEVENTLST = "CRMEVENTLST";
+		
+		//MD Role Target Setting
+        public const string ROLETARGETLST = "ROLETARGETLST";
+        public const string ROLETARGETDTL = "ROLETARGETDTL";
     }
 }
