@@ -340,6 +340,7 @@ namespace RollsMary.Data.Infos.SMS {
                         string _ELTWebSite = "www.jyvip666.com";
                         string _SCMWebSite = "www.scm888.com";
                         string _SCDNWebSite = "www.scdn888.com";
+                        string _SCPPWebSite = "www.scpp888.com";
 
                         string _IS_SMS_IOU_V2 = _dc.GetSysTable_ByItemCode_SMS("IS_SMS_IOU_V2").Select(s => s.wValue).FirstOrDefault() ?? "N";
                         string _upLvCustWrittenLang = "";
@@ -389,6 +390,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
                                 _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scm888.com";
                                 _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
+                                _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
                                 break;
                         }
 
@@ -725,6 +727,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -789,6 +796,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -837,6 +849,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wWebsite = _SCDNWebSite;
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
+                                        break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
                                         break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
@@ -911,6 +928,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -956,6 +978,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -996,6 +1023,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wWebsite = _SCDNWebSite;
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
+                                        break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
                                         break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
@@ -1072,6 +1104,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -1140,6 +1177,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wWebsite = _SCDNWebSite;
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
+                                        break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
                                         break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
