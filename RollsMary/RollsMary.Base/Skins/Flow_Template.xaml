@@ -1,0 +1,34 @@
+﻿
+    <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+                    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--For Popup dynamic generation datatemplete with Command-->
+
+    <DataTemplate x:Key="Flow_Template_RefNo">
+        <Border Padding="3" >
+            <TextBlock Text="{Binding wRefNo}" Style="{StaticResource TextStyle_Path}">
+                <TextBlock.InputBindings>
+                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.Flow_PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" CommandParameter="{Binding}" />
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Flow_Template_CapitalDepositAmt">
+        <Border Padding="3" >
+            <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                <TextBlock.InputBindings>
+                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.Flow_PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}" CommandParameter="{Binding}" />
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>
