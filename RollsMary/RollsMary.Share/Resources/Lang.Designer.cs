@@ -40929,6 +40929,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 禮遇戶口.
+        /// </summary>
+        public static string txtRewardsAgent01 {
+            get {
+                return ResourceManager.GetString("txtRewardsAgent01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 海外公司上/下數報表.
         /// </summary>
         public static string txtRForeignCompWLReport {

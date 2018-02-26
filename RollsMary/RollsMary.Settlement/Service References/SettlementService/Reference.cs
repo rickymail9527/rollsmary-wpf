@@ -14344,6 +14344,18 @@ namespace RollsMary.Settlement.SettlementService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRewardsAgentCode01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRewardsCodeIn01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsCommRate01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsDrinkRate01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRollTypeCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15500,6 +15512,58 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRewardsAgentCode01 {
+            get {
+                return this.wRewardsAgentCode01Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRewardsAgentCode01Field, value) != true)) {
+                    this.wRewardsAgentCode01Field = value;
+                    this.RaisePropertyChanged("wRewardsAgentCode01");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRewardsCodeIn01 {
+            get {
+                return this.wRewardsCodeIn01Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRewardsCodeIn01Field, value) != true)) {
+                    this.wRewardsCodeIn01Field = value;
+                    this.RaisePropertyChanged("wRewardsCodeIn01");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewardsCommRate01 {
+            get {
+                return this.wRewardsCommRate01Field;
+            }
+            set {
+                if ((this.wRewardsCommRate01Field.Equals(value) != true)) {
+                    this.wRewardsCommRate01Field = value;
+                    this.RaisePropertyChanged("wRewardsCommRate01");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewardsDrinkRate01 {
+            get {
+                return this.wRewardsDrinkRate01Field;
+            }
+            set {
+                if ((this.wRewardsDrinkRate01Field.Equals(value) != true)) {
+                    this.wRewardsDrinkRate01Field = value;
+                    this.RaisePropertyChanged("wRewardsDrinkRate01");
                 }
             }
         }
