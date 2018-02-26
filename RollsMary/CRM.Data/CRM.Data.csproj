@@ -171,6 +171,7 @@
     <Compile Include="Extend\Booking\GetRoomBookingLstResult.cs" />
     <Compile Include="Extend\Booking\GetTicketCollectionResult.cs" />
     <Compile Include="Extend\Booking\GetVisaCollectionResult.cs" />
+    <Compile Include="Extend\Booking\SetHotelRequestResult.cs" />
     <Compile Include="Extend\Booking\SetBookingResult.cs" />
     <Compile Include="Extend\Booking\SetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Booking\SetPassengerDetailsResult.cs" />

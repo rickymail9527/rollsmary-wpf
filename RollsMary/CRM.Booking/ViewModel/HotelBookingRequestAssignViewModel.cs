@@ -1513,7 +1513,10 @@ namespace CRM.Booking.ViewModel {
                 wOtherReason = status == "CL" ? this.wOtherReason : null,
                 wCancelDt = status == "CL" ? this.wCancelDate : null,
                 wCancelBy = status == "CL" ? base.UpdateUserRid : null,
-                wStatus = status
+                wStatus = status,
+                wStartDt = StartDate.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
+                wEndDt = EndDate.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
+                wCancelDate = status == "CL" ? this.wCancelDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) : null,
             };
         }
 

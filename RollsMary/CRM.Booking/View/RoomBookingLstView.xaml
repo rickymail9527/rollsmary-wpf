@@ -23,11 +23,11 @@
                 DockPanel.Dock="Top"
                 Style="{StaticResource TextStyle_ModuleHeader}"
                 Text="{x:Static lang:Lang.txtRoomBookingLst}" />
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
-                DockPanel.Dock="Bottom"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
             <b:ListViewEx
                 x:Name="lvHotelBookingRequestInfo"
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
@@ -93,8 +93,8 @@
                                 <DataTemplate>
                                     <TextBlock
                                         Width="200"
-                                        TextWrapping="Wrap"
-                                        Text="{Binding wHints}" />
+                                        Text="{Binding wHints}"
+                                        TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -182,7 +182,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  建立日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                         <!--  經手人  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wUpdByCName"

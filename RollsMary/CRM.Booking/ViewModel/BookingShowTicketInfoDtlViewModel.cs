@@ -2177,6 +2177,8 @@ namespace CRM.Booking.ViewModel {
             _rt.pResult.pBookingResult.wExpDateTime = _rt.pResult.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
             _rt.pResult.pBookingShowTicketResult.wGetTicketDateTime = _rt.pResult.pBookingShowTicketResult.wGetTicketTime.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
             _rt.pResult.pBookingShowTicketResult.wShowDateTime = _rt.pResult.pBookingShowTicketResult.wShowDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+            if (_rt.pResult.pTicketCollectionResult != null)
+                _rt.pResult.pTicketCollectionResult.wCollDateTime = _rt.pResult.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
 
             ActionBookingShowTicketRp _rp = new ActionBookingShowTicketRp();
             try {
