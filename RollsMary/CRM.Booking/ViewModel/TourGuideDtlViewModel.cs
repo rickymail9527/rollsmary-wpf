@@ -1072,7 +1072,7 @@ namespace CRM.Booking.ViewModel {
 
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wDebitDate = DateTime.Now.Date;
                 UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
                 KeepOldValues();
@@ -1447,7 +1447,7 @@ namespace CRM.Booking.ViewModel {
                 additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
                 additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
                 additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
-                additionalExpenseServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
+                additionalExpenseServiceCounter.wDebitDate = DateTime.Now.Date;
                 additionalExpenseServiceCounter.wEventCodeRid = AdditionalExpBookingResultData.wEventCodeRid;
                 additionalExpenseServiceCounter.wTravePkgRid = AdditionalExpBookingResultData.wTravePkgRid;
                 additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
@@ -3165,8 +3165,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,

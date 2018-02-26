@@ -722,7 +722,7 @@ namespace CRM.Booking.ViewModel {
 
                 if (Status == "CL" || Status == "RF" || Status == "UQ") {
                     if (!RoomBookingDetailsResultData.wCancelDt.HasValue)
-                        RoomBookingDetailsResultData.wCancelDt = RollsMary.Share.Utils.Now;
+                        RoomBookingDetailsResultData.wCancelDt = DateTime.Now.Date;
                     if (Status == "RF") {
                         RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                         UcDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
@@ -1955,7 +1955,7 @@ namespace CRM.Booking.ViewModel {
                 additionalExpenseServiceCounter.wDepartmentRequested = addExpBookingResult.wReqDepartment;
                 additionalExpenseServiceCounter.wReqStrCounter = addExpBookingResult.wReqCounterRid.ToString();
                 additionalExpenseServiceCounter.wStaffRequested = addExpBookingResult.wReqUserRid.ToString();
-                additionalExpenseServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
+                additionalExpenseServiceCounter.wDebitDate = DateTime.Now.Date;
                 additionalExpenseServiceCounter.wRefNo = addExpBookingResult.wRefNo;
                 additionalExpenseServiceCounter.wEventCodeRid = addExpBookingResult.wEventCodeRid;
                 additionalExpenseServiceCounter.wDeptFollwedCd = addExpBookingResult.wDeptFollwedCd;
@@ -2200,13 +2200,13 @@ namespace CRM.Booking.ViewModel {
                 });
 
                 //datime 转string 转到WCF 解决时区
-                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME) ?? null;
-                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
-                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
-                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
-                _rt.pSetRoomBookingDetailsResult.wStartDt = _rt.pSetRoomBookingDetailsResult.wStartDate.ToString(ConstantString.STR_DATE) ?? null;
-                _rt.pSetRoomBookingDetailsResult.wEndDt = _rt.pSetRoomBookingDetailsResult.wEndtDate.ToString(ConstantString.STR_DATE) ?? null;
-                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME) ?? null;
+                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME);
+                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE);
+                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE);
+                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE);
+                _rt.pSetRoomBookingDetailsResult.wStartDt = _rt.pSetRoomBookingDetailsResult.wStartDate.ToString(ConstantString.STR_DATE);
+                _rt.pSetRoomBookingDetailsResult.wEndDt = _rt.pSetRoomBookingDetailsResult.wEndtDate.ToString(ConstantString.STR_DATE);
+                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME);
 
                 var _rp = await Task.Factory.StartNew(() => __repository.ActionRoomBookingDetails(_rt, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
@@ -3501,7 +3501,7 @@ namespace CRM.Booking.ViewModel {
         private SetBookingResult GetBookingResultRecord() {
             var _setBookingResult = new SetBookingResult();
 
-            _setBookingResult.wDebitDt = UcDebitDateVM.wDebitDate == null ? RollsMary.Share.Utils.Now : (DateTime)UcDebitDateVM.wDebitDate;
+            _setBookingResult.wDebitDt = UcDebitDateVM.wDebitDate == null ? DateTime.Now.Date : (DateTime)UcDebitDateVM.wDebitDate;
             _setBookingResult.wExpDt = (DateTime)UcDebitDateVM.wExpenseDateTime;
 
             _setBookingResult.RowID = RoomBookingDetailsResultData.wBookingRid;
@@ -3983,7 +3983,7 @@ namespace CRM.Booking.ViewModel {
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wAgentCName1 = UcStrCounterAndAccountVM.UcAgentVM.wAgentCName;
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wAgentCName2 = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName;
 
-            AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
+            AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wDebitDate = DateTime.Now.Date;
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wExpDt = UcExpenseDateTime.wDateTime;
 
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wDeptFollwedCd = UcStrCounterAndAccountVM.wDeptFollwedCd;
@@ -4009,8 +4009,8 @@ namespace CRM.Booking.ViewModel {
                 wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                 wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                 wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
-                wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
+                wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                 wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                 wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
                 wStaffFollwedRid = pAdditionalExpensesServiceCounter.wStaffFollwedRid,

@@ -579,7 +579,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wDebitDate = DateTime.Now.Date;
                 UCDebitDateVM.wExpenseDateTime = DateTime.Now;
 
                 if (string.IsNullOrEmpty(Status))
@@ -1261,7 +1261,7 @@ namespace CRM.Booking.ViewModel {
         private SetBookingResult GetBookingResultRecord() {
             var _setBookingResult = new SetBookingResult();
 
-            _setBookingResult.wDebitDt = UCDebitDateVM.wDebitDate == null ? RollsMary.Share.Utils.Now : (DateTime)UCDebitDateVM.wDebitDate;
+            _setBookingResult.wDebitDt = UCDebitDateVM.wDebitDate == null ? DateTime.Now : (DateTime)UCDebitDateVM.wDebitDate;
             _setBookingResult.wExpDt = (DateTime)UCDebitDateVM.wExpenseDateTime;
 
             _setBookingResult.RowID = BookingHotelResult.wBookingRid;
@@ -1677,8 +1677,8 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wAsstBooker = UcStrCounterAndAccountVM.ComboText;
             BookingResultData.wAssBookerTel = UcStrCounterAndAccountVM.wAssistantBookerPhn;
 
-            BookingResultData.wDebitDt = UCDebitDateVM.wDebitDate == null ? RollsMary.Share.Utils.Now : (DateTime)UCDebitDateVM.wDebitDate;
-            BookingResultData.wExpDt = UCDebitDateVM.wExpenseDateTime == null ? RollsMary.Share.Utils.Now : (DateTime)UCDebitDateVM.wExpenseDateTime;
+            BookingResultData.wDebitDt = UCDebitDateVM.wDebitDate == null ? DateTime.Now : (DateTime)UCDebitDateVM.wDebitDate;
+            BookingResultData.wExpDt = UCDebitDateVM.wExpenseDateTime == null ? DateTime.Now : (DateTime)UCDebitDateVM.wExpenseDateTime;
         }
         #endregion PRIVATE FUNCTIONS
     }
