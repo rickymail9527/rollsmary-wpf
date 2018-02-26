@@ -223,7 +223,7 @@
     <Compile Include="ViewModel\TravelAgencyInvoiceDtlViewModel.cs" />
     <Compile Include="ViewModel\RoomBookingDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelBookingRequestAssignViewModel.cs" />
-    <Compile Include="ViewModel\HotelBookinglRequestDtlViewModel.cs" />
+    <Compile Include="ViewModel\HotelBookingRequestDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelBookingRequestLstViewModel.cs" />
     <Compile Include="ViewModel\BookingAirTicketDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelAllotmentDailyRecordDtlViewModel.cs" />

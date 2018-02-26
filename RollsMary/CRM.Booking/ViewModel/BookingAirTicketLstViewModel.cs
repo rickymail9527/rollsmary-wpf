@@ -253,6 +253,7 @@ namespace CRM.Booking.ViewModel {
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
+
             Run_Base_Command(CommandLst.SearchCommand);
         }
 

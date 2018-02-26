@@ -1649,24 +1649,6 @@ namespace CRM.Master.Service {
             return response;
         }
 
-        public GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt) {
-            var response = new GetBookingHotelByBookingRidRp();
-            using (var client = CreateClient()) {
-                response = client.GetBookingHotelByBookingRid(pRt);
-            }
-
-            return response;
-        }
-
-        public async Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt) {
-            var response = new GetBookingHotelByBookingRidRp();
-            using (var client = CreateClient()) {
-                response = await client.GetBookingHotelByBookingRidAsync(pRt);
-            }
-
-            return response;
-        }
-
         public GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt) {
             var response = new GetBookingLeadingRp();
             using (var client = CreateClient()) {

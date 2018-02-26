@@ -358,7 +358,6 @@
     <Compile Include="ResponseModels\Master\ActionRoomAllotRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingHeliRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingHotelByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingLeadingRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingPickUpRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingPrivatePlaneRp.cs" />

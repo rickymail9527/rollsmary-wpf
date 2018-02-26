@@ -467,7 +467,7 @@ namespace CRM.Booking.Service {
 
         Task<GetBookingHotelRp> GetBookingHotelAsync(GetBookingHotelRt getBookingHotelRt);
 
-        Task<GetBookingHotelLstRp> GetBookingHotelLstAsync(GetBookingHotelLstRt getBookingHotelRt);
+        GetBookingHotelLstRp GetBookingHotelLst(GetBookingHotelLstRt getBookingHotelRt);
 
         GetBookingHotelRp GetBookingHotel(GetBookingHotelRt getBookingHotel);
 
@@ -481,7 +481,7 @@ namespace CRM.Booking.Service {
 
         GetHotelBookingsByRequestRidRp GetHotelBookingsByRequestRid(GetHotelBookingsByRequestRidRt pGetHotelBookingsByRequestRid);
 
-        Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt);
+        GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt);
 
         #endregion Hote Booking
 

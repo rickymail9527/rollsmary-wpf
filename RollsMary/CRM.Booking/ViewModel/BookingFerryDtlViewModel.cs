@@ -1588,6 +1588,7 @@ namespace CRM.Booking.ViewModel {
                         this.LoadPersonDetailsCallback(_passengerRp);
                     }
                 } catch (Exception e) {
+                    hasError = true;
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingFerry, ParamIn.bActionType.ToString(), e.Message));
                 }
             } else {

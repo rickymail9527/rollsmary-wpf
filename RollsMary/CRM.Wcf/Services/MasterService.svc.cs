@@ -1784,23 +1784,6 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt) {
-            var response = new GetBookingHotelByBookingRidRp();
-            string msg = string.Empty;
-
-            try {
-                var info = new MasterInfo();
-                response.wLst = info.GetBookingHotelByBookingRid(pRt, ref msg);
-                response.wRecordCount = response.wLst.Count;
-                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
-            } catch (Exception e) {
-                response.msg = (e.Message ?? "") + (msg ?? "");
-                response.wLst = null;
-            }
-
-            return response;
-        }
-
         public GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt) {
             var response = new GetBookingLeadingRp();
             string msg = string.Empty;

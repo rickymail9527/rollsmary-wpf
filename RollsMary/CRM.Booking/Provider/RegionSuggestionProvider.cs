@@ -14,11 +14,17 @@ namespace CRM.Booking.Provider {
 
         public RegionSuggestionProvider() {
             var _regionLst = new ObservableCollection<Option>();
+
             if (SysInfo.mCRMDBLookup?.Count > 0) {
-                foreach (var item in SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION"))
-                    _regionLst.Add(new Option { Title = item.wCode.Trim() + " - " + item.wTitle.Trim(), Key = item.wCode });
+                var list = SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION");
+                _regionLst.AddRange(list.Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wTitle.Trim(), Key = item.wCode }));
             }
+
             RegionList = _regionLst;
+        }
+
+        public RegionSuggestionProvider(IEnumerable<Option> regionLst) {
+            this.RegionList = regionLst;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

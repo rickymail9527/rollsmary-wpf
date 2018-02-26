@@ -1068,8 +1068,8 @@ namespace CRM.Booking.ViewModel {
 
         private async void OpenHotelBookingPage(object pRecord) {
             GetHotelBookingsByRequestRidResult _result = pRecord as GetHotelBookingsByRequestRidResult;
-            (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID = _result.BookingHotelRid;
-            ModelBase _param = new ModelBase() { bRowID = _result.BookingHotelRid, bData = ParamIn.bData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
+            (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID = _result.wBookingRid;
+            ModelBase _param = new ModelBase() { bRowID = _result.wBookingRid, bData = ParamIn.bData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
             var hotelBookingData = _param.bData as GetRoomBookingDetailsResult;
             string _bookingNo = string.Empty;

@@ -1,6 +1,4 @@
-﻿using CRM.Booking.Service;
-using CRM.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,10 +10,12 @@ namespace CRM.Booking.Provider {
 
     internal class HotelSupplierSuggestionProvider : ISuggestionProvider {
 
-        public HotelSupplierSuggestionProvider() {
-            var repository = new BookingRepository();
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            SupplierLst = Common.GetHotelTravelAgency();
+        public HotelSupplierSuggestionProvider(ObservableCollection<Option> _travelAgencyList) {
+            //var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            //if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
+            //    _travelAgencyList.AddRange(_rp.wLst.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            SupplierLst = _travelAgencyList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

@@ -3551,7 +3551,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHotelByBookingRid(pRt.pBookingRid, pRt.pLangCd).ToList();
+                    list = dc.GetBookingHotelByBookingRid(pRt.pBookingRid, pRt.pBookingHotelRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -3956,7 +3956,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingHotel(pRt.pHotelRequestRid, pRt.pHotelBookingRid, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetBookingHotel(pRt.pBookingHotelRid, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

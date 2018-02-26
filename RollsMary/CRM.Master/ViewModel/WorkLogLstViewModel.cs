@@ -579,24 +579,8 @@ namespace CRM.Master.ViewModel {
                     }
                     break;
                 //酒店預訂  RefNo like 'H%'
-                case "hotel": {
-                        var request = new GetBookingHotelByBookingRidRt() {
-                            pLangCd = LoginInfo.wUsrSysLang,
-                            pBookingRid = rowId,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingHotelByBookingRidAsync(request);
-
-                        var booking = response.wLst?.FirstOrDefault();
-                        var hotelRequest = booking == null ? null : new {
-                            RowID = booking.RowID,
-                            wBookingRowID = booking.wBookingRid,
-                            wNumberOfRoom = booking.wQuantity,
-                            wStatus = booking.wBookingStatus
-                        };
-                        if (booking != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.HotelBookingDtlView", hotelRequest, booking.RowID, "WorkLogLst");
-                    }
+                case "hotel":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.HotelBookingDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //警察開路預訂  RefNo like 'E%'
                 case "leading_service": {

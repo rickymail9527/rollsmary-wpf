@@ -2015,16 +2015,10 @@ namespace CRM.Booking.Service {
         /// </summary>
         /// <param name="getBookingHotelRt"></param>
         /// <returns></returns>
-        public async Task<GetBookingHotelLstRp> GetBookingHotelLstAsync(GetBookingHotelLstRt getBookingHotelRt) {
-            GetBookingHotelLstRp _rtn = new GetBookingHotelLstRp();
+        public GetBookingHotelLstRp GetBookingHotelLst(GetBookingHotelLstRt getBookingHotelRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingHotelLstAsync(getBookingHotelRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetBookingHotelLst(getBookingHotelRt);
             }
-            return _rtn;
         }
 
         /// <summary>
@@ -2203,16 +2197,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt) {
-            var response = new GetBookingHotelByBookingRidRp();
+        public GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt) {
             using (var client = CreateClient()) {
-                try {
-                    response = await client.GetBookingHotelByBookingRidAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return client.GetBookingHotelByBookingRid(pRt);
             }
-            return response;
         }
 
         public void CheckRoomKeyPasscode(ref string pKeyPasscode) {

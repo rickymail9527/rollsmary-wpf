@@ -528,7 +528,6 @@
     <Compile Include="RequestModels\Master\ActionShowTicketDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingHeliRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingHotelByBookingRidRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingLeadingRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingPickUpRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingPrivatePlaneRt.cs" />

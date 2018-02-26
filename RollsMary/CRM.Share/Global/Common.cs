@@ -169,6 +169,8 @@ namespace CRM.Share.Global {
             if (__travelAgencyList?.Any() != true) {
                 var _rt = new GetTravelAgencyList_ShareRt() {
                     pStatus = 'A',
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };

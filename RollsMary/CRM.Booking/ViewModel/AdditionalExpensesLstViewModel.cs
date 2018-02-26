@@ -209,6 +209,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
+
             this.OnLoaded();
         }
 
@@ -220,6 +221,7 @@ namespace CRM.Booking.ViewModel {
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
+
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
