@@ -16,6 +16,7 @@ using System.Data.Linq;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 
@@ -3879,7 +3880,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<GetRptMDWinLossInfoV2Result> _infoLst = _webApiInfo.SUN_GetRptMDWinLossInfoV2(_rt, ref __errMsg);
+
+                    var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => _webApiInfo.SUN_GetRptMDWinLossInfoV2(_rt, ref __errMsg));
+                    var Task2 = new Task<List<GetAgentRelationResult>>(() => _webApiInfo.GetAgentRelation(new GetAgentRelationRt { pAgentCodeIn = _rt.agent_codein, pOtherAgent = 'N' }, ref __errMsg));
+                    var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => _webApiInfo.SUN_GetAgentCreditV2(_rt, ref __errMsg));
+                    var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => _webApiInfo.SUN_GetAgentMDWinLossMthDtl(_rt, ref __errMsg));
+                    var Task5 = new Task<List<GetAgentContactDtlResult>>(() => _webApiInfo.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw"));
+                    Task1.Start();
+                    Task2.Start();
+                    Task3.Start();
+                    Task4.Start();
+                    Task5.Start();
+
+                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5);
+
+                    List<GetRptMDWinLossInfoV2Result> _infoLst = Task1.Result;
+                    List<GetAgentRelationResult> _relationLst = Task2.Result;
+                    List<GetAgentCredit_AgentCodeIn_V2Result> _creditLst = Task3.Result;
+                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = Task4.Result;
+                    List<GetAgentContactDtlResult> _agentContactDtlLst = Task5.Result;
+
+
                     if (_infoLst != null) {
                         foreach (GetRptMDWinLossInfoV2Result _m in _infoLst) {
                             byte[] wBossPhoto = null;
@@ -3946,7 +3967,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     //_DataSet_RelatedAccount
 
-                    List<GetAgentRelationResult> _relationLst = _webApiInfo.GetAgentRelation(new GetAgentRelationRt { pAgentCodeIn = _rt.agent_codein, pOtherAgent = 'N' }, ref __errMsg);
+
                     if (_relationLst != null) {
                         foreach (GetAgentRelationResult _m in _relationLst) {
                             _DataSet_RelationAccount.Add(new DataSet_RelationAccount {
@@ -3961,7 +3982,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
 
-                    List<GetAgentCredit_AgentCodeIn_V2Result> _creditLst = _webApiInfo.SUN_GetAgentCreditV2(_rt, ref __errMsg);
+
                     if (_creditLst != null) {
                         foreach (GetAgentCredit_AgentCodeIn_V2Result _m in _creditLst) {
                             _DataSet_CreditV2.Add(new DataSet_CreditV2() {
@@ -3978,7 +3999,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             });
                         }
                     }
-                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = _webApiInfo.SUN_GetAgentMDWinLossMthDtl(_rt, ref __errMsg);
+
                     if (_winlossdtlLst != null) {
                         foreach (SUN_GetAgentMDWinLossMthDtlResult _m in _winlossdtlLst) {
                             _DataSet_WinLossDtl.Add(new DataSet_WinLossDtl() {
@@ -4049,7 +4070,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     }
 
-                    List<GetAgentContactDtlResult> _agentContactDtlLst = _webApiInfo.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw");
+
                     if (_agentContactDtlLst != null) {
                         int _rowNum = 1;
 
