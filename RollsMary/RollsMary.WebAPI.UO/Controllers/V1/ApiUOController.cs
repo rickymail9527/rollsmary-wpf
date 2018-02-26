@@ -258,7 +258,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
         }
 
         // 1.6   Get Agent Expense Detail (戶口消費明細)
-        [HttpPost, HttpGet]
+        [HttpPost]
         public AgentExpenseDetailLst GetAgentExpenseDetail(string pData) {
             AgentExpenseDetailLst _rtn = new AgentExpenseDetailLst();
             List<AgentExpenseDetail> _list = new List<AgentExpenseDetail>();
