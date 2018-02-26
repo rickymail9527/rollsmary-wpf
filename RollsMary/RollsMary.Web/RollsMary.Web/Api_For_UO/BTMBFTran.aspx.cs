@@ -155,7 +155,7 @@ namespace RollsMary.WebAPI.Api_For_UO {
                         }
                     }
 
-                    if ((_totalAmount - __amount) > 0) {
+                    if ((_totalAmount - __amount) >= 0) {
                         __errCode = 0;
                         __errMsg = "SUCCESS";
                     } else {
