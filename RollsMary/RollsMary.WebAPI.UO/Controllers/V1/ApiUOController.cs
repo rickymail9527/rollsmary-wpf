@@ -564,7 +564,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                                      share_point = CalculatePointsByType("POINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
                                      share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
                                      share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_netpoint = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     nonshare_netpoint = CalculatePointsByType("NETPOINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
                                      nonshare_point = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
                                      nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
                                      nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList())
