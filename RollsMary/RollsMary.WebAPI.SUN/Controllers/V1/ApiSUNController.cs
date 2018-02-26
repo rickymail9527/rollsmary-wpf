@@ -732,7 +732,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
-        [HttpPost, HttpGet]
+        [HttpPost]
         public AgentSummaryInHKDLst GetAgentSummaryInHKD(string pData) {
             AgentSummaryInHKDLst _rtn = new AgentSummaryInHKDLst();
             List<AgentSummaryInHKD> _list = new List<AgentSummaryInHKD>();
