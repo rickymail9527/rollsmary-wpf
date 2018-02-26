@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -142,6 +143,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _AgentPointAndCommByYearMthResult; }
             set {
                 Set(() => AgentPointAndCommByYearMthResult, ref _AgentPointAndCommByYearMthResult, value);
+            }
+        }
+
+        private List<PointCurrencyConversionModel> __PointCurrencyConversionModelLst;
+        public List<PointCurrencyConversionModel> PointCurrencyConversionModelLst {
+            get { return __PointCurrencyConversionModelLst; }
+            set {
+                Set(() => PointCurrencyConversionModelLst, ref __PointCurrencyConversionModelLst, value);
             }
         }
 
@@ -641,7 +650,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private decimal __ExpAmount;
         public decimal ExpAmount {
             get { return __ExpAmount; }
-            set { Set(() => ExpAmount, ref __ExpAmount, value); }
+            set {
+                Set(() => ExpAmount, ref __ExpAmount, value);
+                SetCurrencyConversionToolTipData();
+            }
         }
 
         private Visibility _VisTick = Visibility.Collapsed;
@@ -655,6 +667,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _VisCross; }
             set { Set(() => VisCross, ref _VisCross, value); }
         }
+
+        private bool __IsNonCardExpense = false;
+        public bool IsNonCardExpense {
+            get {
+                return __IsNonCardExpense;
+            }
+            set {
+                Set(() => IsNonCardExpense, ref __IsNonCardExpense, value);
+                if (value)
+                    ExpAmount *= 1.25m;
+                else
+                    ExpAmount /= 1.25m;
+            }
+        }
+
 
         private bool __IsCommBusy;
         public bool IsCommBusy { get { return __IsCommBusy; } set { Set(() => IsCommBusy, ref __IsCommBusy, value); } }
@@ -1125,6 +1152,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public void OnShowDtl() {
             VisFoodDrinkV2Dtl = VisFoodDrinkV2Dtl == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        void SetCurrencyConversionToolTipData() {
+            PointCurrencyConversionModelLst = new List<PointCurrencyConversionModel>();
+            decimal baseCurrAmt = CurrList.Where(x => x.wCurrCode == pCurrCode).Select(x => x.wFxRate ?? 1).FirstOrDefault() * ExpAmount;
+            foreach (var item in CurrList) {
+                if (pCurrCode == item.wCurrCode)
+                    continue;
+                PointCurrencyConversionModelLst.Add(new PointCurrencyConversionModel() {
+                    wCurrCode = item.wCName,
+                    wAmount = item.wFxRateDivide.Value * baseCurrAmt
+                });
+            }
         }
         #endregion functions
     }

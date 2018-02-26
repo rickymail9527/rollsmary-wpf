@@ -294,6 +294,7 @@
     <Compile Include="Model\Messages\ProfileReturnMessage.cs" />
     <Compile Include="Model\FlowModel.cs" />
     <Compile Include="Model\Messages\BottomSearchMessage.cs" />
+    <Compile Include="Model\PointCurrencyConversionModel.cs" />
     <Compile Include="Model\PopupAddressModel.cs" />
     <Compile Include="Model\PopupDevGridModel.cs" />
     <Compile Include="Model\ScheduleActivityLst.cs" />

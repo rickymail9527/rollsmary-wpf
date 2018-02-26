@@ -5612,6 +5612,7 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
                         <!-- 平均匯率(澳洲, 韓國) Row 0 -->
@@ -5708,6 +5709,28 @@
                                 <TextBlock Text="{ Binding TWD_To_KRW_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
+
+                        <!-- Row 5 -->
+                        <Border BorderThickness="1,0,0,1" BorderBrush="#c8c8d1" Grid.Column="0" Grid.Row="5">
+                            <Border>
+                                <TextBlock Text="美兌人  / "  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,1,1" BorderBrush="#c8c8d1" Grid.Column="1" Grid.Row="5">
+                            <Border>
+                                <TextBlock Text="{ Binding USD_To_CNY_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="2" Grid.Row="5">
+                            <Border>
+                                <TextBlock Text="美兌港  / "  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,1,1" BorderBrush="#c8c8d1" Grid.Column="3" Grid.Row="5">
+                            <Border>
+                                <TextBlock Text="{ Binding USD_To_HKD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
                     </Grid>
 
                     <Grid Margin="50,0,0,0">
@@ -5728,7 +5751,10 @@
                         <!-- 消費計算機 -->
                         <Border BorderThickness="1" BorderBrush="#c8c8d1" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="5">
                             <Border Style="{StaticResource Boder_Top_Left}">
-                                <TextBlock Text="{x:Static lang:Lang.txtExpCalculator}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Grid>
+                                    <CheckBox IsChecked="{Binding IsNonCardExpense}" Content="{x:Static lang:Lang.txtNonCardExpense}" VerticalContentAlignment="Center" ></CheckBox>
+                                    <TextBlock Text="{x:Static lang:Lang.txtExpCalculator}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
                             </Border>
                         </Border>
 
@@ -5770,6 +5796,39 @@
                                     <TextBox.Text>
                                         <Binding Path="ExpAmount" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue=""/>
                                     </TextBox.Text>
+                                    <TextBox.ToolTip>
+                                        <b:ListViewEx ItemsSource="{Binding PointCurrencyConversionModelLst}"  ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Margin="5,0,0,0">
+
+                                            <b:ListViewEx.View>
+                                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+                                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
+                                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtAmount}" DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock>
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock">
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding wIsMainInCharge}" Value="Y">
+                                                                                    <Setter Property="Text" Value="{x:Static lang:Lang.txtMainInCharge}" />
+                                                                                </DataTrigger>
+                                                                                <DataTrigger Binding="{Binding wIsMainInCharge}" Value="N">
+                                                                                    <Setter Property="Text" Value="" />
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                </TextBlock>
+
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>-->
+                                                </GridView>
+                                            </b:ListViewEx.View>
+                                        </b:ListViewEx>
+                                    </TextBox.ToolTip>
                                 </b:TextBoxEx>
                             </Border>
                         </Border>
