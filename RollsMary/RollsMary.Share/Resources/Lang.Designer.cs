@@ -33529,6 +33529,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 市場部未做接觸確認.
+        /// </summary>
+        public static string txtMsgPlacrContactErr {
+            get {
+                return ResourceManager.GetString("txtMsgPlacrContactErr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原跟進經手人必須要MD代理跟進人.
         /// </summary>
         public static string txtMsgUpdateUsrInMDUsrLst {

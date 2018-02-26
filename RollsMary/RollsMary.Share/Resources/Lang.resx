@@ -25702,5 +25702,7 @@
   <data name="txtExportSample" xml:space="preserve">
     <value>匯出樣板</value>
   </data>
-  
+  <data name="txtMsgPlacrContactErr" xml:space="preserve">
+    <value>市場部未做接觸確認</value>
+  </data>
 </root>
