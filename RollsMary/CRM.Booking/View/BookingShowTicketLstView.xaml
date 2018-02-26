@@ -9,37 +9,32 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeBOOKINGSHOWTICKETLST_Core}" />
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+            <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel  b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeBOOKINGSHOWTICKETLST_Core}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
                 x:Name="pvBookingHeliPassengerInfo"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <AdornerDecorator>
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom"/>
             <DockPanel>
                 <b:ListViewEx
                     x:Name="lvBookingShow"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    VerticalAlignment="Stretch"                  
                     b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                     b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                     b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
@@ -157,6 +152,6 @@
                     </b:ListViewEx.View>
                 </b:ListViewEx>
             </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>
