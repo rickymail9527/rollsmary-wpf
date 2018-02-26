@@ -258,7 +258,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
         }
 
         // 1.6   Get Agent Expense Detail (戶口消費明細)
-        [HttpPost]
+        [HttpPost, HttpGet]
         public AgentExpenseDetailLst GetAgentExpenseDetail(string pData) {
             AgentExpenseDetailLst _rtn = new AgentExpenseDetailLst();
             List<AgentExpenseDetail> _list = new List<AgentExpenseDetail>();
@@ -271,6 +271,11 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                     if (String.IsNullOrEmpty(_rp.agent_codein)) {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.exp_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: exp_type; ";
                         _isValid = false;
                     }
                     if (string.IsNullOrEmpty(_rp.yearmth))
