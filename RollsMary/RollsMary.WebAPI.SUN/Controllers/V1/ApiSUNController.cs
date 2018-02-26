@@ -737,6 +737,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
+        #region 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
         [HttpPost]
         public AgentSummaryInHKDLst GetAgentSummaryInHKD(string pData) {
             AgentSummaryInHKDLst _rtn = new AgentSummaryInHKDLst();
@@ -792,21 +793,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                                                group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCurrCode } into g
                                                                select new AgentSummaryInHKD {
                                                                    agent_codein = g.Key.wAgentCodeIn,
-                                                                   currency_code = "HKD",//g.Key.wCurrCode,
+                                                                   currency_code = "HKD",
                                                                    capital_deposit = 0,
                                                                    deposit = 0,
                                                                    rolling = 0,
                                                                    win_loss = 0,
                                                                    expense = 0,
-                                                                   shareNetPoint = g.Sum(s => s.wAmount_Share).Value / _getMthEndCurrList.Where(r => r.wCurrCode == g.Key.wCurrCode && r.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0,
-                                                                   nonShareNetPoint = g.Sum(s => s.wAmount_NonShare).Value / _getMthEndCurrList.Where(r => r.wCurrCode == g.Key.wCurrCode && r.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0
+                                                                   shareNetPoint = g.Sum(s => s.wAmount_Share).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode),
+                                                                   nonShareNetPoint = g.Sum(s => s.wAmount_NonShare).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
                                                                }).ToList();
 
                             if (_list == null || _list.Count == 0) {
                                 _list = new List<AgentSummaryInHKD>();
                                 _list.Add(new AgentSummaryInHKD() {
                                     agent_codein = _rp.agent_codein,
-                                    currency_code = "HKD",//g.Key.wCurrCode,
+                                    currency_code = "HKD",
                                     capital_deposit = 0,
                                     deposit = 0,
                                     rolling = 0,
@@ -838,6 +839,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
+
+        private decimal GetFxRate(List<GetMthEndCurrListResult> lst, string currCode) {
+            decimal _fxRate = 0;
+            _fxRate = lst.Where(r => r.wCurrCode == currCode && r.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+            return _fxRate == 0 ? 1 : _fxRate;
+        }
+        #endregion
+
 
         // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
         [HttpPost]
