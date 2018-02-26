@@ -1261,7 +1261,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             wStatus = "",
                             IsCalled = false,
                             wCurrCode = UcAmountVM.wCurrCode,
-                            wAmount = UcAmountVM.wAmount
+                            wAmount = UcAmountVM.wAmount,
+                            wGuid = ""
 
                         });
                     }
@@ -1279,7 +1280,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         wStatus = "",
                         IsCalled = false,
                         wCurrCode = UcAmountVM.wCurrCode,
-                        wAmount = UcAmountVM.wAmount
+                        wAmount = UcAmountVM.wAmount,
+                        wGuid = ""
 
                     });
                 }

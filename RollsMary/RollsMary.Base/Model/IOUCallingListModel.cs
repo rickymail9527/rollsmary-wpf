@@ -77,6 +77,15 @@ namespace RollsMary.Base.Model {
             }
         }
 
+        private string _wGuid;
+        public string wGuid {
+            get { return _wGuid; }
+            set {
+                _wGuid = value;
+                OnPropertyChanged("wGuid");
+            }
+        }
+
 
         private bool _IsCalled;
         public bool IsCalled {

@@ -55,8 +55,7 @@
                             <DataTemplate>
                                 <Grid>
                                     <Button Style="{StaticResource ButtonStyle_Called}" Visibility="{Binding IsCalled, Converter={StaticResource BoolToVisibilityConverter}}" 
-                                                            Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                            CommandParameter="{Binding}"
+                                                                Cursor="Arrow"
                                                             />
                                     <Button Style="{StaticResource ButtonStyle_NotCalled}" Visibility="{Binding IsCalled, Converter={StaticResource InverseBoolToVisibilityConverter}}" 
                                                             Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"

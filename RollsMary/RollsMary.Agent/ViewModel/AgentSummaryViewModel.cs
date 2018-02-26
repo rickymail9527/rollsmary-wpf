@@ -128,7 +128,7 @@ namespace RollsMary.Agent.ViewModel {
         private ObservableCollection<GetAgentSummaryCredit_UpLvlResult> __agentSummaryCredit_Summary_UpLv = new ObservableCollection<GetAgentSummaryCredit_UpLvlResult>();
         private ObservableCollection<AgentSummaryCreditInfoModel> __agentSummaryCreditInfoDataList = new ObservableCollection<AgentSummaryCreditInfoModel>();
         private List<GetAgentSummaryCredit_UpLvl_DtlResult> __agentSummaryCredit_UpLvl_Dtl_Filter = new List<GetAgentSummaryCredit_UpLvl_DtlResult>();
-        
+
         private ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> __agentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result>();
         private ObservableCollection<GetAgentSummary_RollingAmtResult> __agentSummary_RollingAmtDataList = new ObservableCollection<GetAgentSummary_RollingAmtResult>();
         private ObservableCollection<GetCustomer_UserControlResult> __customerDataList_All = new ObservableCollection<GetCustomer_UserControlResult>();
@@ -463,7 +463,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private string __SelectedCurrencyCHINESE = "港幣";
-       public string SelectedCurrencyCHINESE { get { return __SelectedCurrencyCHINESE; } set { Set(() => SelectedCurrencyCHINESE, ref __SelectedCurrencyCHINESE, value); } }
+        public string SelectedCurrencyCHINESE { get { return __SelectedCurrencyCHINESE; } set { Set(() => SelectedCurrencyCHINESE, ref __SelectedCurrencyCHINESE, value); } }
 
 
         private string __AgentCode;
@@ -1989,6 +1989,11 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     GetAgentSummaryRt.pAgentCodeIn = _agentCodeIn;
 
+
+                    if (_agentCodeIn != LoginInfo.wIOUCallingList_AgentCodeIn)
+                        LoginInfo.wIOUCallingList_RowID = 0;
+
+                    LoginInfo.wIOUCallingList_AgentCodeIn = _agentCodeIn;
 
                     _isCorrectParam = true;
                 }
@@ -4245,30 +4250,27 @@ namespace RollsMary.Agent.ViewModel {
                          ActionType.SWITCH);
         }
 
-        private string GetCurrencySummary(List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result> pdata)
-        {
+        private string GetCurrencySummary(List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result> pdata) {
             var result = pdata.GroupBy(d => d.wCurrCode).Select(
-            g => new
-            {
+            g => new {
                 Key = g.Select(s => s.wCurrCode).First(),
-                 Value = Convert_10K(g.Sum(s => s.wAmountOrg))
+                Value = Convert_10K(g.Sum(s => s.wAmountOrg))
             });
 
-            string currencySummary = Lang.txtDetailInfo  + " (";
+            string currencySummary = Lang.txtDetailInfo + " (";
 
             int countResult = 1;
-            foreach (var item in result)
-            {
+            foreach (var item in result) {
                 string currencyChinese = CurrCodeLst.Options.Where(p => p.Key == item.Key.ToString()).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
 
                 if (result.Count() == countResult)
-                    currencySummary += currencyChinese +  ":" +  item.Value;
-                 else
-                     currencySummary += currencyChinese  + ":"  + item.Value +  ", ";
+                    currencySummary += currencyChinese + ":" + item.Value;
+                else
+                    currencySummary += currencyChinese + ":" + item.Value + ", ";
                 countResult++;
             }
 
-            return currencySummary  + ")";
+            return currencySummary + ")";
         }
 
 
@@ -4865,7 +4867,7 @@ namespace RollsMary.Agent.ViewModel {
             //GetAgentSummaryCredit_UpLvl_V3
             GridViewColumn _Col_wAmountOrg = new GridViewColumn { Header = Lang.OriginalBorrowAmount, DisplayMemberBinding = new Binding("wAmountOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstandingOrg = new GridViewColumn { Header = Lang.OriginalOutstanding, DisplayMemberBinding = new Binding("wOutstandingOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            
+
 
             #endregion Define GridViewColumn
 

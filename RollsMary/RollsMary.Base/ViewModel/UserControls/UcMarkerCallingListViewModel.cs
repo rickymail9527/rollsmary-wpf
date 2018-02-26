@@ -5,6 +5,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -71,21 +72,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 });
 
                 DtlList = new ObservableCollection<GetIOUDialDtlResult>();
-                //if (this.DtlList == null || DtlList.Count() == 0) {
-                //    foreach (var item in CallingList) {
-                //        DtlList.Add(new GetIOUDialDtlResult() {
-                //            RowID = 0,
-                //            wAgentCodeIn = item.wAgentCodeIn,
-                //            wKey = "",
-                //            wRefRID = 0,
-                //            wStatus = "",
-                //            wType = "AGENT",
-                //            wUpdBy = LoginInfo.wUserRid ?? 0,
-                //            wUpdDt = DateTime.Now
+                if (this.DtlList == null || DtlList.Count() == 0) {
+                    foreach (var item in CallingList) {
+                        DtlList.Add(new GetIOUDialDtlResult() {
+                            RowID = 0,
+                            wAgentCodeIn = item.wAgentCodeIn,
+                            wKey = "",
+                            wRefRID = 0,
+                            wStatus = "",
+                            wType = "AGENT",
+                            wUpdBy = LoginInfo.wUserRid ?? 0,
+                            wUpdDt = DateTime.Now
 
-                //        });
-                //    }
-                //}
+                        });
+                    }
+                }
 
                 SetIOUDialRp _rtn = new SetIOUDialRp();
                 SetIOUDialRt rt = new SetIOUDialRt() {
@@ -122,26 +123,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pRtn != null) {
+                List<GetIOUDialDtlResult> _list = new List<GetIOUDialDtlResult>();
+                _list = (List<GetIOUDialDtlResult>)pRtn.bData;
+
+                if (_list.Where(x => x.wStatus == "1200").Any()) {
+                    string _agentCodeIn = _list.Where(x => x.wStatus == "1200").FirstOrDefault().wAgentCodeIn;
+
+                    this.CallingList.Where(x => x.wAgentCodeIn == _agentCodeIn).FirstOrDefault().IsCalled = true;
+                }
+            }
+
+
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
 
-            //  string x = SysInfo.CiscoOut.Status;
 
-            //if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Success) {
-            //    Load_AgentSummary();
-            //    Load_CreditControlLabel();
-            //    Load_Files();
-            //} else if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Cancel) {
-            //    Load_Files();
-            //} else if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString() && pRtnType == PopupResultType.Success) {
-            //    Load_Files();
-            //} else if (pFunctionCd == ViewModelCode.SETTLEINSTANT && pRtnType == PopupResultType.Success && IsShowPointsStatusDtl) {
-            //    LoadPointsStatus();
-            //} else if (pFunctionCd == ViewModelCode.AGENTEXT && pRtnType == PopupResultType.Success) {
-            //    Load_AgentSummary();
-            //    Load_CreditControlLabel();
-            //} else if (pFunctionCd == ViewModelCode.AGENTIDENTITYLST.ToString()) {
-            //    Load_AgentIdentity();
-            //}
         }
 
 

@@ -162,6 +162,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (IVRAuthPersonData.Count == 1) {
                         OnDialCommand(IVRAuthPerson);
                     }
+                    wExt = LoginInfo.wExt.ToString();
                 }
 
                 switch (IVRType) {
@@ -512,9 +513,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             set {
                 Set(() => wExt, ref __wExt, value);
 
-                if (IVRType == IVRType.CALL_AGENT_IOU)
+                if (IVRType == IVRType.CALL_AGENT_IOU) {
                     SysInfo.CiscoIOU = new CiscoModel();
-                else if (SysInfo.CiscoOut == null)
+                    SysInfo.CiscoOut = null;
+                } else if (SysInfo.CiscoOut == null)
                     SysInfo.CiscoOut = new CiscoModel();
 
 
@@ -651,7 +653,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public ICommand CancelCommand { get { return new RelayCommand(() => PopupClose(false)); } }
+        public ICommand CancelCommand { get { return new RelayCommand(() => OnCancelPopUp()); } }
 
         private ICommand __ChangeMethodCommand;
 
@@ -1686,7 +1688,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                 IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoIOU.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = SysInfo.CiscoIOU.Status, wAgentCodeIn = SysInfo.CiscoIOU.AgentCodeIn };
                             }
 
-                          
+
 
 
                             //ShowMessage(DialogType.Information, Lang.txtDialing + "(" + _authPerson.wTel + ")", 15);
@@ -1694,6 +1696,25 @@ namespace RollsMary.Base.ViewModel.Popup {
                             //if (IVRType == IVRType.CALL_AGENT)
                             //    base.PopupClose();
                         } else {
+                            (from p in IOUDtlList
+                             where p.wAgentCodeIn == IVRAuthPerson.wAgentCodeIn select p).ToList()
+                                       .ForEach(
+                                               x => {
+                                                   x.wKey = SysInfo.CiscoIOU.Guid;
+                                                   x.wStatus = "1000";//SysInfo.CiscoIOU.Status;
+                                                   x.RecordState = "U";
+                                               });
+
+
+                            await UpdateIOUDialDtl();
+
+                            this.ParamOut = new ModelBase() {
+                                bFunctionCd = this.FunctionCd,
+                                bData = this.IOUDtlList.ToList()
+                            };
+
+
+
                             string _errMsg = "";
 
                             if (_rp != null && !string.IsNullOrEmpty(_rp.msg) && _rp.msg != "OK")
@@ -1702,18 +1723,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             if (_rp != null && _rp.data != null && !string.IsNullOrEmpty(_rp.data.error))
                                 _errMsg += "\r\n" + _rp.data.error;
 
-                         
-                            (from p in IOUDtlList
-                             where p.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn select p).ToList()
-                                        .ForEach(
-                                                x => {
-                                                    x.wKey = SysInfo.CiscoIOU.Guid;
-                                                    x.wStatus = SysInfo.CiscoIOU.Status;
-                                                    x.RecordState = "U";
-                                                });
 
 
-                            UpdateIOUDialDtl(ActionType.UPDATE);
 
 
                             MessageBox.Show(Lang.txtDial + Lang.msgErrFail + "(" + _authPerson.wTel + ")" + _errMsg);
@@ -1813,7 +1824,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
 
-      
+
 
 
 
@@ -2424,9 +2435,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (IVRType == IVRType.CALL_AGENT_IOU && IVRAuthPersonData.Count() > 0) {
                         await LoadIOUDtl();
-                        if (IOUDtlList == null || IOUDtlList.Count() == 0) {
-                            UpdateIOUDialDtl(ActionType.INSERT);
-                        }
+
 
                     }
 
@@ -2728,7 +2737,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             return _reg.IsMatch(pData);
         }
 
-        private void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
+        private async void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
             if (pMessage.IsHandled)
                 return;
 
@@ -2963,6 +2972,24 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (SysInfo.CiscoIOU != null) {
                 if (SysInfo.CiscoIOU.Guid == pMessage.Guid && !string.IsNullOrEmpty(pMessage.Guid)) {
+
+                    (from p in IOUDtlList
+                     where p.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn select p).ToList()
+                                        .ForEach(
+                                                x => {
+                                                    x.wKey = SysInfo.CiscoIOU.Guid;
+                                                    x.wStatus = SysInfo.CiscoIOU.Status;
+                                                    x.RecordState = "U";
+                                                });
+
+
+                    await UpdateIOUDialDtl();
+
+                    this.ParamOut = new ModelBase() {
+                        bFunctionCd = this.FunctionCd,
+                        bData = this.IOUDtlList.ToList()
+                    };
+
                     if (pMessage.Status == "1180"           //撥號已準備
                         || pMessage.Status == "1190"        //正在撥號至客戶
                         || pMessage.Status == "1200"        //已接通客戶
@@ -2987,13 +3014,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                         {
                         SysInfo.CiscoIOU.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
-                        SysInfo.CiscoIOU.Status = "1200";   //已接通客戶           
+
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
                             pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         } else {
-                            SysInfo.CiscoIOU.Status = "1200";    //已接通客戶                        
+                            SysInfo.CiscoIOU.Status = "1200";    //已接通客戶    
+
                             PopupClose(true);
                         }
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
@@ -3017,21 +3045,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (SysInfo.CiscoIOU != null)
                         SysInfo.CiscoIOU.LatestUpdateStatusTime = pMessage.StatusDateTime;
 
-                    (from p in IOUDtlList
-                     where p.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn select p).ToList()
-                                        .ForEach(
-                                                x => {
-                                                    x.wKey = SysInfo.CiscoIOU.Guid;
-                                                    x.wStatus = SysInfo.CiscoIOU.Status;
-                                                    x.RecordState = "U";
-                                                });
-
-
-                    UpdateIOUDialDtl(ActionType.UPDATE);
 
                     if (pMessage.Status == "1190") {
-                        if (IVRType == IVRType.CALL_AGENT_IOU)
-                            base.PopupClose();
+
+                        base.PopupClose();
                     }
                 }
             }
@@ -3093,7 +3110,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                     SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
                     RaisePropertyChanged("IsCiscoStarted");
                 }
-
+                this.ParamOut = new ModelBase() {
+                    bFunctionCd = this.FunctionCd,
+                    bGuid = ParamIn.bGuid,
+                    bMsg = SysInfo.CiscoIOU.Status
+                };
                 PopupClose(true);
             }
             // }
@@ -3174,7 +3195,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     DeviceModel _data = (DeviceModel)pRtn.bData;
                     OnIpad3BOAuthCommand(_data.wDeviceID);
                 }
-              
+
             }
         }
 
@@ -3219,52 +3240,29 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
 
-        private async void UpdateIOUDialDtl(ActionType pActionType) {
+        private async Task UpdateIOUDialDtl() {
 
-            #region Add New Calling 
-            if (pActionType == ActionType.INSERT) {
 
-                this.IOUDtlList = new ObservableCollection<GetIOUDialDtlResult>();
-                foreach (var item in IVRAuthPersonData.Distinct().Select(x => x.wAgentCodeIn)) {
-                    IOUDtlList.Add(new GetIOUDialDtlResult() {
-                        RowID = 0,
-                        wAgentCodeIn = item,
-                        wKey = "",
-                        wRefRID = LoginInfo.wIOUCallingList_RowID,
-                        wStatus = "",
-                        wType = "AGENT",
-                        wUpdBy = LoginInfo.wUserRid ?? 0,
-                        wUpdDt = DateTime.Now,
-                        RecordState = "I"
-                    });
-                }
+            SetIOUDialRp _rtn = new SetIOUDialRp();
+            SetIOUDialRt rt = new SetIOUDialRt() {
+                pHdrData = new ObservableCollection<GetIOUDialResult>().ToArray(),
+                pDtlData = IOUDtlList.Where(x => x.RecordState == "U").ToArray()
 
-                SetIOUDialRp _rtn = new SetIOUDialRp();
-                SetIOUDialRt rt = new SetIOUDialRt() {
-                    pHdrData = new ObservableCollection<GetIOUDialResult>().ToArray(),
-                    pDtlData = IOUDtlList.ToArray()
+            };
+            _rtn = await __repository.SetIOUDialAsync(rt);
 
-                };
-                _rtn = await __repository.SetIOUDialAsync(rt);
-
-                //if (_rtn != null && _rtn.wLst.Count() > 0) {
-
-                //    await LoadIOUDtl();
-                //}
-
-            } else {
-                //Update
-                SetIOUDialRp _rtn = new SetIOUDialRp();
-                SetIOUDialRt rt = new SetIOUDialRt() {
-                    pHdrData = new ObservableCollection<GetIOUDialResult>().ToArray(),
-                    pDtlData = IOUDtlList.Where(x => x.RecordState == "U").ToArray()
-
-                };
-                _rtn = await __repository.SetIOUDialAsync(rt);
-            }
-            #endregion
         }
 
+        private void OnCancelPopUp() {
+            if (IVRType == IVRType.CALL_AGENT_IOU) {
+                this.ParamOut = new ModelBase() {
+                    bFunctionCd = this.FunctionCd,
+                    bData = this.IOUDtlList.ToList()
+                };
+                PopupClose(true);
+            } else
+                PopupClose(false);
+        }
 
         #endregion Function
     }
