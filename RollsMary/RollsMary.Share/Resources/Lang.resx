@@ -26137,4 +26137,7 @@
   <data name="global_txtIndividualAgentSetCambodia" xml:space="preserve">
     <value>個別戶口線設定(柬埔寨)</value>
   </data>
+  <data name="txtMsgPlacrContactErr" xml:space="preserve">
+    <value>市場部未做接觸確認</value>
+  </data>
 </root>
