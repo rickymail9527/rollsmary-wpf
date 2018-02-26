@@ -783,6 +783,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         List<GetMthEndCurrListResult> _getMthEndCurrList = _webApiInfo.GetMthEndCurrList(_getMthEndCurrListRt, ref __errMsg);
                         if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
                             List<AgentSummaryInHKD> _ExpLst = (from o in _getAgentPointExp_V2Lst
+                                                               where o.wType == "SHARE_POINT_REMAIN"
                                                                group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCurrCode } into g
                                                                select new AgentSummaryInHKD {
                                                                    agent_codein = g.Key.wAgentCodeIn,
