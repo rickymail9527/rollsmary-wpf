@@ -777,5 +777,24 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtn;
         }
+
+        public SC_SetResetAgentLockResult SC_SetResetAgentLock(string pAgentCodeIn, string pAgentCodeIn_Auth, ref int? pErrCode, ref string pMsg) {
+            SC_SetResetAgentLockResult _tr = new SC_SetResetAgentLockResult();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+
+                    _tr = _dc.SC_SetResetAgentLock(pAgentCodeIn, pAgentCodeIn_Auth, ref pErrCode, ref pMsg).FirstOrDefault();
+
+
+                }
+            } catch (Exception _ex) {
+                pErrCode = 999;
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SC_SetResetAgentLock", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _tr;
+        }
     }
 }
