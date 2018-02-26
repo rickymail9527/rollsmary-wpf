@@ -34834,6 +34834,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 卡外消費.
+        /// </summary>
+        public static string txtNonCardExpense {
+            get {
+                return ResourceManager.GetString("txtNonCardExpense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 開工不足.
         /// </summary>
         public static string txtNonCompliance {

@@ -2716,5 +2716,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetAgentPointExp_V2Rp GetAgentPointExp_V2(GetAgentPointExp_V2Rt rt) {
+            GetAgentPointExp_V2Rp _rp = new GetAgentPointExp_V2Rp();
+            string _msg = string.Empty;
+            int? errCode = 0;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentPointExp_V2(rt, ref errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                //_rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

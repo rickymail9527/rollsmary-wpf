@@ -1763,7 +1763,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService15.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
     <None Include="Service References\BaseService\BaseService16.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1787,7 +1787,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService22.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1927,6 +1927,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointAndCommByYearMthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointExp_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">

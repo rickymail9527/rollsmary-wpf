@@ -2237,6 +2237,16 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-
+        public async Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt) {
+            GetAgentPointExp_V2Rp _rtn = new GetAgentPointExp_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentPointExp_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
