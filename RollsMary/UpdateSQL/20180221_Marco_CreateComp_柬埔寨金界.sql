@@ -93,12 +93,54 @@ GO
 		DELETE s FROM msettleperiod s WHERE wcompno=52 AND wYear IN ('2017','2018')
 	*/
 
+	----	
+	Select s.wChipCode, s.wCurrCode, s.wPlayType, * 
+		-- update s Set wChipCode='HKDCNYT'
+		from eSettleItemSet s
+		Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (52)
+			and wPlayType='TEL'
+		Order by s.wChipCode, s.wCurrCode, s.wPlaytype
+	----
+	DECLARE @pCreateCompNo INT = 52
+	Declare @sRecCount int, @sRID bigint, @sStartRID bigint
+	Select @sRecCount = count(*)+1 
+		from eSettleItemSet s
+		Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (52) and wPlayType='LIVE' AND wCurrCode='HKD'
+	EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+	SET @sStartRID = @sRID - (@sRecCount)
+
+	Insert into dbo.eSettleItemSet 
+			(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+				wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
+				wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
+				wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+				wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
+				wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
+   				wAgentLevel08, wAgentLevel09, wAgentLevel10,
+				wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+		Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
+				@pCreateCompNo, '52_201802_001', 'USDA' wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+				wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+				wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
+				wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
+				wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+				wIntroDrinkRate01, wIntroDrinkRate02, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, 'O' as wDrinkStatus, 1000000001, getdate(), '201802' as wEffectYearMth, wExpireYearMth, 
+				wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
+				wAgentLevel08, wAgentLevel09, wAgentLevel10,
+				'USD' as wCurrCode, 7.800000, 'HKD', 'LIVE'
+			From eSettleItemSet 
+			Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (52) and wPlayType='LIVE' AND wCurrCode='HKD'
+
 /***********************************************************************************/
 /* Add Default Setting */
 /***********************************************************************************/
 --- 即出 setting (已有) [mSettleInstantSet - INST_CARD, I, Instant Card ??']
 	SELECT * FROM dbo.mSettleInstantSet
-	WHERE wType='CommRateVietnam'
+	WHERE wType like 'CommRateCamb%'
+
 	/*
 		市場部線: JJ?
 		市場部即出咭: ??
@@ -149,16 +191,21 @@ GO
 	/*
 		代理25天/股東30天
 	*/
-	SELECT * FROM mCreditDaySet WHERE wLocation='manila'
+	SELECT * FROM mCreditDaySet WHERE wLocation='cambodia'
 	/*
 		INSERT INTO dbo.mCreditDaySet
 				( wLocation, wAgentType, wCurrCode, wRollSource, wCreditDay, wIsDefault )
 			SELECT 
-				 wLocation, wAgentType, 'TWD' AS wCurrCode, wRollSource, wCreditDay, wIsDefault 
+				 wLocation, wAgentType, wCurrCode, wRollSource, 30 as wCreditDay, wIsDefault 
 			FROM dbo.mCreditDaySet
-			WHERE wLocation='manila' AND wCurrCode='PHP' 
+			WHERE wLocation='manila' AND wIsDefault='Y'
+
+			--SELECT 
+			--	 wLocation, wAgentType, 'TWD' AS wCurrCode, wRollSource, wCreditDay, wIsDefault 
+			--FROM dbo.mCreditDaySet
+			--WHERE wLocation='manila' AND wCurrCode='PHP' 
 		-----------
-		SELECT * FROM dbo.eIouPenaltySet Where wCompNo=43
+		SELECT * FROM dbo.eIouPenaltySet Where wCompNo=52
 	*/
 
 -----------------------------------------------------------
@@ -175,53 +222,53 @@ GO
 
 -----------------------------------------------------------
 -- 佣金defalt設定 (TWD)
-	SELECT * FROM dbo.mChip ORDER BY wchipcode
-	SELECT s.wCurrCode, s.wChipCode, s.* 
+	SELECT * FROM dbo.mChip ORDER BY wCompNo, wChipCode
+	SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.* 
 		FROM eSettleItemSet s 
-		WHERE s.wCompNo = 43 AND s.wType = 'D' AND s.wExpireYearMth = ''
+		WHERE s.wCompNo = 52 AND s.wType = 'D' AND s.wExpireYearMth = ''
 		ORDER BY s.wCurrCode, s.wChipCode;
 
 
 	SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.* 
 		FROM eSettleItemSet s 
-		WHERE s.wCompNo = 41 AND s.wType = 'D' AND s.wExpireYearMth = '' 
+		WHERE s.wCompNo = 51 AND s.wType = 'D' AND s.wExpireYearMth = '' 
 		ORDER BY s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode
 
 	/* Add TWDA Chip Default Setting
 
-		DECLARE @sSourceCompNo INT = 41
-		DECLARE @sCreateCompNo INT = 43
-		Declare @sRecCount int, @sRID bigint, @sStartRID bigint
-		Select @sRecCount = count(*)+1 From eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHP'
-		EXEC spa.GetRowID_Mut @sCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
-		SET @sStartRID = @sRID - (@sRecCount)
+		--DECLARE @sSourceCompNo INT = 51
+		--DECLARE @sCreateCompNo INT = 52
+		--Declare @sRecCount int, @sRID bigint, @sStartRID bigint
+		--Select @sRecCount = count(*)+1 From eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHP'
+		--EXEC spa.GetRowID_Mut @sCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+		--SET @sStartRID = @sRID - (@sRecCount)
 
-		-- SELECT isnull((Select wFxRate from dbo.fnGetCurrList('TWD', 'HKD', '201712', '', '')),1)
-		-- 0.240000
+		---- SELECT isnull((Select wFxRate from dbo.fnGetCurrList('TWD', 'HKD', '201712', '', '')),1)
+		---- 0.240000
 
-		Insert into dbo.eSettleItemSet 
-				(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
-					wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
-					wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
-					wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
-					wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
-					wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
-					wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
-					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
-   					wAgentLevel08, wAgentLevel09, wAgentLevel10,
-					wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
-			Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
-					@sCreateCompNo, convert(varchar(10), @sCreateCompNo)+substring(wPeriodCodeIn,3,10), 'TWDA', wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
-					wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
-					wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
-					wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
-					wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
-					wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
-					wIntroDrinkRate01, wIntroDrinkRate02, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
-					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
-					wAgentLevel08, wAgentLevel09, wAgentLevel10,
-					'TWD',  0.240000, 'HKD', wPlayType
-				From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHPA'
+		--Insert into dbo.eSettleItemSet 
+		--		(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+		--			wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+		--			wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+		--			wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
+		--			wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
+		--			wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+		--			wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
+		--			wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
+  -- 					wAgentLevel08, wAgentLevel09, wAgentLevel10,
+		--			wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+		--	Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
+		--			@sCreateCompNo, convert(varchar(10), @sCreateCompNo)+substring(wPeriodCodeIn,3,10), 'TWDA', wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+		--			wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+		--			wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+		--			wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
+		--			wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
+		--			wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+		--			wIntroDrinkRate01, wIntroDrinkRate02, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
+		--			wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
+		--			wAgentLevel08, wAgentLevel09, wAgentLevel10,
+		--			'TWD',  0.240000, 'HKD', wPlayType
+		--		From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHPA'
 	*/
 
 -----------------------------------------------------------
@@ -231,7 +278,7 @@ GO
 		WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
 		
 		/*	
-			update mst SET mst.wValue = '33,34,36,37,38,39,30,51,41,43'
+			update mst SET mst.wValue = '33,34,36,37,38,39,30,51,41,43,52'
 				FROM dbo.mSysTable mst
 				WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
 		*/
@@ -240,17 +287,17 @@ GO
 --- SunPeople send group setting
 	/*		
 		場面/大額
-		sunpeople group id (Live): =bw5Ij / =bw5Ik
-		sunpeople group id (UAT): =bw5Il / =bw5Il
+		sunpeople group id (Live): =bw5J5 / =bw5J0
+		sunpeople group id (UAT): =bw5J6	
 	*/
 	/*  (Run)
 		-- UAT
-		select * from eUsrSMSTel where wtel In ('=bw5Il')
-			-- exec [util].[CreateCompSMSGroupSet] 43, '=bw5Il', '=bw5Il'
+		select * from eUsrSMSTel where wtel In ('=bw5J6')
+			-- exec [util].[CreateCompSMSGroupSet] 52, '=bw5J6', '=bw5J6'
 
 		-- Live
-		select * from eUsrSMSTel where wtel In ('=bw5Ij', '=bw5Ik')
-			-- exec [util].[CreateCompSMSGroupSet] 43, '=bw5Ij', '=bw5Ik'
+		select * from eUsrSMSTel where wtel In ('=bw5J5', '=bw5J0')
+			-- exec [util].[CreateCompSMSGroupSet] 52, '=bw5J5', '=bw5J0'
 	*/
 
 -----------------------------------------------------------
@@ -262,12 +309,15 @@ GO
 	*/
 	SELECT *
 	FROM dbo.mSysTable
-	WHERE (wItemCode LIKE N'%IVR%') OR (wItemCode LIKE N'%cisco%')
+	WHERE
+		wItemCode In ('IS_USE_IVR_QUEUE', 'CISCO_CLICK_TO_CALL_URL', 'ALLOW_CISCO_IVR')
+		and (wcompno=52 or wLocationGrp='camb01')
 	ORDER BY wItemCode DESC, wCompNo
 	/*
 		INSERT INTO dbo.mSysTable ( wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp )
-			SELECT 'CISCO_CLICK_TO_CALL_URL', N'CISCO click to dial URL', N'http://voipsrv-mnl.suncity-group.com:8888', 'SYS', 43, 1, '' union all
-			SELECT 'ALLOW_CISCO_IVR', N'Whether or not enable Cisco IVR function ', N'Y', 'SYS', 43, 1, ''
+			SELECT 'CISCO_CLICK_TO_CALL_URL', N'CISCO click to dial URL', N'http://Voipsrv-ossa.suncity-group.com:8888', 'SYS', 0, 0, 'camb01' union all
+			SELECT 'CISCO_CLICK_TO_CALL_URL', N'CISCO click to dial URL', N'http://Voipsrv-ossa.suncity-group.com:8888', 'SYS', 52, 1, '[PREFIX]855' union all
+			SELECT 'ALLOW_CISCO_IVR', N'Whether or not enable Cisco IVR function ', N'Y', 'SYS', 52, 0, ''
 	*/
 
 /***********************************************************************************/
