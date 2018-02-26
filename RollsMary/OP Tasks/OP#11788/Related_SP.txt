@@ -2,5 +2,5 @@
 [apiGet].[SUN_GetAgentExpenseDetail]
 [apiGet].[UO_GetAgentBFSummary]
 [apiGet].[SUN_GetAgentBFSummary]
-[apiGet].[SUN_GetAgentSummaryInHKD]
+
 
