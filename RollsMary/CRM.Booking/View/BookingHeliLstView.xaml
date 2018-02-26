@@ -11,7 +11,6 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
@@ -29,6 +28,7 @@
             <uc:UcPagerView
                 x:Name="pvBookingHeli"
                 HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}"
                 DockPanel.Dock="Bottom"/>
             <DockPanel>
                 <b:ListViewEx
