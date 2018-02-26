@@ -287,6 +287,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wMsg += "Missing parameter: agent_codein; ";
                         _isValid = false;
                     }
+                    if (String.IsNullOrEmpty(_rp.exp_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: exp_type; ";
+                        _isValid = false;
+                    }
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
@@ -568,14 +573,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                  select new AgentPoint {
                                      currency_code_TT = "TT_CURRENCY",
                                      currency_code = g.Key.wCurrCode,
-                                     share_netpoint = CalculatePointsByType("NETPOINT", true, _resultLst),
-                                     share_point = CalculatePointsByType("POINT", true, _resultLst),
-                                     share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst),
-                                     share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst),
-                                     nonshare_netpoint = CalculatePointsByType("POINT", false, _resultLst),
-                                     nonshare_point = CalculatePointsByType("POINT", false, _resultLst),
-                                     nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst),
-                                     nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst)
+                                     share_netpoint = CalculatePointsByType("NETPOINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     share_point = CalculatePointsByType("POINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     nonshare_netpoint = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     nonshare_point = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                                     nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList())
                                  }).ToList();
                     }
                     if (__errMsg != "OK") {
