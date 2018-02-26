@@ -557,6 +557,8 @@ namespace RollsMary.Share.Global {
 
         public static CiscoModel CiscoOut { get; set; }
 
+        public static CiscoModel CiscoIOU { get; set; }
+
         public static CiscoModel CiscoAppIVR { get; set; }
 
         /// <summary>

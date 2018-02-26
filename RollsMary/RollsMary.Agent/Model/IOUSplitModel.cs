@@ -25,6 +25,9 @@ namespace RollsMary.Agent.Model {
         private string __wAgentCode_Display = "";
         public string wAgentCode_Display { get { return __wAgentCode_Display; } set { __wAgentCode_Display = value; RaisePropertyChanged("wAgentCode_Display"); } }
 
+        private string __wAgentCName = "";
+        public string wAgentCName { get { return __wAgentCName; } set { __wAgentCName = value; RaisePropertyChanged("wAgentCName"); } }
+
         private decimal __wDisplayAmount = 0;
         public decimal wDisplayAmount { get { return __wDisplayAmount; } set { __wDisplayAmount = value; RaisePropertyChanged("wDisplayAmount"); } }
 

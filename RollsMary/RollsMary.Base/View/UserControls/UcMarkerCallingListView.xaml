@@ -10,6 +10,7 @@
     xmlns:Behaviors="clr-namespace:RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     d:DesignHeight="30"
     d:DesignWidth="300"
     mc:Ignorable="d">
@@ -19,10 +20,10 @@
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="Button">
             <Setter Property="Width" Value="100" />
-            <Setter Property="Height" Value="28" />
+            
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Background" Value="#22b14c" />
-            <Setter Property="Margin" Value="0,10,10,0" />
+            <Setter Property="Margin" Value="0,5,0,0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Content" Value="{x:Static lang:Lang.txtCalled}"/>
         </Style>
@@ -31,16 +32,48 @@
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="Button">
             <Setter Property="Width" Value="100" />
-            <Setter Property="Height" Value="28" />
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Background" Value="#ed1c24" />
-            <Setter Property="Margin" Value="0,10,10,0" />
+            <Setter Property="Margin" Value="0,5,0,0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Content" Value="{x:Static lang:Lang.txtNotCalled}"/>
         </Style>
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
     </local:BaseCore.Resources>
 
     <DockPanel>
-       
+
+        <b:ListViewEx ItemsSource="{Binding CallingList, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
+            <b:ListViewEx.View>
+                <GridView>
+
+                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Width="200" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Width="150"/>
+                    <GridViewColumn  Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button Style="{StaticResource ButtonStyle_Called}" Visibility="{Binding IsCalled, Converter={StaticResource BoolToVisibilityConverter}}" 
+                                                            Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            />
+                                    <Button Style="{StaticResource ButtonStyle_NotCalled}" Visibility="{Binding IsCalled, Converter={StaticResource InverseBoolToVisibilityConverter}}" 
+                                                            Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            />
+                                </Grid>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+
+
+
+
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+
     </DockPanel>
 </local:BaseCore>

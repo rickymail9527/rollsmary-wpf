@@ -798,5 +798,22 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummaryCredit_Dtl_V3")]
         GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUDial")]
+        GetIOUDialRp GetIOUDial(GetByRowIdRt_Base pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUDialDtl")]
+        GetIOUDialDtlRp GetIOUDialDtl(GetByRowIdRt_Base pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIOUDial")]
+        SetIOUDialRp SetIOUDial(SetIOUDialRt pRt);
+
     }
 }

@@ -357,6 +357,7 @@
     <Compile Include="Extend\Base\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Base\GetAgentSummaryCredit_UpLvl_V2Result.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryTypeResult.cs" />
+    <Compile Include="Extend\Base\GetIOUDialDtlResult.cs" />
     <Compile Include="Extend\Base\GetIVRAuthPersonResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentList_MDDResult_V2.cs" />
     <Compile Include="Extend\Base\GetMDAgentList_MDDResult.cs" />
@@ -1647,6 +1648,7 @@
     <Compile Include="RequestModels\Base\GetTeamMemberList_BaseRt.cs" />
     <Compile Include="RequestModels\Base\SetDeptCommunicationRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentWithAgentContractRt.cs" />
+    <Compile Include="RequestModels\Base\SetIOUDialRt.cs" />
     <Compile Include="RequestModels\Base\SetMthEndFxRateRt.cs" />
     <Compile Include="RequestModels\Base\SetNameCardRt.cs" />
     <Compile Include="RequestModels\Base\SetTransferCentreRollBackRt.cs" />

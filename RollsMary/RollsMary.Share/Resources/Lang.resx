@@ -26017,7 +26017,6 @@
   <data name="txtNotCalled" xml:space="preserve">
     <value>未電</value>
   </data>
-
   <data name="OriginalBorrowAmount" xml:space="preserve">
     <value>原借款(萬)</value>
   </data>
@@ -26027,11 +26026,23 @@
   <data name="OriginalOutstanding" xml:space="preserve">
     <value>原倘欠(萬)</value>
   </data>
-  <data name="txtNeedCalling" xml:space="preserve">
-    <value>需致電</value>
-  </data>
   <data name="wtxtDiscount" xml:space="preserve">
     <value>折</value>
   </data>
+   <data name="txtRateCalculator" xml:space="preserve">
+     <value>匯率計算機</value>
+   </data>
+   <data name="txtMarkerCalculator" xml:space="preserve">
+     <value>借貸計算機</value>
+   </data>
+    <data name="txtOrgCurr" xml:space="preserve">
+     <value>原貨幣</value>
+   </data>
+   <data name="txtExchangeCurr" xml:space="preserve">
+     <value>兌換後貨幣</value>
+   </data>
+   <data name="txtFundOut" xml:space="preserve">
+     <value>提取金額</value>
+   </data>
   
 </root>

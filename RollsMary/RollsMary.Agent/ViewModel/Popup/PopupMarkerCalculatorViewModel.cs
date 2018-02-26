@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
@@ -14,6 +15,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.Popup {
 
@@ -47,27 +49,187 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public PopupMarkerCalculatorViewModel() {
         }
 
-        #region Getter && Setter
-        private string __HeaderText = Lang.typeMarkerDtlV2_Core;
-        public string HeaderText { get { return __HeaderText; } set { Set(() => HeaderText, ref __HeaderText, value); } }
-
-        private UcMarkerCallingListViewModel __UcMarkerCallingListVM;
-        public UcMarkerCallingListViewModel UcMarkerCallingListVM {
+        #region Command
+        private ICommand __dialCommand;
+        public ICommand DialCommand {
             get {
-                if (__UcMarkerCallingListVM == null) {
-                    __UcMarkerCallingListVM = new UcMarkerCallingListViewModel();
-
+                if (__dialCommand == null) {
+                    __dialCommand = new RelayCommand<object>((param) => OnDialCommand(param));
                 }
-                return __UcMarkerCallingListVM;
+                return __dialCommand;
             }
         }
+
+        #endregion
+
+        #region Getter && Setter
+
+        private decimal wFxRate_Default {
+            get {
+                if (!SysInfo.CurrencyList.Where(q => q.wCurrCode == wCurrCode & q.wToCurrCode == "HKD").Any()) {
+                    return 0;
+                }
+
+                //if (IsMonthRate) {
+                //    return SysInfo.CurrencyList.Where(q => q.wCurrCode == wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate_Mth).FirstOrDefault() ?? 0;
+                //}
+
+                return SysInfo.CurrencyList.Where(q => q.wCurrCode == wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 0;
+
+            }
+        }
+
+        private decimal _wFxRate = 0;
+        public decimal wFxRate {
+            get { return _wFxRate == 0 ? wFxRate_Default : _wFxRate; }
+            set {
+                Set(() => wFxRate, ref _wFxRate, value);
+                RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("wAmountHKD_Win");
+            }
+        }
+
+        public decimal wSourceFxRate_Default {
+            get {
+                if (!SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode && q.wToCurrCode == wSourceCurrCode).Any()) {
+                    return 0;
+                }
+
+                //if (IsMonthRate) {
+                //    return SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode && q.wToCurrCode == wSourceCurrCode).Select(s => s.wFxRate_Mth).FirstOrDefault() ?? 0;
+                //}
+
+                return SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode && q.wToCurrCode == wSourceCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
+            }
+        }
+
+        private decimal _wSourceFxRate = 0;
+        public decimal wSourceFxRate {
+            get { return _wSourceFxRate == 0 ? wSourceFxRate_Default : _wSourceFxRate; }
+            set {
+                Set(() => wSourceFxRate, ref _wSourceFxRate, value);
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
+            }
+        }
+
+        private decimal _wAmount;
+        public decimal wAmount {
+            get { return _wAmount; }
+            set {
+                Set(() => wAmount, ref _wAmount, value);
+                RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
+                RaisePropertyChanged("wAmount_Ttl");
+            }
+        }
+
+        public decimal wAmountHKD { get { return wAmount * wFxRate; } set { } }
+        public decimal wSourceAmount { get { return wAmount * wSourceFxRate; } set { } }
+
+        public string wRateText {
+            get {
+                return "由 " + (CurrCodeResult.Where(x => x.wCurrCode == wCurrCode).Select(x => x.wCName).FirstOrDefault() ?? "  ")
+                       + " 兌換成 " +
+                       (SourceCurrCodeResult.Where(x => x.wToCurrCode == wSourceCurrCode).Select(x => x.wToCName).FirstOrDefault() ?? "  ")
+                       + " 匯率(乘)";
+            }
+            set { }
+        }
+
+        private string _wCurrCode = "HKD";
+        public string wCurrCode {
+            get { return _wCurrCode; }
+            set {
+                Set(() => wCurrCode, ref _wCurrCode, value);
+                // if (IsEnabledwCurrCode) {
+                wFxRate = 0;
+                //}
+
+                RaisePropertyChanged("VisFxRate");
+                RaisePropertyChanged("VisAmountHKD");
+                RaisePropertyChanged("VisAmountHKD_Win");
+                RaisePropertyChanged("wFxRate");
+                RaisePropertyChanged("VisSource");
+                RaisePropertyChanged("SourceCurrCodeResult");
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
+                RaisePropertyChanged("wRateText");
+            }
+        }
+
+        private string _wSourceCurrCode = "HKD";
+        public string wSourceCurrCode {
+            get { return _wSourceCurrCode; }
+            set {
+                Set(() => wSourceCurrCode, ref _wSourceCurrCode, value);
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
+                RaisePropertyChanged("wRateText");
+            }
+        }
+
+        public string wCurrCodeCName { get { return SysInfo.CurrencyList.Where(q => q.wCurrCode == wCurrCode).Select(s => s.wCName).FirstOrDefault(); } }
+
+        private string _wTxtCurrCode = Lang.global_txtCurrCode;
+        public string wTxtCurrCode { get { return _wTxtCurrCode; } set { Set(() => wTxtCurrCode, ref _wTxtCurrCode, value); } }
+
+        private string _wTxtSourceCurrCode = Lang.wTxtSourceCurrCode;
+        public string wTxtSourceCurrCode {
+            get { return _wTxtSourceCurrCode; }
+            set { Set(() => wTxtSourceCurrCode, ref _wTxtSourceCurrCode, value); }
+        }
+
+        private string _wTxtFxRate = Lang.txtHKDFxRate;
+        public string wTxtFxRate { get { return _wTxtFxRate; } set { Set(() => wTxtFxRate, ref _wTxtFxRate, value); } }
+
+        private string _wTxtAmount = Lang.global_txtAmount;
+        public string wTxtAmount { get { return _wTxtAmount; } set { Set(() => wTxtAmount, ref _wTxtAmount, value); } }
+
+        private string _wTxtAmountHKD = Lang.global_txtAmountHKD;
+        public string wTxtAmountHKD { get { return _wTxtAmountHKD; } set { Set(() => wTxtAmountHKD, ref _wTxtAmountHKD, value); } }
+
+
+
+
+
+
+
+        public List<CurrencyModel> CurrCodeResult {
+            get {
+                List<CurrencyModel> _rtn;
+
+                int _wCompNo = LoginInfo.wCompNo;
+                _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
+                if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any() && !string.IsNullOrEmpty(wCurrCode)) {
+                    if (_rtn.Any()) {
+                        wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                    }
+                }
+
+
+                return _rtn;
+            }
+        }
+
+        public List<CurrencyModel> SourceCurrCodeResult {
+            get {
+                List<CurrencyModel> _rtn;
+                _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
+
+                return _rtn;
+            }
+        }
+
+
 
         private UcAgentViewModel __UcAgentVM;
 
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed };
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, wIsEnabled = false };
                     __UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return __UcAgentVM;
@@ -106,6 +268,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         //LoadIOUCreditSummary();
                         //LoadAuth();
                     }
+
                 } else {
                     //     AgentSummaryCredit = null;
                     //AgentChipSummary_AmountByCurrCodeResult = null;
@@ -235,6 +398,17 @@ namespace RollsMary.Agent.ViewModel.Popup {
             set { Set(() => IOUSplitLst, ref __IOUSplitLst, value); }
         }
 
+        private UcMarkerCallingListViewModel __UcMarkerCallingListVM;
+
+        public UcMarkerCallingListViewModel UcMarkerCallingListVM {
+            get {
+                if (__UcMarkerCallingListVM == null) { __UcMarkerCallingListVM = new UcMarkerCallingListViewModel(); }
+                return __UcMarkerCallingListVM;
+            }
+            set { Set(() => UcMarkerCallingListVM, ref __UcMarkerCallingListVM, value); }
+        }
+
+
         public bool IsPageActionNew { get { return PageActionType == ActionType.INSERT; } }
 
         private string __wIOUType = "IOU";
@@ -250,25 +424,25 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 //Change FunctionCd
                 switch (value) {
                     case MarkerType.IOU:
-                        HeaderText = Lang.typeMarkerDtlV2_Core;
+                        //HeaderText = Lang.typeMarkerDtlV2_Core;
                         FunctionCd = ViewModelCode.MARKERDTLV2;
                         wIOUType = "IOU";
                         break;
 
                     case MarkerType.Y:
-                        HeaderText = string.Format("{0} - {1}", Lang.typeMarkerDtlV2_Core, Lang.global_optCashType_O);
+                        // HeaderText = string.Format("{0} - {1}", Lang.typeMarkerDtlV2_Core, Lang.global_optCashType_O);
                         FunctionCd = ViewModelCode.MARKERDTLV2_Y;
                         wIOUType = "Y";
                         break;
 
                     case MarkerType.F:
-                        HeaderText = string.Format("{0} - {1}", Lang.typeMarkerDtlV2_Core, Lang.global_optCashType_F);
+                        // HeaderText = string.Format("{0} - {1}", Lang.typeMarkerDtlV2_Core, Lang.global_optCashType_F);
                         FunctionCd = ViewModelCode.MARKERDTLV2_F;
                         wIOUType = "F";
                         break;
 
                     case MarkerType.CH:
-                        HeaderText = string.Format("{0} - {1}", Lang.typeMarkerDtlV2_Core, Lang.global_optCashType_CH);
+                        //  HeaderText = string.Format("{0} - {1}", Lang.typeMarkerDtlV2_Core, Lang.global_optCashType_CH);
                         FunctionCd = ViewModelCode.MARKERDTLV2_CH;
                         wIOUType = "CH";
                         break;
@@ -369,18 +543,27 @@ namespace RollsMary.Agent.ViewModel.Popup {
             set {
                 Set(() => AgentSummaryCredit, ref __AgentSummaryCredit, value);
 
-                if (value != null && IsPageActionNew) {
+                if (value != null) {
                     List<Option> _rtn = new List<Option>();
 
                     foreach (var item in AgentSummaryCredit.Where(q => q.wAgentLevel >= 3)) {
                         _rtn.Add(new Option() { Key = item.wAgentCodeIn, Title = item.wAgentCode_Display });
                     }
 
-                    //AgentLst = _rtn;
+                    AgentLst = _rtn;
                 }
 
                 Cal_RollSource();
             }
+        }
+
+        private List<Option> __AgentLst;
+
+        public List<Option> AgentLst {
+            get {
+                return __AgentLst;
+            }
+            set { Set(() => AgentLst, ref __AgentLst, value); }
         }
 
         private ObservableCollection<GetIOUContractNoResult> __IOUConTractNoResult = new ObservableCollection<GetIOUContractNoResult>();
@@ -439,6 +622,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
 
+
+
+
+
         #endregion
 
         #region IsEnabled
@@ -477,6 +664,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 //LoadContactLst();
                 UcAgentVM.wAgentCodeIn = ((ModelBase)ParamIn).bAgentCodeIn;
             }
+
+
 
             base.Preload();
         }
@@ -619,6 +808,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 decimal _finalAmount = 0; //尾數
                 string _wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                 string _wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
+                string _wCreditAgentCName = UcAgentVM.wAgentCName;
                 string _wRollSource = "";
                 bool _wIsDirectCreditAcc = false;
                 bool _Over = false;
@@ -907,7 +1097,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentLevel == 3 || q.wIsDirectCreditAcc == 'Y').OrderByDescending(o => o.wAgentLevel).FirstOrDefault();
                         _wCreditAgentCodeIn = _AgentSummaryCredit.wAgentCodeIn;
                         _wCreditAgentCode_Display = _AgentSummaryCredit.wAgentCode_Display;
-
+                        _wCreditAgentCName = _AgentSummaryCredit.wCName;
                         _wRollSource = "CIO";
 
                         if (IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).Count() > 0) {
@@ -930,6 +1120,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             IOUSplitLst.Add(new IOUSplitModel() {
                                 wAgentCodeIn = _wCreditAgentCodeIn,
                                 wAgentCode_Display = _wCreditAgentCode_Display,
+                                wAgentCName = _wCreditAgentCName,
                                 wDisplayAmount = _finalAmount,
                                 wAmount = _finalAmount,
                                 wPendingAmount = _finalAmount,
@@ -1055,6 +1246,48 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 if (_Over) {
                     ShowDialogMessage(Lang.msgOverCredit, DialogType.Warning);
                 }
+
+                UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+                ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+                if (LoginInfo.wIOUCallingList_RowID == 0) {
+
+                    foreach (var item in IOUSplitLst) {
+                        _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                            RowID = 0,
+                            wAgentCodeIn = item.wAgentCodeIn,
+                            wAgentCode_Display = item.wAgentCode_Display,
+                            wAgentCName = item.wAgentCName,
+                            wKey = "",
+                            wStatus = "",
+                            IsCalled = false,
+                            wCurrCode = UcAmountVM.wCurrCode,
+                            wAmount = UcAmountVM.wAmount
+
+                        });
+                    }
+                }
+
+
+                if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+
+                    _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                        RowID = 0,
+                        wAgentCodeIn = "",
+                        wAgentCode_Display = "CIO",
+                        wAgentCName = "CIO",
+                        wKey = "",
+                        wStatus = "",
+                        IsCalled = false,
+                        wCurrCode = UcAmountVM.wCurrCode,
+                        wAmount = UcAmountVM.wAmount
+
+                    });
+                }
+
+
+
+                UcMarkerCallingListVM.CallingList = _CallingList;
+
             }
             // Cal_IOUSource();
             /// UpdateCreditDay("");
@@ -1083,6 +1316,21 @@ namespace RollsMary.Agent.ViewModel.Popup {
             oOutStandingAmountHKD = pTtlIOUAmountHKD - otmpTTLIOUAmountHKD;
         }
 
+        private void OnDialCommand(object pRecord) {
+            //Calling AgentAuthResult = (Calling)pRecord;
+
+            //bool rtnResult = false;
+            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+            //    IVRType = IVRType.CALL_AGENT,
+            //    pAgentCodeIn = AgentAuthResult.wAgentCodeIn,
+            //    pUpLvlAgentCodeIn = AgentAuthResult.wUpLvlAgentCodeIn,
+            //    pType = AgentAuthResult.wType
+            //});
+            //if (rtnResult)
+            //    base.Run_CloseCommand(PopupResultType.Success);
+
+        }
+
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
@@ -1090,4 +1338,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
     }
+
+
+
 }

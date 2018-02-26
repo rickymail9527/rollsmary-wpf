@@ -497,6 +497,8 @@
     <Compile Include="ResponseModels\Base\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetFollowTeamMember_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Base\GetIOUDialDtlRp.cs" />
+    <Compile Include="ResponseModels\Base\GetIOUDialRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentList_MDD_V2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripDtlList_Month_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripList_Month_MDDRp.cs" />
@@ -610,6 +612,7 @@
     <Compile Include="ResponseModels\Base\GetUsrSMSTel_BASERp.cs" />
     <Compile Include="ResponseModels\Base\SetDeptCommunicationRp.cs" />
     <Compile Include="ResponseModels\Base\SetDocumentWithAgentContractRp.cs" />
+    <Compile Include="ResponseModels\Base\SetIOUDialRp.cs" />
     <Compile Include="ResponseModels\Base\SetMthEndFxRateRp.cs" />
     <Compile Include="ResponseModels\Base\SetNameCardRp.cs" />
     <Compile Include="ResponseModels\Base\SetTransferCentreRollBackRp.cs" />

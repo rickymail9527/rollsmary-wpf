@@ -51,10 +51,12 @@
     <!--<ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">-->
     <DockPanel>
         <Border Style="{StaticResource BorderStyle_Header}" DockPanel.Dock="Top">
-         
-                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtPointsStatus}" />
+
+            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtMarkerCalculator}" />
             
         </Border>
+        
+        
         <DockPanel DockPanel.Dock="Top">
             
             
@@ -448,30 +450,7 @@
                 </Border>
                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3"  Height="auto">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                        <b:ListViewEx ItemsSource="{Binding CallingList, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
-                            <b:ListViewEx.View>
-                                <GridView>
-
-                                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" />
-                                    <GridViewColumn  >
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Grid>
-                                                    <Button Style="{StaticResource ButtonStyle_Called}" Command="{Binding PhoneCallCommand}" Visibility="{Binding IsCalled, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                    <Button Style="{StaticResource ButtonStyle_NotCalled}" Command="{Binding PhoneCallCommand}" Visibility="{Binding IsCalled, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-
-
-
-
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
+                        <uc:UcMarkerCallingListView DataContext="{Binding UcMarkerCallingListVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
                     </Border>
                 </Border>
 
@@ -483,14 +462,13 @@
         
         </DockPanel>
 
-
-      
-        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" Width="550">
+        <StackPanel>
+        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
             <b:ListViewEx.View>
                 <GridView>
                     
                     
-                    <GridViewColumn Width="180" Header="{x:Static lang:Lang.wAgent}" >
+                    <GridViewColumn Width="200" Header="{x:Static lang:Lang.wAgent}" >
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <ComboBox ItemsSource="{Binding DataContext.AgentLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
@@ -500,7 +478,7 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
-                    <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRollSource}">
+                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRollSource}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <ComboBox ItemsSource="{Binding DataContext.IOUSourceOptList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" SelectedValue="{Binding wRollSource}" DisplayMemberPath="Title" SelectedValuePath="Key" 
@@ -524,6 +502,117 @@
                 </GridView>
             </b:ListViewEx.View>
         </b:ListViewEx>
+
+
+        <Border Style="{StaticResource BorderStyle_Header}" >
+
+            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtRateCalculator}" />
+
+        </Border>
+
+
+
+        <Grid  >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition  />
+
+
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+
+
+
+            </Grid.RowDefinitions>
+
+            
+            <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="0" Grid.Row="0" >
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Text="{x:Static lang:Lang.txtOrgCurr}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
+                </Border>
+            </Border>
+            <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="0" Width="auto">
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCurrCode}" />
+                            <ComboBox
+                            Margin="10,0,0,0"
+                            DisplayMemberPath="wCName"
+                            ItemsSource="{Binding CurrCodeResult}"
+                            SelectedValue="{Binding wCurrCode}"
+                            SelectedValuePath="wCurrCode" />
+
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtFundOut}" Margin="10,0,0,0"/>
+
+                            
+
+                            <b:TextBoxEx Style="{StaticResource TextBoxStyle}" Margin="10,0,0,0">
+                                
+                                <TextBox.Text>
+                                    <Binding
+                                        Converter="{StaticResource AmountConvertor}"
+                                        ConverterParameter="K0"
+                                        Path="wAmount"
+                                        StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                        TargetNullValue="" />
+                                </TextBox.Text>
+                            </b:TextBoxEx>
+                            <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
+
+
+
+                        </StackPanel>
+                    </Border>
+            </Border>
+
+            <!--Row 1 -->
+            <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="0" Grid.Row="1" >
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Text="{x:Static lang:Lang.txtCurrCodeExchangeRemark}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" Foreground="Red"/>
+                </Border>
+            </Border>
+            <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="1">
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <StackPanel Orientation="Horizontal" >
+                            <TextBlock Text="{Binding wRateText}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" Foreground="Red" Margin="65,0,0,0"/>
+                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wSourceFxRate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"  Margin="10,0,0,0" Foreground="Red"/>
+                            
+                        </StackPanel>
+                    </Border>
+            </Border>
+
+            <!--Row 2-->
+            <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="0" Grid.Row="2" >
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Text="{x:Static lang:Lang.txtExchangeCurr}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
+                </Border>
+            </Border>
+            <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="2" >
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCurrCode}" />
+                            <ComboBox SelectedValue="{Binding wSourceCurrCode}" SelectedValuePath="wToCurrCode" DisplayMemberPath="wToCName" ItemsSource="{Binding SourceCurrCodeResult}"  />
+                            
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtTransactionValue}" Margin="10,0,0,0" />
+
+                            <TextBox Text="{Binding wSourceAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"/>
+                            <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
+
+
+
+                        </StackPanel>
+                    </Border>
+            </Border>
+
+
+            
+
+        </Grid>
+
+        </StackPanel>
 
     </DockPanel>
 

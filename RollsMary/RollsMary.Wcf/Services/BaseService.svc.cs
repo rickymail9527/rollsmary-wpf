@@ -1345,20 +1345,16 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentSummaryCredit_UpLvl_V3Rp GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
-        {
+        public GetAgentSummaryCredit_UpLvl_V3Rp GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
             GetAgentSummaryCredit_UpLvl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_V3Rp();
             string _msg = string.Empty;
 
-            try
-            {
+            try {
                 BaseInfo _info = new BaseInfo();
                 _rp.wLst = _info.GetAgentSummaryCredit_UpLvl_V3(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
@@ -1384,20 +1380,16 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
-        {
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
             GetAgentSummaryCredit_UpLvl_Dtl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_Dtl_V3Rp();
             string _msg = string.Empty;
 
-            try
-            {
+            try {
                 BaseInfo _info = new BaseInfo();
                 _rp.wLst = _info.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
@@ -1423,20 +1415,16 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt)
-        {
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
             GetAgentSummaryCredit_Dtl_V3Rp _rp = new GetAgentSummaryCredit_Dtl_V3Rp();
             string _msg = string.Empty;
 
-            try
-            {
+            try {
                 BaseInfo _info = new BaseInfo();
                 _rp.wLst = _info.GetAgentSummaryCredit_Dtl_V3(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
@@ -2754,5 +2742,56 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+
+        public GetIOUDialRp GetIOUDial(GetByRowIdRt_Base pRt) {
+            GetIOUDialRp _rp = new GetIOUDialRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetIOUDial(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetIOUDialDtlRp GetIOUDialDtl(GetByRowIdRt_Base pRt) {
+            GetIOUDialDtlRp _rp = new GetIOUDialDtlRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetIOUDialDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SetIOUDialRp SetIOUDial(SetIOUDialRt pRt) {
+            SetIOUDialRp _rp = new SetIOUDialRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SetIOUDial(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
     }
 }
