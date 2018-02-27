@@ -66,7 +66,7 @@
                 Style="{StaticResource ButtonStyle_Photo_Previous}" />
 
             <StackPanel>
-                <StackPanel HorizontalAlignment="Center" Orientation="Vertical">
+                <StackPanel HorizontalAlignment="Left"  Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize2}" Text="{Binding wTeamName}" />
 
 
@@ -74,7 +74,7 @@
 
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize2}" Text="{Binding wPhone}" />
-                        <StackPanel
+                        <!--<StackPanel
                             HorizontalAlignment="Left"
                             Orientation="Horizontal"
                             Visibility="{Binding wIsMainInCharge, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -90,19 +90,21 @@
                                 Foreground="#dea067"
                                 Style="{StaticResource TextStyle_CRMBarDataSize2}"
                                 Text=")" />
-                        </StackPanel>
+                        </StackPanel>-->
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal">
+                <StackPanel HorizontalAlignment="Left"  Orientation="Vertical">
                     <TextBlock
                         VerticalAlignment="Top"
                         Style="{StaticResource TextStyle_CRMBarNormalLabel}"
                         Text="{Binding wTitleLeader}" />
-                    <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize2}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize2}">
                         <Run Text="{Binding wLeaderCName}" />
                         <LineBreak />
                         <Run Text="{Binding wLeaderPhone}" />
-                    </TextBlock>
+                        </TextBlock>
+                    </StackPanel>
                 </StackPanel>
             </StackPanel>
 
