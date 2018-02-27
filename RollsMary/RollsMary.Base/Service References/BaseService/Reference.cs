@@ -3500,7 +3500,13 @@ namespace RollsMary.Base.BaseService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wKeyField;
@@ -3557,6 +3563,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCName {
+            get {
+                return this.wAgentCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCNameField, value) != true)) {
+                    this.wAgentCNameField = value;
+                    this.RaisePropertyChanged("wAgentCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCodeIn {
             get {
                 return this.wAgentCodeInField;
@@ -3565,6 +3584,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }

@@ -76,6 +76,12 @@ namespace RollsMary.Marker.ViewModel {
                 _UcCompAllStatusVM.Cleanup();
             }
 
+            if (__UcMarkerCallingListVM != null) {
+                __UcMarkerCallingListVM.Cleanup();
+            }
+
+
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MarkerDtlV2ViewModel>(TypeKey);
@@ -1066,6 +1072,16 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => AgentLst, ref __AgentLst, value); }
         }
 
+        private UcMarkerCallingListViewModel __UcMarkerCallingListVM;
+
+        public UcMarkerCallingListViewModel UcMarkerCallingListVM {
+            get {
+                if (__UcMarkerCallingListVM == null) { __UcMarkerCallingListVM = new UcMarkerCallingListViewModel(); }
+                return __UcMarkerCallingListVM;
+            }
+            set { Set(() => UcMarkerCallingListVM, ref __UcMarkerCallingListVM, value); }
+        }
+
         private decimal __wMaxPenaltyAmount = 0;
 
         public decimal wMaxPenaltyAmount {
@@ -1237,6 +1253,7 @@ namespace RollsMary.Marker.ViewModel {
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
+                    case "MARKERIVR":
                         PageMarkerType = MarkerType.IOU;
                         break;
 
@@ -1270,6 +1287,12 @@ namespace RollsMary.Marker.ViewModel {
                 UcAgentVM.wIsEnabled = false;
                 UcAgentVM_Rolling.wIsEnabled = false;
             }
+
+            //if (ParamIn.bFunctionCd == "MARKERIVR" && !string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+
+            //    //this.UcMarkerCallingListVM.CallingList = (ObservableCollection<IOUCallingListModel>)ParamIn.bData;
+            //    UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+            //}
 
             InitYearMth();
 
@@ -1363,6 +1386,14 @@ namespace RollsMary.Marker.ViewModel {
                 if (ParamIn.bAgentCodeIn != null) {
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //UcAgentVM.wIsEnabled = false;
+                }
+
+                if (ParamIn.bFunctionCd == "MARKERIVR") {
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    UcAmountVM.wCurrCode = _amt[0];
+                    UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
+
+
                 }
 
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {
@@ -2165,7 +2196,7 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private async void LoadAgentCreditSummary(string pAgentCodeIn) {
-            Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode="HKD" });
+            Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
 
             if (_rp.msg == "OK") {
                 MarkerCreditTabItem = new ObservableCollection<TabItem>();
@@ -3165,7 +3196,17 @@ namespace RollsMary.Marker.ViewModel {
                     if (_Over) {
                         ShowDialogMessage(Lang.msgOverCredit, DialogType.Warning);
                     }
+
+                    if (ParamIn.bFunctionCd == "MARKERIVR" && ParamIn.bAgentCodeIn == UcAgentVM.wAgentCodeIn && ParamIn.bData != null) {
+
+                        this.UcMarkerCallingListVM.CallingList = (ObservableCollection<IOUCallingListModel>)ParamIn.bData;
+
+                    } else {
+                        LoadCallingList();
+                    }
                 }
+
+
                 Cal_IOUSource();
                 UpdateCreditDay("");
             }
@@ -3972,6 +4013,55 @@ namespace RollsMary.Marker.ViewModel {
                 SetTelebetTranDtlRp _setTranDtlRp = __repository.SetTelebetTranDtl(_tranDtldata, 'U');
             }
         }
+
+
+        private void LoadCallingList() {
+
+            UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+            ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+            if (LoginInfo.wIOUCallingList_RowID == 0) {
+
+                foreach (var item in IOUSplitLst) {
+                    _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                        RowID = 0,
+                        wAgentCodeIn = item.wAgentCodeIn,
+                        wAgentCode_Display = item.wAgentCode_Display,
+                        wAgentCName = item.wAgentCName,
+                        wKey = "",
+                        wStatus = "",
+                        IsCalled = false,
+                        wCurrCode = UcAmountVM.wCurrCode,
+                        wAmount = UcAmountVM.wAmount,
+                        wGuid = ""
+
+                    });
+                }
+            }
+
+
+            if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+
+                _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                    RowID = 0,
+                    wAgentCodeIn = "",
+                    wAgentCode_Display = "CIO",
+                    wAgentCName = "CIO",
+                    wKey = "",
+                    wStatus = "",
+                    IsCalled = false,
+                    wCurrCode = UcAmountVM.wCurrCode,
+                    wAmount = UcAmountVM.wAmount,
+                    wGuid = ""
+
+                });
+            }
+
+
+
+            UcMarkerCallingListVM.CallingList = _CallingList;
+
+        }
+
         #endregion private functions
 
 

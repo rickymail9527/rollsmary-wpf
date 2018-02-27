@@ -1074,13 +1074,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetIOUDialResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIOUDialDtl")]
-		public ISingleResult<GetIOUDialDtlResult> GetIOUDialDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetIOUDialDtlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetIOUDial")]
 		public ISingleResult<SetIOUDialResult> SetIOUDial([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLIOUDial, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLIOUDialDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="UniqueIdentifier")] System.Nullable<System.Guid> pFlowGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -1088,6 +1081,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetIOUDialResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIOUDialDtl")]
+		public ISingleResult<GetIOUDialDtlResult> GetIOUDialDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetIOUDialDtlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -51331,6 +51331,32 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
+	public partial class SetIOUDialResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetIOUDialResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetIOUDialDtlResult
 	{
 		
@@ -51349,6 +51375,10 @@ namespace RollsMary.Data.DataContext.BaseContext
 		private System.DateTime _wUpdDt;
 		
 		private string _wType;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
 		
 		public GetIOUDialDtlResult()
 		{
@@ -51466,7 +51496,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wType
 		{
 			get
@@ -51481,29 +51511,35 @@ namespace RollsMary.Data.DataContext.BaseContext
 				}
 			}
 		}
-	}
-	
-	public partial class SetIOUDialResult
-	{
 		
-		private System.Nullable<long> _RowID;
-		
-		public SetIOUDialResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
 		{
 			get
 			{
-				return this._RowID;
+				return this._wAgentCode_Display;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wAgentCode_Display != value))
 				{
-					this._RowID = value;
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
 				}
 			}
 		}

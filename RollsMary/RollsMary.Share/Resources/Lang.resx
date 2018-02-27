@@ -26044,5 +26044,13 @@
    <data name="txtFundOut" xml:space="preserve">
      <value>提取金額</value>
    </data>
-  
+  <data name="txtChangeToNewMarker" xml:space="preserve">
+     <value>轉入新增借貸</value>
+   </data>
+  <data name="txtMsgNotCallingErr" xml:space="preserve">
+     <value>未有已電</value>
+   </data>
+  <data name="txtReset" xml:space="preserve">
+     <value>重設</value>
+   </data>
 </root>

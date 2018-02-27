@@ -20566,6 +20566,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉入新增借貸.
+        /// </summary>
+        public static string txtChangeToNewMarker {
+            get {
+                return ResourceManager.GetString("txtChangeToNewMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 圖表.
         /// </summary>
         public static string txtChart {
@@ -34162,6 +34171,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未有已電.
+        /// </summary>
+        public static string txtMsgNotCallingErr {
+            get {
+                return ResourceManager.GetString("txtMsgNotCallingErr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 權限只能使用英文.
         /// </summary>
         public static string txtMsgOnlyEnglishCharacterAllowed {
@@ -40739,6 +40757,15 @@ namespace RollsMary.Share.Resources {
         public static string txtResendPwd {
             get {
                 return ResourceManager.GetString("txtResendPwd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 重設.
+        /// </summary>
+        public static string txtReset {
+            get {
+                return ResourceManager.GetString("txtReset", resourceCulture);
             }
         }
         

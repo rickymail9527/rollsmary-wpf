@@ -31,6 +31,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
         #endregion
         #region getter and setter
+        private bool __IsCalled = false;
+        public bool IsCalled { get { return __IsCalled; } set { Set(() => IsCalled, ref __IsCalled, value); } }
+
+
         private ObservableCollection<IOUCallingListModel> __CallingList;
         public ObservableCollection<IOUCallingListModel> CallingList { get { return __CallingList; } set { Set(() => CallingList, ref __CallingList, value); } }
 
@@ -43,6 +47,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private ObservableCollection<GetIOUDialDtlResult> __DtlList;
         public ObservableCollection<GetIOUDialDtlResult> DtlList { get { return __DtlList; } set { Set(() => DtlList, ref __DtlList, value); } }
+
+
+
+
+        private decimal __Amount = 0;
+        public decimal Amount { get { return __Amount; } set { Set(() => Amount, ref __Amount, value); } }
+
+        private string __Currcode = "";
+        public string Currcode { get { return __Currcode; } set { Set(() => Currcode, ref __Currcode, value); } }
 
 
 
@@ -119,6 +132,63 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
 
+        public async void LoadCallingList() {
+            try {
+                //List<GetIOUDialResult> _listhdr = new List<GetIOUDialResult>();
+                //List<GetIOUDialDtlResult> _listdtl = new List<GetIOUDialDtlResult>();
+                List<IOUCallingListModel> _CallingList = new List<IOUCallingListModel>();
+                decimal _amount = 0;
+                string _currCode = "";
+
+                GetIOUDialRp _c = await __repository.GetIOUDialAsync(new GetByRowIdRt_Base { RowID = LoginInfo.wIOUCallingList_RowID });
+                if (_c.msg == "OK") {
+                    if (_c.wRecordCount > 0) {
+                        Hdrlist = new ObservableCollection<GetIOUDialResult>(_c.wLst.ToList());
+                        _currCode = Hdrlist.FirstOrDefault().wCurrCode;
+                        _amount = Hdrlist.FirstOrDefault().wAmount;
+                    }
+                }
+
+                GetIOUDialDtlRp _d = await __repository.GetIOUDialDtlAsync(new GetByRowIdRt_Base { RowID = LoginInfo.wIOUCallingList_RowID });
+                if (_c.msg == "OK") {
+                    if (_d.wRecordCount > 0) {
+                        DtlList = new ObservableCollection<GetIOUDialDtlResult>(_d.wLst.ToList());
+                        foreach (var item in DtlList) {
+                            _CallingList.Add(new IOUCallingListModel() {
+                                RowID = item.RowID,
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wKey = item.wKey,
+                                IsCalled = (item.wStatus == "1200"),
+                                wAgentCName = item.wAgentCName,
+                                wAmount = Amount,
+                                wStatus = item.wStatus,
+                                wAgentCode_Display = item.wAgentCode_Display,
+                                wCurrCode = Currcode,
+                                wGuid = Hdrlist.FirstOrDefault().wGuid
+
+                            });
+                        }
+                    }
+                }
+
+                this.CallingList = new ObservableCollection<IOUCallingListModel>(_CallingList);
+
+                if (DtlList.Where(x => x.wStatus == "1200").Any()) IsCalled = true;
+
+                Currcode = _currCode;
+                Amount = _amount;
+
+
+
+            } catch (System.Exception) {
+
+                throw;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
 
 
 
@@ -131,6 +201,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     string _agentCodeIn = _list.Where(x => x.wStatus == "1200").FirstOrDefault().wAgentCodeIn;
 
                     this.CallingList.Where(x => x.wAgentCodeIn == _agentCodeIn).FirstOrDefault().IsCalled = true;
+                    IsCalled = true;
                 }
             }
 

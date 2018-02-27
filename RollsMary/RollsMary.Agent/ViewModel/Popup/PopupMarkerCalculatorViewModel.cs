@@ -4,6 +4,7 @@ using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Marker.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -28,6 +29,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 __UcAgentVM.PropertyChanged -= _UcAgentVM_PropertyChanged;
                 __UcAgentVM.Cleanup();
             }
+            if (__UcMarkerCallingListVM != null) {
+                __UcMarkerCallingListVM.Cleanup();
+            }
+
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupMarkerCalculatorViewModel>(TypeKey);
         }
@@ -59,6 +64,28 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return __dialCommand;
             }
         }
+
+
+        private ICommand __ChangeToMarkerPageCommand;
+        public ICommand ChangeToMarkerPageCommand {
+            get {
+                if (__ChangeToMarkerPageCommand == null) {
+                    __ChangeToMarkerPageCommand = new RelayCommand(() => CreatePageMarkerDtl());
+                }
+                return __ChangeToMarkerPageCommand;
+            }
+        }
+
+        private ICommand __UnlockCommand;
+        public ICommand UnlockCommand {
+            get {
+                if (__UnlockCommand == null) {
+                    __UnlockCommand = new RelayCommand(() => OnUnlockCommand());
+                }
+                return __UnlockCommand;
+            }
+        }
+
 
         #endregion
 
@@ -190,10 +217,11 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private string _wTxtAmountHKD = Lang.global_txtAmountHKD;
         public string wTxtAmountHKD { get { return _wTxtAmountHKD; } set { Set(() => wTxtAmountHKD, ref _wTxtAmountHKD, value); } }
 
+        private bool __IsCalled = false;
+        public bool IsCalled { get { return __IsCalled; } set { Set(() => IsCalled, ref __IsCalled, value); } }
 
-
-
-
+        private bool __IsEnable = true;
+        public bool IsEnable { get { return __IsEnable; } set { Set(() => IsEnable, ref __IsEnable, value); } }
 
 
         public List<CurrencyModel> CurrCodeResult {
@@ -402,7 +430,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public UcMarkerCallingListViewModel UcMarkerCallingListVM {
             get {
-                if (__UcMarkerCallingListVM == null) { __UcMarkerCallingListVM = new UcMarkerCallingListViewModel(); }
+                if (__UcMarkerCallingListVM == null) {
+                    __UcMarkerCallingListVM = new UcMarkerCallingListViewModel();
+                    __UcMarkerCallingListVM.PropertyChanged += __UcMarkerCallingListVM_PropertyChanged;
+                }
                 return __UcMarkerCallingListVM;
             }
             set { Set(() => UcMarkerCallingListVM, ref __UcMarkerCallingListVM, value); }
@@ -663,7 +694,16 @@ namespace RollsMary.Agent.ViewModel.Popup {
             if (ParamIn != null) {
                 //LoadContactLst();
                 UcAgentVM.wAgentCodeIn = ((ModelBase)ParamIn).bAgentCodeIn;
+
+                //LoginInfo.wIOUCallingList_AgentCodeIn = ((ModelBase)ParamIn).bAgentCodeIn;
+                //LoginInfo.wIOUCallingList_RowID = 116;
+                //IsEnable = false;
+
+                if (((ModelBase)ParamIn).bAgentCodeIn == LoginInfo.wIOUCallingList_AgentCodeIn && LoginInfo.wIOUCallingList_RowID != 0) {
+                    this.UcMarkerCallingListVM.LoadCallingList();
+                }
             }
+
 
 
 
@@ -719,49 +759,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
-
-
-        //private async void LoadIOUTran_ByGuid(string pGuid) {
-        //    GetIOUTran_ByGuidRp _rp = await __repository.GetIOUTran_ByGuidAsync(new GetIOUTran_ByGuidRt() { pGuid = pGuid });
-        //    if (_rp.msg == "OK") {
-        //        if (_rp.wRecordCount > 0) {
-
-
-        //            foreach (var item in _rp.wLst) {
-        //                IOUSplitLst.Add(new IOUSplitModel() {
-        //                    wAgentCodeIn = item.wAgentCodeIn,
-        //                    wAgentCode_Display = item.wAgentCode_Display,
-        //                    RowID = item.RowID,
-        //                    wRefNo = item.wRefNo,
-        //                    wDisplayAmount = item.wDisplayAmount,
-        //                    wAmount = item.wAmount,
-        //                    wPendingAmount = item.wPendingAmount,
-        //                    wPenaltyRtnAmount = item.wPenaltyRtnAmount,
-        //                    wPenaltyAmount = item.wPenaltyAmount,
-        //                    wTTLPendingAmount = item.wTTLPendingAmount,
-        //                    wMaxIOUHoldAmt = item.wMaxIOUHoldAmt,
-        //                    wTTLMaxIOUHoldAmt = item.wTTLMaxIOUHoldAmt,
-        //                    wTranType = item.wTranType,
-        //                    wRollSource = item.wRollSource,
-        //                    wContractNo = item.wContractNo,
-
-        //                    wCreditDay = item.wCreditDay,
-        //                    wPenaltyRate = item.wPenaltyRate,
-        //                    wBadDebt = item.wBadDebt,
-
-        //                    wConditionType = item.wConditionType
-        //                });
-
-        //            }
-
-
-
-
-        //        } else {
-        //            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-        //        }
-        //    }
-        //}
 
 
         private void Cal_RollSource() {
@@ -1247,16 +1244,37 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     ShowDialogMessage(Lang.msgOverCredit, DialogType.Warning);
                 }
 
-                UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
-                ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
-                if (LoginInfo.wIOUCallingList_RowID == 0) {
 
-                    foreach (var item in IOUSplitLst) {
+                if (!IsCalled) {
+                    UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+                    ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+                    if (LoginInfo.wIOUCallingList_RowID == 0) {
+
+                        foreach (var item in IOUSplitLst) {
+                            _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                                RowID = 0,
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCode_Display = item.wAgentCode_Display,
+                                wAgentCName = item.wAgentCName,
+                                wKey = "",
+                                wStatus = "",
+                                IsCalled = false,
+                                wCurrCode = UcAmountVM.wCurrCode,
+                                wAmount = UcAmountVM.wAmount,
+                                wGuid = ""
+
+                            });
+                        }
+                    }
+
+
+                    if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+
                         _CallingList.Add(new Base.Model.IOUCallingListModel() {
                             RowID = 0,
-                            wAgentCodeIn = item.wAgentCodeIn,
-                            wAgentCode_Display = item.wAgentCode_Display,
-                            wAgentCName = item.wAgentCName,
+                            wAgentCodeIn = "",
+                            wAgentCode_Display = "CIO",
+                            wAgentCName = "CIO",
                             wKey = "",
                             wStatus = "",
                             IsCalled = false,
@@ -1266,35 +1284,19 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                         });
                     }
+
+
+
+                    UcMarkerCallingListVM.CallingList = _CallingList;
                 }
-
-
-                if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
-
-                    _CallingList.Add(new Base.Model.IOUCallingListModel() {
-                        RowID = 0,
-                        wAgentCodeIn = "",
-                        wAgentCode_Display = "CIO",
-                        wAgentCName = "CIO",
-                        wKey = "",
-                        wStatus = "",
-                        IsCalled = false,
-                        wCurrCode = UcAmountVM.wCurrCode,
-                        wAmount = UcAmountVM.wAmount,
-                        wGuid = ""
-
-                    });
-                }
-
-
-
-                UcMarkerCallingListVM.CallingList = _CallingList;
-
             }
             // Cal_IOUSource();
             /// UpdateCreditDay("");
             //}
         }
+
+
+
 
         private void Cal_RealAmount(decimal pTtlIOUAmount, decimal pTtlIOUAmountHKD, decimal pBal, decimal ptmpIOUAmountHKD, decimal ptmpTTLIOUAmountHKD, out decimal oRealAmount, out decimal otmpTTLIOUAmountHKD, out decimal oOutStandingAmountHKD) {
             oRealAmount = pTtlIOUAmount * (ptmpIOUAmountHKD / pTtlIOUAmountHKD);
@@ -1333,12 +1335,58 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         }
 
+        private void CreatePageMarkerDtl() {
+
+
+
+            CreatePage(typeof(MarkerDtlV2View).Module.Name, typeof(MarkerDtlV2View).FullName, "MARKERIVR",
+                new ModelBase() {
+                    bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
+                    bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
+                    bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
+                },
+                ActionType.INSERT);
+
+            PopupClose(true);
+
+
+        }
+
+        private void __UcMarkerCallingListVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
+            if (e.PropertyName == "IsCalled") {
+                this.IsCalled = this.UcMarkerCallingListVM.IsCalled;
+                IsEnable = !IsCalled;
+            } else if (e.PropertyName == "Currcode")
+                this.UcAmountVM.wCurrCode = this.UcMarkerCallingListVM.Currcode;
+            else if (e.PropertyName == "Amount")
+                this.UcAmountVM.wAmount = this.UcMarkerCallingListVM.Amount;
+
+
+
+
+        }
+
+        private void OnUnlockCommand() {
+
+            LoginInfo.wIOUCallingList_AgentCodeIn = "";
+            LoginInfo.wIOUCallingList_RowID = 0;
+            IsCalled = true;
+            UcAmountVM.wCurrCode = "";
+            UcAmountVM.wAmount = 0;
+            UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+            IsEnable = true;
+
+        }
+
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
+
+
     }
 
 
