@@ -116,6 +116,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\DeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />

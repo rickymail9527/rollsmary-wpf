@@ -51038,6 +51038,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 原跟進入場拍卡/行動碼記錄報表.
+        /// </summary>
+        public static string typeAGENTMDCONTACTNOTERPT_Report {
+            get {
+                return ResourceManager.GetString("typeAGENTMDCONTACTNOTERPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD公司卡.
         /// </summary>
         public static string typeAGENTMDLST_Core {
