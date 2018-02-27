@@ -623,10 +623,6 @@ namespace CRM.Booking.ViewModel {
             return base.Before_SaveCommand();
         }
 
-        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            this.LoadData(this.BookingRid, this.BookingHotelRid);
-        }
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             this.DeleteTravelAgencyInvoiceData(pParam.bData as GetTravelAgencyInvoiceResult);
         }
@@ -1245,12 +1241,16 @@ namespace CRM.Booking.ViewModel {
             GetRoomBookingLstByHotelRidResult _result = pRecord as GetRoomBookingLstByHotelRidResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
             CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
+
+            this.LoadData(this.BookingRid, this.BookingHotelRid);
         }
 
         private void EditTravelAgencyInvoicRecord(object pRecord) {
             GetTravelAgencyInvoiceResult _result = pRecord as GetTravelAgencyInvoiceResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TRAVELAGENCYINVOICEDTL };
             CreatePopup(typeof(TravelAgencyInvoiceDtlView), "", _param, true, ActionType.UPDATE);
+
+            this.LoadData(this.BookingRid, this.BookingHotelRid);
         }
 
         private void DisplayStatus(string pStatus) {
@@ -1615,6 +1615,8 @@ namespace CRM.Booking.ViewModel {
                 RoomBookingRecord.wHotelName = (ParamIn.bData as GetHotelBookingRequestResult)?.wHotelCodeSCV;
                 ModelBase _param = new ModelBase() { bRowID = BookingHotelRid, bData = RoomBookingRecord, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
                 CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.INSERT, true, false);
+
+                this.LoadData(this.BookingRid, this.BookingHotelRid);
             } else {
                 MessageBox.Show(Lang.msg_saveHotelBookingFirst);
             }
@@ -1640,6 +1642,8 @@ namespace CRM.Booking.ViewModel {
                 };
                 ModelBase _param = new ModelBase() { bRowID = -1, bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.TRAVELAGENCYINVOICEDTL };
                 CreatePopup(typeof(TravelAgencyInvoiceDtlView), "", _param, true, ActionType.INSERT);
+
+                this.LoadData(this.BookingRid, this.BookingHotelRid);
             } else {
                 MessageBox.Show(Lang.msg_saveHotelBookingFirst);
             }
