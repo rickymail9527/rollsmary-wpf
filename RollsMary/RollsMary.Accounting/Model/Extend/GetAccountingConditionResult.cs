@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RollsMary.Share.Global.Constants;
+using System;
 
 namespace RollsMary.Accounting.AccountingService {
 
@@ -8,9 +9,9 @@ namespace RollsMary.Accounting.AccountingService {
             get { return _wQueryValue_Real; }
             set { _wQueryValue_Real = value; }
         }
-        public decimal wResultValue_Display {
+        public string wResultValue_Display {
             get {
-                return (wResultValue == null ? 0 : Math.Round(((Convert.ToDecimal(wResultValue)) * 100), 2));
+                return (wResultValue == null ? "" : Math.Round(((Convert.ToDecimal(wResultValue)) * 100), 2).ToString(ConstantString.STR_AMT_FORMAT_SHORT));
             }
         }
     }

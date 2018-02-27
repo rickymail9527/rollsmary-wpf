@@ -403,6 +403,9 @@
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingAgentShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -503,6 +506,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingConditionRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingIncomeRp.datasource">

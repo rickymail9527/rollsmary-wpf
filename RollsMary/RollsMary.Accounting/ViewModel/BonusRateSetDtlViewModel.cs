@@ -52,6 +52,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SetDtlTitleName(Lang.typeBONUSRATESETDTL_Core + ":" + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
                 LoadCase();
+                LoadAgentShare();
+
                 if (ParamIn.bActionType == ActionType.EDIT) {
                     LoadData();
                 } else {
@@ -74,6 +76,16 @@ namespace RollsMary.Accounting.ViewModel {
                 return __cmdAddNew;
             }
         }
+
+        private ICommand __cmdAddNewAgentShare;
+        public ICommand CmdAddNewAgentShare {
+            get {
+                if (__cmdAddNewAgentShare == null) {
+                    __cmdAddNewAgentShare = new RelayCommand(() => AddNewAgentShareDtl());
+                }
+                return __cmdAddNewAgentShare;
+            }
+        }
         #endregion 
 
         public override bool Before_SaveCommand() {
@@ -88,9 +100,6 @@ namespace RollsMary.Accounting.ViewModel {
                         PageActionType = ActionType.EDIT;
                     }
                     LoadData();
-                    //else {
-                    //    Run_CloseCommand();
-                    //}                    
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Bonus Rate Setting Detail", ParamIn.bActionType.ToString(), ex.Message));
@@ -125,6 +134,24 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<Option> __AgentShareLst;
+        public ObservableCollection<Option> AgentShareLst {
+            get { return this.__AgentShareLst; }
+            set {
+                Set(() => AgentShareLst, ref __AgentShareLst, value);
+                RaisePropertyChanged("AgentShareLst");
+            }
+        }
+
+        private string __SelectedAgentShare;
+        public string SelectedAgentShare {
+            get {
+                return __SelectedAgentShare;
+            }
+            set {
+                Set(() => SelectedAgentShare, ref __SelectedAgentShare, value);
+            }
+        }
 
         private decimal __wQueryValue;
         public decimal wQueryValue {
@@ -143,6 +170,16 @@ namespace RollsMary.Accounting.ViewModel {
             }
             set {
                 Set(() => wResultValue, ref __wResultValue, value);
+            }
+        }
+
+        private decimal __wResultValue_AgentShare;
+        public decimal wResultValue_AgentShare {
+            get {
+                return __wResultValue_AgentShare;
+            }
+            set {
+                Set(() => wResultValue_AgentShare, ref __wResultValue_AgentShare, value);
             }
         }
 
@@ -194,7 +231,25 @@ namespace RollsMary.Accounting.ViewModel {
         private void LoadCase() {
             QueryCaseLst = new ObservableCollection<Option>();
             QueryCaseLst.Add(new Option() { Title = Lang.txtEqualOrBelow, Key = "<=" });
-            QueryCaseLst.Add(new Option() { Title = Lang.txtEqualOrAbove, Key = "=>" });
+            QueryCaseLst.Add(new Option() { Title = Lang.txtEqualOrAbove, Key = ">=" });
+        }
+
+        private async void LoadAgentShare() {
+            IsBusy = true;
+            try {
+                AgentShareLst = new ObservableCollection<Option>();
+                GetAccountingAgentShareRp _u = await __repository.GetAccountingAgentShareAsync(new GetAccountingAgentShareRt { pAgentCodeIn = "" });
+                if (_u.wRecordCount > 0 && _u.msg == "OK") {
+                    foreach (GetAccountingAgentShareResult _rc in _u.wLst.OrderBy(s => s.wAgentCode_Display).ToList()) {
+                        AgentShareLst.Add(new Option() { Title = _rc.wAgentCode_Display, Key = _rc.wAgentCodeIn });
+                    }
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Condition Details(Load Agent Share)", ParamIn.bActionType.ToString(), ex.Message));
+                IsBusy = false;
+            } finally {
+                IsBusy = false;
+            }
         }
 
         private void LoadData() {
@@ -206,7 +261,7 @@ namespace RollsMary.Accounting.ViewModel {
                     AccountingCondition = new ObservableCollection<GetAccountingConditionResult>();
                     AccountingConditionByAgent = new ObservableCollection<GetAccountingConditionResult>();
 
-                    foreach (GetAccountingConditionResult _rec in _u.wLst.Where(q => q.wQueryType == __curQueryType).OrderBy(s => s.wSeqNo)) {
+                    foreach (GetAccountingConditionResult _rec in _u.wLst.Where(q => q.wQueryType == __curQueryType).OrderByDescending(s => s.wSeqNo)) {
                         GetAccountingConditionResult _rc = new GetAccountingConditionResult();
                         _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
                         _rc.wQueryValue_Real = Convert.ToDecimal(_rc.wQueryValue);
@@ -233,34 +288,63 @@ namespace RollsMary.Accounting.ViewModel {
         private bool SaveData(ActionType _actionType) {
 
             try {
-                List<GetAccountingMiscResult> _lst = new List<GetAccountingMiscResult>();
-                GetAccountingMiscResult _rc = new GetAccountingMiscResult();
+                List<GetAccountingConditionResult> _lst = new List<GetAccountingConditionResult>();
+                GetAccountingConditionResult _rc = new GetAccountingConditionResult();
 
-                //foreach (MiscRowItemModel _rec in AccountingMiscListByGroup.ToList()) {
-                //    foreach (MiscColumnItemModel _itemLst in _rec.ItemList.ToList()) {
-                //        _rc = new GetAccountingMiscResult();
-                //        _rc.RecordState = _itemLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                //        _rc.RowID = _itemLst.wRid;
-                //        _rc.wAccountingMiscItemRid = _itemLst.wAccountingMiscItemRid;
-                //        _rc.wCompNo = _rec.wCompNo;
-                //        _rc.wYearMth = __curYearMth;
-                //        _rc.wCurrCode = _itemLst.wCurrCode;
-                //        _rc.wAmt = _itemLst.wAmt;
-                //        _rc.wStatus = 'A';
-                //        _rc.wCrtBy = (long)base.UpdateUserRid;
-                //        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                //        _rc.wUpdby = (long)base.UpdateUserRid;
-                //        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                //        _lst.Add(_rc);
-                //    }
-                //}
+                foreach (GetAccountingConditionResult _rec in AccountingCondition.ToList()) {
+                    _rc = new GetAccountingConditionResult();
 
-                SetAccountingMiscRt _rt = new SetAccountingMiscRt();
+                    _rc.RecordState = (_rec.RowID == 0 && _rec.RecordState != "D") ? "I" : ((_rec.RowID > 0 && _rec.RecordState == "D") ? "D" : "N");
+                    _rc.RowID = _rec.RowID;
+                    _rc.wSeqNo = _rec.wSeqNo;
+                    _rc.wQueryType = _rec.wQueryType;
+                    _rc.wQueryCase = _rec.wQueryCase;
+                    _rc.wQueryValue = _rec.wQueryValue;
+                    _rc.wQueryDataType = _rec.wQueryDataType;
+                    _rc.wResultParamName = _rec.wResultParamName;
+                    _rc.wResultValue = _rec.wResultValue;
+                    _rc.wResultDataType = _rec.wResultDataType;
+                    _rc.wEffectYearMth = _rec.wEffectYearMth;
+                    _rc.wExpiryYearMth = _rec.wExpiryYearMth;
+                    _rc.wDesc = _rec.wDesc;
+                    _rc.wStatus = 'A';
+                    _rc.wCrtBy = (long)base.UpdateUserRid;
+                    _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                    _rc.wUpdBy = (long)base.UpdateUserRid;
+                    _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                    _lst.Add(_rc);
+                }
+
+                foreach (GetAccountingConditionResult _rec in AccountingConditionByAgent.ToList()) {
+                    _rc = new GetAccountingConditionResult();
+
+                    _rc.RecordState = (_rec.RowID == 0 && _rec.RecordState != "D") ? "I" : ((_rec.RowID > 0 && _rec.RecordState == "D") ? "D" : "N");
+                    _rc.RowID = _rec.RowID;
+                    _rc.wSeqNo = _rec.wSeqNo;
+                    _rc.wQueryType = _rec.wQueryType;
+                    _rc.wQueryCase = _rec.wQueryCase;
+                    _rc.wQueryValue = _rec.wQueryValue;
+                    _rc.wQueryDataType = _rec.wQueryDataType;
+                    _rc.wResultParamName = _rec.wResultParamName;
+                    _rc.wResultValue = _rec.wResultValue;
+                    _rc.wResultDataType = _rec.wResultDataType;
+                    _rc.wEffectYearMth = _rec.wEffectYearMth;
+                    _rc.wExpiryYearMth = _rec.wExpiryYearMth;
+                    _rc.wDesc = _rec.wDesc;
+                    _rc.wStatus = 'A';
+                    _rc.wCrtBy = (long)base.UpdateUserRid;
+                    _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                    _rc.wUpdBy = (long)base.UpdateUserRid;
+                    _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                    _lst.Add(_rc);
+                }
+
+                SetAccountingConditionRt _rt = new SetAccountingConditionRt();
                 _rt.pLst = _lst.ToArray();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
-                SetAccountingMiscRp _rp = __repository.SetAccountingMisc(_rt);
+                SetAccountingConditionRp _rp = __repository.SetAccountingCondition(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Bonus Rate Setting Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -268,7 +352,6 @@ namespace RollsMary.Accounting.ViewModel {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
-
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Bonus Rate Setting Details (Save)", ParamIn.bActionType.ToString(), ex.Message));
@@ -279,13 +362,13 @@ namespace RollsMary.Accounting.ViewModel {
 
         private void AddNewDtl() {
             if (string.IsNullOrEmpty(SelectedQueryCase)) {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.txtBonusRateRolling)));
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.txtBonusRateRolling)));
                 return;
             } else if (wQueryValue <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.txtBonusRollingMulti)));
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.txtBonusRateRolling)));
                 return;
             } else if (wResultValue <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.txtPercentageSign)));
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.txtBonusRate)));
                 return;
             }
 
@@ -294,10 +377,10 @@ namespace RollsMary.Accounting.ViewModel {
             } else {
                 foreach (GetAccountingConditionResult _rc in AccountingCondition.Where(q => q.RecordState != "D").ToList()) {
                     if (_rc.wQueryCase == "<=" && _rc.wQueryValue_Real >= wQueryValue) {
-                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.msgRecordIsOverlayed)));
                         return;
                     } else if (_rc.wQueryCase == ">=" && _rc.wQueryValue_Real <= wQueryValue) {
-                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.msgRecordIsOverlayed)));
                         return;
                     }
                 }
@@ -306,7 +389,7 @@ namespace RollsMary.Accounting.ViewModel {
             //Add new Dtl List
             string _ShowDesc = "";
             _ShowDesc = SelectedQueryCase == "<=" ? Lang.txtValueEqualOrBelow : Lang.txtValueEqualOrAbove;
-            _ShowDesc = string.Format(string.Concat(_ShowDesc), wQueryValue.ToString("#,##0.##") + "%");
+            _ShowDesc = string.Format(string.Concat(_ShowDesc), wQueryValue.ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%");
 
             GetAccountingConditionResult _newItem = new GetAccountingConditionResult() {
                 RecordState = "I",
@@ -319,7 +402,7 @@ namespace RollsMary.Accounting.ViewModel {
                 wQueryDataType = "",
                 wResultDataType = "",
                 wResultParamName = "",
-                wResultValue = wResultValue.ToString(),
+                wResultValue = (wResultValue / 100).ToString(),
                 wEffectYearMth = __curYearMth,
                 wExpiryYearMth = "",
                 wDesc = _ShowDesc,
@@ -333,7 +416,7 @@ namespace RollsMary.Accounting.ViewModel {
 
             AccountingCondition_Temp = new ObservableCollection<GetAccountingConditionResult>();
 
-            int _seqNo=0;
+            int _seqNo = 0;
             foreach (GetAccountingConditionResult _rec in AccountingCondition.OrderByDescending(s => s.wQueryValue_Real)) {
                 _seqNo++;
                 GetAccountingConditionResult _rc = new GetAccountingConditionResult();
@@ -345,13 +428,86 @@ namespace RollsMary.Accounting.ViewModel {
             // Clone Back
             AccountingCondition = new ObservableCollection<GetAccountingConditionResult>();
 
-            foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.OrderByDescending(s => s.wSeqNo)) {                
+            foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.OrderByDescending(s => s.wSeqNo)) {
                 GetAccountingConditionResult _rc = new GetAccountingConditionResult();
-                _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);                
+                _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
                 AccountingCondition.Add(_rc);
             }
+
+            // Reset
+            SelectedQueryCase = "";
+            wQueryValue = 0;
+            wResultValue = 0;
         }
 
+        private void AddNewAgentShareDtl() {
+            if (string.IsNullOrEmpty(SelectedAgentShare)) {
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.global_txtShare)));
+                return;
+            } else if (wResultValue_AgentShare <= 0) {
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.txtBonusRate), " (", string.Concat(Lang.global_txtShare), ")"));
+                return;
+            }
+
+            if (AccountingConditionByAgent == null) {
+                AccountingConditionByAgent = new ObservableCollection<GetAccountingConditionResult>();
+            } else {
+                foreach (GetAccountingConditionResult _rc in AccountingConditionByAgent.Where(q => q.RecordState != "D").ToList()) {
+                    if (_rc.wQueryValue == SelectedAgentShare) {
+                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
+                        return;
+                    }
+                }
+            }
+
+            //Add new Dtl List            
+
+            GetAccountingConditionResult _newItem = new GetAccountingConditionResult() {
+                RecordState = "I",
+                RowID = 0,
+                wSeqNo = 0,
+                wQueryType = __curQueryTypeByAgent,
+                wQueryCase = "=",
+                wQueryValue = SelectedAgentShare,
+                wQueryValue_Real = 0,
+                wQueryDataType = "",
+                wResultDataType = "",
+                wResultParamName = "",
+                wResultValue = (wResultValue_AgentShare / 100).ToString(),
+                wEffectYearMth = __curYearMth,
+                wExpiryYearMth = "",
+                wDesc = "",
+                wAgentCodeIn = SelectedAgentShare,
+                wAgentCode_Display = AgentShareLst.Where(q => q.Key == SelectedAgentShare).Select(s => s.Title).FirstOrDefault(),
+                wStatus = 'A',
+                wCrtDt = DateTime.Now,
+                wUpdDt = DateTime.Now,
+                wCrtBy = (long)LoginInfo.wUserRid,
+                wUpdBy = (long)LoginInfo.wUserRid
+            };
+            AccountingConditionByAgent.Add(_newItem);
+
+            AccountingCondition_Temp = new ObservableCollection<GetAccountingConditionResult>();
+
+            foreach (GetAccountingConditionResult _rec in AccountingConditionByAgent) {
+                GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                AccountingCondition_Temp.Add(_rc);
+            }
+
+            // Clone Back
+            AccountingConditionByAgent = new ObservableCollection<GetAccountingConditionResult>();
+
+            foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.OrderByDescending(s => s.wSeqNo)) {
+                GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                AccountingConditionByAgent.Add(_rc);
+            }
+
+            // Reset
+            SelectedAgentShare = "";
+            wResultValue_AgentShare = 0;
+        }
         #endregion
     }
 }

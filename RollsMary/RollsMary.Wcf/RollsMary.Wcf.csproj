@@ -361,6 +361,7 @@
     <Compile Include="Interfaces\IMarketingService.cs" />
     <Compile Include="Interfaces\IOperateDbService.cs" />
     <Compile Include="Interfaces\IPlaceService_NotePad.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingAgentShareRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingIncomeItemRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingConditionLstRp.cs" />
@@ -397,6 +398,7 @@
     <Compile Include="ResponseModels\Accounting\GetGlCoaLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetVouListRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetVouPrefixListRp.cs" />
+    <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />

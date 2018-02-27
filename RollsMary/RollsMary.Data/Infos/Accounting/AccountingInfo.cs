@@ -752,6 +752,41 @@ namespace RollsMary.Data.Infos.Accounting {
             return _rtnList;
         }
 
+        public List<SetAccountingConditionResult> SetAccountingCondition(SetAccountingConditionRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetAccountingConditionResult> _rtnLst = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetAccountingCondition(pXML, pRt.bMainCompNo, 'N', pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAccountingCondition", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAccountingAgentShareResult> GetAccountingAgentShare(GetAccountingAgentShareRt pRt, ref string pMsg) {
+            List<GetAccountingAgentShareResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingAgentShare(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
     }
 }

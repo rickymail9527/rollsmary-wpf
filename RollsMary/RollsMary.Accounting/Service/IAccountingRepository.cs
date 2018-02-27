@@ -56,6 +56,8 @@ namespace RollsMary.Accounting.Service {
         SetAccountingIncomeRp SetAccountingIncome(SetAccountingIncomeRt pRt);
         Task<GetAccountingConditionLstRp> GetAccountingConditionLstAsync(GetAccountingConditionLstRt pRt);
         GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt);
+        SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt pRt);
+        Task<GetAccountingAgentShareRp> GetAccountingAgentShareAsync(GetAccountingAgentShareRt pRt);
     }
 }
 

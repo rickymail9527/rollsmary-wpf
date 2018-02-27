@@ -649,5 +649,30 @@ namespace RollsMary.Accounting.Service {
             }
             return _rtn;
         }
+
+        public SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt SetAccountingConditionRt) {
+            SetAccountingConditionRp _rtn = new SetAccountingConditionRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAccountingCondition(SetAccountingConditionRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingAgentShareRp> GetAccountingAgentShareAsync(GetAccountingAgentShareRt pRt) {
+            GetAccountingAgentShareRp _rtn = new GetAccountingAgentShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingAgentShareAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

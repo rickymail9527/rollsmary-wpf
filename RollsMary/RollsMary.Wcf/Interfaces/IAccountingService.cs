@@ -222,5 +222,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingCondition")]
         GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAccountingCondition")]
+        SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingAgentShare")]
+        GetAccountingAgentShareRp GetAccountingAgentShare(GetAccountingAgentShareRt pRt);
     }
 }
