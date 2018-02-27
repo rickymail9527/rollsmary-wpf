@@ -240,5 +240,9 @@
         public const string SMS_SHAREROLLING_COMPANYGROUP = "SMS_SHAREROLLING_COMPANYGROUP";
 
         public const string SMS_AGENTTRAN = "SMS_AGENTTRAN";
+
+        //SunPeople越南峴港內部訊息優化 越南場面電投
+        public const string SMS_PLACE_LOCATION_TEL = "SMS_PLACE_LOCATION_TEL";
+
     }
 }

@@ -1203,7 +1203,7 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool IsEnabled_IOUSource { get { return IsEnabled && PageMarkerType == MarkerType.IOU; } }
 
-        public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila" }.Contains(LoginInfo.wLocation)); } }
+        public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation)); } }
 
         private bool __IsEnableCreditDayRate = false;
         public bool IsEnableCreditDayRate { get { return __IsEnableCreditDayRate; } set { Set(() => IsEnableCreditDayRate, ref __IsEnableCreditDayRate, value); } }

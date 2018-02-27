@@ -48917,6 +48917,15 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wAust_HKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambodia_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambodia_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambodia_USDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -48954,6 +48963,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPhilips_PHPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wPhilips_TWDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProcessTypeField;
@@ -49038,6 +49050,45 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wAust_HKDField.Equals(value) != true)) {
                     this.wAust_HKDField = value;
                     this.RaisePropertyChanged("wAust_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambodia_CNY {
+            get {
+                return this.wCambodia_CNYField;
+            }
+            set {
+                if ((this.wCambodia_CNYField.Equals(value) != true)) {
+                    this.wCambodia_CNYField = value;
+                    this.RaisePropertyChanged("wCambodia_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambodia_HKD {
+            get {
+                return this.wCambodia_HKDField;
+            }
+            set {
+                if ((this.wCambodia_HKDField.Equals(value) != true)) {
+                    this.wCambodia_HKDField = value;
+                    this.RaisePropertyChanged("wCambodia_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambodia_USD {
+            get {
+                return this.wCambodia_USDField;
+            }
+            set {
+                if ((this.wCambodia_USDField.Equals(value) != true)) {
+                    this.wCambodia_USDField = value;
+                    this.RaisePropertyChanged("wCambodia_USD");
                 }
             }
         }
@@ -49212,6 +49263,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wPhilips_TWD {
+            get {
+                return this.wPhilips_TWDField;
+            }
+            set {
+                if ((this.wPhilips_TWDField.Equals(value) != true)) {
+                    this.wPhilips_TWDField = value;
+                    this.RaisePropertyChanged("wPhilips_TWD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wProcessType {
             get {
                 return this.wProcessTypeField;
@@ -49298,6 +49362,15 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wAust_HKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambodia_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambodia_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambodia_USDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDataTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -49329,6 +49402,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPhilips_PHPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wPhilips_TWDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProcessTypeField;
@@ -49410,6 +49486,45 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wAust_HKDField.Equals(value) != true)) {
                     this.wAust_HKDField = value;
                     this.RaisePropertyChanged("wAust_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambodia_CNY {
+            get {
+                return this.wCambodia_CNYField;
+            }
+            set {
+                if ((this.wCambodia_CNYField.Equals(value) != true)) {
+                    this.wCambodia_CNYField = value;
+                    this.RaisePropertyChanged("wCambodia_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambodia_HKD {
+            get {
+                return this.wCambodia_HKDField;
+            }
+            set {
+                if ((this.wCambodia_HKDField.Equals(value) != true)) {
+                    this.wCambodia_HKDField = value;
+                    this.RaisePropertyChanged("wCambodia_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambodia_USD {
+            get {
+                return this.wCambodia_USDField;
+            }
+            set {
+                if ((this.wCambodia_USDField.Equals(value) != true)) {
+                    this.wCambodia_USDField = value;
+                    this.RaisePropertyChanged("wCambodia_USD");
                 }
             }
         }
@@ -49553,6 +49668,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wPhilips_PHPField.Equals(value) != true)) {
                     this.wPhilips_PHPField = value;
                     this.RaisePropertyChanged("wPhilips_PHP");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wPhilips_TWD {
+            get {
+                return this.wPhilips_TWDField;
+            }
+            set {
+                if ((this.wPhilips_TWDField.Equals(value) != true)) {
+                    this.wPhilips_TWDField = value;
+                    this.RaisePropertyChanged("wPhilips_TWD");
                 }
             }
         }

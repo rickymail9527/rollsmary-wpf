@@ -7360,6 +7360,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 公司預設(柬埔寨).
+        /// </summary>
+        public static string global_txtCompanySetCambodia {
+            get {
+                return ResourceManager.GetString("global_txtCompanySetCambodia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 公司預設（會員卡）.
         /// </summary>
         public static string global_txtCompanySetCar {
@@ -8220,6 +8229,15 @@ namespace RollsMary.Share.Resources {
         public static string global_txtIndividualAgentSet {
             get {
                 return ResourceManager.GetString("global_txtIndividualAgentSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 個別戶口線設定(柬埔寨).
+        /// </summary>
+        public static string global_txtIndividualAgentSetCambodia {
+            get {
+                return ResourceManager.GetString("global_txtIndividualAgentSetCambodia", resourceCulture);
             }
         }
         
@@ -34105,6 +34123,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 市場部未做接觸確認.
+        /// </summary>
+        public static string txtMsgPlacrContactErr {
+            get {
+                return ResourceManager.GetString("txtMsgPlacrContactErr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原跟進經手人必須要MD代理跟進人.
         /// </summary>
         public static string txtMsgUpdateUsrInMDUsrLst {
@@ -46446,6 +46473,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to KPI地區 - 柬埔寨開工率.
+        /// </summary>
+        public static string txtTeamTargetType_KPI_Area_Cambodia {
+            get {
+                return ResourceManager.GetString("txtTeamTargetType_KPI_Area_Cambodia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to KPI地區 - 海外區數目.
         /// </summary>
         public static string txtTeamTargetType_KPI_Area_ForeignArea {
@@ -50156,6 +50192,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電港/人.
+        /// </summary>
+        public static string type_CounterChipCode_HKDCNYT {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_HKDCNYT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 韓幣.
         /// </summary>
         public static string type_CounterChipCode_KRW {
@@ -50197,6 +50242,24 @@ namespace RollsMary.Share.Resources {
         public static string type_CounterChipCode_TWDB {
             get {
                 return ResourceManager.GetString("type_CounterChipCode_TWDB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 美金A.
+        /// </summary>
+        public static string type_CounterChipCode_USDA {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_USDA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 美金B.
+        /// </summary>
+        public static string type_CounterChipCode_USDB {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_USDB", resourceCulture);
             }
         }
         

@@ -25366,6 +25366,9 @@
   <data name="txtTeamTargetType_KPI_Area_Australia" xml:space="preserve">
     <value>KPI地區 - 澳洲開工率</value>
   </data>
+  <data name="txtTeamTargetType_KPI_Area_Cambodia" xml:space="preserve">
+    <value>KPI地區 - 柬埔寨開工率</value>
+  </data>
   <data name="txtTeamTargetType_KPI_Area_ForeignArea" xml:space="preserve">
     <value>KPI地區 - 海外區數目</value>
   </data>
@@ -26119,5 +26122,22 @@
   <data name="txtExportSample" xml:space="preserve">
     <value>匯出樣板</value>
   </data>
-  
+  <data name="type_CounterChipCode_USDA" xml:space="preserve">
+    <value>美金A</value>
+  </data>
+  <data name="type_CounterChipCode_USDB" xml:space="preserve">
+    <value>美金B</value>
+  </data>
+  <data name="type_CounterChipCode_HKDCNYT" xml:space="preserve">
+    <value>電港/人</value>
+  </data>
+  <data name="global_txtCompanySetCambodia" xml:space="preserve">
+    <value>公司預設(柬埔寨)</value>
+  </data>
+  <data name="global_txtIndividualAgentSetCambodia" xml:space="preserve">
+    <value>個別戶口線設定(柬埔寨)</value>
+  </data>
+  <data name="txtMsgPlacrContactErr" xml:space="preserve">
+    <value>市場部未做接觸確認</value>
+  </data>
 </root>

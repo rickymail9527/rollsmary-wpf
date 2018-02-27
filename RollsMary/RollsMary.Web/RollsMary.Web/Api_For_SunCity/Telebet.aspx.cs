@@ -636,6 +636,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 41) ? "G" :
                                                 (p.wCompNo == 39) ? "H" :
                                                 (p.wCompNo == 43) ? "I" :
+                                                (p.wCompNo == 52) ? "J" :
                                                 "")
                                             )
                                             )
@@ -2844,6 +2845,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (_result.wCompNo == 41) ? "G" :
                                                 (_result.wCompNo == 39) ? "H" :
                                                 (_result.wCompNo == 43) ? "I" :
+                                                (_result.wCompNo == 52) ? "J" :
                                                 ""),
                                     new XElement("reserveRollingRowId", _result.RowID),
                                     new XElement("wAgentCodeIn", _result.wAgentCodeIn),
@@ -2901,6 +2903,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                         (p.wCompNo == 41) ? "G" :
                                                         (p.wCompNo == 39) ? "H" :
                                                         (p.wCompNo == 43) ? "I" :
+                                                        (p.wCompNo == 52) ? "J" :
                                                         ""),
                                                     new XElement("reserveRollingRowId", p.RowID),
                                                     new XElement("wAgentCodeIn", p.wAgentCodeIn),

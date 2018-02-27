@@ -599,3 +599,15 @@ public class GameInfo {
 }
 
 */
+
+public class SC_SetResetAgentLockRtn : WsMsg {
+
+    public int wMsgNo { get; set; }
+    public SC_SetResetAgentLockRtn() {
+        this.Reset();
+    }
+    public override void Reset() {
+        base.Reset();
+
+    }
+}
