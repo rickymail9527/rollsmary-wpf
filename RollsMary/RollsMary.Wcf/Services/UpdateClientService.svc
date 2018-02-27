@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="RollsMary.Wcf.Services.UpdateClientService" CodeBehind="UpdateClientService.svc.cs" %>

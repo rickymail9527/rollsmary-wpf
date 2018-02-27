@@ -1,0 +1,119 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.UserControls.UcOpGameSiteView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:Behaviors="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore"
+        d:DesignHeight="100" d:DesignWidth="400">
+    <local:BaseCore.Resources>
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <!--<Setter Property="Width" Value="auto" />-->
+        </Style>
+    </local:BaseCore.Resources>
+
+    <StackPanel Orientation="Horizontal">
+        <TextBox x:Name="InputText" MinWidth="260" TextWrapping="NoWrap" Text="{Binding wTitleField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  Foreground="{Binding GameSiteData.wHaveStaffField, 
+             Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter='1'}"  IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="GotFocus">
+                    <i:InvokeCommandAction Command="{Binding TextFocusCommand}" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="LostFocus">
+                    <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <i:Interaction.Behaviors>
+                <sc:TextBoxTouchBehavior />
+            </i:Interaction.Behaviors>
+            <TextBox.InputBindings>
+                <KeyBinding Key="Down" Command="{Binding KeyCommand}" CommandParameter="Down" />
+                <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up" />
+                <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="Enter" />
+            </TextBox.InputBindings>
+        </TextBox>
+        <Button x:Name="BtnShowList" Command="{Binding KeyCommand}" CommandParameter="ShowList" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="GotFocus">
+                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus" />
+                </i:EventTrigger>
+                <!--<i:EventTrigger EventName="LostFocus">
+                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus" />
+                </i:EventTrigger>-->
+            </i:Interaction.Triggers>
+        </Button>
+        <!--<StackPanel Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding IsTelbCustOnlySelected}" Margin="5,0,0,0" IsEnabled="{Binding wIsEnabled}"/>
+            <TextBlock Text="{x:Static lang:Lang.txtShowTelbCustOnly}" VerticalAlignment="Center"/>
+        </StackPanel>-->
+
+        <Popup Placement="Right" PopupAnimation="Slide" IsOpen="{Binding IsPopImage}" AllowsTransparency="True" PlacementTarget="{Binding ElementName=BtnShowList}">
+            <StackPanel Background="Transparent">
+                <uc:UcPhotoView DataContext="{Binding UcPhotoVM_Popup}"></uc:UcPhotoView>
+            </StackPanel>
+        </Popup>
+        <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputText}" IsEnabled="{Binding wIsEnabled}" >
+            <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                <b:ListBoxEx MaxHeight="300" 
+                                 MinWidth="280" 
+                                 ItemsSource="{Binding GameSiteDataLst}" 
+                                 SelectedIndex="{Binding GameSiteDataIndex}" 
+                                 SelectedItem="{Binding GameSiteData}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                    <i:Interaction.Behaviors>
+                        <Behaviors:ScrollIntoViewForListBox />
+                    </i:Interaction.Behaviors>
+
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="MouseDoubleClick">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Enter" />
+                        </i:EventTrigger>
+
+                        <i:EventTrigger EventName="GotFocus">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_GotFocus" />
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_LostFocus" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListBoxEx.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="Enter" />
+                    </b:ListBoxEx.InputBindings>
+
+                    <b:ListBoxEx.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" >
+                                <TextBlock Margin="5" Text="{Binding wTitleField}" Foreground="{Binding wHaveStaffField, 
+                                     Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter='1'}"  VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </b:ListBoxEx.ItemTemplate>
+                </b:ListBoxEx>
+            </Border>
+        </Popup>
+
+        <!--Image on Right side-->
+        <StackPanel Visibility="{Binding IsDisplayImageRight,Converter={StaticResource BoolToVisibilityConverter}}">
+            <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
+        </StackPanel>
+    </StackPanel>
+
+</local:BaseCore>

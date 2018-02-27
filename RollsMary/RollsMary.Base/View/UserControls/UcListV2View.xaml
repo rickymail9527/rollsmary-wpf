@@ -1,0 +1,238 @@
+﻿
+<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcListV2View"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:Behaviors="clr-namespace:RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    d:DesignHeight="30"
+    d:DesignWidth="300"
+    mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <Style
+            x:Key="ListBoxItemStyle"
+            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+            TargetType="ListBoxItem">
+            <!--<Setter Property="Width" Value="200" />-->
+            <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}" />
+        </Style>
+
+        <Style
+            x:Key="ButtonStyle_ListView_Down_List_Min" BasedOn="{StaticResource ButtonStyle_ListView_Down_List}"
+            TargetType="Button">
+            <!--<Setter Property="Width" Value="200" />-->
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,0" />
+        </Style>
+
+        <Style
+            x:Key="ButtonStyle_ListView_Up_List_Min" BasedOn="{StaticResource ButtonStyle_ListView_Up_List2}"
+            TargetType="Button">
+            <!--<Setter Property="Width" Value="200" />-->
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,0" />
+        </Style>
+
+
+
+        <Style
+            x:Key="ListCheckBoxItemStyle"
+            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+            TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsSelected" Value="False" />
+
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                    <Setter Property="Padding" Value="10,0" />
+                    <Setter Property="Margin" Value="1" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </local:BaseCore.Resources>
+
+    <StackPanel Orientation="Horizontal" Visibility="{Binding IsShow}">
+        <!--<TextBlock
+            MinWidth="{Binding wTextMinWidth}"
+            Style="{StaticResource LabelStyle}"
+            Text="{Binding ItemListName}" 
+            Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}"/>-->
+        <!--<StackPanel Visibility="{Binding IsShowListBox}">
+            <b:ListBoxEx
+                Width="600"
+                DisplayMemberPath="Title"
+                IsEnabled="{Binding wIsEnabled}"
+                ItemsSource="{Binding ItemList}"
+                SelectedValue="{Binding SelectedItem}"
+                Visibility="{Binding VisSingleSelect}" />
+            <b:ListBoxEx
+                Width="600"
+                DisplayMemberPath="Title"
+                IsEnabled="{Binding wIsEnabled}"
+                ItemContainerStyle="{StaticResource ListBoxItemStyle}"
+                ItemsSource="{Binding ItemList}"
+                SelectionMode="Multiple"
+                Visibility="{Binding VisMultiSelect}" />
+            <b:ListBoxEx
+                Width="1200"
+                IsEnabled="{Binding wIsEnabled}"
+                ItemContainerStyle="{StaticResource ListCheckBoxItemStyle}"
+                ItemsSource="{Binding ItemList}"
+                SelectionMode="Multiple"
+                Visibility="{Binding VisCheckBoxSelect}">
+                <b:ListBoxEx.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox
+                            Content="{Binding Title}"
+                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                            Style="{StaticResource CheckBoxTextStyle}"
+                            Visibility="{Binding IsEnabled, Mode=TwoWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </DataTemplate>
+                </b:ListBoxEx.ItemTemplate>
+            </b:ListBoxEx>
+        </StackPanel>
+
+
+        <ComboBox
+            DisplayMemberPath="Title"
+            IsEnabled="{Binding wIsEnabled}"
+            ItemsSource="{Binding ItemList}"
+            SelectedValue="{Binding SelectedItem}"
+           />-->
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"  HorizontalAlignment="Left" >
+                <TextBlock
+                    MinWidth="{Binding wTextMinWidth}"
+                    Style="{StaticResource TextStyle_Label_V2}"
+                    Text="{Binding ItemListName}" 
+                    Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}"
+                    x:Name="InputText"
+                   
+                    />
+                <Button  Command="{Binding ShowCheckBoxListCommand}"
+                         Style="{StaticResource  ButtonStyle_ListView_Down_List_Min}" 
+                         HorizontalAlignment="Right"  Visibility="{Binding IsShowSelectedItem}" Margin="0"/>
+
+                <Button  Command="{Binding HiddenCheckBoxListCommand}"
+                         Style="{StaticResource  ButtonStyle_ListView_Up_List_Min}" 
+                         HorizontalAlignment="Right"  Visibility="{Binding IsHiddenSelectedItem}" Margin="0"/>
+                
+
+            </StackPanel>
+
+
+            <DockPanel   Grid.Column="0" Grid.Row="1"  >
+                
+            
+                <!--<Border BorderThickness="1" BorderBrush="LightGray"  Visibility="{Binding IsShowComboCheckBox}">
+                    <DockPanel LastChildFill="False" >
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                            <TextBlock
+                        MinWidth="{Binding wTextMinWidth}"
+                        Style="{StaticResource LabelStyle}"
+                        x:Name="InputText"
+                        >
+                            
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="GotFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus"/>
+                                </i:EventTrigger>
+                                --><!--<i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
+                                </i:EventTrigger>--><!--
+                            </i:Interaction.Triggers>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <Button Style="{StaticResource ButtonStyle_ListView_DownLogo}" DockPanel.Dock="Right"  Click="Button_Click" >
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="GotFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Btn_GotFocus" />
+                                </i:EventTrigger>
+                                --><!--<i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Btn_LostFocus" />
+                            </i:EventTrigger>--><!--
+                            </i:Interaction.Triggers>
+                        </Button>
+                    </DockPanel>
+                </Border>-->
+
+                <!--Visibility="{Binding IsPopupComboCheckBoxList, Converter={StaticResource BoolToVisibilityConverter}}"-->
+
+                <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupComboCheckBoxList, Mode=OneWay}"   PlacementTarget="{Binding ElementName=InputText}" IsEnabled="True">
+
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="100" 
+                          Background="White">
+                       
+
+                        <ItemsControl ItemsSource="{Binding ItemList}" Background="White" x:Uid="UCItemList" x:Name="UCItemList" >
+
+
+
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="GotFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
+                                </i:EventTrigger>
+
+                            </i:Interaction.Triggers>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox
+                            Content="{Binding Title}"
+                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                            Style="{StaticResource CheckBoxTextStyle}"
+                            Visibility="{Binding IsEnabled, Mode=TwoWay, Converter={StaticResource BoolToVisibilityConverter}}" >
+                                    
+
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Popup>
+
+            </DockPanel>
+
+            <DockPanel  Grid.Column="0" Grid.Row="1">
+                
+                <TextBox            DockPanel.Dock="Top"
+                                    Width="170"
+                                    MinHeight="50"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    BorderBrush="LightGray"
+                                    IsEnabled="False"
+                                    MaxLength="50"
+                                    Text="{Binding SelectItemStr}"
+                                    TextWrapping="Wrap" />
+
+            </DockPanel>
+        </Grid>
+    </StackPanel>
+</local:BaseCore>

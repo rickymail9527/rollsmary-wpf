@@ -1,0 +1,10 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:tab="clr-namespace:RollsMary.Base.Helpers">
+    <Style BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}" TargetType="{x:Type editors:AutoCompleteTextBox}">
+        <Setter Property="tab:DropdownButtonHelper.IsTabStop" Value="False" />
+    </Style>
+
+</ResourceDictionary>
