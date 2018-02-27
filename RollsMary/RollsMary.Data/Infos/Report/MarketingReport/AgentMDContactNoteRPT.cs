@@ -30,9 +30,9 @@ namespace RollsMary.Data.Infos.Report
             string pIsValid = "Y";
             string pLangCode = "";
 
-           // if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
-            //if (__valCollect["pDeptRID"] is string) if (!long.TryParse(__valCollect["pDeptRID"].ToString(), out pDeptRID)) pDeptRID = -1;
-           // if (__valCollect["pTeamRID"] is string) if (!long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID)) pTeamRID = -1;
+            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pDeptRID"] is string) if (!long.TryParse(__valCollect["pDeptRID"].ToString(), out pDeptRID)) pDeptRID = -1;
+            if (__valCollect["pTeamRID"] is string) if (!long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID)) pTeamRID = -1;
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
 
 
