@@ -429,17 +429,6 @@ namespace CRM.Master.ViewModel {
                 return false;
             }
 
-            if (IsSPeriod) {
-                GetAllotmentHotelResult getHotelAllotmentQuantityResult = GetRecord();
-                if (getHotelAllotmentQuantityResult != null) {
-                    ShowMessage(DialogType.Caution, string.Format("{0} : {1}  -  {2} {3} {0} : {4}  -  {5} {6}", Lang.wSpecialPeriod,
-                       getHotelAllotmentQuantityResult.wStartDt.ToShortDateString(), ((DateTime)getHotelAllotmentQuantityResult.wEndDt).ToShortDateString(), Lang.wAnd,
-                       ((DateTime)wStartDate).ToShortDateString(), ((DateTime)wEndDate).ToShortDateString(),
-                       Lang.global_msgInfoCannotBeExistedAtTheSameTime));
-                    return false;
-                }
-            }
-
             return base.Before_SaveCommand();
         }
 
@@ -612,22 +601,6 @@ namespace CRM.Master.ViewModel {
             var _rp = await Task.Factory.StartNew(() => pAllotmentHotelRid <= 0 ? null : __repository.GetAllotmentHotelDtl(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
                 RoomAllotmentQuantityDtlData = new ObservableCollection<GetAllotmentHotelDtlResult>(_rp.wLst);
-        }
-
-        private GetAllotmentHotelResult GetRecord() {
-            var _rt = new GetAllotmentHotelRt() {
-                pStatus = 'A',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bIp = LoginInfo.wCurrentIp
-            };
-            GetAllotmentHotelRp _u = __repository.GetAllotmentHotel(_rt);
-            if (_u != null && _u.wLst.Length > 0) {
-                return (_u.wLst.FirstOrDefault(Ra => Ra.wRoomRid == RoomId && Ra.wIsSpecialDate == 'Y' && Ra.wStatus == 'A' &&
-                DateTime.Compare(Ra.wStartDt, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)Ra.wEndDt, (DateTime)wStartDate) >= 0
-                && Ra.RowID != RoomAllotmentQuantityResultData.RowID));
-            }
-            return null;
         }
         #endregion
 
