@@ -4347,14 +4347,14 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="3" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" >
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" >
                                 </TextBlock>
                             </DockPanel>
                         </Border>
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="3" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" >
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" >
                                 </TextBlock>
                             </DockPanel>
                         </Border>
@@ -4369,7 +4369,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="4" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4388,7 +4388,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="4" Grid.Column="1" Height="32" VerticalAlignment="Top">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4414,7 +4414,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="5" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_POINT_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4432,7 +4432,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="5" Grid.Column="1" Height="32" VerticalAlignment="Bottom">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_POINT_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4458,7 +4458,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="6" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4476,7 +4476,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="6" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4502,7 +4502,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="7" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4520,7 +4520,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="7" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4546,7 +4546,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="8" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4564,7 +4564,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="8" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4590,7 +4590,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="9" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4608,7 +4608,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="9" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4634,7 +4634,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="10" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4652,7 +4652,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="10" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4678,7 +4678,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="11" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4696,7 +4696,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="11" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}" >
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}" >
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4722,7 +4722,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="12" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4740,7 +4740,7 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="12" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" Style="{StaticResource TextStyle_Path}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}">
                                             <MouseBinding.CommandParameter>
@@ -4766,13 +4766,13 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="13" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
                             </DockPanel>
                         </Border>
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="13" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
                             </DockPanel>
                         </Border>
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="13" Grid.Column="2">
@@ -4786,13 +4786,13 @@
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="14" Grid.Column="0">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
                             </DockPanel>
                         </Border>
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="14" Grid.Column="1">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" ></TextBlock>
                             </DockPanel>
                         </Border>
                         <Border Style="{StaticResource Boder_Cell}"  Grid.Row="14" Grid.Column="2">
@@ -4871,6 +4871,7 @@
                             <RowDefinition Height="0" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="0" />
+                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
                         <!-- Row 0 -->
@@ -5004,7 +5005,7 @@
                         </Border>
                         <Border BorderThickness="0,0,1,1" BorderBrush="#c8c8d1" Grid.Column="11" Grid.Row="2">
                             <Border>
-                                <TextBlock Text="{Binding TotalSharePoint_HKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding NonSharePoint_HKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
 
@@ -5480,7 +5481,57 @@
                             </Border>
                         </Border>
 
-
+                        <!-- Row 13 -->
+                        <Border BorderThickness="0,0,1,1" BorderBrush="#c8c8d1" Grid.Column="0" Grid.Row="13" Grid.ColumnSpan="2">
+                            <Border Style="{StaticResource Boder_Top_Left}">
+                                <TextBlock Text="USD" />
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="2" Grid.Row="13">
+                            <Border >
+                                <TextBlock Text="{Binding CurSharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="3" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding CurTelbPoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="4" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding CurMthPoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="6" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding CurNonSharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="7" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding SharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="8" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding TelbPoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="9" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding MthPoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="#c8c8d1" Grid.Column="10" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding TotalSharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border BorderThickness="0,0,1,1" BorderBrush="#c8c8d1" Grid.Column="11" Grid.Row="13">
+                            <Border>
+                                <TextBlock Text="{Binding NonSharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
 
 
 
