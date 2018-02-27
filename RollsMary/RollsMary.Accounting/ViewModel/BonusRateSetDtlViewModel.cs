@@ -43,6 +43,7 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
+            Set_CommandEnable(CommandLst.DelCommand, false);
 
             if (ParamIn != null && ParamIn.bData != null) {
                 GetAccountingConditionLstResult _rc = new GetAccountingConditionLstResult();
@@ -53,6 +54,8 @@ namespace RollsMary.Accounting.ViewModel {
 
                 LoadCase();
                 LoadAgentShare();
+                AccountingCondition_Remove = new ObservableCollection<GetAccountingConditionResult>();
+                AccountingConditionByAgent_Remove = new ObservableCollection<GetAccountingConditionResult>();
 
                 if (ParamIn.bActionType == ActionType.EDIT) {
                     LoadData();
@@ -66,7 +69,35 @@ namespace RollsMary.Accounting.ViewModel {
             base.Preload();
         }
 
-        #region ICommand
+        #region DelCommand
+        private ICommand __delGrid;
+        public ICommand delGrid {
+            get {
+                if (__delGrid == null) {
+                    __delGrid = new RelayCommand<object>((param) => DelData(param));
+                }
+                return __delGrid;
+            }
+        }
+        private void DelData(object pRecord) {
+            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord, bType = "" });
+        }
+
+        private ICommand __delGridAgentShare;
+        public ICommand delGridAgentShare {
+            get {
+                if (__delGridAgentShare == null) {
+                    __delGridAgentShare = new RelayCommand<object>((param) => DelAgentShareData(param));
+                }
+                return __delGridAgentShare;
+            }
+        }
+        private void DelAgentShareData(object pRecord) {
+            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord, bType = "AGENT" });
+        }
+        #endregion
+
+        #region AddCommand
         private ICommand __cmdAddNew;
         public ICommand CmdAddNew {
             get {
@@ -86,6 +117,8 @@ namespace RollsMary.Accounting.ViewModel {
                 return __cmdAddNewAgentShare;
             }
         }
+
+
         #endregion 
 
         public override bool Before_SaveCommand() {
@@ -203,6 +236,26 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<GetAccountingConditionResult> _AccountingCondition_Remove;
+        public ObservableCollection<GetAccountingConditionResult> AccountingCondition_Remove {
+            get {
+                return _AccountingCondition_Remove;
+            }
+            set {
+                Set(() => AccountingCondition_Remove, ref _AccountingCondition_Remove, value);
+            }
+        }
+
+        private ObservableCollection<GetAccountingConditionResult> _AccountingConditionByAgent_Remove;
+        public ObservableCollection<GetAccountingConditionResult> AccountingConditionByAgent_Remove {
+            get {
+                return _AccountingConditionByAgent_Remove;
+            }
+            set {
+                Set(() => AccountingConditionByAgent_Remove, ref _AccountingConditionByAgent_Remove, value);
+            }
+        }
+
         private ObservableCollection<GetAccountingConditionResult> _AccountingCondition_Temp;
         public ObservableCollection<GetAccountingConditionResult> AccountingCondition_Temp {
             get {
@@ -285,6 +338,21 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            ActionType _actionType = (ActionType)Enum.Parse(typeof(ActionType), pActionType);
+            ModelBase _param = new ModelBase();
+
+            switch (_actionType) {
+
+                case ActionType.DELETE:
+                    DeleteRec(pParam);
+                    break;
+
+                default:
+                    break;
+            }
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+        }
         private bool SaveData(ActionType _actionType) {
 
             try {
@@ -339,6 +407,28 @@ namespace RollsMary.Accounting.ViewModel {
                     _lst.Add(_rc);
                 }
 
+                foreach (GetAccountingConditionResult _rec in AccountingCondition_Remove.ToList()) {
+                    _rc = new GetAccountingConditionResult();
+                    _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                    _rc.wStatus = 'A';
+                    _rc.wCrtBy = (long)base.UpdateUserRid;
+                    _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                    _rc.wUpdBy = (long)base.UpdateUserRid;
+                    _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                    _lst.Add(_rc);
+                }
+
+                foreach (GetAccountingConditionResult _rec in AccountingConditionByAgent_Remove.ToList()) {
+                    _rc = new GetAccountingConditionResult();
+                    _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                    _rc.wStatus = 'A';
+                    _rc.wCrtBy = (long)base.UpdateUserRid;
+                    _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                    _rc.wUpdBy = (long)base.UpdateUserRid;
+                    _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                    _lst.Add(_rc);
+                }
+
                 SetAccountingConditionRt _rt = new SetAccountingConditionRt();
                 _rt.pLst = _lst.ToArray();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -377,10 +467,10 @@ namespace RollsMary.Accounting.ViewModel {
             } else {
                 foreach (GetAccountingConditionResult _rc in AccountingCondition.Where(q => q.RecordState != "D").ToList()) {
                     if (_rc.wQueryCase == "<=" && _rc.wQueryValue_Real >= wQueryValue) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.msgRecordIsOverlayed)));
+                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
                         return;
                     } else if (_rc.wQueryCase == ">=" && _rc.wQueryValue_Real <= wQueryValue) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.msgRecordIsOverlayed)));
+                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
                         return;
                     }
                 }
@@ -507,6 +597,73 @@ namespace RollsMary.Accounting.ViewModel {
             // Reset
             SelectedAgentShare = "";
             wResultValue_AgentShare = 0;
+        }
+
+        private void DeleteRec(ModelBase pParam) {
+            if (pParam is ModelBase) {
+                if (pParam.bData is GetAccountingConditionResult) {
+                    GetAccountingConditionResult _record = new GetAccountingConditionResult();
+                    _record = ((GetAccountingConditionResult)pParam.bData);
+                    if (pParam.bType == "") {
+                        if (_record.RowID > 0) {
+                            GetAccountingConditionResult _rm = new GetAccountingConditionResult();
+                            _rm = (GetAccountingConditionResult)Share.Utils.CloneObject(_record);
+                            _rm.RecordState = "D";
+                            AccountingCondition_Remove.Add(_rm);
+                        }
+                        AccountingCondition.Remove(_record);
+
+                        int _seqNo = 0;
+                        AccountingCondition_Temp = new ObservableCollection<GetAccountingConditionResult>();
+
+                        foreach (GetAccountingConditionResult _rec in AccountingCondition.OrderByDescending(s => s.wQueryValue_Real)) {
+                            _seqNo++;
+                            GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                            _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                            _rc.wSeqNo = _seqNo;
+                            AccountingCondition_Temp.Add(_rc);
+                        }
+
+                        // Clone Back
+                        AccountingCondition = new ObservableCollection<GetAccountingConditionResult>();
+
+                        foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.OrderByDescending(s => s.wSeqNo)) {
+                            GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                            _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                            AccountingCondition.Add(_rc);
+                        }
+
+                    } else if (pParam.bType == "AGENT") {
+                        if (_record.RowID > 0) {
+                            GetAccountingConditionResult _rm = new GetAccountingConditionResult();
+                            _rm = (GetAccountingConditionResult)Share.Utils.CloneObject(_record);
+                            _rm.RecordState = "D";
+                            AccountingConditionByAgent_Remove.Add(_rm);
+                        }
+                        AccountingConditionByAgent.Remove(_record);
+
+                        int _seqNo = 0;
+                        AccountingCondition_Temp = new ObservableCollection<GetAccountingConditionResult>();
+
+                        foreach (GetAccountingConditionResult _rec in AccountingConditionByAgent.OrderByDescending(s => s.wQueryValue_Real)) {
+                            _seqNo++;
+                            GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                            _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                            _rc.wSeqNo = _seqNo;
+                            AccountingCondition_Temp.Add(_rc);
+                        }
+
+                        // Clone Back
+                        AccountingConditionByAgent = new ObservableCollection<GetAccountingConditionResult>();
+
+                        foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.OrderByDescending(s => s.wSeqNo)) {
+                            GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                            _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                            AccountingConditionByAgent.Add(_rc);
+                        }
+                    }
+                }
+            }
         }
         #endregion
     }

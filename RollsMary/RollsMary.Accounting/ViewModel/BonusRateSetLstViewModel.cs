@@ -95,14 +95,7 @@ namespace RollsMary.Accounting.ViewModel {
             ActionType _actionType = (ActionType)Enum.Parse(typeof(ActionType), pActionType);
             ModelBase _param = new ModelBase();
 
-            switch (_actionType) {
-                //case ActionType.INSERT:
-                //    GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
-                //    _result.wYearMth = _spvm.UcDateVM.wYearMth;
-                //    _param.bData = _result;
-                //    _param.bActionType = ActionType.INSERT;
-                //    CreatePageDtl(_param);
-                //    break;
+            switch (_actionType) {             
 
                 case ActionType.EDIT:
                     _param.bActionType = ActionType.EDIT;
@@ -256,67 +249,38 @@ namespace RollsMary.Accounting.ViewModel {
 
         private void DeleteRec(ModelBase pParam) {
             if (pParam is ModelBase) {
-                string _yearMth = "";
-                /*
-                     if (pParam.bData is GetAccountingMiscLstResult) {
-                         _yearMth = ((GetAccountingMiscLstResult)pParam.bData).wYearMth;
-                         _locationGrp = ((GetAccountingMiscLstResult)pParam.bData).wLocationGrp;
-                     } else {
-                         _yearMth = ((GetAccountingMiscLstByGrpResult)pParam.bData).wYearMth;
-                         _locationGrp = "";
-                     }
+                string _effectYearMth = "";
+                string _expiryYearMth = "";
 
-                     GetAccountingMiscRp _rp = __repository.GetAccountingCondition(new GetAccountingMiscRt() { pYearMth = _yearMth, pLocationGrp = _locationGrp, pStatus = 'A' });
-                     string _type = pParam.bType;
+                if (pParam.bData is GetAccountingConditionLstResult) {
+                    _effectYearMth = ((GetAccountingConditionLstResult)pParam.bData).wEffectYearMth;
+                    _expiryYearMth = ((GetAccountingConditionLstResult)pParam.bData).wExpiryYearMth;
 
-                     if (_rp != null && _rp.wLst.Count() > 0) {
-                         List<GetAccountingMiscResult> _lst = new List<GetAccountingMiscResult>();
-                         foreach (GetAccountingMiscResult _rc in _rp.wLst.Where(q => q.RowID > 0 && ((q.wLocationGrp != "") || (q.wLocationGrp == ""))).ToList()) {
-                             _rc.RecordState = "D";
-                             _rc.wUpdby = (long)base.UpdateUserRid;
-                             _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                             _lst.Add(_rc);
-                         }
-                         SetAccountingMiscRt _rt = new SetAccountingMiscRt();
-                         _rt.pLst = _lst.ToArray();
-                         _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                         _rt.bIp = LoginInfo.wCurrentIp;
+                    GetAccountingConditionRp _u = __repository.GetAccountingCondition(new GetAccountingConditionRt { pQueryType = __curType, pEffectYearMth = _effectYearMth, pExpiryYearMth = _expiryYearMth, pStatus = 'A' });
+                    if (_u.wRecordCount > 0 && _u.msg == "OK") {
+                        List<GetAccountingConditionResult> _lst = new List<GetAccountingConditionResult>();
+                        foreach (GetAccountingConditionResult _rc in _u.wLst.ToList()) {
+                            _rc.RecordState = "D";
+                            _rc.wUpdBy = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                        SetAccountingConditionRt _rt = new SetAccountingConditionRt();
+                        _rt.pLst = _lst.ToArray();
+                        _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                        _rt.bIp = LoginInfo.wCurrentIp;
 
-                         SetAccountingMiscRp _rtn = __repository.SetAccountingMisc(_rt);
-                         if (_rtn.msg == "OK") {
-                             ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
-                             LoadData();
-
-
-                         } else {
-                             ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
-                         }
-                     }
-                     */
-                //LoadData();
+                        SetAccountingConditionRp _rtn = __repository.SetAccountingCondition(_rt);
+                        if (_rtn.msg == "OK") {
+                            ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                            LoadData();
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
+                        }
+                    }
+                }
             }
         }
-
-        /*private void LoadPeriod() {
-            PeriodYearLst = new ObservableCollection<Option>();
-            PeriodYearLst.Add(new Option { Title = Lang.txtAll, Key = "" });
-            PeriodMthLst = new ObservableCollection<Option>();
-            PeriodMthLst.Add(new Option { Title = Lang.txtAll, Key = "" });
-
-            int _startYear = (Convert.ToInt16(LoginInfo.wYearMth.Substring(0, 4))) - 3;
-            int _endYear = _startYear + 10;
-
-            // Year
-            while (_startYear <= _endYear) {
-                PeriodYearLst.Add(new Option { Title = _startYear.ToString(), Key = _startYear.ToString() });
-                _startYear++;
-            }
-            // Month
-            string[] _month = { "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12" };
-            foreach (string _value in _month) {
-                PeriodMthLst.Add(new Option { Title = _value, Key = _value });
-            }
-        }*/
         #endregion
     }
 }

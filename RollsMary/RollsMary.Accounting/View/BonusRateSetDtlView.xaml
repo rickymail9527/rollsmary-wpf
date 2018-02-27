@@ -16,10 +16,10 @@
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrl_Agent" />
-       
+
     </local:BaseCore.Resources>
 
-    <DockPanel x:Name="spHorizontalScroll">     
+    <DockPanel x:Name="spHorizontalScroll">
         <StackPanel>
             <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
             <ScrollViewer x:Name="spVerticalScroll"  Width="{Binding ActualWidth, ElementName=spHorizontalScroll}"                 
@@ -28,7 +28,7 @@
                 <StackPanel Orientation="Vertical" >
 
                     <Border Margin="5,10,0,0" Padding="2" BorderBrush="LightGray"  BorderThickness="0,0,0,2" VerticalAlignment="Top">
-                        <StackPanel>
+                        <StackPanel Margin="0,0,0,20">
                             <StackPanel Orientation="Vertical" >
                                 <TextBlock TextAlignment="Left" Style="{StaticResource LabelStyle}"><Run FontWeight="Bold" Text="{x:Static lang:Lang.txtDefaulSet}" />
                                 </TextBlock>
@@ -75,18 +75,18 @@
                             </StackPanel>
                         </StackPanel>
                     </Border>
-                    <Border Margin="5,20,0,0" Padding="2" BorderBrush="LightGray"  BorderThickness="0,0,0,2" VerticalAlignment="Top">
+                    <Border Margin="5,0,0,0" Padding="2" BorderBrush="LightGray"  BorderThickness="0,0,0,2" VerticalAlignment="Top">
                         <StackPanel>
                             <StackPanel Orientation="Vertical" >
                                 <TextBlock TextAlignment="Left" Style="{StaticResource LabelStyle}"><Run FontWeight="Bold" Text="{x:Static lang:Lang.txtIndividualSetting}" />
                                 </TextBlock>
                             </StackPanel>
-                            <StackPanel Margin="10,0,0,5"  Orientation="Vertical">
+                            <StackPanel Margin="5,0,0,5"  Orientation="Vertical">
                                 <StackPanel Orientation="Horizontal">
                                     <!-- 股東 -->
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtShare}" />
                                     <ComboBox  DisplayMemberPath="Title" ItemsSource="{Binding AgentShareLst}" SelectedValue="{Binding SelectedAgentShare, Mode=TwoWay}" SelectedValuePath="Key" />
-                                  
+
                                     <!-- 比率% -->
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBonusRate}" />
                                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wResultValue_AgentShare, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SEP_ZEROFOUR}}" />
@@ -106,7 +106,7 @@
                                                 <GridViewColumn Header="">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
+                                                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGridAgentShare, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
