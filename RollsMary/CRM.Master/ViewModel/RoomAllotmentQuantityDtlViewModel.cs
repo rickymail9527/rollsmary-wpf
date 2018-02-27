@@ -439,6 +439,10 @@ namespace CRM.Master.ViewModel {
                 RoomAllotmentQuantityResultData.wStartDt = (DateTime)wStartDate;
                 if (wEndDate != null)
                     RoomAllotmentQuantityResultData.wEndDt = (DateTime)wEndDate;
+                // 正常日子，沒有結束日期
+                if (!IsSPeriod)
+                    RoomAllotmentQuantityResultData.wEndDt = null;
+
 
                 RoomAllotmentQuantityResultData.wHotelRid = HotelId;
                 RoomAllotmentQuantityResultData.wRoomRid = RoomId;
