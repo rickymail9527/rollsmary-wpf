@@ -1368,7 +1368,9 @@ namespace RollsMary.Place.ViewModel {
                 } else if (_pat.HasFlag(PlaceActionType.CHECKOUT)) {
                     Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_CHECKOUT", m => {
                         Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_CHECKOUT");
-                        LoadCustomer();
+                        if (m.pResult == PopupResultType.Success) {
+                            LoadCustomer();
+                        }
 
                     });
                     if ((((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID ?? -1) != -1) {
