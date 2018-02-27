@@ -67,7 +67,9 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadHotelAllotmentDailyRecordData();
+
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadHotelAllotmentDailyRecordData();
             base.Preload();
         }
 

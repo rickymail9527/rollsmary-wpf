@@ -79,7 +79,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadTicketCollectionPointData();
+            //LoadTicketCollectionPointData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

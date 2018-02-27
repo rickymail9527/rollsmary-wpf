@@ -94,8 +94,7 @@
                                     Margin="10,0,10,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <DockPanel IsEnabled="{Binding IsucControlEnable}">

@@ -243,9 +243,9 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
@@ -278,9 +278,11 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
+                this.IsBusy = true;
+                await this.LoadData();
+                this.IsBusy = false;
+            }
         }
 
         private async void RejectAssignRoom(object pRecord) {
@@ -832,13 +834,14 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async Task LoadData() {
-            SearchPanelVM.ShowShortSearchPanel();
             try {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(__ucPagerVM.PageNum, __ucPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     HotelBookingRequestResultData = new ObservableCollection<GetHotelBookingRequestResult>(list);
                     __ucPagerVM.RecordCount = HotelBookingRequestResultData.FirstOrDefault()?.wRecordCount ?? 0;
+
+                    SearchPanelVM.ShowShortSearchPanel();
                 } else {
                     HotelBookingRequestResultData?.Clear();
                     __ucPagerVM.RecordCount = 0;

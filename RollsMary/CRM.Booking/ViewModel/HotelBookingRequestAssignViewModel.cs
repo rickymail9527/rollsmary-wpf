@@ -1068,8 +1068,8 @@ namespace CRM.Booking.ViewModel {
 
         private async void OpenHotelBookingPage(object pRecord) {
             GetHotelBookingsByRequestRidResult _result = pRecord as GetHotelBookingsByRequestRidResult;
-            (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID = _result.BookingHotelRid;
-            ModelBase _param = new ModelBase() { bRowID = _result.BookingHotelRid, bData = ParamIn.bData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
+            (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID = _result.wBookingRid;
+            ModelBase _param = new ModelBase() { bRowID = _result.wBookingRid, bData = ParamIn.bData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
             var hotelBookingData = _param.bData as GetRoomBookingDetailsResult;
             string _bookingNo = string.Empty;
@@ -1513,7 +1513,10 @@ namespace CRM.Booking.ViewModel {
                 wOtherReason = status == "CL" ? this.wOtherReason : null,
                 wCancelDt = status == "CL" ? this.wCancelDate : null,
                 wCancelBy = status == "CL" ? base.UpdateUserRid : null,
-                wStatus = status
+                wStatus = status,
+                wStartDt = StartDate.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
+                wEndDt = EndDate.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
+                wCancelDate = status == "CL" ? this.wCancelDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) : null,
             };
         }
 

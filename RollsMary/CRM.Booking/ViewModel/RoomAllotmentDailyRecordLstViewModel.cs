@@ -164,10 +164,9 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = true;
             await LoadSearchPanelData();
             SearchPanelVM.ShowShortSearchPanel();
-            await LoadRoomAllotmentDailyRecordData();
 
-            base.Preload();
             this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {

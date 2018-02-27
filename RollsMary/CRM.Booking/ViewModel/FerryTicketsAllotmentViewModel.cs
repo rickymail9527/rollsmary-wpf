@@ -435,7 +435,8 @@ namespace CRM.Booking.ViewModel {
             if (IsVisibleCnt) {
                 _UcPagerVM.PageSize = 20;
             }
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

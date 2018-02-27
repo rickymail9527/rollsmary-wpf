@@ -2129,44 +2129,6 @@
       <Column Name="wChangeOrderCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetBookingHotelByBookingRid_Master" Method="GetBookingHotelByBookingRid_Master">
-    <Parameter Name="pBookingRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="GetBookingHotelByBookingRid_MasterResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUseTravelAgency" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTravelAgencyRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomInProgress" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomCompleted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomNotArrange" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomUnQualified" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRegion" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsAgentHotel" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wBedType" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wPaymentMethod" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
-      <Column Name="wReceiptNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wQuantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wBookingStatus" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wCounterRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetBookingLeading_Master" Method="GetBookingLeading_Master">
     <Parameter Name="pBookingRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pTravelPackageRid" Type="System.Int64" DbType="BigInt" />

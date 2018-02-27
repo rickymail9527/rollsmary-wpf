@@ -60,6 +60,7 @@ namespace CRM.Inventory.ViewModel {
         private string __agentCodeKey = "";
         private string __statusKey = "";
         private string __itemKey = "";
+        private string __isHadStockGoods = "";
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -176,8 +177,8 @@ namespace CRM.Inventory.ViewModel {
             IsVisStockSalesHist = Visibility.Collapsed;
             __spvm.UcList4VM.SelectedValue = "A";
             __statusKey = "A";
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -496,6 +497,15 @@ namespace CRM.Inventory.ViewModel {
                 RaisePropertyChanged("PurchaseLst");
             }
         }
+
+        private ObservableCollection<Option> __hadStockGoodsLst;
+        public ObservableCollection<Option> HadStockGoodsLst {
+            get { return this.__hadStockGoodsLst; }
+            set {
+                Set(() => HadStockGoodsLst, ref __hadStockGoodsLst, value);
+            }
+        }
+
         #endregion
 
         #region Function
@@ -537,6 +547,7 @@ namespace CRM.Inventory.ViewModel {
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pLotNo = string.IsNullOrEmpty(__lotNoKey) ? "" : __lotNoKey,
+                    pHadStockGoods = string.IsNullOrEmpty(__isHadStockGoods) ? "" : __isHadStockGoods,
                     pPageNum = pageNum,
                     pPageSize = pageSize,
                     bIp = LoginInfo.wCurrentIp
@@ -631,6 +642,15 @@ namespace CRM.Inventory.ViewModel {
                 IsBusy = false;
             }
         }
+
+        private void LoadInventoryGoodsLst() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
+            _lst.Add(new Option { Title = Lang.txtYes, Key = "YES" });
+            _lst.Add(new Option { Title = Lang.txtNo, Key = "NO" });
+            HadStockGoodsLst = _lst;
+        }
+
         private void GetFilterResult(bool pIsInit) {
             __lotNoKey = "";
             __itemKey = "";
@@ -638,6 +658,7 @@ namespace CRM.Inventory.ViewModel {
             __categoryKey = "";
             __agentCodeKey = "";
             __statusKey = "A";
+            __isHadStockGoods = "";
             IsVisPurchaseHist = Visibility.Collapsed;
             IsVisStockAdjustmentHist = Visibility.Collapsed;
             IsVisStockMovementHist = Visibility.Collapsed;
@@ -649,6 +670,7 @@ namespace CRM.Inventory.ViewModel {
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
                 __lotNoKey = __spvm.wText1;
                 __statusKey = __spvm.UcList4VM.Key;
+                __isHadStockGoods = __spvm.UcList5VM.Key;
                 IsVisPurchaseHist = Visibility.Collapsed;
                 IsVisStockAdjustmentHist = Visibility.Collapsed;
                 IsVisStockMovementHist = Visibility.Collapsed;
@@ -670,6 +692,7 @@ namespace CRM.Inventory.ViewModel {
                     LoadCategory();
                     LoadItem();
                     LoadStatus();
+                    LoadInventoryGoodsLst();
 
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
@@ -728,6 +751,16 @@ namespace CRM.Inventory.ViewModel {
                         pSeq = 6,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = StatusLst?.ToList() ?? new List<Option>(),
+                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ComboBox
+                    });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList5,
+                        pUcList_ItemListName = Lang.wHadStockGoods,
+                        pVisibility = true,
+                        pSeq = 7,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = HadStockGoodsLst.ToList(),
                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                         pUcList_ShowType = UcListShowType.ComboBox
                     });

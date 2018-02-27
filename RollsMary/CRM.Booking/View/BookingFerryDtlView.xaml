@@ -81,8 +81,7 @@
                                 Margin="10,0,0,0"
                                 Foreground="Red"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AddionalExpInProgressMsg}"
-                                Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                Text="{Binding AddionalExpInProgressMsg}" />
                         </StackPanel>
                     </DockPanel>
                     <DockPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -369,15 +368,15 @@
                     IsEnabled="{Binding IsTicketEnable}">
                     <DockPanel DockPanel.Dock="Left">
                         <TextBlock
-                            DockPanel.Dock="Top"
                             Margin="0,0,10,5"
+                            DockPanel.Dock="Top"
                             FontWeight="Bold"
                             Style="{StaticResource TextStyle_Data}"
                             Text="{x:Static lang:Lang.wTicketCollection}" />
                         <Rectangle
-                            DockPanel.Dock="Top"
                             Height="2"
                             VerticalAlignment="Top"
+                            DockPanel.Dock="Top"
                             Fill="Black" />
                         <StackPanel Orientation="Vertical">
                             <StackPanel Orientation="Horizontal">

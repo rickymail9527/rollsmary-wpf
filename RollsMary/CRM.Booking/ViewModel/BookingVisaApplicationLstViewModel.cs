@@ -142,7 +142,7 @@ namespace CRM.Booking.ViewModel {
 
         private ICommand __removeBookingVisa;
         public ICommand RemoveBookingVisa {
-            get {return  __removeBookingVisa ?? (__removeBookingVisa = new RelayCommand<object>((param) => DeleteBookingVisa(param))); }
+            get { return __removeBookingVisa ?? (__removeBookingVisa = new RelayCommand<object>((param) => DeleteBookingVisa(param))); }
         }
 
         private ICommand __sendSMS;
@@ -271,9 +271,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

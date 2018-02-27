@@ -1415,7 +1415,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.Status = Status;
             ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDt = DateTime.Now.Date;
             ActionCheckInServiceDtlResultData.pBookingResult.wCancelBy = (long)LoginInfo.wUserRid;
-            ActionCheckInServiceDtlResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
+            ActionCheckInServiceDtlResultData.pBookingResult.wCancelDt = DateTime.Now.Date;
             //if (ActionCheckInServiceDtlResultData != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult != null) {
             //    LockUnlockProperty(ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus);
             //}
@@ -3116,7 +3116,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadTicketCollection() {
-            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate == null ? RollsMary.Share.Utils.Now : ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate;
+            ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate == null ? DateTime.Now : ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate;
         }
 
         private void LoadTicketCollectionData(GetCheckInServiceResult BookingAirTicketResultData) {
@@ -3828,7 +3828,7 @@ namespace CRM.Booking.ViewModel {
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
                     wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -3961,10 +3961,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void ShowAddionalExpInProgressMsg(bool pDisplayMsg = false) {
-            if (Status == "C" && ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
+            if (ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
                 List<AdditionalExpensesDetails> _additionalExpensesList = ucAdditionalExpensesLstVM.AdditionalExpensesList.ToList().FindAll(x => x.wBookingStatus == "P");
                 if (_additionalExpensesList != null && _additionalExpensesList.Count > 0) {
-                    if (pDisplayMsg)
+                    if (Status == "C" && pDisplayMsg)
                         ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count));
                     else
                         AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count);
@@ -4272,7 +4272,7 @@ namespace CRM.Booking.ViewModel {
             if (tempStatus == null || tempStatus == "P" || tempStatus == "RF" || tempStatus == "UQ" || tempStatus == "CL") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 rt.pGetCheckInServiceResult.wPaymentMethod = (rt.pGetCheckInServiceResult.wPaymentMethod = rt.pGetCheckInServiceResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pGetCheckInServiceResult.wPaymentMethod;
-                rt.pGetCheckInServiceResult.wArrivalDt = rt.pGetCheckInServiceResult.wArrivalDt.ToString("yyyy-MM-dd") == "0001-01-01" ? RollsMary.Share.Utils.Now : rt.pGetCheckInServiceResult.wArrivalDt;
+                rt.pGetCheckInServiceResult.wArrivalDt = rt.pGetCheckInServiceResult.wArrivalDt.ToString("yyyy-MM-dd") == "0001-01-01" ? DateTime.Now : rt.pGetCheckInServiceResult.wArrivalDt;
                 //rt.pGetCheckInServiceResult.wOrderNo = string.IsNullOrEmpty(rt.pGetCheckInServiceResult.wOrderNo) ? "0" : rt.pGetCheckInServiceResult.wOrderNo;
                 rt.pGetCheckInServiceResult.wRelatedOrderNo = string.IsNullOrEmpty(rt.pGetCheckInServiceResult.wRelatedOrderNo) ? "0" : rt.pGetCheckInServiceResult.wRelatedOrderNo;
             }

@@ -38,7 +38,7 @@ namespace CRM.Booking.Helper.OptionLst {
                 } catch { }
             }
 
-            if (__hoteRoomlLst?.Length > 0)
+            if (__hoteRoomlLst?.Length > 0 && pHotelRid > 0)
                 return new ObservableCollection<Option>(__hoteRoomlLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
 
             return new ObservableCollection<Option>();

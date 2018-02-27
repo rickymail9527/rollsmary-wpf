@@ -477,7 +477,7 @@ namespace CRM.Booking.ViewModel {
                 if (Set(() => Status, ref __Status, value)) {
                     if (Status == "CL" || Status == "RF") {
                         this.IsCancelVisible = true;
-                        this.wCancelDate = RollsMary.Share.Utils.Now;
+                        this.wCancelDate = DateTime.Now.Date;
                         this.LoadCancelReasonDropDown();
                     } else {
                         this.IsCancelVisible = false;

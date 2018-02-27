@@ -137,7 +137,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     bActionType = ActionType.DELETE,
                     bRowID = _rec.RowID,
                     bData = _rec
-                }, ViewModelCode.POPUPUPLOADFILE);
+                }, _rec.wRefTable == "eBooking" ? ViewModelCode.BOOKINGPOPUPUPLOADFILE : ViewModelCode.POPUPUPLOADFILE);
             }
         }
 

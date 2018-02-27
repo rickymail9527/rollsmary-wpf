@@ -38,6 +38,7 @@
                     <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                     <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
                     <convert:CRMBookingStatusConverter x:Key="BookingStatusConverter" />
+                    <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 </DockPanel.Resources>
 
                 <!--<Grid>
@@ -86,7 +87,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.wSexMF}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDestination}" Header="{x:Static lang:Lang.wDestination}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource BookingStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
                                 DisplayMemberBinding="{Binding wUpdByUser}"

@@ -535,30 +535,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetStockInventorySummaryLst" Method="GetStockInventorySummaryLst">
-    <Parameter Name="pWarehouseRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pItemRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCategoryRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLotNo" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetStockInventorySummaryLstResult">
-      <Column Name="wWarehouseRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCategoryRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wItemRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wOnHoldQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wOriQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetStockSales" Method="SetStockSales">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -1249,6 +1225,31 @@
       <Column Name="wCancelOtherReason" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wTotalCost" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetStockInventorySummaryLst" Method="GetStockInventorySummaryLst">
+    <Parameter Name="pWarehouseRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pItemRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCategoryRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLotNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pHadStockGoods" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetStockInventorySummaryLstResult">
+      <Column Name="wWarehouseRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCategoryRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wItemRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOnHoldQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOriQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -85,7 +85,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            LoadShiftData();
+            //LoadShiftData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         #endregion

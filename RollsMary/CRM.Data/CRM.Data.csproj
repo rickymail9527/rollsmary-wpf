@@ -171,6 +171,7 @@
     <Compile Include="Extend\Booking\GetRoomBookingLstResult.cs" />
     <Compile Include="Extend\Booking\GetTicketCollectionResult.cs" />
     <Compile Include="Extend\Booking\GetVisaCollectionResult.cs" />
+    <Compile Include="Extend\Booking\SetHotelRequestResult.cs" />
     <Compile Include="Extend\Booking\SetBookingResult.cs" />
     <Compile Include="Extend\Booking\SetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Booking\SetPassengerDetailsResult.cs" />
@@ -528,7 +529,6 @@
     <Compile Include="RequestModels\Master\ActionShowTicketDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingHeliRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingHotelByBookingRidRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingLeadingRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingPickUpRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingPrivatePlaneRt.cs" />

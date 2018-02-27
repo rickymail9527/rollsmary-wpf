@@ -78,7 +78,8 @@ namespace CRM.Booking.ViewModel {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
             GetFilterResult(true);
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

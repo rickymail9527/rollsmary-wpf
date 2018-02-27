@@ -1628,7 +1628,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 CompareLongAndString(_oldStrValues.pReqCounterRid, wReqStrCounter) ||
                 CompareLongAndString(_oldStrValues.pReqCustomerRid, wClientRequested) ||
                 CompareLongAndString(_oldStrValues.pReqUserRid, wStaffRequested) ||
-                _oldStrValues.pDepositDebitDate != wDepositDebitDate) {
+                (IsShowDepositAmt && _oldStrValues.pDepositDebitDate != wDepositDebitDate)) {
                 return true;
             } else {
                 return false;

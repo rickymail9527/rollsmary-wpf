@@ -2084,23 +2084,6 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetBookingHotelByBookingRid_MasterResult> GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt, ref string pMsg) {
-            List<GetBookingHotelByBookingRid_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHotelByBookingRid_Master(pRt.pBookingRid, pRt.pLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingHotelByBookingRid", e);
-            }
-
-            return list;
-        }
-
         public List<GetBookingHeli_MasterResult> GetBookingHeli(GetBookingHeliRt pRt, ref string pMsg) {
             List<GetBookingHeli_MasterResult> list = null;
 

@@ -341,7 +341,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wDeptCd = LoginInfo.wDept;
                     UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
                     TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResultData.wDate = DateTime.Now.Date;
                     TaskSheetResultData.wStatus = 'A';
                     TaskSheetResultData.wTaskSheetStatus = "C";
                     TaskSheetResultData.wRelatedType = "eHotelRequestDtl";
@@ -364,7 +364,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wDeptCd = LoginInfo.wDept;
                     UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
                     TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResultData.wDate = DateTime.Now.Date;
                     TaskSheetResultData.wStatus = 'A';
                     TaskSheetResultData.wTaskSheetStatus = "P";
                     TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
