@@ -4176,8 +4176,26 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
+                    //SP Tasks prepare
+                    var Task1 = new Task<List<GetAgentSummary_ForAgentDataRptResult>>(() => _webApiInfo.SUN_GetAgentSummary_ForAgentDataRpt(_rp, ref __errMsg));
+                    var Task2 = new Task<List<GetCreditTran_ForAgentDataRptResult>>(() => _webApiInfo.SUN_GetCreditTran_ForAgentDataRpt(_rp, ref __errMsg));
+                    var Task3 = new Task<List<GetAgentYearMonthResult>>(() => _webApiInfo.SUN_GetAgentYearMonth(_rp, ref __errMsg));
+                    var Task4 = new Task<List<GetRptAgentDataResult>>(() => _webApiInfo.SUN_GetRptAgentData(_rp, ref __errMsg));
 
-                    GetAgentSummary_ForAgentDataRptResult _agentInfo = _webApiInfo.SUN_GetAgentSummary_ForAgentDataRpt(_rp, ref __errMsg).FirstOrDefault();
+                    //SP Tasks start
+                    Task1.Start();
+                    Task2.Start();
+                    Task3.Start();
+                    Task4.Start();
+
+                    //Running tasks with Async
+                    Task.WaitAll(Task1, Task2, Task3, Task4);
+                    //Receive Result
+                    GetAgentSummary_ForAgentDataRptResult _agentInfo = Task1.Result.FirstOrDefault();
+                    List<GetCreditTran_ForAgentDataRptResult> _creditTrans = Task2.Result;
+                    List<GetAgentYearMonthResult> _yearMthLst = Task3.Result;
+                    List<GetRptAgentDataResult> _data = Task4.Result;
+
 
                     if (_agentInfo != null) {
                         string Share = (_agentInfo.wCapitalAmt > 0) ? Lang.global_txtAgentTypeShare : "";
@@ -4241,7 +4259,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         });
                     }
                     #region 批額歷史 
-                    List<GetCreditTran_ForAgentDataRptResult> _creditTrans = _webApiInfo.SUN_GetCreditTran_ForAgentDataRpt(_rp, ref __errMsg);
+
                     if (_creditTrans != null) {
                         foreach (GetCreditTran_ForAgentDataRptResult _rec in _creditTrans) {
                             var _content = "";
@@ -4266,8 +4284,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                     #endregion
 
-                    List<GetAgentYearMonthResult> _yearMthLst = _webApiInfo.SUN_GetAgentYearMonth(_rp, ref __errMsg);
-                    List<GetRptAgentDataResult> _data = _webApiInfo.SUN_GetRptAgentData(_rp, ref __errMsg);
+
 
                     var _rollingA = _data.Where(m => m.wShowType == "A").ToList();
                     var _rollingB = _data.Where(m => m.wShowType == "B").ToList();

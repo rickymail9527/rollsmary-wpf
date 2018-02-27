@@ -20,6 +20,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Xml.Linq;
 
@@ -1298,7 +1299,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _isValid = false;
                 }
                 if (_isValid) {
-                    List<SC_GetAdviceAndReqResult> _hdrLst = _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg);
+                    var Task1 = new Task<List<SC_GetAdviceAndReqResult>>(() => _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg));
+                    var Task2 = new Task<List<SC_GetTaskSheetByRelatedRidResult>>(() => _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg));
+                    Task1.Start();
+                    Task2.Start();
+                    Task.WaitAll(Task1, Task2);
+                    List<SC_GetAdviceAndReqResult> _hdrLst = Task1.Result;
+                    List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = Task2.Result;
+
                     if (_hdrLst != null) {
                         SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
                         _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
@@ -1315,7 +1323,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wAdviceStatus = hdr.wAdviceStatus
                         });
 
-                        List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg);
+
                         if (_dtlLst != null && _dtlLst.Count > 0) {
                             foreach (SC_GetTaskSheetByRelatedRidResult _rc in _dtlLst) {
                                 _rtn.TaskSheet_Data.Add(new TaskSheetList_Data() {
@@ -1365,7 +1373,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _isValid = false;
                 }
                 if (_isValid) {
-                    List<SC_GetComplaintResult> _hdrLst = _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg);
+                    var Task1 = new Task<List<SC_GetComplaintResult>>(() => _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg));
+                    var Task2 = new Task<List<SC_GetComplaintFollowByComplaintRidResult>>(() => _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg));
+                    Task1.Start();
+                    Task2.Start();
+                    Task.WaitAll(Task1, Task2);
+                    List<SC_GetComplaintResult> _hdrLst = Task1.Result;
+                    List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = Task2.Result;
+
                     if (_hdrLst != null) {
                         SC_GetComplaintResult hdr = _hdrLst.FirstOrDefault();
                         _rtn.Complaint_Data.Add(new ComplaintList_Data() {
@@ -1392,7 +1407,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wUpdBy = hdr.wUpdBy
                         });
 
-                        List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);
+
                         if (_dtlLst != null && _dtlLst.Count > 0) {
                             foreach (SC_GetComplaintFollowByComplaintRidResult _rc in _dtlLst) {
                                 _rtn.Follow_Data.Add(new FollowList_Data() {
