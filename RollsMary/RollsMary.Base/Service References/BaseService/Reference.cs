@@ -15620,6 +15620,9 @@ namespace RollsMary.Base.BaseService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCode_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDeptNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15650,6 +15653,19 @@ namespace RollsMary.Base.BaseService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode_CRM {
+            get {
+                return this.wDeptCode_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCode_CRMField, value) != true)) {
+                    this.wDeptCode_CRMField = value;
+                    this.RaisePropertyChanged("wDeptCode_CRM");
+                }
             }
         }
         
