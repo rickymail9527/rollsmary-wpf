@@ -1932,7 +1932,7 @@ namespace CRM.Booking.ViewModel {
                     GetBookingLeadingRp _ul = await __repository.GetBookingLeadingAsync(_rt);
                     if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
                         GetBookingLeadingResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.LEADINGSERVICELST };
+                        ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.LEADINGSERVICELST };
                         CreatePopup(typeof(LeadingServiceDtlView), "", _param, true, ActionType.UPDATE);
                     }
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("tour")) {
