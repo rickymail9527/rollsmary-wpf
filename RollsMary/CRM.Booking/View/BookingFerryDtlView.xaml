@@ -313,7 +313,7 @@
                                     IsEnabled="True"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                                    Provider="{Binding ShipSupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                     Text="{Binding SupplierName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
