@@ -1431,5 +1431,27 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+		
+		
+		public List<GetRptAgentMDContactNoteResult> GetRptAgentMDContactNoteResult(string pYearMonth, long pPrevpDeptRIDiew, long pTeamRID, string pIsValid)
+        {
+            List<GetRptAgentMDContactNoteResult> _rtnList = new List<GetRptAgentMDContactNoteResult>();
+            try
+            {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt))
+                {
+                    _rtnList = _dc.GetRptAgentMDContactNote(pYearMonth, pPrevpDeptRIDiew, pTeamRID, pIsValid).ToList();
+                }
+            }
+            catch (Exception _ex)
+            {
+                AcsUtils.WriteEvtLog("GetRptAgentMDContactNote", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+    
+	
     }
 }

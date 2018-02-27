@@ -1212,12 +1212,9 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
                     break;
 
-
-                case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
-                    _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
-
+                case "AGENTMDCONTACTNOTERPT":
+                    _rpt = new AgentMDContactNoteRPT(__valCollect);
                     break;
-
 
                 default:
                     //PrintTest("Error Param");
