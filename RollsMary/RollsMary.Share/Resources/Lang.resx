@@ -26173,4 +26173,7 @@
   <data name="wHandleStatus" xml:space="preserve">
     <value>處理狀況</value>
   </data>
+  <data name="wRewardsCutOff10K" xml:space="preserve">
+    <value>禮遇金(萬)</value>
+  </data>
 </root>

@@ -286,6 +286,9 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wSalaryStr}"
                                                     Header="{x:Static lang:Lang.wCommissionCutoff10k}" />
 
+                        <GridViewColumn DisplayMemberBinding="{Binding wRewardsStr}"
+                                                    Header="{x:Static lang:Lang.wRewardsCutOff10K}" />
+
                         <GridViewColumn DisplayMemberBinding="{Binding wIOUAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}, Converter={StaticResource Amount10kConvertor}}"
                                                     Header="{x:Static lang:Lang.wIOUOutstandingHKD}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBFExpAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero_TWO}}"

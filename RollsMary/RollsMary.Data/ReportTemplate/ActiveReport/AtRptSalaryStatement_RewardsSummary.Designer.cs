@@ -425,7 +425,7 @@
             this.line13,
             this.line14,
             this.line21});
-            this.detail.Height = 2.602502F;
+            this.detail.Height = 8.04F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 

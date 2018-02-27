@@ -13,7 +13,7 @@
              xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
              mc:Ignorable="d" 
-             d:DesignWidth="500">
+             d:DesignWidth="600">
     <AdornerDecorator>
         <DockPanel x:Name="spRoot" Margin="0,0,0,30">
             <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" Margin="0,0,0,5"  />
@@ -95,6 +95,7 @@
                                 <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtCompName}" DisplayMemberBinding="{Binding wCompCName}"/>
                                 <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
                                 <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCommissionCutoff10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRewardsCutOff10K}" DisplayMemberBinding="{Binding wRewards, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             </GridView.Columns>
                         </GridView>
                     </ListView.View>
