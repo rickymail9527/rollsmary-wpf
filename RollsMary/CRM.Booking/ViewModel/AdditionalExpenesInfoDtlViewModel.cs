@@ -385,6 +385,7 @@ namespace CRM.Booking.ViewModel {
             base.Preload();
 
             UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsInitState = false;
+            this.IsDirty = ParamIn.bActionType == ActionType.INSERT || ParamIn.bActionType == ActionType.COPY;
             this.IsBusy = false;
         }
 
@@ -2393,7 +2394,7 @@ namespace CRM.Booking.ViewModel {
                     seviceCounter.wAssistantBookerPhn, long.Parse((string.IsNullOrEmpty(seviceCounter.wDebitAccount) ? "0" : seviceCounter.wDebitAccount)),
                     seviceCounter.wDepartmentRequested, long.Parse((string.IsNullOrEmpty(seviceCounter.wStaffRequested) ? "0" : seviceCounter.wStaffRequested)),
                     long.Parse((string.IsNullOrEmpty(seviceCounter.wDebitAccount) ? "0" : seviceCounter.wDebitAccount)), seviceCounter.wDebitAccount,
-                    seviceCounter.wAsstBookerEmail, seviceCounter.wDeptFollwedCd, seviceCounter.wStaffFollwedRid, seviceCounter.wStaffTelephone, seviceCounter.wOwnerAuthTelephone, seviceCounter.wDepositAmt);
+                    seviceCounter.wAsstBookerEmail, seviceCounter.wDeptFollwedCd, seviceCounter.wStaffFollwedRid, seviceCounter.wStaffTelephone, seviceCounter.wOwnerAuthTelephone);
             }
         }
 
