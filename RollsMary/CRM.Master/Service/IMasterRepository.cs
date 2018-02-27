@@ -221,7 +221,6 @@ namespace CRM.Master.Service {
         #endregion 
 
         #region RoomAllotmentQuantity
-        Task<GetAllotmentHotelRp> GetAllotmentHotelAsync(GetAllotmentHotelRt GetAllotmentHotelRt);
         GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt GetAllotmentHotelRt);
         #endregion
 
