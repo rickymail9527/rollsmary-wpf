@@ -1688,11 +1688,11 @@ namespace RollsMary.Data.Infos {
         }
 
 
-        public List<GetSettleTranDtlSumDeduct_ReportResult> GetSettleTranDtlSumDeduct_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode, string pLang) {
+        public List<GetSettleTranDtlSumDeduct_ReportResult> GetSettleTranDtlSumDeduct_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode, string pLang, string pIsRewards) {
             List<GetSettleTranDtlSumDeduct_ReportResult> _rtn = new List<GetSettleTranDtlSumDeduct_ReportResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
-                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, pLang).ToList();
+                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, pLang, pIsRewards).ToList();
                 }
             } catch (Exception _ex) {
                 //pMsg = _ex.Message;
