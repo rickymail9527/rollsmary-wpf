@@ -1187,12 +1187,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pFxRate_USD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
 
                     OutstandingPoints =
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD)
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD)
                     -
                     (ExpAmount)
                     ;

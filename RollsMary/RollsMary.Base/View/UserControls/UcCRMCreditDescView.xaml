@@ -5762,7 +5762,7 @@
                         </Border>
 
                         <!-- Row 5 -->
-                        <Border BorderThickness="1,0,0,1" BorderBrush="#c8c8d1" Grid.Column="0" Grid.Row="5">
+                        <!--<Border BorderThickness="1,0,0,1" BorderBrush="#c8c8d1" Grid.Column="0" Grid.Row="5">
                             <Border>
                                 <TextBlock Text="美兌人  / "  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
@@ -5781,10 +5781,12 @@
                             <Border>
                                 <TextBlock Text="{ Binding USD_To_HKD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                        </Border>
+                        </Border>-->
                     </Grid>
 
-                    <Grid Margin="50,0,0,0">
+                </StackPanel>
+                <StackPanel>
+                    <Grid Margin="50,10,0,0">
 
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="80" />
@@ -5919,9 +5921,8 @@
                                 <TextBlock Text="{ Binding OutstandingPoints, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT} }" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-
-                        
                     </Grid>
+
                 </StackPanel>
 
                 <!--<StackPanel Margin="5" Visibility="{Binding VisFoodDrinkV2}">

@@ -8089,7 +8089,7 @@
                                 BorderBrush="Black"
                                 BorderThickness="1,0,1,1">
                                 <Border>
-                                    <TextBlock FontSize="18" Text="CNY" />
+                                    <TextBlock FontSize="18" Text="USD" />
                                 </Border>
                             </Border>
                             <Border
@@ -8418,7 +8418,7 @@
                             </Border>
 
                             <!-- Row 5 -->
-                            <Border BorderThickness="1,0,0,1" BorderBrush="Black" Grid.Column="13" Grid.Row="13">
+                            <!--<Border BorderThickness="1,0,0,1" BorderBrush="Black" Grid.Column="13" Grid.Row="13">
                                 <Border>
                                     <TextBlock Text="美兌人  / " FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
@@ -8437,7 +8437,7 @@
                                 <Border>
                                     <TextBlock Text="{ Binding USD_To_HKD_Rate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT} }" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
-                            </Border>
+                            </Border>-->
                         </Grid>
                     </StackPanel>
                 </StackPanel>
