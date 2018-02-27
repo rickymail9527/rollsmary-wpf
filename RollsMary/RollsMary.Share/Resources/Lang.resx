@@ -26134,4 +26134,17 @@
   <data name="msgRecordIsOverlayed" xml:space="preserve">
     <value>記錄已重疊</value>
   </data>
+  <data name="typeINCOMEDIVIDENDDTL_Core" xml:space="preserve">
+    <value>業績分紅表記錄</value>
+  </data>
+  <data name="typeINCOMEDIVIDENDLST_Core" xml:space="preserve">
+    <value>業績分紅表管理</value>
+  </data>
+  <data name="typeINCOMEDIVIDENDLST_Report" xml:space="preserve">
+    <value>業績分紅表</value>
+  </data>
+  <data name="typeRINCOMEDIVIDENDREPORT_Report" xml:space="preserve">
+    <value>業績分紅表</value>
+  </data>
+
 </root>

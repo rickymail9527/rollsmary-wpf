@@ -681,8 +681,13 @@
         public const string MISCLST = "MISCLST";
         public const string MISCDTL = "MISCDTL";
 
+        //薪金調整表
         public const string INCOMELST = "INCOMELST";
         public const string INCOMEDTL = "INCOMEDTL";
+
+        //業績分紅
+        public const string INCOMEDIVIDENDLST = "INCOMEDIVIDENDLST";
+        public const string INCOMEDIVIDENDDTL = "INCOMEDIVIDENDDTL";
 
         //股東分紅比例設定表 
         public const string BONUSRATESETLST = "BONUSRATESETLST";

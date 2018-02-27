@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -55868,6 +55868,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績分紅表記錄.
+        /// </summary>
+        public static string typeINCOMEDIVIDENDDTL_Core {
+            get {
+                return ResourceManager.GetString("typeINCOMEDIVIDENDDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績分紅表管理.
+        /// </summary>
+        public static string typeINCOMEDIVIDENDLST_Core {
+            get {
+                return ResourceManager.GetString("typeINCOMEDIVIDENDLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績分紅表.
+        /// </summary>
+        public static string typeINCOMEDIVIDENDLST_Report {
+            get {
+                return ResourceManager.GetString("typeINCOMEDIVIDENDLST_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 薪金調整表記錄.
         /// </summary>
         public static string typeINCOMEDTL_Core {
@@ -58879,6 +58906,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRGAMINGCOMMISRPT_Report {
             get {
                 return ResourceManager.GetString("typeRGAMINGCOMMISRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績分紅表.
+        /// </summary>
+        public static string typeRINCOMEDIVIDENDREPORT_Report {
+            get {
+                return ResourceManager.GetString("typeRINCOMEDIVIDENDREPORT_Report", resourceCulture);
             }
         }
         

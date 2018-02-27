@@ -119,7 +119,7 @@ namespace RollsMary.Accounting.ViewModel {
         private void CreatePageDtl(ModelBase pParam) {
             CreatePage(typeof(IncomeDtlView).Module.Name, typeof(IncomeDtlView).FullName, "INCOMEDTL", pParam, pParam.bActionType);
         }
-
+        
         private void OnExportData() {           
             string strExtend = string.Format("pReport=RINCOMEREPORT&pLocationGrp={0}&pGroup={1}&pYearMth={2}",
             _spvm.UcList1VM.SelectedValue, __curGrp, _spvm.UcDateVM.wYearMth, "A");           
