@@ -720,7 +720,37 @@ namespace RollsMary.Data.Infos.Accounting {
             }
         }
 
-        
+        public List<GetAccountingConditionLstResult> GetAccountingConditionLst(GetAccountingConditionLstRt pRt, ref string pMsg) {
+            List<GetAccountingConditionLstResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingConditionLst(pRt.pQueryType, pRt.pEffectYearMth, pRt.pExpiryYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();                    
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAccountingConditionResult> GetAccountingCondition(GetAccountingConditionRt pRt, ref string pMsg) {
+            List<GetAccountingConditionResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingCondition(pRt.pQueryType, pRt.pEffectYearMth, pRt.pExpiryYearMth, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
 
     }

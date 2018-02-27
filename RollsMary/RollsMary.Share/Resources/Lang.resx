@@ -21529,7 +21529,7 @@
     <value>活動來源</value>
   </data>
   <data name="txtRollingMultiple" xml:space="preserve">
-    <value>倍數</value>
+    <value>倍</value>
   </data>
   <data name="txtMthRolling" xml:space="preserve">
     <value>本月轉碼</value>
@@ -26097,5 +26097,41 @@
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
     <value>支援各館分配表</value>
+  </data>
+  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
+    <value>轉碼倍數分紅記錄</value>
+  </data>
+  <data name="wExpiryYearMth" xml:space="preserve">
+    <value>限期(至)</value>
+  </data>
+  <data name="txtBonusRate" xml:space="preserve">
+    <value>分紅比例</value>
+  </data>
+  <data name="txtBonusRateRolling" xml:space="preserve">
+    <value>轉碼倍數</value>
+  </data>
+  <data name="txtBonusRollingMulti" xml:space="preserve">
+    <value>倍</value>
+  </data>
+  <data name="txtEqualOrAbove" xml:space="preserve">
+    <value>等於或大於</value>
+  </data>
+  <data name="txtEqualOrBelow" xml:space="preserve">
+    <value>等於或細於</value>
+  </data>
+  <data name="txtPercentageSign" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="txtBonusRateInPercent" xml:space="preserve">
+    <value>分紅比例%</value>
+  </data>
+  <data name="txtValueEqualOrAbove" xml:space="preserve">
+    <value>{0}或大於</value>
+  </data>
+  <data name="txtValueEqualOrBelow" xml:space="preserve">
+    <value>{0}或細於</value>
+  </data>
+  <data name="msgRecordIsOverlayed" xml:space="preserve">
+    <value>記錄已重疊</value>
   </data>
 </root>

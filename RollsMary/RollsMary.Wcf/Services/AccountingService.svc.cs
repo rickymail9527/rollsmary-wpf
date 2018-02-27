@@ -647,5 +647,34 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetAccountingConditionLstRp GetAccountingConditionLst(GetAccountingConditionLstRt pRt) {
+            GetAccountingConditionLstRp _rp = new GetAccountingConditionLstRp();
+            string _msg = string.Empty;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.GetAccountingConditionLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt) {
+            GetAccountingConditionRp _rp = new GetAccountingConditionRp();
+            string _msg = string.Empty;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.GetAccountingCondition(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

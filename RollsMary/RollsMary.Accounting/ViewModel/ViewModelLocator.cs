@@ -52,7 +52,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
                 SimpleIoc.Default.Register<SupportCompLstViewModel>();
                 SimpleIoc.Default.Register<SupportCompDtlViewModel>();
-                SimpleIoc.Default.Register<BonusRateSetLstViewModel>(); 
+                SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -79,6 +80,7 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<SupportCompLstViewModel>();
                 SimpleIoc.Default.Register<SupportCompDtlViewModel>();
                 SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
             }
         }
 
@@ -241,6 +243,13 @@ namespace RollsMary.Accounting.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static BonusRateSetDtlViewModel BonusRateSetDtl(string pKey) {
+            string _key = Func.Get_RealKey<BonusRateSetDtlViewModel>(pKey);
+            BonusRateSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<BonusRateSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -270,6 +279,7 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<SupportCompLstViewModel>();
             SimpleIoc.Default.Unregister<SupportCompDtlViewModel>();
             SimpleIoc.Default.Unregister<BonusRateSetLstViewModel>();
+            SimpleIoc.Default.Unregister<BonusRateSetDtlViewModel>();
         }
     }
 }

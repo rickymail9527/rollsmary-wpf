@@ -360,7 +360,9 @@
     <Compile Include="Interfaces\IMarketingService.cs" />
     <Compile Include="Interfaces\IOperateDbService.cs" />
     <Compile Include="Interfaces\IPlaceService_NotePad.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingIncomeItemRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingConditionLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscItemRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstByGrpRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingIncomeLstRp.cs" />

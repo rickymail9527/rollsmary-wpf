@@ -128,6 +128,20 @@ namespace RollsMary.Data.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pGroup, pYearMth, pStatus, pIsReport);
 			return ((ISingleResult<GetAccountingIncomeResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAccountingConditionLst")]
+		public ISingleResult<GetAccountingConditionLstResult> GetAccountingConditionLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQueryType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pEffectYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pExpiryYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pQueryType, pEffectYearMth, pExpiryYearMth, pStatus, pPageNum, pPageSize);
+			return ((ISingleResult<GetAccountingConditionLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAccountingCondition")]
+		public ISingleResult<GetAccountingConditionResult> GetAccountingCondition([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQueryType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pEffectYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pExpiryYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pQueryType, pEffectYearMth, pExpiryYearMth, pStatus);
+			return ((ISingleResult<GetAccountingConditionResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAccountingMiscLstResult
@@ -1665,6 +1679,508 @@ namespace RollsMary.Data.DataContext
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string RecordState
+		{
+			get
+			{
+				return this._RecordState;
+			}
+			set
+			{
+				if ((this._RecordState != value))
+				{
+					this._RecordState = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAccountingConditionLstResult
+	{
+		
+		private string _wEffectYearMth;
+		
+		private string _wExpiryYearMth;
+		
+		private System.Nullable<long> _wCrtBy;
+		
+		private string _wCrtByCName;
+		
+		private System.Nullable<System.DateTime> _wCrtDt;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		private string _wUpdByCName;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetAccountingConditionLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEffectYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wEffectYearMth
+		{
+			get
+			{
+				return this._wEffectYearMth;
+			}
+			set
+			{
+				if ((this._wEffectYearMth != value))
+				{
+					this._wEffectYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpiryYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wExpiryYearMth
+		{
+			get
+			{
+				return this._wExpiryYearMth;
+			}
+			set
+			{
+				if ((this._wExpiryYearMth != value))
+				{
+					this._wExpiryYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt")]
+		public System.Nullable<long> wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtByCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCrtByCName
+		{
+			get
+			{
+				return this._wCrtByCName;
+			}
+			set
+			{
+				if ((this._wCrtByCName != value))
+				{
+					this._wCrtByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAccountingConditionResult
+	{
+		
+		private long _RowID;
+		
+		private System.Nullable<int> _wSeqNo;
+		
+		private string _wQueryType;
+		
+		private string _wQueryCase;
+		
+		private string _wQueryValue;
+		
+		private string _wQueryDataType;
+		
+		private string _wResultParamName;
+		
+		private string _wResultValue;
+		
+		private string _wResultDataType;
+		
+		private string _wEffectYearMth;
+		
+		private string _wExpiryYearMth;
+		
+		private string _wDesc;
+		
+		private char _wStatus;
+		
+		private long _wCrtBy;
+		
+		private System.DateTime _wCrtDt;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _RecordState;
+		
+		public GetAccountingConditionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int")]
+		public System.Nullable<int> wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryType", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wQueryType
+		{
+			get
+			{
+				return this._wQueryType;
+			}
+			set
+			{
+				if ((this._wQueryType != value))
+				{
+					this._wQueryType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryCase", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wQueryCase
+		{
+			get
+			{
+				return this._wQueryCase;
+			}
+			set
+			{
+				if ((this._wQueryCase != value))
+				{
+					this._wQueryCase = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryValue", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wQueryValue
+		{
+			get
+			{
+				return this._wQueryValue;
+			}
+			set
+			{
+				if ((this._wQueryValue != value))
+				{
+					this._wQueryValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryDataType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wQueryDataType
+		{
+			get
+			{
+				return this._wQueryDataType;
+			}
+			set
+			{
+				if ((this._wQueryDataType != value))
+				{
+					this._wQueryDataType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResultParamName", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wResultParamName
+		{
+			get
+			{
+				return this._wResultParamName;
+			}
+			set
+			{
+				if ((this._wResultParamName != value))
+				{
+					this._wResultParamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResultValue", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wResultValue
+		{
+			get
+			{
+				return this._wResultValue;
+			}
+			set
+			{
+				if ((this._wResultValue != value))
+				{
+					this._wResultValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResultDataType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wResultDataType
+		{
+			get
+			{
+				return this._wResultDataType;
+			}
+			set
+			{
+				if ((this._wResultDataType != value))
+				{
+					this._wResultDataType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEffectYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wEffectYearMth
+		{
+			get
+			{
+				return this._wEffectYearMth;
+			}
+			set
+			{
+				if ((this._wEffectYearMth != value))
+				{
+					this._wEffectYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpiryYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wExpiryYearMth
+		{
+			get
+			{
+				return this._wExpiryYearMth;
+			}
+			set
+			{
+				if ((this._wExpiryYearMth != value))
+				{
+					this._wExpiryYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wDesc
+		{
+			get
+			{
+				return this._wDesc;
+			}
+			set
+			{
+				if ((this._wDesc != value))
+				{
+					this._wDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
+		public long wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
 		{
 			get
 			{

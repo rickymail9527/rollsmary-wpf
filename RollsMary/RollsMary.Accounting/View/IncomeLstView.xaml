@@ -18,7 +18,7 @@
         <StackPanel DockPanel.Dock="Top">
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
         </StackPanel>
-        <uc:UcPagerView x:Name="pvFxRate" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
         <StackPanel Orientation="Vertical">
             <AdornerDecorator>
                 <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -12652,6 +12652,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 記錄已重疊.
+        /// </summary>
+        public static string msgRecordIsOverlayed {
+            get {
+                return ResourceManager.GetString("msgRecordIsOverlayed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 地區輸入不正確，請重新填寫.
         /// </summary>
         public static string msgRegionError {
@@ -18751,6 +18760,42 @@ namespace RollsMary.Share.Resources {
         public static string txtBonusPointStatusR {
             get {
                 return ResourceManager.GetString("txtBonusPointStatusR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 分紅比例.
+        /// </summary>
+        public static string txtBonusRate {
+            get {
+                return ResourceManager.GetString("txtBonusRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 分紅比例%.
+        /// </summary>
+        public static string txtBonusRateInPercent {
+            get {
+                return ResourceManager.GetString("txtBonusRateInPercent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼倍數.
+        /// </summary>
+        public static string txtBonusRateRolling {
+            get {
+                return ResourceManager.GetString("txtBonusRateRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 倍.
+        /// </summary>
+        public static string txtBonusRollingMulti {
+            get {
+                return ResourceManager.GetString("txtBonusRollingMulti", resourceCulture);
             }
         }
         
@@ -25498,6 +25543,24 @@ namespace RollsMary.Share.Resources {
         public static string txtEntryContact {
             get {
                 return ResourceManager.GetString("txtEntryContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 等於或大於.
+        /// </summary>
+        public static string txtEqualOrAbove {
+            get {
+                return ResourceManager.GetString("txtEqualOrAbove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 等於或細於.
+        /// </summary>
+        public static string txtEqualOrBelow {
+            get {
+                return ResourceManager.GetString("txtEqualOrBelow", resourceCulture);
             }
         }
         
@@ -36603,6 +36666,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to %.
+        /// </summary>
+        public static string txtPercentageSign {
+            get {
+                return ResourceManager.GetString("txtPercentageSign", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 工作總分.
         /// </summary>
         public static string txtPerformanceRating {
@@ -41535,7 +41607,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 倍數.
+        ///   Looks up a localized string similar to 倍.
         /// </summary>
         public static string txtRollingMultiple {
             get {
@@ -49199,6 +49271,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}或大於.
+        /// </summary>
+        public static string txtValueEqualOrAbove {
+            get {
+                return ResourceManager.GetString("txtValueEqualOrAbove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}或細於.
+        /// </summary>
+        public static string txtValueEqualOrBelow {
+            get {
+                return ResourceManager.GetString("txtValueEqualOrBelow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 交通類別.
         /// </summary>
         public static string txtVehicleType {
@@ -51589,6 +51679,15 @@ namespace RollsMary.Share.Resources {
         public static string typeBONUSPOINTSWORKLST_Core {
             get {
                 return ResourceManager.GetString("typeBONUSPOINTSWORKLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼倍數分紅記錄.
+        /// </summary>
+        public static string typeBONUSRATESETDTL_Core {
+            get {
+                return ResourceManager.GetString("typeBONUSRATESETDTL_Core", resourceCulture);
             }
         }
         
@@ -67431,6 +67530,15 @@ namespace RollsMary.Share.Resources {
         public static string wExpiryDate {
             get {
                 return ResourceManager.GetString("wExpiryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 限期(至).
+        /// </summary>
+        public static string wExpiryYearMth {
+            get {
+                return ResourceManager.GetString("wExpiryYearMth", resourceCulture);
             }
         }
         

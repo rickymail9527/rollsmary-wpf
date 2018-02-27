@@ -1454,7 +1454,9 @@
     <Compile Include="ReportTemplate\ActiveReport\RptRollingPrintCard.designer.cs">
       <DependentUpon>RptRollingPrintCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="RequestModels\Accounting\GetAccountingConditionRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingConditionLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstRt.cs" />

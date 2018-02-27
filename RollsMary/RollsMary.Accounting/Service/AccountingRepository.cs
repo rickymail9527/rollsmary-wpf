@@ -626,5 +626,28 @@ namespace RollsMary.Accounting.Service {
             }
             return _rtn;
         }
+        public async Task<GetAccountingConditionLstRp> GetAccountingConditionLstAsync(GetAccountingConditionLstRt pRt) {
+            GetAccountingConditionLstRp _rtn = new GetAccountingConditionLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingConditionLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt) {
+            GetAccountingConditionRp _rtn = new GetAccountingConditionRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingCondition(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

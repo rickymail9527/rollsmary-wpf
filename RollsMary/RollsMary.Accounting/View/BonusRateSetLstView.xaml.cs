@@ -2,7 +2,7 @@
 
 namespace RollsMary.Accounting.View {
     /// <summary>
-    /// Interaction logic for FxRateLstView.xaml
+    /// Interaction logic for BonusRateSetLstView.xaml
     /// </summary>
     public partial class BonusRateSetLstView : BaseCore {
         public BonusRateSetLstView() {

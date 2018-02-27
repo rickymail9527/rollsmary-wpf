@@ -87,6 +87,7 @@
     <Compile Include="Model\Extend\GetGlCoaLstResult.cs" />
     <Compile Include="Model\Extend\GetGlVouImageListResult.cs" />
     <Compile Include="Model\Extend\GetSysPeriodListResult.cs" />
+    <Compile Include="Model\Extend\GetAccountingConditionResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlListResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlResult.cs" />
     <Compile Include="Model\IncomeColumnItemModel.cs" />
@@ -113,6 +114,7 @@
     <Compile Include="ViewModel\IncomeLstViewModel.cs" />
     <Compile Include="ViewModel\MiscDtlViewModel.cs" />
     <Compile Include="ViewModel\BonusRateSetLstViewModel.cs" />
+    <Compile Include="ViewModel\BonusRateSetDtlViewModel.cs" />
     <Compile Include="ViewModel\MiscLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\ActionVouDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareDtlViewModel.cs" />
@@ -133,6 +135,9 @@
     <Compile Include="ViewModel\VouDtlLstEnquiryViewModel.cs" />
     <Compile Include="View\BonusRateSetLstView.xaml.cs">
       <DependentUpon>BonusRateSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusRateSetDtlView.xaml.cs">
+      <DependentUpon>BonusRateSetDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SupportCompDtlView.xaml.cs">
       <DependentUpon>SupportCompDtlView.xaml</DependentUpon>
@@ -216,6 +221,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\BonusRateSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BonusRateSetDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -376,6 +385,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp.datasource">
