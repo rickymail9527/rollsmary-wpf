@@ -2552,25 +2552,6 @@
       <Column Name="wCommDtlSum_Display" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSettleTranMgmDtl" Method="GetSettleTranMgmDtl">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetSettleTranMgmDtlResult">
-      <Column Name="wSettleTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRollBackRID" Type="System.String" DbType="VarChar(17)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetPenaltyCentre" Method="SetPenaltyCentre">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pXMLDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -4576,6 +4557,26 @@
       <Column Name="wRewardsAgentCode01" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wRewardsCommRate01" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRewardsDrinkRate01" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSettleTranMgmDtl" Method="GetSettleTranMgmDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSettleTranMgmDtlResult">
+      <Column Name="wSettleTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRollBackRID" Type="System.String" DbType="VarChar(17)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRewards" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

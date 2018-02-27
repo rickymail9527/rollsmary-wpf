@@ -26143,4 +26143,7 @@
   <data name="txtRewardsAgent01" xml:space="preserve">
     <value>禮遇戶口</value>
   </data>
+  <data name="wRewardsCutOff10K" xml:space="preserve">
+    <value>禮遇金(萬)</value>
+  </data>
 </root>

@@ -73342,6 +73342,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 禮遇金(萬).
+        /// </summary>
+        public static string wRewardsCutOff10K {
+            get {
+                return ResourceManager.GetString("wRewardsCutOff10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 身份.
         /// </summary>
         public static string wRole {

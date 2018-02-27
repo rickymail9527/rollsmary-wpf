@@ -12070,6 +12070,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRollBackRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12249,6 +12252,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wRateTypeField, value) != true)) {
                     this.wRateTypeField = value;
                     this.RaisePropertyChanged("wRateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewards {
+            get {
+                return this.wRewardsField;
+            }
+            set {
+                if ((this.wRewardsField.Equals(value) != true)) {
+                    this.wRewardsField = value;
+                    this.RaisePropertyChanged("wRewards");
                 }
             }
         }

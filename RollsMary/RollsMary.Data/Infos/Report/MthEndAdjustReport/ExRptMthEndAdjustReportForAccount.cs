@@ -104,7 +104,7 @@ namespace RollsMary.Data.Infos.Report {
                         string _rowNumStr = _rowNum.ToString();
 
                         if (_lstForChkMthEndCommBal.Where(w => w.wReportType == "rCompCommDiffSummary").Count() > 0) {
-                            _ALChars = "FGHIJKLMN".ToCharArray();
+                            _ALChars = "FGHIJKLMNOPQRS".ToCharArray();
                             _ws0.Cells["B3"].Value = pYearMth + (pIsTryRun == "Y" ? "(" + Lang.txtDisplayTryRun + ")" : "");
                             _ws0.Cells["B4"].Value = _location;//__compMainName;
                             _ws0.Cells["K3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
@@ -231,6 +231,11 @@ namespace RollsMary.Data.Infos.Report {
                                 crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             }
+                            foreach (char _c in "W".ToCharArray()) {
+                                crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _rowNum - 1);
+                                crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
+                                crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            }
 
                             //*************************************************************************************************************
                             // rComm_DiffList
@@ -290,6 +295,11 @@ namespace RollsMary.Data.Infos.Report {
                                 crr_p2[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             }
                             foreach (char _c in "R".ToCharArray()) {
+                                crr_p2[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow_p2, _rowNum - 1);
+                                crr_p2[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
+                                crr_p2[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            }
+                            foreach (char _c in "W".ToCharArray()) {
                                 crr_p2[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow_p2, _rowNum - 1);
                                 crr_p2[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr_p2[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);

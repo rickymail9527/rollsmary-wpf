@@ -226,7 +226,7 @@ namespace RollsMary.Settlement.ViewModel {
                 string __reportName = "RMTEADJREPFORACRPT";
                 string _compRateList = "";
                 foreach (var item in RateCheckLst.Where(w => w.isChecked == true)) {
-                    _compRateList += item.wCompCName + "|" + item.wChipCode + "|" + item.wCurrCode + "|" + item.wPlayType + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + ";";
+                    _compRateList += item.wCompCName + "|" + item.wChipCode + "|" + item.wCurrCode + "|" + item.wPlayType + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + "|" + item.wCompRewardsCommRate + ";";
                 }
                 if (!string.IsNullOrEmpty(_compRateList)) {
                     _compRateList = _compRateList.Substring(0, _compRateList.Length - 1);
