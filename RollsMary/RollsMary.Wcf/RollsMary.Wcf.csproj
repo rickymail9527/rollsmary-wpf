@@ -333,9 +333,10 @@
     <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
-<Content Include="ExcelTemplate\RptAgentType.xlsx" />
-<Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentType.xlsx" />
+    <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -487,6 +488,7 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentPointExp_V2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
@@ -511,6 +513,8 @@
     <Compile Include="ResponseModels\Base\GetMDTeamAnalysisRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDTeamContactRp.cs" />
     <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_BaseRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />
     <Compile Include="ResponseModels\Base\GetMthEndCurrListRp.cs" />
     <Compile Include="ResponseModels\Base\GetBFPointSummary_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetHtmlRp.cs" />
@@ -938,6 +942,9 @@
     <Compile Include="ResponseModels\Master\GetSpecialSMSWorkLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableEditRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableLstRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTeamMember_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamMemberLst_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamLst_ByUsrRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamMemberListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamTargetSetRp.cs" />

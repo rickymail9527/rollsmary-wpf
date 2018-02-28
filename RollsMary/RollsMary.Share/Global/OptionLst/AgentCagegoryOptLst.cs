@@ -14,6 +14,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _list.Add(new Option() { Key = "OTHER_LINEGRP_ACC", Title = Lang.txtAgentCagegoryTypeOtherLineGrpAcc });
             _list.Add(new Option() { Key = "SPECIAL_CASH_ACC", Title = Lang.txtAgentCagegoryTypeSpecialCashAgent });
             _list.Add(new Option() { Key = "SPECIAL_M_ACC", Title = Lang.txtAgentCagegoryTypeSpecialMAgent });
+            //R#43700 OP#16359 [好e投]1.設定好E投 [特批M戶口] R#43700 OP#16359 [好e投]1.設定好E投 [特批M戶口]
+            _list.Add(new Option() { Key = "SPECAPP_M_ACC", Title = Lang.txtAgentCagegoryTypeSpecialMCashSalary });
         }
 
         public static List<Option> Options {

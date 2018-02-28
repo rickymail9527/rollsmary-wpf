@@ -155,26 +155,6 @@
     <Reference Include="System.Xaml">
       <RequiredTargetFramework>4.0</RequiredTargetFramework>
     </Reference>
-    <Reference Include="Telerik.Pivot.Core, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL" />
-    <Reference Include="Telerik.Windows.Controls, Version=2018.1.122.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Telerik.Windows.Controls.dll</HintPath>
-    </Reference>
-    <Reference Include="Telerik.Windows.Controls.Chart, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="Telerik.Windows.Controls.Chart.Direct2D, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="Telerik.Windows.Controls.Charting, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="Telerik.Windows.Controls.Navigation, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="Telerik.Windows.Data, Version=2018.1.122.40, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -294,6 +274,7 @@
     <Compile Include="Model\Messages\ProfileReturnMessage.cs" />
     <Compile Include="Model\FlowModel.cs" />
     <Compile Include="Model\Messages\BottomSearchMessage.cs" />
+    <Compile Include="Model\PointCurrencyConversionModel.cs" />
     <Compile Include="Model\PopupAddressModel.cs" />
     <Compile Include="Model\PopupDevGridModel.cs" />
     <Compile Include="Model\ScheduleActivityLst.cs" />
@@ -1722,6 +1703,15 @@
     <None Include="Service References\BaseService\BaseService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1210.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1211.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService1212.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1746,6 +1736,12 @@
     <None Include="Service References\BaseService\BaseService1219.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService123.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService124.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1753,6 +1749,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService126.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService127.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService128.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService129.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService13.xsd">
@@ -1787,7 +1792,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService22.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1927,6 +1932,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointAndCommByYearMthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointExp_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">
@@ -2140,6 +2148,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndCurrListRp.datasource">

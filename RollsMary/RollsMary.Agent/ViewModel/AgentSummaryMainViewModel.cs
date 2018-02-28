@@ -219,7 +219,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (_isCorrectParam) {
-                __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                AgentSummaryViewModel.__PageAgentCodeIn = __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                 if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
                     ShowCRMTopBar = false;
                     ShowCRMRightBar = false;
@@ -241,7 +241,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            
+
             if (ShowAgentSummary) {
                 this.AgentSummaryViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
             } else if (ShowCRMDashboard) {

@@ -99,6 +99,7 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtSubLevelBal", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSubLevelBal", Lang.txtSubLevelBal, "rMarkerTran"));      //下線累計數  
             AddLangDict("txtSuffix10K", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSuffix10K", "", "rMarkerTran"));      //下線累計數  
             AddLangDict("txtIOUSource", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIOUSource", Lang.wRollSource, "rMarkerTran"));                    //借貸來源
+            AddLangDict("txtRealCustName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRealCustName", Lang.txtHasRealCustName, "rMarkerTran")); //有實名登記客人名稱
             AddLangDict("txtSelectAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSelectAll", Lang.global_txtSelectAll, "rMarkerTran"));
 
             List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
@@ -227,10 +228,13 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["F" + _headerRowStr].Value = langDict["txtAmount"] + langDict["txtSuffix10K"];
                 _tempWS.Cells["G" + _headerRowStr].Value = langDict["txtTotSetAmt"] + langDict["txtSuffix10K"];
                 _tempWS.Cells["H" + _headerRowStr].Value = langDict["txtAccAmount"] + langDict["txtSuffix10K"];
-                if (pIsFromAPI == "Y")
+                if (pIsFromAPI == "Y") {
                     _tempWS.Cells["I" + _headerRowStr].Value = "";
-                else
+                    _tempWS.Cells["J" + _headerRowStr].Value = "";
+                } else {
                     _tempWS.Cells["I" + _headerRowStr].Value = langDict["txtIOUSource"];
+                    _tempWS.Cells["J" + _headerRowStr].Value = langDict["txtRealCustName"];
+                }
 
 
 
@@ -241,7 +245,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["E4"].Value = _itemLst.Key;
 
                     string _rowNumStr = _rowNum.ToString();
-                    char[] _ALCharsAll = "ABCDEFGHI".ToCharArray();
+                    char[] _ALCharsAll = "ABCDEFGHIJ".ToCharArray();
                     char[] _ALChars = "FGH".ToCharArray();
                     bool _isB = false;
                     decimal _totalOAmt = 0;
@@ -277,8 +281,10 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["F" + _rowNumStr].Value = item.wOAmt;
                             _ws.Cells["G" + _rowNumStr].Value = item.wRAmt;
                             _ws.Cells["H" + _rowNumStr].Value = item.wBalAmt;
-                            if (pIsFromAPI != "Y")
+                            if (pIsFromAPI != "Y") {
                                 _ws.Cells["I" + _rowNumStr].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
+                                _ws.Cells["J" + _rowNumStr].Value = item.wRealCustName;
+                            }
                             //_ws.Cells["H" + _rowNumStr].Value = item.wSubLineBalAmt;
                         }
 
@@ -310,7 +316,7 @@ namespace RollsMary.Data.Infos.Report {
                         }
 
                         if (item.wRptType == "S" && _isB) {
-                            char[] _ALCharsLine = "EFGHI".ToCharArray();
+                            char[] _ALCharsLine = "EFGHIJ".ToCharArray();
                             foreach (char _c in _ALCharsLine) {
                                 _ws.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                 _ws.Cells[_c + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGray);

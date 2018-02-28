@@ -68,6 +68,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wAgentCName") };
             GridViewColumn _Col_wDnAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wDnAgentCName") };
             GridViewColumn _Col_wBorrower = new GridViewColumn { Header = Lang.global_txtBorrower, DisplayMemberBinding = new Binding("wBorrower") };
+            GridViewColumn _Col_wRealCustName = new GridViewColumn { Header = Lang.txtHasRealCustName, DisplayMemberBinding = new Binding("wRealCustName") };
             GridViewColumn _Col_wCreditDay = new GridViewColumn { Header = Lang.txtNumOfDay, DisplayMemberBinding = new Binding("wCreditDay") };
             GridViewColumn _Col_wDaysPassed = new GridViewColumn { Header = Lang.wDaysPassed, DisplayMemberBinding = new Binding("wDaysPassed") };
 
@@ -142,6 +143,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridViewColumn _Col_wAmount_CashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wGrpTotAmt = new GridViewColumn { Header = Lang.wTotalAmount10k, DisplayMemberBinding = new Binding("wGrpTotAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wAmount_Total = new GridViewColumn { Header = Lang.wSumAmount, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wAmountHKD_Total = new GridViewColumn { Header = Lang.wSumAmountHKD, DisplayMemberBinding = new Binding("wAmountHKD") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wRoomExpAmt = new GridViewColumn { Header = Lang.wRoomExpAmt, DisplayMemberBinding = new Binding("wRoomExpAmt") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wPrice = new GridViewColumn { Header = Lang.wPrice, DisplayMemberBinding = new Binding("wPrice") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wCashRollS = new GridViewColumn { Header = Lang.wCashRollS_10k, DisplayMemberBinding = new Binding("wCashRollS") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -269,6 +271,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridColumn _Dev_Col_wBorrower = new GridColumn { Header = Lang.global_txtBorrower, Binding = new Binding("wBorrower") };
             GridColumn _Dev_Col_wCreditDay = new GridColumn { Header = Lang.txtNumOfDay, Binding = new Binding("wCreditDay") };
             GridColumn _Dev_Col_wDaysPassed = new GridColumn { Header = Lang.wDaysPassed, Binding = new Binding("wDaysPassed") };
+            GridColumn _Dev_Col_wRealCustName = new GridColumn { Header = Lang.txtHasRealCustName, Binding = new Binding("wRealCustName") };
 
 
             DataTemplate _Dev_Col_dt = new DataTemplate();
@@ -482,6 +485,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wCurCode);
                     _GridView.Columns.Add(_Col_wPrice);
                     _GridView.Columns.Add(_Col_wAmount_Total);
+                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
                     _GridView.Columns.Add(_Col_wRoomExpAmt);
                     _GridView.Columns.Add(_Col_wRoomBookDt);
                     _GridView.Columns.Add(_Col_wRoomCheckInDt);
@@ -533,6 +537,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wCurCode);
                     _GridView.Columns.Add(_Col_wPrice);
                     _GridView.Columns.Add(_Col_wAmount_Total);
+                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
                     _GridView.Columns.Add(_Col_wRoomExpAmt);
                     _GridView.Columns.Add(_Col_wRoomBookDt);
                     _GridView.Columns.Add(_Col_wRoomCheckInDt);
@@ -693,6 +698,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _DevGridCol.Add(_Dev_Col_wAgentCName);
                     _DevGridCol.Add(_Dev_Col_wCheckOutDateTime);
                     _DevGridCol.Add(_Dev_Col_wBorrower);
+                    _DevGridCol.Add(_Dev_Col_wRealCustName);
                     _DevGridCol.Add(_Dev_Col_wRefNo);
                     _DevGridCol.Add(_Dev_Col_wAmount);
                     _DevGridCol.Add(_Dev_Col_wOutstanding);
@@ -711,6 +717,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
+                    _GridView.Columns.Add(_Col_wRealCustName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);

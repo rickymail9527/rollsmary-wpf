@@ -200,7 +200,7 @@ namespace RollsMary.Place.ViewModel {
         public bool ShowCRMBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMBar == true; } }
 
         private bool __showCRMRightBar = (LoginInfo.wLineGrp == "" ? true : false);
-        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); wMaxWidth = ShowCRMRightBar ? 1550 : 2000; } }
+        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); wMaxWidth = ShowCRMRightBar ? 1550 : 2500; } }
 
         private ObservableCollection<Option> _PlaceManagementTypeLst;
 
@@ -264,7 +264,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private decimal _wMaxWidth = 2000;
+        private decimal _wMaxWidth = 2500;
         public decimal wMaxWidth {
             get {
                 return _wMaxWidth;
@@ -1325,7 +1325,14 @@ namespace RollsMary.Place.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowCRMRightBar = true;
+                    UcCRMRightBarVM.UpdateAuthorized(null);
+                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                    LoadCRMBAR(__selectedAgentCodeIn);
+                }
+            }
             if (pFunctionCd == "CRMBAR_SCHEDULE" && pActionType == "VIEW") {
                 UpdateCRMBarAuthorized();
 
@@ -1361,7 +1368,9 @@ namespace RollsMary.Place.ViewModel {
                 } else if (_pat.HasFlag(PlaceActionType.CHECKOUT)) {
                     Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_CHECKOUT", m => {
                         Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_CHECKOUT");
-                        LoadCustomer();
+                        if (m.pResult == PopupResultType.Success) {
+                            LoadCustomer();
+                        }
 
                     });
                     if ((((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID ?? -1) != -1) {
@@ -1742,9 +1751,9 @@ namespace RollsMary.Place.ViewModel {
                                              "rPlaceCust", _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : _UcCompanyVM.SelectedCompany.wCompNo,
                                              Utils.DateTimeToString(UcDateVM.wDate),
                                              LoginInfo.wLineGrp,
-                                             LoginInfo.wLocation,
-                                             LoginInfo.wCompLocationGrp,
-                                             _UcCompanyVM.wCurrCode ?? "",
+                                            string.Empty, //LoginInfo.wLocation, //因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空 20180129 R#43114  匯出報表時沒有顯示人民幣
+                                            string.Empty, //LoginInfo.wCompLocationGrp,//因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空  20180129 R#43114  匯出報表時沒有顯示人民幣
+                                             UcCurrCodeVM.wCurrCode ?? "",
                                              _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCageCodeIn : _UcCompanyVM.SelectedCompany.wCageCodeIn);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
@@ -1868,11 +1877,19 @@ namespace RollsMary.Place.ViewModel {
                     }
                     break;
 
+                case "wCustWinLoss":
+
+                    _CustomerListItem.SortingList.wCustWinLossDesc = !_CustomerListItem.SortingList.wCustWinLossDesc;
+                    if (_CustomerListItem.SortingList.wCustWinLossDesc) {
+                        _CustomerListItem.GetRollTranInForPlaceByCageV2Lst = _CustomerListItem.GetRollTranInForPlaceByCageV2Lst.OrderByDescending(x => x.wCustWinLoss).ToList();
+                    } else {
+                        _CustomerListItem.GetRollTranInForPlaceByCageV2Lst = _CustomerListItem.GetRollTranInForPlaceByCageV2Lst.OrderBy(x => x.wCustWinLoss).ToList();
+                    }
+                    break;
+
             }
 
             IsBusy = false;
-
-
         }
 
 
@@ -1888,6 +1905,7 @@ namespace RollsMary.Place.ViewModel {
             if (pOrderStr != "wProductRefNo") pSortList.wProductRefNoDesc = true;
             if (pOrderStr != "wMDBossNickName") pSortList.wMDBossNickNameDesc = true;
             if (pOrderStr != "wMDBossCName") pSortList.wMDBossCNameDesc = true;
+            if (pOrderStr != "wCustWinLoss") pSortList.wCustWinLossDesc = true;
 
 
         }
@@ -2012,9 +2030,14 @@ namespace RollsMary.Place.ViewModel {
                 __selectedAgentCodeIn = SelectedRollTranInForPlaceByCageV2.wAgentCodeIn;
 
                 if (ShowCRMRightBar == true) {
-                    UcCRMRightBarVM.UpdateAuthorized(null);
-                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
-                    LoadCRMBAR(__selectedAgentCodeIn);
+                    if (CheckCRMBar_Special_Right(__selectedAgentCodeIn)) {
+                        ShowCRMRightBar = false;
+                        Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                    } else {
+                        UcCRMRightBarVM.UpdateAuthorized(null);
+                        UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                        LoadCRMBAR(__selectedAgentCodeIn);
+                    }
                 }
             } else {
                 __selectedAgentCodeIn = "";
@@ -2046,9 +2069,14 @@ namespace RollsMary.Place.ViewModel {
             //wMaxWidth = ShowCRMRightBar ? 1050 : 1500;
 
             if (ShowCRMRightBar == true) {
-                UcCRMRightBarVM.UpdateAuthorized(null);
-                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
-                LoadCRMBAR(__selectedAgentCodeIn);
+                if (CheckCRMBar_Special_Right(__selectedAgentCodeIn)) {
+                    ShowCRMRightBar = false;
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    UcCRMRightBarVM.UpdateAuthorized(null);
+                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                    LoadCRMBAR(__selectedAgentCodeIn);
+                }
             }
         }
 

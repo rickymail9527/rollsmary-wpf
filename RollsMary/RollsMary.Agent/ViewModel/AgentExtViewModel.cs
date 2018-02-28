@@ -313,10 +313,10 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
 
-                    prevProvinceCode = AgentExtByAgentCodeIn.wProvinceCode;
-                    prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc;
-                    prevCityCode = AgentExtByAgentCodeIn.wCityCode;
-                    prevCityDesc = AgentExtByAgentCodeIn.wCityDesc;
+                    prevProvinceCode = AgentExtByAgentCodeIn.wProvinceCode ?? "";
+                    prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc ?? "";
+                    prevCityCode = AgentExtByAgentCodeIn.wCityCode ?? "";
+                    prevCityDesc = AgentExtByAgentCodeIn.wCityDesc ?? "";
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -429,15 +429,15 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (UcNationVM.EnteredProvince != null) {
-                AgentExtByAgentCodeIn.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;
+                AgentExtByAgentCodeIn.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode ?? "";
 
             }
             if (UcNationVM.EnteredCounty != null) {
-                AgentExtByAgentCodeIn.wCountyCode = UcNationVM.EnteredCounty.wCountryCode;
+                AgentExtByAgentCodeIn.wCountyCode = UcNationVM.EnteredCounty.wCountryCode ?? "";
 
             }
             if (UcNationVM.EnteredCity != null) {
-                AgentExtByAgentCodeIn.wCityCode = UcNationVM.EnteredCity.wCountryCode;
+                AgentExtByAgentCodeIn.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
             }
 
             List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();

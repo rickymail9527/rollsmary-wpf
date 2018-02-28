@@ -241,6 +241,7 @@ namespace RollsMary.Marker.ViewModel {
                 Set_CommandEnable(CommandLst.SaveCommand, false);
             }
             //LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -335,7 +336,11 @@ namespace RollsMary.Marker.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }
@@ -383,7 +388,11 @@ namespace RollsMary.Marker.ViewModel {
 
             if (e != null) {
                 if (Func.OnDataGridSorting(e, __lastSorting, FunctionCd, "GetIOUBonusWorkList")) {
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                 }
             }
         }

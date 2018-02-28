@@ -853,6 +853,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     __UcCompanyVM = new UcCompanyViewModel();
                     __UcCompanyVM.IsShowCurrCode = false;
                     __UcCompanyVM.IsShowLocation = true;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
                     __UcCompanyVM.wCompNo = 0;
                     // __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
                 }

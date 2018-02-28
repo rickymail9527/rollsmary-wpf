@@ -1,0 +1,6 @@
+﻿[apiGet].[UO_GetAgentExpenseDetail]
+[apiGet].[SUN_GetAgentExpenseDetail]
+[apiGet].[UO_GetAgentBFSummary]
+[apiGet].[SUN_GetAgentBFSummary]
+
+
