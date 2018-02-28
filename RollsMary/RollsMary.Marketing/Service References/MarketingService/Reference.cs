@@ -5903,6 +5903,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<long> wAgentFollowMovementRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wDeptRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFromTableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6041,6 +6044,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wAgentFollowMovementRidField.Equals(value) != true)) {
                     this.wAgentFollowMovementRidField = value;
                     this.RaisePropertyChanged("wAgentFollowMovementRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wDeptRid {
+            get {
+                return this.wDeptRidField;
+            }
+            set {
+                if ((this.wDeptRidField.Equals(value) != true)) {
+                    this.wDeptRidField = value;
+                    this.RaisePropertyChanged("wDeptRid");
                 }
             }
         }

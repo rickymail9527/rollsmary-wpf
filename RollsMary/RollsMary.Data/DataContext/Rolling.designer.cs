@@ -533,38 +533,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 			return ((ISingleResult<GetCompSummaryTotalResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionTelebetMovement")]
-		public ISingleResult<ActionTelebetMovementResult> ActionTelebetMovement(
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAction, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pLogType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pOperateType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(25)")] string pTelbCustId, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSessionID, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRollTranID, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRolling, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCreditType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRid, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pTelSMS, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnStatus, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(MAX)")] string pRtnResponse, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pReservationRid, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] ref string pRtnCode, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMessage, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnRequestRid, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnSessionID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAction, pLogType, pOperateType, pTelbCustId, pSessionID, pRollTranID, pRolling, pCompNo, pCageCodeIn, pCreditType, pCustomerRid, pTelSMS, pCurrCode, pRtnStatus, pRtnResponse, pUpdBy, pReservationRid, pRtnCode, pErrMessage, pRtnRequestRid, pRtnSessionID);
-			pRtnCode = ((string)(result.GetParameterValue(17)));
-			pErrMessage = ((string)(result.GetParameterValue(18)));
-			pRtnRequestRid = ((System.Nullable<long>)(result.GetParameterValue(19)));
-			pRtnSessionID = ((System.Nullable<long>)(result.GetParameterValue(20)));
-			return ((ISingleResult<ActionTelebetMovementResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelebetCompSet_Rolling")]
 		public ISingleResult<GetTelebetCompSet_RollingResult> GetTelebetCompSet_Rolling([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pZoneCD)
 		{
@@ -778,6 +746,39 @@ namespace RollsMary.Data.DataContext.RollingContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLineGrp, pTranNo);
 			return ((ISingleResult<GetCounterRollingRollTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionTelebetMovement")]
+		public int ActionTelebetMovement(
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAction, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pLogType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pOperateType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(25)")] string pTelbCustId, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSessionID, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRollTranID, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRolling, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCreditType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRid, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pTelSMS, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnStatus, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(MAX)")] string pRtnResponse, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pReservationRid, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsVoiceCall, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] ref string pRtnCode, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMessage, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnRequestRid, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnSessionID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAction, pLogType, pOperateType, pTelbCustId, pSessionID, pRollTranID, pRolling, pCompNo, pCageCodeIn, pCreditType, pCustomerRid, pTelSMS, pCurrCode, pRtnStatus, pRtnResponse, pUpdBy, pReservationRid, pIsVoiceCall, pRtnCode, pErrMessage, pRtnRequestRid, pRtnSessionID);
+			pRtnCode = ((string)(result.GetParameterValue(18)));
+			pErrMessage = ((string)(result.GetParameterValue(19)));
+			pRtnRequestRid = ((System.Nullable<long>)(result.GetParameterValue(20)));
+			pRtnSessionID = ((System.Nullable<long>)(result.GetParameterValue(21)));
+			return ((int)(result.ReturnValue));
 		}
 	}
 	
@@ -14620,32 +14621,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wLastUpdateTime != value))
 				{
 					this._wLastUpdateTime = value;
-				}
-			}
-		}
-	}
-	
-	public partial class ActionTelebetMovementResult
-	{
-		
-		private int _Column1;
-		
-		public ActionTelebetMovementResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="Int NOT NULL")]
-		public int Column1
-		{
-			get
-			{
-				return this._Column1;
-			}
-			set
-			{
-				if ((this._Column1 != value))
-				{
-					this._Column1 = value;
 				}
 			}
 		}

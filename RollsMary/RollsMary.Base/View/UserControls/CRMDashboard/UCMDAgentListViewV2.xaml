@@ -162,7 +162,7 @@
                         </StackPanel>
                         <DataGrid
                             
-                            Height="{Binding GridHeight}"
+                            
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
@@ -176,6 +176,7 @@
                             CellStyle="{StaticResource DataGridCell_MD_Local}"
                             ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD_Local}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
                             GridLinesVisibility="None"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD_Local}"
@@ -411,6 +412,14 @@
                                                     Style="{StaticResource ButtonStyle_ListView_Warning}"
                                                     ToolTip="{Binding wReasonStr}"
                                                     Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
+                                                    <i:Interaction.Triggers>
+
+                                                        <i:EventTrigger EventName="MouseEnter">
+
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
                                                     <ToggleButton.Resources>
                                                         <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                                             <Setter Property="BorderBrush" Value="#6daded" />
@@ -425,6 +434,14 @@
                                                     Style="{StaticResource ButtonStyle_ListView_Bell}"
                                                     ToolTip="{Binding wReasonStr}"
                                                     Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='L'}">
+                                                    <i:Interaction.Triggers>
+
+                                                        <i:EventTrigger EventName="MouseEnter">
+
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
                                                     <ToggleButton.Resources>
                                                         <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                                             <Setter Property="BorderBrush" Value="#6daded" />

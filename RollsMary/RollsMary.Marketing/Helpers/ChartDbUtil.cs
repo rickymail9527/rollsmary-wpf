@@ -9,7 +9,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 
 namespace RollsMary.Marketing.Helpers {
     public class ChartDbUtil {
@@ -172,8 +171,9 @@ namespace RollsMary.Marketing.Helpers {
                         _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
                         _dataList.ForEach(t => _pieList.Add(new ChartPieModel() {
                             wPercent = (_totalValue == 0) ? 1 : (t.wGroupAgentCnt ?? 0),
-                            wPointFirstName = Regex.Split(t.wGroupName, ",").FirstOrDefault(),
-                            wPointSecondName = Regex.Split(t.wGroupName, ",").Count() > 1 ? Regex.Split(t.wGroupName, ",").LastOrDefault() : null,
+                            //wPointFirstName = Regex.Split(t.wGroupName, ",").FirstOrDefault(),
+                            //wPointSecondName = Regex.Split(t.wGroupName, ",").Count() > 1 ? Regex.Split(t.wGroupName, ",").LastOrDefault() : null,
+                            wPointName = t.wGroupName.Contains(";") ? t.wGroupName.Split(',')[0] + Environment.NewLine + t.wGroupName.Split(',')[1] : t.wGroupName,
                             wSubDesc = string.Format("{0:P0},{1}{2}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt),
                             wGroupTypeCode = pGroupType + "_" + (t.wGroupCode ?? "").ToUpper(),
                             wGroupAgentList = _isV2 ? (t.wGroupAgentList ?? "") : string.Empty
@@ -481,7 +481,7 @@ namespace RollsMary.Marketing.Helpers {
 
                             _pieList.Add(new ChartPieModel() {
                                 wPercent = _totalValue > 0 ? item.wGroupPercent : 20,
-                                wPointName = wrapstring(item.wGroupName),
+                                wPointName = item.wGroupName,
                                 wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
                                     "%",
                                     item.wGroupAgentCnt,
@@ -500,7 +500,7 @@ namespace RollsMary.Marketing.Helpers {
 
                             _pieList.Add(new ChartPieModel() {
                                 wPercent = _totalValue > 0 ? item.wGroupPercent : 14,
-                                wPointName = wrapstring(item.wGroupName),
+                                wPointName = item.wGroupName,
                                 wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
                                     "%", item.wGroupAgentCnt,
                                     Lang.wGroupAgentCnt),
@@ -657,7 +657,7 @@ namespace RollsMary.Marketing.Helpers {
                         if (!pIsBar2) {
                             _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                                 wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5需
-                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
+                                wBarDesc = string.Format("{0}{1}，{2}{3}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                                 wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                                 wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
@@ -666,7 +666,7 @@ namespace RollsMary.Marketing.Helpers {
                             //bar2
                             _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                                 wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5需
-                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
+                                wBarDesc = string.Format("{0}{1}，{2}{3}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                                 wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                                 wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
@@ -716,7 +716,7 @@ namespace RollsMary.Marketing.Helpers {
                     case MDChartGroupType.TeamMemberCompare:
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = Convert.ToInt32(s.wGroupAmtHKD),
-                            wBarDesc = s.wGroupAmtHKD.ToString(),
+                            wBarDesc = (s.wGroupAmtHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT),
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                             //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty

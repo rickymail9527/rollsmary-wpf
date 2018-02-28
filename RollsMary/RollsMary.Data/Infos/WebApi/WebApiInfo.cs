@@ -1838,7 +1838,7 @@ namespace RollsMary.Data.Infos.WebApi {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTable(pRt.pCompNo, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.pPageSize, pRt.pPageNumber).ToList();
+                    _rtnList = _dc.GetTable(pRt.pCompNo, string.Empty, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.pPageSize, pRt.pPageNumber).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -3695,7 +3695,7 @@ namespace RollsMary.Data.Infos.WebApi {
             _testTelbExtNo = Utils.GetConfigValue("TestTelbExtNo");
 
             using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
-                var _results = _dc.ActionTelebetMovement(pAction[0], pLogType, pOperateType, pTelbCustId, pSessionID, pRollTranID, pRolling, pCompNo, pCageCodeIn, pCreditType, null, pTelSMS, pCurrCode, null, pRtnResponse, 1000000001, null, ref _rtnCode, ref _errMessage, ref _rtnRequestRid, ref _rtnSessionID);
+                var _results = _dc.ActionTelebetMovement(pAction[0], pLogType, pOperateType, pTelbCustId, pSessionID, pRollTranID, pRolling, pCompNo, pCageCodeIn, pCreditType, null, pTelSMS, pCurrCode, null, pRtnResponse, 1000000001, null, "Y", ref _rtnCode, ref _errMessage, ref _rtnRequestRid, ref _rtnSessionID);
                 var _cageLog = _dc.GetCustomerTelebetLog(null, pTelbCustId, "CAGE", pRollTranID, null, null, null).OrderByDescending(o => o.wCurDateTime).FirstOrDefault();
                 long _custRid = _dc.GetCustomerByTelbCustId(pTelbCustId).FirstOrDefault().RowID;
                 var _custLog = _dc.GetCustomerTelebetLog(null, null, null, null, pSessionID, "CUSTLOG", null).FirstOrDefault();
@@ -4696,7 +4696,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<UO_GetAgentExpenseDetailResult> _rtnList = new List<UO_GetAgentExpenseDetailResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.UO_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    _rtnList = _dc.UO_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -4744,7 +4744,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<UO_GetAgentBFSummaryResult> _rtnList = new List<UO_GetAgentBFSummaryResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.UO_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth).ToList();
+                    _rtnList = _dc.UO_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -6660,7 +6660,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<SUN_GetAgentExpenseDetailResult> _rtnList = new List<SUN_GetAgentExpenseDetailResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.SUN_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    _rtnList = _dc.SUN_GetAgentExpenseDetail(pRt.agent_codein, pRt.currency_code, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -6708,7 +6708,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<SUN_GetAgentBFSummaryResult> _rtnList = new List<SUN_GetAgentBFSummaryResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.SUN_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth).ToList();
+                    _rtnList = _dc.SUN_GetAgentBFSummary(pRt.agent_codein, pRt.item_type, pRt.currency_code, pRt.points_type, pRt.expiry_type, pRt.yearmth, pRt.exp_type).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -8600,6 +8600,37 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<GetAgentPointExp_V2Result> GetAgentPointExp_V2(GetAgentPointExp_V2Rt pRt, ref string pMsg) {
+            List<GetAgentPointExp_V2Result> _rtnList = new List<GetAgentPointExp_V2Result>();
+            int? _code = 0;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetAgentPointExp_V2(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, ref _code, ref pMsg).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetMthEndCurrListResult> GetMthEndCurrList(GetMthEndCurrListRt pRt, ref string pMsg) {
+            List<GetMthEndCurrListResult> _rtnList = new List<GetMthEndCurrListResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetMthEndCurrList(pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMthEndCurrList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
             List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
             try {
@@ -8807,6 +8838,32 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception ex) {
                 pMsg = ex.Message;
                 AcsUtils.WriteEvtLog("SUN_SetBindingSunAppTel", ex);
+                throw new Exception(ex.Message);
+            }
+        }
+		
+		 public List<GetCompPerformanceInfoResult> GetCompPerformanceInfo(string pYearMth) {
+            List<GetCompPerformanceInfoResult> _rtnLst = new List<GetCompPerformanceInfoResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.GetCompPerformanceInfo(pYearMth).ToList();
+                }
+                return _rtnLst;
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog("GetCompPerformanceInfo", ex);
+                throw new Exception(ex.Message);
+            }
+        }
+
+		public List<GetCompPerformanceInfoOverviewResult> GetCompPerformanceInfoOverview(string pYearMth) {
+            List<GetCompPerformanceInfoOverviewResult> _rtnLst = new List<GetCompPerformanceInfoOverviewResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.GetCompPerformanceInfoOverview(pYearMth).ToList();
+                }
+                return _rtnLst;
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog("GetCompPerformanceInfoOverview", ex);
                 throw new Exception(ex.Message);
             }
         }

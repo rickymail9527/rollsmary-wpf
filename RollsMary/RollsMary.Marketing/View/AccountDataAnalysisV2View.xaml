@@ -168,7 +168,7 @@
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAchieve}">
                                 <ucMkt:UcMDChartAchieveView DataContext="{Binding UcMDChartAchieveVM}" />
-                                <!--<ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />-->
+                                <ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartAgentChangeView DataContext="{Binding UcMDChartAgentChangeVM}" />

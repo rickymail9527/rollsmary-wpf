@@ -315,7 +315,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wKPIProduct, Converter={StaticResource AmountConverter}, ConverterParameter=M, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtProduct}">
+                        <DataGridTextColumn Binding="{Binding wKPIProduct, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtProduct}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />

@@ -52,7 +52,6 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 case "wType":
                     if (__TmpDelLst.Select(s => s.wType).Contains(_r.wType)) {
                         _r.RowID = __TmpDelLst.Where(m => m.wType == _r.wType).Select(s => s.RowID).FirstOrDefault();
-                        _r.RecordState = "U";
 
                         __TmpDelLst.RemoveAll(m => m.wType == _r.wType);
                     }
@@ -149,7 +148,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void OnDelTargetCommand(GetRoleTargetDtlResult param) {
             GetRoleTargetDtlData.Remove(param);
-            __TmpDelLst.Add(param);
+
+            if (param.RowID != 0)
+                __TmpDelLst.Add(param);
         }
 
         public DataList<GetRoleTargetDtlResult> GetChanges() {

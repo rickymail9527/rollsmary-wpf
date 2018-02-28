@@ -594,6 +594,7 @@ namespace RollsMary.BPlay.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
+                    //沒有分頁&排序, 不用加上SearchStr_Org處理
                     LoadByPage();
                     break;
             }

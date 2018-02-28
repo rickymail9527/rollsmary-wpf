@@ -84,7 +84,7 @@ namespace RollsMary.Master.ViewModel {
         public bool Vis_AgentCode { get { return (AgentCategoryType != "RESERVED_ACC_NO"); } set { Set(() => Vis_AgentCode, ref _Vis_AgentCode, value); } }
 
         private bool _Vis_YearMth;
-        public bool Vis_YearMth { get { return (AgentCategoryType == "COMP_ACC"); } set { Set(() => Vis_YearMth, ref _Vis_YearMth, value); } }
+        public bool Vis_YearMth { get { return (AgentCategoryType == "COMP_ACC" || AgentCategoryType == "SPECAPP_M_ACC"); } set { Set(() => Vis_YearMth, ref _Vis_YearMth, value); } }
 
         private bool _Vis_FreeText;
         public bool Vis_FreeText { get { return (AgentCategoryType == "RESERVED_ACC_NO"); } set { Set(() => Vis_FreeText, ref _Vis_FreeText, value); } }
@@ -186,7 +186,8 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private void OnAddAgentAccCommand() {
-            if (AgentCategoryType == "COMP_ACC") {
+            //R#43700 OP#16359 [好e投]1.設定好E投 [特批M戶口] 20180206 if (AgentCategoryType == "COMP_ACC") {
+            if (AgentCategoryType == "COMP_ACC" || AgentCategoryType == "SPECAPP_M_ACC") {
                 if (UcAgentCodeVM.AgentData == null) {
                     ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
                 } else {

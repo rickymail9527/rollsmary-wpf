@@ -27,10 +27,10 @@
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartXYStackedBarView Margin="0,0,70,0" DataContext="{Binding UcChartXYBarContactTypeCntVM}" />
+                        <ucChart:UcChartXYStackedBarV2View Margin="0,0,70,0" DataContext="{Binding UcChartXYBarContactTypeCntVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartXYStackedBarView Margin="70,0,0,0" DataContext="{Binding UcChartXYBarAgentComplaintCntVM}" />
+                        <ucChart:UcChartXYStackedBarV2View Margin="70,0,0,0" DataContext="{Binding UcChartXYBarAgentComplaintCntVM}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

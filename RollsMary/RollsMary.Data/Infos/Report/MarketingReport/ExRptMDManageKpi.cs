@@ -108,6 +108,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     _wsSum.Cells["X" + _rowNumSum].Value = FormatRatio(item.wRollingRatio);
                     _wsSum.Cells["Y" + _rowNumSum].Value = FormatRatio(item.wKPI_BookingRatio);
                     _wsSum.Cells["Z" + _rowNumSum].Value = FormatRatio(item.wBookingRatio);
+                    _wsSum.Cells["AA" + _rowNumSum].Value = FormatAmount(item.wRtnRollingIOU);
                     _rowNumSum++;
                 }
 
@@ -126,6 +127,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     _wsDetail.Cells["L" + _rowNumDetail].Value = FormatRatio(item.wIOURtnRatio);
                     _wsDetail.Cells["M" + _rowNumDetail].Value = FormatRatio(item.wRollingRatio);
                     _wsDetail.Cells["N" + _rowNumDetail].Value = FormatRatio(item.wBookingRatio);
+                    _wsDetail.Cells["O" + _rowNumDetail].Value = FormatAmount(item.wRtnRollingIOU);
                     _rowNumDetail++;
                 }
 

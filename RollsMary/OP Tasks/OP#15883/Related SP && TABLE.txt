@@ -331,6 +331,22 @@ UPDATE dbo.mSMSLexL2
 SET wIfTrueTemplateValue = N'\r\n喜好：<wLikeRemark>'
 WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
 	  wTemplateName = 'w2LikeRemark'
+
+UPDATE dbo.mSMSLexL2
+SET wIfCondition = N'TripHeader.wAgentCommentStr == "無"',wIfTrueTemplateValue = '<wtxtAgentComment> : <wAgentComment>',wIfFalseTemplateValue = N'<wtxtAgentComment> :\r\n<wAgentComment>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2AgentComment'
+
+UPDATE dbo.mSMSLexL3
+SET wTemplateDesc = N'身份 - 繁體中文',wValue = N'身份'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	   wTemplateName = 'txtSysIdentity'
+
+--2018-02-06 fixed 存在“？？”的問題
+UPDATE dbo.mSMSLexL2
+SET wIfFalseTemplateValue = N'[更正]\r\n入場'
+WHERE wTemplateName = 'w2IsPreStatusCapital' AND
+   wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP'
 END
 
 

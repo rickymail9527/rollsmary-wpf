@@ -62,15 +62,6 @@ namespace RollsMary.Data.DataContext.CRMWebApiContext
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetGrpAdviceAndReq")]
-		public ISingleResult<SC_SetGrpAdviceAndReqResult> SC_SetGrpAdviceAndReq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAdviceAndReqXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdviceAndReqXML, pTaskSheetXML, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((ISingleResult<SC_SetGrpAdviceAndReqResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetComplaintAndFollow")]
 		public ISingleResult<SC_SetComplaintAndFollowResult> SC_SetComplaintAndFollow([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pComplaintXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFollowXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
 		{
@@ -169,67 +160,14 @@ namespace RollsMary.Data.DataContext.CRMWebApiContext
 			pMsg = ((string)(result.GetParameterValue(2)));
 			return ((ISingleResult<SC_GetComplaintResult>)(result.ReturnValue));
 		}
-	}
-	
-	public partial class SC_SetGrpAdviceAndReqResult
-	{
 		
-		private string _wDataSetName;
-		
-		private System.Nullable<long> _wRefRowID;
-		
-		private string _wResponseType;
-		
-		public SC_SetGrpAdviceAndReqResult()
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetGrpAdviceAndReq")]
+		public ISingleResult<SC_SetGrpAdviceAndReqResult> SC_SetGrpAdviceAndReq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAdviceAndReqXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
 		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataSetName", DbType="VarChar(30)")]
-		public string wDataSetName
-		{
-			get
-			{
-				return this._wDataSetName;
-			}
-			set
-			{
-				if ((this._wDataSetName != value))
-				{
-					this._wDataSetName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt")]
-		public System.Nullable<long> wRefRowID
-		{
-			get
-			{
-				return this._wRefRowID;
-			}
-			set
-			{
-				if ((this._wRefRowID != value))
-				{
-					this._wRefRowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponseType", DbType="VarChar(30)")]
-		public string wResponseType
-		{
-			get
-			{
-				return this._wResponseType;
-			}
-			set
-			{
-				if ((this._wResponseType != value))
-				{
-					this._wResponseType = value;
-				}
-			}
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUpdBy, pAdviceAndReqXML, pTaskSheetXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SC_SetGrpAdviceAndReqResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1882,6 +1820,68 @@ namespace RollsMary.Data.DataContext.CRMWebApiContext
 				if ((this._wRefNo != value))
 				{
 					this._wRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_SetGrpAdviceAndReqResult
+	{
+		
+		private string _wDataSetName;
+		
+		private System.Nullable<long> _wRefRowID;
+		
+		private string _wResponseType;
+		
+		public SC_SetGrpAdviceAndReqResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataSetName", DbType="VarChar(30)")]
+		public string wDataSetName
+		{
+			get
+			{
+				return this._wDataSetName;
+			}
+			set
+			{
+				if ((this._wDataSetName != value))
+				{
+					this._wDataSetName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt")]
+		public System.Nullable<long> wRefRowID
+		{
+			get
+			{
+				return this._wRefRowID;
+			}
+			set
+			{
+				if ((this._wRefRowID != value))
+				{
+					this._wRefRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponseType", DbType="VarChar(30)")]
+		public string wResponseType
+		{
+			get
+			{
+				return this._wResponseType;
+			}
+			set
+			{
+				if ((this._wResponseType != value))
+				{
+					this._wResponseType = value;
 				}
 			}
 		}
