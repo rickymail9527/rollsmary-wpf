@@ -1079,7 +1079,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = FirstPageTitle + Lang.txtTeamStructure;
             FirstPageLocation = MDChartGroupType.TeamStructure;
             VisSecondPage = true;
-            SecondPageName = FirstPageTitle + Lang.txtTeamMemberCompare;
+            SecondPageName = FirstPageTitle + Lang.txtMDChartTeam;
             SecondPageLocation = MDChartGroupType.TeamCompare;
 
 

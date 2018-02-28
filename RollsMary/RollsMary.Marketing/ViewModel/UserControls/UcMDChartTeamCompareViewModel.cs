@@ -295,8 +295,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             CompRollingChart.ChartVM.ColorOptList = MDChartTeamCompareColorOptLst.CompOptionsColor;
             CompRollingChart.ChartVM.isShowConstantLine = ((pList.Where(x => x.wGroupID == "PLAYER").Select(x => x.wGROUP_TTL_ROLLING_RATIO_TARGET).FirstOrDefault() ?? 0) > 0);
             CompRollingChart.ChartVM.isShowConstant2Line = ((pList.Where(x => x.wGroupID == "AGENT").Select(x => x.wGROUP_TTL_ROLLING_RATIO_TARGET).FirstOrDefault() ?? 0) > 0);
-            CompRollingChart.ChartVM.ConstantLineValue = CompRollingChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "PLAYER").FirstOrDefault().wGROUP_TTL_ROLLING_RATIO_TARGET ?? 0 : 0;
-            CompRollingChart.ChartVM.ConstantLine2Value = CompRollingChart.ChartVM.isShowConstant2Line ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wGROUP_TTL_ROLLING_RATIO_TARGET ?? 0 : 0;
+            CompRollingChart.ChartVM.ConstantLineValue = CompRollingChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "PLAYER").FirstOrDefault().wGROUP_TTL_ROLLING_RATIO_TARGET / 100000000 ?? 0 : 0;
+            CompRollingChart.ChartVM.ConstantLine2Value = CompRollingChart.ChartVM.isShowConstant2Line ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wGROUP_TTL_ROLLING_RATIO_TARGET / 100000000 ?? 0 : 0;
             CompRollingChart.ChartVM.ConstantLineText = Lang.txtTeamTargetType_Player_Team + Lang.txtTarget + CompRollingChart.ChartVM.ConstantLineValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M;
             CompRollingChart.ChartVM.ConstantLine2Text = Lang.txtTeamTargetType_Agent_Team + Lang.txtTarget + CompRollingChart.ChartVM.ConstantLine2Value.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M;
             CompRollingChart.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_CompRollingLst, MDChartGroupType.TeamCompare);
@@ -309,7 +309,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             RtnRatioChart.ChartVM.isShowConstantLine = ((pList.Where(x => x.wGroupID == "PLAYER").Select(x => x.wRETENTION_RATIO_TARGET).FirstOrDefault() ?? 0) > 0);
             RtnRatioChart.ChartVM.isShowConstant2Line = ((pList.Where(x => x.wGroupID == "AGENT").Select(x => x.wRETENTION_RATIO_TARGET).FirstOrDefault() ?? 0) > 0);
             RtnRatioChart.ChartVM.ConstantLineValue = RtnRatioChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "PLAYER").FirstOrDefault().wRETENTION_RATIO_TARGET ?? 0 : 0;
-            RtnRatioChart.ChartVM.ConstantLine2Value = RtnRatioChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wRETENTION_RATIO_TARGET ?? 0 : 0;
+            RtnRatioChart.ChartVM.ConstantLine2Value = RtnRatioChart.ChartVM.isShowConstant2Line ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wRETENTION_RATIO_TARGET ?? 0 : 0;
             RtnRatioChart.ChartVM.ConstantLineText = Lang.txtTeamTargetType_Player_Team + Lang.txtTarget + RtnRatioChart.ChartVM.ConstantLineValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + "%";
             RtnRatioChart.ChartVM.ConstantLine2Text = Lang.txtTeamTargetType_Agent_Team + Lang.txtTarget + RtnRatioChart.ChartVM.ConstantLine2Value.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + "%";
             RtnRatioChart.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_RtnRatioLst, MDChartGroupType.TeamCompareRatio);
@@ -328,16 +328,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             IOURtnRatioChart.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_IOURtnRatioLst, MDChartGroupType.TeamCompareRatio);
 
             RollingMultiChart.ChartVM = new UcChartXYStackedBarV2ViewModel();
-            RollingMultiChart.ChartVM.AxisXTitle = "(%)";
+            RollingMultiChart.ChartVM.AxisXTitle = "";
             RollingMultiChart.ChartVM.AxisYTitle = "";
             RollingMultiChart.ChartVM.ChartTitle = Lang.txtForeignExtraRollTime;
             RollingMultiChart.ChartVM.ColorOptList = MDChartTeamCompareColorOptLst.RollMuliOptionsColor;
             RollingMultiChart.ChartVM.isShowConstantLine = ((pList.Where(x => x.wGroupID == "PLAYER").Select(x => x.wCREDIT_ROLLING_RATIO_TARGET).FirstOrDefault() ?? 0) > 0);
             RollingMultiChart.ChartVM.isShowConstant2Line = ((pList.Where(x => x.wGroupID == "AGENT").Select(x => x.wCREDIT_ROLLING_RATIO_TARGET).FirstOrDefault() ?? 0) > 0);
-            RollingMultiChart.ChartVM.ConstantLineValue = RollingMultiChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "PLAYER").FirstOrDefault().wCREDIT_ROLLING_RATIO_TARGET ?? 0 : 0;
-            RollingMultiChart.ChartVM.ConstantLine2Value = RollingMultiChart.ChartVM.isShowConstant2Line ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wCREDIT_ROLLING_RATIO_TARGET ?? 0 : 0;
-            RollingMultiChart.ChartVM.ConstantLineText = Lang.txtTeamTargetType_Player_Team + Lang.txtTarget + RollingMultiChart.ChartVM.ConstantLineValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + "%";
-            RollingMultiChart.ChartVM.ConstantLine2Text = Lang.txtTeamTargetType_Agent_Team + Lang.txtTarget + RollingMultiChart.ChartVM.ConstantLine2Value.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + "%";
+            RollingMultiChart.ChartVM.ConstantLineValue = RollingMultiChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "PLAYER").FirstOrDefault().wCREDIT_ROLLING_RATIO_TARGET / 100 ?? 0 : 0;
+            RollingMultiChart.ChartVM.ConstantLine2Value = RollingMultiChart.ChartVM.isShowConstant2Line ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wCREDIT_ROLLING_RATIO_TARGET / 100 ?? 0 : 0;
+            RollingMultiChart.ChartVM.ConstantLineText = Lang.txtTeamTargetType_Player_Team + Lang.txtTarget + RollingMultiChart.ChartVM.ConstantLineValue.ToString(ConstantString.STR_AMT_FORMAT_ONE);
+            RollingMultiChart.ChartVM.ConstantLine2Text = Lang.txtTeamTargetType_Agent_Team + Lang.txtTarget + RollingMultiChart.ChartVM.ConstantLine2Value.ToString(ConstantString.STR_AMT_FORMAT_ONE);
             RollingMultiChart.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_RollingMultiLst, MDChartGroupType.TeamCompareRatio);
 
             BookingRatioChart.ChartVM = new UcChartXYStackedBarV2ViewModel();
