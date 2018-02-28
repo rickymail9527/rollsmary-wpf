@@ -196,7 +196,7 @@ namespace CRM.Share.Global {
             GetTravelAgencyList();
 
             var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsShowTic == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _travelAgencyList;
         }
