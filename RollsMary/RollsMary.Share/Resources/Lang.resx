@@ -26126,10 +26126,10 @@
     <value>分紅比例%</value>
   </data>
   <data name="txtValueEqualOrAbove" xml:space="preserve">
-    <value>{0}或大於</value>
+    <value>{0}或以上</value>
   </data>
   <data name="txtValueEqualOrBelow" xml:space="preserve">
-    <value>{0}或細於</value>
+    <value>{0}或以下</value>
   </data>
   <data name="msgRecordIsOverlayed" xml:space="preserve">
     <value>記錄已重疊</value>
@@ -26146,5 +26146,4 @@
   <data name="typeRINCOMEDIVIDENDREPORT_Report" xml:space="preserve">
     <value>業績分紅表</value>
   </data>
-
 </root>

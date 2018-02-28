@@ -47,8 +47,8 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+            Set_CommandEnable(CommandLst.DelCommand, false);        
+            _spvm.UcDateVM.wYearMth =  DateTime.UtcNow.AddHours(8).ToString("yyyyMM");   // LoginInfo.wYearMth;
 
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
