@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString2" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptAgentRoveTran" Method="GetRptAgentRoveTran">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -3081,30 +3081,6 @@
       <Column Name="rSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="rSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="rLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRptVIPInOutTime" Method="GetRptVIPInOutTime">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pVIP" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pVVIP" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pHolder" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetRptVIPInOutTimeResult">
-      <Column Name="rAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="rInDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="rOutDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="rVIP" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="rVVIP" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="rHolder" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRptIOUPenalty_Dtl" Method="GetRptIOUPenalty_Dtl">
@@ -11195,6 +11171,42 @@
       <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptVIPInOutTime" Method="GetRptVIPInOutTime">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pVIP" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pVVIP" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pHolder" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRptVIPInOutTimeResult">
+      <Column Name="wInDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wNickName_MDBoss" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCustWinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAgentFollowTeamMember" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="wShareHolder" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="[wVIP-Deny]" Member="wVIP_Deny" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wOutDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wVIP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wVVIP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wHolder" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
