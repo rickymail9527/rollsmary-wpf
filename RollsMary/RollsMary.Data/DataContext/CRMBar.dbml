@@ -437,4 +437,20 @@
       <Column Name="wDeptCode_CRM" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentFollow_Leader" Method="SUNCRM_GetAgentFollow_Leader">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentFollow_LeaderResult">
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptRid" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDeptCode_CRM" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPhone" Type="System.String" DbType="VarChar(31)" CanBeNull="true" />
+      <Column Name="wIsMDTranFollow" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMainInCharge" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

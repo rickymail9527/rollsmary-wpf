@@ -39,6 +39,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<SUNCRM_GetAgentFollow_LeaderResult> GetAgentFollow_Leader(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentFollow_LeaderResult> _rtn = null;
+
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                    _rtn = _dc.SUNCRM_GetAgentFollow_Leader(pRt.AgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentFollow_LeaderResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SUNCRM_GetAgentType_tagsResult> GetAgentType_tags(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
             List<SUNCRM_GetAgentType_tagsResult> _rtn = null;
 

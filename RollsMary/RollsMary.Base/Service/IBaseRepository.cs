@@ -217,6 +217,7 @@ namespace RollsMary.Base.Service {
 
 
         Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentFollow_LeaderRp> GetAgentFollow_LeaderAsync(GetAgentCRMBarByKeyRt pRt);
         Task<GetAgentPerformanceRp> GetAgentPerformanceAsync(GetAgentCRMBarByKeyRt pRt);
         Task<GetAgentPerformance_RollingRp> GetAgentPerformance_RollingAsync(GetAgentCRMBarByKeyRt pRt);
 
