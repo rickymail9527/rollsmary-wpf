@@ -1115,7 +1115,8 @@
                                                                                     <GradientStop Offset="0.5" Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options_Color}}" />
                                                                                 </LinearGradientBrush>
                                                                             </Border.Background>
-                                                                            <TextBlock Foreground="#614A0B" Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options}}" />
+                                                                            <!--Foreground="#614A0B"-->
+                                                                            <TextBlock Foreground="#FFFFFF" Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options}}" />
                                                                         </Border>
                                                                         <Border Visibility="{Binding wMthInterestAmt, Converter={converter:ComparisonConverter CompareType=LE, IsInverse=True}, ConverterParameter=0}">
                                                                             <Border.Background>

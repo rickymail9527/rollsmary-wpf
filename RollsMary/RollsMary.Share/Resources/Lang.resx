@@ -25168,4 +25168,7 @@
   <data name="txtLeader" xml:space="preserve">
     <value>組長</value>
   </data>
+  <data name="txtCRMMembers" xml:space="preserve">
+    <value>人員</value>
+  </data>
 </root>
