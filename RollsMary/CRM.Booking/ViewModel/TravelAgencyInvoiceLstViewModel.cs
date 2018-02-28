@@ -198,18 +198,15 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _statusLst = null;
                 GetHotelListRp _hotelRp = null;
-                GetTravelAgencyInvoiceRp _taRp = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _hotelRp = LoadHotelData(),
-                        () => _taRp = LoadTravelAgencyInvoiceData());
+                        () => _hotelRp = LoadHotelData());
                 });
 
                 this.StatusLst = _statusLst;
                 this.LoadHotelDataCallback(_hotelRp);
-                this.LoadTravelAgencyInvoiceDataCallback(_taRp);
 
                 this.SearchPanelVM = this.SetSearchPanelVM();
             } catch (Exception e) {
@@ -238,32 +235,6 @@ namespace CRM.Booking.ViewModel {
             HotelLst = new ObservableCollection<Option>(_hotelLst);
         }
 
-        private GetTravelAgencyInvoiceRp LoadTravelAgencyInvoiceData() {
-            var _rt = new GetTravelAgencyInvoiceRt() {
-                pAgentCodeIn = string.Empty,
-                pHotelRid = -1,
-                pHotelBookingRid = -1,
-                pTravelAgencyInvoiceRid = -1,
-                pTravelAgencyInvoiceRefNo = string.Empty,
-                pStatus = ' ',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = UcPagerVM.PageNum,
-                bPageSize = int.MaxValue,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            return __repository.GetTravelAgencyInvoice(_rt);
-        }
-
-        private void LoadTravelAgencyInvoiceDataCallback(GetTravelAgencyInvoiceRp _rp) {
-            var _taLst = new List<Option> { new Option { Title = "", Key = "" } };
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                _taLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wInvoiceNo, Key = item.wInvoiceNo }));
-            }
-
-            TravelAgencyInvoiceRefNoLst = new ObservableCollection<Option>(_taLst);
-        }
-
         private async Task LoadData() {
             try {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
@@ -286,15 +257,15 @@ namespace CRM.Booking.ViewModel {
             var _rt = new GetTravelAgencyInvoiceRt() {
                 pAgentCodeIn = string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn,
                 pHotelRid = Convert.ToInt64(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "-1" : SearchPanelVM.UcList1VM.Key),
-                pTravelAgencyInvoiceRefNo = string.IsNullOrEmpty(SearchPanelVM.UcList2VM.Key) ? "" : SearchPanelVM.UcList2VM.Key,
+                pTravelAgencyInvoiceRefNo = SearchPanelVM.wText1,
                 pStatus = Convert.ToChar(string.IsNullOrEmpty(SearchPanelVM.UcList3VM.Key) ? " " : SearchPanelVM.UcList3VM.Key),
                 pStartDateFrom = SearchPanelVM.UcDateVM.wDate,
                 pEndDateFrom = SearchPanelVM.UcDate2VM.wDate,
                 pHotelBookingRid = -1,
                 pTravelAgencyInvoiceRid = -1,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -365,7 +336,7 @@ namespace CRM.Booking.ViewModel {
         private SearchPanelViewModel SetSearchPanelVM() {
             var _searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
                 SearchPanelModel = new List<SearchPanelModel>(),
-                wTextMinWidth = 160
+                wTextMinWidth = 200
             };
 
             _searchPanelVM.SearchPanelModel.Add(
@@ -376,7 +347,6 @@ namespace CRM.Booking.ViewModel {
                   pVisibility = true,
                   pParentPanel = ParentPanel.NormalPanel
               });
-            _searchPanelVM.UcAgentCodeVM.wAgentCodeMinWidth = 160;
 
             _searchPanelVM.SearchPanelModel.Add(
               new SearchPanelModel {
@@ -390,34 +360,25 @@ namespace CRM.Booking.ViewModel {
                   pUcList_ShowType = UcListShowType.ComboBox
               });
 
-            _searchPanelVM.UcList1VM.wTextMinWidth = 160;
+            _searchPanelVM.SearchPanelModel.Add(
+            new SearchPanelModel {
+                pText_Text = Lang.wRefNo,
+                pControl = SearchControl.Text1,
+                pSeq = 3,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+            });
 
             _searchPanelVM.SearchPanelModel.Add(
             new SearchPanelModel {
-                pControl = SearchControl.UcList2,
-                pUcList_ItemListName = Lang.wRefNo,
+                pControl = SearchControl.Date,
+                pUcList_ItemListName = string.Format("{0}{1}{2}", Lang.wCheckInDate, " ", Lang.txtFrom),//Lang.wDateFrom,
+                pDate_DateText = string.Format("{0}{1}{2}", Lang.wCheckInDate, " ", Lang.txtFrom),
                 pVisibility = true,
-                pSeq = 3,
+                pSeq = 4,
                 pParentPanel = ParentPanel.NormalPanel,
-                pUcList_ItemList = TravelAgencyInvoiceRefNoLst?.ToList() ?? new List<Option>(),
-                pUcList_SelectionMode = SelectionMode.Single,
-                pUcList_ShowType = UcListShowType.ComboBox
+                pDateIsShowDate = true,
             });
-
-            _searchPanelVM.UcList2VM.wTextMinWidth = 160;
-
-            _searchPanelVM.SearchPanelModel.Add(
-          new SearchPanelModel {
-              pControl = SearchControl.Date,
-              pUcList_ItemListName = string.Format("{0}{1}{2}", Lang.wCheckInDate, " ", Lang.txtFrom),//Lang.wDateFrom,
-              pDate_DateText = string.Format("{0}{1}{2}", Lang.wCheckInDate, " ", Lang.txtFrom),
-              pVisibility = true,
-              pSeq = 4,
-              pParentPanel = ParentPanel.NormalPanel,
-              pDateIsShowDate = true,
-          });
-
-            _searchPanelVM.UcDateVM.wDateTextMinWidth = 160;
 
             _searchPanelVM.SearchPanelModel.Add(
             new SearchPanelModel {
@@ -429,7 +390,6 @@ namespace CRM.Booking.ViewModel {
                 pParentPanel = ParentPanel.NormalPanel,
                 pDateIsShowDate = true
             });
-            _searchPanelVM.UcDate2VM.wDateTextMinWidth = 160;
 
             _searchPanelVM.SearchPanelModel.Add(
             new SearchPanelModel {
@@ -443,7 +403,6 @@ namespace CRM.Booking.ViewModel {
                 pUcList_ShowType = UcListShowType.ComboBox
             });
 
-            _searchPanelVM.UcList3VM.wTextMinWidth = 160;
             _searchPanelVM.UcDate2VM.IsShowTime = false;
             _searchPanelVM.UcDateVM.IsShowTime = false;
             _searchPanelVM.ShowShortSearchPanel();
