@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.CRMBarContext" ContextNamespace="RollsMary.Data.DataContext.CRMBarContext" Class="CRMBarDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=csharp" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString2" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNCRM_GetAgentCheckIn" Method="SUNCRM_GetAgentCheckIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
     <ElementType Name="SUNCRM_GetAgentCheckInResult">
