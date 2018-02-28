@@ -56555,7 +56555,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 直接授信MARKER天期報表.
+        ///   Looks up a localized string similar to 實名登記客人M天期報表.
         /// </summary>
         public static string typeMARKERIOULOANDAYRPT_ReportGrp {
             get {
@@ -58895,7 +58895,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 直接授信MARKER天期報表.
+        ///   Looks up a localized string similar to 實名登記客人M天期報表.
         /// </summary>
         public static string typeRMARKERIOULOANDAYRPT_REPORT {
             get {

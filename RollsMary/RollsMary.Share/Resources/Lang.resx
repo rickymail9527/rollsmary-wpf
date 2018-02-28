@@ -25214,10 +25214,10 @@
     <value>凍結柴倘欠(萬)</value>
   </data>
   <data name="typeMARKERIOULOANDAYRPT_ReportGrp" xml:space="preserve">
-    <value>直接授信MARKER天期報表</value>
+    <value>實名登記客人M天期報表</value>
   </data>
   <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
-    <value>直接授信MARKER天期報表</value>
+    <value>實名登記客人M天期報表</value>
   </data>
   <data name="txtHasRealCustName" xml:space="preserve">
     <value>有實名登記客人名稱</value>
