@@ -61,7 +61,8 @@ namespace RollsMary.Accounting.ViewModel {
                     IsVisGroup = Visibility.Collapsed;
                     LoadMiscTitle();
                     LoadSearchPanelData();
-                } else {
+                }
+                else {
                     GetAccountingMiscLstByGrpResult _rc = new GetAccountingMiscLstByGrpResult();
                     _rc = (GetAccountingMiscLstByGrpResult)ParamIn.bData;
                     __curLocationGrp = "";
@@ -122,7 +123,8 @@ namespace RollsMary.Accounting.ViewModel {
                         break;
                     _row++;
                 }
-            } else if (AccountingMiscListBySpecial_Old != null && AccountingMiscListBySpecial != null) {
+            }
+            else if (AccountingMiscListBySpecial_Old != null && AccountingMiscListBySpecial != null) {
                 foreach (MiscRowItemModel _rc in AccountingMiscListBySpecial_Old.ToList()) {
                     _col = 0;
                     foreach (MiscColumnItemModel _rcDtl in AccountingMiscListBySpecial[_row].ItemList.ToList()) {
@@ -161,9 +163,11 @@ namespace RollsMary.Accounting.ViewModel {
                     //    Run_CloseCommand();
                     //}                    
                 }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
+            }
+            finally {
                 IsBusy = false;
             }
             base.Run_SaveCommand();
@@ -343,7 +347,8 @@ namespace RollsMary.Accounting.ViewModel {
                         if (__MiscItemXMLKeys.Where(q => q.SelectionItem == item.RowID.ToString()).Any()) {
                             _titleColumns.Add(new MiscColumnItemModel() { wCompNo = 0, wAccountingMiscItemRid = 0, wItemCName = item.wItemCName, wAmt = 0 });
                         }
-                    } else {
+                    }
+                    else {
                         _titleColumns.Add(new MiscColumnItemModel() { wCompNo = 0, wAccountingMiscItemRid = 0, wItemCName = item.wItemCName, wAmt = 0 });
                     }
                 }
@@ -379,7 +384,7 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
 
-                GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pLocationGrp = __curLocationGrp, pType = "MISC", pYearMth = __curYearMth, pStatus = 'A' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
 
                     AccountingMiscList = new ObservableCollection<MiscRowItemModel>();
@@ -392,7 +397,8 @@ namespace RollsMary.Accounting.ViewModel {
                                 _miscLst.Add(_rc);
                             }
                         }
-                    } else {
+                    }
+                    else {
                         _miscLst = _u.wLst.Where(q => q.wCompNo > 0).ToList();
                     }
                     var _grpLst = _miscLst.GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
@@ -417,7 +423,8 @@ namespace RollsMary.Accounting.ViewModel {
                                         //      _strFormat = item.wItemCd.Contains("FXRATE") ? Share.Global.Constants.ConstantString.STR_RATE_FORMAT : Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
                                         _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = _row.wCompNo, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = _row.wCurrCode, wAmt = _value });
                                     }
-                                } else {
+                                }
+                                else {
                                     _value = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
                                     _rid = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode).Select(s => s.RowID).FirstOrDefault();
                                     //    _strFormat = item.wItemCd.Contains("FXRATE") ? Share.Global.Constants.ConstantString.STR_RATE_FORMAT : Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
@@ -443,7 +450,8 @@ namespace RollsMary.Accounting.ViewModel {
                             AccountingMiscListBySpecial.Add(new MiscRowItemModel() { wCompNo = 0, wCurrCode = "HKD", wCompName = item.wItemCName, ItemList = _titleColumns });
                         }
 
-                    } else {
+                    }
+                    else {
                         // 已扣過期M(歸股東) / 扣過期M(歸公司)  ........
                         AccountingMiscListByGroup = new ObservableCollection<MiscRowItemModel>();
                         foreach (var item in MiscItemLst.Where(q => q.wLocationGrp == "").OrderBy(s => s.wSeqNo)) {
@@ -461,10 +469,12 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Details(Load)", ParamIn.bActionType.ToString(), ex.Message));
                 IsBusy = false;
-            } finally {
+            }
+            finally {
                 IsBusy = false;
                 AccountingMiscList_Old = new ObservableCollection<MiscRowItemModel>();
                 AccountingMiscListBySpecial_Old = new ObservableCollection<MiscRowItemModel>();
@@ -494,7 +504,8 @@ namespace RollsMary.Accounting.ViewModel {
                         _rec.ItemList = _titleColumns;
                         AccountingMiscListBySpecial_Old.Add(_rec);
                     }
-                } else {
+                }
+                else {
                     foreach (var _rc in AccountingMiscListByGroup) {
                         MiscRowItemModel _rec = new MiscRowItemModel();
                         MiscColumnItemModel _recDtl = new MiscColumnItemModel();
@@ -555,7 +566,8 @@ namespace RollsMary.Accounting.ViewModel {
                             _lst.Add(_rc);
                         }
                     }
-                } else {
+                }
+                else {
                     foreach (MiscRowItemModel _rec in AccountingMiscListByGroup.ToList()) {
                         foreach (MiscColumnItemModel _itemLst in _rec.ItemList.ToList()) {
                             _rc = new GetAccountingMiscResult();
@@ -584,13 +596,15 @@ namespace RollsMary.Accounting.ViewModel {
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
-                } else {
+                }
+                else {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
 
                 }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Details(Save)", ParamIn.bActionType.ToString(), ex.Message));
                 return false;
             }

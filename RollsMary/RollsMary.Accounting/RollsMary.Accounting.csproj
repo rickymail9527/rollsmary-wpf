@@ -508,7 +508,7 @@
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingConditionRp1.datasource">
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingConditionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingIncomeRp.datasource">

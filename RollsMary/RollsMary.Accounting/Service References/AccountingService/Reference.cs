@@ -4205,6 +4205,9 @@ namespace RollsMary.Accounting.AccountingService {
         private char pStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -4224,6 +4227,16 @@ namespace RollsMary.Accounting.AccountingService {
             }
             set {
                 this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                this.pTypeField = value;
             }
         }
         
