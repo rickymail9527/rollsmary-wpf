@@ -3899,7 +3899,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     Task7.Start();
                     Task8.Start();
 
-                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5, Task7, Task8);
+                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5, Task6, Task7, Task8);
 
                     List<GetRptMDWinLossInfoV2Result> _infoLst = Task1.Result;
                     List<GetAgentRelationResult> _relationLst = Task2.Result;
