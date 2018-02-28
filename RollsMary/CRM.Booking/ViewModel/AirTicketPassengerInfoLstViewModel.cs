@@ -736,10 +736,10 @@ namespace CRM.Booking.ViewModel {
                     var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
                     list = rp.wLst;
                     list.Foreach(x => {
-                        x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wDepartAirportCityCd).Title;
-                        x.wArrivalAirportAndCity = x.wArrivalAirport + _cityLst.FirstOrDefault(item => item.Key == x.wArrivalAirportCityCd).Title;
-                        x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wFirstDepartAirportCityCd).Title;
-                        x.wLastAirportAndCity = x.wLastAirport + _cityLst.FirstOrDefault(item => item.Key == x.wLastCityCd).Title;
+                        x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wDepartAirportCityCd)?.Title;
+                        x.wArrivalAirportAndCity = x.wArrivalAirport + _cityLst.FirstOrDefault(item => item.Key == x.wArrivalAirportCityCd)?.Title;
+                        x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wFirstDepartAirportCityCd)?.Title;
+                        x.wLastAirportAndCity = x.wLastAirport + _cityLst.FirstOrDefault(item => item.Key == x.wLastCityCd)?.Title;
                         x.wRefNoAndSeqNo = x.wRefNo + "-" + x.wSeqNo.Value.ToString("D3");
                     });
 

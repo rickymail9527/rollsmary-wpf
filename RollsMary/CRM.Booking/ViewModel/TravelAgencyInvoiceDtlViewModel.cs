@@ -645,7 +645,7 @@ namespace CRM.Booking.ViewModel {
                 RowID = TravelAgencyInvoiceResult.wHotelRequestRid
             };
 
-            ModelBase _param = new ModelBase() { bRowID = TravelAgencyInvoiceResult.wHotelBookingRid, bData = hotelRequestResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
+            ModelBase _param = new ModelBase() { bRowID = TravelAgencyInvoiceResult.wBookingRid, bData = hotelRequestResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
         }
         #endregion
