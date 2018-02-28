@@ -3850,6 +3850,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<DataSet_RelationAccount> _DataSet_RelationAccount = new List<DataSet_RelationAccount>();
             List<DataSet_ContactCount> _DataSet_ContactCount = new List<DataSet_ContactCount>();
             List<DataSet_ContactDtl> _DataSet_ContactDtl = new List<DataSet_ContactDtl>();
+            List<LASTCHECKIN_DATA> _LASTCHECKIN_DATA = new List<LASTCHECKIN_DATA>();
+            List<LASTCHECKIN_COMPDATA> _LASTCHECKIN_COMPDATA = new List<LASTCHECKIN_COMPDATA>();
 
             string _agentCode = "";
             bool _isValid = true;
@@ -3879,27 +3881,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-
-
                     var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => _webApiInfo.SUN_GetRptMDWinLossInfoV2(_rt, ref __errMsg));
                     var Task2 = new Task<List<GetAgentRelationResult>>(() => _webApiInfo.GetAgentRelation(new GetAgentRelationRt { pAgentCodeIn = _rt.agent_codein, pOtherAgent = 'N' }, ref __errMsg));
                     var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => _webApiInfo.SUN_GetAgentCreditV2(_rt, ref __errMsg));
                     var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => _webApiInfo.SUN_GetAgentMDWinLossMthDtl(_rt, ref __errMsg));
                     var Task5 = new Task<List<GetAgentContactDtlResult>>(() => _webApiInfo.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw"));
+                    var Task6 = new Task<List<GetRptMDLastCheckInResult>>(() => _webApiInfo.GetRptMDLastCheckIn(_rt.agent_codein));
+                    var Task7 = new Task<List<GetRptMDWinLossRateResult>>(() => _webApiInfo.GetRptMDWinLossRate(_rt.agent_codein));
+                    var Task8 = new Task<List<GetRptMDLastCheckInRemarkResult>>(() => _webApiInfo.GetRptMDLastCheckInRemark(_rt.agent_codein));
+
                     Task1.Start();
                     Task2.Start();
                     Task3.Start();
                     Task4.Start();
                     Task5.Start();
+                    Task6.Start();
+                    Task7.Start();
+                    Task8.Start();
 
-                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5);
+                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5, Task7, Task8);
 
                     List<GetRptMDWinLossInfoV2Result> _infoLst = Task1.Result;
                     List<GetAgentRelationResult> _relationLst = Task2.Result;
                     List<GetAgentCredit_AgentCodeIn_V2Result> _creditLst = Task3.Result;
                     List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = Task4.Result;
                     List<GetAgentContactDtlResult> _agentContactDtlLst = Task5.Result;
-
+                    List<GetRptMDLastCheckInResult> _rptMDLastCheckInLst = Task6.Result;
+                    List<GetRptMDWinLossRateResult> _rptMDWinLossRateLst = Task7.Result;
+                    List<GetRptMDLastCheckInRemarkResult> _rptMDLastCheckInRemarkLst = Task8.Result;
 
                     if (_infoLst != null) {
                         foreach (GetRptMDWinLossInfoV2Result _m in _infoLst) {
@@ -3966,7 +3975,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
                     //_DataSet_RelatedAccount
-
 
                     if (_relationLst != null) {
                         foreach (GetAgentRelationResult _m in _relationLst) {
@@ -4090,6 +4098,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
 
+                    if (_rptMDLastCheckInLst != null) {
+                        int _rowNum = 1;
+
+                        foreach (GetRptMDLastCheckInResult _m in _rptMDLastCheckInLst) {
+                            _LASTCHECKIN_DATA.Add(new LASTCHECKIN_DATA() {
+                                LASTECHECKIN_DATE = _m.wLastCheckinDt,
+                                LASTCHECKIN_CURRENCY = _m.wCurrCode,
+                                LASTCHECKIN_CAPITAL = _m.wRollingKey,
+                                LASTCHECKIN_WINLOSS = _m.wWinLoss,
+                                LASTCHECKIN_HASCOMP = _m.wHasComp
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
 
                     _rtn.DataSet_InfoV2 = _DataSet_InfoV2;
                     _rtn.DataSet_CreditV2 = _DataSet_CreditV2;
@@ -4099,7 +4124,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.DataSet_RelatedAccount = _DataSet_RelationAccount;
                     _rtn.DataSet_ContactCount = _DataSet_ContactCount;
                     _rtn.DataSet_ContactDtl = _DataSet_ContactDtl;
+                    _rtn.LASTCHECKIN_DATA = _LASTCHECKIN_DATA;
+                    _rtn.LASTCHECKIN_COMPDATA = _LASTCHECKIN_COMPDATA;
 
+                    if (_rptMDWinLossRateLst != null && _rptMDWinLossRateLst.Count > 0) {
+                        _rtn.LTD_WINLOSSRATE = _rptMDWinLossRateLst[0].wLastMonthWinLossRatio;
+                    }
+
+                    if (_rptMDLastCheckInRemarkLst != null && _rptMDLastCheckInRemarkLst.Count > 0) {
+                        _rtn.LASTCHECKIN_REMARK = _rptMDLastCheckInRemarkLst[0].wRemark;
+                    }
 
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";

@@ -8568,6 +8568,44 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<GetRptMDLastCheckInResult> GetRptMDLastCheckIn(string pAgentCodeIn) {
+            List<GetRptMDLastCheckInResult> _rtnList = new List<GetRptMDLastCheckInResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDLastCheckIn(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDLastCheckIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDWinLossRateResult> GetRptMDWinLossRate(string pAgentCodeIn) {
+            List<GetRptMDWinLossRateResult> _rtnList = new List<GetRptMDWinLossRateResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDWinLossRate(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDWinLossRate", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        public List<GetRptMDLastCheckInRemarkResult> GetRptMDLastCheckInRemark(string pAgentCodeIn) {
+            List<GetRptMDLastCheckInRemarkResult> _rtnList = new List<GetRptMDLastCheckInRemarkResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDLastCheckInRemark(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDLastCheckInRemark", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         //10.2  MD Win Loss V2     MD  殺數報表 V2  (Data Set MD Agent Relation)
         public List<GetAgentRelationResult> GetAgentRelation(GetAgentRelationRt pRt, ref string pMsg) {
             List<GetAgentRelationResult> _rtnList = new List<GetAgentRelationResult>();
