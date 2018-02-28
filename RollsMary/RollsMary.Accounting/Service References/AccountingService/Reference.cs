@@ -4022,6 +4022,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingMiscItemRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4029,6 +4032,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocationGrp {
@@ -4068,6 +4081,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingMiscLstRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4081,6 +4097,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocationGrp {
@@ -4140,6 +4166,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingMiscLstByGrpRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pPageNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4150,6 +4179,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int pPageNum {
@@ -4199,6 +4238,9 @@ namespace RollsMary.Accounting.AccountingService {
     public partial class GetAccountingMiscRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4209,6 +4251,16 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGroup {
+            get {
+                return this.pGroupField;
+            }
+            set {
+                this.pGroupField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocationGrp {

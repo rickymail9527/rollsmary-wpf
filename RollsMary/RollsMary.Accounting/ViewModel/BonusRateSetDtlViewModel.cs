@@ -466,18 +466,7 @@ namespace RollsMary.Accounting.ViewModel {
                 AccountingCondition = new ObservableCollection<GetAccountingConditionResult>();
             } else {
                 decimal _value = Math.Round(wQueryValue / 100, 4);
-                /*foreach (GetAccountingConditionResult _rc in AccountingCondition.Where(q => q.RecordState != "D").ToList()) {
-                    if (_rc.wQueryValue_Real == _value) {
-                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
-                        return;
-                    } else if (_rc.wQueryCase == "<=" && SelectedQueryCase == "<=" && _rc.wQueryValue_Real == _value) {
-                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
-                        return;
-                    } else if (_rc.wQueryCase == ">=" && SelectedQueryCase == ">=" && _rc.wQueryValue_Real == _value) {
-                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
-                        return;
-                    }
-                }*/
+
                 if (AccountingCondition.Where(q => q.RecordState != "D" && q.wQueryValue_Real == _value).Any()) {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgRecordIsOverlayed)));
                     return;
@@ -521,7 +510,15 @@ namespace RollsMary.Accounting.ViewModel {
             AccountingCondition_Temp = new ObservableCollection<GetAccountingConditionResult>();
 
             int _seqNo = 0;
-            foreach (GetAccountingConditionResult _rec in AccountingCondition.OrderBy(s => s.wQueryValue_Real)) {
+            foreach (GetAccountingConditionResult _rec in AccountingCondition.Where(q => q.wQueryCase == "<=").OrderBy(s => s.wQueryValue_Real)) {
+                _seqNo++;
+                GetAccountingConditionResult _rc = new GetAccountingConditionResult();
+                _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
+                _rc.wSeqNo = _seqNo;
+                AccountingCondition_Temp.Add(_rc);
+            }
+
+            foreach (GetAccountingConditionResult _rec in AccountingCondition.Where(q => q.wQueryCase == ">=").OrderBy(s => s.wQueryValue_Real)) {
                 _seqNo++;
                 GetAccountingConditionResult _rc = new GetAccountingConditionResult();
                 _rc = (GetAccountingConditionResult)Share.Utils.CloneObject(_rec);
@@ -530,13 +527,17 @@ namespace RollsMary.Accounting.ViewModel {
             }
 
             string _ShowDesc = "";
-            int _maxDecimalPlace = AccountingCondition_Temp.Select(s => BitConverter.GetBytes(decimal.GetBits(s.wQueryValue_Real / 1.000000000000000000000000000000000m)[3])[2]).Max();
+            int _maxDecimalPlace = 0;
             decimal _upperboundValue = 0;
+            decimal _lowerboundValue = 0;
             decimal _diffValue = 0;
-            foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.OrderByDescending(s => s.wSeqNo)) {
+
+
+            _maxDecimalPlace = AccountingCondition_Temp.Where(q => q.wQueryCase == ">=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Max();
+            foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.Where(q => q.wQueryCase == ">=").OrderByDescending(s => s.wSeqNo)) {
                 // Max of Above Rule
-                if (_seqNo == _rec.wSeqNo || _rec.wSeqNo == 1) {
-                    _ShowDesc = _rec.wQueryCase == "<=" ? Lang.txtValueEqualOrBelow : Lang.txtValueEqualOrAbove;
+                if (_seqNo == _rec.wSeqNo) {
+                    _ShowDesc = Lang.txtValueEqualOrAbove;
                     _ShowDesc = string.Format(string.Concat(_ShowDesc), (_rec.wQueryValue_Real * 100).ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%");
                 } else {
                     _ShowDesc = (_rec.wQueryValue_Real * 100).ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%" + " ~ " + (_upperboundValue * 100).ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%";
@@ -546,6 +547,22 @@ namespace RollsMary.Accounting.ViewModel {
                 _upperboundValue = ((_rec.wQueryValue_Real * 100) - _diffValue) / 100;
                 _rec.wDesc = _ShowDesc;
             }
+
+            _maxDecimalPlace = AccountingCondition_Temp.Where(q => q.wQueryCase == "<=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Max();
+            foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.Where(q => q.wQueryCase == "<=").OrderBy(s => s.wSeqNo)) {
+                // Max of Above Rule
+                if (_rec.wSeqNo == 1) {
+                    _ShowDesc = Lang.txtValueEqualOrBelow;
+                    _ShowDesc = string.Format(string.Concat(_ShowDesc), (_rec.wQueryValue_Real * 100).ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%");
+                } else {
+                    _ShowDesc = (_lowerboundValue * 100).ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%" + " ~ " + (_rec.wQueryValue_Real * 100).ToString(ConstantString.STR_AMT_FORMAT_SHORT) + "%";
+                }
+                _diffValue = (decimal)(Math.Pow(10, _maxDecimalPlace));
+                _diffValue = 1 / _diffValue;
+                _lowerboundValue = ((_rec.wQueryValue_Real * 100) + _diffValue) / 100;
+                _rec.wDesc = _ShowDesc;
+            }
+
 
             // Clone Back
             AccountingCondition = new ObservableCollection<GetAccountingConditionResult>();

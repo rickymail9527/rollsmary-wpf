@@ -106,17 +106,17 @@ namespace RollsMary.Accounting.ViewModel {
             return base.Before_AddCommand();
         }
         public override void Run_AddCommand() {
-           /* GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
-            _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
-            _result.wYearMth = _spvm.UcDateVM.wYearMth;
+            /* GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
+             _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+             _result.wYearMth = _spvm.UcDateVM.wYearMth;
 
-            // CreatePopup(typeof(MiscDtlView), "", new ModelBase() { bActionType = ActionType.INSERT, bData = _result }, true, ActionType.INSERT);
-            ModelBase _param = new ModelBase();
-            _param.bActionType = ActionType.INSERT;
-            _param.bData = _result;
-            _param.bType = "LOCATION";
-            CreatePageMiscDtl(_param);
-            */
+             // CreatePopup(typeof(MiscDtlView), "", new ModelBase() { bActionType = ActionType.INSERT, bData = _result }, true, ActionType.INSERT);
+             ModelBase _param = new ModelBase();
+             _param.bActionType = ActionType.INSERT;
+             _param.bData = _result;
+             _param.bType = "LOCATION";
+             CreatePageMiscDtl(_param);
+             */
             base.Run_AddCommand();
         }
 
@@ -323,6 +323,7 @@ namespace RollsMary.Accounting.ViewModel {
             try {
                 GetAccountingMiscLstRt _rt = new GetAccountingMiscLstRt {
                     pLocationGrp = _spvm.UcList1VM.SelectedValue,
+                    pGroup = "MISC",
                     pYearMth = _spvm.UcDateVM.wYearMth,
                     pStatus = 'A',
                     pPageNum = _UcPagerVM.PageNum,
@@ -359,6 +360,7 @@ namespace RollsMary.Accounting.ViewModel {
             try {
                 GetAccountingMiscLstByGrpRt _rt = new GetAccountingMiscLstByGrpRt {
                     pYearMth = _spvm.UcDateVM.wYearMth,
+                    pGroup = "MISC",
                     pStatus = 'A',
                     pPageNum = _UcPagerVM_Group.PageNum,
                     pPageSize = _UcPagerVM_Group.PageSize
@@ -424,7 +426,7 @@ namespace RollsMary.Accounting.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
                 return;
             }
-            GetAccountingMiscLstRp _rp = __repository.GetAccountingMiscLst(new GetAccountingMiscLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+            GetAccountingMiscLstRp _rp = __repository.GetAccountingMiscLst(new GetAccountingMiscLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pGroup = "MISC", pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
             if (_rp != null && _rp.wLst.Count() > 0) {
                 ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
                 return;
@@ -437,12 +439,12 @@ namespace RollsMary.Accounting.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
                 return;
             }
-            GetAccountingMiscLstByGrpRp _rp = __repository.GetAccountingMiscLstByGrp(new GetAccountingMiscLstByGrpRt() { pYearMth = _spvm.UcDateVM.wYearMth, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+            GetAccountingMiscLstByGrpRp _rp = __repository.GetAccountingMiscLstByGrp(new GetAccountingMiscLstByGrpRt() { pYearMth = _spvm.UcDateVM.wYearMth, pGroup = "MISC", pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
             if (_rp != null && _rp.wLst.Count() > 0) {
                 ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
                 return;
             }
-            Check_ActionCodeProcess(ActionType.INSERT.ToString(), new ModelBase {bType = "GROUP" });
+            Check_ActionCodeProcess(ActionType.INSERT.ToString(), new ModelBase { bType = "GROUP" });
         }
         private void DelData(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
@@ -463,7 +465,7 @@ namespace RollsMary.Accounting.ViewModel {
 
                 MiscItemLst = new ObservableCollection<GetAccountingMiscItemResult>();
 
-                GetAccountingMiscItemRp _u = __repository.GetAccountingMiscItem(new GetAccountingMiscItemRt { pLocationGrp = "", pYearMth = "", pStatus = 'A' });
+                GetAccountingMiscItemRp _u = __repository.GetAccountingMiscItem(new GetAccountingMiscItemRt { pGroup = "MISC", pLocationGrp = "", pYearMth = "", pStatus = 'A' });
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         MiscItemLst = new ObservableCollection<GetAccountingMiscItemResult>(_u.wLst);
@@ -499,7 +501,7 @@ namespace RollsMary.Accounting.ViewModel {
                     _locationGrp = "";
                 }
 
-                GetAccountingMiscRp _rp = __repository.GetAccountingMisc(new GetAccountingMiscRt() { pYearMth = _yearMth, pLocationGrp = _locationGrp, pStatus = 'A' });
+                GetAccountingMiscRp _rp = __repository.GetAccountingMisc(new GetAccountingMiscRt() { pYearMth = _yearMth, pGroup = "MISC", pLocationGrp = _locationGrp, pStatus = 'A' });
                 string _type = pParam.bType;
 
                 if (_rp != null && _rp.wLst.Count() > 0) {

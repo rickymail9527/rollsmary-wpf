@@ -571,7 +571,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingMiscItem(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetAccountingMiscItem(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus).ToList();
                 }
                 pMsg = "OK";
 
@@ -588,7 +588,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingMiscLst(pRt.pLocationGrp, pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetAccountingMiscLst(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -604,7 +604,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingMiscLstByGrp(pRt.pYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetAccountingMiscLstByGrp(pRt.pYearMth, pRt.pGroup, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -619,7 +619,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingMisc(pRt.pLocationGrp,pRt.pType ,pRt.pYearMth, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetAccountingMisc(pRt.pLocationGrp, pRt.pType, pRt.pGroup, pRt.pYearMth, pRt.pStatus).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -725,7 +725,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingConditionLst(pRt.pQueryType, pRt.pEffectYearMth, pRt.pExpiryYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();                    
+                    _rtnList = _dc.GetAccountingConditionLst(pRt.pQueryType, pRt.pEffectYearMth, pRt.pExpiryYearMth, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {

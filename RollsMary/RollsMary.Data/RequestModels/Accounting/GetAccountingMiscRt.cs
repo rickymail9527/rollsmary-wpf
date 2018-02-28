@@ -6,6 +6,8 @@ namespace RollsMary.Data.RequestModels.Accounting {
         [DataMember]
         public string pLocationGrp { get; set; }
         [DataMember]
+        public string pGroup { get; set; }
+        [DataMember]
         public string pType { get; set; }
         [DataMember]
         public string pYearMth { get; set; }
