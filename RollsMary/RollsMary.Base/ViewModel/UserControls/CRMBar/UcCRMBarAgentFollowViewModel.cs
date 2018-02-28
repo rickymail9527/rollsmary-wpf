@@ -150,18 +150,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
                 //跟Design 2018-02-27 23:19  wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
 
-                var _leader = __AgentFollowLeaderList.Find(x => x.wTeamRid == AgentFollowLst[AgentIndex].wTeamRid);
-                if (_leader != null) {
-                    wHasLeader = true;
-                    wTitleLeader = Lang.txtLeader;
-                    wLeaderCName = _leader.wDeptCode_CRM + " | " + _leader.wUsrCName;
-                    wLeaderPhone = _leader.wPhone;
-                } else {
-                    wHasLeader = false;
-                    wTitleLeader = "";
-                    wLeaderCName = "";
-                    wLeaderPhone = "";
+                if (__AgentFollowLeaderList != null) {
+                    var _leader = __AgentFollowLeaderList.Find(x => x.wTeamRid == AgentFollowLst[AgentIndex].wTeamRid);
+                    if (_leader != null) {
+                        wHasLeader = true;
+                        wTitleLeader = Lang.txtLeader;
+                        wLeaderCName = _leader.wDeptCode_CRM + " | " + _leader.wUsrCName;
+                        wLeaderPhone = _leader.wPhone;
+                    } else {
+                        wHasLeader = false;
+                        wTitleLeader = "";
+                        wLeaderCName = "";
+                        wLeaderPhone = "";
+                    }
                 }
+
 
             }
         }

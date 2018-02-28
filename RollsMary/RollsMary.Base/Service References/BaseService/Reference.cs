@@ -15578,16 +15578,19 @@ namespace RollsMary.Base.BaseService {
         private string wDeptNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wDeptRidField;
+        private string wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsMDTranFollowField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsMainInChargeField;
+        private string wIsMainInChargeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPhoneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTeamNameField;
@@ -15597,6 +15600,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUsrCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUsrRIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -15635,12 +15641,12 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wDeptRid {
+        public string wDeptRid {
             get {
                 return this.wDeptRidField;
             }
             set {
-                if ((this.wDeptRidField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wDeptRidField, value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
                 }
@@ -15661,12 +15667,12 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsMainInCharge {
+        public string wIsMainInCharge {
             get {
                 return this.wIsMainInChargeField;
             }
             set {
-                if ((this.wIsMainInChargeField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wIsMainInChargeField, value) != true)) {
                     this.wIsMainInChargeField = value;
                     this.RaisePropertyChanged("wIsMainInCharge");
                 }
@@ -15682,6 +15688,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wPhoneField, value) != true)) {
                     this.wPhoneField = value;
                     this.RaisePropertyChanged("wPhone");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRole {
+            get {
+                return this.wRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
+                    this.wRoleField = value;
+                    this.RaisePropertyChanged("wRole");
                 }
             }
         }
@@ -15721,6 +15740,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wUsrCNameField, value) != true)) {
                     this.wUsrCNameField = value;
                     this.RaisePropertyChanged("wUsrCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUsrRID {
+            get {
+                return this.wUsrRIDField;
+            }
+            set {
+                if ((this.wUsrRIDField.Equals(value) != true)) {
+                    this.wUsrRIDField = value;
+                    this.RaisePropertyChanged("wUsrRID");
                 }
             }
         }

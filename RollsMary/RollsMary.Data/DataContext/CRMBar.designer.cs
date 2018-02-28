@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.CRMBarContext
     #endregion
 		
 		public CRMBarDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString2, mappingSource)
 		{
 			OnCreated();
 		}
@@ -5535,19 +5535,23 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 		
 		private string _wTeamName;
 		
-		private long _wDeptRid;
+		private string _wDeptRid;
 		
 		private string _wDeptName;
+		
+		private string _wDeptCode_CRM;
+		
+		private long _wUsrRID;
 		
 		private string _wUsrCName;
 		
 		private string _wPhone;
 		
-		private char _wIsMainInCharge;
-		
 		private string _wIsMDTranFollow;
 		
-		private string _wDeptCode_CRM;
+		private string _wIsMainInCharge;
+		
+		private string _wRole;
 		
 		public SUNCRM_GetAgentFollow_LeaderResult()
 		{
@@ -5585,8 +5589,8 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptRid", DbType="BigInt NOT NULL")]
-		public long wDeptRid
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptRid", DbType="VarChar(15)")]
+		public string wDeptRid
 		{
 			get
 			{
@@ -5601,7 +5605,7 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptName", DbType="NVarChar(50)")]
 		public string wDeptName
 		{
 			get
@@ -5613,6 +5617,38 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wDeptName != value))
 				{
 					this._wDeptName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCode_CRM", DbType="VarChar(15)")]
+		public string wDeptCode_CRM
+		{
+			get
+			{
+				return this._wDeptCode_CRM;
+			}
+			set
+			{
+				if ((this._wDeptCode_CRM != value))
+				{
+					this._wDeptCode_CRM = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt NOT NULL")]
+		public long wUsrRID
+		{
+			get
+			{
+				return this._wUsrRID;
+			}
+			set
+			{
+				if ((this._wUsrRID != value))
+				{
+					this._wUsrRID = value;
 				}
 			}
 		}
@@ -5649,22 +5685,6 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="Char(1) NOT NULL")]
-		public char wIsMainInCharge
-		{
-			get
-			{
-				return this._wIsMainInCharge;
-			}
-			set
-			{
-				if ((this._wIsMainInCharge != value))
-				{
-					this._wIsMainInCharge = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMDTranFollow", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
 		public string wIsMDTranFollow
 		{
@@ -5681,18 +5701,34 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCode_CRM", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wDeptCode_CRM
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsMainInCharge
 		{
 			get
 			{
-				return this._wDeptCode_CRM;
+				return this._wIsMainInCharge;
 			}
 			set
 			{
-				if ((this._wDeptCode_CRM != value))
+				if ((this._wIsMainInCharge != value))
 				{
-					this._wDeptCode_CRM = value;
+					this._wIsMainInCharge = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wRole
+		{
+			get
+			{
+				return this._wRole;
+			}
+			set
+			{
+				if ((this._wRole != value))
+				{
+					this._wRole = value;
 				}
 			}
 		}
