@@ -22951,6 +22951,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 人員.
+        /// </summary>
+        public static string txtCRMMembers {
+            get {
+                return ResourceManager.GetString("txtCRMMembers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一般.
         /// </summary>
         public static string txtCRMNormal {
