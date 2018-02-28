@@ -26125,6 +26125,9 @@
   <data name="txtLeader" xml:space="preserve">
     <value>組長</value>
   </data>
+  <data name="txtCRMMembers" xml:space="preserve">
+    <value>人員</value>
+  </data>
   <data name="txtChangedPromoDay" xml:space="preserve">
     <value>已變更為優惠天期</value>
   </data>

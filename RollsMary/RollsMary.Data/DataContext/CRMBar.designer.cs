@@ -964,7 +964,7 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5370,6 +5370,8 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 		
 		private string _wIsMDTranFollow;
 		
+		private string _wDeptCode_CRM;
+		
 		public SUNCRM_GetAgentFollowResult()
 		{
 		}
@@ -5498,6 +5500,22 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wIsMDTranFollow != value))
 				{
 					this._wIsMDTranFollow = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCode_CRM", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wDeptCode_CRM
+		{
+			get
+			{
+				return this._wDeptCode_CRM;
+			}
+			set
+			{
+				if ((this._wDeptCode_CRM != value))
+				{
+					this._wDeptCode_CRM = value;
 				}
 			}
 		}
