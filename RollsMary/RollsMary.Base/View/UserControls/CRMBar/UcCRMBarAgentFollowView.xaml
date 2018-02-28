@@ -67,15 +67,18 @@
                 Style="{StaticResource ButtonStyle_Photo_Previous}" />
 
             <StackPanel>
-                <StackPanel HorizontalAlignment="Left"  Orientation="Vertical">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize3}" Text="{Binding wTeamName}" />
 
 
-    
+
 
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize3}" Text="{Binding wUsrCName}" />
-                        <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize3}" Text="{Binding wPhone}" Margin="5,0,0,0"/>
+                        <TextBlock
+                            Margin="5,0,0,0"
+                            Style="{StaticResource TextStyle_CRMBarDataSize3}"
+                            Text="{Binding wPhone}" />
                         <!--<StackPanel
                             HorizontalAlignment="Left"
                             Orientation="Horizontal"
@@ -95,14 +98,17 @@
                         </StackPanel>-->
                     </StackPanel>
                 </StackPanel>
-                <StackPanel HorizontalAlignment="Left"  Orientation="Vertical">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
                     <TextBlock
                         VerticalAlignment="Top"
                         Style="{StaticResource TextStyle_CRMBarNormalLabel}"
                         Text="{Binding wTitleLeader}" />
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize3}"  Text="{Binding wLeaderCName}"/>
-                        <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize3}"  Text="{Binding wLeaderPhone}" Margin="5,0,0,0"/>
+                        <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize3}" Text="{Binding wLeaderCName}" />
+                        <TextBlock
+                            Margin="5,0,0,0"
+                            Style="{StaticResource TextStyle_CRMBarDataSize3}"
+                            Text="{Binding wLeaderPhone}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

@@ -7345,6 +7345,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_HKD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_HKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7357,6 +7358,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_HKD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_HKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7477,6 +7479,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_CNY, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_CNY, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7489,6 +7492,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_CNY, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_CNY, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7610,6 +7614,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_PHP, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_PHP, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7622,6 +7627,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_PHP, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_PHP, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7742,6 +7748,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_TWD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7754,6 +7761,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_TWD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_TWD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7902,6 +7910,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_AUD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_AUD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -7914,6 +7923,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_AUD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_AUD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -8303,6 +8313,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_KRW, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_KRW, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -8315,6 +8326,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_KRW, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_KRW, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -8543,6 +8555,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding TotalSharePoint_USD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding TotalSharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
@@ -8555,6 +8568,7 @@
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Foreground="{Binding NonSharePoint_USD, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter=0}"
                                     Text="{Binding NonSharePoint_USD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
