@@ -1686,6 +1686,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetAgentFollow_LeaderRp GetAgentFollow_Leader(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentFollow_LeaderRp _rp = new GetAgentFollow_LeaderRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.GetAgentFollow_Leader(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
         public GetAgentType_tagsRp GetAgentType_tags(GetAgentCRMBarByKeyRt pRt) {
             GetAgentType_tagsRp _rp = new GetAgentType_tagsRp();
 

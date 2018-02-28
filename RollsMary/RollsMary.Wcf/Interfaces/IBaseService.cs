@@ -488,6 +488,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollow_Leader")]
+        GetAgentFollow_LeaderRp GetAgentFollow_Leader(GetAgentCRMBarByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentType_tags")]
         GetAgentType_tagsRp GetAgentType_tags(GetAgentCRMBarByKeyRt pRt);
 

@@ -1467,6 +1467,20 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public async Task<GetAgentFollow_LeaderRp> GetAgentFollow_LeaderAsync(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentFollow_LeaderRp _rtn = new GetAgentFollow_LeaderRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentFollow_LeaderAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<GetAgentType_tagsRp> GetAgentType_tagsAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentType_tagsRp _rtn = new GetAgentType_tagsRp();
             using (var _client = CreateClient()) {
