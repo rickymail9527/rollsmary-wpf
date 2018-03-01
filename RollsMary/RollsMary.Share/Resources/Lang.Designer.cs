@@ -67606,7 +67606,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 有效期.
+        ///   Looks up a localized string similar to 到期月份.
         /// </summary>
         public static string wExpiryYearMth {
             get {

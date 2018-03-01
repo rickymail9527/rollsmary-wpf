@@ -50,7 +50,7 @@ namespace RollsMary.Accounting.ViewModel {
                 _rc = (GetAccountingConditionLstResult)ParamIn.bData;
                 __curYearMth = _rc.wEffectYearMth;
                 __curExpiryYearMth = _rc.wExpiryYearMth;
-                SetDtlTitleName(Lang.typeBONUSRATESETDTL_Core + ":" + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeBONUSRATESETDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
                 LoadCase();
                 LoadAgentShare();

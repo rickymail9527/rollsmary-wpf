@@ -26102,7 +26102,7 @@
     <value>轉碼倍數分紅記錄</value>
   </data>
   <data name="wExpiryYearMth" xml:space="preserve">
-    <value>有效期</value>
+    <value>到期月份</value>
   </data>
   <data name="txtBonusRate" xml:space="preserve">
     <value>分紅比例</value>

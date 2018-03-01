@@ -71,7 +71,7 @@ namespace RollsMary.Accounting.ViewModel {
                     LoadMiscTitle();
                 }
 
-                SetDtlTitleName(Lang.typeMISCDTL_Core + ":" + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeMISCDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
                 LoadData();
             }
