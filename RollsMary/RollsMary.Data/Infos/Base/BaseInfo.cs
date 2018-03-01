@@ -2504,6 +2504,22 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetAgentPointExp_V2Result> GetAgentPointExp_V2(GetAgentPointExp_V2Rt rt, ref int? pErrCode, ref string pMsg) {
+            List<GetAgentPointExp_V2Result> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetAgentPointExp_V2(rt.pYearMth, rt.pAgentCodeIn, rt.pLineGrp, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

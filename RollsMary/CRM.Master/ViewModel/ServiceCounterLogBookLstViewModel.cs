@@ -94,7 +94,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
-            LoadServiceCountData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadServiceCountData();
             base.Preload();
         }
         #endregion

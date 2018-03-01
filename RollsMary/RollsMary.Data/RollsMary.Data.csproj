@@ -679,6 +679,7 @@
     <Compile Include="Infos\Report\ExpenseReport\ExRptCardExpense.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptCardExpenseTranReport.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptExpenseTranReport.cs" />
+    <Compile Include="Infos\Report\ExpenseReport\ExRptPointTransferReport.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptExpTranDtl.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptRptVwExpTranByAgentCage.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptVouDtlLst.cs" />
@@ -1271,6 +1272,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl_PointSub.designer.cs">
       <DependentUpon>AtRptSalaryStatement_PointExpDtl_PointSub.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1573,6 +1580,7 @@
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentPointExp_V2Rt.cs" />
     <Compile Include="RequestModels\Base\GetAgentSummaryPhotoRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
@@ -2549,7 +2557,9 @@
     <Compile Include="RequestModels\WebApi\CRM_GetAgentBalRollingMthRt.cs" />
     <Compile Include="RequestModels\WebApi\CRM_GetExpDrinkRt.cs" />
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetMthEndCurrListRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetAgentPointExp_V2Rt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentRelationRt.cs" />
     <Compile Include="RequestModels\WebApi\GetVLineAgentSceneRt.cs" />
     <Compile Include="RequestModels\WebApi\GetVLineAgentDepositReceiptRt.cs" />
@@ -4154,6 +4164,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl_PointSub.resx">
       <DependentUpon>AtRptSalaryStatement_PointExpDtl_PointSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.resx">
+      <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.resx">
       <DependentUpon>AtRptSalaryStatement_Summary.cs</DependentUpon>

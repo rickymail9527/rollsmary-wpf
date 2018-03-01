@@ -204,8 +204,8 @@ namespace CRM.Share.ViewModel {
             LoadUnqualifiedReason();
             LoadUnqualifiedStatus();
 
-            //Load data
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
 
             base.Preload();
         }

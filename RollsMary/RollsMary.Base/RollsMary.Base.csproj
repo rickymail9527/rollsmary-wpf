@@ -274,6 +274,7 @@
     <Compile Include="Model\Messages\ProfileReturnMessage.cs" />
     <Compile Include="Model\FlowModel.cs" />
     <Compile Include="Model\Messages\BottomSearchMessage.cs" />
+    <Compile Include="Model\PointCurrencyConversionModel.cs" />
     <Compile Include="Model\PopupAddressModel.cs" />
     <Compile Include="Model\PopupDevGridModel.cs" />
     <Compile Include="Model\ScheduleActivityLst.cs" />
@@ -1696,6 +1697,45 @@
     <None Include="Service References\BaseService\BaseService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1010.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1011.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1012.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1013.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1014.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService109.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService11.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1885,6 +1925,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFollow_LeaderRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1931,6 +1974,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointAndCommByYearMthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointExp_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">

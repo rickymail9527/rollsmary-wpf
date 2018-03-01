@@ -134,11 +134,11 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}"></TextBlock>
-                                        <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
+                                        <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}" Width="210"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
-                                        <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
+                                        <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" Width="210"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal"  IsEnabled="False" Visibility="{Binding IsVisEditMode}" >
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemTotalCost}" />

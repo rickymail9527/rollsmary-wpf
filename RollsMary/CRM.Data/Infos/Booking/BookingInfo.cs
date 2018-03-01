@@ -1480,6 +1480,9 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingShowTicketResult?.wShowDateTime)) {
                         pRt.pResult.pBookingShowTicketResult.wShowDt = Convert.ToDateTime(pRt.pResult.pBookingShowTicketResult.wShowDateTime);
                     }
+                    if (!string.IsNullOrEmpty(pRt.pResult.pTicketCollectionResult?.wCollDateTime)) {
+                        pRt.pResult.pTicketCollectionResult.wCollDate = Convert.ToDateTime(pRt.pResult.pTicketCollectionResult.wCollDateTime);
+                    }
 
                     var propertyList = from ps in pRt.pResult.GetType().GetProperties()
                                        where ps.CanWrite
@@ -3551,7 +3554,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHotelByBookingRid(pRt.pBookingRid, pRt.pLangCd).ToList();
+                    list = dc.GetBookingHotelByBookingRid(pRt.pBookingRid, pRt.pBookingHotelRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -3956,7 +3959,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingHotel(pRt.pHotelRequestRid, pRt.pHotelBookingRid, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetBookingHotel(pRt.pBookingHotelRid, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -4201,6 +4204,18 @@ namespace CRM.Data.Infos.Booking {
         public List<SetHotelRequestResult> SetHotelRequest(SetHotelRequestRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             List<SetHotelRequestResult> _rtnLst = null;
             try {
+                if (pRt.pLst?.Count > 0) {
+                    foreach (var item in pRt.pLst) {
+                        if (!string.IsNullOrEmpty(item.wStartDt))
+                            item.wStartDate = Convert.ToDateTime(item.wStartDt);
+                        if (!string.IsNullOrEmpty(item.wEndDt))
+                            item.wEndDate = Convert.ToDateTime(item.wEndDt);
+                        if (!string.IsNullOrEmpty(item.wCancelDate))
+                            item.wCancelDt = Convert.ToDateTime(item.wCancelDate);
+
+                    }
+                }
+
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;

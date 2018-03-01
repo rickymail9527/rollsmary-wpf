@@ -41,6 +41,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pIsSpecialCashAcc = "";
             string pIsSpecialMAcc = "";
 
+            string pIsSpecAppMAcc = "";
+            string pIsEasyBet = "";
+
             string pIsFromAPI = "N";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -78,6 +81,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             if (__valCollect["pIsSpecialCashAcc"] is string) pIsSpecialCashAcc = __valCollect["pIsSpecialCashAcc"].ToString();
             if (__valCollect["pIsSpecialMAcc"] is string) pIsSpecialMAcc = __valCollect["pIsSpecialMAcc"].ToString();
+
+            if (__valCollect["pIsSpecAppMAcc"] is string) pIsSpecAppMAcc = __valCollect["pIsSpecAppMAcc"].ToString();
+            if (__valCollect["pIsEasyBet"] is string) pIsEasyBet = __valCollect["pIsEasyBet"].ToString();
 
             if (pLocation == null) {
                 pLocation = "";
@@ -176,7 +182,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode, pIsSpecialCashAcc, pIsSpecialMAcc).ToList();
+                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode, pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet).ToList();
                 Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Sort By Company
                 if (_allLst.Count() > 0) {

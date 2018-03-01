@@ -296,7 +296,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (SysInfo.CiscoOut.Status == "1200") {
                         _rtn = true;
                     }
-                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                } else if (SysInfo.CiscoIn != null && !String.IsNullOrEmpty(SysInfo.CiscoIn.AgentCodeIn) && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
                     if (SysInfo.CiscoIn.Status == "1200") {
                         _rtn = true;
                     }

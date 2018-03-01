@@ -5844,9 +5844,6 @@
   <data name="txtCNY" xml:space="preserve">
     <value>人民幣</value>
   </data>
-  <data name="txtCNYRolling" xml:space="preserve">
-    <value>CNY轉碼</value>
-  </data>
   <data name="txtCNYToHKD" xml:space="preserve">
     <value>人民幣兌港幣</value>
   </data>
@@ -7446,9 +7443,6 @@
   <data name="txtFReRecord" xml:space="preserve">
     <value>食津餘數記錄</value>
   </data>
-  <data name="txtFriday" xml:space="preserve">
-    <value>週五</value>
-  </data>
   <data name="txtfrmSettle" xml:space="preserve">
     <value>出</value>
   </data>
@@ -8540,9 +8534,6 @@
   </data>
   <data name="txtMinutes" xml:space="preserve">
     <value>分</value>
-  </data>
-  <data name="txtMonday" xml:space="preserve">
-    <value>週一</value>
   </data>
   <data name="txtMonetaryUnit" xml:space="preserve">
     <value>金額單位</value>
@@ -10509,9 +10500,6 @@
   <data name="txtSameOperateRefNo" xml:space="preserve">
     <value>撞貨編號</value>
   </data>
-  <data name="txtSaturday" xml:space="preserve">
-    <value>週六</value>
-  </data>
   <data name="txtSaving" xml:space="preserve">
     <value>儲蓄</value>
   </data>
@@ -11445,9 +11433,6 @@
   <data name="txtSuncityCoupons" xml:space="preserve">
     <value>太陽城兌換券</value>
   </data>
-  <data name="txtSunday" xml:space="preserve">
-    <value>週日</value>
-  </data>
   <data name="txtSundayBreakfast" xml:space="preserve">
     <value>星期日早餐</value>
   </data>
@@ -11690,9 +11675,6 @@
   </data>
   <data name="txtThreeMth" xml:space="preserve">
     <value>三個月</value>
-  </data>
-  <data name="txtThursday" xml:space="preserve">
-    <value>週四</value>
   </data>
   <data name="txtTicketFromSuncity" xml:space="preserve">
     <value>太陽城時間飛</value>
@@ -11982,9 +11964,6 @@
   <data name="txtTtlWinLoss10K" xml:space="preserve">
     <value>本場總輸贏(萬)</value>
   </data>
-  <data name="txtTuesday" xml:space="preserve">
-    <value>週二</value>
-  </data>
   <data name="txtType" xml:space="preserve">
     <value>類型</value>
   </data>
@@ -12237,9 +12216,6 @@
   <data name="txtWeChatQR" xml:space="preserve">
     <value> 微信QR Code</value>
   </data>
-  <data name="txtWednesday" xml:space="preserve">
-    <value>週三</value>
-  </data>
   <data name="txtwEname" xml:space="preserve">
     <value>英文名稱</value>
   </data>
@@ -12338,9 +12314,6 @@
   </data>
   <data name="txtW_TO_C" xml:space="preserve">
     <value>WINC轉存C</value>
-  </data>
-  <data name="txtYear" xml:space="preserve">
-    <value>年份</value>
   </data>
   <data name="txtYearMonthOption" xml:space="preserve">
     <value>年月份</value>
@@ -16939,7 +16912,7 @@
     <value>確認罰息(萬)</value>
   </data>
   <data name="wConfirmPoint" xml:space="preserve">
-    <value>確認積分HKD</value>
+    <value>確認積分</value>
   </data>
   <data name="wConfirmPreviewUpdBy" xml:space="preserve">
     <value>確認預視經手人</value>
@@ -25241,10 +25214,10 @@
     <value>凍結柴倘欠(萬)</value>
   </data>
   <data name="typeMARKERIOULOANDAYRPT_ReportGrp" xml:space="preserve">
-    <value>直接授信MARKER天期報表</value>
+    <value>實名登記客人M天期報表</value>
   </data>
   <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
-    <value>直接授信MARKER天期報表</value>
+    <value>實名登記客人M天期報表</value>
   </data>
   <data name="txtHasRealCustName" xml:space="preserve">
     <value>有實名登記客人名稱</value>
@@ -25816,22 +25789,19 @@
   <data name="txtDiningTypeOverview" xml:space="preserve">
     <value>飯局類型概況</value>
   </data>
-  <data name="txtCNYRolling" xml:space="preserve">
-    <value>人民幣轉碼</value>
-  </data>
- <data name="txtTeamStructure" xml:space="preserve">
+  <data name="txtTeamStructure" xml:space="preserve">
     <value>組別結構</value>
   </data>
-    <data name="txtAvg" xml:space="preserve">
+  <data name="txtAvg" xml:space="preserve">
     <value>平均</value>
   </data>
-    <data name="txtMemberAccountSpread" xml:space="preserve">
+  <data name="txtMemberAccountSpread" xml:space="preserve">
     <value>組員戶口分佈</value>
   </data>
-    <data name="txtMemberAccountStructureSpread" xml:space="preserve">
+  <data name="txtMemberAccountStructureSpread" xml:space="preserve">
     <value>戶口主結構分佈</value>
   </data>
-    <data name="txtMemberSpread" xml:space="preserve">
+  <data name="txtMemberSpread" xml:space="preserve">
     <value>組員分佈</value>
   </data>
   <data name="txtMsgChooseTeamOnList" xml:space="preserve">
@@ -25844,10 +25814,10 @@
     <value>MD KPI管理報表</value>
   </data>
   <data name="txtNotPlaceIn" xml:space="preserve">
-  <value>未入場</value>
+    <value>未入場</value>
   </data>
   <data name="txtYesPlaceIn" xml:space="preserve">
-  <value>已入場</value>
+    <value>已入場</value>
   </data>
   <data name="txtMDChartGroupType_CurrMthAgentMeetUp_NoPlaceIn_NoContact" xml:space="preserve">
     <value>本月戶口接觸 - 未入場, 沒接觸</value>
@@ -26055,7 +26025,7 @@
   </data>
   <data name="txtUser" xml:space="preserve">
     <value>用戶</value>
-  </data>  
+  </data>
   <data name="typeROLETARGETLST_Core" xml:space="preserve">
     <value>管理層目標設定</value>
   </data>
@@ -26139,5 +26109,74 @@
   </data>
   <data name="txtMsgPlacrContactErr" xml:space="preserve">
     <value>市場部未做接觸確認</value>
+  </data>
+  <data name="SMS_IOUWARN_ONEDAYTOOVERDUE" xml:space="preserve">
+    <value>借貸過期提示（前一天）</value>
+  </data>
+  <data name="txtAgentCagegoryTypeSpecialMCashSalary" xml:space="preserve">
+    <value>特批M戶口</value>
+  </data>
+  <data name="txtAgentCagegoryTypeSpecAppMAcc" xml:space="preserve">
+    <value>特批現金M戶口</value>
+  </data>
+  <data name="txtVoiceCall" xml:space="preserve">
+    <value>語音投注</value>
+  </data>
+  <data name="txtLeader" xml:space="preserve">
+    <value>組長</value>
+  </data>
+  <data name="txtCRMMembers" xml:space="preserve">
+    <value>人員</value>
+  </data>
+  <data name="txtChangedPromoDay" xml:space="preserve">
+    <value>已變更為優惠天期</value>
+  </data>
+  <data name="txtNonCardExpense" xml:space="preserve">
+    <value>卡外消費</value>
+  </data>
+  <data name="typePOINTTRANSFERRPT_Report" xml:space="preserve">
+    <value>月息&amp;即出積分調配報表</value>
+  </data>
+  <data name="txtInstantTransfer" xml:space="preserve">
+    <value>即出調配</value>
+  </data>
+  <data name="txtMthInterestTrasnsfer" xml:space="preserve">
+    <value>月息調配</value>
+  </data>
+  <data name="txtAmountToHKD" xml:space="preserve">
+    <value>折算HKD</value>
+  </data>
+  <data name="wSumAmountHKD" xml:space="preserve">
+    <value>折算HKD總額</value>
+  </data>
+  <data name="global_txtIsIncludeRewards" xml:space="preserve">
+    <value>禮遇金</value>
+  </data>
+  <data name="txtRewardsAgent01" xml:space="preserve">
+    <value>禮遇戶口</value>
+  </data>
+  <data name="txtHotelCheckInNotMatchDayOfStay" xml:space="preserve">
+    <value>保存失敗，入住記錄與入住天數不匹配。</value>
+  </data>
+  <data name="wHadStockGoods" xml:space="preserve">
+    <value>有庫存貨品</value>
+  </data>
+  <data name="typeBOOKINGPOPUPUPLOADFILE_Core" xml:space="preserve">
+    <value>上傳文件</value>
+  </data>
+  <data name="typeCONTACTPOPUPUPLOADFILE_Core" xml:space="preserve">
+    <value>上傳文件</value>
+  </data>
+  <data name="typeCRM_CONTACTTRANPARTICIPANTDTL_Core" xml:space="preserve">
+    <value>參與者</value>
+  </data>
+  <data name="wHandleRemark" xml:space="preserve">
+    <value>處理備註</value>
+  </data>
+  <data name="wHandleStatus" xml:space="preserve">
+    <value>處理狀況</value>
+  </data>
+  <data name="wRewardsCutOff10K" xml:space="preserve">
+    <value>禮遇金(萬)</value>
   </data>
 </root>

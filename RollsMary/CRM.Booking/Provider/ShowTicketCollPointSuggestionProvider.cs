@@ -9,7 +9,7 @@ using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class ShowTicketCollPointSuggestionProvider : ISuggestionProvider {
+    public class ShowTicketCollPointSuggestionProvider : ISuggestionProvider {
         private IEnumerable<Option> __ticketCollectionPointLst;
 
         public ShowTicketCollPointSuggestionProvider() {

@@ -98,8 +98,8 @@ namespace CRM.Inventory.ViewModel {
             __departmentKey = LoginInfo.wDept;
 
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

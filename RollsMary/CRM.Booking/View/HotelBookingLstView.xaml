@@ -8,105 +8,91 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+    </local:BaseCore.Resources>
 
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.txtHotelBookingLst}" />
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.txtHotelBookingLst}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
             <uc:UcPagerView
-                x:Name="pvHotelBooking"
+                DockPanel.Dock="Bottom"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <AdornerDecorator>
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Top" />
-                <b:ListViewEx
-                    x:Name="lvHotelBookingRequestInfo"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvHotelBookingRequestInfo}"
-                    ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    ItemsSource="{Binding HotelBookingDetailsResult}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="HotelBookingDetailsResult">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="{x:Static lang:Lang.wAction}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.EditHotelBookingRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  預訂編號  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryBookingNo}" />
-                            <!--  查詢編號  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRequestNo}" Header="{x:Static lang:Lang.txtQueryRequestNo}" />
-                            <!--  地區  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRegion, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='REGION'}" Header="{x:Static lang:Lang.txtQueryRegion}" />
-                            <!--  扣數服務櫃台  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
-                            <!--  扣數戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
-                            <!--  扣數戶口名稱  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
-                            <!--  使用戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
-                            <!--  使用戶口名稱  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
-                            <!--  入住日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryStartDate}" />
-                            <!--  退房日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryEndDate}" />
-                            <!--  日數  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.txtQueryDayOfStay}" />
-                            <!--  處理中  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRoomInProgress}" Header="{x:Static lang:Lang.txtQueryRoomInProgress}" />
-                            <!--  完成  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRoomCompleted}" Header="{x:Static lang:Lang.txtQueryRoomCompleted}" />
-                            <!--  未安排  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRoomNotArrange}" Header="{x:Static lang:Lang.txtQueryRoomNotArranged}" />
-                            <!--  取消  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRoomCancelled}" Header="{x:Static lang:Lang.txtQueryRoomCancelled}" />
-                            <!--  狀態  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
-                            <!--  建立日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
-                            <!--  經手人  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdByCName"
-                                DisplayMemberBinding="{Binding wUpdByCName}"
-                                Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
-                            <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+            <b:ListViewEx
+                x:Name="lvHotelBookingRequestInfo"
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvHotelBookingRequestInfo}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                ItemsSource="{Binding HotelBookingDetailsResult}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single"
+                Tag="HotelBookingDetailsResult">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAction}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Command="{Binding Path=DataContext.EditHotelBookingRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  預訂編號  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryBookingNo}" />
+                        <!--  查詢編號  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRequestNo}" Header="{x:Static lang:Lang.txtQueryRequestNo}" />
+                        <!--  地區  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRegion, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='REGION'}" Header="{x:Static lang:Lang.txtQueryRegion}" />
+                        <!--  扣數服務櫃台  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
+                        <!--  扣數戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                        <!--  扣數戶口名稱  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
+                        <!--  使用戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
+                        <!--  使用戶口名稱  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
+                        <!--  入住日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryStartDate}" />
+                        <!--  退房日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryEndDate}" />
+                        <!--  日數  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.txtQueryDayOfStay}" />
+                        <!--  處理中  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRoomInProgress}" Header="{x:Static lang:Lang.txtQueryRoomInProgress}" />
+                        <!--  完成  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRoomCompleted}" Header="{x:Static lang:Lang.txtQueryRoomCompleted}" />
+                        <!--  未安排  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRoomNotArrange}" Header="{x:Static lang:Lang.txtQueryRoomNotArranged}" />
+                        <!--  取消  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRoomCancelled}" Header="{x:Static lang:Lang.txtQueryRoomCancelled}" />
+                        <!--  狀態  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <!--  建立日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                        <!--  經手人  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <!--  經手日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

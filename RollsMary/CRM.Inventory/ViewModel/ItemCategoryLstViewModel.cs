@@ -83,8 +83,8 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             __spvm.UcList1VM.SelectedValue = "";
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -107,7 +107,7 @@ namespace CRM.Inventory.ViewModel {
             SearchStr = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key;
             __UcPagerVM.PageNum = 1;
-            LoadData();
+            //LoadData();This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

@@ -90,9 +90,10 @@ namespace CRM.Master.ViewModel {
         #endregion
         public override void Preload() {
             __spvm.UcList1VM.SelectedValue = LoginInfo.wDept;
-            LoadData();
+            //LoadData();
             //RaisePropertyChanged("IsEnable");
             //RaisePropertyChanged("IsAddNew");
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         public override void Set_ViewModel() {

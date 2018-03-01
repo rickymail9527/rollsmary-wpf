@@ -20,5 +20,8 @@ namespace CRM.Data.RequestModels.Inventory {
         public int? pPageNum { get; set; }
         [DataMember]
         public int? pPageSize { get; set; }
+
+        [DataMember]
+        public string pHadStockGoods { get; set; }
     }
 }

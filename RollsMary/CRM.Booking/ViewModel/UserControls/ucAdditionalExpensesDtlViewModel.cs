@@ -1269,7 +1269,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? DateTime.Now.Date : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
-                UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? RollsMary.Share.Utils.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
+                UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
 
                 UcDebitDateVM.wCancelDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDt;
                 UcDebitDateVM.wCancelReason = additionalExpensesModel.pAdditionalExpensesDetails.wCancelReason;

@@ -11,13 +11,13 @@ using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class ShowSuggestionProvider : ISuggestionProvider {
+    public class ShowSuggestionProvider : ISuggestionProvider {
 
         public ShowSuggestionProvider() {
             var repository = new BookingRepository();
             var _rt = new GetShowRt() {
                 pwName = "",
-                pwStatus = "A",
+                pwStatus = "",
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 pLangcd = LoginInfo.wUsrSysLang,

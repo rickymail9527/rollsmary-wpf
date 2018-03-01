@@ -65,14 +65,17 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["C" + _rowId].Value = item.wCustName;
                         _ws.Cells["D" + _rowId].Value = item.wShopName;
                         _ws.Cells["E" + _rowId].Value = item.wAmount;
-                        _ws.Cells["F" + _rowId].Value = item.wRemark;
-                        _ws.Cells["G" + _rowId].Value = item.wExpType;
+                        _ws.Cells["F" + _rowId].Value = item.wAmountHKD; //2018 - 02 - 24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
+                        _ws.Cells["G" + _rowId].Value = item.wRemark;
+                        _ws.Cells["H" + _rowId].Value = item.wExpType;
                         startRow++;
                     }
                     var Total = _lst.Sum(p => p.wAmount);
+                    var TotalHKD = _lst.Sum(p => p.wAmountHKD);
                     _ws.Cells["D" + startRow.ToString()].Value = Lang.txtTotal;
                     _ws.Cells["E" + startRow.ToString()].Value = Total;
-                    for (int i = 0; i < 7; i++) {
+                    _ws.Cells["F" + startRow.ToString()].Value = TotalHKD;//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
+                    for (int i = 0; i < 8; i++) {
                         _ws.Cells[startRow - 1, i].Style.FillPattern.SetSolid(Color.LightGray);
                     }
                 }

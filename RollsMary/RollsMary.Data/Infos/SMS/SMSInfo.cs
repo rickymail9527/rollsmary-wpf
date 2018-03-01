@@ -1805,7 +1805,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
                                 _dataHeader.wSMSAgentFollowList = _agentFollowLst;
-                                _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
+                                _agentAuthLst = _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
                                 _dataHeader.wSMSAgentAuthLst = _agentAuthLst;
 
                                 _smsDataObj = _dataHeader;

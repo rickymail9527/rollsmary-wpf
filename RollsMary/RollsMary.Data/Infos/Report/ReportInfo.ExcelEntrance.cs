@@ -312,6 +312,10 @@ namespace RollsMary.Data.Infos {
                 case "REXPTRANDTLRPT":
                     _rpt = new ExRptExpTranDtl(__valCollect);
                     break;
+                //月息&即出積分調配報表
+                case "POINTTRANSFERRPT":
+                    _rpt = new ExRptPointTransferReport(__valCollect);
+                    break;
                 #endregion
 
                 #region 貴賓房使用率報表(RVIPUSAGERPT)

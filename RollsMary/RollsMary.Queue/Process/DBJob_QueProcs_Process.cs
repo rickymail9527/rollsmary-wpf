@@ -878,5 +878,21 @@ namespace RollsMary.Queue {
                 WriteEventLog(_ex.Message);
             }
         }
+
+        public void ProcessIOUWarnOneDayToOverdueSMS(string pRefNo) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pExtNo = pRefNo;
+            pRt.pSMSType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
     }
 }

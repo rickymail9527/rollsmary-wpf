@@ -488,6 +488,7 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentPointExp_V2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
@@ -748,6 +749,7 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentExpensesRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentFavoriteVIPHotelRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentFollowRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentFollow_LeaderRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentGamingProductsRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentLastActivityRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentMeetUpDtlRp.cs" />

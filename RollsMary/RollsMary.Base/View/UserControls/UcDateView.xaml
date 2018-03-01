@@ -1,32 +1,66 @@
-﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcDateView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:local="clr-namespace:RollsMary.Base.View"
-             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-             xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
-             mc:Ignorable="d"
-             d:DesignHeight="30" d:DesignWidth="800">
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcDateView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    d:DesignHeight="30"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
     <Grid>
         <StackPanel Orientation="Horizontal">
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisYear}">
-                <TextBlock Text="{Binding wYearText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisYearText}"/>
-                <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{x:Static opt:YearLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key"
-                          IsEnabled="{Binding wIsEnabled}"/>
+                <TextBlock
+                    Style="{StaticResource LabelStyle}"
+                    Text="{Binding wYearText}"
+                    Visibility="{Binding VisYearText}" />
+                <ComboBox
+                    MinWidth="80"
+                    DisplayMemberPath="Title"
+                    IsEnabled="{Binding wIsEnabled}"
+                    ItemsSource="{x:Static opt:YearLst.Options}"
+                    SelectedValue="{Binding wYear}"
+                    SelectedValuePath="Key" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisYearMth}">
-                <TextBlock Text="{Binding wYearMthText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisYearMthText}"/>
-                <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{Binding YearLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key"
-                          IsEnabled="{Binding wIsEnabled}" />
-                <ComboBox MinWidth="40" SelectedValue="{Binding wMonth}" ItemsSource="{Binding MonthLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key" 
-                          IsEnabled="{Binding wIsEnabled}" Margin="10,0,0,0" />
+                <TextBlock
+                    Style="{StaticResource LabelStyle}"
+                    Text="{Binding wYearMthText}"
+                    Visibility="{Binding VisYearMthText}" />
+                <ComboBox
+                    MinWidth="80"
+                    DisplayMemberPath="Title"
+                    IsEnabled="{Binding wIsEnabled}"
+                    ItemsSource="{Binding YearLstResult}"
+                    SelectedValue="{Binding wYear}"
+                    SelectedValuePath="Key" />
+                <ComboBox
+                    MinWidth="40"
+                    Margin="10,0,0,0"
+                    DisplayMemberPath="Title"
+                    IsEnabled="{Binding wIsEnabled}"
+                    ItemsSource="{Binding MonthLstResult}"
+                    SelectedValue="{Binding wMonth}"
+                    SelectedValuePath="Key" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisDate}">
-                <TextBlock Text="{Binding wDateText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisDateText}"/>
-                <DatePicker SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding wIsEnabled}"/>
-                <inputTookkit:TimePicker Width="100" Value="{Binding wTime}" Visibility="{Binding VisShowTime}" IsEnabled="{Binding wIsEnabled}"/>
+                <TextBlock
+                    Style="{StaticResource LabelStyle}"
+                    Text="{Binding wDateText}"
+                    Visibility="{Binding VisDateText}" />
+                <DatePicker
+                    IsEnabled="{Binding wIsEnabled}"
+                    SelectedDate="{Binding wDate}"
+                    Style="{StaticResource DatePickerStyle}" />
+                <inputTookkit:TimePicker
+                    Width="100"
+                    IsEnabled="{Binding wIsEnabled}"
+                    Visibility="{Binding VisShowTime}"
+                    Value="{Binding wTime}" />
             </StackPanel>
         </StackPanel>
     </Grid>

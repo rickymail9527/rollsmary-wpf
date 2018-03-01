@@ -24,18 +24,22 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             DateTime? pDate = null;
             string pAgentID = null;
+            string _pDirectCreditAcc = String.Empty;
+            string _pChangedPromoDay = String.Empty;
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentID = __valCollect["pAgentID"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
-            if (__valCollect["pDate"] is string) pDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
-
+            if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
+            if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
+            if (__valCollect["pDirectCreditAcc"] is string) _pDirectCreditAcc = __valCollect["pDirectCreditAcc"].ToString();
+            if (__valCollect["pChangedPromoDay"] is string) _pChangedPromoDay = __valCollect["pChangedPromoDay"].ToString();
 
             try {
 
                 ReportInfo _info = new ReportInfo();
 
-                List<GetIOUNewCreditDayUpdateHistoryResult> _allLst = _info.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pDate);
+                List<GetIOUNewCreditDayUpdateHistoryResult> _allLst = _info.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pFDate, pTDate, _pDirectCreditAcc, _pChangedPromoDay);
 
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptDirectCreditMarkerMaxIOULoanDay.xlsx";
@@ -44,7 +48,8 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 _ws.Cells["B2"].Value = pAgentID;
-                _ws.Cells["D2"].Value = pDate.Value.ToString(ConstantString.STR_DATEMINUTE);
+                //_ws.Cells["D2"].Value = pDate.Value.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["D2"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATE));
                 _ws.Cells["M2"].Value = DateTime.Now.ToString(ConstantString.STR_DATEMINUTE);
 
                 int _startRow = 4;

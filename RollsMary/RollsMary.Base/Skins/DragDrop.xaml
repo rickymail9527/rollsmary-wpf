@@ -1,8 +1,8 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
-                    >
-    <!-- DragThumb Default Template -->
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass">
+    <!--  DragThumb Default Template  -->
     <Style TargetType="{x:Type sc:DragThumb}">
         <Setter Property="Template">
             <Setter.Value>

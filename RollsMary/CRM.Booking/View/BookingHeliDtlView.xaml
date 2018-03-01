@@ -23,8 +23,6 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <providers:HeliLocationSuggestionProvider x:Key="SupplierSuggestionProvider" />
-                <providers:HeliRouteSuggestionProvider x:Key="RouteSuggestionProvider" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
@@ -101,8 +99,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <StackPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -205,7 +202,7 @@
                                         IsEnabled="{Binding IsRouteAndDateEnabled}"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=RouteSuggestionProvider}"
+                                        Provider="{Binding RouteSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                         Text="{Binding RouteName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -266,7 +263,7 @@
                                         IsEnabled="{Binding IsNotCancelled}"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
+                                        Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                         Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
