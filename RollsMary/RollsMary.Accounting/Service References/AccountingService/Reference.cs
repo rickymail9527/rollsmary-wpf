@@ -2755,7 +2755,16 @@ namespace RollsMary.Accounting.AccountingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountingMiscItemCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountingMiscItemCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wAccountingMiscItemRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountingMiscItemTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmtField;
@@ -2830,6 +2839,32 @@ namespace RollsMary.Accounting.AccountingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountingMiscItemCName {
+            get {
+                return this.wAccountingMiscItemCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountingMiscItemCNameField, value) != true)) {
+                    this.wAccountingMiscItemCNameField = value;
+                    this.RaisePropertyChanged("wAccountingMiscItemCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountingMiscItemCd {
+            get {
+                return this.wAccountingMiscItemCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountingMiscItemCdField, value) != true)) {
+                    this.wAccountingMiscItemCdField = value;
+                    this.RaisePropertyChanged("wAccountingMiscItemCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wAccountingMiscItemRid {
             get {
                 return this.wAccountingMiscItemRidField;
@@ -2838,6 +2873,19 @@ namespace RollsMary.Accounting.AccountingService {
                 if ((this.wAccountingMiscItemRidField.Equals(value) != true)) {
                     this.wAccountingMiscItemRidField = value;
                     this.RaisePropertyChanged("wAccountingMiscItemRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountingMiscItemType {
+            get {
+                return this.wAccountingMiscItemTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountingMiscItemTypeField, value) != true)) {
+                    this.wAccountingMiscItemTypeField = value;
+                    this.RaisePropertyChanged("wAccountingMiscItemType");
                 }
             }
         }
@@ -4241,6 +4289,9 @@ namespace RollsMary.Accounting.AccountingService {
         private string pGroupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsReportField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4256,6 +4307,16 @@ namespace RollsMary.Accounting.AccountingService {
             }
             set {
                 this.pGroupField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsReport {
+            get {
+                return this.pIsReportField;
+            }
+            set {
+                this.pIsReportField = value;
             }
         }
         

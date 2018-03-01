@@ -706,6 +706,10 @@
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";
         public const string TARGETROLLINGDTL = "TARGETROLLINGDTL";
 
+        //各項費用管理
+        public const string EXPLST = "EXPLST";
+        public const string EXPDTL = "EXPDTL";
+
         //CRM DASHBOARD
         public const string CRMDASH_AGENTACHIEVE = "CRMDASH_AGENTACHIEVE";
         public const string CRMDASH_AGENTCHECKIN = "CRMDASH_AGENTCHECKIN";

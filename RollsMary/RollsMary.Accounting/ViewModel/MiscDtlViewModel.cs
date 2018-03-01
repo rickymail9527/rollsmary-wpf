@@ -353,7 +353,7 @@ namespace RollsMary.Accounting.ViewModel {
         private void LoadSearchPanelData() {
             SearchCompanyLst = new List<Option>();
             SearchMiscItemLst = new List<Option>();
-            GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pGroup = "MISC", pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+            GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pGroup = "MISC", pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A', pIsReport = 'N' });
             if (_u.wRecordCount > 0 && _u.msg == "OK") {
                 List<GetAccountingMiscResult> _miscLst = _u.wLst.ToList();
                 var _grpLst = _miscLst.Where(q => q.wLocationGrp != "").GroupBy(x => new { x.wCompNo, x.wCompName, x.wSortSeq })
@@ -379,7 +379,7 @@ namespace RollsMary.Accounting.ViewModel {
             IsBusy = true;
             try {
 
-                GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pGroup = "MISC", pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
+                GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pGroup = "MISC", pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A', pIsReport = 'N' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
 
                     AccountingMiscList = new ObservableCollection<MiscRowItemModel>();

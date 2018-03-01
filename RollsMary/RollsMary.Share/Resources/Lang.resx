@@ -26158,4 +26158,10 @@
   <data name="typeRSALARYREPORT_Report" xml:space="preserve">
     <value>會計各館薪金表</value>
   </data>
+  <data name="typeEXPDTL_Core" xml:space="preserve">
+    <value>各項費用記錄</value>
+  </data>
+  <data name="typeEXPLST_Core" xml:space="preserve">
+    <value>各項費用管理</value>
+  </data>
 </root>

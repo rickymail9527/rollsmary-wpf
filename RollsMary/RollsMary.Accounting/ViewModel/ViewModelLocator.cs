@@ -58,6 +58,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<SupportCompDtlViewModel>();
                 SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
                 SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
+                SimpleIoc.Default.Register<ExpLstViewModel>();
+                SimpleIoc.Default.Register<ExpDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -89,6 +91,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<SupportCompDtlViewModel>();
                 SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
                 SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
+                SimpleIoc.Default.Register<ExpLstViewModel>();
+                SimpleIoc.Default.Register<ExpDtlViewModel>();
             }
         }
 
@@ -285,7 +289,19 @@ namespace RollsMary.Accounting.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static ExpLstViewModel ExpLst(string pKey) {
+            string _key = Func.Get_RealKey<ExpLstViewModel>(pKey);
+            ExpLstViewModel _vm = ServiceLocator.Current.GetInstance<ExpLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
+        public static ExpDtlViewModel ExpDtl(string pKey) {
+            string _key = Func.Get_RealKey<ExpDtlViewModel>(pKey);
+            ExpDtlViewModel _vm = ServiceLocator.Current.GetInstance<ExpDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -320,6 +336,8 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<SupportCompDtlViewModel>();
             SimpleIoc.Default.Unregister<BonusRateSetLstViewModel>();
             SimpleIoc.Default.Unregister<BonusRateSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<ExpLstViewModel>();
+            SimpleIoc.Default.Unregister<ExpDtlViewModel>();
         }
     }
 }

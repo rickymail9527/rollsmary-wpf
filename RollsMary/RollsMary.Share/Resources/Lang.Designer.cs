@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -54923,6 +54923,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 各項費用記錄.
+        /// </summary>
+        public static string typeEXPDTL_Core {
+            get {
+                return ResourceManager.GetString("typeEXPDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 詳情.
         /// </summary>
         public static string typeEXPENDCARDINOROUTSIDE_Core {
@@ -55045,6 +55054,15 @@ namespace RollsMary.Share.Resources {
         public static string typeEXPENSETYPELST_Core1 {
             get {
                 return ResourceManager.GetString("typeEXPENSETYPELST_Core1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 各項費用管理.
+        /// </summary>
+        public static string typeEXPLST_Core {
+            get {
+                return ResourceManager.GetString("typeEXPLST_Core", resourceCulture);
             }
         }
         

@@ -619,7 +619,7 @@ namespace RollsMary.Data.Infos.Accounting {
             try {
                 using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountingMisc(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetAccountingMisc(pRt.pLocationGrp, pRt.pGroup, pRt.pYearMth, pRt.pStatus, pRt.pIsReport).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {

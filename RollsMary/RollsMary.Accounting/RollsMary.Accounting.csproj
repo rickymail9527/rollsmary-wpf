@@ -84,6 +84,8 @@
     <Compile Include="Model\CheckDebitCreditSumResultType.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\ExpColumnItemModel.cs" />
+    <Compile Include="Model\ExpRowItemModel.cs" />
     <Compile Include="Model\Extend\GetGlCoaLstResult.cs" />
     <Compile Include="Model\Extend\GetGlVouImageListResult.cs" />
     <Compile Include="Model\Extend\GetSysPeriodListResult.cs" />
@@ -110,6 +112,8 @@
     <Compile Include="ViewModel\BalanceSheetViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccDtlViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccViewModel.cs" />
+    <Compile Include="ViewModel\ExpDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpLstViewModel.cs" />
     <Compile Include="ViewModel\IncomeDividendDtlViewModel.cs" />
     <Compile Include="ViewModel\IncomeDtlViewModel.cs" />
     <Compile Include="ViewModel\IncomeDividendLstViewModel.cs" />
@@ -142,6 +146,12 @@
     </Compile>
     <Compile Include="View\BonusRateSetDtlView.xaml.cs">
       <DependentUpon>BonusRateSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpDtlView.xaml.cs">
+      <DependentUpon>ExpDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpLstView.xaml.cs">
+      <DependentUpon>ExpLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\IncomeDividendDtlView.xaml.cs">
       <DependentUpon>IncomeDividendDtlView.xaml</DependentUpon>
@@ -241,6 +251,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\BonusRateSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -153,9 +153,9 @@ namespace RollsMary.Data.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAccountingMisc")]
-		public ISingleResult<GetAccountingMiscResult> GetAccountingMisc([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGroup, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
+		public ISingleResult<GetAccountingMiscResult> GetAccountingMisc([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGroup, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReport)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pGroup, pYearMth, pStatus);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pGroup, pYearMth, pStatus, pIsReport);
 			return ((ISingleResult<GetAccountingMiscResult>)(result.ReturnValue));
 		}
 	}
@@ -2163,6 +2163,12 @@ namespace RollsMary.Data.DataContext
 		
 		private long _wAccountingMiscItemRid;
 		
+		private string _wAccountingMiscItemCd;
+		
+		private string _wAccountingMiscItemCName;
+		
+		private string _wAccountingMiscItemType;
+		
 		private string _wCurrCode;
 		
 		private decimal _wAmt;
@@ -2291,6 +2297,54 @@ namespace RollsMary.Data.DataContext
 				if ((this._wAccountingMiscItemRid != value))
 				{
 					this._wAccountingMiscItemRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountingMiscItemCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wAccountingMiscItemCd
+		{
+			get
+			{
+				return this._wAccountingMiscItemCd;
+			}
+			set
+			{
+				if ((this._wAccountingMiscItemCd != value))
+				{
+					this._wAccountingMiscItemCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountingMiscItemCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wAccountingMiscItemCName
+		{
+			get
+			{
+				return this._wAccountingMiscItemCName;
+			}
+			set
+			{
+				if ((this._wAccountingMiscItemCName != value))
+				{
+					this._wAccountingMiscItemCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountingMiscItemType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wAccountingMiscItemType
+		{
+			get
+			{
+				return this._wAccountingMiscItemType;
+			}
+			set
+			{
+				if ((this._wAccountingMiscItemType != value))
+				{
+					this._wAccountingMiscItemType = value;
 				}
 			}
 		}
