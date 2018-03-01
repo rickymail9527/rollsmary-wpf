@@ -201,7 +201,7 @@
                                             <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                                 <!--title Name-->
                                                 <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtExpenseByComm}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                                    <TextBlock Width="200" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtExpenseByComm}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                                 </Border>
 
                                                 <!--固定Actions(Auto Create) titles-->
@@ -236,7 +236,7 @@
                                                 <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                                     <!-- Item Name-->
                                                     <Border  BorderThickness="1">
-                                                        <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                                        <TextBlock Padding="0,0,0,0" Width="200" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                                     </Border>
                                                     <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
 

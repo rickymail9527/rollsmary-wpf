@@ -40,7 +40,7 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
-            Set_CommandEnable(CommandLst.SearchCommand, false);
+            //Set_CommandEnable(CommandLst.SearchCommand, false);
 
 
             if (ParamIn != null && ParamIn.bData != null) {
