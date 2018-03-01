@@ -678,8 +678,13 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        //會計什項
         public const string MISCLST = "MISCLST";
         public const string MISCDTL = "MISCDTL";
+
+        //會計各館薪金
+        public const string COMPSALARYLST = "COMPSALARYLST";
+        public const string COMPSALARYDTL = "COMPSALARYDTL";
 
         //薪金調整表
         public const string INCOMELST = "INCOMELST";

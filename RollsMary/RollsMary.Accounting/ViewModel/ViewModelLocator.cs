@@ -48,6 +48,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ActionVouDtlViewModel>();
                 SimpleIoc.Default.Register<MiscLstViewModel>();
                 SimpleIoc.Default.Register<MiscDtlViewModel>();
+                SimpleIoc.Default.Register<CompSalaryLstViewModel>();
+                SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeLstViewModel>();
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
@@ -77,6 +79,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ActionVouDtlViewModel>();
                 SimpleIoc.Default.Register<MiscLstViewModel>();
                 SimpleIoc.Default.Register<MiscDtlViewModel>();
+                SimpleIoc.Default.Register<CompSalaryLstViewModel>();
+                SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeLstViewModel>();
                 SimpleIoc.Default.Register<IncomeDtlViewModel>();
                 SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
@@ -214,6 +218,20 @@ namespace RollsMary.Accounting.ViewModel {
             return _vm;
         }
 
+        public static CompSalaryLstViewModel CompSalaryLst(string pKey) {
+            string _key = Func.Get_RealKey<CompSalaryLstViewModel>(pKey);
+            CompSalaryLstViewModel _vm = ServiceLocator.Current.GetInstance<CompSalaryLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CompSalaryDtlViewModel CompSalaryDtl(string pKey) {
+            string _key = Func.Get_RealKey<CompSalaryDtlViewModel>(pKey);
+            CompSalaryDtlViewModel _vm = ServiceLocator.Current.GetInstance<CompSalaryDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static IncomeLstViewModel IncomeLst(string pKey) {
             string _key = Func.Get_RealKey<IncomeLstViewModel>(pKey);
             IncomeLstViewModel _vm = ServiceLocator.Current.GetInstance<IncomeLstViewModel>(_key);
@@ -292,6 +310,8 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<ActionVouDtlViewModel>();
             SimpleIoc.Default.Unregister<MiscLstViewModel>();
             SimpleIoc.Default.Unregister<MiscDtlViewModel>();
+            SimpleIoc.Default.Unregister<CompSalaryLstViewModel>();
+            SimpleIoc.Default.Unregister<CompSalaryDtlViewModel>();
             SimpleIoc.Default.Unregister<IncomeLstViewModel>();
             SimpleIoc.Default.Unregister<IncomeDtlViewModel>();
             SimpleIoc.Default.Unregister<IncomeDividendLstViewModel>();

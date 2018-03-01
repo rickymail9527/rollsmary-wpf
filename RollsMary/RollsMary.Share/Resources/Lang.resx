@@ -26146,16 +26146,16 @@
   <data name="typeRINCOMEDIVIDENDREPORT_Report" xml:space="preserve">
     <value>業績分紅表</value>
   </data>
-  <data name="typeACCOUNTINGCOMPSALARYDTL_Core" xml:space="preserve">
+  <data name="typeCOMPSALARYDTL_Core" xml:space="preserve">
     <value>會計各館薪金記錄</value>
   </data>
-  <data name="typeACCOUNTINGCOMPSALARYLST_Core" xml:space="preserve">
+  <data name="typeCOMPSALARYLST_Core" xml:space="preserve">
     <value>會計各館薪金管理</value>
   </data>
-  <data name="typeACCOUNTINGCOMPSALARYLST_Report" xml:space="preserve">
+  <data name="typeCOMPSALARYLST_Report" xml:space="preserve">
     <value>會計各館薪金表</value>
   </data>
-  <data name="typeRACCOUNTINGCOMPSALARYREPORT_Report" xml:space="preserve">
+  <data name="typeRSALARYREPORT_Report" xml:space="preserve">
     <value>會計各館薪金表</value>
   </data>
 </root>

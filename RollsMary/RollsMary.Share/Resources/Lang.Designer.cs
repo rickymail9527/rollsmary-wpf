@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -50693,33 +50693,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 會計各館薪金記錄.
-        /// </summary>
-        public static string typeACCOUNTINGCOMPSALARYDTL_Core {
-            get {
-                return ResourceManager.GetString("typeACCOUNTINGCOMPSALARYDTL_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 會計各館薪金管理.
-        /// </summary>
-        public static string typeACCOUNTINGCOMPSALARYLST_Core {
-            get {
-                return ResourceManager.GetString("typeACCOUNTINGCOMPSALARYLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 會計各館薪金表.
-        /// </summary>
-        public static string typeACCOUNTINGCOMPSALARYLST_Report {
-            get {
-                return ResourceManager.GetString("typeACCOUNTINGCOMPSALARYLST_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 會計報表.
         /// </summary>
         public static string typeACCOUNTINGRPT_ReportGrp {
@@ -53173,6 +53146,33 @@ namespace RollsMary.Share.Resources {
         public static string typeCOMPLAINTLST_Core {
             get {
                 return ResourceManager.GetString("typeCOMPLAINTLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會計各館薪金記錄.
+        /// </summary>
+        public static string typeCOMPSALARYDTL_Core {
+            get {
+                return ResourceManager.GetString("typeCOMPSALARYDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會計各館薪金管理.
+        /// </summary>
+        public static string typeCOMPSALARYLST_Core {
+            get {
+                return ResourceManager.GetString("typeCOMPSALARYLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會計各館薪金表.
+        /// </summary>
+        public static string typeCOMPSALARYLST_Report {
+            get {
+                return ResourceManager.GetString("typeCOMPSALARYLST_Report", resourceCulture);
             }
         }
         
@@ -58208,15 +58208,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 會計各館薪金表.
-        /// </summary>
-        public static string typeRACCOUNTINGCOMPSALARYREPORT_Report {
-            get {
-                return ResourceManager.GetString("typeRACCOUNTINGCOMPSALARYREPORT_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 澳門區各項攤分.
         /// </summary>
         public static string typeRACCOUNTINGSHAREDITEM_Report {
@@ -59950,6 +59941,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRRPTMTHINTERESTRPT_Report {
             get {
                 return ResourceManager.GetString("typeRRPTMTHINTERESTRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會計各館薪金表.
+        /// </summary>
+        public static string typeRSALARYREPORT_Report {
+            get {
+                return ResourceManager.GetString("typeRSALARYREPORT_Report", resourceCulture);
             }
         }
         

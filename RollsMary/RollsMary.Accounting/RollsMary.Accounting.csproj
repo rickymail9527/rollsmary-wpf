@@ -114,9 +114,11 @@
     <Compile Include="ViewModel\IncomeDtlViewModel.cs" />
     <Compile Include="ViewModel\IncomeDividendLstViewModel.cs" />
     <Compile Include="ViewModel\IncomeLstViewModel.cs" />
+    <Compile Include="ViewModel\CompSalaryDtlViewModel.cs" />
     <Compile Include="ViewModel\MiscDtlViewModel.cs" />
     <Compile Include="ViewModel\BonusRateSetLstViewModel.cs" />
     <Compile Include="ViewModel\BonusRateSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\CompSalaryLstViewModel.cs" />
     <Compile Include="ViewModel\MiscLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\ActionVouDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareDtlViewModel.cs" />
@@ -146,6 +148,12 @@
     </Compile>
     <Compile Include="View\IncomeDividendLstView.xaml.cs">
       <DependentUpon>IncomeDividendLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompSalaryLstView.xaml.cs">
+      <DependentUpon>CompSalaryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompSalaryDtlView.xaml.cs">
+      <DependentUpon>CompSalaryDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SupportCompDtlView.xaml.cs">
       <DependentUpon>SupportCompDtlView.xaml</DependentUpon>
@@ -241,6 +249,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\IncomeDividendLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompSalaryLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompSalaryDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
