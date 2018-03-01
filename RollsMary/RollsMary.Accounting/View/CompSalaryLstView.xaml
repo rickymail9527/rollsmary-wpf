@@ -1,5 +1,4 @@
-﻿
-         <local:BaseCore x:Class="RollsMary.Accounting.View.CompSalaryLstView"
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.CompSalaryLstView"
                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -23,7 +22,7 @@
             <AdornerDecorator>
                 <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                           b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"                          
-                          SelectionMode="Single" ItemsSource="{Binding IncomeLst,Mode=TwoWay}"
+                          SelectionMode="Single" ItemsSource="{Binding MiscLst,Mode=TwoWay}"
                           VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
                     <b:ListViewEx.View>
                         <GridView>

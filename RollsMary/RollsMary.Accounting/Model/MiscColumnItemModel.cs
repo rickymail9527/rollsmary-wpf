@@ -1,6 +1,4 @@
 ﻿using GalaSoft.MvvmLight;
-using RollsMary.Share;
-using RollsMary.Share.Global;
 
 namespace RollsMary.Accounting.Model {
     public class MiscColumnItemModel : ObservableObject {
@@ -14,6 +12,18 @@ namespace RollsMary.Accounting.Model {
         public int wCompNo {
             get { return _wCompNo; }
             set { Set(() => wCompNo, ref _wCompNo, value); }
+        }
+
+        private string _wCompName;
+        public string wCompName {
+            get { return _wCompName; }
+            set { Set(() => wCompName, ref _wCompName, value); }
+        }
+
+        private int _wSortSeq;
+        public int wSortSeq {
+            get { return _wSortSeq; }
+            set { Set(() => wSortSeq, ref _wSortSeq, value); }
         }
 
         private long _wAccountingMiscItemRid;
