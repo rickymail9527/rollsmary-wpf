@@ -484,10 +484,12 @@
     <Compile Include="Extend\Report\GetRptMthEndExpense2Result.cs" />
     <Compile Include="Extend\Report\GetRptMthEndResult.cs" />
     <Compile Include="Extend\Report\GetRptOperateWinLossCustResult.cs" />
+    <Compile Include="Extend\Report\GetSettleInstantPrintOutV3Result.cs" />
     <Compile Include="Extend\Report\GetSettleTranDtlSumDeduct_ReportResult.cs" />
     <Compile Include="Extend\Report\GetRptOperateWinLossCompResult.cs" />
     <Compile Include="Extend\Report\GetSettleTranInstantDtlSum_ReportResult.cs" />
     <Compile Include="Extend\Report\GetSettleTranDtl_ReportResult.cs" />
+    <Compile Include="Extend\Report\SetSettleInstantV3Result.cs" />
     <Compile Include="Extend\Rolling\GetRollTranDtlByTranNoResult.cs" />
     <Compile Include="Extend\Rolling\GetCounterRollingRollTranResult.cs" />
     <Compile Include="Extend\Rolling\GetCustomerTelbRollingResult.cs" />

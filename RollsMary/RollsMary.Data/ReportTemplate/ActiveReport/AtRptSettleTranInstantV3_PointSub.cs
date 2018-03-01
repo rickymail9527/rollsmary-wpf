@@ -12,6 +12,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     public partial class AtRptSettleTranInstantV3_PointSub : DataDynamics.ActiveReports.ActiveReport {
         private string __LangCode = "zh-TW";
         private List<GetRptLangResult> __LangList;
+
         public AtRptSettleTranInstantV3_PointSub() {
             //
             // Required for Windows Form Designer support

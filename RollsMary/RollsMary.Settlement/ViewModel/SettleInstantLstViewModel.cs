@@ -111,6 +111,16 @@ namespace RollsMary.Settlement.ViewModel {
             LoadData();
         }
 
+        public override bool Before_SaveCommand() {
+
+            DataList<GetSettleInstantCommSetLstResult> EditedData = SettleInstantCommSetLst.GetChange();
+            if (EditedData.Count == 0) {
+                ShowMessage(DialogType.Information, Lang.global_msgInfoNoChange);
+            }
+
+            return base.Before_SaveCommand();
+        }
+
         public override void Run_SaveCommand() {
             base.Run_SaveCommand();
             SaveData();

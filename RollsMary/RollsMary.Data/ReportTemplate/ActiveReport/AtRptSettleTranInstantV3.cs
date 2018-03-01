@@ -12,8 +12,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// </summary>
     public partial class AtRptSettleTranInstantV3 : DataDynamics.ActiveReports.ActiveReport {//*wcf start
         private List<SetSettleInstantResult> __SubDataList;
-        private List<SetSettleInstantV3Result> __SubDataListV2;
-        private List<SetSettleInstantV3Result> __SubDataDtlListV2;
+        private List<SetSettleInstantV3Result> __SubDataListV3;
+        private List<SetSettleInstantV3Result> __SubDataDtlListV3;
         private List<GetSettleInstantPrintOutV3Result> __SubRptDataListV3;
         private List<GetSettleInstantPrintOutV3Result> __SubRptDataDtlListV3;
         private List<GetRptLangResult> __LangList;
@@ -22,6 +22,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private string __sType = "";
         private string __compGrpName = "";
         private string __YearMth = "";
+
+        public class GetDtlTableColor {
+            public Color wColumnHeaderColor { get; set; }
+            public Color wRowColor { get; set; }
+            public Color wAnnualColor { get; set; }
+            public int wStarColumn { get; set; }
+            public int wEndColumn { get; set; }
+        }
 
         public AtRptSettleTranInstantV3() {
             //
@@ -45,8 +53,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             __sType = "PREVIEW";
         }
         public void SetParam(List<SetSettleInstantV3Result> _SubDatalstV2, List<SetSettleInstantV3Result> _SubDataDtllstV2, List<GetRptLangResult> _LangList, string pLangCode, List<GetLookUpLangResult> _LookUpLangList, string pCompGrpName, string pYearMth) {
-            __SubDataListV2 = _SubDatalstV2;
-            __SubDataDtlListV2 = _SubDataDtllstV2;
+            __SubDataListV3 = _SubDatalstV2;
+            __SubDataDtlListV3 = _SubDataDtllstV2;
             __sType = "PREVIEWV3";
             __LangList = _LangList;
             __LangCode = pLangCode;
@@ -162,7 +170,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             string _expRemark_3 = "3. 調配積分: 在消費額大於積分時, 以其他通用幣值積分扣減餘下之消費.";
 
             if (__sType == "PREVIEWV3") {
-                foreach (var item in __SubDataListV2) {
+                foreach (var item in __SubDataListV3) {
                     /*
                     gwBFExp.Value = item.wBFExp;
                     gwBFExpDeduct.Value = item.wBFExpDeduct;
@@ -262,7 +270,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             _subReport_Comm.SetParam(__LangCode, __LangList, __LookUpLangList);
             if (__sType == "PREVIEWV3") {
-                this.subReport1.Report.DataSource = __SubDataDtlListV2.Where(q => q.wTranType == "RPD").ToList();
+                this.subReport1.Report.DataSource = __SubDataDtlListV3.Where(q => q.wTranType == "RPD").ToList();
             } else {
                 this.subReport1.Report.DataSource = __SubRptDataDtlListV3.Where(q => q.wTranType == "RPD").ToList();
             }
@@ -272,7 +280,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void groupFooter2_Format(object sender, EventArgs e) {
             //積分Detail
             if (__sType == "PREVIEWV3") {
-                foreach (var item in __SubDataDtlListV2) {
+                foreach (var item in __SubDataDtlListV3) {
                     if (item.wRpt_ItemCode == "BFDrinkTeleBetPoint") {
                         txtBFDrinkTeleBetPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkTeleBetPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -289,6 +297,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkTeleBetPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkTeleBetPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkTeleBetPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkTeleBetPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrinkMthIntPoint") {
                         txtBFDrinkMthIntPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkMthIntPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -305,6 +316,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkMthIntPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkMthIntPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkMthIntPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkMthIntPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrink") {
                         txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -321,6 +335,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "CurDrink") {
                         txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -337,6 +354,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtCurDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtCurDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtCurDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtCurDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExp") {
                         txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -353,6 +373,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExpCard") {
                         txtBFExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -369,6 +392,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "Exp") {
                         txtExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -385,38 +411,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
-                    } else if (item.wRpt_ItemCode == "ExpCard") {
-                        txtExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
-                        txtExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
-                        txtExpCard_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
-                        txtExpCard_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
-                        txtExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
-                        txtExpCard_Philip_HKD.Value = item.wRpt_Philip_HKD;
-                        txtExpCard_Philip_CNY.Value = item.wRpt_Philip_CNY;
-                        txtExpCard_Philip_TWD.Value = item.wRpt_Philip_TWD;
-                        txtExpCard_Aust_AUD.Value = item.wRpt_Aust_AUD;
-                        txtExpCard_Aust_HKD.Value = item.wRpt_Aust_HKD;
-                        txtExpCard_Aust_CNY.Value = item.wRpt_Aust_CNY;
-                        txtExpCard_Korea_KRW.Value = item.wRpt_Korea_KRW;
-                        txtExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
-                        txtExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
-                        txtExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
-                    } else if (item.wRpt_ItemCode == "ExpRemain") {
-                        txtExpRemain_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
-                        txtExpRemain_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
-                        txtExpRemain_Macau_NonShare_HKD.Value = item.wRpt_Macau_NonShare_HKD;
-                        txtExpRemain_Macau_NonShare_CNY.Value = item.wRpt_Macau_NonShare_CNY;
-                        txtExpRemain_Philip_PHP.Value = item.wRpt_Philip_PHP;
-                        txtExpRemain_Philip_HKD.Value = item.wRpt_Philip_HKD;
-                        txtExpRemain_Philip_CNY.Value = item.wRpt_Philip_CNY;
-                        txtExpRemain_Philip_TWD.Value = item.wRpt_Philip_TWD;
-                        txtExpRemain_Aust_AUD.Value = item.wRpt_Aust_AUD;
-                        txtExpRemain_Aust_HKD.Value = item.wRpt_Aust_HKD;
-                        txtExpRemain_Aust_CNY.Value = item.wRpt_Aust_CNY;
-                        txtExpRemain_Korea_KRW.Value = item.wRpt_Korea_KRW;
-                        txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
-                        txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
-                        txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
             } else {
@@ -437,6 +434,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkTeleBetPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkTeleBetPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkTeleBetPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkTeleBetPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrinkMthIntPoint") {
                         txtBFDrinkMthIntPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkMthIntPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -453,6 +453,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkMthIntPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkMthIntPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkMthIntPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkMthIntPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrink") {
                         txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -469,6 +472,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "CurDrink") {
                         txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -485,6 +491,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtCurDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtCurDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtCurDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtCurDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExp") {
                         txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -501,6 +510,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExpCard") {
                         txtBFExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -517,6 +529,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "Exp") {
                         txtExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -533,6 +548,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
                 //積分Detail
@@ -543,7 +561,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void groupFooter3_Format(object sender, EventArgs e) {
             //卡消費
             if (__sType == "PREVIEWV3") {
-                foreach (var item in __SubDataDtlListV2) {
+                foreach (var item in __SubDataDtlListV3) {
                     if (item.wRpt_ItemCode == "ExpCard") {
                         txtExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -560,6 +578,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
             } else {
@@ -580,6 +601,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
             }
@@ -591,14 +615,68 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             _subReport_Comm.SetParam(__LangCode, __LangList);
 
             if (__sType == "PREVIEWV3") {
-                if (__SubDataDtlListV2.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").Any()) {
-                    this.subReport2.Report.DataSource = __SubDataDtlListV2.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").ToList();
+                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").Any()) {
+                    List<SetSettleInstantV3Result> _ptList = new List<SetSettleInstantV3Result>();
+
+                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").ToList()) {
+                        _ptList.Add(new SetSettleInstantV3Result {
+                            wPt_CurrCode = s.wPt_CurrCode,
+                            wPt_FxRateDaily = s.wPt_FxRateDaily,
+                            wPt_SettleCurrCode = s.wPt_SettleCurrCode,
+                            wTranType = s.wTranType,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_HKD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_CNY = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_TWD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "TWD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "TWD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_AUD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "AUD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "AUD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_HKD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_CNY = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_KRW = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "KRW" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "KRW" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_CNY = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_HKD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_USD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "USD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
+                        });
+                    }
+
+                    this.subReport2.Report.DataSource = _ptList;
                 } else {
-                    this.subReport2.Report.DataSource = __SubDataDtlListV2.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "PointTransfer").ToList();
+                    this.subReport2.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "PointTransfer").ToList();
                 }
             } else {
                 if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").Any()) {
-                    this.subReport2.Report.DataSource = __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").ToList();
+                    List<GetSettleInstantPrintOutV3Result> _ptList = new List<GetSettleInstantPrintOutV3Result>();
+
+                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "PointTransfer").ToList()) {
+                        _ptList.Add(new GetSettleInstantPrintOutV3Result {
+                            wPt_CurrCode = s.wPt_CurrCode,
+                            wPt_FxRateDaily = s.wPt_FxRateDaily,
+                            wPt_SettleCurrCode = s.wPt_SettleCurrCode,
+                            wTranType = s.wTranType,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_HKD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_CNY = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_TWD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "TWD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "TWD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_AUD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "AUD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "AUD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_HKD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_CNY = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_KRW = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "KRW" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "KRW" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_CNY = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_HKD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_USD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "USD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
+                        });
+                    }
+
+                    this.subReport2.Report.DataSource = _ptList;
                 } else {
                     this.subReport2.Report.DataSource = __SubRptDataDtlListV3.Where(l => l.wTranType == "RPT" && l.wRpt_ItemCode == "PointTransfer").ToList();
                 }
@@ -609,7 +687,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void pageFooter_Format(object sender, EventArgs e) {
             //積分超額/餘額
             if (__sType == "PREVIEWV3") {
-                foreach (var item in __SubDataDtlListV2) {
+                foreach (var item in __SubDataDtlListV3) {
                     if (item.wRpt_ItemCode == "ExpRemain") {
                         txtExpRemain_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemain_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -626,6 +704,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpRemain_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpRemain_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpRemain_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
             } else {
@@ -646,6 +727,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpRemain_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpRemain_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpRemain_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
             }
@@ -657,14 +741,68 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             _subReport_Comm.SetParam(__LangCode, __LangList);
 
             if (__sType == "PREVIEWV3") {
-                if (__SubDataDtlListV2.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").Any()) {
-                    this.subReport3.Report.DataSource = __SubDataDtlListV2.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
+                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").Any()) {
+                    List<SetSettleInstantV3Result> _ptList = new List<SetSettleInstantV3Result>();
+
+                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList()) {
+                        _ptList.Add(new SetSettleInstantV3Result {
+                            wPt_CurrCode = s.wPt_CurrCode,
+                            wPt_FxRateDaily = s.wPt_FxRateDaily,
+                            wPt_SettleCurrCode = s.wPt_SettleCurrCode,
+                            wTranType = s.wTranType,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_HKD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_CNY = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_TWD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "TWD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "TWD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_AUD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "AUD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "AUD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_HKD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_CNY = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_KRW = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "KRW" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "KRW" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_CNY = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_HKD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_USD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "USD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
+                        });
+                    }
+
+                    this.subReport3.Report.DataSource = _ptList;
                 } else {
-                    this.subReport3.Report.DataSource = __SubDataDtlListV2.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
+                    this.subReport3.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
                 }
             } else {
                 if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").Any()) {
-                    this.subReport3.Report.DataSource = __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
+                    List<GetSettleInstantPrintOutV3Result> _ptList = new List<GetSettleInstantPrintOutV3Result>();
+
+                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList()) {
+                        _ptList.Add(new GetSettleInstantPrintOutV3Result {
+                            wPt_CurrCode = s.wPt_CurrCode,
+                            wPt_FxRateDaily = s.wPt_FxRateDaily,
+                            wPt_SettleCurrCode = s.wPt_SettleCurrCode,
+                            wTranType = s.wTranType,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
+                            wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_HKD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_CNY = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Philip_TWD = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "TWD" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "TWD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_AUD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "AUD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "AUD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_HKD = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Aust_CNY = s.wPt_LocationGrp == "aust01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "aust01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_KRW = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "KRW" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "KRW" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Korea_CNY = s.wPt_LocationGrp == "kor01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "kor01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_HKD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "HKD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_USD = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "USD" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "USD" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Camb_CNY = s.wPt_LocationGrp == "camb01" && s.wPt_CurrCode == "CNY" ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "camb01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0
+                        });
+                    }
+
+                    this.subReport3.Report.DataSource = _ptList;
                 } else {
                     this.subReport3.Report.DataSource = __SubRptDataDtlListV3.Where(l => l.wTranType == "RPT" && l.wRpt_ItemCode == "ExpRemainDedByComm").ToList();
                 }
@@ -672,5 +810,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //Sub report 03 - 調配佣金
         }
         //*//* wcf end*/
+    }
+
+    public class AtRptSettleTranInstantV3Dtl {
+
     }
 }
