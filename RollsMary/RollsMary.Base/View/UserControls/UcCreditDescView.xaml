@@ -3755,7 +3755,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_AUD_aust" />
+                                                    <Binding Source="TELEBET_DRINK__0_AUD_aust01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -3779,7 +3779,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_HKD_aust" />
+                                                    <Binding Source="TELEBET_DRINK__0_HKD_aust01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -3804,7 +3804,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_CNY_aust" />
+                                                    <Binding Source="TELEBET_DRINK__0_CNY_aust01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -3830,7 +3830,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_AUD_aust" />
+                                                    <Binding Source="TELEBET_DRINK__0_AUD_aust01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -3855,7 +3855,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_HKD_aust" />
+                                                    <Binding Source="TELEBET_DRINK__0_HKD_aust01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -3880,7 +3880,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_CNY_aust" />
+                                                    <Binding Source="TELEBET_DRINK__0_CNY_aust01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5816,7 +5816,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_USD_cambo" />
+                                                    <Binding Source="TELEBET_DRINK__0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5840,7 +5840,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_HKD_cambo" />
+                                                    <Binding Source="TELEBET_DRINK__0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5865,7 +5865,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_CNY_cambo" />
+                                                    <Binding Source="TELEBET_DRINK__0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5891,7 +5891,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_USD_cambo" />
+                                                    <Binding Source="TELEBET_DRINK__0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5916,7 +5916,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_HKD_cambo" />
+                                                    <Binding Source="TELEBET_DRINK__0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5941,7 +5941,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="TELEBET_DRINK__0_CNY_cambo" />
+                                                    <Binding Source="TELEBET_DRINK__0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5967,7 +5967,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="NORMAL_DRINK__0_USD_cambo01" />
+                                                    <Binding Source="NORMAL_DRINK__0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -5992,7 +5992,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="NORMAL_DRINK__0_HKD_cambo01" />
+                                                    <Binding Source="NORMAL_DRINK__0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6017,7 +6017,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="NORMAL_DRINK__0_CNY_cambo01" />
+                                                    <Binding Source="NORMAL_DRINK__0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6043,7 +6043,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="MTHINT_DRINK__0_USD_cambo01" />
+                                                    <Binding Source="MTHINT_DRINK__0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6068,7 +6068,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="MTHINT_DRINK__0_HKD_cambo01" />
+                                                    <Binding Source="MTHINT_DRINK__0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6093,7 +6093,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="MTHINT_DRINK__0_HKD_cambo01" />
+                                                    <Binding Source="MTHINT_DRINK__0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6119,7 +6119,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="Y_0_USD_cambo01" />
+                                                    <Binding Source="Y_0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6144,7 +6144,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="Y_0_HKD_cambo01" />
+                                                    <Binding Source="Y_0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6169,7 +6169,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="Y_0_CNY_cambo01" />
+                                                    <Binding Source="Y_0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6195,7 +6195,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="N_0_USD_cambo01" />
+                                                    <Binding Source="N_0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6220,7 +6220,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="N_0_HKD_cambo01" />
+                                                    <Binding Source="N_0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6245,7 +6245,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopCurrMTHDrink" />
-                                                    <Binding Source="N_0_CNY_cambo01" />
+                                                    <Binding Source="N_0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6271,7 +6271,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="_BFEXP__0_USD_cambo01" />
+                                                    <Binding Source="_BFEXP__0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6296,7 +6296,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="_BFEXP__0_HKD_cambo01" />
+                                                    <Binding Source="_BFEXP__0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6321,7 +6321,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="_BFEXP__0_CNY_cambo01" />
+                                                    <Binding Source="_BFEXP__0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6347,7 +6347,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="__UO_0_USD_cambo01" />
+                                                    <Binding Source="__UO_0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6372,7 +6372,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="__UO_0_HKD_cambo01" />
+                                                    <Binding Source="__UO_0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6397,7 +6397,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopBFDrink" />
-                                                    <Binding Source="__UO_0_CNY_cambo01" />
+                                                    <Binding Source="__UO_0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6423,7 +6423,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="_0_USD_cambo01" />
+                                                    <Binding Source="_0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6448,7 +6448,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="_0_HKD_cambo01" />
+                                                    <Binding Source="_0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6473,7 +6473,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="_0_CNY_cambo01" />
+                                                    <Binding Source="_0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6499,7 +6499,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="UO_0_USD_cambo01" />
+                                                    <Binding Source="UO_0_USD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6524,7 +6524,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="UO_0_HKD_cambo01" />
+                                                    <Binding Source="UO_0_HKD_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>
@@ -6549,7 +6549,7 @@
                                             <MouseBinding.CommandParameter>
                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                     <Binding Source="PopEXPDrink" />
-                                                    <Binding Source="UO_0_CNY_cambo01" />
+                                                    <Binding Source="UO_0_CNY_camb01" />
                                                     <Binding />
                                                 </MultiBinding>
                                             </MouseBinding.CommandParameter>

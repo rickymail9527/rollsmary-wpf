@@ -100,12 +100,12 @@ namespace RollsMary.WebAPI.Api_For_UO {
 
                     _webApiInfo.WriteApiLog(_log, ref _errCode_wcf, ref _errMsg_wcf);
                     //Log
-                    _logUtil.LogApi("BTMBFTran", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("Api_UO", "BTMBFTran", "BTMBFTran", __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("BTMBFTran", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("Api_UO", "BTMBFTran", "BTMBFTran", __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }
