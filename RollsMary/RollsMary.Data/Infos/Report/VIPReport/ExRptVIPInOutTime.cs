@@ -59,8 +59,8 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 List<GetRptVIPInOutTimeResult> _lst = new List<GetRptVIPInOutTimeResult>();
 
-                _lst = _info.GetVIPInOutTime(0, "", "1000028669", null, null, 1, 1, 1).ToList<GetRptVIPInOutTimeResult>();
-                //_lst = _info.GetVIPInOutTime(pCompNo, pLineGrp, pAgentCodeIn, pFDate, pTDate, _VIP, _VVIP, _holder).ToList<GetRptVIPInOutTimeResult>();
+                //_lst = _info.GetVIPInOutTime(0, "", "1000028669", null, null, 1, 1, 1).ToList<GetRptVIPInOutTimeResult>();
+                _lst = _info.GetVIPInOutTime(pCompNo, pLineGrp, pAgentCodeIn, pFDate, pTDate, _VIP, _VVIP, _holder).ToList<GetRptVIPInOutTimeResult>();
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (GetRptVIPInOutTimeResult _rec in _lst)
                     {
