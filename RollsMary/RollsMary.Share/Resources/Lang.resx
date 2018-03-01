@@ -26164,4 +26164,7 @@
   <data name="typeEXPLST_Core" xml:space="preserve">
     <value>各項費用管理</value>
   </data>
+  <data name="txtExpenseByComm" xml:space="preserve">
+    <value>包佣數</value>
+  </data>
 </root>

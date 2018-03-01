@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System;
+using System.Windows;
 
 namespace RollsMary.Accounting.ViewModel {
     public class ExpDtlViewModel : ViewModelBase {
@@ -39,7 +40,8 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+
 
             if (ParamIn != null && ParamIn.bData != null) {
                 GetAccountingMiscLstResult _rc = new GetAccountingMiscLstResult();
@@ -47,6 +49,18 @@ namespace RollsMary.Accounting.ViewModel {
                 __curLocationGrp = _rc.wLocationGrp;
                 __curYearMth = _rc.wYearMth;
                 SetDtlTitleName(Lang.typeEXPDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+
+                if (__curLocationGrp != "philip02") {                    
+                    IsVisExpense = Visibility.Visible;
+                    IsVisRolling = Visibility.Visible;
+                    IsVisCommission = Visibility.Visible;
+                    IsVisCurrency = Visibility.Collapsed;
+                } else {                    
+                    IsVisExpense = Visibility.Collapsed;
+                    IsVisRolling = Visibility.Collapsed;
+                    IsVisCommission = Visibility.Collapsed;
+                    IsVisCurrency = Visibility.Visible;
+                }
 
                 LoadData();
             }
@@ -80,6 +94,37 @@ namespace RollsMary.Accounting.ViewModel {
 
 
         #region getter and setter       
+        private Visibility _IsVisExpense = Visibility.Collapsed;
+        public Visibility IsVisExpense {
+            get { return _IsVisExpense; }
+            set {
+                Set(() => IsVisExpense, ref _IsVisExpense, value);
+            }
+        }
+
+        private Visibility _IsVisRolling = Visibility.Collapsed;
+        public Visibility IsVisRolling {
+            get { return _IsVisRolling; }
+            set {
+                Set(() => IsVisRolling, ref _IsVisRolling, value);
+            }
+        }
+
+        private Visibility _IsVisCommission = Visibility.Collapsed;
+        public Visibility IsVisCommission {
+            get { return _IsVisCommission; }
+            set {
+                Set(() => IsVisCommission, ref _IsVisCommission, value);
+            }
+        }
+
+        private Visibility _IsVisCurrency = Visibility.Collapsed;
+        public Visibility IsVisCurrency {
+            get { return _IsVisCurrency; }
+            set {
+                Set(() => IsVisCurrency, ref _IsVisCurrency, value);
+            }
+        }
 
         private List<GetAccountingMiscResult> _MiscLst;
         public List<GetAccountingMiscResult> MiscLst {
@@ -121,14 +166,81 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<ExpRowItemModel> _AccountingMiscTitle_Rolling;
+
+        public ObservableCollection<ExpRowItemModel> AccountingMiscTitle_Rolling {
+            get { return _AccountingMiscTitle_Rolling; }
+            set {
+                Set(() => AccountingMiscTitle_Rolling, ref _AccountingMiscTitle_Rolling, value);
+                RaisePropertyChanged("AccountingMiscTitle_Rolling");
+            }
+        }
+
+
+        private ObservableCollection<ExpRowItemModel> _AccountingMiscList_Rolling;
+        public ObservableCollection<ExpRowItemModel> AccountingMiscList_Rolling {
+            get { return _AccountingMiscList_Rolling; }
+            set {
+                Set(() => AccountingMiscList_Rolling, ref _AccountingMiscList_Rolling, value);
+                RaisePropertyChanged("AccountingMiscList_Rolling");
+            }
+        }
+        private ObservableCollection<ExpRowItemModel> _AccountingMiscTitle_Commission;
+
+        public ObservableCollection<ExpRowItemModel> AccountingMiscTitle_Commission {
+            get { return _AccountingMiscTitle_Commission; }
+            set {
+                Set(() => AccountingMiscTitle_Commission, ref _AccountingMiscTitle_Commission, value);
+                RaisePropertyChanged("AccountingMiscTitle_Rolling");
+            }
+        }
+
+
+        private ObservableCollection<ExpRowItemModel> _AccountingMiscList_Commission;
+        public ObservableCollection<ExpRowItemModel> AccountingMiscList_Commission {
+            get { return _AccountingMiscList_Commission; }
+            set {
+                Set(() => AccountingMiscList_Commission, ref _AccountingMiscList_Commission, value);
+                RaisePropertyChanged("AccountingMiscList_Commission");
+            }
+        }
+
+        private ObservableCollection<ExpRowItemModel> _AccountingMiscTitle_Currency;
+        public ObservableCollection<ExpRowItemModel> AccountingMiscTitle_Currency {
+            get { return _AccountingMiscTitle_Currency; }
+            set {
+                Set(() => AccountingMiscTitle_Currency, ref _AccountingMiscTitle_Currency, value);
+                RaisePropertyChanged("AccountingMiscTitle_Currency");
+            }
+        }
+
+        private ObservableCollection<ExpRowItemModel> _AccountingMiscList_Currency;
+        public ObservableCollection<ExpRowItemModel> AccountingMiscList_Currency {
+            get { return _AccountingMiscList_Currency; }
+            set {
+                Set(() => AccountingMiscList_Currency, ref _AccountingMiscList_Currency, value);
+                RaisePropertyChanged("AccountingMiscList_Currency");
+            }
+        }
+
         #endregion
 
         #region private function        
         private void LoadData() {
             LoadMiscData();
             LoadMiscItemData();
-            LoadMiscTitle_Expense();
-            LoadMiscData_Expense();
+
+            if (__curLocationGrp != "philip02") {
+                LoadMiscTitle_Expense();
+                LoadMiscData_Expense();
+                LoadMiscTitle_Rolling();
+                LoadMiscData_Rolling();
+                LoadMiscTitle_Commission();
+                LoadMiscData_Commission();
+            } else {
+                LoadMiscTitle_Currency();
+                LoadMiscData_Currency();
+            }
         }
 
         private void LoadMiscData() {
@@ -197,31 +309,189 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private void LoadMiscTitle_Rolling() {
+            AccountingMiscTitle_Rolling = new ObservableCollection<ExpRowItemModel>();
+            var _grpLst = MiscLst.Where(q => q.wAccountingMiscItemType == "ROLLING").ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                          .Select(cl => new {
+                              wCompNo = cl.First().wCompNo,
+                              wCompName = cl.First().wCompName,
+                              wCurrCode = cl.First().wCurrCode,
+                              wSortSeq = cl.First().wSortSeq
+                          }).ToList();
+            ObservableCollection<ExpColumnItemModel> _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+            foreach (var item in _grpLst.OrderBy(s => s.wSortSeq)) {
+                _titleColumns.Add(new ExpColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wSortSeq = item.wSortSeq });
+            }
+            AccountingMiscTitle_Rolling.Add(new ExpRowItemModel() { wItemRid = 0, CompList = _titleColumns });
+
+        }
+
+        private void LoadMiscData_Rolling() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "ROLLING";
+            AccountingMiscList_Rolling = new ObservableCollection<ExpRowItemModel>();
+            ObservableCollection<ExpColumnItemModel> _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+            foreach (var item in MiscItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+                foreach (var comp in AccountingMiscTitle_Rolling[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                    _value = MiscLst.Where(q => q.wAccountingMiscItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new ExpColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingMiscItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingMiscList_Rolling.Add(new ExpRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
+        private void LoadMiscTitle_Commission() {
+            AccountingMiscTitle_Commission = new ObservableCollection<ExpRowItemModel>();
+            var _grpLst = MiscLst.Where(q => q.wAccountingMiscItemType == "COMMISSION").ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                          .Select(cl => new {
+                              wCompNo = cl.First().wCompNo,
+                              wCompName = cl.First().wCompName,
+                              wCurrCode = cl.First().wCurrCode,
+                              wSortSeq = cl.First().wSortSeq
+                          }).ToList();
+            ObservableCollection<ExpColumnItemModel> _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+            foreach (var item in _grpLst.OrderBy(s => s.wSortSeq)) {
+                _titleColumns.Add(new ExpColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wSortSeq = item.wSortSeq });
+            }
+            AccountingMiscTitle_Commission.Add(new ExpRowItemModel() { wItemRid = 0, CompList = _titleColumns });
+
+        }
+        private void LoadMiscData_Commission() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "COMMISSION";
+            AccountingMiscList_Commission = new ObservableCollection<ExpRowItemModel>();
+            ObservableCollection<ExpColumnItemModel> _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+            foreach (var item in MiscItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+                foreach (var comp in AccountingMiscTitle_Commission[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                    _value = MiscLst.Where(q => q.wAccountingMiscItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new ExpColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingMiscItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingMiscList_Commission.Add(new ExpRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
+        private void LoadMiscTitle_Currency() {
+            AccountingMiscTitle_Currency = new ObservableCollection<ExpRowItemModel>();
+            var _grpLst = MiscLst.Where(q => q.wAccountingMiscItemType == "CURRENCY").ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                          .Select(cl => new {
+                              wCompNo = cl.First().wCompNo,
+                              wCompName = cl.First().wCompName,
+                              wCurrCode = cl.First().wCurrCode,
+                              wSortSeq = cl.First().wSortSeq
+                          }).ToList();
+            ObservableCollection<ExpColumnItemModel> _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+            foreach (var item in _grpLst.OrderBy(s => s.wSortSeq)) {
+                _titleColumns.Add(new ExpColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wSortSeq = item.wSortSeq });
+            }
+            AccountingMiscTitle_Currency.Add(new ExpRowItemModel() { wItemRid = 0, CompList = _titleColumns });
+
+        }
+
+        private void LoadMiscData_Currency() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "CURRENCY";
+            AccountingMiscList_Currency = new ObservableCollection<ExpRowItemModel>();
+            ObservableCollection<ExpColumnItemModel> _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+            foreach (var item in MiscItemLst.Where(q => q.wType == _type).OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<ExpColumnItemModel>();
+                foreach (var comp in AccountingMiscTitle_Currency[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
+                    _value = MiscLst.Where(q => q.wAccountingMiscItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new ExpColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingMiscItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingMiscList_Currency.Add(new ExpRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
+
         private bool SaveData(ActionType _actionType) {
 
             try {
                 List<GetAccountingMiscResult> _lst = new List<GetAccountingMiscResult>();
                 GetAccountingMiscResult _rc = new GetAccountingMiscResult();
+                if (__curLocationGrp != "philip02") {
+                    foreach (ExpRowItemModel _rec in AccountingMiscList_Expense.ToList()) {
+                        foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingMiscResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingMiscItemRid = _dtlLst.wAccountingMiscItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
 
-                foreach (ExpRowItemModel _rec in AccountingMiscList_Expense.ToList()) {
-                    foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
-                        _rc = new GetAccountingMiscResult();
-                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                        _rc.RowID = _dtlLst.wRid;
-                        _rc.wAccountingMiscItemRid = _dtlLst.wAccountingMiscItemRid;
-                        _rc.wCompNo = _dtlLst.wCompNo;
-                        _rc.wYearMth = __curYearMth;
-                        _rc.wCurrCode = _dtlLst.wCurrCode;
-                        _rc.wAmt = _dtlLst.wAmt;
-                        _rc.wStatus = 'A';
-                        _rc.wCrtBy = (long)base.UpdateUserRid;
-                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                        _rc.wUpdby = (long)base.UpdateUserRid;
-                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                        _lst.Add(_rc);
+                    foreach (ExpRowItemModel _rec in AccountingMiscList_Rolling.ToList()) {
+                        foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingMiscResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingMiscItemRid = _dtlLst.wAccountingMiscItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
+                    foreach (ExpRowItemModel _rec in AccountingMiscList_Commission.ToList()) {
+                        foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingMiscResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingMiscItemRid = _dtlLst.wAccountingMiscItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
+                } else {
+                    foreach (ExpRowItemModel _rec in AccountingMiscList_Currency.ToList()) {
+                        foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingMiscResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingMiscItemRid = _dtlLst.wAccountingMiscItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
                     }
                 }
-
                 SetAccountingMiscRt _rt = new SetAccountingMiscRt();
                 _rt.pLst = _lst.ToArray();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;

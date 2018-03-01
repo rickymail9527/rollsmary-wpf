@@ -457,10 +457,11 @@ namespace RollsMary.Accounting.ViewModel {
             } else if (wQueryValue <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.txtBonusRateRolling)));
                 return;
-            } else if (wResultValue <= 0) {
+            } 
+            /*else if (wResultValue <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.global_msgInfoFieldInputMissing), string.Concat(Lang.txtBonusRate)));
                 return;
-            }
+            }*/
 
             if (AccountingCondition == null) {
                 AccountingCondition = new ObservableCollection<GetAccountingConditionResult>();
@@ -532,8 +533,11 @@ namespace RollsMary.Accounting.ViewModel {
             decimal _lowerboundValue = 0;
             decimal _diffValue = 0;
 
+            if (AccountingCondition_Temp.Where(q => q.wQueryCase == ">=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Any())
+                _maxDecimalPlace = AccountingCondition_Temp.Where(q => q.wQueryCase == ">=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Max();
+            else
+                _maxDecimalPlace = 0;
 
-            _maxDecimalPlace = AccountingCondition_Temp.Where(q => q.wQueryCase == ">=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Max();
             foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.Where(q => q.wQueryCase == ">=").OrderByDescending(s => s.wSeqNo)) {
                 // Max of Above Rule
                 if (_seqNo == _rec.wSeqNo) {
@@ -548,7 +552,11 @@ namespace RollsMary.Accounting.ViewModel {
                 _rec.wDesc = _ShowDesc;
             }
 
-            _maxDecimalPlace = AccountingCondition_Temp.Where(q => q.wQueryCase == "<=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Max();
+            if (AccountingCondition_Temp.Where(q => q.wQueryCase == "<=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Any())
+                _maxDecimalPlace = AccountingCondition_Temp.Where(q => q.wQueryCase == "<=").Select(s => BitConverter.GetBytes(decimal.GetBits((s.wQueryValue_Real * 100) / 1.000000000000000000000000000000000m)[3])[2]).Max();
+            else
+                _maxDecimalPlace = 0;
+
             foreach (GetAccountingConditionResult _rec in AccountingCondition_Temp.Where(q => q.wQueryCase == "<=").OrderBy(s => s.wSeqNo)) {
                 // Max of Above Rule
                 if (_rec.wSeqNo == 1) {
