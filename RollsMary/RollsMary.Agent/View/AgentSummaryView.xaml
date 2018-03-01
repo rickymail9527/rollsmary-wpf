@@ -4733,12 +4733,12 @@
                                     Style="{StaticResource ListBoxStyle}"
                                     
                                     />
-
+                                <Border  Cursor="Hand">
                                 <TextBlock Style="{DynamicResource FontAwesome}" FontSize="20" Margin="2,0,0,0" Cursor="Hand" Foreground="#4286f4">
                                         <Run Text="&#xf1ec;" />
                                             <i:Interaction.Triggers>
 
-                                            <i:EventTrigger EventName="MouseEnter">
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
 
                                                 <i:InvokeCommandAction Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}">
                                                     <i:InvokeCommandAction.CommandParameter>
@@ -4751,7 +4751,8 @@
                                             </i:EventTrigger>
 
                                         </i:Interaction.Triggers>
-                                </TextBlock>
+                                    </TextBlock>
+                                </Border>
 
                             </StackPanel>
 

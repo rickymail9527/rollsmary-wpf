@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -60,7 +61,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
 
         #endregion
-        public Service.BaseRepository __repository = new Service.BaseRepository();
+        private Service.BaseRepository __repository = new Service.BaseRepository();
+        private IVRRepository __IVRrepository = new IVRRepository();
         public override void Set_ViewModel() {
 
         }
@@ -75,7 +77,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Hdrlist = new ObservableCollection<GetIOUDialResult>();
                 Hdrlist.Add(new GetIOUDialResult() {
                     RowID = 0,
-                    wAgentCodeIn = _CallingItem.wAgentCodeIn,
+                    wAgentCodeIn = LoginInfo.wIOUCallingList_AgentCodeIn,
                     wAmount = _CallingItem.wAmount,
                     wCurDateTime = DateTime.Now,
                     wCurrCode = _CallingItem.wCurrCode,
@@ -93,9 +95,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             wKey = "",
                             wRefRID = 0,
                             wStatus = "",
-                            wType = "AGENT",
+                            wType = item.wType,
                             wUpdBy = LoginInfo.wUserRid ?? 0,
-                            wUpdDt = DateTime.Now
+                            wUpdDt = DateTime.Now,
 
                         });
                     }
@@ -116,18 +118,52 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 }
 
             }
+
             #endregion
 
+
             bool rtnResult = false;
-            rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                IVRType = IVRType.CALL_AGENT_IOU,
-                pAgentCodeIn = _CallingItem.wAgentCodeIn,
-                pUpLvlAgentCodeIn = _CallingItem.wAgentCodeIn,
-                pType = "AGENT",
-                bData = this.DtlList
-            });
+            #region Call Agent PopUp
+            if (_CallingItem.wType == "AGENT") {
+                rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                    IVRType = IVRType.CALL_AGENT_IOU,
+                    pAgentCodeIn = _CallingItem.wAgentCodeIn,
+                    pUpLvlAgentCodeIn = _CallingItem.wAgentCodeIn,
+                    pType = "AGENT",
+                    bData = this.DtlList
+                });
+            } else {
+                List<IVRDirectCallingModel> _directCallLst = new List<IVRDirectCallingModel>();
+                string _sysType = _CallingItem.wDeptCode == "DEVELOP" ? "MAKER_IVR_IS_MD_TEL" : "MAKER_IVR_NOT_MD_TEL";
+
+                var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == _sysType && x.wType == "SYS").Select(s => s.wValue);
+
+                foreach (var item in _TelList) {
+                    //0 = dept name, 1 = name, 2 = tel no.
+                    string[] _TelStr = _TelList.FirstOrDefault().Split(':');
+
+                    _directCallLst.Add(new IVRDirectCallingModel() {
+                        wAgentCodeIn = _CallingItem.wDeptCode,
+                        wDeptName = _TelStr[0],
+                        wDisplayName = _TelStr[1],
+                        wTel = _TelStr[2],
+                        wDialCode = _TelStr[2].Replace("+", "").Split('-')[0]
+
+                    });
+                }
+
+                if (_directCallLst.Count > 0)
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRDirectCallView), "", new RollsMary.Base.Model.PopupIVRDirectCallPageModel() {
+                        DisplayCName = _directCallLst.FirstOrDefault().wDeptName,
+                        IVRType = "IVRMARKER",
+                        bData = _directCallLst
+                    });
+
+            }
+            #endregion
             if (rtnResult)
                 base.Run_CloseCommand(PopupResultType.Success);
+
 
         }
 
@@ -187,7 +223,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 IsBusy = false;
             }
         }
-
 
 
 

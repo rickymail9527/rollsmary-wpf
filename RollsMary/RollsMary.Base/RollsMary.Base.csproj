@@ -208,6 +208,7 @@
     <Compile Include="Model\Flow\FlowChipModel.cs" />
     <Compile Include="Model\DatePickerCalendarControl.cs" />
     <Compile Include="Model\IOUCallingListModel.cs" />
+    <Compile Include="Model\IVRDirectCallingModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
     <Compile Include="Model\MDAgentTripSubDtlList_Month_MDDModel.cs" />
@@ -276,6 +277,7 @@
     <Compile Include="Model\Messages\BottomSearchMessage.cs" />
     <Compile Include="Model\PopupAddressModel.cs" />
     <Compile Include="Model\PopupDevGridModel.cs" />
+    <Compile Include="Model\PopupIVRDirectCallPageModel.cs" />
     <Compile Include="Model\ScheduleActivityLst.cs" />
     <Compile Include="Model\ScheduleLocationLst.cs" />
     <Compile Include="Model\ScheduleModel.cs" />
@@ -367,6 +369,7 @@
     <Compile Include="SystemClass\ZoomBox.cs" />
     <Compile Include="ViewModel\ElementViewModel.cs" />
     <Compile Include="ViewModel\MvvmObserver.cs" />
+    <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
     <Compile Include="ViewModel\Popup\CountDownViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAddressViewModel.cs" />
@@ -526,6 +529,9 @@
     <Compile Include="View\Popup\PopupDeviceSelectorView.xaml.cs">
       <DependentUpon>PopupDeviceSelectorView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupIVRDirectCallView.xaml.cs">
+      <DependentUpon>PopupIVRDirectCallView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupIVRStatusView.xaml.cs">
       <DependentUpon>PopupIVRStatusView.xaml</DependentUpon>
     </Compile>
@@ -634,6 +640,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupIVRDirectCallView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopUpMDCustomerTargetView.xaml">
       <Generator>MSBuild:Compile</Generator>

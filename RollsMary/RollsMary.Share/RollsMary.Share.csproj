@@ -113,6 +113,7 @@
     <Compile Include="Global\OptionLst\EasyBetGameHistBetResultLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
+    <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />

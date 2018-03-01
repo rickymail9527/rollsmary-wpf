@@ -87,6 +87,24 @@ namespace RollsMary.Base.Model {
         }
 
 
+        private string _wType;
+        public string wType {
+            get { return _wType; }
+            set {
+                _wType = value;
+                OnPropertyChanged("wType");
+            }
+        }
+        private string _wDeptCode;
+        public string wDeptCode {
+            get { return _wDeptCode; }
+            set {
+                _wDeptCode = value;
+                OnPropertyChanged("wDeptCode");
+            }
+        }
+
+
         private bool _IsCalled;
         public bool IsCalled {
             get { return _IsCalled; }

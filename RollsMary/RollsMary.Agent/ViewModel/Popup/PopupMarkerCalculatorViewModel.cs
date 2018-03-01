@@ -55,16 +55,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         #region Command
-        private ICommand __dialCommand;
-        public ICommand DialCommand {
-            get {
-                if (__dialCommand == null) {
-                    __dialCommand = new RelayCommand<object>((param) => OnDialCommand(param));
-                }
-                return __dialCommand;
-            }
-        }
-
 
         private ICommand __ChangeToMarkerPageCommand;
         public ICommand ChangeToMarkerPageCommand {
@@ -1250,7 +1240,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
                     if (LoginInfo.wIOUCallingList_RowID == 0) {
 
-                        foreach (var item in IOUSplitLst) {
+                        foreach (var item in IOUSplitLst.Where(x => !string.IsNullOrEmpty(x.wAgentCodeIn) && x.wAgentCodeIn != LoginInfo.wIOUCallingList_AgentCodeIn)) {
                             _CallingList.Add(new Base.Model.IOUCallingListModel() {
                                 RowID = 0,
                                 wAgentCodeIn = item.wAgentCodeIn,
@@ -1261,6 +1251,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 IsCalled = false,
                                 wCurrCode = UcAmountVM.wCurrCode,
                                 wAmount = UcAmountVM.wAmount,
+                                wType = "AGENT",
                                 wGuid = ""
 
                             });
@@ -1268,22 +1259,31 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     }
 
 
-                    if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+                    //if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+
+                        var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_IS_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
+
+
+                        string[] _TelStr = _TelList.FirstOrDefault().Split(':');
 
                         _CallingList.Add(new Base.Model.IOUCallingListModel() {
                             RowID = 0,
-                            wAgentCodeIn = "",
-                            wAgentCode_Display = "CIO",
-                            wAgentCName = "CIO",
+                            wAgentCodeIn = "DEVELOP",
+                            wAgentCode_Display = "",
+                            wAgentCName = _TelStr[0],
                             wKey = "",
                             wStatus = "",
                             IsCalled = false,
                             wCurrCode = UcAmountVM.wCurrCode,
                             wAmount = UcAmountVM.wAmount,
+                            wType = "DEPT",
+                            wDeptCode = "DEVELOP",
                             wGuid = ""
 
                         });
-                    }
+
+                   // }
+
 
 
 
@@ -1318,21 +1318,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             otmpTTLIOUAmountHKD = ptmpTTLIOUAmountHKD + ptmpIOUAmountHKD;
             oOutStandingAmountHKD = pTtlIOUAmountHKD - otmpTTLIOUAmountHKD;
-        }
-
-        private void OnDialCommand(object pRecord) {
-            //Calling AgentAuthResult = (Calling)pRecord;
-
-            //bool rtnResult = false;
-            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-            //    IVRType = IVRType.CALL_AGENT,
-            //    pAgentCodeIn = AgentAuthResult.wAgentCodeIn,
-            //    pUpLvlAgentCodeIn = AgentAuthResult.wUpLvlAgentCodeIn,
-            //    pType = AgentAuthResult.wType
-            //});
-            //if (rtnResult)
-            //    base.Run_CloseCommand(PopupResultType.Success);
-
         }
 
         private void CreatePageMarkerDtl() {
@@ -1371,7 +1356,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             LoginInfo.wIOUCallingList_AgentCodeIn = "";
             LoginInfo.wIOUCallingList_RowID = 0;
-            IsCalled = true;
+            IsCalled = false;
             UcAmountVM.wCurrCode = "";
             UcAmountVM.wAmount = 0;
             UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();

@@ -3771,7 +3771,7 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<char> wCapLimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCapLimitAmtField;
+        private System.Nullable<decimal> wCapLimitAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCapitalField;
@@ -3876,9 +3876,6 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<char> wCustTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCustomerName_MixField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wCustomerRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3894,16 +3891,13 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<long> wEndByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wEndByCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExchangeCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wExchangeStatusField;
+        private System.Nullable<char> wExchangeStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wExpenseField;
@@ -3924,9 +3918,6 @@ namespace RollsMary.BPlay.BPlayService {
         private int wGameSiteField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGameSiteNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wGameSiteTaxField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3945,9 +3936,6 @@ namespace RollsMary.BPlay.BPlayService {
         private string wGunterPasswordField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private short wHaveStaffField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wIOURtnDigitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3957,7 +3945,7 @@ namespace RollsMary.BPlay.BPlayService {
         private char wIsDiffRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsMaxIOUField;
+        private System.Nullable<char> wIsMaxIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsOneTimeField;
@@ -3966,40 +3954,13 @@ namespace RollsMary.BPlay.BPlayService {
         private char wIsSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsStoreLocalField;
+        private System.Nullable<char> wIsStoreLocalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wLastBPlayTranDtlRIDField;
+        private System.Nullable<long> wLastSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wLastSeqCapitalField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wLastSeqCapitalCurrencyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wLastSeqCapitalCurrencyCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wLastSeqCapitalFxRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wLastSeqCommRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wLastSeqCustCurrencyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wLastSeqCustCurrencyCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wLastSeqCustFxRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wLastSeqNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wLocalFxRateField;
+        private System.Nullable<decimal> wLocalFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wMainDailySeqNoField;
@@ -4026,6 +3987,9 @@ namespace RollsMary.BPlay.BPlayService {
         private string wPlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wRateTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealCapitalHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4042,9 +4006,6 @@ namespace RollsMary.BPlay.BPlayService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRollTranNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRollTranYearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRollingField;
@@ -4068,10 +4029,10 @@ namespace RollsMary.BPlay.BPlayService {
         private string wShowBtnGameStartSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wStartByField;
+        private string wSourceCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wStartByCNameField;
+        private System.Nullable<long> wStartByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusBPlayField;
@@ -4083,7 +4044,7 @@ namespace RollsMary.BPlay.BPlayService {
         private string wStatusSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wStoreLocalField;
+        private System.Nullable<decimal> wStoreLocalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTableCheckOutAmtField;
@@ -4110,25 +4071,13 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<long> wTelebetTranDtlRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTipsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalCurRollingField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalCurWinLossField;
+        private System.Nullable<decimal> wTipsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdByCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wUpdDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWinLossField;
@@ -4313,7 +4262,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCapLimitAmt {
+        public System.Nullable<decimal> wCapLimitAmt {
             get {
                 return this.wCapLimitAmtField;
             }
@@ -4768,19 +4717,6 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCustomerName_Mix {
-            get {
-                return this.wCustomerName_MixField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCustomerName_MixField, value) != true)) {
-                    this.wCustomerName_MixField = value;
-                    this.RaisePropertyChanged("wCustomerName_Mix");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> wCustomerRID {
             get {
                 return this.wCustomerRIDField;
@@ -4846,19 +4782,6 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wEndByCName {
-            get {
-                return this.wEndByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wEndByCNameField, value) != true)) {
-                    this.wEndByCNameField = value;
-                    this.RaisePropertyChanged("wEndByCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> wEndDate {
             get {
                 return this.wEndDateField;
@@ -4885,7 +4808,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wExchangeStatus {
+        public System.Nullable<char> wExchangeStatus {
             get {
                 return this.wExchangeStatusField;
             }
@@ -4976,19 +4899,6 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGameSiteName {
-            get {
-                return this.wGameSiteNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wGameSiteNameField, value) != true)) {
-                    this.wGameSiteNameField = value;
-                    this.RaisePropertyChanged("wGameSiteName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wGameSiteTax {
             get {
                 return this.wGameSiteTaxField;
@@ -5067,19 +4977,6 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public short wHaveStaff {
-            get {
-                return this.wHaveStaffField;
-            }
-            set {
-                if ((this.wHaveStaffField.Equals(value) != true)) {
-                    this.wHaveStaffField = value;
-                    this.RaisePropertyChanged("wHaveStaff");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wIOURtnDigit {
             get {
                 return this.wIOURtnDigitField;
@@ -5119,7 +5016,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsMaxIOU {
+        public System.Nullable<char> wIsMaxIOU {
             get {
                 return this.wIsMaxIOUField;
             }
@@ -5158,7 +5055,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsStoreLocal {
+        public System.Nullable<char> wIsStoreLocal {
             get {
                 return this.wIsStoreLocalField;
             }
@@ -5171,124 +5068,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wLastBPlayTranDtlRID {
-            get {
-                return this.wLastBPlayTranDtlRIDField;
-            }
-            set {
-                if ((this.wLastBPlayTranDtlRIDField.Equals(value) != true)) {
-                    this.wLastBPlayTranDtlRIDField = value;
-                    this.RaisePropertyChanged("wLastBPlayTranDtlRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wLastSeqCapital {
-            get {
-                return this.wLastSeqCapitalField;
-            }
-            set {
-                if ((this.wLastSeqCapitalField.Equals(value) != true)) {
-                    this.wLastSeqCapitalField = value;
-                    this.RaisePropertyChanged("wLastSeqCapital");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wLastSeqCapitalCurrency {
-            get {
-                return this.wLastSeqCapitalCurrencyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLastSeqCapitalCurrencyField, value) != true)) {
-                    this.wLastSeqCapitalCurrencyField = value;
-                    this.RaisePropertyChanged("wLastSeqCapitalCurrency");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wLastSeqCapitalCurrencyCName {
-            get {
-                return this.wLastSeqCapitalCurrencyCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLastSeqCapitalCurrencyCNameField, value) != true)) {
-                    this.wLastSeqCapitalCurrencyCNameField = value;
-                    this.RaisePropertyChanged("wLastSeqCapitalCurrencyCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wLastSeqCapitalFxRate {
-            get {
-                return this.wLastSeqCapitalFxRateField;
-            }
-            set {
-                if ((this.wLastSeqCapitalFxRateField.Equals(value) != true)) {
-                    this.wLastSeqCapitalFxRateField = value;
-                    this.RaisePropertyChanged("wLastSeqCapitalFxRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wLastSeqCommRate {
-            get {
-                return this.wLastSeqCommRateField;
-            }
-            set {
-                if ((this.wLastSeqCommRateField.Equals(value) != true)) {
-                    this.wLastSeqCommRateField = value;
-                    this.RaisePropertyChanged("wLastSeqCommRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wLastSeqCustCurrency {
-            get {
-                return this.wLastSeqCustCurrencyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLastSeqCustCurrencyField, value) != true)) {
-                    this.wLastSeqCustCurrencyField = value;
-                    this.RaisePropertyChanged("wLastSeqCustCurrency");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wLastSeqCustCurrencyCName {
-            get {
-                return this.wLastSeqCustCurrencyCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLastSeqCustCurrencyCNameField, value) != true)) {
-                    this.wLastSeqCustCurrencyCNameField = value;
-                    this.RaisePropertyChanged("wLastSeqCustCurrencyCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wLastSeqCustFxRate {
-            get {
-                return this.wLastSeqCustFxRateField;
-            }
-            set {
-                if ((this.wLastSeqCustFxRateField.Equals(value) != true)) {
-                    this.wLastSeqCustFxRateField = value;
-                    this.RaisePropertyChanged("wLastSeqCustFxRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wLastSeqNo {
+        public System.Nullable<long> wLastSeqNo {
             get {
                 return this.wLastSeqNoField;
             }
@@ -5301,7 +5081,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wLocalFxRate {
+        public System.Nullable<decimal> wLocalFxRate {
             get {
                 return this.wLocalFxRateField;
             }
@@ -5418,6 +5198,19 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wRateType {
+            get {
+                return this.wRateTypeField;
+            }
+            set {
+                if ((this.wRateTypeField.Equals(value) != true)) {
+                    this.wRateTypeField = value;
+                    this.RaisePropertyChanged("wRateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wRealCapitalHKD {
             get {
                 return this.wRealCapitalHKDField;
@@ -5491,19 +5284,6 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((object.ReferenceEquals(this.wRollTranNoField, value) != true)) {
                     this.wRollTranNoField = value;
                     this.RaisePropertyChanged("wRollTranNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRollTranYearMth {
-            get {
-                return this.wRollTranYearMthField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRollTranYearMthField, value) != true)) {
-                    this.wRollTranYearMthField = value;
-                    this.RaisePropertyChanged("wRollTranYearMth");
                 }
             }
         }
@@ -5600,6 +5380,19 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceCurrCode {
+            get {
+                return this.wSourceCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceCurrCodeField, value) != true)) {
+                    this.wSourceCurrCodeField = value;
+                    this.RaisePropertyChanged("wSourceCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> wStartBy {
             get {
                 return this.wStartByField;
@@ -5608,19 +5401,6 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.wStartByField.Equals(value) != true)) {
                     this.wStartByField = value;
                     this.RaisePropertyChanged("wStartBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wStartByCName {
-            get {
-                return this.wStartByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wStartByCNameField, value) != true)) {
-                    this.wStartByCNameField = value;
-                    this.RaisePropertyChanged("wStartByCName");
                 }
             }
         }
@@ -5665,7 +5445,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wStoreLocal {
+        public System.Nullable<decimal> wStoreLocal {
             get {
                 return this.wStoreLocalField;
             }
@@ -5782,7 +5562,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTips {
+        public System.Nullable<decimal> wTips {
             get {
                 return this.wTipsField;
             }
@@ -5790,32 +5570,6 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.wTipsField.Equals(value) != true)) {
                     this.wTipsField = value;
                     this.RaisePropertyChanged("wTips");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalCurRolling {
-            get {
-                return this.wTotalCurRollingField;
-            }
-            set {
-                if ((this.wTotalCurRollingField.Equals(value) != true)) {
-                    this.wTotalCurRollingField = value;
-                    this.RaisePropertyChanged("wTotalCurRolling");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalCurWinLoss {
-            get {
-                return this.wTotalCurWinLossField;
-            }
-            set {
-                if ((this.wTotalCurWinLossField.Equals(value) != true)) {
-                    this.wTotalCurWinLossField = value;
-                    this.RaisePropertyChanged("wTotalCurWinLoss");
                 }
             }
         }
@@ -5834,19 +5588,6 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpdByCName {
-            get {
-                return this.wUpdByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
-                    this.wUpdByCNameField = value;
-                    this.RaisePropertyChanged("wUpdByCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wUpdDt {
             get {
                 return this.wUpdDtField;
@@ -5855,19 +5596,6 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpdEName {
-            get {
-                return this.wUpdENameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpdENameField, value) != true)) {
-                    this.wUpdENameField = value;
-                    this.RaisePropertyChanged("wUpdEName");
                 }
             }
         }

@@ -21440,6 +21440,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 公司匯率貨幣.
+        /// </summary>
+        public static string txtCompRateCurrCode {
+            get {
+                return ResourceManager.GetString("txtCompRateCurrCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 公司相關戶口.
         /// </summary>
         public static string txtCompRelate {
@@ -23624,6 +23633,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCurrentSettleAmt_MthEnd_Inst {
             get {
                 return ResourceManager.GetString("txtCurrentSettleAmt_MthEnd_Inst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 即時匯率.
+        /// </summary>
+        public static string txtcurrRate {
+            get {
+                return ResourceManager.GetString("txtcurrRate", resourceCulture);
             }
         }
         

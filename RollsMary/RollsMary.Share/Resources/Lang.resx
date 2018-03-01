@@ -26053,4 +26053,11 @@
   <data name="txtReset" xml:space="preserve">
      <value>重設</value>
    </data>
+  <data name="txtCompRateCurrCode" xml:space="preserve">
+     <value>公司匯率貨幣</value>
+   </data>
+  <data name="txtcurrRate" xml:space="preserve">
+     <value>即時匯率</value>
+   </data>
+  
 </root>

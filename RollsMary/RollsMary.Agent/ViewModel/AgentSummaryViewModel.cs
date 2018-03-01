@@ -1990,10 +1990,7 @@ namespace RollsMary.Agent.ViewModel {
                     GetAgentSummaryRt.pAgentCodeIn = _agentCodeIn;
 
 
-                    if (_agentCodeIn != LoginInfo.wIOUCallingList_AgentCodeIn)
-                        LoginInfo.wIOUCallingList_RowID = 0;
 
-                    LoginInfo.wIOUCallingList_AgentCodeIn = _agentCodeIn;
 
                     _isCorrectParam = true;
                 }
@@ -2196,6 +2193,12 @@ namespace RollsMary.Agent.ViewModel {
                     pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
                     pType = ""
                 });
+
+
+                if (GetAgentSummaryRt.pAgentCodeIn != LoginInfo.wIOUCallingList_AgentCodeIn)
+                    LoginInfo.wIOUCallingList_RowID = 0;
+
+                LoginInfo.wIOUCallingList_AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
                 await Task.WhenAll(_Task_agentSummaryRp, _Task_agentAuthRp);
 
