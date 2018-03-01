@@ -12472,7 +12472,7 @@
     <value>代理類別管理</value>
   </data>
   <data name="typeAGENTCONTACTDTL_CORE" xml:space="preserve">
-    <value>代理聯絡記錄</value>
+    <value>客戶聯絡記錄</value>
   </data>
   <data name="typeAGENTCONTACTLST_CORE" xml:space="preserve">
     <value>代理聯絡管理</value>

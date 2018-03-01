@@ -50804,7 +50804,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 代理聯絡記錄.
+        ///   Looks up a localized string similar to 客戶聯絡記錄.
         /// </summary>
         public static string typeAGENTCONTACTDTL_CORE {
             get {
