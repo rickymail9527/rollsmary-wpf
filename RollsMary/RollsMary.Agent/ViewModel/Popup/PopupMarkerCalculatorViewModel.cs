@@ -1259,9 +1259,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     }
 
 
-                    //if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+                    if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
 
-                        var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_IS_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
+                        var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
 
 
                         string[] _TelStr = _TelList.FirstOrDefault().Split(':');
@@ -1282,7 +1282,32 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                         });
 
-                   // }
+                    }
+
+                    if (IOUSplitLst.Where(x => x.wRollSource == "").Any()) {
+
+                        var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_CREDIT_TEL" && x.wType == "SYS").Select(s => s.wValue);
+
+
+                        string[] _TelStr = _TelList.FirstOrDefault().Split(':');
+
+                        _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                            RowID = 0,
+                            wAgentCodeIn = "CREDIT",
+                            wAgentCode_Display = "",
+                            wAgentCName = _TelStr[0],
+                            wKey = "",
+                            wStatus = "",
+                            IsCalled = false,
+                            wCurrCode = UcAmountVM.wCurrCode,
+                            wAmount = UcAmountVM.wAmount,
+                            wType = "DEPT",
+                            wDeptCode = "CREDIT",
+                            wGuid = ""
+
+                        });
+
+                    }
 
 
 
