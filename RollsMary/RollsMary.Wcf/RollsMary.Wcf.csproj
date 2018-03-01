@@ -340,6 +340,7 @@
     <Content Include="ExcelTemplate\RptAccountingIncome.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingSupportComp.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingIncomeDividend.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingCompSalary.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

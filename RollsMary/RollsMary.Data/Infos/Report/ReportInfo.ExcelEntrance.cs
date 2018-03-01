@@ -1065,6 +1065,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptIncomeReport(__valCollect);
                     break;
 
+                //會計各館薪金表
+                case "RCOMPSALARYREPORT":
+                    _rpt = new ExRptCompSalaryReport(__valCollect);
+                    break;
+
                 //業績分紅表
                 case "RINCOMEDIVIDENDREPORT":
                     _rpt = new ExRptIncomeDividendReport(__valCollect);
