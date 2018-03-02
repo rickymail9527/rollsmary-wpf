@@ -1346,15 +1346,18 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         private void CreatePageMarkerDtl() {
 
+            
+
+            CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", "MARKERIVR",
+                new ModelBase() {
+                    bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
+                    bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
+                    bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
+                },
+                ActionType.INSERT);
 
 
-            //CreatePage(typeof(MarkerDtlV2View).Module.Name, typeof(MarkerDtlV2View).FullName, "MARKERIVR",
-            //    new ModelBase() {
-            //        bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
-            //        bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
-            //        bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
-            //    },
-            //    ActionType.INSERT);
+            
 
             PopupClose(true);
 
