@@ -25843,7 +25843,6 @@
   <data name="txtMDChartGroupType_ContactTypeCnt_MEETING" xml:space="preserve">
     <value>本月接觸類型 - 約見</value>
   </data>
-  </data>
   <data name="txtMDChartGroupType_AgentComplaintCnt" xml:space="preserve">
     <value>需求及投訴個案</value>
   </data>  
@@ -26052,8 +26051,6 @@
   <data name="txtcurrRate" xml:space="preserve">
      <value>即時匯率</value>
    </data>
-  
-</root>
   <data name="typeMISCDTL_Core" xml:space="preserve">
     <value>會計什項記錄</value>
   </data>

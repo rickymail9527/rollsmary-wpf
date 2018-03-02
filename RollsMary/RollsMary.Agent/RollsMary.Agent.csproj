@@ -671,6 +671,9 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GenAccessTokenRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GetExcelExportRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.SetBaseRp.datasource" />
     <None Include="Service References\AgentService\AgentService.wsdl" />
     <None Include="Service References\AgentService\AgentService.xsd">
       <SubType>Designer</SubType>
@@ -1300,10 +1303,6 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Marker\RollsMary.Marker.csproj">
-      <Project>{A2872022-41E3-4176-8A26-49A45AC8EFE5}</Project>
-      <Name>RollsMary.Marker</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

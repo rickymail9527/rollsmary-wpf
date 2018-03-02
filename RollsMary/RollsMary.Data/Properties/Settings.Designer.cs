@@ -143,5 +143,15 @@ namespace RollsMary.Data.Properties {
                 return ((string)(this["RollsmaryConnectionString1"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa")]
+        public string CRMConnectionString2 {
+            get {
+                return ((string)(this["CRMConnectionString2"]));
+            }
+        }
     }
 }

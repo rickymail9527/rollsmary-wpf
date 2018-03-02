@@ -4,7 +4,6 @@ using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Marker.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -1349,13 +1348,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
 
 
-            CreatePage(typeof(MarkerDtlV2View).Module.Name, typeof(MarkerDtlV2View).FullName, "MARKERIVR",
-                new ModelBase() {
-                    bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
-                    bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
-                    bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
-                },
-                ActionType.INSERT);
+            //CreatePage(typeof(MarkerDtlV2View).Module.Name, typeof(MarkerDtlV2View).FullName, "MARKERIVR",
+            //    new ModelBase() {
+            //        bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
+            //        bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
+            //        bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
+            //    },
+            //    ActionType.INSERT);
 
             PopupClose(true);
 

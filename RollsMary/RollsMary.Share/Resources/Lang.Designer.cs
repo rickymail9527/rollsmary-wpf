@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -1132,15 +1132,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to AUD.
-        /// </summary>
-        public static string AUD {
-            get {
-                return ResourceManager.GetString("AUD", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 業務發展部助理.
         /// </summary>
         public static string AuthIdentityASSISTANT {
@@ -1974,15 +1965,6 @@ namespace RollsMary.Share.Resources {
         public static string ChipTranTypeB {
             get {
                 return ResourceManager.GetString("ChipTranTypeB", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to CNY.
-        /// </summary>
-        public static string CNY {
-            get {
-                return ResourceManager.GetString("CNY", resourceCulture);
             }
         }
         
@@ -10582,15 +10564,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HKD.
-        /// </summary>
-        public static string HKD {
-            get {
-                return ResourceManager.GetString("HKD", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 酒店.
         /// </summary>
         public static string Hotel {
@@ -10704,15 +10677,6 @@ namespace RollsMary.Share.Resources {
         public static string ko_KO {
             get {
                 return ResourceManager.GetString("ko-KO", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to KRW.
-        /// </summary>
-        public static string KRW {
-            get {
-                return ResourceManager.GetString("KRW", resourceCulture);
             }
         }
         
@@ -13210,15 +13174,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PHP.
-        /// </summary>
-        public static string PHP {
-            get {
-                return ResourceManager.GetString("PHP", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 生日.
         /// </summary>
         public static string Place_txtBirthday {
@@ -15123,15 +15078,6 @@ namespace RollsMary.Share.Resources {
         public static string tShutDown {
             get {
                 return ResourceManager.GetString("tShutDown", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TWD.
-        /// </summary>
-        public static string TWD {
-            get {
-                return ResourceManager.GetString("TWD", resourceCulture);
             }
         }
         
@@ -62643,15 +62589,6 @@ namespace RollsMary.Share.Resources {
         public static string UsageType_TranApps {
             get {
                 return ResourceManager.GetString("UsageType_TranApps", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to USD.
-        /// </summary>
-        public static string USD {
-            get {
-                return ResourceManager.GetString("USD", resourceCulture);
             }
         }
         

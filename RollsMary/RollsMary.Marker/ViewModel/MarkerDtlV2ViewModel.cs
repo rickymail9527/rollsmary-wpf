@@ -1224,7 +1224,6 @@ namespace RollsMary.Marker.ViewModel {
         public bool IsRateTypeEnable {
             get {
                 bool IsContain = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
-        public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation)); } }
 
                 return IsEnabled && !IsContain;
             }

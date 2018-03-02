@@ -6379,7 +6379,7 @@
       <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
-</Database>  <Function Name="spq.GetAgentSummary_ExpTran_ByExpCategory" Method="GetAgentSummary_ExpTran_ByExpCategory">
+  <Function Name="spq.GetAgentSummary_ExpTran_ByExpCategory" Method="GetAgentSummary_ExpTran_ByExpCategory">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
     <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(20)" />

@@ -5688,13 +5688,7 @@ namespace RollsMary.Core.CoreService {
         private System.Nullable<decimal> wFxRate_MthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wToCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wToCurrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wToENameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5811,19 +5805,6 @@ namespace RollsMary.Core.CoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wToCName {
-            get {
-                return this.wToCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wToCNameField, value) != true)) {
-                    this.wToCNameField = value;
-                    this.RaisePropertyChanged("wToCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wToCurrCode {
             get {
                 return this.wToCurrCodeField;
@@ -5832,19 +5813,6 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
                     this.wToCurrCodeField = value;
                     this.RaisePropertyChanged("wToCurrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wToEName {
-            get {
-                return this.wToENameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wToENameField, value) != true)) {
-                    this.wToENameField = value;
-                    this.RaisePropertyChanged("wToEName");
                 }
             }
         }
