@@ -5844,6 +5844,9 @@
   <data name="txtCNY" xml:space="preserve">
     <value>人民幣</value>
   </data>
+  <data name="txtCNYRolling" xml:space="preserve">
+    <value>人民幣轉碼</value>
+  </data>
   <data name="txtCNYToHKD" xml:space="preserve">
     <value>人民幣兌港幣</value>
   </data>
@@ -26023,6 +26026,15 @@
   <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
     <value>新增批額使用狀況 - 已用</value>
   </data>
+  <data name="typeMISCDTL_Core" xml:space="preserve">
+    <value>會計什項記錄</value>
+  </data>
+  <data name="typeMISCLST_Core" xml:space="preserve">
+    <value>會計什項管理</value>
+  </data>
+  <data name="msg_DataChanged_IsDiscard" xml:space="preserve">
+    <value>資料已更改, 是否放棄</value>
+  </data>
   <data name="txtUser" xml:space="preserve">
     <value>用戶</value>
   </data>
@@ -26178,5 +26190,128 @@
   </data>
   <data name="wRewardsCutOff10K" xml:space="preserve">
     <value>禮遇金(萬)</value>
+  </data>
+  <data name="typeINCOMEDTL_Core" xml:space="preserve">
+    <value>薪金調整表記錄</value>
+  </data>
+  <data name="typeINCOMELST_Core" xml:space="preserve">
+    <value>薪金調整表管理</value>
+  </data>
+  <data name="txtTeaTimeInfo" xml:space="preserve">
+    <value>茶資</value>
+  </data>
+  <data name="txtCardAmount" xml:space="preserve">
+    <value>刷卡數</value>
+  </data>
+  <data name="txtDividendsAmount" xml:space="preserve">
+    <value>業績分紅</value>
+  </data>
+  <data name="txtExpenseCardAmount" xml:space="preserve">
+    <value>咭消費數</value>
+  </data>
+  <data name="txtTeaTimeInfoRatio" xml:space="preserve">
+    <value>茶資份數</value>
+  </data>
+  <data name="txtWinLossDividendsAmount" xml:space="preserve">
+    <value>殺數分紅份數</value>
+  </data>
+  <data name="typeRACCOUNTINGSHAREDITEM_Report" xml:space="preserve">
+    <value>澳門區各項攤分</value>
+  </data>
+  <data name="typeACCOUNTINGSUPPORTCOMPLST_Core" xml:space="preserve">
+    <value>支援各館分配表管理</value>
+  </data>
+  <data name="typeACCOUNTINGSUPPORTCOMPDTL_Core" xml:space="preserve">
+    <value>支援各館分配表記錄</value>
+  </data>
+  <data name="txtSupCompTips" xml:space="preserve">
+    <value>支援場館(水錢)</value>
+  </data>
+  <data name="typeRACCOUNTINGSUPPORTCOMP_Report" xml:space="preserve">
+    <value>支援各館分配表</value>
+  </data>
+  <data name="txtBuyWynnPointComm" xml:space="preserve">
+    <value>賣永利積分佣金</value>
+  </data>
+  <data name="typeINCOMELST_Report" xml:space="preserve">
+    <value>薪金調整表</value>
+  </data>
+  <data name="typeRINCOMEREPORT_Report" xml:space="preserve">
+    <value>薪金調整表</value>
+  </data>
+  <data name="typeBONUSRATESETLST_Core" xml:space="preserve">
+    <value>股東分紅比例設定</value>
+  </data>
+  <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
+    <value>支援各館分配表</value>
+  </data>
+  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
+    <value>轉碼倍數分紅記錄</value>
+  </data>
+  <data name="wExpiryYearMth" xml:space="preserve">
+    <value>到期月份</value>
+  </data>
+  <data name="txtBonusRate" xml:space="preserve">
+    <value>分紅比例</value>
+  </data>
+  <data name="txtBonusRateRolling" xml:space="preserve">
+    <value>轉碼倍數</value>
+  </data>
+  <data name="txtBonusRollingMulti" xml:space="preserve">
+    <value>倍</value>
+  </data>
+  <data name="txtEqualOrAbove" xml:space="preserve">
+    <value>等於或大於</value>
+  </data>
+  <data name="txtEqualOrBelow" xml:space="preserve">
+    <value>等於或細於</value>
+  </data>
+  <data name="txtPercentageSign" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="txtBonusRateInPercent" xml:space="preserve">
+    <value>分紅比例%</value>
+  </data>
+  <data name="txtValueEqualOrAbove" xml:space="preserve">
+    <value>{0}或以上</value>
+  </data>
+  <data name="txtValueEqualOrBelow" xml:space="preserve">
+    <value>{0}或以下</value>
+  </data>
+  <data name="msgRecordIsOverlayed" xml:space="preserve">
+    <value>記錄已重疊</value>
+  </data>
+  <data name="typeINCOMEDIVIDENDDTL_Core" xml:space="preserve">
+    <value>業績分紅表記錄</value>
+  </data>
+  <data name="typeINCOMEDIVIDENDLST_Core" xml:space="preserve">
+    <value>業績分紅表管理</value>
+  </data>
+  <data name="typeINCOMEDIVIDENDLST_Report" xml:space="preserve">
+    <value>業績分紅表</value>
+  </data>
+  <data name="typeRINCOMEDIVIDENDREPORT_Report" xml:space="preserve">
+    <value>業績分紅表</value>
+  </data>
+  <data name="typeCOMPSALARYDTL_Core" xml:space="preserve">
+    <value>會計各館薪金記錄</value>
+  </data>
+  <data name="typeCOMPSALARYLST_Core" xml:space="preserve">
+    <value>會計各館薪金管理</value>
+  </data>
+  <data name="typeCOMPSALARYLST_Report" xml:space="preserve">
+    <value>會計各館薪金表</value>
+  </data>
+  <data name="typeRSALARYREPORT_Report" xml:space="preserve">
+    <value>會計各館薪金表</value>
+  </data>
+  <data name="typeEXPDTL_Core" xml:space="preserve">
+    <value>各項費用記錄</value>
+  </data>
+  <data name="typeEXPLST_Core" xml:space="preserve">
+    <value>各項費用管理</value>
+  </data>
+  <data name="txtExpenseByComm" xml:space="preserve">
+    <value>包佣數</value>
   </data>
 </root>
