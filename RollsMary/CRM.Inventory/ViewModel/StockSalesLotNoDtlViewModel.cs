@@ -128,7 +128,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData(long pRowID) {
             try {
                 GetStockSalesItemRt _rt = new GetStockSalesItemRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockSalesItemRp _u = _repository.GetStockSalesItem(_rt);
                 if (_u.msg == "OK") {
@@ -194,6 +195,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = StockSalesItemResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockSalesItemRp _rp = _repository.SetStockSalesItem(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -241,9 +243,12 @@ namespace CRM.Inventory.ViewModel {
                     pLotNo = "",
                     pVendorRid = 0,
                     pPurchaseStatus = "",
+                    pDepartmentCode = "",
+                    pWarehouseRidXML = null,
                     pStatus = ' ',
                     pPageNum = 1,
-                    pPageSize = 999999
+                    pPageSize = 999999,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetPurchaseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedLotNo) ? "0" : SelectedLotNo)).ToList())
@@ -257,7 +262,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-       
+
     }
 
 }

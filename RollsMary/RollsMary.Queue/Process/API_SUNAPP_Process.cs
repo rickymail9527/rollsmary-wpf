@@ -43,7 +43,7 @@ namespace RollsMary.Queue {
                                             {"agent_cn_name", _uoAgent.wCName},
                                             {"agent_en_name", _uoAgent.wEName},
                                             {"sex", _uoAgent.wSex.ToString()},
-                                            {"account_type_name", AgentAccountTypeLst.Options.Where(w => w.Key == _uoAgent.wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""},
+                                            {"account_type_name", AgentAccountTypeLst.Options_All.Where(w => w.Key == _uoAgent.wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""},
                                             {"nationality", _uoAgent.wNationality},
                                             {"birth_date", _uoAgent.wBirthDate == null? "":_uoAgent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
                                             {"id_card_no", _uoAgent.wIDNo},

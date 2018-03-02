@@ -80,16 +80,18 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wIsVoid { get; set; }
 
+        private string _wAgentTotCustCurTableBal;
         public string wAgentTotCustCurTableBal {
             get {
                 string _rtn = Environment.NewLine;
 
                 _rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_CNY), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " CNY") + Environment.NewLine;
                 _rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_HKD), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " HKD") + Environment.NewLine;
-                _rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_PHP), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " PHP") + Environment.NewLine;
+                //_rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_PHP), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " PHP") + Environment.NewLine;
 
                 return _rtn;
             }
+            set { _wAgentTotCustCurTableBal = value; }
         }
     }
 }

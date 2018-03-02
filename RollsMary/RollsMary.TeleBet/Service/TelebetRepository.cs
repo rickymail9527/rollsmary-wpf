@@ -722,5 +722,29 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetEasyBetGameHistBySessionIDRp> GetEasyBetGameHistBySessionIDAsync(GetEasyBetGameHistBySessionIDRt pRt) {
+            GetEasyBetGameHistBySessionIDRp _rtn = new GetEasyBetGameHistBySessionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetEasyBetGameHistBySessionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetEasyBetGameRollingHistBySessionIDRp> GetEasyBetGameRollingHistBySessionIDAsync(GetEasyBetGameRollingHistBySessionIDRt pRt) {
+            GetEasyBetGameRollingHistBySessionIDRp _rtn = new GetEasyBetGameRollingHistBySessionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetEasyBetGameRollingHistBySessionIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

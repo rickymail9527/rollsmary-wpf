@@ -237,12 +237,12 @@
                                 <b:TextBoxEx Text="{Binding IOUTranResult.wPenaltyRate, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="{Binding IsEnableCreditDayRate}" PreviewTextInput="NumberValidationTextBox" Width="50" Style="{StaticResource TextBoxStyle}" />
                                 <Button Command="{Binding EditCreditDayRateCommand}" Style="{StaticResource GridEditButton}" />
 
-                                <CheckBox x:Name="chkBadDebt" VerticalAlignment="Center" HorizontalAlignment="Left" VerticalContentAlignment="Center"
+                                <!--<CheckBox x:Name="chkBadDebt" VerticalAlignment="Center" HorizontalAlignment="Left" VerticalContentAlignment="Center"
                                       Content="{x:Static lang:Lang.txtBadDebt}" Margin="35,0,0,0">
                                     <CheckBox.IsChecked>
                                         <Binding Mode="TwoWay" Path="IOUTranResult.wBadDebt" Converter="{StaticResource CheckBoxValConverter}"  NotifyOnValidationError="True" ValidatesOnExceptions="True" />
                                     </CheckBox.IsChecked>
-                                </CheckBox>
+                                </CheckBox>-->
                             </StackPanel>
                             <!--合同編號-->
                             <StackPanel x:Name="spIOUContractNo"  Visibility="{Binding IsVisIOUContractNo}" Orientation="Horizontal" Margin="0,5,0,10">

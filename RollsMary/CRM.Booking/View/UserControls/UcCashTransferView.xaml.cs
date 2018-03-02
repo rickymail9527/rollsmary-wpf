@@ -1,6 +1,4 @@
-﻿using System;
-using RollsMary.Base.View;
-using CRM.Booking.ViewModel;
+﻿using RollsMary.Base.View;
 
 namespace CRM.Booking.View.UserControls {
     /// <summary>
@@ -8,12 +6,6 @@ namespace CRM.Booking.View.UserControls {
     /// </summary>
     public partial class UcCashTransferView : BaseCore {
         public UcCashTransferView() {
-            this.DataContext = ViewModelLocator.UcCashTransferViewMain(null);
-            InitializeComponent();
-        }
-
-        public UcCashTransferView(string pKey = null) {
-            this.DataContext = ViewModelLocator.UcCashTransferViewMain(pKey);
             InitializeComponent();
         }
     }

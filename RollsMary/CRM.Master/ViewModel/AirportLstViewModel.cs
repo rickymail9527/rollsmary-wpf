@@ -75,7 +75,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
             GetFilterResult(true);
-            LoadAirportData();
+            //LoadAirportData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -180,6 +181,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetAirportRt rt = new SetAirportRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetAirport(rt, ActionType.DELETE);
@@ -230,7 +232,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = __statusKey,
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
-                    bPageSize = __UcPagerVM.PageSize
+                    bPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAirportRp _u = await __repository.GetAirportAsync(_rt);
 

@@ -701,14 +701,18 @@ namespace RollsMary.Place.ViewModel {
                         foreach (CustItemModel _c in _fm.wCustList) {
                             if ((_c.wSeatID ?? 0) == 0 && _c.wDisplayID == 0) {
                                 int _seatID = 1;
-                                while (_seatID <= 8) {
+                                //20171212 Task #41018 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+                                while (_seatID <= 9) {
                                     if (!_seatList.Contains(_seatID)) {
                                         _c.wSeatID = _seatID;
                                         _seatList.Add(_seatID);
                                         break;
                                     }
 
-                                    _seatID++;
+                                    _seatID++; 
+                                    if (_seatID == 4) {//Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+                                        _seatID++;
+                                    }
                                 }
                             }
                             //這裡加上判斷wDisplayID為0的原因是因為要獲取座位的坐標，所以在load完的時候就給wDisplayID賦值過了
@@ -734,7 +738,8 @@ namespace RollsMary.Place.ViewModel {
                         foreach (CustItemModel _c in _fm.wCustList) {
                             if ((_c.wDisplayID) == 0) {
                                 int _tableSeatID = 1;
-                                while (_tableSeatID <= 8) {
+                                //20171212 Task #41018 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+                                while (_tableSeatID <= 9) {
                                     if (!_seatList.Contains(_tableSeatID)) {
                                         _c.wDisplayID = _tableSeatID;
                                         _seatList.Add(_tableSeatID);
@@ -742,6 +747,9 @@ namespace RollsMary.Place.ViewModel {
                                     }
 
                                     _tableSeatID++;
+                                    if (_tableSeatID == 4) {//Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+                                        _tableSeatID++;
+                                    }
                                 }
                             }
                         }

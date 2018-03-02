@@ -2,7 +2,7 @@
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class GetCustomQueryLstByTargetGroup_ShareRt {
+    public class GetCustomQueryLstByTargetGroup_ShareRt : BaseListRt {
         [DataMember]
         public string pQueryCategory { get; set; }
 

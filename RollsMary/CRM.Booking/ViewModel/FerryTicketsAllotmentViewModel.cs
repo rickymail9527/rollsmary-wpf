@@ -146,6 +146,7 @@ namespace CRM.Booking.ViewModel {
                 SetAllotmentsofFerryRecordRt rt = new SetAllotmentsofFerryRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 _repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ferry Ticket Allotment Delete", ex.Message));
@@ -434,7 +435,8 @@ namespace CRM.Booking.ViewModel {
             if (IsVisibleCnt) {
                 _UcPagerVM.PageSize = 20;
             }
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -474,7 +476,9 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                pStatus = __statusKey,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -559,7 +563,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             DataList<Option> _routeList = new DataList<Option>();
-            var _u = _repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+            var _u = _repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
             _routeList.Add(new Option { Title = string.Empty, Key = "0" });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (var result in _u.wLst) {

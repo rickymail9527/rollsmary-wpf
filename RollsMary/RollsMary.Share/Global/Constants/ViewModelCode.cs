@@ -38,6 +38,9 @@
         public const string POPUPAGENTCONTACTLIST = "POPUPAGENTCONTACTLIST";
         public const string UCMDAGENTTRIPLIST = "UCMDAGENTTRIPLIST";
         public const string POPUPTEAMMEMBERLIST = "POPUPTEAMMEMBERLIST";
+        public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
+        public const string UCMDTEAMLIST = "UCMDTEAMLIST";
+        public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
 
         //Place
         public const string PLACE = "PLACE";
@@ -49,8 +52,7 @@
         public const string PLACE_FLOOR_PLAN = "PLACE_FLOOR_PLAN";
         public const string OPERATINGAPPROVAL = "OPERATINGAPPROVAL";
         public const string PLACE_NOTIFYAPPROVAL = "PLACE_NOTIFYAPPROVAL";
-        public const string POP_CUSTOMERTRAVEL = "POP_CUSTOMERTRAVEL";
-        public const string POP_CUSTOMERADDTRAVEL = "POP_CUSTOMERADDTRAVEL";
+        public const string PLACEV2TRIP = "PLACEV2TRIP";
         public const string PLACEMANAGEMENT = "PLACEMANAGEMENT";
         public const string UCCAPTIALROLLDTL = "UCCAPTIALROLLDTL";
         public const string PLACEV2 = "PLACEV2";
@@ -241,6 +243,8 @@
         public const string PLACE_TRIPLST = "PLACE_TRIPLST";
         public const string TRIPDTLRELATE = "TRIPDTLRELATE";
         public const string SERVICE_COUNTER_LOGBOOK = "SERVICE_COUNTER_LOGBOOK";
+        public const string SERVICE_COUNTER_RELATIVETOLOGDTBOOK = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
+        public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -263,6 +267,8 @@
         public const string UCDATESHIFT = "UCDATESHIFT";
         public const string UCAGENTFOLLOW = "UCAGENTFOLLOW";
         public const string POPUPUPLOADFILE = "POPUPUPLOADFILE";
+        public const string BOOKINGPOPUPUPLOADFILE = "BOOKINGPOPUPUPLOADFILE";
+        public const string CONTACTPOPUPUPLOADFILE = "CONTACTPOPUPUPLOADFILE";
         public const string POPUPCRMUPLOADFILE = "POPUPCRMUPLOADFILE";
         public const string UCINTRANGE = "UCINTRANGE";
         public const string UCPHOTO = "UCPHOTO";
@@ -421,6 +427,7 @@
         public const string MARKERDRETURNDTL_C = "MARKERDRETURNDTL_C";
         public const string MARKERRETURNDTL = "MARKERRETURNDTL";
         public const string MARKERRETURNDTL_C = "MARKERRETURNDTL_C";
+        public const string MARKERROVEREFNOLST = "MARKERROVEREFNOLST";
 
         //Marker V2
         public const string MARKERDTLV2 = "MARKERDTLV2";
@@ -460,6 +467,8 @@
         public const string TELEBETCUSTLOGDTL = "TELEBETCUSTLOGDTL";
         public const string TELEBETROLLINGREQUESTLST = "TELEBETROLLINGREQUESTLST";
         public const string TELEBETTRANLST = "TELEBETTRANLST";
+        public const string POPUPEASYBETGAMEHIST = "POPUPEASYBETGAMEHIST";
+        public const string POPUPEASYBETGAMEROLLINGHIST = "POPUPEASYBETGAMEROLLINGHIST";
 
         public const string OTHERJUNKETLST = "OTHERJUNKETLST";
         public const string OTHERJUNKETDTL = "OTHERJUNKETDTL";
@@ -792,6 +801,9 @@
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
 
+        public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
+        public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
+
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
         public const string LOOKUPDTL_RELATE = "LOOKUPDTL_RELATE";
@@ -890,6 +902,9 @@
         public const string CRM_UCTASKSHEETLST = "CRM_UCTASKSHEETLST";
         public const string WORK_LOGBOOK = "WORK_LOGBOOK";
 
+        ////CRM  TASK Sheet 工作日誌-相關員工
+        public const string CRM_TASKSHEETFOLLOW = "CRM_TASKSHEETFOLLOW";
+
         //CRM Task Sheet 
         public const string CRM_TASKSHEETDTL = "CRM_TASKSHEETDTL";
         public const string CRM_POPUPTASKSHEET = "CRM_POPUPTASKSHEET";
@@ -911,6 +926,25 @@
         public const string AGENTMDLST = "AGENTMDLST";
         public const string MD_ACCOUNTDATAANALYSIS = "MD_ACCOUNTDATAANALYSIS";
         public const string MD_ACCOUNTDATATRACKING = "MD_ACCOUNTDATATRACKING";
+        public const string MD_ACCOUNTDATAANALYSISV2 = "MD_ACCOUNTDATAANALYSISV2";
+        public const string UCMDCHARTACCOUNTSTRUCTURE = "UCMDCHARTACCOUNTSTRUCTURE";
+        public const string UCMDCHARTACHIEVE = "UCMDCHARTACHIEVE";
+        public const string UCMDCHARTAGENT = "UCMDCHARTAGENT";
+        public const string UCMDCHARTMARKER = "UCMDCHARTMARKER";
+        public const string UCMDCHARTLOCATION = "UCMDCHARTLOCATION";
+        public const string UCMDCHARTPLACEIN = "UCMDCHARTPLACEIN";
+        public const string UCMDCHARTCONTACT = "UCMDCHARTCONTACT";
+        public const string UCMDCHARTNOOFDAYS = "UCMDCHARTNOOFDAYS";
+        public const string UCMDCHARTRATIO = "UCMDCHARTRATIO";
+        public const string UCMDCHARTPRODUCT = "UCMDCHARTPRODUCT";
+        public const string UCMDCHARTCREDIT = "UCMDCHARTCREDIT";
+        public const string UCMDAPPOINTMENT = "UCMDAPPOINTMENT";
+        public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
+        public const string UCMDCHARTDATING = "UCMDCHARTDATING";
+        public const string UCMDCHARTDINING = "UCMDCHARTDINING";
+
+        //客戶組別分析
+        public const string TEAMANALYSIS = "TEAMANALYSIS";
 
         // Show Ticket Booking
         public const string BOOKINGSHOWTICKETLST = "BOOKINGSHOWTICKETLST";
@@ -956,6 +990,7 @@
         public const string PROMOTIONSMSAGENTPREVIEW = "CRM_PROMOTIONSMSAGENTPREVIEW";
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
+        public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
@@ -1025,5 +1060,13 @@
         //CRM旅遊套票類型
         public const string TRAVELPACKAGETYPEDTL = "TRAVELPACKAGETYPEDTL";
         public const string TRAVELPACKAGETYPELST = "TRAVELPACKAGETYPELST";
+
+        //事件管理功能
+        public const string CRMEVENTDTL = "CRMEVENTDTL";
+        public const string CRMEVENTLST = "CRMEVENTLST";
+
+        //MD Role Target Setting
+        public const string ROLETARGETLST = "ROLETARGETLST";
+        public const string ROLETARGETDTL = "ROLETARGETDTL";
     }
 }

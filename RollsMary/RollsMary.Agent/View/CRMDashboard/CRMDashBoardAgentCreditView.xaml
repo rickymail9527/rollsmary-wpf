@@ -83,14 +83,25 @@
                                 <StackPanel Orientation="Horizontal" Margin="10">
                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCreditLabel}"/>
                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
-                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wAgentCreditLabel}" Width="250"/>
+                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wAgentCreditLabel}" Width="250" TextWrapping="WrapWithOverflow"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Margin="10">
                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtIOUExpireDate}"/>
                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
-                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wCreditExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"  Width="250"/>
-                                    
+                                    <TextBlock Text="{Binding wCreditExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"  Width="250">
+                                        <TextBlock.Style>
+                                            <Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding wIsExpireDate}" Value="True">
+                                                        <Setter Property="Foreground" Value="Red"></Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                                
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
                                 </StackPanel>
 
                             </StackPanel>

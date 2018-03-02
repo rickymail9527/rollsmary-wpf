@@ -21,6 +21,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ListView_Template.xaml"/>
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
                         <Setter.Value>
@@ -71,9 +72,12 @@
                                         <StackPanel Orientation="Horizontal">
                                             <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <!--<Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}"/>-->
                                             <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}"/>
+                                                            IsEnabled="{Binding wIsAllowDel}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -96,7 +100,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wPurchaseStatus}" DisplayMemberBinding="{Binding wPurchaseStatusName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"/>
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

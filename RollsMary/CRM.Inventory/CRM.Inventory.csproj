@@ -82,6 +82,7 @@
     <Compile Include="Model\Extend\GetItemSerialLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetStockInventorySummaryLstResult.cs" />
     <Compile Include="Model\Extend\GetStockMovementDtlLstByItemResult.cs" />
+    <Compile Include="Model\Extend\GetStockAdjustmentItemLstResult.cs" />
     <Compile Include="Model\Extend\GetStockSalesDtlLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetStockAdjustmentDtlLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetPurchaseDtlLstByItemResult.cs" />
@@ -98,6 +99,10 @@
     <Compile Include="Model\Extend\GetPurchaseLstResult.cs" />
     <Compile Include="Model\Extend\GetItemLstResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provider\DeptSuggestionProvider.cs" />
+    <Compile Include="Provider\ItemSuggestionProvider.cs" />
+    <Compile Include="Provider\ItemCategorySuggestionProvider.cs" />
+    <Compile Include="Provider\WarehouseSuggestionProvider.cs" />
     <Compile Include="Provider\CompNoSuggestionProvider.cs" />
     <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
     <Compile Include="Provider\VendorNameSuggestionProvider.cs" />
@@ -243,6 +248,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockAdjustmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockMovementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockSalesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

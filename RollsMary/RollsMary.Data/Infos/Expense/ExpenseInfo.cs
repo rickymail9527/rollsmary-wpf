@@ -478,7 +478,7 @@ namespace RollsMary.Data.Infos.Expense {
             using (ExpenseDataContext _dc = new ExpenseDataContext(connectionString_rpt)) {
                 _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                return _dc.GetSysTable_ByItemCode_Expense("UOAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                return _dc.GetSysTable_ByItemCode_Expense("UOAPP_URL").Select(s => s.wValue).FirstOrDefault().Trim() ?? "";
             }
 
         }
@@ -529,29 +529,32 @@ namespace RollsMary.Data.Infos.Expense {
                     string __errMsg = "";
                     //_dc.WriteApiLog(mainCompNo, "updateMemberCard", "", "", "O", "RollsMary", "", 0, _rtn.RowID, "O", null, "", ref __errorCode, ref __errMsg); -- Cancel CRM2011 Old API 20160323
 
-                    if (_rtn.wType == "3") {
-                        _uoRtn = _dc.GetAgentForUOApi(_rtn.wAgentCodeIn).FirstOrDefault();
-                        if (_uoRtn != null) {
-                            _dict = new Dictionary<string, string>()
-                            {
-                            {"acsid", _uoRtn.wAgentCodeIn},
-                            {"AgentType", _uoRtn.wType},
-                            {"AgentCode", _uoRtn.wAgentCode},
-                            {"CardNo", _uoRtn.wStatus == 'A' ? _rtn.wCardNo : string.Empty},
-                            {"AgentCName", _uoRtn.wCName},
-                            {"AgentEName", _uoRtn.wEName},
-                            {"Sex", _uoRtn.wSex.ToString()},
-                            {"Nationality", _uoRtn.wNationality},
-                            {"AccountTypeName", ""},
-                            {"BirthDate", _uoRtn.wBirthDate == null? "" : _uoRtn.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
-                            {"Tel", ""},
-                            {"IdCardNo", _uoRtn.wIDNo},
-                            {"IdCardType", _uoRtn.wIDType},
-                            {"ActionType", "U"},
-                            {"Status", _uoRtn.wStatus == 'A' ? "A" : "D"},
-                        };
 
-                            PostDataToRESTSimple(mainCompNo, _dc, UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _uoRtn.RowId, false);
+                    if (_rtn.wType == "3") {
+                        if (UOAppAddress() != "") {
+                            _uoRtn = _dc.GetAgentForUOApi(_rtn.wAgentCodeIn).FirstOrDefault();
+                            if (_uoRtn != null) {
+                                _dict = new Dictionary<string, string>()
+                                {
+                                    {"acsid", _uoRtn.wAgentCodeIn},
+                                    {"AgentType", _uoRtn.wType},
+                                    {"AgentCode", _uoRtn.wAgentCode},
+                                    {"CardNo", _uoRtn.wStatus == 'A' ? _rtn.wCardNo : string.Empty},
+                                    {"AgentCName", _uoRtn.wCName},
+                                    {"AgentEName", _uoRtn.wEName},
+                                    {"Sex", _uoRtn.wSex.ToString()},
+                                    {"Nationality", _uoRtn.wNationality},
+                                    {"AccountTypeName", ""},
+                                    {"BirthDate", _uoRtn.wBirthDate == null? "" : _uoRtn.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
+                                    {"Tel", ""},
+                                    {"IdCardNo", _uoRtn.wIDNo},
+                                    {"IdCardType", _uoRtn.wIDType},
+                                    {"ActionType", "U"},
+                                    {"Status", _uoRtn.wStatus == 'A' ? "A" : "D"},
+                                };
+
+                                PostDataToRESTSimple(mainCompNo, _dc, UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _uoRtn.RowId, false);
+                            }
                         }
                     }
                 }

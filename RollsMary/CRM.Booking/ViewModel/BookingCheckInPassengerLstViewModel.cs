@@ -86,7 +86,8 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -134,7 +135,8 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key == " " ? null : __spvm.UcList1VM.Key;
-            LoadData();
+            UcPagerVM.PageNum = 1;
+            //LoadData();This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -266,6 +268,7 @@ namespace CRM.Booking.ViewModel {
             rt.pLst = resultList.ToArray();
             rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
             rt.bMainCompNo = LoginInfo.wCompMainNo;
+            rt.bIp = LoginInfo.wCurrentIp;
             SetPassengerDetailsRp _rp = __repository.SetPassengerDetails(rt, ParamIn.bActionType);
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Passenger Info Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -327,7 +330,8 @@ namespace CRM.Booking.ViewModel {
                 pwStatus = string.IsNullOrEmpty(__statusKey) ? "" : __statusKey,
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {

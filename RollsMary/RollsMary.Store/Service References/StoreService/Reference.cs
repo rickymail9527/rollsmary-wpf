@@ -2507,7 +2507,7 @@ namespace RollsMary.Store.StoreService {
         private string wHoldRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wIOURefNoField;
+        private string wIOUGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wResponseStatusField;
@@ -2759,14 +2759,14 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wIOURefNo {
+        public string wIOUGuid {
             get {
-                return this.wIOURefNoField;
+                return this.wIOUGuidField;
             }
             set {
-                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
-                    this.wIOURefNoField = value;
-                    this.RaisePropertyChanged("wIOURefNo");
+                if ((object.ReferenceEquals(this.wIOUGuidField, value) != true)) {
+                    this.wIOUGuidField = value;
+                    this.RaisePropertyChanged("wIOUGuid");
                 }
             }
         }
@@ -9494,6 +9494,9 @@ namespace RollsMary.Store.StoreService {
         private System.Nullable<long> wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wDaysLeftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wDaysPassedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9784,6 +9787,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wCustomerRidField.Equals(value) != true)) {
                     this.wCustomerRidField = value;
                     this.RaisePropertyChanged("wCustomerRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wDaysLeft {
+            get {
+                return this.wDaysLeftField;
+            }
+            set {
+                if ((this.wDaysLeftField.Equals(value) != true)) {
+                    this.wDaysLeftField = value;
+                    this.RaisePropertyChanged("wDaysLeft");
                 }
             }
         }

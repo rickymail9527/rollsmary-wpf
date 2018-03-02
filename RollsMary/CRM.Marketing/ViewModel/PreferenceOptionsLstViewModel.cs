@@ -195,8 +195,8 @@ namespace CRM.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -216,7 +216,8 @@ namespace CRM.Marketing.ViewModel {
                     pPreferenceCd = __preferenceCd,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = __UcPagerVM.PageNum,
-                    pPageSize = __UcPagerVM.PageSize
+                    pPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPreferenceOptionsLstRp _u = __repository.GetPreferenceOptionsLst(_rt);
 
@@ -272,7 +273,8 @@ namespace CRM.Marketing.ViewModel {
                     pPreferenceCd = "",
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    pPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPreferenceOptionsLstRp _u = __repository.GetPreferenceOptionsLst(_rt);
 

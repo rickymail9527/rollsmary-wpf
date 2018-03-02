@@ -206,7 +206,24 @@ namespace CRM.Master.ViewModel {
                 Set(() => LineGrpText, ref __lineGrpText, value);
             }
         }
-
+        private string __counterName;
+        public string CounterName {
+            get {
+                return __counterName;
+            }
+            set {
+                Set(() => CounterName, ref __counterName, value);
+            }
+        }
+        private string __lineGrpName;
+        public string LineGrpName {
+            get {
+                return __lineGrpName;
+            }
+            set {
+                Set(() => LineGrpName, ref __lineGrpName, value);
+            }
+        }
         private ObservableCollection<Option> __voucherStatusLst;
         public ObservableCollection<Option> VoucherStatusLst {
             get { return __voucherStatusLst; }
@@ -336,6 +353,38 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //出票場館
+            if (SelectedCounter == null) {
+                if (!string.IsNullOrWhiteSpace(CounterName) && CounterLst != null && CounterLst.Count > 0) {
+                    if (CounterLst.Where(obj => obj.Title == CounterName).ToList().Count == 0) {
+                        CounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wSellingCounter)));
+                        return false;
+                    } else {
+                        SelectedCounter = CounterLst.Where(dl => dl.Title == CounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(CounterName) && (CounterLst == null || CounterLst.Count == 0)) {
+                    CounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wSellingCounter)));
+                    return false;
+                }
+            }
+            //廳圍
+            if (SelectedLineGrp == null) {
+                if (!string.IsNullOrWhiteSpace(LineGrpName) && CompLineGrpLst != null && CompLineGrpLst.Count > 0) {
+                    if (CompLineGrpLst.Where(obj => obj.Title == LineGrpName).ToList().Count == 0) {
+                        LineGrpName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wLineGrp)));
+                        return false;
+                    } else {
+                        SelectedLineGrp = CompLineGrpLst.Where(dl => dl.Title == LineGrpName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(LineGrpName) && (CompLineGrpLst == null || CompLineGrpLst.Count == 0)) {
+                    LineGrpName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wLineGrp)));
+                    return false;
+                }
+            }
             if (wCounterRID.Equals(0)) {
                 //必需填入出票場館
                 ShowMessage(DialogType.Caution, string.Format(Lang.msgSellingCounterError));
@@ -425,6 +474,7 @@ namespace CRM.Master.ViewModel {
                 }
 
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -444,7 +494,7 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareVoucherDtl();
             }
-            bool result= base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
@@ -465,6 +515,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetVoucher(rt, ActionType.DELETE);
@@ -550,7 +601,8 @@ namespace CRM.Master.ViewModel {
                     @pDefaultHotelCode = "",
                     @pName = "",
                     @pStatus = ' ',
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetServiceCounterResult result in _u.wLst.Where(x => x.wStatus.Equals('A')))

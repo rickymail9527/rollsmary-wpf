@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spa].[SetStockAdjustment]
+﻿CREATE PROCEDURE [spa].[SetStockAdjustment]
     (
       @pXML XML ,
       @pMainCompNo INT ,
@@ -14,12 +13,12 @@ AS
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-		-- dbml
-		--declare @sRtnList table (
-		--	RowID bigint not null
-		--)
-		--Select * from @sRtnList
-		--return
+        -- dbml
+        --declare @sRtnList table (
+        --	RowID bigint not null
+        --)
+        --Select * from @sRtnList
+        --return
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockAdjustment' ,
             @sBeginTranCount INT = 0 ,
@@ -27,7 +26,7 @@ AS
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sNow DATETIME2 = dbo.fnUTC8Now();
         
         SET @sBeginTranCount = @@trancount;
@@ -40,10 +39,10 @@ AS
                 *
         INTO    #sDataSet_SetStockAdjustment
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
+    WITH (
          RowID BIGINT, wWarehouseRid BIGINT, wApprovalByRid BIGINT, wAdjustDt DATETIME2, wRemarks NVARCHAR(500), wAdjustmentStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	
-			-- check next step valid or not
+            -- check next step valid or not
             IF ( SELECT COUNT(*)
                  FROM   #sDataSet_SetStockAdjustment ds
                         INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_ADJUSTMENT'
@@ -70,19 +69,20 @@ AS
                            )
                 BEGIN			                    
                     ;
-                    THROW 70002, 'process not allowed', 1;
+                    SET @pErrMsg=[dbo].[fnGetErroMsg]('2002','zh-TW');
+                    THROW 70002, @pErrMsg, 1;
                 END;
-				                
+                                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;			
-        		
+                
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockAdjustment
                         WHERE   RecordState = 'I' )
                 BEGIN
-					-- Set RowID by Sequence
+                    -- Set RowID by Sequence
                     UPDATE  #sDataSet_SetStockAdjustment
                     SET     RowID = 0
                     WHERE   RecordState = 'I';
@@ -96,8 +96,7 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockAdjustment
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -132,7 +131,7 @@ AS
                             FROM    #sDataSet_SetStockAdjustment
                             WHERE   RecordState = 'I';
                 END;
-			
+            
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockAdjustment
                         WHERE   RecordState = 'U' )
@@ -162,8 +161,8 @@ AS
                             INNER JOIN #sDataSet_SetStockAdjustment tmp ON sa_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'D';
                 END;  
-			
-			-- Recal Inventory
+            
+            -- Recal Inventory
             SET @sRecalInventoryXML = ( SELECT  DISTINCT
                                                 sad.wItemRid ,
                                                 tmp.wWarehouseRid AS wInWarehouseRid ,
@@ -182,7 +181,7 @@ AS
                 @pTestMode = @pTestMode, -- int
                 @pNonceToken = @pNonceToken, -- varchar(64)
                 @pErrCode = @pErrCode OUTPUT, -- int
-                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	        
+                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)                	               
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -193,7 +192,7 @@ AS
                         COMMIT;
                 END;
 
-			-- Return RowID List            
+            -- Return RowID List            
             SELECT  RowID
             FROM    #sDataSet_SetStockAdjustment;	
         END TRY
@@ -210,7 +209,7 @@ AS
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
-		
+        
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 70001;
@@ -224,9 +223,7 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			

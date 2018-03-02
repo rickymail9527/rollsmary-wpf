@@ -55,9 +55,9 @@ namespace CRM.Master.ViewModel {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.SERVICE_COUNTER_LOGBOOK;
-            ModuleTitle = "SERVICE_COUNTER_LOGBOOK";
-            TitleName = Lang.typeSERVICE_COUNTER_LOGBOOK_Core;
+            FunctionCd = ViewModelCode.SERVICE_COUNTER_LOGDTBOOK;//"SERVICE_COUNTER_LOGDTBOOK";
+            ModuleTitle = "SERVICE_COUNTER_LOGDTBOOK";
+            TitleName = Lang.typeSERVICE_COUNTER_LOGDTBOOK_Core;
             IsClientSettingInfo = true;
             base.Set_ViewModel();
         }
@@ -195,6 +195,7 @@ namespace CRM.Master.ViewModel {
                 try {
                     GetCounterLogLstResult _Result = pRecord as GetCounterLogLstResult;
                     __repository.SetCounterLog(new SetCounterLogRt() {
+                        bIp = LoginInfo.wCurrentIp,
                         pLst = new[] { new GetCounterLogResult {
                             RowID=_Result.RowID,
                             wIsImportant=_Result.wIsImportantEvent
@@ -223,6 +224,7 @@ namespace CRM.Master.ViewModel {
         }
         public override void Run_SearchCommand() {
             DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
+            _UcPagerVM.PageNum = 1;
             LoadServiceCounterLogData(dt, this.ServiceCounterRid);
             base.Run_SearchCommand();
         }
@@ -272,7 +274,8 @@ namespace CRM.Master.ViewModel {
                 pDate = dtime,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = _UcPagerVM.PageNum,
-                bPageSize = _UcPagerVM.PageSize
+                bPageSize = _UcPagerVM.PageSize,
+                bIp = LoginInfo.wCurrentIp
             };
             GetServiceCounterLogDtRp _u = await __repository.GetServiceCounterLogDtAsync(_rt, LoginInfo.wUsrSysLang);
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
@@ -302,7 +305,7 @@ namespace CRM.Master.ViewModel {
 
         #region save ServiceCounterLog
         private void SaveServiceCounterLog() {
-            SetServiceCounterLogRt _result = new SetServiceCounterLogRt();
+            SetServiceCounterLogRt _result = new SetServiceCounterLogRt() { bIp = LoginInfo.wCurrentIp };
             _result.pLst = new[] { new SetServiceCounterLogResult {
                 wCode = ServiceCounterNo,
                 wConterRid=ServiceCounterRid??0,
@@ -350,8 +353,8 @@ namespace CRM.Master.ViewModel {
                 Set_CommandEnable(CommandLst.SaveCommand, false);
             } else {
                 //如果save按钮不可用 则没有权限修改服务櫃台状态
-                var p = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "UPDATE" && q.wActionType != "MENU").FirstOrDefault();
-                if (p != null && p.wChkStaffCard == 'Y') {
+                var p = LoginInfo.RoleFunctionList.FirstOrDefault(q => q.wFunctionCd == FunctionCd && q.wActionType == "UPDATE");
+                if (p?.wChkStaffCard == 'Y') {
                     IsEnbleUse = true;
                     IsEnbleAllInfo = false;
                 } else {
@@ -361,7 +364,7 @@ namespace CRM.Master.ViewModel {
 
             }
             //根据状态  设置为不可编辑
-            IsShow = WStatusName == "A" ? "true" : "false";
+            IsShow = "true";
             IsShowAdd = WStatusName == "A" ? "true" : "false";
         }
         #endregion

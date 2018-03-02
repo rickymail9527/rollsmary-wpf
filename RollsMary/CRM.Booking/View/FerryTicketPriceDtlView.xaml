@@ -17,7 +17,6 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <providers:FerryRouteSuggestionProvider x:Key="FerryRouteSuggestionProvider" />
                 <providers:HeliRouteSuggestionProvider x:Key="HeliRouteSuggestionProvider" />
                 <providers:FerryTicketTypeSuggestionProvider x:Key="FerryTicketTypeSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -37,7 +36,7 @@
             <DockPanel IsEnabled="{Binding IsActive}">
                 <DockPanel.Resources>
                     <convert:CRMDateConverter x:Key="DateConverterKey" />
-                    
+
                     <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                     <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
                 </DockPanel.Resources>
@@ -122,8 +121,8 @@
                                     DisplayMember="Title"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource ResourceKey=FerryRouteSuggestionProvider}"
-                                    Text=""
+                                    Provider="{Binding FerryRouteSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                                    Text="{Binding RouteName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -136,7 +135,7 @@
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                    <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                    <Run Text="{x:Static lang:Lang.txtFerryTicketType}" />
                                     <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <!--<ComboBox ItemsSource="{Binding RouteTicketTypeLst}" Margin="5,0,0,0" Width="220"
@@ -151,7 +150,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=FerryTicketTypeSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding TicketTypeName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -301,7 +300,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=HeliRouteSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding RouteName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding

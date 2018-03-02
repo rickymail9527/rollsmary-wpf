@@ -17,7 +17,7 @@ namespace CRM.Booking.Provider {
         public AdditionalExpenseSupplierSuggestionProvider() {
             __bookingRepository = new BookingRepository();
             ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            GetTravelAgencyListRp _u = __bookingRepository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+            GetTravelAgencyListRp _u = __bookingRepository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetTravelAgencyList_BookingResult result in _u.wLst)

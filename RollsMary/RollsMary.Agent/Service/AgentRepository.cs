@@ -467,6 +467,19 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentSummary_RollingLvRp> GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt) {
+            GetAgentSummary_RollingLvRp _rtn = new GetAgentSummary_RollingLvRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentSummary_RollingLvAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentFollowGroupDetailRp> GetAgentFollowGroupDetail(string pAgentCodeIn) {
             GetAgentFollowGroupDetailRp _rtn = new GetAgentFollowGroupDetailRp();
             using (var _client = CreateClient()) {
@@ -935,7 +948,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType) {
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {
@@ -944,6 +957,7 @@ namespace RollsMary.Agent.Service {
                         pAgentLstData = pCustomerData.ToArray(),
                         pUsrSMSTelData = pUsrSMSTelData.ToArray(),
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
                         bActionType = pActionType,
                         bMainCompNo = LoginInfo.wCompMainNo
                     });
@@ -2777,6 +2791,70 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
+            SetDocument_AgentRp _rtn = new SetDocument_AgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt != null) {
+                            if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile, imgSize);
+                        }
+                    }
+                    _rtn = await _client.SetDocument_AgentAsync(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public SetDocument_AgentRp SetDocumentTmp(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
+            SetDocument_AgentRp _rtn = new SetDocument_AgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt != null) {
+                            if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile, imgSize);
+                        }
+                    }
+                    _rtn = _client.SetDocument_Agent(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID) {
+            GetDocumentByIdRp _rp = new GetDocumentByIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetDocumentByIdAsync(pRowID);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetImagesWithoutThumbRp> GetImagesWithoutThumbAsync() {
+            GetImagesWithoutThumbRp _rp = new GetImagesWithoutThumbRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetImagesWithoutThumbAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
         public async Task<GetAgentSummary_ExpTran_ByExpCategoryRp> GetAgentSummary_ExpTran_ByExpCategoryAsync(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
             GetAgentSummary_ExpTran_ByExpCategoryRp _rp = new GetAgentSummary_ExpTran_ByExpCategoryRp();
             using (var _client = CreateClient()) {
@@ -2789,5 +2867,16 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<GetAgentAccountTypeTranV2LstRp> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+            GetAgentAccountTypeTranV2LstRp _rp = new GetAgentAccountTypeTranV2LstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentAccountTypeTranV2LstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

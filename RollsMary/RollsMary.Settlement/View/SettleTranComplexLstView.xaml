@@ -203,6 +203,8 @@
                                   Name="chkIsIncludeExpenseBF" VerticalAlignment="Center" IsChecked="{Binding IsIncludeExpenseBF}" />
                         <CheckBox Content="{x:Static lang:Lang.global_txtIsIncludeMthEndExpense}" Margin="10,0,0,0"
                                   Name="chkIsIncludeMthEndExpense" VerticalAlignment="Center" IsChecked="{Binding IsIncludeMthEndExpense}" />
+                        <CheckBox Content="{x:Static lang:Lang.global_txtIsIncludeRewards}" Margin="10,0,0,0"
+                                  Name="chkIsIncludeRewards" VerticalAlignment="Center" IsChecked="{Binding IsIncludeRewards}" />
                     </StackPanel>
                 </StackPanel>
                 <!--記錄總數已經放到UcPagerView裏面了-->
@@ -283,6 +285,9 @@
 
                         <GridViewColumn DisplayMemberBinding="{Binding wSalaryStr}"
                                                     Header="{x:Static lang:Lang.wCommissionCutoff10k}" />
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wRewardsStr}"
+                                                    Header="{x:Static lang:Lang.wRewardsCutOff10K}" />
 
                         <GridViewColumn DisplayMemberBinding="{Binding wIOUAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}, Converter={StaticResource Amount10kConvertor}}"
                                                     Header="{x:Static lang:Lang.wIOUOutstandingHKD}" />

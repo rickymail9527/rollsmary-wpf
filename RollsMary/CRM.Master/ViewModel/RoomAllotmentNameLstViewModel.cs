@@ -67,7 +67,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadRoomAllotmentNameData();
+            //LoadRoomAllotmentNameData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -168,6 +169,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionRoomAllotRt _rt = new ActionRoomAllotRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -230,7 +232,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__spvm.UcList1VM.Key) ? ' ' : __spvm.UcList1VM.Key.ToCharArray()[0],
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pwLangCd = LoginInfo.wUsrSysLang
+                    pwLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetRoomAllotmentRp _u = await __repository.GetRoomAllotmentAsync(_rt);

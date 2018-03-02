@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetStockSalesDtlLstByItem]
+﻿CREATE PROCEDURE [spq].[GetStockSalesDtlLstByItem]
     @pWarehouseRid BIGINT ,
     @pItemRid BIGINT ,
     @pLang VARCHAR(10) ,
@@ -8,12 +7,12 @@ CREATE PROCEDURE [spq].[GetStockSalesDtlLstByItem]
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-				
+                
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
         
         SET @pLang = LOWER(ISNULL(@pLang, 'zh-tw'));
-	
+    
         WITH    cteData
                   AS ( SELECT   ssd.RowID ,
                                 wOutWarehouseRid ,
@@ -42,6 +41,7 @@ AS
                                 END AS wItemName ,
                                 ssd.wTotalCostHKD ,
                                 ssd.wTotalPriceHKD ,
+                                ssd.wUnitPriceHKD ,
                                 ssd.wQty ,
                                 ssd.wCrtDt ,
                                 ssd.wCrtBy ,
@@ -57,13 +57,13 @@ AS
                                 'N' AS RecordState
                        FROM     dbo.eStockSalesDtl ssd
                                 INNER JOIN dbo.eStockSales ss ON ss.RowID = ssd.wStockSalesRid
-                                                              AND ss.wStatus = 'A'
+                                                                 AND ss.wStatus = 'A'
                                 LEFT JOIN dbo.mItem i ON i.RowID = ssd.wItemRid
                                 LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = ss.wDebitAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = ss.wRecipientAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = ssd.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = ssd.wUpdBy
-								LEFT JOIN RollsMary.dbo.mUsr u_s ON u_s.RowID = ss.wSalesmanRid
+                                LEFT JOIN RollsMary.dbo.mUsr u_s ON u_s.RowID = ss.wSalesmanRid
                        WHERE    ss.wOutWarehouseRid = @pWarehouseRid
                                 AND ssd.wItemRid = @pItemRid
                      ),
@@ -77,6 +77,6 @@ AS
                     cteCount c
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
+    FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;

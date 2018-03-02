@@ -39,6 +39,7 @@
         public const string SMS_ROLLING_CASH_RTN = "SMS_ROLLING_CASH_RTN"; //現金退碼 100%
         public const string SMS_CUSTWINLOSS_OPEN = "SMS_CUSTWINLOSS_OPEN";
         public const string SMS_CUSTWINLOSS_EXIT = "SMS_CUSTWINLOSS_EXIT";
+        public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP = "SMS_CUSTWINLOSS_GAMBLERS_TRIP";//玩家行程訊息（OP#15883）
         public const string SMS_ACCOUNTTYPE = "SMS_ACCOUNTTYPE";
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
@@ -234,5 +235,17 @@
         public const string SMS_SHAREROLLING_MACAU = "SMS_SHAREROLLING_MACAU";
         public const string SMS_SHAREROLLING_MANILA = "SMS_SHAREROLLING_MANILA";
         public const string SMS_SHAREROLLING_MIX = "SMS_SHAREROLLING_MIX";
+
+        //轉碼日結(集團股東)
+        public const string SMS_SHAREROLLING_COMPANYGROUP = "SMS_SHAREROLLING_COMPANYGROUP";
+
+        public const string SMS_AGENTTRAN = "SMS_AGENTTRAN";
+
+        //SunPeople越南峴港內部訊息優化 越南場面電投
+        public const string SMS_PLACE_LOCATION_TEL = "SMS_PLACE_LOCATION_TEL";
+		
+		//針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
+        public const string SMS_IOUWARN_ONEDAYTOOVERDUE = "SMS_IOUWARN_ONEDAYTOOVERDUE";
+
     }
 }

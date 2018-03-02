@@ -74,6 +74,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbPHPDtl_P);
             CheckField(tbHKDDtl_P);
             CheckField(tbCNYDtl_P);
+            CheckField(tbTWDDtl_P);
             CheckField(tbAUDDtl_A);
             CheckField(tbHKDDtl_A);
             CheckField(tbCNYDtl_A);
@@ -81,6 +82,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbCNYDtl_K);
             CheckField(tbHKDDtl_V);
             CheckField(tbCNYDtl_V);
+            CheckField(tbHKDDtl_C);
+            CheckField(tbCNYDtl_C);
+            CheckField(tbUSDDtl_C);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {

@@ -29,7 +29,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 _UcDataSummaryByPeriodVM_Rolling.Cleanup();
             }
             if (__UcCompanyVM != null) {
-                __UcCompanyVM.PropertyChanged -= __UcCompanyVM_PropertyChanged;
+                __UcCompanyVM.Cleanup();
+                // __UcCompanyVM.PropertyChanged -= __UcCompanyVM_PropertyChanged;
             }
             if (__UcTopDateVM != null) {
                 __UcTopDateVM.PropertyChanged -= __UcTopDateVM_PropertyChanged;
@@ -248,6 +249,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 Variable.OnGlobalPropertyChanged(Variable.Type.TypeKeyIsBusy.ToString());
             }
         }
+
+        private bool __IsAgentRollingAmtDataBusy;
+        public bool IsAgentRollingAmtDataBusy {
+            get {
+                return __IsAgentRollingAmtDataBusy;
+            }
+            set {
+                Set(() => IsAgentRollingAmtDataBusy, ref __IsAgentRollingAmtDataBusy, value);
+                Variable.TypeKeyIsBusyDict[this.TypeKey] = value;
+                TypeKey = TypeKey;
+                Variable.OnGlobalPropertyChanged(Variable.Type.TypeKeyIsBusy.ToString());
+            }
+        }
+
 
 
         private bool __GamblingByYearMth10K = false;
@@ -838,25 +853,28 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     __UcCompanyVM = new UcCompanyViewModel();
                     __UcCompanyVM.IsShowCurrCode = false;
                     __UcCompanyVM.IsShowLocation = true;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
                     __UcCompanyVM.wCompNo = 0;
-                    __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
+                    // __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
                 }
                 return __UcCompanyVM;
             }
         }
-        private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCompNo":
-                case "SelectedLocation":
-                    UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-                    UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-                    UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
-                    break;
 
-                default:
-                    break;
-            }
-        }
+        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+        //private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wCompNo":
+        //        case "SelectedLocation":
+        //            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+        //            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+        //            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+        //            break;
+
+        //        default:
+        //            break;
+        //    }
+        //}
 
 
         private UcDateViewModel __UcTopDateVM;
@@ -1035,7 +1053,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //string _year = PeriodDateTime.ToString("yyyy");
             //string _month = PeriodDateTime.ToString("MM");
             try {
-                IsBusy = true;
+                IsAgentRollingAmtDataBusy = true;
 
                 var _task_RollingAmt = __repository.GetAgentSummary_RollingAmt(new GetAgentSummary_RollingAmtRt() {
                     pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
@@ -1066,7 +1084,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 }
 
             } finally {
-                IsBusy = false;
+                IsAgentRollingAmtDataBusy = false;
             }
         }
 
@@ -1101,21 +1119,21 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         _ActiveMth = _SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wYearMth;
                         _ActiveMth = _ActiveMth.Substring(0, 4) + _ActiveMth.Substring(4, 2);
 
-                        _wHeightestRollgHKD = (_SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wRollingHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")";
+                        _wHeightestRollgHKD = ((_SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wRollingHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")";
 
                     }
 
                     this.PerformanceItem = new PerformanceItem() {
                         wActiveMth = _ActiveMth,
                         wActivePeriodInDays = (AgentPerformanceList.FirstOrDefault().wActivePeriodInDays ?? 0).ToString() + Lang.txtday,
-                        wAvgRollingHKD = (AgentPerformanceList.FirstOrDefault().wAvgRollingHKD / 10000 ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")",
+                        wAvgRollingHKD = ((AgentPerformanceList.FirstOrDefault().wAvgRollingHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")",
                         wCreditRollingRatio = (AgentPerformanceList.FirstOrDefault().wCreditRollingRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
                         wHeightestRollgHKD = _wHeightestRollgHKD,
                         wIsHighDepositCredit = AgentPerformanceList.FirstOrDefault().wIsHighDepositCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
                         wIsSeniorAc = AgentPerformanceList.FirstOrDefault().wIsSeniorAc == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
                         wIsSPappCredit = AgentPerformanceList.FirstOrDefault().wIsSPappCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
-                        wWinloss = (AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | "
-                                    + (AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk,
+                        wWinloss = ((AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | "
+                                    + ((AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk,
                         wWinLossRatio = (AgentPerformanceList.FirstOrDefault().wWinLossRatioLastMth ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + " / "
                                     + (AgentPerformanceList.FirstOrDefault().wWinLossRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
 
@@ -1138,9 +1156,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public void Load_UcDataSummaryByPeriodVM_Rolling() {
             UcDataSummaryByPeriodVM_Rolling.UcDateVM.wYear = __UcDateVM.wYear;
             UcDataSummaryByPeriodVM_Rolling.AgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+
+            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+            //UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+            //UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+            //UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
             UcDataSummaryByPeriodVM_Rolling.Init();
         }
 
@@ -1437,35 +1457,35 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wPercent = _totalASum / _totalSum,
                         wPointName = Lang.txtChipTypeA,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalASum / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalASum / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalASum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 if (_totalBSum != 0)
                     _agentGamblingList.Add(new ChartPieModel {
                         wPercent = _totalBSum / _totalSum,
                         wPointName = Lang.txtChipTypeB,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalBSum / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalBSum / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalBSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 if (_totalCSum != 0)
                     _agentGamblingList.Add(new ChartPieModel {
                         wPercent = _totalCSum / _totalSum,
                         wPointName = Lang.txtCNY,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalCSum / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalCSum / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalCSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 if (_totalOSum != 0)
                     _agentGamblingList.Add(new ChartPieModel {
                         wPercent = _totalOSum / _totalSum,
                         wPointName = Lang.global_txtCustomerGroup_OP,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalOSum / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalOSum / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalOSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 if (_totalTSum != 0)
                     _agentGamblingList.Add(new ChartPieModel {
                         wPercent = _totalTSum / _totalSum,
                         wPointName = Lang.txtTelbDetail,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalTSum / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalTSum / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalTSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
             }
 
@@ -1503,7 +1523,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wPercent = _totalAustralia / _totalSum,
                         wPointName = Lang.txtAustralia,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalAustralia / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalAustralia / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalAustralia / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 }
                 if (_totalKorea != 0) {
@@ -1511,7 +1531,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wPercent = _totalKorea / _totalSum,
                         wPointName = Lang.txtKorea,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalKorea / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalKorea / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalKorea / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 }
                 if (_totalMacau != 0) {
@@ -1519,7 +1539,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wPercent = _totalMacau / _totalSum,
                         wPointName = Lang.txtMacau,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalMacau / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalMacau / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalMacau / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 }
                 if (_totalPhilippines != 0) {
@@ -1527,7 +1547,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wPercent = _totalPhilippines / _totalSum,
                         wPointName = Lang.txtPhilippines,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalPhilippines / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalPhilippines / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalPhilippines / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 }
                 if (_totalVietnam != 0) {
@@ -1535,7 +1555,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wPercent = _totalVietnam / _totalSum,
                         wPointName = Lang.txtVietnam,
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalVietnam / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", _totalVietnam / 10000, Lang.global_txt10k)
+                        wLastDesc = string.Format("{0:F0}{1}", (_totalVietnam / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
                 }
             }

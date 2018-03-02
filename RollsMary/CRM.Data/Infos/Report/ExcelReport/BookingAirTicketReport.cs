@@ -170,6 +170,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 39].Value = item.wSameDebitDtCnt;
                     //按金
                     ws.Cells[row, 40].Value = item.wIsDeposit;
+                    //創建日期
+                    ws.Cells[row, 41].Value = item.wCrtDt?.ToString("yyyy-MM-dd HH:mm:ss");
 
                     ws.Rows[row].AutoFit();
                 }

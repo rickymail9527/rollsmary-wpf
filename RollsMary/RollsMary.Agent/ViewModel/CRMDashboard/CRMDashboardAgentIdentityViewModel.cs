@@ -74,6 +74,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         public RelayCommand ShowTelNoCommand { get; private set; }
 
+        public RelayCommand Agent_SelectionChangedCommand { get; private set; }
+
         public RelayCommand ShowTelNoColumnCommand { get; private set; }
 
         public RelayCommand ShowAddressCommand { get; private set; }
@@ -94,6 +96,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
+            Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             this.PropertyChanged += CRMDashboardAgentIdentityViewModel_PropertyChanged;
         }
@@ -900,6 +903,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private GetAgentSummary_RollingLvResult __agentSummary_RollingLv = new GetAgentSummary_RollingLvResult();
+
+        public GetAgentSummary_RollingLvResult AgentSummary_RollingLv {
+            get { return __agentSummary_RollingLv; }
+            set {
+                Set(() => AgentSummary_RollingLv, ref __agentSummary_RollingLv, value);
+            }
+        }
+
 
         private GetAgentSummaryResult __agentSummaryData = new GetAgentSummaryResult();
 
@@ -942,6 +954,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private GetAgentSummaryResult __agentSummaryData_Agent = new GetAgentSummaryResult();
+
+        public GetAgentSummaryResult AgentSummaryData_Agent {
+            get {
+                if (__agentSummaryData_Agent == null)
+                    __agentSummaryData_Agent = new GetAgentSummaryResult();
+
+                return __agentSummaryData_Agent;
+            }
+            private set {
+                Set(() => AgentSummaryData_Agent, ref __agentSummaryData_Agent, value);
+            }
+        }
+
         private List<GetAgentFollowGroupDetailResult> __MainResponseStaffLst = new List<GetAgentFollowGroupDetailResult>();
         public List<GetAgentFollowGroupDetailResult> MainResponseStaffLst {
             get {
@@ -981,15 +1007,27 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
 
-        private List<GetAgentAccountTypeTranListResult> __GetAgentAccountTypeTranList = new List<GetAgentAccountTypeTranListResult>();
-        public List<GetAgentAccountTypeTranListResult> GetAgentAccountTypeTranList {
+        //private List<GetAgentAccountTypeTranListResult> __GetAgentAccountTypeTranList = new List<GetAgentAccountTypeTranListResult>();
+        //public List<GetAgentAccountTypeTranListResult> GetAgentAccountTypeTranList {
+        //    get {
+        //        return __GetAgentAccountTypeTranList;
+        //    }
+        //    private set {
+        //        Set(() => GetAgentAccountTypeTranList, ref __GetAgentAccountTypeTranList, value);
+        //    }
+        //}
+
+        private List<GetAgentAccountTypeTranV2LstResult> __GetAgentAccountTypeTranV2List = new List<GetAgentAccountTypeTranV2LstResult>();
+        public List<GetAgentAccountTypeTranV2LstResult> GetAgentAccountTypeTranV2List {
             get {
-                return __GetAgentAccountTypeTranList;
+                return __GetAgentAccountTypeTranV2List;
             }
             private set {
-                Set(() => GetAgentAccountTypeTranList, ref __GetAgentAccountTypeTranList, value);
+                Set(() => GetAgentAccountTypeTranV2List, ref __GetAgentAccountTypeTranV2List, value);
             }
         }
+
+
 
         private ObservableCollection<GetAgentSummary_AgentAuthResult> __agentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>();
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
@@ -1330,6 +1368,38 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsAgentInfoBusy = false;
         }
 
+        public async void OnAgent_SelectionChanged() {
+
+            IsAgentInfoBusy = true;
+            //keep part of Agent Loaded Data
+            string wAgentCode_Display = AgentSummaryData_Agent.wAgentCode_Display;
+            string wUpLvAgentCode = this.AgentSummaryData_Agent.wUpLvAgentCode;
+            string wUpLvAgentCName = this.AgentSummaryData_Agent.wUpLvAgentCName;
+            bool _ShowUpLvlShareInt = this.ShowUpLvlShareInt;
+            bool _ShowUpLvlHighDeposit = this.ShowUpLvlHighDeposit;
+            bool _ShowUpLvlNew = this.ShowUpLvlNew;
+            bool _ShowUpLvlShare = this.ShowUpLvlShare;
+            this.VisTelNo = false;
+            this.VisAddress = false;
+
+            string _wAgentCodeIn = AgentSummaryData_Agent == null ? wAgentCodeIn : AgentSummaryData_Agent.wAgentCodeIn;
+
+            if (AgentSummaryData_Agent != null) {
+                this.AgentSummaryData = AgentSummaryData_Agent;
+                this.AgentSummaryData.wAgentCode_Display = wAgentCode_Display;
+                this.AgentSummaryData.wUpLvAgentCode = wUpLvAgentCode;
+                this.AgentSummaryData.wUpLvAgentCName = wUpLvAgentCName;
+                this.ShowUpLvlShareInt = _ShowUpLvlShare;
+                this.ShowUpLvlHighDeposit = _ShowUpLvlHighDeposit;
+                this.ShowUpLvlNew = _ShowUpLvlNew;
+                this.ShowUpLvlShare = _ShowUpLvlShare;
+                UcCRMPhotoVM.wRefRID = AgentSummaryData.RowID;
+
+
+            }
+            IsAgentInfoBusy = false;
+        }
+
         public async void Load_AgentSummary(GetAgentSummaryRt pGetAgentSummaryRt) {
             try {
 
@@ -1346,6 +1416,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
 
                     this.AgentSummaryData = _rtn;
+                    AgentSummaryData_Agent = _rtn;
 
                     if (_rtn != null) {
 
@@ -1652,49 +1723,74 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
         public async void LoadAgentLevelList() {
-            GetAgentAccountTypeTranListRp _rp = await __repository.GetAgentAccountTypeTranList(new GetAgentAccountTypeTranListRt {
+            //GetAgentAccountTypeTranListRp _rp = await __repository.GetAgentAccountTypeTranList(new GetAgentAccountTypeTranListRt {
+
+            //    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+            //    bPageNum = _UcPagerVM.PageNum,
+            //    bPageSize = 4, //_UcPagerVM.PageSize,
+            //    bSort = _UcPagerVM.SortParam
+
+            //});
+
+            //if (_rp.msg == "OK") {
+            //    this.GetAgentAccountTypeTranList = _rp.wLst.ToList();
+            //    _UcPagerVM.PageSize = 4;
+            //    _UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
+            //}
+
+            GetAgentAccountTypeTranV2LstRp _v2rp = await __repository.GetAgentAccountTypeTranV2Lst(new GetAgentAccountTypeTranV2LstRt {
 
                 pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                 bPageNum = _UcPagerVM.PageNum,
-                bPageSize = 4, //_UcPagerVM.PageSize,
-                bSort = _UcPagerVM.SortParam
+                bPageSize = 4, //_UcPagerVM.PageSize
+            });
+
+            if (_v2rp.msg == "OK" && _v2rp.wRecordCount > 0) {
+                this.GetAgentAccountTypeTranV2List = _v2rp.wLst.ToList();
+                _UcPagerVM.PageSize = 4;
+                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount ?? 0;
+
+                if (_UcPagerVM.PageNum == 1) {
+                    wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);
+                }
+
+            }
+        }
+
+        public async void Load_AgentLevel() {
+            List<AgentLevel> Lst = new List<AgentLevel>();
+
+            //string Path = "/RollsMary.Share;Component/Resources/images/";
+            wLevelImage = AgentAccountTypeLst.ImageOptions.Where(o => o.Key == AgentSummaryData.wAccountType).FirstOrDefault().Title;
+            wLevelCondition = getLevelTitle(AgentSummaryData.wAccountType);
+
+            GetAgentSummary_RollingLvRp _rp = await __repository.GetAgentSummary_RollingLv(new GetAgentSummary_RollingLvRt {
+                pAgentCodeIn = AgentSummaryData.wAgentCodeIn
 
             });
 
             if (_rp.msg == "OK") {
-                this.GetAgentAccountTypeTranList = _rp.wLst.ToList();
-                _UcPagerVM.PageSize = 4;
-                _UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
+                this.AgentSummary_RollingLv = _rp.wData;
             }
-
-
-        }
-
-        public void Load_AgentLevel() {
-            List<AgentLevel> Lst = new List<AgentLevel>();
-
-            string Path = "/RollsMary.Share;Component/Resources/images/";
-            wLevelImage = Path + "Card_" + AgentSummaryData.wAccountType + "-gradient_s.png";
-            wLevelCondition = getLevelTitle(AgentSummaryData.wAccountType);
 
             //wUpgradeRequireTxt = AgentSummaryData.wRollingToNextLv <= 0 ? Lang.txtAchieved : (AgentSummaryData.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
 
             if (AgentSummaryData.wAccountType == "7") {
                 wUpgradeRequireTxt = "-";
-            } else if (AgentSummaryData.wRollingToNextLv <= 0) {
+            } else if (AgentSummary_RollingLv.wRollingToNextLv <= 0) {
                 wUpgradeRequireTxt = Lang.txtAchieved;
-            } else if (AgentSummaryData.wRollingToNextLv == 1) {
+            } else if (AgentSummary_RollingLv.wRollingToNextLv == 1) {
                 wUpgradeRequireTxt = Lang.txtFirstRolling;
             } else {
-                wUpgradeRequireTxt = (AgentSummaryData.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                wUpgradeRequireTxt = (AgentSummary_RollingLv.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
             }
 
-            wUpgradeExpireTxt = AgentSummaryData.wLastValidDateToNextLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummaryData.wLastValidDateToNextLv).ToString(ConstantString.STR_DATE) : "";
-            wKeepRequireTxt = AgentSummaryData.wRollingToKeepLv <= 0 ? Lang.txtAchieved : (AgentSummaryData.wRollingToKeepLv / 1000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
-            wKeepExpireTxt = AgentSummaryData.wLastValidDateToKeepLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummaryData.wLastValidDateToKeepLv).ToString(ConstantString.STR_DATE) : "";
+            wUpgradeExpireTxt = AgentSummary_RollingLv.wLastValidDateToNextLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummary_RollingLv.wLastValidDateToNextLv).ToString(ConstantString.STR_DATE) : "";
+            wKeepRequireTxt = AgentSummary_RollingLv.wRollingToKeepLv <= 0 ? Lang.txtAchieved : (AgentSummary_RollingLv.wRollingToKeepLv / 1000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+            //wKeepExpireTxt = AgentSummary_RollingLv.wLastValidDateToKeepLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummary_RollingLv.wLastValidDateToKeepLv).ToString(ConstantString.STR_DATE) : "";
 
-            wUpgradePercentTxt = AgentSummaryData.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-            wKeepPercentTxt = AgentSummaryData.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            wUpgradePercentTxt = AgentSummary_RollingLv.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            wKeepPercentTxt = AgentSummary_RollingLv.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
 
 
             //for (int i = 1; i < 8; i++) {

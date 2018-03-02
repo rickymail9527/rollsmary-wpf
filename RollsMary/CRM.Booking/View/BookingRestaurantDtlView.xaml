@@ -21,7 +21,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <providers:RestaurantSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <providers:RestaurantSuggestionProvider x:Key="RestaurantSuggestionProvider" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -73,7 +73,7 @@
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
-                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                    <TextBlock Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
@@ -82,8 +82,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <DockPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -124,7 +123,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=RestaurantSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding RestaurantTextName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -144,7 +143,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -161,7 +160,7 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>
@@ -350,7 +349,7 @@
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"

@@ -82,6 +82,22 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public GetAgentFurtherInfoByAgentCode_UserControlResult GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt, ref string pMsg) {
+            GetAgentFurtherInfoByAgentCode_UserControlResult _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtn = _dc.GetAgentFurtherInfoByAgentCode_UserControl(pRt.pAgentCodeIn, pRt.bMainCompNo, pRt.pUserRid, pRt.pIncludeTerminate).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFurtherInfoByAgentCodeUC", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustomer_UserControlResult> GetCustomer_UserControl(GetCustomerUCRt pRt, ref string pMsg) {
             List<GetCustomer_UserControlResult> _rtnList = null;
             try {
@@ -131,7 +147,7 @@ namespace RollsMary.Data.Infos.Base {
             List<GetDocumentByCategoryTypeResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetDocumentByCategoryType(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetDocumentByCategoryType(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -474,17 +490,34 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<SetDocumentResult> SetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
+            List<SetDocumentWithThumbnailResult> _rtnLst2 = null;
+            var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                Share.Global.Func.GenGuid("DOC") :
+                pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+            pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                        if (_rtnLst2 != null && _rtnLst2.Count > 0)
+                            _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
+                    } else {
+                        _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    }
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -635,7 +668,7 @@ namespace RollsMary.Data.Infos.Base {
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, pRt.pTimeSpent.Milliseconds, pRt.pDataLength, pRt.pTimeSpent);
+                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent);
                 }
             } catch (Exception) {
 
@@ -1528,7 +1561,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_V2Result> GetAgentSummaryCredit_UpLvl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_V2Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_V2Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType).ToList();
                 }
@@ -1544,7 +1577,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode).ToList();
                 }
                 pMsg = "OK";
@@ -1559,7 +1592,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_Dtl_V2Result> GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V2Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetAgentSummaryCredit_Dtl_V2(pRt.pAgentCodeIn, 'Y', pRt.pCreditType).ToList();
                 }
                 pMsg = "OK";
@@ -1574,7 +1607,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_FreezeDtlResult> GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_FreezeDtlResult> _rtnList = new List<GetAgentSummaryCredit_FreezeDtlResult>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetAgentSummaryCredit_FreezeDtl(pRt.pAgentCodeIn, pRt.pIsUpAgent).ToList();
                 }
                 pMsg = "OK";
@@ -1912,7 +1945,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 List<GetNameCardLstResult> _rtnList = null;
 
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetNameCardLst(pRt.pRefTable, pRt.pRefRid, pRt.pStatus, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
@@ -2006,7 +2039,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 List<GetCustomerRemarkResult> _rtnList = null;
 
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustomerRemark(pRt.pCustomerRID).ToList();
                 }
@@ -2024,7 +2057,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 List<GetAgentIdentityLstResult> _rtnList = new List<GetAgentIdentityLstResult>();
 
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentIdentityLst(pRt.pAgentCodeIn, pRt.pDeptRid).ToList();
 
@@ -2040,11 +2073,11 @@ namespace RollsMary.Data.Infos.Base {
 
 
 
-        public List<GetAgentSummaryPhotoResult> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt, ref string pMsg) {
+        public List<GetAgentSummaryPhotoResult> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt, ref string pMsg) {
             List<GetAgentSummaryPhotoResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummaryPhoto(pRt.RowID).ToList();
+                    _rtnList = _dc.GetAgentSummaryPhoto(pRt.RowID, pRt.pSizeType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2059,7 +2092,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 List<GetCalendarInfoByDateResult> _rtnList = new List<GetCalendarInfoByDateResult>();
 
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCalendarInfoByDate(pRt.pAgentCodeIn, pRt.pDate, pRt.bUserLineGrp).ToList();
 
@@ -2077,7 +2110,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 List<GetCalendarInfoListResult> _rtnList = new List<GetCalendarInfoListResult>();
 
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCalendarInfoList(pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.bUserLineGrp).ToList();
 
@@ -2095,7 +2128,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 List<GetCalendarInfoResult> _rtnList = new List<GetCalendarInfoResult>();
 
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCalendarInfo(pRt.pRowID).ToList();
 
@@ -2131,9 +2164,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMD_AgentDataAnalysisResult> GetMD_AgentDataAnalysis_Base(GetMD_AgentDataAnalysis_BaseRt pRt, ref string pMsg) {
             List<GetMD_AgentDataAnalysisResult> _rtnList = new List<GetMD_AgentDataAnalysisResult>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMD_AgentDataAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pTabType).ToList();
+                    _rtnList = _dc.GetMD_AgentDataAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pTabType, pRt.pRole, pRt.pTeamRID).ToList();
                     pMsg = "OK";
 
                 }
@@ -2166,9 +2199,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDAgentList_MDDResult> GetMDAgentList_MDD(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentList_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetMDAgentList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
@@ -2183,9 +2216,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDAgentNewAssignList_MDDResult> GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentNewAssignList_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentNewAssignList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetMDAgentNewAssignList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
@@ -2200,9 +2233,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDAgentTransferList_MDDResult> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentTransferList_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentTransferList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetMDAgentTransferList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
@@ -2217,7 +2250,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt, ref string pMsg) {
             List<GetAgentTripListByRollInTimeResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnLst = _dc.GetAgentTripListByRollInTime(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pRollInTime).ToList();
                 }
@@ -2234,9 +2267,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDAgentTripList_MonthSchedule_MDDResult> GetMDAgentTripList_MonthSchedule_MDD(GetMDAgentTripList_MonthSchedule_MDDRt pRt, ref string pMsg) {
             List<GetMDAgentTripList_MonthSchedule_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentTripList_MonthSchedule_MDD(pRt.pFromDate, pRt.pToDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML).ToList();
+                    _rtnLst = _dc.GetMDAgentTripList_MonthSchedule_MDD(pRt.pFromDate, pRt.pToDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML, pRt.pRole, pRt.pTeamRID).ToList();
                 }
 
                 pMsg = "OK";
@@ -2252,9 +2285,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDAgentTripList_Month_MDDResult> GetMDAgentTripList_Month_MDD(GetMDAgentTripList_Month_MDDRt pRt, ref string pMsg) {
             List<GetMDAgentTripList_Month_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentTripList_Month_MDD(pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML).ToList();
+                    _rtnLst = _dc.GetMDAgentTripList_Month_MDD(pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML, pRt.pRole, pRt.pTeamRID).ToList();
                     pMsg = "OK";
                     return _rtnLst;
                 }
@@ -2269,7 +2302,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetTeamMemberList_MDDResult> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt, ref string pMsg) {
             List<GetTeamMemberList_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnLst = _dc.GetTeamMemberList_MDD(pRt.pUsrRID, pRt.pYearMth).ToList();
                 }
@@ -2287,12 +2320,12 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDAgentTripDtlList_Month_MDDResult> GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt, ref string pMsg) {
             List<GetMDAgentTripDtlList_Month_MDDResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement XML = null;
                     string _pStrXML = Transform.ToXML<GetMDAgentTripList_Month_MDDResult>(pRt.pLst).InnerXml;
                     XML = XElement.Parse(_pStrXML);
-                    _rtnLst = _dc.GetMDAgentTripDtlList_Month_MDD(XML, pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML).ToList();
+                    _rtnLst = _dc.GetMDAgentTripDtlList_Month_MDD(XML, pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML, pRt.pRole, pRt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -2309,7 +2342,7 @@ namespace RollsMary.Data.Infos.Base {
                     XElement XML = null;
                     string _pStrXML = Transform.ToXML<GetDocumentLstByRefRIDResult>(pRt.pRefRIDLst).InnerXml;
                     XML = XElement.Parse(_pStrXML);
-                    _rtnList = _dc.GetDocumentLstByRefRID(XML, pRt.pCategory, pRt.pType, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetDocumentLstByRefRID(XML, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2323,9 +2356,9 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDTeamAnalysisResult> GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt, ref string pMsg) {
             List<GetMDTeamAnalysisResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDTeamAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp).ToList();
+                    _rtnLst = _dc.GetMDTeamAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -2339,7 +2372,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetMDTeamContactResult> GetMDTeamContact(GetMDTeamContactRt pRt, ref string pMsg) {
             List<GetMDTeamContactResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnLst = _dc.GetMDTeamContact(pRt.pUsrRid, pRt.pYearMth).ToList();
                 }
@@ -2356,15 +2389,134 @@ namespace RollsMary.Data.Infos.Base {
             List<GetMDBossPhoto_ByAgentCodeInResult> _rtnList = null;
 
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pSizeType).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetMDBossPhoto_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCheckIVRResult> GetCheckIVR(GetCheckIVRRt pRt, ref string pMsg) {
+            List<GetCheckIVRResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCheckIVR(pRt.pIVRPwd, pRt.pAgentCodeIn, pRt.pCheckAgentCodeIn, pRt.pPageAgentCodeIn, pRt.pGuid).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCheckIVR", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetDocumentByGuidResult> GetDocumentByGuid(GetDocumentByGuidRt pRt, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetDocumentByGuid(pRt.pGuid, pRt.pSizeType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDAgentList_MDD_V2Result> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt, ref string pMsg) {
+            List<GetMDAgentList_MDD_V2Result> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = new XElement("DataSet", (pRt.pAgentList ?? string.Empty).Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wAgentCodeIn", t))));
+
+                    _rtnLst = _dc.GetMDAgentList_MDD_V2(pRt.pUsrID, pRt.pSearchXML, pXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetFollowTeamMember_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetFollowTeamMember_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pDeptCode).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFollowTeamMember_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> GetMD_AgentDataAnalysis_V2_Manage_Dinner(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Dinner(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Meeting(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentPointExp_V2Result> GetAgentPointExp_V2(GetAgentPointExp_V2Rt rt, ref int? pErrCode, ref string pMsg) {
+            List<GetAgentPointExp_V2Result> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetAgentPointExp_V2(rt.pYearMth, rt.pAgentCodeIn, rt.pLineGrp, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
                 throw new Exception(_ex.Message);
             }
         }

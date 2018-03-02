@@ -7,8 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Windows;
-
+using System.Windows.Threading;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
@@ -204,6 +205,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         public void LoadAgentCRMBar(string pAgentCodeIn) {
+
             string _crmBarV2_On = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             ShowCRMTopBar = _crmBarV2_On == "Y" ? Visibility.Visible : Visibility.Collapsed;
@@ -211,18 +213,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (_crmBarV2_On == "N")
                 return;
 
-            GetAgentProfile(pAgentCodeIn);
-            GetAgentFollow(pAgentCodeIn);
-            GetAgentType(pAgentCodeIn);
-            GetAgentCredit(pAgentCodeIn);
-            GetAgentCredit_tags(pAgentCodeIn);
-            GetAgentPerformance(pAgentCodeIn);
-            GetAgentWinLoss(pAgentCodeIn);
-            GetAgentWinLossDtl(pAgentCodeIn);
-            GetAgentLastActivity(pAgentCodeIn);
-            GetAgentExpense(pAgentCodeIn);
-            GetAgentCheckIn(pAgentCodeIn);
-            GetAgentCheckIn_Tags(pAgentCodeIn);
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentProfile(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentFollow(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentType(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCredit(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCredit_tags(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentPerformance(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentWinLoss(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentWinLossDtl(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentLastActivity(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentExpense(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCheckIn(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCheckIn_Tags(pAgentCodeIn); });
+
+
+
         }
 
 
@@ -233,7 +238,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             try {
                 GetAgentProfileRp _rtn = await __repository.GetAgentProfileAsync(_rt);
 
-                if (_rtn != null) {
+                if (_rtn.wData != null) {
                     long RefRID = Convert.ToInt64(pAgentCodeIn);
                     __AgentType = _rtn.wData.wAgentTypeAP;
                     //AgentInfo
@@ -301,9 +306,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             };
             try {
                 GetAgentFollowRp _rtn = await __repository.GetAgentFollowAsync(_rt);
+                GetAgentFollow_LeaderRp _rtnLeader = await __repository.GetAgentFollow_LeaderAsync(_rt);
                 if (_rtn.wData != null) {
-
-                    UcCRMBarAgentFollowViewModel.AgentFollowLst = _rtn.wData.ToList();
+                    UcCRMBarAgentFollowViewModel.SetAgentFollowLstAndLeader(_rtn.wData.ToList(), _rtnLeader.wData == null ? null : _rtnLeader.wData.ToList());
                     UcCRMBarAgentFollowViewModel.MaxAgentIndex = UcCRMBarAgentFollowViewModel.AgentFollowLst.Count();
                     UcCRMBarAgentFollowViewModel.AgentIndex = 0;
 
@@ -390,8 +395,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             };
             try {
                 GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(_rt);
+
                 if (_rtn.wData != null) {
-                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault();
+                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault() ?? "AGENT";
+                    if (_AgentTypeAp == "")
+                        _AgentTypeAp = "AGENT";
                     UcCRMBarAgentPerformanceViewModel.HighDepositCreditVis =
                         _rtn.wData.Select(x => x.wIsHighDepositCredit).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
                     UcCRMBarAgentPerformanceViewModel.SeniorAcVis =
@@ -410,7 +418,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 };
                 GetAgentPerformance_RollingRp _rtn2 = await __repository.GetAgentPerformance_RollingAsync(_rt);
 
-                if (_rtn2 != null) {
+                if (_rtn2.wData != null) {
                     _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
                     _HighestRolling = _rtn2.wData.Select(x => x.wRollingHKD).Max() ?? 0;
 
@@ -418,50 +426,47 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     decimal _CircleWidth = 20;
                     decimal _CircleFontSize = 12;
                     string _CircleBackGroundColor = "White";
-                    int StartMonth = DateTime.Now.Month;
-                    int StartYear = DateTime.Now.Year;
-                    int CurMonth = StartMonth;
-                    int CurYear = StartYear;
-                    int TotalMonthCount = _AgentTypeAp == "GAMBLE" ? 6 : 12;
+                    //int StartMonth = DateTime.Now.Month;
+                    //int StartYear = DateTime.Now.Year;
+                    //int CurMonth = StartMonth;
+                    //int CurYear = StartYear;
+                    int TotalMonthCount = _AgentTypeAp == "GAMBLERS" ? 12 : 6;
                     NearRollingMthNum = TotalMonthCount.ToString();
                     UcCRMBarAgentPerformanceViewModel.NearRollingtxt = Lang.txtNear + NearRollingMthNum + Lang.txtMthHighestRolling;
-                    UcCRMBarAgentPerformanceViewModel.CircleLstVis = _AgentTypeAp == "GAMBLE" ? Visibility.Collapsed : Visibility.Visible;
-                    UcCRMBarAgentPerformanceViewModel.BarChartVis = _AgentTypeAp == "GAMBLE" ? Visibility.Visible : Visibility.Collapsed;
+                    UcCRMBarAgentPerformanceViewModel.CircleLstVis = _AgentTypeAp == "GAMBLERS" ? Visibility.Visible : Visibility.Collapsed;
+                    UcCRMBarAgentPerformanceViewModel.BarChartVis = _AgentTypeAp == "GAMBLERS" ? Visibility.Collapsed : Visibility.Visible;
                     List<CircleItem> CircleList = new List<CircleItem>();
                     List<BarCharItem> BarCharItemList = new List<CRMBar.BarCharItem>();
 
-                    for (int i = 0; i < TotalMonthCount; i++) {
-                        if (CurMonth == 0) {
-                            CurMonth = 12;
-                            CurYear = CurYear - 1;
-                        }
-                        string curYearMth = CurYear.ToString() + GetMthStr(CurMonth);
-                        long Rank = 0;
-                        decimal curRollingAmt = 0;
-                        var _item = _rtn2.wData.Where(x => x.wYearMth.Equals(curYearMth));
-                        if (_item.Count() > 0) {
-                            Rank = _item.FirstOrDefault().wRank ?? 0;
-                            curRollingAmt = _item.FirstOrDefault().wRollingHKD ?? 0;
-                        }
+                    if (_AgentTypeAp != "GAMBLERS") {
+                        _TotalRolling = _rtn2.wData.Where(x => x.wRollingHKD > 0).Select(x => x.wRollingHKD).Sum() ?? 0;
 
-                        if (_AgentTypeAp == "GAMBLE") {
-                            string _BarColor = "#a0b6cc";
-                            if (Rank == 1) {
-                                _BarColor = "#55b85d";
-                            }
+
+                        foreach (var item in _rtn2.wData.OrderBy(x => x.wYearMth)) {
+                            decimal curRollingAmt = 0;
+
+                            curRollingAmt = item.wRollingHKD ?? 0;
+
+                            string _BarColor = item.wRank == 1 ? "#55b85d" : "#a0b6cc";
+
                             BarCharItemList.Add(new BarCharItem() {
                                 BarColor = _BarColor,
                                 BarHeight = GetBarChartHeight(curRollingAmt, _TotalRolling)
 
                             });
+                        }
 
-                        } else {
+                        UcCRMBarAgentPerformanceViewModel.BarCharItemList = BarCharItemList;
+                    } else {
+                        foreach (var item in _rtn2.wData.OrderByDescending(x => x.wYearMth)) {
+
+
                             string _CircleColor = string.Empty;
                             string _CircleTextColor = string.Empty;
-                            if (Rank == 1) {
+                            if (item.wRank == 1) {
                                 _CircleColor = "#55b85d";
                                 _CircleTextColor = "#002b58";
-                            } else if (Rank == 2 || Rank == 3) {
+                            } else if (item.wRank == 2 || item.wRank == 3) {
                                 _CircleColor = "#a0b6cc";
                                 _CircleTextColor = "#002b58";
                             } else {
@@ -469,6 +474,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                 _CircleTextColor = "#c9c9c9";
                             }
 
+                            string MthText = item.wYearMth.Substring(4, 2);
 
                             CircleList.Add(new CircleItem() {
                                 CircleHeight = _CircleHeight,
@@ -476,16 +482,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                 CircleFontSize = _CircleFontSize,
                                 CircleBackGroundColor = _CircleBackGroundColor,
                                 CircleColor = _CircleColor,
-                                CircleText = CurMonth.ToString(),
+                                CircleText = MthText.Substring(0, 1) == "0" ? MthText.Substring(1, 1) : MthText,
                                 CircleTextColor = _CircleTextColor
 
                             });
                         }
 
-                        CurMonth--;
+                        UcCRMBarAgentPerformanceViewModel.CircleItemList = CircleList;
                     }
-                    UcCRMBarAgentPerformanceViewModel.BarCharItemList = BarCharItemList;
-                    UcCRMBarAgentPerformanceViewModel.CircleItemList = CircleList;
+
+
                 }
                 //}
             } catch (Exception ex) {
@@ -500,12 +506,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private decimal GetBarChartHeight(decimal pRollingAmt, decimal pTotalRollingAmt) {
-            decimal _MaxHeight = 50;
-            decimal _rtn = (pRollingAmt / pTotalRollingAmt) * _MaxHeight;
-            return _rtn;
 
+            if (pTotalRollingAmt == 0) {
+                return 0;
+            } else {
+                decimal _MaxHeight = 100;
+                decimal _rtn = (pRollingAmt / pTotalRollingAmt) * _MaxHeight;
 
-
+                return _rtn;
+            }
         }
 
         public async void GetAgentWinLoss(string pAgentCodeIn) {
@@ -684,10 +693,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         #endregion public functions
 
-        #region private functions
 
-
-        #endregion private functions
 
 
     }

@@ -83,6 +83,8 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<ServiceCounterRelativeToLogDtlViewModel>();
                 SimpleIoc.Default.Register<TravelPackageTypeLstViewModel>();
                 SimpleIoc.Default.Register<TravelPackageTypeDtlViewModel>();
+                SimpleIoc.Default.Register<EventDtlViewModel>();
+                SimpleIoc.Default.Register<EventLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<IMasterRepository, MasterRepository>();
                 SimpleIoc.Default.Register<VoucherLstViewModel>();
@@ -150,6 +152,8 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<ServiceCounterRelativeToLogDtlViewModel>();
                 SimpleIoc.Default.Register<TravelPackageTypeLstViewModel>();
                 SimpleIoc.Default.Register<TravelPackageTypeDtlViewModel>();
+                SimpleIoc.Default.Register<EventDtlViewModel>();
+                SimpleIoc.Default.Register<EventLstViewModel>();
             }
 
         }
@@ -211,9 +215,9 @@ namespace CRM.Master.ViewModel {
 
         #region 工作日志
         internal static WorkLogLstViewModel WorkLogLstViewMain(string pKey) {
-            string key = Func.Get_RealKey<WorkLogLstViewModel>(pKey);
-            var vm = ServiceLocator.Current.GetInstance<WorkLogLstViewModel>();
-            vm.TypeKey = key;
+            string _key = Func.Get_RealKey<WorkLogLstViewModel>(pKey);
+            var vm = ServiceLocator.Current.GetInstance<WorkLogLstViewModel>(_key);
+            vm.TypeKey = _key;
             return vm;
         }
         #endregion
@@ -666,6 +670,21 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
+        #region Event
+        internal static EventLstViewModel EventLstViewModelMain(string pKey) {
+            string _key = Func.Get_RealKey<EventLstViewModel>(pKey);
+            EventLstViewModel _vm = ServiceLocator.Current.GetInstance<EventLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        internal static EventDtlViewModel EventDtlViewModelMain(string pKey) {
+            string _key = Func.Get_RealKey<EventDtlViewModel>(pKey);
+            EventDtlViewModel _vm = ServiceLocator.Current.GetInstance<EventDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        #endregion
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -735,6 +754,8 @@ namespace CRM.Master.ViewModel {
             SimpleIoc.Default.Unregister<ServiceCounterRelativeToLogDtlViewModel>();
             SimpleIoc.Default.Unregister<TravelPackageTypeLstViewModel>();
             SimpleIoc.Default.Unregister<TravelPackageTypeDtlViewModel>();
+            SimpleIoc.Default.Unregister<EventDtlViewModel>();
+            SimpleIoc.Default.Unregister<EventLstViewModel>();
         }
     }
 }

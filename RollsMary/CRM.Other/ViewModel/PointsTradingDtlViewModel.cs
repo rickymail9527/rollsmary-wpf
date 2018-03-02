@@ -37,6 +37,7 @@ namespace CRM.Other.ViewModel {
         private IOtherRepository _repository;
         private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
+        private bool __isFirstLoad = true;
         #endregion private properties
         public PointsTradingDtlViewModel(IOtherRepository pRepository) {
             _repository = pRepository;
@@ -183,9 +184,28 @@ namespace CRM.Other.ViewModel {
         public GetPointsTradingResult PointsTradingResultData {
             get { return __PointsTradingResultData; }
             set {
-                Set(() => PointsTradingResultData, ref __PointsTradingResultData, value);
-                RaisePropertyChanged("PointsTradingResultData");
+                if (Set(() => PointsTradingResultData, ref __PointsTradingResultData, value)) {
+                    if (PointsTradingResultData?.wTargetAmt == null || PointsTradingResultData?.wAmtDone == null) {
+                        PointsTradingResultData.wOutstandAmt = 0;
+                    } else {
+                        PointsTradingResultData.wOutstandAmt = PointsTradingResultData.wTargetAmt - PointsTradingResultData.wAmtDone;
+                    }
+                }
+
+                if (__PointsTradingResultData != null)
+                    __PointsTradingResultData.PropertyChanged += __PointsTradingResultData_PropertyChanged;
             }
+        }
+
+        private void __PointsTradingResultData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "wTargetAmt" && !this.__isFirstLoad) {
+                if (PointsTradingResultData?.wTargetAmt == null || PointsTradingResultData?.wAmtDone == null) {
+                    PointsTradingResultData.wOutstandAmt = 0;
+                } else {
+                    PointsTradingResultData.wOutstandAmt = PointsTradingResultData.wTargetAmt - PointsTradingResultData.wAmtDone;
+                }
+            }
+
         }
 
         private ObservableCollection<GetPointsTradingLstResult> __PointsTradingLstData;
@@ -223,7 +243,7 @@ namespace CRM.Other.ViewModel {
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -324,6 +344,7 @@ namespace CRM.Other.ViewModel {
             IsEnable = true;
             IsEnable_Agent = true;
             UcAgentVM.wIsEnabled = true;
+            this.__isFirstLoad = true;
             PointsTradingResultData = new GetPointsTradingResult();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -345,7 +366,9 @@ namespace CRM.Other.ViewModel {
                 SelectedPointsType = "SHARE";
                 SelectedTradingType = "BUY";
                 SelectedTradingStatus = "INPROGRESS";
-                UcUserVM.SetUsrData(0);
+            }
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                UcUserVM.SetUsrData(LoginInfo.wUserRid ?? 0);
             }
 
             UcAgentVM.IsPopup = false;
@@ -353,7 +376,7 @@ namespace CRM.Other.ViewModel {
             LoadPointsType();
             LoadTradingType();
             LoadTradingStatus();
-
+            this.__isFirstLoad = false;
             base.Preload();
         }
 
@@ -363,7 +386,8 @@ namespace CRM.Other.ViewModel {
                 GetPointsTradingRt _rt = new GetPointsTradingRt() {
                     pRowID = pRowID,
                     pLangCd = LoginInfo.wUsrSysLang,
-                    pStatus = 'A'
+                    pStatus = 'A',
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPointsTradingRp _u = await _repository.GetPointsTradingAsync(_rt);
                 if (_u.msg == "OK") {
@@ -377,7 +401,7 @@ namespace CRM.Other.ViewModel {
                         UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = PointsTradingResultData.wAgentCodeIn;
                         UcAgentVM.IncludeTerminate = string.Empty;
-                        UcUserVM.SetUsrData(PointsTradingResultData.wCrtBy);
+                        UcUserVM.SetUsrData(PointsTradingResultData.wFollowStaffRid);
                         SelectedPointsType = PointsTradingResultData.wPointsType;
                         SelectedTradingType = PointsTradingResultData.wTradingType;
                         SelectedTradingStatus = PointsTradingResultData.wTradingStatus;
@@ -405,7 +429,8 @@ namespace CRM.Other.ViewModel {
                             pLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetPointsTradingRemarksLstRp _u = await _repository.GetPointsTradingRemarksLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -437,7 +462,8 @@ namespace CRM.Other.ViewModel {
                             pLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetPointsTradingHistoryLstRp _u = await _repository.GetPointsTradingHistoryLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -501,7 +527,7 @@ namespace CRM.Other.ViewModel {
                 PointsTradingResultData.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
                 PointsTradingResultData.wPointsType = SelectedPointsType;
                 PointsTradingResultData.wTradingType = SelectedTradingType;
-
+                PointsTradingResultData.wFollowStaffRid = UcUserVM.wUsrRid ?? 0;
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     PointsTradingResultData.wCrtBy = base.UpdateUserRid ?? 0;
                 }
@@ -513,6 +539,7 @@ namespace CRM.Other.ViewModel {
                 SetPointsTradingRt _rt = new SetPointsTradingRt();
                 GetPointsTradingResult[] _lst = new GetPointsTradingResult[1];
                 _lst[0] = PointsTradingResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetPointsTradingRp _rp = _repository.SetPointsTrading(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

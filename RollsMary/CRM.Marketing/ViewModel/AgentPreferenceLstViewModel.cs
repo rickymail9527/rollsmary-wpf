@@ -119,7 +119,7 @@ namespace CRM.Marketing.ViewModel {
 
                 Run_SearchCommand();
 
-                UcAgentVM.wIsEnabled = false;
+                // UcAgentVM.wIsEnabled = false;
             }
 
             base.Preload();
@@ -237,7 +237,8 @@ namespace CRM.Marketing.ViewModel {
                 DataList<Option> _agentListData = new DataList<Option>();
                 GetAgentPersonByAgentCodeInLstRt _rt = new GetAgentPersonByAgentCodeInLstRt() {
                     pAgentCodeIn = pAgentCodeIn,
-                    pLang = LoginInfo.wUsrSysLang
+                    pLang = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAgentPersonByAgentCodeInLstRp _u = __repository.GetAgentPersonByAgentCodeInLst(_rt);
 
@@ -286,7 +287,8 @@ namespace CRM.Marketing.ViewModel {
             try {
                 GetAgentPreferenceByRefTableRt _rt = new GetAgentPreferenceByRefTableRt() {
                     pRefTable = __pRefTable,
-                    pRefRid = __pRefid
+                    pRefRid = __pRefid,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAgentPreferenceByRefTableRp _u = __repository.GetAgentPreferenceByRefTable(_rt);
 
@@ -405,7 +407,8 @@ namespace CRM.Marketing.ViewModel {
                     pPreferenceCd = "",
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = int.MaxValue
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPreferenceOptionsLstRp _u = __repository.GetPreferenceOptionsLst(_rt);
 
@@ -519,7 +522,7 @@ namespace CRM.Marketing.ViewModel {
 
         private void SaveResults() {
             try {
-                SetAgentPreferenceRt _rt = new SetAgentPreferenceRt();
+                SetAgentPreferenceRt _rt = new SetAgentPreferenceRt() { bIp = LoginInfo.wCurrentIp };
                 GetAgentPreferenceByRefTableResult[] _lst = CreateAgentPreferenceArray();
                 _rt.pLst = _lst;
                 SetAgentPreferenceRp _rp = __repository.SetAgentPreference(_rt);

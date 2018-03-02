@@ -159,14 +159,20 @@ namespace CRM.Marketing.ViewModel {
                 return SysInfo.CurrencyList;
             }
         }
-
+        private string __departureName;
+        public string DepartureName {
+            get { return this.__departureName; }
+            set {
+                Set(() => DepartureName, ref __departureName, value);
+            }
+        }
 
         public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -357,7 +363,7 @@ namespace CRM.Marketing.ViewModel {
 
         private void DeleteDocumentData(object pRecord) {
             MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
-            Check_ActionCodeProcess("DELETE", new ModelBase { bActionType = ActionType.DELETE, bRowID = _rec.RowID, bData = _rec }, ViewModelCode.POPUPUPLOADFILE);
+            Check_ActionCodeProcess("DELETE", new ModelBase { bActionType = ActionType.DELETE, bRowID = _rec.RowID, bData = _rec }, ViewModelCode.CONTACTPOPUPUPLOADFILE);
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             OnDeleteData(pParam.bRowID);
@@ -389,7 +395,8 @@ namespace CRM.Marketing.ViewModel {
                 MarketingService.SetDocumentRt rt = new MarketingService.SetDocumentRt() {
                     bActionType = 'D',
                     pDocumentModel = agentDocLst.ToArray(),
-                    bMainCompNo = LoginInfo.wCompMainNo
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 _rtn = await _repository.SetDocumentAsync(rt);
 
@@ -422,7 +429,8 @@ namespace CRM.Marketing.ViewModel {
                             bLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetContactTranParticipantLstRp _u = await _repository.GetContactTranParticipantLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -457,7 +465,8 @@ namespace CRM.Marketing.ViewModel {
                             bLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetContactTranUsrLstRp _u = await _repository.GetContactTranUsrLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -492,7 +501,8 @@ namespace CRM.Marketing.ViewModel {
                             pRefTable = "eContactTran",
                             pType = "",
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         MarketingService.GetDocumentByRefTableRp _u = await _repository.GetDocumentByRefTableAsync(_rt);
                         if (_u.msg == "OK") {
@@ -597,6 +607,22 @@ namespace CRM.Marketing.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //部門
+            if (SelectedDeparture == null) {
+                if (!string.IsNullOrWhiteSpace(DepartureName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartureName).ToList().Count == 0) {
+                        DepartureName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDeparture = DepartmentLst.Where(dl => dl.Title == DepartureName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartureName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartureName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(ContactTranResultData.wContactTypeName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wContactTypeName)));
                 return false;
@@ -635,7 +661,7 @@ namespace CRM.Marketing.ViewModel {
         private async void DelData() {
             try {
 
-                SetContactTranRt pRt = new SetContactTranRt();
+                SetContactTranRt pRt = new SetContactTranRt() { bIp = LoginInfo.wCurrentIp };
                 pRt.wLst = new GetContactTranResult[] { ContactTranResultData };
                 pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
 
@@ -697,7 +723,7 @@ namespace CRM.Marketing.ViewModel {
                 ContactTranResultData.wUpdBy = base.UpdateUserRid ?? 0;
                 ContactTranResultData.wUpdDt = DateTime.Now;
 
-                SetContactTranRt pRt = new SetContactTranRt();
+                SetContactTranRt pRt = new SetContactTranRt() { bIp = LoginInfo.wCurrentIp };
                 pRt.wLst = new GetContactTranResult[] { ContactTranResultData };
                 pRt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
 
@@ -729,6 +755,7 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadData(long pRowID) {
             GetContactTranRt _rt = new GetContactTranRt {
                 pRowID = pRowID,
+                bIp = LoginInfo.wCurrentIp
             };
             GetContactTranRp _u = await _repository.GetContactTranAsync(_rt);
 
@@ -738,6 +765,8 @@ namespace CRM.Marketing.ViewModel {
                 if (DepartmentLst != null && DepartmentLst.Count > 0 && ContactTranResultData.wDeptCd != null) {
                     SelectedDeparture = DepartmentLst.Where(obj => obj.Key == ContactTranResultData.wDeptCd).FirstOrDefault();
                 }
+                if (ContactTranResultData != null && ContactTranResultData.wDateTo != null && ContactTranResultData.wDateFrom != null && (ContactTranResultData.wDateTo > ContactTranResultData.wDateFrom))
+                    UsageTime = (ContactTranResultData.wDateTo - ContactTranResultData.wDateFrom).TotalHours;
                 //UcUserVM.SetUsrData(__contactTranResultData.wUsrRid);
 
                 if (ContactTranResultData.wStatus == 'T') {
@@ -753,7 +782,7 @@ namespace CRM.Marketing.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _contactTranStatusLst = new ObservableCollection<Option>();
-                _contactTranStatusLst.Add(new Option { Title = string.Empty, Key = "" });
+                //_contactTranStatusLst.Add(new Option { Title = string.Empty, Key = "" });
                 if (SysInfo.mLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                     foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CONTACT_TRAN_STATUS").ToList())
                         _contactTranStatusLst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });

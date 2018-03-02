@@ -204,8 +204,8 @@ namespace CRM.Share.ViewModel {
             LoadUnqualifiedReason();
             LoadUnqualifiedStatus();
 
-            //Load data
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
 
             base.Preload();
         }
@@ -265,7 +265,8 @@ namespace CRM.Share.ViewModel {
                     bLangCd = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
                     bPageSize = UcPagerVM.PageSize,
-                    bPageNum = UcPagerVM.PageNum
+                    bPageNum = UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetUnqualifiedLstRp _u = await _repository.GetUnqualifiedLstAsync(_rt);
                 if (_u.msg == "OK") {

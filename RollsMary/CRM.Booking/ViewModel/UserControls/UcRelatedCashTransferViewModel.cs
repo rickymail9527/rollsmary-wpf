@@ -175,7 +175,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     pCrtDt = __crtDt,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    pPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCashTransferByBookingRp _u = await __repository.GetCashTransferByBookingAsync(_rt);
 
@@ -215,7 +216,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     pBookingRid = __bookingRid,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    pPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCashTransferDtlLstRp _u = await __repository.GetCashTransferDtlLstAsync(_rt);
 
@@ -241,6 +243,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
                 _rt.pCashTransferRid = 0; // parameter CashTransferRid should be empty
+                _rt.bIp = LoginInfo.wCurrentIp;
                 SetCashTransferDtlRp _rp = await __repository.SetCashTransferDtlAsync(_rt);
 
                 if (!_rp.msg.Equals("OK")) {

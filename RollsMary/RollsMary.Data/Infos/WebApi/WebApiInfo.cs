@@ -52,7 +52,7 @@ namespace RollsMary.Data.Infos.WebApi {
             using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
                 _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault() ?? "";
             }
 
         }
@@ -1771,6 +1771,22 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<GetAgentByAgentCode_WebApiResult> GetAgentByAgentCode_WebApi(GetAgentByAgentCodeRt pRt, ref string pMsg) {
+            var _rtnList = new List<GetAgentByAgentCode_WebApiResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentByAgentCode_WebApi(pRt.pLineGrp, pRt.pAgentCode, pRt.pAgentCodeIn, pRt.pCompNo, pRt.pUserRid, pRt.pIncludeTerminate, pRt.pLocation).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentByAgentCode_WebApi", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public void Telb_SetAgentPassword(Telb_SetAgentPasswordRt pRt, ref string pReturnCode, ref int? pErrCode, ref string pMsg) {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
@@ -1822,7 +1838,7 @@ namespace RollsMary.Data.Infos.WebApi {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTable(pRt.pCompNo, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.pPageSize, pRt.pPageNumber).ToList();
+                    _rtnList = _dc.GetTable(pRt.pCompNo, string.Empty, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.pPageSize, pRt.pPageNumber).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -2072,27 +2088,29 @@ namespace RollsMary.Data.Infos.WebApi {
 
                     //Sync To UOApp (Main Card's Agent Info)
                     if (_currentmAgentCard.wType == "3") {
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_currentmAgentCard.wAgentCodeIn).FirstOrDefault();
+                        if (UOAppAddress() != "") {
+                            GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_currentmAgentCard.wAgentCodeIn).FirstOrDefault();
 
-                        _dict = new Dictionary<string, string>(){
-                        {"acsid", _agent.wAgentCodeIn},
-                        {"AgentType", _agent.wType},
-                        {"AgentCode", _agent.wAgentCode},
-                        {"CardNo", _currentmAgentCard.wStatus=='A'?_currentmAgentCard.wCardNo:string.Empty},
-                        {"AgentCName", _agent.wCName},
-                        {"AgentEName", _agent.wEName},
-                        {"Sex", _agent.wSex.ToString()},
-                        {"Nationality", _agent.wNationality},
-                        {"AccountTypeName", ""},
-                        {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
-                        {"Tel", ""},
-                        {"IdCardNo", _agent.wIDNo},
-                        {"IdCardType", _agent.wIDType},
-                        {"ActionType", "U"},
-                        {"Status", _agent.wStatus == 'A'?"A":"D"},
-                    };
+                            _dict = new Dictionary<string, string>(){
+                                {"acsid", _agent.wAgentCodeIn},
+                                {"AgentType", _agent.wType},
+                                {"AgentCode", _agent.wAgentCode},
+                                {"CardNo", _currentmAgentCard.wStatus=='A'?_currentmAgentCard.wCardNo:string.Empty},
+                                {"AgentCName", _agent.wCName},
+                                {"AgentEName", _agent.wEName},
+                                {"Sex", _agent.wSex.ToString()},
+                                {"Nationality", _agent.wNationality},
+                                {"AccountTypeName", ""},
+                                {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
+                                {"Tel", ""},
+                                {"IdCardNo", _agent.wIDNo},
+                                {"IdCardType", _agent.wIDType},
+                                {"ActionType", "U"},
+                                {"Status", _agent.wStatus == 'A'?"A":"D"},
+                            };
 
-                        PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                            PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                        }
                     }
                 }
             } catch (Exception _ex) {
@@ -2114,27 +2132,29 @@ namespace RollsMary.Data.Infos.WebApi {
                     // WriteApiLog(99, "updateMemberCard", "", "", "O", "RollsMary", "", _mAgentCard.RowID);  -- Cancel CRM2011 Old API 20160323
                     //Sync To UOApp
                     if (_mAgentCard.wType == "3") {
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_mAgentCard.wAgentCodeIn).FirstOrDefault();
+                        if (UOAppAddress() != "") {
+                            GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_mAgentCard.wAgentCodeIn).FirstOrDefault();
 
-                        Dictionary<string, string> _dict = new Dictionary<string, string>(){
-                        {"acsid", _agent.wAgentCodeIn},
-                        {"AgentType", _agent.wType},
-                        {"AgentCode", _agent.wAgentCode},
-                        {"CardNo", _mAgentCard.wCardNo},
-                        {"AgentCName", _agent.wCName},
-                        {"AgentEName", _agent.wEName},
-                        {"Sex", _agent.wSex.ToString()},
-                        {"Nationality", _agent.wNationality},
-                        {"AccountTypeName", ""},
-                        {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
-                        {"Tel", ""},
-                        {"IdCardNo", _agent.wIDNo},
-                        {"IdCardType", _agent.wIDType},
-                        {"ActionType", "U"},
-                        {"Status", _agent.wStatus == 'A'?"A":"D"},
-                    };
+                            Dictionary<string, string> _dict = new Dictionary<string, string>(){
+                                {"acsid", _agent.wAgentCodeIn},
+                                {"AgentType", _agent.wType},
+                                {"AgentCode", _agent.wAgentCode},
+                                {"CardNo", _mAgentCard.wCardNo},
+                                {"AgentCName", _agent.wCName},
+                                {"AgentEName", _agent.wEName},
+                                {"Sex", _agent.wSex.ToString()},
+                                {"Nationality", _agent.wNationality},
+                                {"AccountTypeName", ""},
+                                {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
+                                {"Tel", ""},
+                                {"IdCardNo", _agent.wIDNo},
+                                {"IdCardType", _agent.wIDType},
+                                {"ActionType", "U"},
+                                {"Status", _agent.wStatus == 'A'?"A":"D"},
+                            };
 
-                        PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                            PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                        }
                     }
                 }
             } catch (Exception _ex) {
@@ -3675,7 +3695,7 @@ namespace RollsMary.Data.Infos.WebApi {
             _testTelbExtNo = Utils.GetConfigValue("TestTelbExtNo");
 
             using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
-                var _results = _dc.ActionTelebetMovement(pAction[0], pLogType, pOperateType, pTelbCustId, pSessionID, pRollTranID, pRolling, pCompNo, pCageCodeIn, pCreditType, null, pTelSMS, pCurrCode, null, pRtnResponse, 1000000001, null, ref _rtnCode, ref _errMessage, ref _rtnRequestRid, ref _rtnSessionID);
+                var _results = _dc.ActionTelebetMovement(pAction[0], pLogType, pOperateType, pTelbCustId, pSessionID, pRollTranID, pRolling, pCompNo, pCageCodeIn, pCreditType, null, pTelSMS, pCurrCode, null, pRtnResponse, 1000000001, null, "Y", ref _rtnCode, ref _errMessage, ref _rtnRequestRid, ref _rtnSessionID);
                 var _cageLog = _dc.GetCustomerTelebetLog(null, pTelbCustId, "CAGE", pRollTranID, null, null, null).OrderByDescending(o => o.wCurDateTime).FirstOrDefault();
                 long _custRid = _dc.GetCustomerByTelbCustId(pTelbCustId).FirstOrDefault().RowID;
                 var _custLog = _dc.GetCustomerTelebetLog(null, null, null, null, pSessionID, "CUSTLOG", null).FirstOrDefault();
@@ -6845,6 +6865,26 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        // 1.16  Get CHIPI Detail (存單明細)
+        public List<SUN_GetChipiDtlResult> SUN_GetChipiDtl(SUN_GetCHIPIDetailRt pRt, ref string pMsg) {
+            List<SUN_GetChipiDtlResult> _rtnList = new List<SUN_GetChipiDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+
+                    _dc.CommandTimeout = 180;
+
+                    _rtnList = _dc.SUN_GetChipiDtl(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUN_GetChipiDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
         public List<SUN_GetShareRollingRankResult> SUN_GetShareRollingRank(SUN_ShareRollingRankRt pRt, ref string pMsg) {
             List<SUN_GetShareRollingRankResult> _rtnList = new List<SUN_GetShareRollingRankResult>();
@@ -8341,15 +8381,30 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-
         public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
                     _dc.CommandTimeout = 180;
-
-                    List<LIMO_SetProcessLimoOrderModel> _lst = new List<LIMO_SetProcessLimoOrderModel>();
+                    int? _mainCompNo;
+                    List<LIMO_SetProcessLimoOrderBaseModel> _lst = new List<LIMO_SetProcessLimoOrderBaseModel>();
+                    List<LIMO_SetProcessLimoOrderDtlModel> _dtlList = new List<LIMO_SetProcessLimoOrderDtlModel>();
+                    if (pRt.wLimoOrderLst == null || pRt.wLimoOrderLst.Count() == 0) {
+                        _rtn = 1001;
+                        pMsg = "wLimoOrderLst 的參數為NULL";
+                        return _rtn;
+                    }
+                    _lst = pRt.wLimoOrderLst.Cast<LIMO_SetProcessLimoOrderBaseModel>().ToList();
+                    foreach (var item in pRt.wLimoOrderLst) {
+                        if (item.wLimoOrderDtlLst != null && item.wLimoOrderDtlLst.Count() > 0) {
+                            item.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = item.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = item.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = item.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                            _dtlList.AddRange(item.wLimoOrderDtlLst);
+                        }
+                    }
+                    /*
                     _lst.Add(new LIMO_SetProcessLimoOrderModel() {
                         RowID = pRt.RowID,
                         wOrderID = pRt.wOrderID,
@@ -8367,20 +8422,24 @@ namespace RollsMary.Data.Infos.WebApi {
                         wUpdBy = pRt.wUpdBy,
                         wRecordState = pRt.wRecordState
                     });
+                    */
 
                     XElement _pXml;
                     XElement _pXmlLimoOrderDtl;
-                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessLimoOrderModel>(_lst).InnerXml;
+                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessLimoOrderBaseModel>(_lst).InnerXml;
+                    /*
                     if (pRt.wLimoOrderDtlLst == null) {
                         pRt.wLimoOrderDtlLst = new List<LIMO_SetProcessLimoOrderDtlModel>();
                     }
                     pRt.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
                     pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
                     pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
-                    string _pXmlLimoOrderDtlStr = Transform.ToXML<LIMO_SetProcessLimoOrderDtlModel>(pRt.wLimoOrderDtlLst).InnerXml;
+                    */
+                    string _pXmlLimoOrderDtlStr = Transform.ToXML<LIMO_SetProcessLimoOrderDtlModel>(_dtlList).InnerXml;
                     _pXml = XElement.Parse(_pXmlStr);
                     _pXmlLimoOrderDtl = XElement.Parse(_pXmlLimoOrderDtlStr);
-                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl, 0, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
+                    _mainCompNo = _lst.Select(s => s.wMainCompNo).FirstOrDefault();
+                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl, 0, _mainCompNo, "", ref _errCode, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg)) {
                         pMsg = "OK";
                     }
@@ -8394,6 +8453,20 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public DateTime? LIMO_GetLimoOrderMaxUpdDt(ref string pMsg) {
+            DateTime? _rtn = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.LIMO_GetLimoOrderMaxUpdDt(ref _rtn);
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("LIMO_GetLimoOrderMaxUpdDt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
 
         public int OP_SetExt_EOPTranDtlSection(OP_SetExt_EOPTranDtlSectionRt pRt, ref string pMsg) {
             var _rtn = 0;
@@ -8483,6 +8556,34 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set Contact Count)
+        public List<GetAgentContactCountResult> GetAgentContactCount(string pAgentCodeIn, string pLang) {
+            List<GetAgentContactCountResult> _rtnList = new List<GetAgentContactCountResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentContactCount(pAgentCodeIn, pLang).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentContactCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set Contact Dtl)
+        public List<GetAgentContactDtlResult> GetAgentContactDtl(string pAgentCodeIn, int pRecordCnt, string pLang) {
+            List<GetAgentContactDtlResult> _rtnList = new List<GetAgentContactDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentContactDtl(pAgentCodeIn, pRecordCnt, pLang).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentContactDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         //10.2  MD Win Loss V2     MD  殺數報表 V2  (Data Set MD Agent Relation)
         public List<GetAgentRelationResult> GetAgentRelation(GetAgentRelationRt pRt, ref string pMsg) {
             List<GetAgentRelationResult> _rtnList = new List<GetAgentRelationResult>();
@@ -8533,6 +8634,20 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
             List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
             try {
+                string _agentCodeIn = pRt.pAgentCodeIn;
+                string _agentCode = pRt.pAgentCode;
+                if (string.IsNullOrEmpty(_agentCodeIn)) {
+                    GetAgentByCodeRt _getAgentByCodeRt = new GetAgentByCodeRt() { pAgentCode = _agentCode, pLineGrp = string.Empty };
+                    List<GetAgentByCodeResult> _getAgentByCodeLst = GetAgentByCode(_getAgentByCodeRt, ref pMsg);
+                    if (pMsg == "OK") {
+                        if (_getAgentByCodeLst != null && _getAgentByCodeLst.Count > 0) {
+                            pRt.pAgentCodeIn = _getAgentByCodeLst.Select(s => s.wAgentCodeIn).FirstOrDefault();
+                        } else {
+                            pMsg = Lang.txtxFailedTofind + "AgentCodeIn";
+                        }
+                    }
+                }
+
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
                 _rtnLst = _client.GetCustBlackList(pRt, ref pMsg).ToList();
 
@@ -8561,6 +8676,8 @@ namespace RollsMary.Data.Infos.WebApi {
 
                     }
 
+                } else {
+                    pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
                 }
             } catch (Exception _ex) {
 
@@ -8585,9 +8702,170 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnLst;
         }
 
+        public WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(WS_OPDB.OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
+            WS_OPDB.OPAPI_GetInvoiceInfoResult _rtn = null;
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtn = _client.OPAPI_GetInvoiceInfo(pRt, ref pMsg);
+            } catch (Exception _ex) {
 
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetInvoiceInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
 
+        public bool OPAPI_SetCustImage(WS_OPDB.OPAPI_SetCustImageRt pRt, ref string pMsg) {
+            bool _rtn = false;
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtn = _client.OPAPI_SetCustImage(pRt, ref pMsg);
+            } catch (Exception _ex) {
 
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOpsCustBlackList_BetTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
 
+        public List<GetVLineAgentLoanResult> GetVLineAgentLoan(GetVLineAgentLoanRt pRt, ref string pMsg) {
+            List<GetVLineAgentLoanResult> _rtnList = new List<GetVLineAgentLoanResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentLoan(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentLoan", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentRollingResult> GetVLineAgentRolling(GetVLineAgentRollingRt pRt, ref string pMsg) {
+            List<GetVLineAgentRollingResult> _rtnList = new List<GetVLineAgentRollingResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentRolling(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentRolling", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentExpenseResult> GetVLineAgentExpense(GetVLineAgentExpenseRt pRt, ref string pMsg) {
+            List<GetVLineAgentExpenseResult> _rtnList = new List<GetVLineAgentExpenseResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentExpense(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo, pRt.pExpTypeCode).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentExpense", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentDepositCardResult> GetVLineAgentDepositCard(GetVLineAgentDepositCardRt pRt, ref string pMsg) {
+            List<GetVLineAgentDepositCardResult> _rtnList = new List<GetVLineAgentDepositCardResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentDepositCard(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentDepositCard", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentDepositReceiptResult> GetVLineAgentDepositReceipt(GetVLineAgentDepositReceiptRt pRt, ref string pMsg) {
+            List<GetVLineAgentDepositReceiptResult> _rtnList = new List<GetVLineAgentDepositReceiptResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentDepositReceipt(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentDepositReceipt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentSceneResult> GetVLineAgentScene(GetVLineAgentSceneRt pRt, ref string pMsg) {
+            List<GetVLineAgentSceneResult> _rtnList = new List<GetVLineAgentSceneResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentScene(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentScene", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUN_SetBindingSunAppTelResult> SUN_SetBindingSunAppTel(string pAgentCodeIn, string pBindingSunAppTel, ref int? pErrCode, ref string pMsg) {
+            List<SUN_SetBindingSunAppTelResult> _rtnLst = new List<SUN_SetBindingSunAppTelResult>();
+
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.SUN_SetBindingSunAppTel(pAgentCodeIn, pBindingSunAppTel, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception ex) {
+                pMsg = ex.Message;
+                AcsUtils.WriteEvtLog("SUN_SetBindingSunAppTel", ex);
+                throw new Exception(ex.Message);
+            }
+        }
+		
+		 public List<GetCompPerformanceInfoResult> GetCompPerformanceInfo(string pYearMth) {
+            List<GetCompPerformanceInfoResult> _rtnLst = new List<GetCompPerformanceInfoResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.GetCompPerformanceInfo(pYearMth).ToList();
+                }
+                return _rtnLst;
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog("GetCompPerformanceInfo", ex);
+                throw new Exception(ex.Message);
+            }
+        }
+
+		public List<GetCompPerformanceInfoOverviewResult> GetCompPerformanceInfoOverview(string pYearMth) {
+            List<GetCompPerformanceInfoOverviewResult> _rtnLst = new List<GetCompPerformanceInfoOverviewResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.GetCompPerformanceInfoOverview(pYearMth).ToList();
+                }
+                return _rtnLst;
+            } catch (Exception ex) {
+                AcsUtils.WriteEvtLog("GetCompPerformanceInfoOverview", ex);
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }

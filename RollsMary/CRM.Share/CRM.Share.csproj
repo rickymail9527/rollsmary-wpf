@@ -66,9 +66,11 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -86,6 +88,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Behavior\GroupBehavior.cs" />
+    <Compile Include="Behavior\SortAdorner.cs" />
+    <Compile Include="Behavior\SortBehavior.cs" />
+    <Compile Include="Behavior\SortButton.xaml.cs">
+      <DependentUpon>SortButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Behavior\SortMethod.cs" />
     <Compile Include="Controls\Margin.cs" />
     <Compile Include="Controls\TreeListView\IndentConverter.cs" />
     <Compile Include="Controls\TreeListView\TreeListView.xaml.cs">
@@ -99,8 +108,11 @@
     <Compile Include="Global\Constants\CRMEnum.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
+    <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
+    <Compile Include="Helper\ValueTypeUtils.cs" />
+    <Compile Include="Helper\WindowHelper.cs" />
     <Compile Include="Model\AdditionalExpensesDetails.cs" />
     <Compile Include="Model\AdditionalExpensesModel.cs" />
     <Compile Include="Model\AdditionalExpenseServiceCounter.cs" />
@@ -108,6 +120,7 @@
     <Compile Include="Model\ClientInfo.cs" />
     <Compile Include="Model\Extend\GetTaskSheetLst_BaseResult.cs" />
     <Compile Include="Model\GridStatusHandler.cs" />
+    <Compile Include="Model\ImageExtension.cs" />
     <Compile Include="Model\PassengerInfoModel.cs" />
     <Compile Include="Model\RouteModel.cs" />
     <Compile Include="Model\SetPersonInfoResult.cs" />
@@ -137,6 +150,7 @@
     <Compile Include="ViewModel\Popup\PopupTaskSheetViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupUploadFileViewModel.cs" />
     <Compile Include="ViewModel\TaskSheetDtlViewModel.cs" />
+    <Compile Include="ViewModel\TaskSheetFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\UnqualifiedDtlViewModel.cs" />
     <Compile Include="ViewModel\UnqualifiedLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcBookingRelatedExpTranLstViewModel.cs" />
@@ -147,7 +161,7 @@
     <Compile Include="ViewModel\UserControls\UcTicketCollectionViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcDebitDateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcUpdatedbyViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\ucAdditionalExpensesLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAdditionalExpensesLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStrCounterAndAccountViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\eVoucherLstViewModel.cs" />
@@ -165,6 +179,9 @@
     </Compile>
     <Compile Include="View\eVoucherLstView.xaml.cs">
       <DependentUpon>eVoucherLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TaskSheetFollowDtlView.xaml.cs">
+      <DependentUpon>TaskSheetFollowDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UnqualifiedDtlView.xaml.cs">
       <DependentUpon>UnqualifiedDtlView.xaml</DependentUpon>
@@ -196,8 +213,8 @@
     <Compile Include="View\UserControls\UcUpdatedbyView.xaml.cs">
       <DependentUpon>UcUpdatedbyView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\ucAdditionalExpensesLstView.xaml.cs">
-      <DependentUpon>ucAdditionalExpensesLstView.xaml</DependentUpon>
+    <Compile Include="View\UserControls\UcAdditionalExpensesLstView.xaml.cs">
+      <DependentUpon>UcAdditionalExpensesLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcStrCounterAndAccountView.xaml.cs">
       <DependentUpon>UcStrCounterAndAccountView.xaml</DependentUpon>
@@ -208,6 +225,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -310,7 +333,7 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomAllotment_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingDetails_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
@@ -325,6 +348,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -337,10 +363,19 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetType_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsrLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsr_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheet_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelAgencyList_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelPackageList_ShareRp.datasource">
@@ -433,6 +468,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="Behavior\SortButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Controls\TreeListView\TreeListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -462,6 +501,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\eVoucherLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TaskSheetFollowDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -505,7 +548,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\UserControls\ucAdditionalExpensesLstView.xaml">
+    <Page Include="View\UserControls\UcAdditionalExpensesLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

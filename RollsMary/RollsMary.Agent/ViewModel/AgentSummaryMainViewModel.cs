@@ -9,6 +9,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace RollsMary.Agent.ViewModel {
     public class AgentSummaryMainViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -218,7 +219,11 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (_isCorrectParam) {
-                __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                AgentSummaryViewModel.__PageAgentCodeIn = __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
+                    ShowCRMTopBar = false;
+                    ShowCRMRightBar = false;
+                }
                 Run_Base_Command(CommandLst.SearchCommand);
             }
             base.Preload();
@@ -236,7 +241,6 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
 
             if (ShowAgentSummary) {
                 this.AgentSummaryViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -244,16 +248,34 @@ namespace RollsMary.Agent.ViewModel {
                 this.CRMDashboardViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
             }
 
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
         #endregion
 
         #region private functions
         private void OnRightBarClickCommand() {
-            ShowCRMRightBar = !ShowCRMRightBar;
+
+            if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
+                if (!ShowCRMRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowCRMRightBar = !ShowCRMRightBar;
+                }
+            } else {
+                ShowCRMRightBar = !ShowCRMRightBar;
+            }
         }
 
         private void OnTopBarClickCommand() {
-            ShowCRMTopBar = !ShowCRMTopBar;
+            if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
+                if (!ShowCRMTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowCRMTopBar = !ShowCRMTopBar;
+                }
+            } else {
+                ShowCRMTopBar = !ShowCRMTopBar;
+            }
         }
 
         private void OnRightURLBarClickCommand() {
@@ -293,8 +315,11 @@ namespace RollsMary.Agent.ViewModel {
 
             //Load Bar
             if (__crmBarV2_OnOff) {
-                UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
-                UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
+                UpdateCRMBarAuthorized();
+                new Task(() => { UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
+                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
+
             }
 
 
@@ -346,53 +371,32 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
+
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
+
+        }
 
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowCRMRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowCRMTopBar = true;
+                }
+
+            }
+
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+        }
 
 
-        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-        //    if (!ShowCRMDashboard)
-        //        this.AgentSummaryViewModel.Load_AgentSummary();
-        //    else
-        //        this.CRMDashboardViewModel.LoadCRMashboard();
-
-
-
-
-        //}
-
-
-        //private void OnSwitchPageCommand() {
-        //    AuthorizedModel _Authorized = __Authorized;
-        //    __Authorized = null;
-
-        //    if (!ShowCRMDashboard) {
-        //        ShowCRMDashboard = true;
-        //        ShowAgentSummary = false;
-        //        txtSwitchPageBtn = Lang.txtAgentSummaryView;
-        //        this.CRMDashboardViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
-        //        Set_CommandEnable(CommandLst.SaveCommand, false);
-        //    } else {
-        //        ShowCRMDashboard = false;
-        //        ShowAgentSummary = true;
-        //        txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
-        //        this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
-        //        Set_CommandEnable(CommandLst.SaveCommand, true);
-
-        //    }
-        //    Check_ActionCodeProcess("SEARCH", null, "AGENTSUMMARYMAIN", _Authorized);
-        //}
-
-        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-        //    if (!ShowCRMDashboard)
-        //        this.AgentSummaryViewModel.Load_AgentSummary();
-        //    else
-        //        this.CRMDashboardViewModel.LoadCRMashboard();
-
-
-
-
-        //}        
 
         #endregion
     }

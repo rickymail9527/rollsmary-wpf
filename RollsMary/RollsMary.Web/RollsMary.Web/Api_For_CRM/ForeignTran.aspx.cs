@@ -1,28 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-
-using System.Collections.Specialized;
-using System.IO;
-using System.Xml;
-using System.Xml.Linq;
-using System.Globalization;
-using RollsMary.Share;
-using RollsMary.Data.DataContext.AgentContext;
+﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using RollsMary.Share.Resources;
-using RollsMary.Data.RequestModels.Agent;
-using RollsMary.Web.Helpers;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Web.Models;
-using AcsFabric.Data.Helper;
-using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.RequestModels;
+using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Resources;
+using RollsMary.Web.Helpers;
+using RollsMary.Web.Models;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using System.Web.UI.WebControls;
+using System.Xml;
+using System.Xml.Linq;
 
 namespace RollsMary.Web.Api_For_CRM {
     public partial class ForeignTran : System.Web.UI.Page {
@@ -82,18 +74,18 @@ namespace RollsMary.Web.Api_For_CRM {
                     if (__valCollect["customerInfo"] is string) __customerInfo = __valCollect["customerInfo"].ToString();
                     if (__valCollect["customerID"] is string) __customerID = __valCollect["customerID"].ToString();
 
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "CRM",
-                        pApiName = __apiName,
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pFailCnt = 0,
-                        pStatus = "O",
-                        pActionDt = null,
-                        pType = String.Empty
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "CRM",
+                    //    pApiName = __apiName,
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //    pActionDt = null,
+                    //    pType = String.Empty
+                    //};
 
                     if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
                         _util.HttpContextCurrentAppSet("gbFromUO", "Y");
@@ -104,7 +96,7 @@ namespace RollsMary.Web.Api_For_CRM {
                             }
                         }
 
-                        if (string.IsNullOrEmpty(__agentCodeIn)&&!string.IsNullOrEmpty(__agentCode)) {
+                        if (string.IsNullOrEmpty(__agentCodeIn) && !string.IsNullOrEmpty(__agentCode)) {
                             //  "UpdateForeignTour" Special Case: CRM pass 入來的agentCode, 其實是AgentCodeIn, 因要解決wAgentCode_old 是Empty String 問題(外線)
                             if (__apiName == "UpdateForeignTour") {
                                 int _codein;
@@ -166,15 +158,16 @@ namespace RollsMary.Web.Api_For_CRM {
                                         );
                     }
 
-                    _log.pResponse = __responseXml.ToString();
-                    _WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    //_log.pResponse = __responseXml.ToString();
+                    //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("ForeignTran", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_CRM", "ForeignTran", __apiName, __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("ForeignTran", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_CRM", "ForeignTran", __apiName, __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }
@@ -447,5 +440,5 @@ namespace RollsMary.Web.Api_For_CRM {
         public string CapitalType { get; set; }
         public string CapitalAmt { get; set; }
         public string CustomerRemark { get; set; }
-    }   
+    }
 }

@@ -1,6 +1,8 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Share.Resources;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentFollowViewModel : ViewModelBase {
@@ -16,7 +18,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         //private string __wAuthCName = "";
         //private string __wAgentCodeIn = "";
         //private string __wAuthAgentCodeIn = null;
-
+        private List<SUNCRM_GetAgentFollow_LeaderResult> __AgentFollowLeaderList;
         private Service.BaseRepository __repository = new Service.BaseRepository();
         public UcCRMBarAgentFollowViewModel() {
             NextAgentFollowCommand = new RelayCommand(OnNextAgentFollowCommand);
@@ -42,6 +44,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+
+
         private string __wTeamName;
         public string wTeamName {
             get { return __wTeamName; }
@@ -63,6 +67,54 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             get { return __wPhone; }
             set {
                 Set(() => wPhone, ref __wPhone, value);
+            }
+        }
+
+        private bool __wIsMDTranFollow;
+        public bool wIsMDTranFollow {
+            get { return __wIsMDTranFollow; }
+            set {
+                Set(() => wIsMDTranFollow, ref __wIsMDTranFollow, value);
+            }
+        }
+
+        private bool __wIsMainInCharge;
+        public bool wIsMainInCharge {
+            get { return __wIsMainInCharge; }
+            set {
+                Set(() => wIsMainInCharge, ref __wIsMainInCharge, value);
+            }
+        }
+
+        private string __wTitleLeader;
+        public string wTitleLeader {
+            get { return __wTitleLeader; }
+            set {
+                Set(() => wTitleLeader, ref __wTitleLeader, value);
+            }
+        }
+
+        private bool __wHasLeader;
+        public bool wHasLeader {
+            get { return __wHasLeader; }
+            set {
+                Set(() => wHasLeader, ref __wHasLeader, value);
+            }
+        }
+
+        private string __wLeaderCName;
+        public string wLeaderCName {
+            get { return __wLeaderCName; }
+            set {
+                Set(() => wLeaderCName, ref __wLeaderCName, value);
+            }
+        }
+
+        private string __wLeaderPhone;
+        public string wLeaderPhone {
+            get { return __wLeaderPhone; }
+            set {
+                Set(() => wLeaderPhone, ref __wLeaderPhone, value);
             }
         }
 
@@ -93,13 +145,39 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public void LoadAgentFollow() {
             if (AgentFollowLst.Count > 0) {
                 wTeamName = AgentFollowLst[AgentIndex].wTeamName;
-                wUsrCName = AgentFollowLst[AgentIndex].wDeptName + " | " + AgentFollowLst[AgentIndex].wUsrCName;
+                wUsrCName = AgentFollowLst[AgentIndex].wDeptCode_CRM + " | " + AgentFollowLst[AgentIndex].wUsrCName;
                 wPhone = AgentFollowLst[AgentIndex].wPhone;
+                wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
+                //跟Design 2018-02-27 23:19  wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
+
+                if (__AgentFollowLeaderList != null) {
+                    var _leader = __AgentFollowLeaderList.Find(x => x.wTeamRid == AgentFollowLst[AgentIndex].wTeamRid);
+                    if (_leader != null) {
+                        wHasLeader = true;
+                        wTitleLeader = Lang.txtLeader;
+                        wLeaderCName = _leader.wDeptCode_CRM + " | " + _leader.wUsrCName;
+                        wLeaderPhone = _leader.wPhone;
+                    } else {
+                        wHasLeader = false;
+                        wTitleLeader = "";
+                        wLeaderCName = "";
+                        wLeaderPhone = "";
+                    }
+                }
+
+
             }
+        }
+
+        public void SetAgentFollowLstAndLeader(List<SUNCRM_GetAgentFollowResult> pAllFollowList, List<SUNCRM_GetAgentFollow_LeaderResult> pAllFollowLeaderList) {
+            AgentFollowLst = pAllFollowList;
+            __AgentFollowLeaderList = pAllFollowLeaderList;
+
         }
         #endregion public functions
 
         #region private functions
+
 
 
 

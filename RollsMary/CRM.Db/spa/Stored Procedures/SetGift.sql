@@ -58,7 +58,37 @@ AS
         INTO    #sDataSet_SetGift
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
-         RowID BIGINT, wRefBookingRid BIGINT, wRefTableName VARCHAR(50), wRefTableRid BIGINT,  wOriActionType VARCHAR(50), wReqCounterRid BIGINT, wCompNo INT, wCageCodeIn VARCHAR(14), wReqDeptCd VARCHAR(30), wReqStaffRid BIGINT, wReqAgentCodeIn VARCHAR(14), wDate DATE, wRecipient NVARCHAR(50), wCurrCode VARCHAR(6), wAmount NUMERIC(18, 4), wType VARCHAR(30), wSubType VARCHAR(30), wReasonCd VARCHAR(30), wIsReceived CHAR(1), wRemark NVARCHAR(500), wEventCodeRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+                RowID BIGINT,
+                wRefBookingRid BIGINT,
+                wRefTableName VARCHAR(50),
+                wRefTableRid BIGINT,
+                wOriActionType VARCHAR(50),
+                wDebitCounterRid BIGINT, -- 扣數櫃台
+                wReqCounterRid BIGINT,   -- 要求櫃台
+                wCompNo INT,
+                wCageCodeIn VARCHAR(14),
+                wReqDeptCd VARCHAR(30),
+                wReqStaffRid BIGINT,
+                wReqAgentCodeIn VARCHAR(14),
+                wDate DATE,
+                wRecipient NVARCHAR(50),
+                wCurrCode VARCHAR(6),
+                wAmount NUMERIC(18, 4),
+                wType VARCHAR(30),
+                wSubType VARCHAR(30),
+                wReasonCd VARCHAR(30),
+                wIsReceived CHAR(1),
+                wRemark NVARCHAR(500),
+                wEventCodeRid BIGINT,
+                wStatus CHAR(1),
+                wCrtDt DATETIME2,
+                wCrtBy BIGINT,
+                wUpdDt DATETIME2,
+                wUpdBy BIGINT,
+                RecordState VARCHAR(1),
+                wCost NUMERIC(18, 4)
+         );
+		        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
@@ -127,6 +157,7 @@ AS
                               wRefTableName ,
                               wRefTableRid ,
                               wOriActionType ,
+                              wDebitCounterRid,
                               wReqCounterRid ,
                               wCompNo ,
                               wCageCodeIn ,
@@ -139,7 +170,7 @@ AS
                               wAmount ,
                               wType ,
                               wSubType ,
-							  wReasonCd ,
+                              wReasonCd ,
                               wIsReceived ,
                               wRemark ,
                               wEventCodeRid ,
@@ -147,13 +178,15 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wCost
                             )
                             SELECT  RowID ,
                                     wRefBookingRid ,
                                     wRefTableName ,
                                     wRefTableRid ,
                                     wOriActionType ,
+                                    wDebitCounterRid,
                                     wReqCounterRid ,
                                     wCompNo ,
                                     wCageCodeIn ,
@@ -166,7 +199,7 @@ AS
                                     wAmount ,
                                     wType ,
                                     wSubType ,
-									wReasonCd ,
+                                    wReasonCd ,
                                     wIsReceived ,
                                     wRemark ,
                                     wEventCodeRid ,
@@ -174,7 +207,8 @@ AS
                                     wCrtDt ,
                                     wCrtBy ,
                                     wUpdDt ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    wCost
                             FROM    #sDataSet_SetGift
                             WHERE   RecordState = 'I';
                 END;
@@ -189,6 +223,7 @@ AS
                             wRefTableName = tmp.wRefTableName ,
                             wRefTableRid = tmp.wRefTableRid ,
                             wOriActionType = tmp.wOriActionType ,
+                            wDebitCounterRid = tmp.wDebitCounterRid,
                             wReqCounterRid = tmp.wReqCounterRid ,
                             wCompNo = tmp.wCompNo ,
                             wCageCodeIn = tmp.wCageCodeIn ,
@@ -201,7 +236,7 @@ AS
                             wAmount = tmp.wAmount ,
                             wType = tmp.wType ,
                             wSubType = tmp.wSubType ,
-							wReasonCd = ISNULL(tmp.wReasonCd, '') ,
+                            wReasonCd = ISNULL(tmp.wReasonCd, '') ,
                             wIsReceived = ISNULL(tmp.wIsReceived, 'N') ,
                             wRemark = tmp.wRemark ,
                             wEventCodeRid = tmp.wEventCodeRid ,
@@ -209,7 +244,8 @@ AS
                             wCrtDt = tmp.wCrtDt ,
                             wCrtBy = tmp.wCrtBy ,
                             wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy,
+                            wCost = tmp.wCost
                     FROM    [dbo].[eGift] g_t
                             INNER JOIN #sDataSet_SetGift tmp ON g_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';
@@ -229,10 +265,21 @@ AS
                     WHERE   tmp.RecordState = 'D';
                 END;          
 			
-			-- 【Calendar】-->【Mary】
-			IF @sRowID IS NOT NULL AND @sRowID > 0 BEGIN
-				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
-			END;
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetGift WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_Gift CURSOR FOR SELECT RowID FROM #sDataSet_SetGift WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_Gift;
+                FETCH NEXT FROM c_Gift INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
+
+                    FETCH NEXT FROM c_Gift INTO @sRowID;
+                END;
+                CLOSE c_Gift;
+                DEALLOCATE c_Gift;
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

@@ -8,8 +8,10 @@ namespace RollsMary.Data.RequestModels.Base {
     public class GetMDAgentTripList_Month_MDDRt : BaseListRt {
         [DataMember]
         public string pYearMth { get; set; }
+
         [DataMember]
         public DateTime? pCurrDate { get; set; }
+
         [DataMember]
         public int pCompNo { get; set; }
 
@@ -24,5 +26,11 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public XElement pSearchXML { get; set; }
+
+        [DataMember]
+        public string pRole { get; set; }
+
+        [DataMember]
+        public long? pTeamRID { get; set; }
     }
 }

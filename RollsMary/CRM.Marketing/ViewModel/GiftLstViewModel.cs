@@ -67,8 +67,8 @@ namespace CRM.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -103,7 +103,7 @@ namespace CRM.Marketing.ViewModel {
             __receivedKey = Convert.ToChar(__spvm.UcList5VM.Key);
             __statusKey = __spvm.UcList6VM.Key;
 
-
+            __UcPagerVM.PageNum = 1;
 
             LoadData();
             base.Run_SearchCommand();
@@ -234,6 +234,7 @@ namespace CRM.Marketing.ViewModel {
                 GetGiftLstRt _rt = new GetGiftLstRt() {
                     pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
                     pReqCounterRid = string.IsNullOrEmpty(__serivceCouterKey) ? 0 : Func.ConvertStringToInt64(__serivceCouterKey),
+                    pType = __GiftTypeKey,
                     pDeptCd = __deptCd,
                     pDate = __dateKey ?? Convert.ToDateTime("0001-01-01"),
                     pReasonCd = __reasonCd,
@@ -241,7 +242,8 @@ namespace CRM.Marketing.ViewModel {
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = UcPagerVM.PageSize,
-                    bPageNum = UcPagerVM.PageNum
+                    bPageNum = UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetGiftLstRp _u = await __repository.GetGiftLstAsync(_rt);
@@ -484,12 +486,12 @@ namespace CRM.Marketing.ViewModel {
                          pVisibility = true,
                          pParentPanel = ParentPanel.NormalPanel,
                          pUcList_ItemListName = Lang.txtGiftReason,
-                         pUcList_ItemList =  GiftReasonLst.ToList(),
+                         pUcList_ItemList = GiftReasonLst.ToList(),
                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                          pUcList_ShowType = UcListShowType.ComboBox
                      });
 
-                    
+
                     __spvm.SearchPanelModel.Add(
                    new SearchPanelModel {
                        pControl = SearchControl.UcList5,

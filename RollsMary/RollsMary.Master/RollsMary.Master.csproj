@@ -129,7 +129,9 @@
     <Compile Include="ViewModel\SpecialSMSLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSLstViewModel.cs" />
     <Compile Include="ViewModel\SysTableLstViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberByUsrDtlViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberDtlViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberByUsrLstViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberLstViewModel.cs" />
     <Compile Include="ViewModel\TeamTargetSettingViewModel.cs" />
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
@@ -232,8 +234,14 @@
     <Compile Include="View\SysTableLstView.xaml.cs">
       <DependentUpon>SysTableLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\TeamMemberByUsrDtlView.xaml.cs">
+      <DependentUpon>TeamMemberByUsrDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TeamMemberDtlView.xaml.cs">
       <DependentUpon>TeamMemberDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamMemberByUsrLstView.xaml.cs">
+      <DependentUpon>TeamMemberByUsrLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TeamMemberLstView.xaml.cs">
       <DependentUpon>TeamMemberLstView.xaml</DependentUpon>
@@ -375,7 +383,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\TeamMemberByUsrDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TeamMemberDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamMemberByUsrLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -416,56 +432,16 @@
     <None Include="Service References\MasterService\MasterService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1.wsdl" />
     <None Include="Service References\MasterService\MasterService1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService1110.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService115.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService119.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
@@ -487,18 +463,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService84.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService9.xsd">
@@ -630,7 +594,13 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamLst_ByUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamMemberLst_ByUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamTargetSetRp.datasource">
@@ -657,10 +627,10 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetQueProcsRp1.datasource">
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamMember_ByUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamRp.datasource">
@@ -674,7 +644,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Design\" />
@@ -714,9 +686,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\MasterService\MasterService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

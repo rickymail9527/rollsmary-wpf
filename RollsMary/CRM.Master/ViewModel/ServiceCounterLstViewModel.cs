@@ -12,6 +12,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -59,12 +60,13 @@ namespace CRM.Master.ViewModel {
 
                     LoadRegionData();
                     LoadHotelCode();
+                    LoadStatusData();
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pControl = SearchControl.UcList1,
                            pUcList_ItemListName = Lang.wDefaultHotelCode,
                            pVisibility = true,
-                           pSeq = 1,
+                           pSeq = 2,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = HotelCodeLst.ToList(),
                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -76,7 +78,7 @@ namespace CRM.Master.ViewModel {
                            pControl = SearchControl.UcList2,
                            pUcList_ItemListName = Lang.wRegion,
                            pVisibility = true,
-                           pSeq = 2,
+                           pSeq = 1,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = RegionLst.ToList(),
                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -103,9 +105,17 @@ namespace CRM.Master.ViewModel {
                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                           pUcList_ShowType = UcListShowType.ComboBox
                       });
+
+                    __spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
+                    __spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
                 }
                 return __spvm;
             }
+        }
+        private void UcList2VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            __key2 = __spvm.UcList2VM.Key;
+            LoadHotelCode();
+            __spvm.UcList1VM.ItemList = HotelCodeLst.ToList();
         }
 
         private string __statusKey3 = " ";
@@ -219,18 +229,21 @@ namespace CRM.Master.ViewModel {
         private void LoadHotelCode() {
             ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
             _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
-                foreach (HotelModel result in SysInfo.Hotel.ToList())
-                    if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                        _hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
-                    } else {
-                        _hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
-                    }
+
+            if (!string.IsNullOrEmpty(__key2)) {
+                var _list = Share.Global.Common.GetHotelLst()?.Where(item => item.wDescr == __key2);
+                if (_list != null)
+                    _hotelCodeList.AddRange(_list);
+
+                HotelCodeLst = _hotelCodeList;
+            } else {
+                HotelCodeLst = _hotelCodeList;
             }
-            HotelCodeLst = _hotelCodeList;
+
+        }
+        private void LoadStatusData() {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
         }
-
         private void LoadRegionData() {
             IsBusy = true;
             try {
@@ -251,7 +264,8 @@ namespace CRM.Master.ViewModel {
                     pName = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
                     pStatus = string.IsNullOrWhiteSpace(__statusKey3) ? ' ' : __statusKey3.ToCharArray()[0],
                     bPageNum = __ucPagerVM.PageNum,
-                    bPageSize = __ucPagerVM.PageSize
+                    bPageSize = __ucPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetServiceCounterRp _u = await __repository.GetServiceCounterAsync(_rt);
                 if (_u.msg == "OK") {
@@ -350,6 +364,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionStrCounterRt _rt = new ActionStrCounterRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = _actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -375,7 +390,8 @@ namespace CRM.Master.ViewModel {
 
         private SetServiceCounterContactResult[] SetServiceCounterContacts(long pStrCounterId) {
             GetServiceCounterContactRp _u = __repository.GetServiceCounterContact(new GetServiceCounterContactRt {
-                wSeriverCounterRid = pStrCounterId
+                wSeriverCounterRid = pStrCounterId,
+                bIp = LoginInfo.wCurrentIp
             });
 
             List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
@@ -410,7 +426,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadServiceCounterData();
+            //LoadServiceCounterData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

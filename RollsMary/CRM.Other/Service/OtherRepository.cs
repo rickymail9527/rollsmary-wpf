@@ -1,19 +1,22 @@
 ﻿using CRM.Other.OtherService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Other.Service {
     public class OtherRepository : IOtherRepository {
 
         private OtherServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             OtherServiceClient _client = new OtherServiceClient(_certBaseBinding, ConnectionSet.CRM_OtherEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<OtherService.IOtherService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<OtherService.IOtherService>.Configure(_client);
+            //OtherServiceClient _client = new OtherServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IOtherService>(_client);
             return _client;
         }
 
@@ -22,7 +25,7 @@ namespace CRM.Other.Service {
             GetComplaintRp _rtn = new GetComplaintRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.GetComplaint(GetComplaintRt);
+                    _rtn = _client.GetComplaint(GetComplaintRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -132,6 +135,12 @@ namespace CRM.Other.Service {
                 }
             }
             return _rtn;
+        }
+
+        public GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRptAdvice(pRt);
+            }
         }
         #endregion
 
@@ -250,7 +259,7 @@ namespace CRM.Other.Service {
             GetProcessLstRp _rtn = new GetProcessLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.GetProcessLst(GetProcessLstRt);
+                    _rtn = _client.GetProcessLst(GetProcessLstRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -282,6 +291,12 @@ namespace CRM.Other.Service {
                 }
             }
             return _rtn;
+        }
+
+        public GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRptComplaint(pRt);
+            }
         }
         #endregion
 

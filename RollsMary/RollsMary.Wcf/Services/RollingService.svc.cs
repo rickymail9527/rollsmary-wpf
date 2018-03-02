@@ -528,16 +528,18 @@ namespace RollsMary.Wcf.Services {
         public ERollTranRecordInsertXMLRp ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
+            string _agentMsg = String.Empty;
             ERollTranRecordInsertXMLRp _rp = new ERollTranRecordInsertXMLRp();
             long? wRollTranDtlRID = 0;
             long? wRollTranRID = 0;
 
             try {
                 RollingInfo _info = new RollingInfo();
-                _info.ERollTranRecordInsertXML(pRt, ref _ErrCode, ref _msg, ref wRollTranDtlRID, ref wRollTranRID);
+                _info.ERollTranRecordInsertXML(pRt, ref _ErrCode, ref _msg, ref wRollTranDtlRID, ref wRollTranRID, ref _agentMsg);
                 _rp.wRollTranDtlRID = wRollTranDtlRID;
                 _rp.wRollTranRID = wRollTranRID;
                 _rp.msg = _msg;
+                _rp.wAgentMsg = _agentMsg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wRollTranDtlRID = 0;
@@ -1092,13 +1094,28 @@ namespace RollsMary.Wcf.Services {
             try {
                 RollingInfo _info = new RollingInfo();
                 _info.SetQuickTranRequestWithLoginUsr(pRt, ref _Code, ref _msg);
-                _rtn.wRecordCount = _rtn.wLst.Count();
                 _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return _rtn;
+        }
+
+
+        public GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt) {
+            GetAgentExtByAgentCodeInRp _rp = new GetAgentExtByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetAgentExtByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
         }
 
     }

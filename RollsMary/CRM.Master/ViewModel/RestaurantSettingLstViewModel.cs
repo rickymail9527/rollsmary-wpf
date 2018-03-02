@@ -64,7 +64,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
             GetFilterResult(true);
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -261,7 +262,7 @@ namespace CRM.Master.ViewModel {
             try {
                 DataList<Option> _hotelLst = new DataList<Option>();
 
-                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
+                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     foreach (GetHotel_MasterResult _result in _u.wLst) {
@@ -313,6 +314,7 @@ namespace CRM.Master.ViewModel {
                 list.Add(_restaurantSettingResult);
 
                 SetRestaurantSettingRt rt = new SetRestaurantSettingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -354,7 +356,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = __statusKey,
                     pLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = UcPagerVM.PageNum,
-                    bPageSize = UcPagerVM.PageSize
+                    bPageSize = UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetRestaurantSettingsRp _u = await __repository.GetRestaurantSettingAsync(_rt);
                 if (_u.msg == "OK") {

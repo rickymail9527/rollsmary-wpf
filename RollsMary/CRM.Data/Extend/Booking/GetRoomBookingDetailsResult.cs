@@ -2,19 +2,9 @@
 
 namespace CRM.Data.DataContext.BookingDataContext {
     public partial class GetRoomBookingDetailsResult {
-        private string _wHints;
-        private string _wHotelRoomCodeAndName;
-
         [DataMember]
-        public string wHints {
-            get { return _wHints; }
-            set { _wHints = value; }
-        }
-
+        public string wHints { get; set; }
         [DataMember]
-        public string wHotelRoomCodeAndName {
-            get { return _wHotelRoomCodeAndName; }
-            set { _wHotelRoomCodeAndName = value; }
-        }
+        public string wHotelRoomCodeAndName { get; set; }
     }
 }

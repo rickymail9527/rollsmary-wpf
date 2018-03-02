@@ -9,34 +9,32 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+            <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
 
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.txtAirTicketBooking}" />
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.txtAirTicketBooking}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
                 x:Name="pvBookingAirTicket"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <AdornerDecorator>
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
             <DockPanel>
                 <b:ListViewEx
                     x:Name="lvBookingAirTicket"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                     b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                     b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                     b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
@@ -112,7 +110,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
                             <!--  第一程出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
                             <!--  第一程出發航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
                             <!--  第二程/回程目的地  -->
@@ -162,7 +160,7 @@
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  狀態  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_TICKET_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                             <!--  活動代碼  -->
@@ -171,6 +169,6 @@
                     </b:ListViewEx.View>
                 </b:ListViewEx>
             </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

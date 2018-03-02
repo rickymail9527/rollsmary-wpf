@@ -23,58 +23,47 @@ namespace CRM.Share.ViewModel {
 
         #region "getters and setters"
 
-        //public DateTime? wExpenseDateTime {
-        //    get { return _UcDateVM.wDateTime ; }
-        //}
-
-        private DateTime? _wUpdDt;
-
+        private DateTime? __wUpdDt;
         public DateTime? wUpdDt {
-            get { return _wUpdDt; }
-            set { Set(() => wUpdDt, ref _wUpdDt, value); }
+            get { return __wUpdDt; }
+            set { Set(() => wUpdDt, ref __wUpdDt, value); }
         }
 
-        private string _wUpdByCName;
-
+        private string __wUpdByCName;
         public string wUpdByCName {
-            get { return _wUpdByCName; }
-            set { Set(() => wUpdByCName, ref _wUpdByCName, value); }
+            get { return __wUpdByCName; }
+            set { Set(() => wUpdByCName, ref __wUpdByCName, value); }
         }
 
-        private string _wCreatedByCName;
-
+        private string __wCreatedByCName;
         public string wCreatedByCName {
-            get { return _wCreatedByCName; }
-            set { Set(() => wCreatedByCName, ref _wCreatedByCName, value); }
+            get { return __wCreatedByCName; }
+            set { Set(() => wCreatedByCName, ref __wCreatedByCName, value); }
         }
 
-        private DateTime? _wCreateDate;
-
+        private DateTime? __wCreateDate;
         public DateTime? wCreateDate {
-            get { return _wCreateDate; }
-            set { Set(() => wCreateDate, ref _wCreateDate, value); }
+            get { return __wCreateDate; }
+            set { Set(() => wCreateDate, ref __wCreateDate, value); }
         }
 
-        private bool _isEnable;
-
+        private bool __isEnable;
         public bool IsEnable {
-            get { return this._isEnable; }
+            get { return __isEnable; }
             set {
-                Set(() => IsEnable, ref _isEnable, value);
+                Set(() => IsEnable, ref __isEnable, value);
                 RaisePropertyChanged("IsShow");
             }
         }
 
         private bool __IsShow;
-
         public bool IsShow {
-            get { return this.__IsShow; }
+            get { return __IsShow; }
             set {
                 Set(() => IsShow, ref __IsShow, value);
                 RaisePropertyChanged("IsEnable");
             }
         }
-
         #endregion "getters and setters"
     }
 }

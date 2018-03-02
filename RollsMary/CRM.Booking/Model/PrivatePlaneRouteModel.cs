@@ -38,5 +38,8 @@ namespace CRM.Booking.Model {
 
         public DateTime DepartureDateTime { get; set; }
         public DateTime ArrivalDateTime { get; set; }
+
+        public string DepartureAirportName { get; set; }
+        public string ArrivalAirportName { get; set; }
     }
 }

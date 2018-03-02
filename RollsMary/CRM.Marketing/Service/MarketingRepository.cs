@@ -1,18 +1,21 @@
 ﻿using CRM.Marketing.MarketingService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Marketing.Service {
     public class MarketingRepository : IMarketingRepository {
         private MarketingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MarketingServiceClient _client = new MarketingServiceClient(_certBaseBinding, ConnectionSet.CRM_MarketingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MarketingService.IMarketingService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<MarketingService.IMarketingService>.Configure(_client);
+            //MarketingServiceClient _client = new MarketingServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IMarketingService>(_client);
             return _client;
         }
 
@@ -336,6 +339,7 @@ namespace CRM.Marketing.Service {
             SetCorpEventAgentRp _rtn = new SetCorpEventAgentRp();
             using (var _client = CreateClient()) {
                 try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = _client.SetCorpEventAgent(pRt, pType);
                 } catch (Exception ex) {
                     throw ex;
@@ -348,6 +352,7 @@ namespace CRM.Marketing.Service {
             SetCorpEventGuestRp _rtn = new SetCorpEventGuestRp();
             using (var _client = CreateClient()) {
                 try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = _client.SetCorpEventGuest(pRt, pType);
                 } catch (Exception ex) {
                     throw ex;
@@ -357,6 +362,24 @@ namespace CRM.Marketing.Service {
 
         }
 
+        public GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentLstByAngentCodeLst(pRt);
+            }
+        }
+        public SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt) {
+            SetCorpEventImportRp _rtn = new SetCorpEventImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.SetCorpEventImport(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
         #endregion
 
         #region "送禮/特批"
@@ -398,17 +421,6 @@ namespace CRM.Marketing.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetGiftAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt GetRoomBookingDetailsRt) {
-            GetRoomBookingDetailsRp _rtn = new GetRoomBookingDetailsRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetRoomBookingDetails(GetRoomBookingDetailsRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -620,6 +632,20 @@ namespace CRM.Marketing.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetUsers_ByDept(GetUsers_ByDeptRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region 活動代碼
+        public GetEventCodeListRp GetEventCodeList(GetEventCodeListRt Rt) {
+            GetEventCodeListRp _rtn = new GetEventCodeListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetEventCodeList(Rt);
                 } catch (Exception ex) {
                     throw ex;
                 }

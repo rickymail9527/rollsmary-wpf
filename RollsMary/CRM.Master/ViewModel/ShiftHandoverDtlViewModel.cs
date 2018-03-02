@@ -38,6 +38,8 @@ namespace CRM.Master.ViewModel {
         private bool _isVisibleCnt;
         private string __wHeaderTitle;
         private string __department;
+        private string __departureName;
+        private string __serviceCounterName;
         private bool _isHiddenCnt;
         private Int32? __sequenceNo;
         private bool __isSelectedItem;
@@ -66,6 +68,18 @@ namespace CRM.Master.ViewModel {
             set {
                 Set(() => Department, ref __department, value);
                 LoadShift(__department);
+            }
+        }
+        public string DepartureName {
+            get { return __departureName; }
+            set {
+                Set(() => DepartureName, ref __departureName, value);
+            }
+        }
+        public string ServiceCounterName {
+            get { return __serviceCounterName; }
+            set {
+                Set(() => ServiceCounterName, ref __serviceCounterName, value);
             }
         }
         public bool IsVisibleCnt {
@@ -206,6 +220,9 @@ namespace CRM.Master.ViewModel {
                     ShowResultData.wShiftDt = _shiftHandoverResult.wShiftDt;
                     ShowResultData.wDepartment = _shiftHandoverResult.wDepartment;
                     Department = _shiftHandoverResult.wDepartment;
+                    if (DepartmentLst?.Count > 0 && Department != null) {
+                        SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
+                    }
                     ShowResultData.wShiftRid = _shiftHandoverResult.wShiftRid;
                     ShowResultData.wCounterRid = _shiftHandoverResult.wCounterRid;
                     ShowResultData.wStatus = _shiftHandoverResult.wStatus;
@@ -233,9 +250,7 @@ namespace CRM.Master.ViewModel {
                 }
                 UcUpdatedbyVM.IsShow = false;
             }
-            if (DepartmentLst != null && DepartmentLst.Count > 0 && Department != null) {
-                SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
-            }
+
             if (ServiceCounterLst != null && ServiceCounterLst.Count > 0 && ShowResultData.wCounterRid > 0) {
                 SelectedServiceCounter = ServiceCounterLst.Where(obj => obj.Key == ShowResultData.wCounterRid.ToString()).FirstOrDefault();
             }
@@ -260,7 +275,7 @@ namespace CRM.Master.ViewModel {
         }
         private void LoadShift(string Dept) {
             List<Option> ShiftList = new List<Option>();
-            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept });
+            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept, bIp = LoginInfo.wCurrentIp });
             ShiftList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetShiftPeriodByDepartmentResult result in _u.wLst)
@@ -293,6 +308,38 @@ namespace CRM.Master.ViewModel {
 
         #region Save command
         public override bool Before_SaveCommand() {
+            //部門
+            if (SelectedDeparture == null) {
+                if (!string.IsNullOrWhiteSpace(DepartureName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartureName).ToList().Count == 0) {
+                        DepartureName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDeparture = DepartmentLst.Where(dl => dl.Title == DepartureName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartureName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartureName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
+            //場館
+            if (SelectedServiceCounter == null) {
+                if (!string.IsNullOrWhiteSpace(ServiceCounterName) && ServiceCounterLst != null && ServiceCounterLst.Count > 0) {
+                    if (ServiceCounterLst.Where(obj => obj.Title == ServiceCounterName).ToList().Count == 0) {
+                        ServiceCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceCounter = ServiceCounterLst.Where(dl => dl.Title == ServiceCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceCounterName) && (ServiceCounterLst == null || ServiceCounterLst.Count == 0)) {
+                    ServiceCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wServiceCounter)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(Department) || Department.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wShiftHandover, " " + Lang.msgDepartmentError)));
                 return false;
@@ -329,6 +376,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
                 SetShiftHandoverDetailsRp rp = new SetShiftHandoverDetailsRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

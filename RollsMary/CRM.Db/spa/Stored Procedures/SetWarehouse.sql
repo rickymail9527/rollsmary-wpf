@@ -10,7 +10,7 @@ CREATE PROCEDURE [spa].[SetWarehouse]
     )
 AS /* Sample
 EXEC spa.SetWarehouse 
-	@pXML = N'<DataSet><Record RowID="0" wDepartmentCode="ACS" wCName="??" wEName="Alliance" wStatus="A" wCrtDt="2017-01-01" wUpdDt="2017-01-03" RecordState="I"/></DataSet>', -- xml
+	@pXML = N'<DataSet><Record RowID="0" wDepartmentCode="ACS" wCName="??" wEName="Alliance" wStatus="A" wIsDefault="N" wCounterRid=0 wCrtDt="2017-01-01" wUpdDt="2017-01-03" RecordState="I"/></DataSet>', -- xml
 	@pMainCompNo = 10, -- int
 	@pTestMode = 1, -- int
 	@pNonceToken = '', -- varchar(64)
@@ -33,12 +33,14 @@ EXEC spa.SetWarehouse
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
-        -- dbml
+        
+		-- dbml
 		--declare @sRtnList table (
 		--	RowID bigint not null
 		--)
 		--Select * from @sRtnList
-		--return
+		--RETURN
+        
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
     
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt ) ,
@@ -46,8 +48,32 @@ EXEC spa.SetWarehouse
         INTO    #sDataSet_SetWarehouse
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wDepartmentCode VARCHAR(30), wCName NVARCHAR(100), wEName VARCHAR(100), wStatus CHAR(1), wCrtDt DATETIME2, wUpdDt DATETIME2, RecordState VARCHAR(1));        
-        BEGIN TRY	                
+         RowID BIGINT, wDepartmentCode VARCHAR(30), wCName NVARCHAR(100), wEName VARCHAR(100), wCounterRid BIGINT, wIsDefault CHAR(1), wStatus CHAR(1), wCrtDt DATETIME2, wUpdDt DATETIME2, RecordState VARCHAR(1));        
+        BEGIN TRY
+			-- check next step valid or not
+            IF ( ( SELECT   COUNT(*)
+                   FROM     #sDataSet_SetWarehouse wh
+                            INNER JOIN dbo.mWarehouse w ON w.wDepartmentCode = wh.wDepartmentCode
+                                                           AND w.wCounterRid = wh.wCounterRid
+                                                           AND w.wIsDefault = wh.wIsDefault
+                   WHERE    wh.RecordState = 'I'
+                            AND w.wStatus = 'A'
+                            AND w.wIsDefault = 'Y'
+                 ) + ( SELECT   COUNT(*)
+                       FROM     #sDataSet_SetWarehouse wh
+                                INNER JOIN dbo.mWarehouse w ON w.wDepartmentCode = wh.wDepartmentCode
+                                                               AND w.wCounterRid = wh.wCounterRid
+                                                               AND w.wIsDefault = wh.wIsDefault
+                       WHERE    wh.RecordState = 'U'
+                                AND w.wStatus = 'A'
+                                AND w.wIsDefault = 'Y'
+                                AND w.RowID <> wh.RowID
+                     ) ) > 0
+                BEGIN			                    
+                    ;
+                    THROW 70003, 'not allow to duplicate default setting', 1;
+                END;
+					                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
@@ -84,6 +110,8 @@ EXEC spa.SetWarehouse
                               wDepartmentCode ,
                               wCName ,
                               wEName ,
+                              wCounterRid ,
+                              wIsDefault ,
                               wStatus ,
                               wCrtDt ,
                               wUpdDt
@@ -92,6 +120,8 @@ EXEC spa.SetWarehouse
                                     wDepartmentCode ,
                                     wCName ,
                                     wEName ,
+                                    wCounterRid ,
+                                    wIsDefault ,
                                     wStatus ,
                                     @sNow ,
                                     @sNow
@@ -107,6 +137,8 @@ EXEC spa.SetWarehouse
                     SET     wDepartmentCode = tmp.wDepartmentCode ,
                             wCName = tmp.wCName ,
                             wEName = tmp.wEName ,
+                            wCounterRid = tmp.wCounterRid ,
+                            wIsDefault = tmp.wIsDefault ,
                             wStatus = tmp.wStatus ,
                             wCrtDt = tmp.wCrtDt ,
                             wUpdDt = @sNow

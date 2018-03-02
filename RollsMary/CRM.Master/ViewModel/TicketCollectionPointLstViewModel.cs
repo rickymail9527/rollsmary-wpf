@@ -79,7 +79,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadTicketCollectionPointData();
+            //LoadTicketCollectionPointData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -189,6 +190,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                     });
                 SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetTicketCollectionPoint(rt, ActionType.DELETE);
@@ -250,7 +252,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__statusKey1) ? ' ' : __statusKey1.ToCharArray()[0],
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTicketCollectionPointRp _u = await _repository.GetTicketCollectionPointAsync(_rt);
                 if (_u.msg == "OK") {

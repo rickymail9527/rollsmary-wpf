@@ -136,6 +136,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                     });
                 SetPersonRt rt = new SetPersonRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetPerson(rt, ActionType.DELETE);
@@ -274,7 +275,8 @@ namespace CRM.Master.ViewModel {
                     bPageSize = _UcPagerVM.PageSize,
                     bPageNum = _UcPagerVM.PageNum,
                     pLangCd = LoginInfo.wUsrSysLang,
-                    pwIsCompanyAgentCode = false
+                    pwIsCompanyAgentCode = false,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 var result = await _repository.GetPeronAuthAsync(rt);
                 if (result.msg == "OK") {
@@ -347,7 +349,8 @@ namespace CRM.Master.ViewModel {
                     bPageSize = _UcPagerVM.PageSize,
                     bPageNum = _UcPagerVM.PageNum,
                     pLangCd = LoginInfo.wUsrSysLang,
-                    pwIsCompanyAgentCode = false
+                    pwIsCompanyAgentCode = false,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPersonRp _u = await _repository.GetPersonAsync(_rt);
                 if (_u.msg == "OK") {
@@ -464,7 +467,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadPersonAuthData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadPersonAuthData();
             base.Preload();
         }
 

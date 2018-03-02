@@ -28,6 +28,7 @@ AS
                      ),
                 cteData
                   AS ( SELECT   sai.RowID ,
+                                sad.wStockAdjustmentRid ,
                                 sai.wStockAdjustmentDtlRid ,
                                 sai.wPurchaseRid ,
                                 p.wLotNo ,
@@ -41,7 +42,8 @@ AS
                                 END AS wItemName ,
                                 sai.wQty ,
                                 sai.wUnitCostHKD ,
-                                p.wCost AS wPurchaseCost ,
+                                --p.wCost AS wPurchaseCost ,
+                                wPurchaseCost=(sai.wQty*sai.wUnitCostHKD),
                                 a.wAgentCode_Display ,
                                 CASE WHEN @pLang = 'en-gb' THEN a.wEName
                                      ELSE a.wCName
@@ -62,7 +64,7 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                sai.wStatus ,
+                                sa.wStatus ,
                                 'N' AS RecordState
                        FROM     dbo.eStockAdjustmentItem sai
                                 LEFT JOIN dbo.eStockAdjustmentDtl sad ON sad.RowID = sai.wStockAdjustmentDtlRid
@@ -78,6 +80,7 @@ AS
                        WHERE    sa.wWarehouseRid = @pWarehouseRid
                                 --AND sai.wPurchaseRid = @pPurchaseRid
                                 AND sad.wItemRid = @pItemRid
+								AND sai.wStatus='A'
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)

@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Model;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
@@ -45,6 +46,7 @@ namespace CRM.Master.ViewModel {
         string _pattern = @"\+{1}([0-9]{1,3})-[0-9]*$\;?";
         string _pattern1 = "^[0-9]*$";
         private GetPersonAuth_MasterResult _oldPersonResult;
+        private ObservableCollection<ImageExtension> ImageList = new ObservableCollection<ImageExtension>();
         #endregion private properties
 
         private ObservableCollection<Option> _personSpeakLangLst;
@@ -280,6 +282,13 @@ namespace CRM.Master.ViewModel {
                 Set(() => Nationality, ref __Nationality, value);
             }
         }
+        private string __nationalityName;
+        public string NationalityName {
+            get { return this.__nationalityName; }
+            set {
+                Set(() => NationalityName, ref __nationalityName, value);
+            }
+        }
         private bool __isUpdatingNationality;
         public bool IsUpdatingNationality {
             get {
@@ -353,7 +362,7 @@ namespace CRM.Master.ViewModel {
                     UcUpdatedbyVM.IsShow = true;
                 }
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = ' ' });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
                         UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
@@ -377,7 +386,7 @@ namespace CRM.Master.ViewModel {
                 if (_personResult != null && !string.IsNullOrWhiteSpace(_personResult.wAgentCodeIn))
                     PersonResultData.wAgentCodeIn = _personResult.wAgentCodeIn;
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = 'A' });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = 'A', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
                     }
@@ -404,6 +413,22 @@ namespace CRM.Master.ViewModel {
 
         #region Validation
         private bool ValidationPerson() {
+            //國籍
+            if (SelectedNationality == null) {
+                if (!string.IsNullOrWhiteSpace(NationalityName) && PersonNationalityList != null && PersonNationalityList.Count > 0) {
+                    if (PersonNationalityList.Where(obj => obj.Title == NationalityName).ToList().Count == 0) {
+                        NationalityName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wNationality)));
+                        return false;
+                    } else {
+                        SelectedNationality = PersonNationalityList.Where(dl => dl.Title == NationalityName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(NationalityName) && (PersonNationalityList == null || PersonNationalityList.Count == 0)) {
+                    NationalityName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wNationality)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) || UcAgentVM.wAgentCodeIn.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPerson, " " + Lang.wAgentCodeIn)));
                 return false;
@@ -463,10 +488,11 @@ namespace CRM.Master.ViewModel {
                              wTelOther = wtxtTelOther,
                              wStatus = PersonResultData.wStatus,
                              wUpdBy = base.UpdateUserRid ?? 0,
-                             wUpdDt = DateTime.Now,
+                             wUpdDt = RollsMary.Share.Utils.Now,
                          });
 
                     SetPersonRt rt = new SetPersonRt();
+                    rt.bIp = LoginInfo.wCurrentIp;
                     rt.pLst = list.ToArray();
                     rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -480,7 +506,6 @@ namespace CRM.Master.ViewModel {
                     ActionClientSettingSubRt ActionClientSetting = new ActionClientSettingSubRt();
                     ActionClientSetting.pClientInfoResult = SetClienInfo();
 
-                    SetAndSaveDocumentDataInformation();
                     SetClienTravelDocInfoSetting();
                     ActionClientSetting.pClientTravelDocInfoResult = ClientTravelDocData.ToArray();
 
@@ -494,6 +519,7 @@ namespace CRM.Master.ViewModel {
                     ActionClientSetting.pPersonRelationshipResult = PersonRelationshipData.ToArray();
 
                     ActionClientSettingRt _rt = new ActionClientSettingRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.pResult = ActionClientSetting;
                     _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -505,8 +531,8 @@ namespace CRM.Master.ViewModel {
                         if (_rp.wPersonRowID > 0) {//For Insert case need to update the bookingid values, while updating it is not required
                             ActionClientSetting.pClientInfoResult.RowID = _rp.wPersonRowID;
                             PersonResultData.RowID = _rp.wPersonRowID;
-                            LoadPersonTravelDocData(PersonResultData.RowID);
                         }
+                        LoadPersonTravelDocData(PersonResultData.RowID, true);
                         ParamIn.bActionType = ActionType.UPDATE;
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                         KeepOldValues();
@@ -527,7 +553,12 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = ComparePersonDtl();
             }
-            return base.Before_CloseCommand();
+
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 
@@ -544,6 +575,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = (long)LoginInfo.wUserRid,
                     });
                 SetPersonRt rt = new SetPersonRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetPerson(rt, ActionType.DELETE);
@@ -917,13 +949,25 @@ namespace CRM.Master.ViewModel {
                     result.wEName = PersonResultData.wEName;
                     result.wAgentCodeIn = PersonResultData.wAgentCodeIn;
                     result.wPersonRID = PersonResultData.RowID;
+                    result.wRefRID = long.Parse(DateTime.Now.ToString("yyyyMMddHHmmss"));//新增客戶並且同時上傳多張圖片的時候用到 
                 }
                 ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
                 _param.bPageActionType = "ClientSettingPageGridList";
+                _param.bType = "PersonTravelDoc";
                 bool isNew = CreatePopup(typeof(PersonTravelDocDtlView), "", _param, true, ActionType.INSERT);
                 if (isNew)
                     IsDirty = true;
                 //LoadPersonTravelDocData();
+                //点击了保存按钮
+                if (_param.bPageActionType.ToString() != "ClientSettingPageGridList") {
+                    ObservableCollection<ImageExtension> pImageLst = (ObservableCollection<ImageExtension>)_param.bPageActionType;
+                    //ImageList.Where(m => m.wRefRID == result.RowID).ToList().ForEach(x => { ImageList.Remove(x); });
+                    //新增旅遊證件的時候 由於旅遊證件的ID=0 所以設定用圖片的wTmpRID=證件的wRefRiD 進行關聯
+                    ImageList.Where(m => m.wTmpRID == result.wRefRID).ToList().ForEach(x => { ImageList.Remove(x); });
+                    foreach (var p in pImageLst) {
+                        ImageList.Add(p);
+                    }
+                }
 
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveClientDetailsFirst);
@@ -954,13 +998,22 @@ namespace CRM.Master.ViewModel {
             if (IsClientSettingInfo && PersonResultData != null) {
                 result.wCName = PersonResultData.wCName;
                 result.wEName = PersonResultData.wEName;
-                _param.bPageActionType = "ClientSettingPageGridList";
+                // result.RowID<=0 說明是客戶證件 還沒保存的 此時用圖片的wTmpRID和證件的wRefRID 進行關聯
+                _param.bPageActionType = result.RowID > 0 ? ImageList.Where(m => m.wRefRID == result.RowID).ToList() : ImageList.Where(m => m.wTmpRID == result.wRefRID).ToList();
             }
-
+            _param.bType = "PersonTravelDoc";
             bool isNew = CreatePopup(typeof(PersonTravelDocDtlView), "", _param, true, ActionType.UPDATE);
             if (isNew)
                 IsDirty = true;
             //LoadPersonTravelDocData();
+            //点击了保存按钮
+            if (isNew) {
+                ObservableCollection<ImageExtension> pImageLst = (ObservableCollection<ImageExtension>)_param.bPageActionType;
+                ImageList.Where(m => m.wRefRID == result.RowID).ToList().ForEach(x => { ImageList.Remove(x); });
+                foreach (var p in pImageLst) {
+                    ImageList.Add(p);
+                }
+            }
         }
         #endregion
 
@@ -1159,7 +1212,7 @@ namespace CRM.Master.ViewModel {
                 wTelOther = wtxtTelOther,
                 wStatus = PersonResultData.wStatus,
                 wUpdBy = (long)LoginInfo.wUserRid,
-                wUpdDt = DateTime.Now,
+                wUpdDt = RollsMary.Share.Utils.Now,
             };
 
             return result;
@@ -1193,8 +1246,8 @@ namespace CRM.Master.ViewModel {
                     GetPersonTravelDoc_MasterResult _personTravelDocResult = pRtn.bData as GetPersonTravelDoc_MasterResult;
                     _personTravelDocResult.wCreatedByCName = LoginInfo.wUserId;
                     _personTravelDocResult.wUpdByCName = LoginInfo.wUserId;
-                    _personTravelDocResult.wCrtDt = DateTime.Now;
-                    _personTravelDocResult.wUpdDt = DateTime.Now;
+                    _personTravelDocResult.wCrtDt = RollsMary.Share.Utils.Now;
+                    _personTravelDocResult.wUpdDt = RollsMary.Share.Utils.Now;
                     _personTravelDocResult.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault();
                     _personTravelDocResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                     PersonTravelDocLstData.Add(_personTravelDocResult);
@@ -1228,7 +1281,7 @@ namespace CRM.Master.ViewModel {
                     rt.wRemark = item.wRemark;
                     rt.wStatus = item.wStatus;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (PersonResultData != null && PersonResultData.RowID > 0) {
                         rt.wPersonRID = PersonResultData.RowID;
@@ -1239,7 +1292,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void LoadPersonTravelDocData(Int64 personId) {
+        private async void LoadPersonTravelDocData(Int64 personId, bool flag = false) {
             GetPersonTravelDocRt _rt = new GetPersonTravelDocRt() {
                 pCName = personId.ToString(),
                 pIDType = string.Empty,
@@ -1247,15 +1300,19 @@ namespace CRM.Master.ViewModel {
                 pStatus = ' ',
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bPageSize = 999,
-                bPageNum = 1
+                bPageNum = 1,
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonTravelDocRp _u = await __repository.GetPersonTravelDocAsync(_rt);
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDoc_MasterResult>(_u.wLst);
+                if (flag) {
+                    SetAndSaveDocumentDataInformation();//點擊save時 才執行
+                    ImageList.Clear();
+                }
             }
         }
-
         #endregion
 
         #region PersonMemberCardInfo
@@ -1294,7 +1351,7 @@ namespace CRM.Master.ViewModel {
                     rt.wExpiryDate = item.wExpiryDate;
                     rt.wStatus = item.wStatus;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (PersonResultData != null && PersonResultData.RowID > 0) {
                         rt.wPersonRID = PersonResultData.RowID;
@@ -1311,7 +1368,7 @@ namespace CRM.Master.ViewModel {
                 bPageSize = 999,
                 bPageNum = 1,
                 bLangCd = LoginInfo.wUsrSysLang,
-
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonMemberCardRp _u = __repository.GetPersonMemberCard(_rt);
@@ -1358,7 +1415,7 @@ namespace CRM.Master.ViewModel {
                     rt.wRemark = item.wRemark;
                     rt.wSeqNo = item.wSeqNo;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (PersonResultData != null && PersonResultData.RowID > 0) {
                         rt.wPersonRid = PersonResultData.RowID;
@@ -1374,7 +1431,7 @@ namespace CRM.Master.ViewModel {
                 bPageSize = 999,
                 bPageNum = 1,
                 bLangCd = LoginInfo.wUsrSysLang,
-
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonPreferenceRp _u = __repository.GetPersonPreference(_rt);
@@ -1421,7 +1478,7 @@ namespace CRM.Master.ViewModel {
                     rt.wRemark = item.wRemark;
                     rt.wSeqNo = item.wSeqNo;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
                     if (item.wRefRID > 0) {
                         rt.wRefRID = item.wRefRID ?? 0;
                     } else {
@@ -1443,7 +1500,7 @@ namespace CRM.Master.ViewModel {
                 bPageSize = 999,
                 bPageNum = 1,
                 bLangCd = LoginInfo.wUsrSysLang,
-
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonRelationshipRp _u = __repository.GetPersonRelationship(_rt);
@@ -1469,61 +1526,52 @@ namespace CRM.Master.ViewModel {
 
         #region  Save Image
         private void SetAndSaveDocumentDataInformation() {
-
             long? pRefId = null;
             if (PersonTravelDocLstData != null && PersonTravelDocLstData.Count > 0) {
                 for (int i = 0; i < PersonTravelDocLstData.Count; i++) {
-                    if (PersonTravelDocLstData[i].wFileData != null && PersonTravelDocLstData[i].wFileData.Length > 0) {
-                        SaveImageData(ref pRefId, PersonTravelDocLstData[i]);
-                        if (pRefId != null && pRefId > 0) {
-                            PersonTravelDocLstData[i].wRefRID = (long)pRefId;
-                        }
-                    }
+                    SaveImageData(ref pRefId, PersonTravelDocLstData[i]);
                 }
             }
         }
 
         private void SaveImageData(ref long? pRefId, GetPersonTravelDoc_MasterResult getPersonTravelDocResult) {
-            if (getPersonTravelDocResult.wRefRID > 0) {
-                pRefId = getPersonTravelDocResult.wRefRID;
-                return;
-            }
             try {
-                List<MasterService.GetDocumentResult> list = new List<MasterService.GetDocumentResult>();
+                if (ImageList != null && ImageList.Count() > 0)
+                    foreach (var tempImage in ImageList) {
+                        //tempImage.wRefRID == getPersonTravelDocResult.RowID 說明客戶旅遊證件已經保存過，然後再來添加圖片的
+                        //tempImage.RowID == getPersonTravelDocResult.wRefRID 說明在新增客戶旅遊證件時同時添加了圖片，
+                        //getPersonTravelDocResult.wRefRID是在新增客戶旅遊證件的的時候獲取當前時間是唯一的
+                        if ((tempImage.wRefRID == getPersonTravelDocResult.RowID || tempImage.wTmpRID == getPersonTravelDocResult.wRefRID) && tempImage.RowID == 0) {//只保存新增的图片
+                            List<MasterService.GetDocumentResult> list = new List<MasterService.GetDocumentResult>();
+                            list.Add(
+                                     new MasterService.GetDocumentResult {
+                                         RowID = 0,
+                                         wCageCodeIn = LoginInfo.wCageCodeIn,
+                                         wCompNo = LoginInfo.wCompMainNo,
+                                         wFileData = tempImage.wFileData,
+                                         wDesc = "Image File",
+                                         wType = getPersonTravelDocResult.wDocumentName,
+                                         wDocExt = tempImage.wDocExt,
+                                         wRefTable = "mPersonTravelDoc",
+                                         wRefRID = getPersonTravelDocResult.RowID,
+                                         wDocName = tempImage.wDocName,
+                                         wCategory = "Customer",
+                                         wStatus = 'A',
+                                         wSysRemark = "Test",
+                                         wUpdBy = (long)LoginInfo.wUserRid,
+                                         wUpdDt = RollsMary.Share.Utils.Now,
+                                     });
+                            MasterService.SetDocumentRt rt = new MasterService.SetDocumentRt();
+                            rt.pByteFile = tempImage.wFileData.ToArray();
+                            rt.pDocumentModel = list.ToArray();
+                            rt.bUsrId = LoginInfo.wUserId;
+                            rt.bMainCompNo = LoginInfo.wCompMainNo;
+                            rt.bActionType = 'I';
+                            rt.bIp = LoginInfo.wCurrentIp;
 
-                list.Add(
-                         new MasterService.GetDocumentResult {
-                             RowID = getPersonTravelDocResult.wRefRID,
-                             wCageCodeIn = LoginInfo.wCageCodeIn,
-                             wCompNo = LoginInfo.wCompMainNo,
-                             wFileData = getPersonTravelDocResult.wFileData,//new System.Data.Linq.Binary(__imgData),
-                             wDesc = "Image File",
-                             wType = getPersonTravelDocResult.wDocumentName,
-                             wDocExt = getPersonTravelDocResult.wDocExt,
-                             wRefTable = "mPersonTravelDoc",
-                             wRefRID = long.Parse(PersonResultData.wAgentCodeIn),
-                             wDocName = "Customer",
-                             wCategory = "Customer",
-                             wStatus = 'A',
-                             wSysRemark = "Test",
-                             //wFileDataStreamID = (System.Guid)getPersonTravelDocResult.wFileDataStreamID,
-                             wUpdBy = (long)LoginInfo.wUserRid,
-                             wUpdDt = DateTime.Now,
-                         });
-
-                MasterService.SetDocumentRt rt = new MasterService.SetDocumentRt();
-                rt.pByteFile = getPersonTravelDocResult.wFileData.ToArray();//__imgData;
-                rt.pDocumentModel = list.ToArray();
-                rt.bUsrId = LoginInfo.wUserId;
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                rt.bActionType = 'I';
-
-                MasterService.SetDocumentRp rp = __repository.SetDocument(rt);
-                if (rp.msg == "OK") {
-                    if (rp.wRecordCount > 0 && rp.wLst != null && rp.wLst.Length > 0) {
-                        pRefId = rp.wLst[0].RowID;
+                            MasterService.SetDocumentRp rp = __repository.SetDocument(rt);
+                        }
                     }
-                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "SaveImageData", ParamIn.bActionType.ToString(), ex.Message));
             }
@@ -1579,7 +1627,7 @@ namespace CRM.Master.ViewModel {
                         wTelOther = "",
                         wStatus = personInfo.wStatus,
                         wUpdBy = (long)LoginInfo.wUserRid,
-                        wUpdDt = DateTime.Now,
+                        wUpdDt = RollsMary.Share.Utils.Now,
                     }
                 };
 
@@ -1587,6 +1635,7 @@ namespace CRM.Master.ViewModel {
                     rt.pLst = list.ToArray();
                     rt.bActionType = 'I';
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bIp = LoginInfo.wCurrentIp;
 
                     var result = this.__repository.SetPerson(rt, ActionType.INSERT);
                     if (result.msg == "OK" && result.wLst.Any()) {

@@ -691,7 +691,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
-                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="114" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
@@ -1061,7 +1061,10 @@
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" />
+                                    <TextBlock
+                                        Width="100"
+                                        Style="{StaticResource TextStyle_AgentSummary_Label}"
+                                        Text="{x:Static lang:Lang.global_txtStateCountry}" />
                                 </Border>
                             </Border>
 
@@ -1197,7 +1200,11 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding Command="{Binding Agent_SelectionChangedCommand}" MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1702,7 +1709,7 @@
                                                     <GradientStop Offset="0.5" Color="#D61300" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1844,6 +1851,11 @@
                                 b:GridViewSort.DataSort="True"
                                 ItemsSource="{Binding AgentAuthByCodeInDataList}"
                                 Tag="GetAgentAuthByCodeInResult">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding AgentAuth_SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvAgentSummaryAgentAuth}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
                                 <b:ListViewEx.View>
                                     <GridView>
                                         <GridViewColumn Header="">
@@ -4961,7 +4973,7 @@
                                         AllowDrop="False"
                                         AllowEditing="False"
                                         AllowScrollAnimation="True"
-                                        DataRowTemplate="{DynamicResource AgentSummaryCredit_expandableTemplate}"
+                                        DataRowTemplate="{StaticResource AgentSummaryCredit_expandableTemplate}"
                                         IsColumnChooserVisible="False"
                                         IsColumnMenuEnabled="False"
                                         KeyFieldName="wAgentCodeIn"
@@ -5114,7 +5126,7 @@
                                 Tag="GetCustWinLossTranListResult">
                                 <b:ListViewEx.View>
                                     <GridView>
-                                        <GridViewColumn Header="">
+                                        <!--<GridViewColumn Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Command="{Binding Path=DataContext.PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" Style="{StaticResource ButtonStyle_ListView_PopEditDetail}">
@@ -5128,9 +5140,7 @@
                                                     </Button>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
-
-
-                                        </GridViewColumn>
+                                        </GridViewColumn>-->
                                         <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.global_txtCage}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustName}" Header="{x:Static lang:Lang.global_txtCustName}" />
                                         <GridViewColumn CellTemplate="{StaticResource Template_CapitalRemark}" Header="{x:Static lang:Lang.global_txtCapitalRemark}" />

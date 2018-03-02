@@ -186,10 +186,7 @@ namespace CRM.Other.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);          
             IsEnable = true;
             IsEnable_Agent = true;
             UcAgentVM.wIsEnabled = true;
@@ -235,7 +232,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetPointsTradingHistoryRt _rt = new GetPointsTradingHistoryRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPointsTradingHistoryRp _u = await _repository.GetPointsTradingHistoryAsync(_rt);
                 if (_u.msg == "OK") {
@@ -335,9 +333,14 @@ namespace CRM.Other.ViewModel {
                 PointsTradingHistoryResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 PointsTradingHistoryResultData.wRemark = PointsTradingHistoryResultData.wRemark ?? "";
 
+                if (PointsTradingHistoryResultData.wPaymentTime?.ToString(ConstantString.STR_DATE) == "0001-01-01") {
+                    PointsTradingHistoryResultData.wPaymentTime = null;
+                }
+
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];
                 _lst[0] = PointsTradingHistoryResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetPointsTradingHistoryRp _rp = _repository.SetPointsTradingHistory(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
@@ -360,6 +363,36 @@ namespace CRM.Other.ViewModel {
             }
             return true;
         }
+
+        public override bool Before_DelCommand() {
+            if (string.IsNullOrEmpty(PointsTradingHistoryResultData.wDelReason)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDelReason)));
+                return false;
+            } else {
+                return base.Before_DelCommand();
+            }
+        }
+
+        public override void Run_DelCommand() {
+            try {
+                PointsTradingHistoryResultData.wStatus = 'T';
+                SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
+                GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];
+                _lst[0] = PointsTradingHistoryResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
+                _rt.pLst = _lst;
+                SetPointsTradingHistoryRp _rp = _repository.SetPointsTradingHistory(_rt, ActionType.DELETE);
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading History Details", ActionType.DELETE.ToString(), _rp.msg));
+                } else {
+                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                    base.Run_CloseCommand();
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading History Details", ActionType.DELETE.ToString(), ex.Message));
+            }
+        }
+
         #endregion
 
         private void LoadPaymentStatus() {

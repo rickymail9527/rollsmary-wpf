@@ -771,9 +771,11 @@
                                         x:Name="cbAgentType"
                                         MinWidth="120"
                                         DisplayMemberPath="Title"
-                                        ItemsSource="{x:Static opt:AgentAccountTypeLst.Options}"
-                                        SelectedItem="{Binding Path=AgentDtlResult.wAccountType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}"
-                                        SelectedValuePath="Key" />
+                                        ItemsSource="{Binding AgentAccountTypeLst}"
+                                        SelectedValue="{Binding Path=AgentDtlResult.wAccountType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
+                                        SelectedValuePath="Key"
+                                        IsEnabled="{Binding IsEnableAccountType}">
+                                    </ComboBox>
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -2026,12 +2028,12 @@
                                                     </TextBox.Text>
                                                 </TextBox>
                                             </StackPanel>
-                                            <StackPanel Margin="0" Orientation="Horizontal">
+                                            <!--<StackPanel Margin="0" Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="auto"
                                                     Style="{StaticResource LabelStyle}"
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
-                                            </StackPanel>
+                                            </StackPanel>-->
                                         </StackPanel>
                                     </Grid>
                                 </Border>

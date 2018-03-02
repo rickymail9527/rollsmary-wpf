@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -16,7 +17,7 @@ namespace CRM.Master.ViewModel {
     /// CRM > 基本管理 > 證件簽發地管理
     /// </summary>
     public class RoomAllotmentStrCounterDtlViewModel : ViewModelBase {
-        public override void Cleanup() {         
+        public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentStrCounterDtlViewModel>(TypeKey);
@@ -131,7 +132,8 @@ namespace CRM.Master.ViewModel {
                 GetServiceCounterRt _rt = new GetServiceCounterRt() {
                     pStatus = 'A',
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetServiceCounterRp _u = __repository.GetServiceCounter(_rt);
                 if (_u.msg == "OK" && _u.wRecordCount > 0) {

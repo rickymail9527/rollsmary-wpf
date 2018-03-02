@@ -48,7 +48,8 @@ namespace CRM.Booking.ViewModel {
         private DateTime? __endDateKey;
         private DateTime? __startDateKey;
         private IBookingRepository __repository;
-        private long? __routeIdKey = 0;
+        private long? __ferryRouteIdKey = 0;
+        private long? __heliRouteIdKey = 0;
         private string __classCdKey = string.Empty;
         private string __ticketTypeKey = string.Empty;
         #endregion private properties
@@ -129,14 +130,15 @@ namespace CRM.Booking.ViewModel {
 
             // Hide the filters of HELICOPTERTICKETPRICELST
             if (IsFerry) {
-                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 8 || q.pSeq == 5).Foreach(q => q.pVisibility = false);
                 __spvm.RefreshLayout();
             } else { // Hide the filters of FERRYTICKETPRICE
-                __spvm.SearchPanelModel.Where(q => q.pSeq == 5 || q.pSeq == 6).Foreach(q => q.pVisibility = false);
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 6 || q.pSeq == 7 || q.pSeq == 4).Foreach(q => q.pVisibility = false);
                 __spvm.RefreshLayout();
             }
 
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -259,6 +261,7 @@ namespace CRM.Booking.ViewModel {
                 SetTicketPricingRt rt = new SetTicketPricingRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetTicketPricing(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ticket Price Delete", ex.Message));
@@ -306,11 +309,18 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private DataList<Option> __routeLst;
-        public DataList<Option> RouteLst {
-            get { return __routeLst; }
+        private DataList<Option> __ferryRouteLst;
+        public DataList<Option> FerryRouteLst {
+            get { return __ferryRouteLst; }
             set {
-                Set(() => RouteLst, ref __routeLst, value);
+                Set(() => FerryRouteLst, ref __ferryRouteLst, value);
+            }
+        }
+        private DataList<Option> __heliRouteLst;
+        public DataList<Option> HeliRouteLst {
+            get { return __heliRouteLst; }
+            set {
+                Set(() => HeliRouteLst, ref __heliRouteLst, value);
             }
         }
 
@@ -417,7 +427,7 @@ namespace CRM.Booking.ViewModel {
                 pStartDate = __startDateKey,
                 pEndDate = __endDateKey,
                 pIsSpecialPeriod = __isSpecialPeriodKey,
-                pRouteId = __routeIdKey,
+                pRouteId = VehicleType == "HELI" ? __heliRouteIdKey : __ferryRouteIdKey,
                 pTicketType = __ticketTypeKey,
                 pClassCd = __classCdKey,
                 pVehicleType = VehicleType,
@@ -425,7 +435,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -530,20 +541,34 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRoute() {
             try {
-                DataList<Option> _routeLst = new DataList<Option>();
-                _routeLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+                DataList<Option> _helirouteLst = new DataList<Option>();
+                DataList<Option> _ferryrouteLst = new DataList<Option>();
+                _helirouteLst.Add(new Option { Title = string.Empty, Key = "0" });
+                _ferryrouteLst.Add(new Option { Title = string.Empty, Key = "0" });
+                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    foreach (GetRoute_BookingResult result in _u.wLst) {
-                        if (result.wIsTwoWay == 'Y')
-                            _routeLst.Add(new Option { Title = result.wRouteFromCode + "<->" + result.wRouteToCode + ", " + result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString() });
-                        else
-                            _routeLst.Add(new Option { Title = result.wRouteFromCode + "->" + result.wRouteToCode + ", " + result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString() });
+                    var _heliRouteLst = _u.wLst.Where(obj => obj.wVehicle == "HELI");
+                    if (_heliRouteLst.Any()) {
+                        foreach (var result in _heliRouteLst.ToList())
+                            _helirouteLst.Add(new Option { Title = result.wRouteFromCode + "->" + result.wRouteToCode + ", " + result.wRouteFrom + " -> " + result.wRouteTo, Key = result.RowID.ToString() });
                     }
-                }
 
-                RouteLst = _routeLst;
+
+                    var _ferryRouteLst = _u.wLst.Where(obj => obj.wVehicle == "FERRY");
+                    if (_ferryRouteLst.Any()) {
+                        foreach (GetRoute_BookingResult result in _ferryRouteLst.ToList()) {
+                            if (result.wIsTwoWay == 'Y')
+                                _ferryrouteLst.Add(new Option { Title = result.wRouteFromCode + "<->" + result.wRouteToCode + ", " + result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString() });
+                            else
+                                _ferryrouteLst.Add(new Option { Title = result.wRouteFromCode + "->" + result.wRouteToCode + ", " + result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString() });
+                        }
+                    }
+
+
+                }
+                HeliRouteLst = _helirouteLst;
+                FerryRouteLst = _ferryrouteLst;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -572,13 +597,15 @@ namespace CRM.Booking.ViewModel {
             __statusKey1 = null;
             __startDateKey = null;
             __endDateKey = null;
-            __routeIdKey = null;
+            __ferryRouteIdKey = null;
+            __heliRouteIdKey = null;
             __classCdKey = null;
             __ticketTypeKey = null;
 
             if (!pIsInit) {
                 __isSpecialPeriodKey = char.Parse(__spvm.UcList1VM.Key);
-                __routeIdKey = long.Parse(__spvm.UcList2VM.Key);
+                __ferryRouteIdKey = long.Parse(__spvm.UcList2VM.Key);
+                __heliRouteIdKey = long.Parse(__spvm.UcList7VM.Key);
                 __ticketTypeKey = __spvm.UcList3VM.Key;
                 __classCdKey = __spvm.UcList4VM.Key;
                 __statusKey1 = char.Parse(__spvm.UcList5VM.Key);
@@ -655,10 +682,10 @@ namespace CRM.Booking.ViewModel {
 
                 // Hide the filters of HELICOPTERTICKETPRICELST
                 if (IsFerry) {
-                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 8 || q.pSeq == 5).Foreach(q => q.pVisibility = false);
                     __spvm.RefreshLayout();
                 } else { // Hide the filters of FERRYTICKETPRICE
-                    __spvm.SearchPanelModel.Where(q => q.pSeq == 5 || q.pSeq == 6).Foreach(q => q.pVisibility = false);
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 6 || q.pSeq == 7 || q.pSeq == 4).Foreach(q => q.pVisibility = false);
                     __spvm.RefreshLayout();
                 }
 
@@ -758,7 +785,7 @@ namespace CRM.Booking.ViewModel {
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });
-
+                    //船票的航線
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pName = "pRouteId",
@@ -766,7 +793,20 @@ namespace CRM.Booking.ViewModel {
                             pSeq = 4,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = RouteLst.ToList(),
+                            pUcList_ItemList = FerryRouteLst.ToList(),
+                            pUcList_ItemListName = Lang.wRoute,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+                    //直升機的航線
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pRouteId",
+                            pControl = SearchControl.UcList7,
+                            pSeq = 5,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = HeliRouteLst.ToList(),
                             pUcList_ItemListName = Lang.wRoute,
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
@@ -777,11 +817,11 @@ namespace CRM.Booking.ViewModel {
                         new SearchPanelModel {
                             pName = "pTicketType",
                             pControl = SearchControl.UcList3,
-                            pSeq = 5,
+                            pSeq = 6,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = TicketTypeLst.ToList(),
-                            pUcList_ItemListName = Lang.wTicketType,
+                            pUcList_ItemListName = Lang.txtFerryTicketType,
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });
@@ -791,7 +831,7 @@ namespace CRM.Booking.ViewModel {
                         new SearchPanelModel {
                             pName = "pClassCd",
                             pControl = SearchControl.UcList4,
-                            pSeq = 6,
+                            pSeq = 7,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = ClassCdLst.ToList(),
@@ -806,7 +846,7 @@ namespace CRM.Booking.ViewModel {
                             pControl = SearchControl.UcList5,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
-                            pSeq = 7,
+                            pSeq = 8,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -821,7 +861,7 @@ namespace CRM.Booking.ViewModel {
                             pControl = SearchControl.UcList6,
                             pUcList_ItemListName = Lang.txtVisibleColumn,
                             pVisibility = true,
-                            pSeq = 8,
+                            pSeq = 9,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,

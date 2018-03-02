@@ -32,7 +32,7 @@
                             Grid.Row="0"
                             Grid.Column="0"
                             Foreground="Blue"
-                            Text="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartXYBar_wBarDesc'}"
+                            Text="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartXYRankBar_wToolTipLine1'}"
                             TextAlignment="Right" />
                     </Grid>
                 </DataTemplate>
@@ -183,6 +183,7 @@
                                 Colorizer="{Binding Path=DataContext.BarColorizer, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
                                 DataSource="{Binding Path=BarDataList}"
                                 IsManipulationEnabled="False"
+                                LabelsVisibility="True"
                                 ToolTipEnabled="True"
                                 ToolTipPointPattern="{}{A}"
                                 ToolTipPointTemplate="{StaticResource Template_ChartXYRankBar_BarToolTip}"

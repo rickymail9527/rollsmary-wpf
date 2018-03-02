@@ -137,6 +137,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public string CircleText { get; set; }
         public string CircleTextColor { get; set; }
         public string CircleColor { get; set; }
+        public string CircleCode { get; set; }
 
 
     }

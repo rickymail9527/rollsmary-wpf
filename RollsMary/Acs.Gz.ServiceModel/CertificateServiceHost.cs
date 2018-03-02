@@ -1,12 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Security.Cryptography.X509Certificates;
 using System.ServiceModel;
 using System.ServiceModel.Security;
-using System.Security.Cryptography.X509Certificates;
 
-namespace Acs.Gz.ServiceModel
-{
+namespace Acs.Gz.ServiceModel {
     /// <summary>
     /// A class that derive from the ServiceHost system class to automatically set the 
     /// server certificate used for service authentication.

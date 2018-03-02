@@ -74,8 +74,8 @@ AS
                                 bh.wQuantity ,
                                 bh.wCurrCode ,
                                 bh.wExpAmt ,
-                                bh.wTotalAmt ,                              
-								bh.wCost ,
+                                bh.wTotalAmt ,
+                                bh.wCost ,
                                 bh.wAdditionalExp ,
                                 bh.wBookingStatus ,
                                 bh.wRemark ,
@@ -96,6 +96,13 @@ AS
                                 b.wDebitCustomerRid ,
                                 b.wReqDepartment ,
                                 b.wReqUserRid ,
+                                CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                                 ELSE u_req.wCName
+                                                                            END
+                                     ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                               ELSE u_crt.wCName
+                                          END
+                                END AS wReqByName ,
                                 b.wAsstBooker ,
                                 b.wAssBookerTel ,
                                 b.wDebitDt ,
@@ -134,10 +141,15 @@ AS
                                 pd.RowID AS wPassengerBookingRid ,
                                 pd.wClientTicketNo AS wPassengerTicketNo ,
                                 pd.wTakeOffDt ,
-                                pd.wRouteRid ,								
+                                pd.wRouteRid ,
                                 ae_cancel.wExpAmt AS wCancelHandlingFee ,
                                 ae_change.wExpAmt AS wChangeHandlingFee ,
-                                scc.wTel AS wServiceCounterTel ,
+                               -- scc.wTel AS wServiceCounterTel ,
+                                ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                                   ELSE ''
+                                                                              END
+                                       ELSE scc.wTel
+                                  END ) AS wServiceCounterTel ,
                                 sc_debit.wSMSName AS wServiceCounterName ,
                                 chg.wChangeActionType
 								-- dbml
@@ -162,6 +174,7 @@ AS
                                 LEFT JOIN cteAdditionExpensesData ae_change ON ae_change.wExpenseSubtype = @sChangeTicketFeeRid
                                                                                AND ae_change.wBookingRid = @pBookingRid
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
+                                LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
                      ),
                 cteCheckCommonRoute
                   AS ( SELECT   e.wBookingRid ,

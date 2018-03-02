@@ -26,7 +26,7 @@
     </local:BaseCore.Resources>
     <StackPanel>
         <!--Nation-->
-    <StackPanel Orientation="Horizontal">
+        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnableNation}">
             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNationality}" />
             <TextBox x:Name="InputText" MinWidth="120" TextWrapping="NoWrap" Text="{Binding wCountryName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
             <i:Interaction.Triggers>
@@ -51,8 +51,11 @@
                 <i:EventTrigger EventName="GotFocus">
                     <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,0" />
                 </i:EventTrigger>
-               
-            </i:Interaction.Triggers>
+                <i:EventTrigger EventName="LostFocus">
+                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,0" />
+                </i:EventTrigger>
+
+                </i:Interaction.Triggers>
         </Button>
         
        
@@ -128,10 +131,16 @@
             <Button x:Name="BtnShowProvinceList" Command="{Binding KeyCommand}" CommandParameter="ShowList,1" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="GotFocus">
-                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,1" />
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,1" />
                         </i:EventTrigger>
 
-                    </i:Interaction.Triggers>
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,1" />
+                        </i:EventTrigger>
+
+
+
+                </i:Interaction.Triggers>
                 </Button>
 
 
@@ -204,6 +213,9 @@
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="GotFocus">
                         <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,2" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,2" />
                     </i:EventTrigger>
 
                 </i:Interaction.Triggers>
@@ -278,6 +290,10 @@
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="GotFocus">
                         <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,3" />
+                    </i:EventTrigger>
+
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,3" />
                     </i:EventTrigger>
 
                 </i:Interaction.Triggers>

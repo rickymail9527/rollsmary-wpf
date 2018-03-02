@@ -51,6 +51,7 @@
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </TextBox>
+                    <TextBlock Text="{Binding Source={x:Static lang:Lang.txtMsgOnlyEnglishCharacterAllowed}, StringFormat={}* {0}}" Style="{StaticResource LabelStyle}" Foreground="Red"/>
                 </StackPanel>
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.wName}" Style="{StaticResource LabelStyle}" />

@@ -8,6 +8,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -31,7 +32,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public override void Preload() {
-            wBytePhoto = (((UploadFileModel)ParamIn).wByteFile);
+            //wBytePhoto = (((UploadFileModel)ParamIn).wByteFile);
             wFilePath = (((UploadFileModel)ParamIn).wFile);
             wFileExtension = (((UploadFileModel)ParamIn).wFileExt);
             wDesc = (((UploadFileModel)ParamIn).wDesc);
@@ -40,6 +41,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             AllBytePhotos = ((UploadFileModel)ParamIn).pAllByteFiles;
             wRefTable = ((UploadFileModel)ParamIn).wRefTable;
             wType = ((UploadFileModel)ParamIn).wType;
+            wPhotoGuid = ((UploadFileModel)ParamIn).pPhotoGuid;
 
             if (AllBytePhotos != null && AllBytePhotos.Count > 0) {
                 CurrentPosition = ((UploadFileModel)ParamIn).pCurrentPosition;
@@ -70,7 +72,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 }
             }
             IsManage = (ParamIn.bActionType == ActionType.EDIT) ? true : false;
-            LoadPhoto();
+            //LoadPhoto();
+            DisplayOrgSize(wPhotoGuid, RowID);
 
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
                 Set_CommandEnable(command, true, false);
@@ -156,6 +159,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private RelayCommand _confirmCommand;
         private Grid _grdImage;
         private byte[] _bytePhoto;
+        private string _wPhotoGuid;
         private string _wFilePath;
         private string _wDesc;
         private string _wCategory;
@@ -344,6 +348,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _bytePhoto; }
             set {
                 Set(() => wBytePhoto, ref _bytePhoto, value);
+            }
+        }
+
+        public string wPhotoGuid {
+            get { return _wPhotoGuid; }
+            set {
+                Set(() => wPhotoGuid, ref _wPhotoGuid, value);
             }
         }
 
@@ -546,13 +557,54 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private void OnPrintCommand() {
-            //return new RelayCommand<Visual>(image => {
-            //    PrintDialog _dialog = new PrintDialog();
-            //    if (_dialog.ShowDialog() != true) { return; }
+        //private async void OnPrintCommand() {
+        //    //return new RelayCommand<Visual>(image => {
+        //    //    PrintDialog _dialog = new PrintDialog();
+        //    //    if (_dialog.ShowDialog() != true) { return; }
 
-            //    _dialog.PrintVisual(image, "Print Image");
-            //});
+        //    //    _dialog.PrintVisual(image, "Print Image");
+        //    //});
+        //    try {
+        //        PrintDialog _dialog = new PrintDialog();
+        //        if (_dialog.ShowDialog() != true) { return; }
+
+        //        StackPanel _myPanel = new StackPanel();
+
+        //        Image _myImage = new Image();
+
+        //        GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+        //            pSizeType = 'O',
+        //            pGuid = this.wPhotoGuid
+
+        //        });
+        //        if (_PhotoRp.wRecordCount > 0) {
+        //            Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
+        //            byte[] imageData = _ImageBin.ToArray();
+        //            BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
+
+        //            bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+
+
+
+        //            //_myImage.Width = 128;
+        //            //_myImage.Stretch = Stretch.Uniform;
+        //            _myImage.Source = bitmap;
+        //        } else {
+        //            _myImage.Source = wPhoto;
+        //        }
+        //        _myPanel.Children.Add(_myImage);
+
+        //        _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
+        //        _myPanel.Arrange(new Rect(new Point(0, 0), _myPanel.DesiredSize));
+
+        //        _dialog.PrintVisual(_myPanel, "Print Image");
+        //    } catch (Exception ex) {
+        //        ShowMessage(DialogType.Error, ex.Message);
+        //    }
+        //}
+
+        private async void OnPrintCommand() {
+
             try {
                 PrintDialog _dialog = new PrintDialog();
                 if (_dialog.ShowDialog() != true) { return; }
@@ -560,9 +612,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 StackPanel _myPanel = new StackPanel();
 
                 Image _myImage = new Image();
-                //_myImage.Width = 128;
-                //_myImage.Stretch = Stretch.Uniform;
-                _myImage.Source = wPhoto;
+
+
+                if (this.wBytePhoto != null) {
+
+                    BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(wBytePhoto);
+
+                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+
+
+                    _myImage.Source = bitmap;
+                } else {
+                    _myImage.Source = wPhoto;
+                }
                 _myPanel.Children.Add(_myImage);
 
                 _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
@@ -574,7 +636,53 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private void OnDownloadPhotoCommand() {
+        //private async void OnDownloadPhotoCommand() {
+
+        //    var dialog = new SaveFileDialog {
+        //        DefaultExt = "." + wFileExtension,
+        //        Filter = "JPG Images|*.jpg|Png Image (.png)|*.png ",
+        //        FilterIndex = 1
+        //    };
+        //    if (dialog.ShowDialog() ?? false) {
+        //        //WriteableBitmap _wb = new WriteableBitmap((grdImage.Background as ImageBrush).ImageSource as BitmapSource);
+        //        //MemoryStream _ms = new MemoryStream((Byte[])wBytePhoto);
+        //        //MemoryStream _ms = new MemoryStream();
+        //        //JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+
+        //        MemoryStream _ms = new MemoryStream();
+        //        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+
+        //        GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+        //            pSizeType = 'O',
+        //            pGuid = this.wPhotoGuid
+
+        //        });
+        //        try {
+        //            if (_PhotoRp.wRecordCount > 0) {
+        //                Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
+        //                byte[] imageData = _ImageBin.ToArray();
+        //                ImageSourceConverter c = new ImageSourceConverter();
+        //                BitmapSource bitmap = (BitmapSource)c.ConvertFrom(imageData);
+
+        //                bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+
+        //                encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        //            } else {
+        //                encoder.Frames.Add(BitmapFrame.Create(wPhoto));
+        //            }
+        //            encoder.Save(_ms);
+
+        //            using (var stream = dialog.OpenFile()) {
+        //                var writer = new BinaryWriter(stream);
+        //                writer.Write(_ms.ToArray());
+        //            }
+        //        } catch (Exception ex) {
+        //            ShowMessage(DialogType.Error, ex.Message);
+        //        }
+        //    }
+        //}
+
+        private async void OnDownloadPhotoCommand() {
 
             var dialog = new SaveFileDialog {
                 DefaultExt = "." + wFileExtension,
@@ -582,18 +690,30 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 FilterIndex = 1
             };
             if (dialog.ShowDialog() ?? false) {
-                //WriteableBitmap _wb = new WriteableBitmap((grdImage.Background as ImageBrush).ImageSource as BitmapSource);
-                //MemoryStream _ms = new MemoryStream((Byte[])wBytePhoto);
+
                 MemoryStream _ms = new MemoryStream();
                 JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                encoder.Frames.Add(BitmapFrame.Create(wPhoto));
-                encoder.Save(_ms);
-                //WriteableBitmap _wb = PictureDecoder.DecodeJpeg(stream);
-                //MemoryStream _ms = Share.Utils.JpgEncode(_wb, 100);
-                //var bytes = AcsUtils.ToByteArray(new WriteableBitmap(img.Source as BitmapSource));
-                using (var stream = dialog.OpenFile()) {
-                    var writer = new BinaryWriter(stream);
-                    writer.Write(_ms.ToArray());
+
+                try {
+                    if (this.wBytePhoto != null) {
+
+                        ImageSourceConverter c = new ImageSourceConverter();
+                        BitmapSource bitmap = (BitmapSource)c.ConvertFrom(wBytePhoto);
+
+                        bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    } else {
+                        encoder.Frames.Add(BitmapFrame.Create(wPhoto));
+                    }
+                    encoder.Save(_ms);
+
+                    using (var stream = dialog.OpenFile()) {
+                        var writer = new BinaryWriter(stream);
+                        writer.Write(_ms.ToArray());
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
                 }
             }
         }
@@ -737,25 +857,25 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wFileExtension = Path.GetExtension(_fileDialog.FileName);
                     wFileExtension = wFileExtension.Trim('.');
 
-                    System.Windows.Controls.Image _image = new System.Windows.Controls.Image();
-                    _image.Source = wPhotoImage;
+                    //System.Windows.Controls.Image _image = new System.Windows.Controls.Image();
+                    //_image.Source = wPhotoImage;
 
-                    if (isResize) {
-                        int _longSide = Math.Max(wPhotoImage.PixelHeight, wPhotoImage.PixelWidth);
-                        double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
-                        wPhotoImage.DecodePixelHeight = (int)(wPhotoImage.PixelHeight * _ratio);
-                        wPhotoImage.DecodePixelWidth = (int)(wPhotoImage.PixelWidth * _ratio);
-                        //wPhoto.EndInit();
+                    //if (isResize) {
+                    //    int _longSide = Math.Max(wPhotoImage.PixelHeight, wPhotoImage.PixelWidth);
+                    //    double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
+                    //    wPhotoImage.DecodePixelHeight = (int)(wPhotoImage.PixelHeight * _ratio);
+                    //    wPhotoImage.DecodePixelWidth = (int)(wPhotoImage.PixelWidth * _ratio);
+                    //    //wPhoto.EndInit();
 
-                        byte[] data;
-                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(wPhotoImage));
-                        using (MemoryStream ms = new MemoryStream()) {
-                            encoder.Save(ms);
-                            data = ms.ToArray();
-                            wBytePhoto = data;
-                        }
-                    }
+                    //    byte[] data;
+                    //    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                    //    encoder.Frames.Add(BitmapFrame.Create(wPhotoImage));
+                    //    using (MemoryStream ms = new MemoryStream()) {
+                    //        encoder.Save(ms);
+                    //        data = ms.ToArray();
+                    //        wBytePhoto = data;
+                    //    }
+                    //}
                     if (IsAutoSave) {
                         SaveFile();
                     }
@@ -766,11 +886,39 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        //private async void OnSelectImageCommand(object pData) {
+        //    GetDocumentByCategoryTypeResult _current = pData as GetDocumentByCategoryTypeResult;
+        //    RowID = _current.RowID;
+        //    wBytePhoto = _current.wFileDataByte;
+        //    wPhotoGuid = _current.wGuid;
+        //    LoadPhoto();
+        //}
         private async void OnSelectImageCommand(object pData) {
             GetDocumentByCategoryTypeResult _current = pData as GetDocumentByCategoryTypeResult;
             RowID = _current.RowID;
             wBytePhoto = _current.wFileDataByte;
+            wPhotoGuid = _current.wGuid;
             LoadPhoto();
+
+            DisplayOrgSize(_current.wGuid, _current.RowID);
+
+
+        }
+
+        private async void DisplayOrgSize(string pGuid, long pRowID) {
+            GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                pSizeType = 'O',
+                pGuid = pGuid
+
+            });
+            if (_PhotoRp.wRecordCount > 0) {
+
+                RowID = pRowID;
+                wBytePhoto = _PhotoRp.wLst.FirstOrDefault().wFileData.ToArray();
+                wPhotoGuid = _PhotoRp.wLst.FirstOrDefault().wGuid;
+                LoadPhoto();
+
+            }
         }
 
         private async void SaveFile() {

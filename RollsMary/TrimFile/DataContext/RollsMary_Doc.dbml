@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary_Doc" Class="RollsMary_DocDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=sa" SettingsObjectName="TrimFile.Properties.Settings" SettingsPropertyName="RollsMary_DocConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spa.SetDocumentForTrimming" Method="SetDocumentForTrimming">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(1)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetDocumentLstForTrimming" Method="GetDocumentLstForTrimming">
+    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pStartRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetDocumentLstForTrimmingResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

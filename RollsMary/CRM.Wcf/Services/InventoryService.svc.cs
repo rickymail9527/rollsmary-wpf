@@ -701,6 +701,42 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public ActionInventoryStockMovementRp ActionInventoryStockMovement(ActionInventoryStockMovementRt pRt) {
+            ActionInventoryStockMovementRp _rp = new ActionInventoryStockMovementRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.ActionInventoryStockMovement(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public ActionInventoryStockAdjustmentRp ActionInventoryStockAdjustment(ActionInventoryStockAdjustmentRt pRt) {
+            ActionInventoryStockAdjustmentRp _rp = new ActionInventoryStockAdjustmentRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.ActionInventoryStockAdjustment(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public SetStockSalesDtlRp SetStockSalesDtl(SetStockSalesDtlRt pRt) {
             SetStockSalesDtlRp _rp = new SetStockSalesDtlRp();
             string _msg = String.Empty;

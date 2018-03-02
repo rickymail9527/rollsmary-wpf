@@ -33,7 +33,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
-                        <Border BorderThickness="0,0,0,0" BorderBrush="#EFF9FF" Background="#EFF9FF">
+                        <Border BorderThickness="0,0,0,0" BorderBrush="#EFF9FF" Background="#EFF9FF" Height="50">
 
                             <TextBlock x:Name="ContentHeader" Text="{TemplateBinding Content}" Padding="5,5,5,0" Width="{TemplateBinding Width}" TextAlignment="Center"   VerticalAlignment="Bottom" Margin="0,0,0,2">
                                 <TextBlock.Style>
@@ -57,7 +57,7 @@
             <Setter Property="OverridesDefaultStyle" Value="True" />
             <Setter Property="Foreground" Value="{StaticResource Brush_PathForeground}" />
             <Setter Property="FontSize" Value="14" />
-            <Setter Property="Height" Value="30" />
+            <Setter Property="Height" Value="50" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="VerticalAlignment" Value="Bottom" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -121,7 +121,11 @@
 
 
                                     <TextBlock Grid.Column="0" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtAgent_Label}"/>
-                                    <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" />
+                                    <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_Path}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding Agent_SelectionChangedCommand}"/>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
 
                                     <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtName_Label}" />
                                     <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">
@@ -231,7 +235,7 @@
                                                         <GradientStop Color="#D61300" Offset="0.5" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
-                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />
+                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                             </Border>
                                             <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
@@ -346,9 +350,9 @@
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
                                 <b:ListViewEx.View>
-                                    <!--<GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">-->
-                                    <GridView>
-                                        <GridViewColumn Header="" HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" >
+                                    <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                    <!--<GridView>-->
+                                        <GridViewColumn Header=""  >
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
 
@@ -361,7 +365,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                        <GridViewColumn  >
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button  Command="{Binding Path=DataContext.editAuthGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
@@ -369,7 +373,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn >
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                        <GridViewColumn  >
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button  Command="{Binding Path=DataContext.editPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
@@ -379,8 +383,8 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
-                                        <GridViewColumn   HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtCName}" >
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
+                                        <GridViewColumn    Header="{x:Static lang:Lang.global_txtCName}" >
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBox Text="{Binding wCName,Mode=OneWay}" MaxWidth="300" TextWrapping="Wrap" BorderThickness="0" IsReadOnly="True" Background="Transparent" />
@@ -409,8 +413,8 @@
                                         </GridViewColumn>
 
 
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtLanguage}" DisplayMemberBinding="{Binding wLangName}" />
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtGunterPassword}" >
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtLanguage}" DisplayMemberBinding="{Binding wLangName}" />
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtGunterPassword}" >
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel HorizontalAlignment="Center" Width="50">
@@ -419,7 +423,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="Apps" >
+                                        <GridViewColumn   Header="Apps" >
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel HorizontalAlignment="Center" Width="50">
@@ -428,11 +432,11 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="50" TextBlock.TextAlignment="Center"/>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" Width="100"/>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
-                                        <GridViewColumn  HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}" Header="{x:Static lang:Lang.txtAuthorize}">
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="50" TextBlock.TextAlignment="Center"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" Width="100"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.txtAuthorize}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
@@ -608,13 +612,14 @@
 
                                             <Image Source="{Binding wLevelImage}" HorizontalAlignment="Center" Width="220" Height="150" VerticalAlignment="Top" Margin="0,5,2,0"/>
                                             <TextBlock Text="{x:Static lang:Lang.txtCurLevel}" HorizontalAlignment="Center" Margin="0,5,0,0" FontSize="12"/>
-                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}, Converter={StaticResource OptionConverter}}" HorizontalAlignment="Center" Margin="0,5,0,0"
+                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}, Converter={StaticResource OptionConverter}}" HorizontalAlignment="Center" Margin="0,5,0,0"
                                                    FontSize="20" Foreground="#4286f4"
                                                    />
-                                            <TextBlock Text="{Binding wLevelCondition}" HorizontalAlignment="Center" Margin="0,5,0,0"  FontSize="12"/>
+                                            <!--<TextBlock Text="{Binding wLevelCondition}" HorizontalAlignment="Center" Margin="0,5,0,0"  FontSize="12"/>-->
+                                            <TextBlock Text="{Binding wKeepExpireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" HorizontalAlignment="Center"/>
                                         </StackPanel>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
+                                        <!--<StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
                                             <Grid>
 
                                                 <Grid.ColumnDefinitions>
@@ -635,22 +640,22 @@
                                                     <TextBlock Text="{Binding wUpgradeExpireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="0,5,0,0"/>
                                                 </StackPanel>
 
-                                                <!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,2,2,0"/>-->
+                                                --><!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,2,2,0"/>--><!--
 
                                                 <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wUpgradePercentTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="30,10,0,0" FontSize="30" VerticalAlignment="Center"/>
 
                                                 <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center">
-                                                    <TextBlock Text="{x:Static lang:Lang.txtKeepLevelRequire}"/>
+                                                    <TextBlock Text="{x:Static lang:Lang.txtKeepLevelRequire}" />
                                                     <TextBlock Text="{Binding wKeepRequireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="0,5,0,0" FontSize="30"/>
                                                     <TextBlock Text="{Binding wKeepExpireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="0,5,0,0"/>
                                                 </StackPanel>
 
-                                                <!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,5,2,0"/>-->
+                                                --><!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,5,2,0"/>--><!--
 
-                                                <TextBlock  Grid.Column="1" Grid.Row="1" Text="{Binding wKeepPercentTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="30,10,0,0" FontSize="30" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding wKeepPercentTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="30,10,0,0" FontSize="30" VerticalAlignment="Center"/>
                                             </Grid>
 
-                                        </StackPanel>
+                                        </StackPanel>-->
 
 
 
@@ -661,7 +666,7 @@
                                 <DockPanel DockPanel.Dock="Right" Margin="50,0,0,0">
                                     <!--level grid-->
                                     <StackPanel Orientation="Vertical">
-                                        <b:ListViewEx x:Name="lvAgentLevelTran" Tag="GetAgentAccountTypeTranListResult" ItemsSource="{Binding GetAgentAccountTypeTranList}"
+                                        <b:ListViewEx x:Name="lvAgentLevelTran" Tag="GetAgentAccountTypeTranListResult" ItemsSource="{Binding GetAgentAccountTypeTranV2List}"
                                             b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
                                             <b:ListViewEx.View>
                                                 <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
@@ -680,7 +685,7 @@
 
                                                     <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
 
-                                                    <GridViewColumn Width="90" Header="{x:Static lang:Lang.txUpDownLevelRecord}" DisplayMemberBinding="{Binding  wAccountTypeFm, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />
+                                                    <GridViewColumn Width="90" Header="{x:Static lang:Lang.txUpDownLevelRecord}" DisplayMemberBinding="{Binding  wAccountTypeFm, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
 
                                                     <GridViewColumn>
                                                         <GridViewColumn.CellTemplate>
@@ -690,7 +695,7 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn DisplayMemberBinding="{Binding  wAccountTypeTo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding  wAccountTypeTo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

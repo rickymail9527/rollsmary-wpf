@@ -251,7 +251,11 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                                 _newSMSTelByUser.wDialCode = _telList[0];
                                 _newSMSTelByUser.wTel = _telList[1];
                                 _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                                /************************
+                                   R#41019, OP#14874 Bug 戶口電話區號更改 
+                                   這個參數要重新傳入 2017-12-20
+                                  **********************************/
+                                _newSMSTelByUser.wCountryCode = "";//要傳的參數
                                 _newSMSTelByUserLst.Add(_newSMSTelByUser);
                             }
 
@@ -364,7 +368,11 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                                     _newSMSTelByUser.wDialCode = _telList[0];
                                     _newSMSTelByUser.wTel = _telList[1];
                                     _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                                    /************************
+                                       R#41019, OP#14874 Bug 戶口電話區號更改 
+                                       這個參數要重新傳入 2017-12-20
+                                      **********************************/
+                                    _newSMSTelByUser.wCountryCode = "";//要傳的參數
                                     _SMSTelByUserLst.Add(_newSMSTelByUser);
                                 }
                                 //Delete Old record.
@@ -543,6 +551,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     } else if (_errCode == 1019) {
                         _rp.code = "7078";
                         _rp.msg = _errMsg;
+                    } else if (_errCode == 1015 || _errCode == 1016) {
+                        _rp.code = "7079";
+                        _rp.msg = _errMsg;
                     } else {
                         _rp.code = "999";
                         _rp.msg = _errMsg;
@@ -643,6 +654,52 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     }
                 }
 
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+        /// <summary>
+        /// OP#15556  [SCM] 入場記錄加入資料
+        /// </summary>
+        [ActionName("get_telebet_tran_info")]
+        [HttpPost]
+        public JsonResult<GetTelebetTranInfoRp> GetTelebetTranInfo([FromBody] GetTelebetTranInfoRt pRt) {
+            GetTelebetTranInfoRp _rp = new GetTelebetTranInfoRp();
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 15;
+
+                    List<SCM_GetTelebetTranInfoResult> _lst = new List<SCM_GetTelebetTranInfoResult>();
+                    _lst = _dc.SCM_GetTelebetTranInfo(pRt.pSessionID, pRt.pVersion).ToList();
+
+                    SCM_GetTelebetTranInfoResult _main = _lst.Where(s => s.wType == "MAIN").FirstOrDefault();
+                    List<SCM_GetTelebetTranInfoResult> _refNoList = _lst.Where(s => s.wType == "DTL").ToList();
+                    if (_main != null) {
+                        _rp.wData.wRatio = _main.wRatio ?? 0;
+                        _rp.wData.wRealCapital = _main.wRealCapital ?? 0;
+                        _rp.wData.wRefNoLst = new List<GetTelebetTranInfo_RefNo_Model>();
+                        foreach (var item in _refNoList) {
+                            _rp.wData.wRefNoLst.Add(new GetTelebetTranInfo_RefNo_Model() { wRefNo = item.wRefNo });
+                        }
+
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+
+                    } else {
+                        _rp.code = "1000";
+                        _rp.msg = string.Format(" SessionID Not exist pSessionID:{0},Version:{1}", pRt.pSessionID,pRt.pVersion);
+
+                    }
+
+                
+                }
+
+                return Json(_rp);
             } catch (Exception _ex) {
                 _rp.msg = _ex.Message;
             }

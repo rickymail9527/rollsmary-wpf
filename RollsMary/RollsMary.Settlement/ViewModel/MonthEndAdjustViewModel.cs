@@ -168,6 +168,7 @@ namespace RollsMary.Settlement.ViewModel {
                                 wCompCName = _data.wCageShortName,
                                 wCompCommRate = (int)_data.wCommRate,
                                 wCompDrinkRate = (int)_data.wDrinkRate,
+                                wCompRewardsCommRate = (int)_data.wRewardsCommRate,
                                 wDisplayType = _data.wDisplayType,
                                 wChipCode = _data.wChipCode,
                                 wCurrCode = _data.wCurrCode,
@@ -225,7 +226,7 @@ namespace RollsMary.Settlement.ViewModel {
                 string __reportName = "RMTEADJREPFORACRPT";
                 string _compRateList = "";
                 foreach (var item in RateCheckLst.Where(w => w.isChecked == true)) {
-                    _compRateList += item.wCompCName + "|" + item.wChipCode + "|" + item.wCurrCode + "|" + item.wPlayType + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + ";";
+                    _compRateList += item.wCompCName + "|" + item.wChipCode + "|" + item.wCurrCode + "|" + item.wPlayType + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + "|" + item.wCompRewardsCommRate + ";";
                 }
                 if (!string.IsNullOrEmpty(_compRateList)) {
                     _compRateList = _compRateList.Substring(0, _compRateList.Length - 1);
@@ -326,6 +327,8 @@ namespace RollsMary.Settlement.ViewModel {
         public string wPlayType { get; set; }
         public int wCompCommRate { get; set; }
         public int wCompDrinkRate { get; set; }
+
+        public int wCompRewardsCommRate { get; set; }
 
         public RateCheckList() {
             isChecked = false;

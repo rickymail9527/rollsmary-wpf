@@ -22,6 +22,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_RollingLv")]
+        GetAgentSummary_RollingLvRp GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowGroupDetail")]
         GetAgentFollowGroupDetailRp GetAgentFollowGroupDetail(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt);
 
@@ -1049,7 +1054,22 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentById")]
+        GetDocumentByIdRp GetDocumentById(long pRowID);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetImagesWithoutThumb")]
+        GetImagesWithoutThumbRp GetImagesWithoutThumb();
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_ExpTran_ByExpCategory")]
         GetAgentSummary_ExpTran_ByExpCategoryRp GetAgentSummary_ExpTran_ByExpCategory(GetAgentSummary_ExpTran_ByExpCategoryRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAccountTypeTranV2Lst")]
+        GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt);
     }
 }

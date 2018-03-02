@@ -1,6 +1,8 @@
 ﻿using RollsMary.Operate.OperateDbService;
 using RollsMary.Share.Global;
 using System;
+using System.Data.Linq;
+using System.Linq;
 using System.ServiceModel;
 using System.Threading.Tasks;
 
@@ -883,6 +885,16 @@ namespace RollsMary.Operate.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetDocumentByRowIDAsync(pRt);
+                    if (_rp.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rp.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByRowIDResult wResult in _rp.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            i++;
+                        }
+                        _rp.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -896,6 +908,17 @@ namespace RollsMary.Operate.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetDocumentByCategoryTypeAsync(pRt);
+                    if (_rp.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rp.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rp.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -908,6 +931,11 @@ namespace RollsMary.Operate.Service {
             SetDocumentRp _rp = new SetDocumentRp();
             using (var _client = CreateClient()) {
                 try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pRt.pDocumentModel.Any()) {
+                        if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I')
+                            pRt.pByteFile = Share.Utils.ResampleJPG(pRt.pByteFile);
+                    }
                     _rp = _client.SetDocument(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
@@ -1022,6 +1050,43 @@ namespace RollsMary.Operate.Service {
             return _rtn;
         }
 
+        public async Task<GetCustomerMappingByCustRIDRp> GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt) {
+            GetCustomerMappingByCustRIDRp _rp = new GetCustomerMappingByCustRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCustomerMappingByCustRIDAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<GetCustomerMappingLstRp> GetCustomerMappingLst(GetCustomerMappingLstRt pRt) {
+            GetCustomerMappingLstRp _rp = new GetCustomerMappingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCustomerMappingLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+        public async Task<OnlyMsgRp> SetCustomerMapping(SetCustomerMappingRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCustomerMappingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
 
         #region 調用WS_OP Service
         public async Task<GetRouteListRp> GetRouteList(GetRouteListRt pRt) {

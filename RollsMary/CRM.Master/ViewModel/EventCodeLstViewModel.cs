@@ -114,7 +114,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
             GetFilterResult(true);
-            LoadEventCodeData();
+            //LoadEventCodeData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         #endregion
@@ -143,7 +144,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = __statusKey,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pwLangcd = LoginInfo.wUsrSysLang
+                    pwLangcd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetEventCodeRp _u = await __repository.GetEventCodeAsync(_rt);
@@ -267,6 +269,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetEventCodeRt rt = new SetEventCodeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

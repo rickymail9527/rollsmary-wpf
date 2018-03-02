@@ -877,7 +877,7 @@ namespace CRM.Agent.ViewModel {
             LoadDefaultValueForDownliner();
             LoadDefaultValueFromUpliners();
             LoadDropDown();
-            DownlineSettingsType = DefaultValueFromUpliners.wUplineSettingsType;
+            DownlineSettingsType = DefaultValueFromUpliners.wUplineSettingsType ?? "DEF";
 
         }
         #endregion
@@ -886,7 +886,8 @@ namespace CRM.Agent.ViewModel {
         private void LoadAccountAnalysis() {
             GetAccountAnalysisRt _rt = new GetAccountAnalysisRt() {
                 pwAgentCodeIn = __agentCodeIn,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             GetAccountAnalysisRp _u = __agentRepository.GetAccountAnalysis(_rt);
             if (_u.msg == "OK") {
@@ -905,7 +906,8 @@ namespace CRM.Agent.ViewModel {
         private void LoadAccountAnalysisAgentInfo() {
             GetAccountAnalysisAgentInfoRt _rt = new GetAccountAnalysisAgentInfoRt() {
                 pwAgentCodeIn = __agentCodeIn,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             GetAccountAnalysisAgentInfoRp _u = __agentRepository.GetAccountAnalysisAgentInfo(_rt);
             if (_u.msg == "OK") {
@@ -932,7 +934,8 @@ namespace CRM.Agent.ViewModel {
             string _last6Month = __todayDateTime.AddMonths(-6).ToString("yyyyMM");
             GetAccountAnalysisAgentRollingRt _rt = new GetAccountAnalysisAgentRollingRt() {
                 pAgentCodeIn = __agentCodeIn,
-                pYearMth = _thisMonth
+                pYearMth = _thisMonth,
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetAccountAnalysisAgentRollingRp _u = __agentRepository.GetAccountAnalysisAgentRolling(_rt);
@@ -1029,9 +1032,10 @@ namespace CRM.Agent.ViewModel {
 
         private void LoadDefaultValueForDownliner() {
             GetDownlineSettingsRt _rt = new GetDownlineSettingsRt() {
-                pwAgentCodeIn = __agentCodeIn,
-                pwForDownline = 1,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pAgentCodeIn = __agentCodeIn,
+                pForDownline = 1,
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             GetDownlineSettingsRp _u = __agentRepository.GetDownlineSettings(_rt);
             if (_u.msg == "OK") {
@@ -1069,10 +1073,11 @@ namespace CRM.Agent.ViewModel {
 
         private void LoadDefaultValueFromUpliners() {
             GetDownlineSettingsRt _rt = new GetDownlineSettingsRt() {
-                pwAgentCodeIn = __agentCodeIn,
-                pwForDownline = 0,
-                pwUplineSettingType = DownlineSettingsType,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pAgentCodeIn = __agentCodeIn,
+                pForDownline = 0,
+                pUplineSettingType = DownlineSettingsType,
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             GetDownlineSettingsRp _u = __agentRepository.GetDownlineSettings(_rt);
             if (_u.msg == "OK") {
@@ -1096,7 +1101,7 @@ namespace CRM.Agent.ViewModel {
 
                     DefaultValueFromUpliners = new GetDownlineSettingsResult();
                     if (DownlineSettingsType == "DEF") {
-                        DownlineSettingsType = "NIL";
+                        //DownlineSettingsType = "NIL";
                         DefaultValueFromUpliners.RowID = RowId;
                     }
                     IsMeetingReminderUpliner = string.Empty;
@@ -1199,8 +1204,8 @@ namespace CRM.Agent.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            ActionAccountRelationshipsAnalysisRt rt = new ActionAccountRelationshipsAnalysisRt();
-            rt.pResult = new ActionAccountRelationshipsAnalysisSubRt();
+            ActionAccountRelationshipsAnalysisRt rt = new ActionAccountRelationshipsAnalysisRt { bIp = LoginInfo.wCurrentIp };
+            rt.pResult = new ActionAccountRelationshipsAnalysisSubResult();
             ActionType typeOfAction = ActionType.INSERT;
             try {
                 SetAccountRelationshipDownlineSettingsResult setDownlineSettingsResult = new SetAccountRelationshipDownlineSettingsResult() {

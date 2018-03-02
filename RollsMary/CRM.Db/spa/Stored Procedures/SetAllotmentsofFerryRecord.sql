@@ -1,13 +1,13 @@
 ﻿CREATE PROCEDURE [spa].[SetAllotmentsofFerryRecord]
-(
-  @pXML XML ,
-  @pActionType CHAR(1) , -- I/U/D
-  @pMainCompNo INT ,
-  @pNonceToken VARCHAR(64) ,
-  @pReturnResultSet CHAR(1) = 'N',
-  @pErrCode INT = 0 OUTPUT ,
-  @pErrMsg NVARCHAR(200) = '' OUTPUT
-)
+    (
+      @pXML XML ,
+      @pActionType CHAR(1) , -- I/U/D
+      @pMainCompNo INT ,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(200) = '' OUTPUT
+    )
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -15,7 +15,7 @@ AS
 	    --SELECT *,'' as wSvCtrName,'' as wRoute,'' AS wBookingClassCd,'' AS wTicketStatus,'' AS IssueLocationName,'' AS wBookingClassCdName, '' as wTicketTypeName,* from eAllotmentTicket
 		--select * from eAllotmentTicket
 
-	    DECLARE @sThisTableName VARCHAR(50) = 'eAllotmentTicket' , -- For RowID
+        DECLARE @sThisTableName VARCHAR(50) = 'eAllotmentTicket' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
@@ -45,32 +45,32 @@ AS
 				wClassCd VARCHAR(10),
 				wAmount NUMERIC(18,4),
 				wAllotmentStatus VARCHAR(30),
-				wStatus char(1),
+				wStatus CHAR(1),
 				wRemark NVARCHAR(500),
 				wBookingRid BIGINT,				
 				wUpdBy BIGINT ,
 				wUpdDt DATETIME2(7),
 				wCurrCode VARCHAR(6),
-				wInitialsTkt VARCHAR(20)
+				wInitialsTkt VARCHAR(20),
+				wTicketNum INT
 			);
 
 
 			--- Ferry allotment Required Field Validation Start
-			DECLARE @errorMsg varchar(max);	
-			IF  @pActionType IN ('I', 'U') BEGIN
-				 select  @errorMsg = case 
-								  when RTRIM(ISNULL(saf.wSvCtrCode,'')) = '' then 'Service counter is Missing'
-								  when RTRIM(ISNULL(saf.wTicketType,'')) = '' then 'Ticket type is Missing' 
+        DECLARE @errorMsg VARCHAR(MAX);	
+        IF @pActionType IN ( 'I', 'U' )
+            BEGIN
+                SELECT  @errorMsg = CASE WHEN RTRIM(ISNULL(saf.wSvCtrCode, '')) = '' THEN 'Service counter is Missing'
+                                         WHEN RTRIM(ISNULL(saf.wTicketType, '')) = '' THEN 'Ticket type is Missing' 
 								  --when saf.wAmount <=0 then 'Ferry amount is Missing' --0也可讓user save
-								  when RTRIM(ISNULL(saf.wCurrCode,'')) = '' then 'Currency is Missing' 
-								  when RTRIM(ISNULL(saf.wStatus,'')) = ' ' then 'Status is Missing'
-								  when RTRIM(ISNULL(saf.wClassCd,'')) = '' then 'Ferry class is Missing'
-								 	  					 
-							end
-				from #sDataSet_SetAllotmentsofFerryRecord saf
-			END
-			IF @errorMsg <> ''
-				throw 50001, @errorMsg, 1;
+                                         WHEN RTRIM(ISNULL(saf.wCurrCode, '')) = '' THEN 'Currency is Missing'
+                                         WHEN RTRIM(ISNULL(saf.wStatus, '')) = ' ' THEN 'Status is Missing'
+                                         WHEN RTRIM(ISNULL(saf.wClassCd, '')) = '' THEN 'Ferry class is Missing'
+                                    END
+                FROM    #sDataSet_SetAllotmentsofFerryRecord saf;
+            END;
+        IF @errorMsg <> ''
+            THROW 50001, @errorMsg, 1;
 			--- Ferry allotment Required Field Validation end
 
 
@@ -81,7 +81,7 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
-         IF @pActionType = 'I'
+            IF @pActionType = 'I'
                 BEGIN
 				-- Set RowID by Sequence
                     UPDATE  #sDataSet_SetAllotmentsofFerryRecord
@@ -90,59 +90,58 @@ AS
                     FROM    #sDataSet_SetAllotmentsofFerryRecord;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetAllotmentsofFerryRecord
                             SET     RowID = @sRowID
                             WHERE   wRowNum = @sRuningIndex;
                             SET @sRuningIndex = @sRuningIndex + 1;
-                        END;    		        
-				
+                        END;    
+								        
+                    DECLARE @vNow DATETIME2(7)=dbo.fnUTC8Now();
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[eAllotmentTicket]
-                            (
-								[RowID],
-							    [wTicketNo],
-							    [wSvCtrCode],
-								[wCounterRid],
-							    [wExpiryDate],
-							    [wTicketType],
-							    [wRouteRid],
-							    [wClassCd],
-							    [wAmount],
-								[wRemark],
-							    [wAllotmentStatus],
-								[wStatus],															    
-								[wBookingRid],
-								[wCrtBy],
-								[wCrtDt],
-								[wUpdBy],						    
-								[wUpdDt],
-								[wCurrCode],
-								[wInitialsTkt]
-							    
+                            ( [RowID] ,
+                              [wTicketNo] ,
+                              [wSvCtrCode] ,
+                              [wCounterRid] ,
+                              [wExpiryDate] ,
+                              [wTicketType] ,
+                              [wRouteRid] ,
+                              [wClassCd] ,
+                              [wAmount] ,
+                              [wRemark] ,
+                              [wAllotmentStatus] ,
+                              [wStatus] ,
+                              [wBookingRid] ,
+                              [wCrtBy] ,
+                              [wCrtDt] ,
+                              [wUpdBy] ,
+                              [wUpdDt] ,
+                              [wCurrCode] ,
+                              [wInitialsTkt],
+                              [wTicketNum]
 							)
-                            SELECT
-	            	                s.RowID ,
-									s.wTicketNo ,
-									s.wSvCtrCode ,
-									s.wCounterRid,
-									s.wExpiryDate ,
-									s.wTicketType,
-									s.wRouteRid,
-									s.wClassCd,
-									s.wAmount,
-									s.wRemark,
-									s.wAllotmentStatus,
-									s.wStatus,
-									s.wBookingRid,
-									s.wUpdBy ,
-									dbo.fnUTC8Now(),
-									s.wUpdBy ,
-									dbo.fnUTC8Now(),
-									wCurrCode,
-									wInitialsTkt
+                            SELECT  s.RowID ,
+                                    s.wTicketNo ,
+                                    s.wSvCtrCode ,
+                                    s.wCounterRid ,
+                                    s.wExpiryDate ,
+                                    s.wTicketType ,
+                                    s.wRouteRid ,
+                                    s.wClassCd ,
+                                    s.wAmount ,
+                                    s.wRemark ,
+                                    s.wAllotmentStatus ,
+                                    s.wStatus ,
+                                    s.wBookingRid ,
+                                    s.wUpdBy ,
+                                    @vNow,
+                                    s.wUpdBy ,
+                                    @vNow ,
+                                    wCurrCode ,
+                                    wInitialsTkt,
+                                    wTicketNum 
                             FROM    #sDataSet_SetAllotmentsofFerryRecord s;
 
 
@@ -150,26 +149,24 @@ AS
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
-                   UPDATE  met
-        SET   
-								--met.wStatus = tmp.wStatus,
+                        UPDATE  met
+                        SET     --met.wStatus = tmp.wStatus,
                                 met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = dbo.fnUTC8Now(),
-								met.wRemark = tmp.wRemark
+                                met.wUpdDt = dbo.fnUTC8Now() ,
+                                met.wRemark = tmp.wRemark
                         FROM    dbo.eAllotmentTicket AS met
                                 INNER JOIN #sDataSet_SetAllotmentsofFerryRecord tmp ON met.RowID = tmp.RowID
                         WHERE   met.RowID = tmp.RowID;
                     END;
                 ELSE
-        			if @pActionType ='D'
-					BEGIN 
-					UPDATE Dbo.eAllotmentTicket
-					set wAllotmentStatus='C', wStatus='T',
-					wUpdDt = dbo.fnUTC8Now()
-					where RowID In (
-					select RowID
-					from #sDataSet_SetAllotmentsofFerryRecord)
-                 END;
+                    IF @pActionType = 'D'
+                        BEGIN 
+                            UPDATE  dbo.eAllotmentTicket
+                            SET     wAllotmentStatus = 'C' ,
+                                    wStatus = 'T' ,
+                                    wUpdDt = dbo.fnUTC8Now()
+                            WHERE   RowID IN ( SELECT RowID FROM #sDataSet_SetAllotmentsofFerryRecord );
+                        END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -201,8 +198,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -214,12 +210,12 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;
 
-		IF OBJECT_ID('tempdb..#sDataSet_SetAllotmentsofFerryRecord') IS NOT NULL DROP TABLE #sDataSet_SetAllotmentsofFerryRecord
+        IF OBJECT_ID('tempdb..#sDataSet_SetAllotmentsofFerryRecord') IS NOT NULL
+            DROP TABLE #sDataSet_SetAllotmentsofFerryRecord;
 		
     END;

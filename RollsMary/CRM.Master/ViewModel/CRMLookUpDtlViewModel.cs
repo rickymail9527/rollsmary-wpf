@@ -125,6 +125,13 @@ namespace CRM.Master.ViewModel {
                 if (LookUpResultData != null) { LookUpResultData.wType = value != null ? value.Key : string.Empty; }
             }
         }
+        private string __typeName;
+        public string TypeName {
+            get { return __typeName; }
+            set {
+                Set(() => TypeName, ref __typeName, value);
+            }
+        }
 
         public CRMLookUpDtlViewModel(IMasterRepository pRepository) {
             _repository = pRepository;
@@ -214,6 +221,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //種類
+            if (SelectedType == null) {
+                if (!string.IsNullOrWhiteSpace(TypeName) && WTypeLst != null && WTypeLst.Count > 0) {
+                    if (WTypeLst.Where(obj => obj.Title == TypeName).ToList().Count == 0) {
+                        TypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wType)));
+                        return false;
+                    } else {
+                        SelectedType = WTypeLst.Where(dl => dl.Title == TypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(TypeName) && (WTypeLst == null || WTypeLst.Count == 0)) {
+                    TypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wType)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(LookUpResultData.wType) || LookUpResultData.wType.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCRMLookUp, " " + Lang.msgTypeError)));
                 return false;
@@ -262,6 +285,7 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetLookUpRt rt = new SetLookUpRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -314,6 +338,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetLookUpRt rt = new SetLookUpRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetLookUp(rt, ActionType.DELETE);

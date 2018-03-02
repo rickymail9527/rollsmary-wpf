@@ -67,7 +67,8 @@ namespace CRM.Agent.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadAlterationOfShareData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadAlterationOfShareData();
             base.Preload();
         }
 
@@ -156,7 +157,7 @@ namespace CRM.Agent.ViewModel {
                         wUpdBy = (long)LoginInfo.wUserRid,
                         wStatus = 'T',
                     });
-                SetAlterationOfShareRt rt = new SetAlterationOfShareRt();
+                SetAlterationOfShareRt rt = new SetAlterationOfShareRt() { bIp = LoginInfo.wCurrentIp };
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetAlterationOfShare(rt, ActionType.DELETE);
@@ -212,7 +213,8 @@ namespace CRM.Agent.ViewModel {
                     pStatus = Convert.ToChar(string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? "" : __spvm.UcList1VM.Key),
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAlterationOfShareRp _u = __repository.GetAlterationOfShare(_rt);
 
@@ -336,7 +338,7 @@ namespace CRM.Agent.ViewModel {
                     break;
             }
         }
-        
+
 
         private void LoadStatus() {
             IsBusy = true;

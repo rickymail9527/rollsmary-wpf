@@ -153,7 +153,7 @@
                     <StackPanel x:Name="spPenaltyRtn" Orientation="Horizontal" Margin="10,0,0,5" >
                         <TextBlock Text="{x:Static lang:Lang.txtPenaltyRtnAmount}" Style="{StaticResource LabelStyle}" />
 
-                        <b:TextBoxEx Text="{Binding wPenaltyRtnAmount, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />
+                        <b:TextBoxEx Text="{Binding DataContext.wPenaltyRtnAmount,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />
 
                         <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}" Margin="3,3,0,0"  />
                     </StackPanel>

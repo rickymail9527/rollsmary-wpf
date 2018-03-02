@@ -50,6 +50,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
+
+                SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
+                SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -91,6 +94,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
+
+                SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
+                SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
             }
 
         }
@@ -343,6 +349,20 @@ namespace RollsMary.Master.ViewModel {
         public static SpecialSMSWorkLstViewModel SpecialSMSWorkLst(string pKey) {
             string _key = Func.Get_RealKey<SpecialSMSWorkLstViewModel>(pKey);
             SpecialSMSWorkLstViewModel _vm = ServiceLocator.Current.GetInstance<SpecialSMSWorkLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TeamMemberByUsrDtlViewModel TeamMemberByUsrDtl(string pKey) {
+            string _key = Func.Get_RealKey<TeamMemberByUsrDtlViewModel>(pKey);
+            TeamMemberByUsrDtlViewModel _vm = ServiceLocator.Current.GetInstance<TeamMemberByUsrDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TeamMemberByUsrLstViewModel TeamMemberByUsrLst(string pKey) {
+            string _key = Func.Get_RealKey<TeamMemberByUsrLstViewModel>(pKey);
+            TeamMemberByUsrLstViewModel _vm = ServiceLocator.Current.GetInstance<TeamMemberByUsrLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }

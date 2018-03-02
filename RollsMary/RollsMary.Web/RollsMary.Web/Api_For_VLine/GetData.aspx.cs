@@ -24,6 +24,7 @@ namespace RollsMary.Web.Api_For_VLine {
         string __licenseKey = string.Empty;
         string __apiName = string.Empty;
         string __agentCode = string.Empty;
+        string __agentName = string.Empty;
         string __cardNo = string.Empty;
         string __yearMth = string.Empty;
         string __yearMonth = string.Empty;
@@ -35,6 +36,7 @@ namespace RollsMary.Web.Api_For_VLine {
         int __pageNo = 1;
         string __agentCodeIn = string.Empty;
         int __compNo = 0;
+        int __hallId = 0;
         string __dept = string.Empty;
         decimal __amount;
         bool __hasAmount = false;
@@ -43,8 +45,11 @@ namespace RollsMary.Web.Api_For_VLine {
         string __expType = string.Empty;
         DateTime __fDate = DateTime.MinValue;
         DateTime __tDate = DateTime.MinValue;
+        DateTime __startTime = DateTime.MinValue;
+        DateTime __endTime = DateTime.MinValue;
         string __year = string.Empty;
         string __season = string.Empty;
+        string __consumptionType = string.Empty;
 
         int? __errCode = 0;
         string __errMsg = string.Empty;
@@ -89,16 +94,21 @@ namespace RollsMary.Web.Api_For_VLine {
                     if (__valCollect["season"] is string) __season = __valCollect["season"].ToString();
                     if (__valCollect["acsid"] is string) __acsid = __valCollect["acsid"].ToString();
                     if (__valCollect["result"] is string) int.TryParse(__valCollect["result"].ToString(), out __result);
+                    if (__valCollect["agentName"] is string) __agentName = __valCollect["agentName"].ToString();
+                    if (__valCollect["startTime"] is string) DateTime.TryParse(__valCollect["startTime"].ToString(), out __startTime);
+                    if (__valCollect["endTime"] is string) DateTime.TryParse(__valCollect["endTime"].ToString(), out __endTime);
+                    if (__valCollect["hallId"] is string) int.TryParse(__valCollect["hallId"].ToString(), out __hallId);
+                    if (__valCollect["consumptionType"] is string) __consumptionType = __valCollect["consumptionType"].ToString();
 
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pSrc = "V",
-                        pTranType = "I",
-                        pApiName = __apiName,
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = Request.RawUrl,
-                        pFailCnt = 0,
-                        pStatus = "O",
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pSrc = "V",
+                    //    pTranType = "I",
+                    //    pApiName = __apiName,
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = Request.RawUrl,
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //};
 
                     if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
                         _util.HttpContextCurrentAppSet("gbFromUO", "Y");
@@ -168,6 +178,24 @@ namespace RollsMary.Web.Api_For_VLine {
                             case "resync":
                                 ReSyncTran();
                                 break;
+                            case "loan":
+                                GetAgentLoan();
+                                break;
+                            case "rolling":
+                                GetAgentRolling();
+                                break;
+                            case "consumption":
+                                GetAgentConsumption();
+                                break;
+                            case "depositCard":
+                                GetAgentDepositCard();
+                                break;
+                            case "depositTicket":
+                                GetAgentDepositReceipt();
+                                break;
+                            case "scenes":
+                                GetAgentScene();
+                                break;
                             default:
                                 break;
                         }
@@ -185,16 +213,17 @@ namespace RollsMary.Web.Api_For_VLine {
                                         );
                     }
 
-                    _log.pResponse = __responseXml.ToString();
-                    //__wcfSync.InserteAPILog(_log);
-                    _webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    //_log.pResponse = __responseXml.ToString();
+                    ////__wcfSync.InserteAPILog(_log);
+                    //_webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("GetData", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_VLine", "GetData", __apiName, __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("GetData", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_VLine", "GetData", __apiName, __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }
@@ -1252,6 +1281,361 @@ namespace RollsMary.Web.Api_For_VLine {
                                         new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName),
                                         new XElement("RecordCount", _result)
                                         );
+                    }
+                }
+            } catch (Exception ex) {
+                __errCode = 2;
+                __errMsg = ex.Message;
+            }
+        }
+
+
+        /// Auth Agent Loan        
+        private void GetAgentLoan() {
+            try {
+                DateTime? _fromDate;
+                DateTime? _toDate;
+                if (__startTime == DateTime.MinValue) _fromDate = null; else _fromDate = __startTime;
+                if (__endTime == DateTime.MinValue) _toDate = null; else _toDate = __endTime;
+
+                if (string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__agentCodeIn) && string.IsNullOrEmpty(__agentName)) {
+                    __errCode = 3;
+                    __errMsg = "Invalid parameter(s) provided, Agent Information";
+                } else {
+                    List<GetVLineAgentLoanResult> _result = _webApiInfo.GetVLineAgentLoan(
+                        new GetVLineAgentLoanRt() {
+                            pAgentCodeIn = __agentCodeIn,
+                            pAgentCode = __agentCode,
+                            pAgentName = __agentName,
+                            pFromDate = _fromDate,
+                            pToDate = _toDate,
+                            pYearMonth = __yearMth.Replace("-", ""),
+                            pCompNo = __hallId
+                        }, ref __errMsg);
+                    if (__errCode == 0) {
+                        __responseXml =
+                            new XElement("loan",
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        from p in _result
+                                        select new XElement("loanRecord",
+                                                new XElement("loanID", p.RowID),
+                                                new XElement("loanSeqNumber", p.wRefNo),
+                                                new XElement("agentCodeIn", p.wAgentCodeIn),
+                                                new XElement("agentCode", p.wAgentCode),
+                                                new XElement("agentCode_Old", p.wAgentCode_Old),
+                                                new XElement("agentName", p.wAgentName),
+                                                new XElement("borrower", p.wBorrower),
+                                                new XElement("loandAmount", p.wLoanAmount),
+                                                new XElement("pendingAmount", p.wPendingAmount),
+                                                new XElement("hallID", p.wCompNo),
+                                                new XElement("hallName", p.wCompName),
+                                                new XElement("createdDateTime", p.wCurDateTime.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("interestFreeDay", p.wCreditDay),
+                                                new XElement("loanType", p.wIOUType),
+                                                new XElement("handlerName", p.wUserName),
+                                                new XElement("remark", p.wRemark),
+                                                new XElement("operationType", p.wOperationType),
+                                                new XElement("daysPassed", p.wDaysPassed),
+                                                new XElement("shiftDate", p.wDate.ToString(ConstantString.STR_DATE)),
+                                                new XElement("shiftNum", p.wShift),
+                                                new XElement("refLoanID", p.wVoidRid > 0 ? p.wVoidRid.ToString() : "")
+                                                ),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                    }
+                }
+            } catch (Exception ex) {
+                __errCode = 2;
+                __errMsg = ex.Message;
+            }
+        }
+
+        /// Auth Agent Rolling        
+        private void GetAgentRolling() {
+            try {
+                DateTime? _fromDate;
+                DateTime? _toDate;
+                if (__startTime == DateTime.MinValue) _fromDate = null; else _fromDate = __startTime;
+                if (__endTime == DateTime.MinValue) _toDate = null; else _toDate = __endTime;
+
+                if (string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__agentCodeIn) && string.IsNullOrEmpty(__agentName)) {
+                    __errCode = 3;
+                    __errMsg = "Invalid parameter(s) provided, Agent Information";
+                } else {
+                    List<GetVLineAgentRollingResult> _result = _webApiInfo.GetVLineAgentRolling(
+                        new GetVLineAgentRollingRt() {
+                            pAgentCodeIn = __agentCodeIn,
+                            pAgentCode = __agentCode,
+                            pAgentName = __agentName,
+                            pFromDate = _fromDate,
+                            pToDate = _toDate,
+                            pYearMonth = __yearMth.Replace("-", ""),
+                            pCompNo = __hallId
+                        }, ref __errMsg);
+                    if (__errCode == 0) {
+                        __responseXml =
+                            new XElement("rolling",
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        from p in _result
+                                        select new XElement("rollingRecord",
+                                                new XElement("rollingID", p.RowID),
+                                                new XElement("rollingSeqNumber", p.wSeqNo),
+                                                new XElement("loanSeqNumber", p.wIOURefNo),
+                                                new XElement("isAdd", p.wIsAdd),
+                                                new XElement("agentCodeIn", p.wAgentCodeIn),
+                                                new XElement("agentCode", p.wAgentCode),
+                                                new XElement("agentCode_Old", p.wAgentCode_Old),
+                                                new XElement("agentName", p.wAgentName),
+                                                new XElement("rollingAmount", p.wRolling),
+                                                new XElement("hallID", p.wCompNo),
+                                                new XElement("hallName", p.wCageName),
+                                                new XElement("createdDateTime", p.wRollDateTime.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("roundSeqNumber", p.wTranNo),
+                                                new XElement("shiftNum", p.wShift),
+                                                new XElement("remark", p.wRemark),
+                                                new XElement("operationType", p.wOperationType),
+                                                new XElement("status", "2"),
+                                                new XElement("shiftDate", p.wDate == null ? "" : p.wDate.Value.ToString(ConstantString.STR_DATE)),
+                                                new XElement("isBChip", p.wIsBChip)
+                                                ),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                    }
+                }
+            } catch (Exception ex) {
+                __errCode = 2;
+                __errMsg = ex.Message;
+            }
+        }
+
+        /// Auth Agent Consumption
+        private void GetAgentConsumption() {
+            try {
+                DateTime? _fromDate;
+                DateTime? _toDate;
+                if (__startTime == DateTime.MinValue) _fromDate = null; else _fromDate = __startTime;
+                if (__endTime == DateTime.MinValue) _toDate = null; else _toDate = __endTime;
+
+                if (string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__agentCodeIn) && string.IsNullOrEmpty(__agentName)) {
+                    __errCode = 3;
+                    __errMsg = "Invalid parameter(s) provided, Agent Information";
+                } else {
+                    List<GetVLineAgentExpenseResult> _result = _webApiInfo.GetVLineAgentExpense(
+                        new GetVLineAgentExpenseRt() {
+                            pAgentCodeIn = __agentCodeIn,
+                            pAgentCode = __agentCode,
+                            pAgentName = __agentName,
+                            pFromDate = _fromDate,
+                            pToDate = _toDate,
+                            pYearMonth = __yearMth.Replace("-", ""),
+                            pCompNo = __hallId,
+                            pExpTypeCode = __consumptionType
+                        }, ref __errMsg);
+                    if (__errCode == 0) {
+                        __responseXml =
+                            new XElement("consumption",
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        from p in _result
+                                        select new XElement("consumptionRecord",
+                                                new XElement("voucherID", p.RowID),
+                                                new XElement("agentCodeIn", p.wAgentCodeIn),
+                                                new XElement("agentCode", p.wAgentCode),
+                                                new XElement("agentCode_Old", p.wAgentCode_Old),
+                                                new XElement("agentName", p.wAgentName),
+                                                new XElement("voucherSeqNumber", p.wVoucherNo),
+                                                new XElement("hallID", p.wCompNo),
+                                                new XElement("hallName", p.wCompName),
+                                                new XElement("consumptionType", p.wExpTypeCode),
+                                                new XElement("consumedAmount", p.wAmount),
+                                                new XElement("consumer", p.wCustName),
+                                                new XElement("createdDateTime", p.wCurDateTime == null ? "" : p.wCurDateTime.Value.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("remark", p.wRemark),
+                                                new XElement("status", "2"),
+                                                new XElement("shiftDate", p.wDate == null ? "" : p.wDate.Value.ToString(ConstantString.STR_DATE)),
+                                                new XElement("shiftNum", p.wShift)
+                                                ),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                    }
+                }
+            } catch (Exception ex) {
+                __errCode = 2;
+                __errMsg = ex.Message;
+            }
+        }
+
+
+
+        /// Auth Agent Deposit Card
+        private void GetAgentDepositCard() {
+            try {
+                DateTime? _fromDate;
+                DateTime? _toDate;
+                if (__startTime == DateTime.MinValue) _fromDate = null; else _fromDate = __startTime;
+                if (__endTime == DateTime.MinValue) _toDate = null; else _toDate = __endTime;
+
+                if (string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__agentCodeIn) && string.IsNullOrEmpty(__agentName)) {
+                    __errCode = 3;
+                    __errMsg = "Invalid parameter(s) provided, Agent Information";
+                } else {
+                    List<GetVLineAgentDepositCardResult> _result = _webApiInfo.GetVLineAgentDepositCard(
+                        new GetVLineAgentDepositCardRt() {
+                            pAgentCodeIn = __agentCodeIn,
+                            pAgentCode = __agentCode,
+                            pAgentName = __agentName,
+                            pFromDate = _fromDate,
+                            pToDate = _toDate,
+                            pYearMonth = __yearMth.Replace("-", ""),
+                            pCompNo = __hallId
+                        }, ref __errMsg);
+                    if (__errCode == 0) {
+                        __responseXml =
+                            new XElement("depositCard",
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        from p in _result
+                                        select new XElement("depositCardRecord",
+                                                new XElement("cardSerialID", p.RowID),
+                                                new XElement("agentCodeIn", p.wAgentCodeIn),
+                                                new XElement("agentCode", p.wAgentCode),
+                                                new XElement("agentCode_Old", p.wAgentCode_Old),
+                                                new XElement("agentName", p.wAgentName),
+                                                new XElement("cardAmount", p.wCashChip),
+                                                new XElement("balanceAmount", p.wTotSetAmt_Cash),
+                                                new XElement("shiftNum", p.wShift),
+                                                new XElement("hallID", p.wCompNo),
+                                                new XElement("hallName", p.wCompName),
+                                                new XElement("createdDateTime", p.wCurDateTime.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("handlerName", p.wUserName),
+                                                new XElement("operationType", p.wOperationType),
+                                                new XElement("shiftDate", p.wDate.ToString(ConstantString.STR_DATE)),
+                                                new XElement("remark", p.wRemark),
+                                                new XElement("status", "2")
+                                                ),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                    }
+                }
+            } catch (Exception ex) {
+                __errCode = 2;
+                __errMsg = ex.Message;
+            }
+        }
+
+        /// Auth Agent Deposit Receipt
+        private void GetAgentDepositReceipt() {
+            try {
+                DateTime? _fromDate;
+                DateTime? _toDate;
+                if (__startTime == DateTime.MinValue) _fromDate = null; else _fromDate = __startTime;
+                if (__endTime == DateTime.MinValue) _toDate = null; else _toDate = __endTime;
+
+                if (string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__agentCodeIn) && string.IsNullOrEmpty(__agentName)) {
+                    __errCode = 3;
+                    __errMsg = "Invalid parameter(s) provided, Agent Information";
+                } else {
+                    List<GetVLineAgentDepositReceiptResult> _result = _webApiInfo.GetVLineAgentDepositReceipt(
+                        new GetVLineAgentDepositReceiptRt() {
+                            pAgentCodeIn = __agentCodeIn,
+                            pAgentCode = __agentCode,
+                            pAgentName = __agentName,
+                            pFromDate = _fromDate,
+                            pToDate = _toDate,
+                            pYearMonth = __yearMth.Replace("-", ""),
+                            pCompNo = __hallId
+                        }, ref __errMsg);
+                    if (__errCode == 0) {
+                        __responseXml =
+                            new XElement("receipt",
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        from p in _result
+                                        select new XElement("receiptRecord",
+                                                new XElement("depositTicketID", p.RowID),
+                                                new XElement("transactionType", p.wTransactionType),
+                                                new XElement("depositTicketType", p.wTransactionType),
+                                                new XElement("agentCodeIn", p.wAgentCodeIn),
+                                                new XElement("agentCode", p.wAgentCode),
+                                                new XElement("agentCode_Old", p.wAgentCode_Old),
+                                                new XElement("agentName", p.wAgentName),
+                                                new XElement("depositTicketAmount", p.wTransactionType == "CS" ? p.wCashChip : p.wSettleAmount),
+                                                new XElement("rollexSeqno", p.wRefNo),
+                                                new XElement("hallID", p.wCompNo),
+                                                new XElement("hallName", p.wCompName),
+                                                new XElement("createdDateTime", p.wCurDateTime.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("shiftNum", p.wShift),
+                                                new XElement("remark", p.wRemark),
+                                                new XElement("shiftDate", p.wDate.ToString(ConstantString.STR_DATE))
+                                                ),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
+                    }
+                }
+            } catch (Exception ex) {
+                __errCode = 2;
+                __errMsg = ex.Message;
+            }
+        }
+
+        /// Auth Agent Deposit Receipt
+        private void GetAgentScene() {
+            try {
+                DateTime? _fromDate;
+                DateTime? _toDate;
+                if (__startTime == DateTime.MinValue) _fromDate = null; else _fromDate = __startTime;
+                if (__endTime == DateTime.MinValue) _toDate = null; else _toDate = __endTime;
+
+                if (string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__agentCodeIn) && string.IsNullOrEmpty(__agentName)) {
+                    __errCode = 3;
+                    __errMsg = "Invalid parameter(s) provided, Agent Information";
+                } else {
+                    List<GetVLineAgentSceneResult> _result = _webApiInfo.GetVLineAgentScene(
+                        new GetVLineAgentSceneRt() {
+                            pAgentCodeIn = __agentCodeIn,
+                            pAgentCode = __agentCode,
+                            pAgentName = __agentName,
+                            pFromDate = _fromDate,
+                            pToDate = _toDate,
+                            pYearMonth = __yearMth.Replace("-", ""),
+                            pCompNo = __hallId
+                        }, ref __errMsg);
+                    if (__errCode == 0) {
+                        __responseXml =
+                            new XElement("Scenes",
+                                        new XElement("Code", __errCode),
+                                        new XElement("Msg", "Success"),
+                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_LONG)),
+                                        new XElement("Count", _result.Count),
+                                        from p in _result
+                                        select new XElement("scenesRecord",
+                                                new XElement("scenesID", p.RowID),
+                                                new XElement("agentCodeIn", p.wAgentCodeIn),
+                                                new XElement("agentCode", p.wAgentCode),
+                                                new XElement("agentCode_Old", p.wAgentCode_Old),
+                                                new XElement("agentName", p.wAgentName),
+                                                new XElement("stageNumber", p.wTableName),
+                                                new XElement("enterAmount", p.wCapitalRemark),
+                                                new XElement("leaveAmount", p.wLeaveRemark),
+                                                new XElement("udNumber", p.wWinLoss),
+                                                new XElement("rollingAmount", p.wRollingAmt),
+                                                new XElement("hallID", p.wCompNo),
+                                                new XElement("hallName", p.wCompName),
+                                                new XElement("startDateTime", p.wStartTime == null ? "" : p.wStartTime.Value.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("endDateTime", p.wEndTime == null ? "0000-00-00 00:00:00.000000" : p.wEndTime.Value.ToString(ConstantString.STR_DATETIME_LONG)),
+                                                new XElement("roundSeqNumber", p.wRollTranNo),
+                                                new XElement("shiftDate", p.wDate.ToString(ConstantString.STR_DATE)),
+                                                new XElement("remark", p.wRemark),
+                                                new XElement("status", "2")
+                                                ),
+                                       new XElement(SysUtil.MachineNameTitle, SysUtil.MachineName));
                     }
                 }
             } catch (Exception ex) {

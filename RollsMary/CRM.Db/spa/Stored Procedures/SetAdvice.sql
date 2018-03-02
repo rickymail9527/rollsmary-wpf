@@ -100,7 +100,7 @@ AS
                                     wContent = s.wContent ,
                                     wStatus = s.wStatus ,
                                     wCrtDt = dbo.fnUTC8Now() ,
-                                    wCrtBy = s.wCrtBy ,
+                                    wCrtBy = s.wUpdBy ,
                                     wUpdDt = dbo.fnUTC8Now() ,
                                     wUpdBy = s.wUpdBy
                             FROM    #sDataSet_SetAdvice s;
@@ -137,6 +137,22 @@ AS
                             FROM    dbo.eAdvice d
                                     INNER JOIN #sDataSet_SetAdvice t ON d.RowID = t.RowID;
                         END;
+
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetAdvice WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_Advice CURSOR FOR SELECT RowID FROM #sDataSet_SetAdvice WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_Advice;
+                FETCH NEXT FROM c_Advice INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eAdvice';
+
+                    FETCH NEXT FROM c_Advice INTO @sRowID;
+                END;
+                CLOSE c_Advice;
+                DEALLOCATE c_Advice;
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

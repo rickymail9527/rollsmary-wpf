@@ -67,7 +67,7 @@ namespace RollsMary.Data.Infos.Telebet {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _dc.ActionTelebetMovement(pRt.pAction, pRt.pLogType, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID,
                         pRt.pRollTranID, pRt.pRolling, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCreditType, pRt.pCustomerRid, pRt.pTelSMS, pRt.pCurrCode, pRt.pRtnStatus,
-                        pRt.pRtnResponse, pRt.pUpdBy, pRt.pReservationRid, ref pCode, ref pMsg, ref pRtnRequestRid, ref pRtnSessionID);
+                        pRt.pRtnResponse, pRt.pUpdBy, pRt.pReservationRid, pRt.pIsVoiceCall, ref pCode, ref pMsg, ref pRtnRequestRid, ref pRtnSessionID);//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
 
                     if (pCode.ToString() == "0001") {
                         if (pRt.pLogType == "BUYCHIPONCE") {
@@ -163,6 +163,13 @@ namespace RollsMary.Data.Infos.Telebet {
                             // Add capital request
                             _cageLog.wExtNo = _lst.OrderBy(o => o.wCurDateTime).FirstOrDefault().wExtNo ?? "0";
                         }
+
+                        //電投跟進中功能,自動把跟進中加勾
+                        if (pRt.pUpdBy > 0) {
+                            _cageLog.wUpdby = pRt.pUpdBy;
+                            _cageLog.wReservedBy = pRt.pUpdBy;
+                        }
+
                         _pXMLStr = Transform.ToXML<GetCustomerTelebetLogResult>(new List<GetCustomerTelebetLogResult>() { _cageLog, _custLog }).InnerXml;
                         pXML = XElement.Parse(_pXMLStr);
                         _dc.SetCustomerTelebetLog(pXML, 'U', pRt.pCompNo, "", ref _errCode, ref _errMessage);
@@ -707,7 +714,7 @@ namespace RollsMary.Data.Infos.Telebet {
                     }
                     _dc.ActionTelebetMovement('U', pRt.pLogType, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID,
                         pRt.pRollTranID, pRt.pRolling, null, null, null, null, null, pRt.pCurrCode, pRt.pRtnStatus,
-                        pRt.pTelebetRid.ToString(), pRt.pUpdBy, pRt.pReservationRid, ref pCode, ref pMsg, ref _pRtnRequestRid, ref _pRtnSessionID);
+                        pRt.pTelebetRid.ToString(), pRt.pUpdBy, pRt.pReservationRid, pRt.pIsVoiceCall, ref pCode, ref pMsg, ref _pRtnRequestRid, ref _pRtnSessionID);//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
 
                     if (pRt.pRtnStatus == 'F') {
                         if ((_isLive == "Y" || _testTelbExtNo == "Y") && (pRt.pRollTranID ?? -1) == -1) {
@@ -772,6 +779,9 @@ namespace RollsMary.Data.Infos.Telebet {
                         if (_rtn) {
                             _cageLog.wUpdby = pRt.pUpdBy;
                             _cageLog.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            if (pRt.pReservedBy > 0) {
+                                _cageLog.wReservedBy = pRt.pReservedBy;
+                            }
 
                             _pXMLStr = Transform.ToXML<GetCustomerTelebetLogResult>(new List<GetCustomerTelebetLogResult>() { _cageLog }).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
@@ -802,6 +812,7 @@ namespace RollsMary.Data.Infos.Telebet {
                         _ApiSuccess = CallTelebet("FundInReadyFastStart", _cageLog.wSessionID ?? -1, _cageLog.wRollTranID ?? -1, pRt.pRolling, _cageLog.wTelSMS, _cageLog.wCreditType, pRt.pRequestID, pRt.pCurrCode, pRt.pTelbCustId, _cageLog.wExtNo);
 
                         _cageLog.wCallBackStatus = (_ApiSuccess == true) ? 'S' : 'F';
+                        _cageLog.wReservedBy = pRt.pUpdBy;
                         pCode = (_ApiSuccess == true) ? "0001" : "999";
                         _pXMLStr = Transform.ToXML<GetCustomerTelebetLogResult>(new List<GetCustomerTelebetLogResult>() { _cageLog }).InnerXml;
                         pXML = XElement.Parse(_pXMLStr);
@@ -864,6 +875,7 @@ namespace RollsMary.Data.Infos.Telebet {
                         _dict.Add("countryDialingCode", (_telList == null) ? "" : "+" + _telList[0]);
                         _dict.Add("telNo", (_telList == null) ? "" : _telList[1]);
                         _dict.Add("reserveRollingRowId", (pRt.pReservationRid ?? -1).ToString());
+                        //_dict.Add("isVoiceCall", _result.FirstOrDefault().wIsVoiceCall.ToString());
 
                         _res = Utils.PostDataToRESTSimple2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
                     }
@@ -2057,6 +2069,36 @@ namespace RollsMary.Data.Infos.Telebet {
                 throw new Exception(_ex.Message);
             }
 
+        }
+
+        public List<GetEasyBetGameHistBySessionIDResult> GetEasyBetGameHistBySessionID(GetEasyBetGameHistBySessionIDRt pRt, ref string pMsg) {
+            List<GetEasyBetGameHistBySessionIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetEasyBetGameHistBySessionID(pRt.pSessionID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetEasyBetGameRollingHistBySessionIDResult> GetEasyBetGameRollingHistBySessionID(GetEasyBetGameRollingHistBySessionIDRt pRt, ref string pMsg) {
+            List<GetEasyBetGameRollingHistBySessionIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetEasyBetGameRollingHistBySessionID(pRt.pSessionID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

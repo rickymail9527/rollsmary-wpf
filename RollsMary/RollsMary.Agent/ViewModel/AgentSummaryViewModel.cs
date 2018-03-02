@@ -88,6 +88,9 @@ namespace RollsMary.Agent.ViewModel {
                 __UcAgentCreditLabelVM = null;
             }
 
+            if (_UcDataSummaryByPeriodVM_Rolling != null) {
+                _UcDataSummaryByPeriodVM_Rolling.Cleanup();
+            }
 
 
             base.Cleanup();
@@ -261,6 +264,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
+            Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -311,6 +315,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAddressCommand { get; private set; }
 
         public RelayCommand ShowIVRStatusCommand { get; private set; }
+
+        public RelayCommand Agent_SelectionChangedCommand { get; private set; }
         private ICommand __RemarkHisListCommand;
 
         public ICommand RemarkHisListCommand {
@@ -424,6 +430,16 @@ namespace RollsMary.Agent.ViewModel {
                     __dialCommand = new RelayCommand<object>((param) => OnDialCommand(param));
                 }
                 return __dialCommand;
+            }
+        }
+
+        private ICommand __AgentAuth_SelectionChangedCommand;
+        public ICommand AgentAuth_SelectionChangedCommand {
+            get {
+                if (__AgentAuth_SelectionChangedCommand == null) {
+                    __AgentAuth_SelectionChangedCommand = new RelayCommand<GetAgentSummary_AgentAuthResult>((param) => AgentAuth_SelectionChanged(param));
+                }
+                return __AgentAuth_SelectionChangedCommand;
             }
         }
         #endregion commands
@@ -2128,11 +2144,22 @@ namespace RollsMary.Agent.ViewModel {
                 PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
 
                 Load_AgentIdentity();
+                LoadIVRStatus(GetAgentSummaryRt.pAgentCodeIn);
                 //------------------------------------------------------------------------
 
                 this.IsBusy = true;
                 //Get agent general info
-                GetAgentSummaryRp _agentSummaryRp = await __repository.GetAgentSummary(GetAgentSummaryRt);
+
+                var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
+                var _Task_agentAuthRp = __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
+                    pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
+                    pType = ""
+                });
+
+                await Task.WhenAll(_Task_agentSummaryRp, _Task_agentAuthRp);
+
+                GetAgentSummaryRp _agentSummaryRp = await _Task_agentSummaryRp;
+                GetAgentAuthByCodeInRp _agentAuthRp = await _Task_agentAuthRp;
 
                 if (_agentSummaryRp.msg == "OK") {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
@@ -2158,10 +2185,7 @@ namespace RollsMary.Agent.ViewModel {
                         Load_LookUp();
                         Load_AgentTypeRatioV2(_rtn.wAgentCodeIn);
 
-                        GetAgentAuthByCodeInRp _agentAuthRp = await __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
-                            pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
-                            pType = ""
-                        });
+
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //Update IVR User
@@ -2173,70 +2197,9 @@ namespace RollsMary.Agent.ViewModel {
                         });
 
                         if (_agentCodeInList.Count() > 0) {
-                            foreach (GetAgentSummary_AgentAuthResult _auth in _agentCodeInList) {
-                                string _currAgentCodeIn = _auth.wAgentCodeIn;
-                                string _currAgentCode_Display = _auth.wAgentCode_Display;
-                                string _currAgentName = _auth.wCName;
 
-                                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
-                                    //user selection has higher priority
-                                    if (_agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Any()) {
-                                        _currAgentCodeIn = _agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Select(s => s.wAgentCodeIn).FirstOrDefault() ?? "";
-                                        _currAgentCode_Display = _agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Select(s => s.wAgentCode_Display).FirstOrDefault() ?? "";
-                                        _currAgentName = _agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Select(s => s.wCName).FirstOrDefault() ?? "";
-                                    }
+                            UpdateCiscoInOut(_agentCodeInList);
 
-                                    if (SysInfo.CiscoOut.TelAgentList.Where(w => w.AgentCodeIn == _currAgentCodeIn).Any()) {
-                                        //if (SysInfo.CiscoOut.AgentCodeIn != _currAgentCodeIn) {
-                                        SetActionUpdateTelRequestAgentRp _requestAgentRtn = await __repository.SetActionUpdateTelRequestAgent(new SetActionUpdateTelRequestAgentRt() {
-                                            bMainCompNo = Share.Global.LoginInfo.wCompMainNo,
-                                            pAgentCodeIn = _currAgentCodeIn,
-                                            pGuid = SysInfo.CiscoOut.Guid
-                                        });
-
-                                        if (_requestAgentRtn.msg == "OK") {
-                                            SysInfo.CiscoOut.AgentCodeIn = _currAgentCodeIn;
-                                            SysInfo.CiscoOut.AgentCode = _currAgentCode_Display;
-                                            SysInfo.CiscoOut.AgentName = _currAgentName;
-                                        } else {
-                                            ShowMessage(DialogType.Caution, Lang.global_msgError + ":" + _requestAgentRtn.msg);
-                                            return;
-                                        }
-                                        //}
-
-                                        break;
-                                    }
-
-                                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
-                                    //user selection has higher priority
-                                    if (_agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Any()) {
-                                        _currAgentCodeIn = _agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Select(s => s.wAgentCodeIn).FirstOrDefault() ?? "";
-                                        _currAgentCode_Display = _agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Select(s => s.wAgentCode_Display).FirstOrDefault() ?? "";
-                                        _currAgentName = _agentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Select(s => s.wCName).FirstOrDefault() ?? "";
-                                    }
-
-                                    if (SysInfo.CiscoIn.TelAgentList.Where(w => w.AgentCodeIn == _currAgentCodeIn).Any()) {
-                                        //if (SysInfo.CiscoIn.AgentCodeIn != _currAgentCodeIn) {
-                                        SetActionUpdateTelRequestAgentRp _requestAgentRtn = await __repository.SetActionUpdateTelRequestAgent(new SetActionUpdateTelRequestAgentRt() {
-                                            bMainCompNo = Share.Global.LoginInfo.wCompMainNo,
-                                            pAgentCodeIn = _currAgentCodeIn,
-                                            pGuid = SysInfo.CiscoIn.Guid
-                                        });
-
-                                        if (_requestAgentRtn.msg == "OK") {
-                                            SysInfo.CiscoIn.AgentCodeIn = _currAgentCodeIn;
-                                            SysInfo.CiscoIn.AgentCode = _currAgentCode_Display;
-                                            SysInfo.CiscoIn.AgentName = _currAgentName;
-                                        } else {
-                                            ShowMessage(DialogType.Caution, Lang.global_msgError + ":" + _requestAgentRtn.msg);
-                                            return;
-                                        }
-                                        //}
-
-                                        break;
-                                    }
-                                }
-                            }
                         }
 
                         if (LoginInfo.wIsCounter) {
@@ -2296,35 +2259,8 @@ namespace RollsMary.Agent.ViewModel {
 
                         Load_RelateAgentData(_rtn.wAgentCodeIn);
                         Load_RelateAgent_OtherData(_rtn.wAgentCodeIn);
-
                         Load_AgentData(_rtn.wAgentCodeIn);
-                        //if (IsCRMBarV2 == "Y") {
-                        //    UcCRMTopBarVM.LoadAgentCRMBar(_rtn.wAgentCodeIn);
-                        //    UcCRMRightBarVM.LoadAgentCRMBar(_rtn.wAgentCodeIn);
-                        //}
-                        //if (VisAuthentication == Visibility.Visible)
-                        //    VisAuthentication = RoleFunctionToVisibility("IVR");
 
-                        //if (VisEditAgent == Visibility.Visible)
-                        //    VisEditAgent = RoleFunctionToVisibility("AGENTLST");
-
-                        //if (VisNewUnderAgent == Visibility.Visible)
-                        //    VisNewUnderAgent = RoleFunctionToVisibility("AGENTLST");
-
-                        //if (VisNewAuthorize == Visibility.Visible)
-                        //    VisNewAuthorize = RoleFunctionToVisibility("AGENTLST");
-
-                        //if (VisWithdrawChipBook == Visibility.Visible)
-                        //    VisWithdrawChipBook = RoleFunctionToVisibility("FINANCIAL_CENTRE");
-
-                        //if (VisNewMarker == Visibility.Visible)
-                        //    VisNewMarker = RoleFunctionToVisibility("MARKERDTL");
-
-                        //if (VisSettleTranInstant == Visibility.Visible)
-                        //    VisSettleTranInstant = RoleFunctionToVisibility("SETTLETRANINSTANTLST");
-
-                        //if (VisStoreCTransferTo == Visibility.Visible)
-                        //    VisStoreCTransferTo = RoleFunctionToVisibility("POPUPSTORECTRANSFERTO");
 
                         VisAgentAuth = VisChipTranConvert = Visibility.Visible;
                         VisGroupMarkerInfo = AgentSummaryData.wIsExtGrp == 'Y' && !base.IsPopup ? Visibility.Visible : Visibility.Collapsed;
@@ -2354,25 +2290,81 @@ namespace RollsMary.Agent.ViewModel {
                             ShowAgentSummaryAuthButton_ADV = true;
                         }
 
-                        ////Hidden if Popup
-                        //if (IsDashboardPopUp) {
-                        //    VisEditAgent =
-                        //    VisNewUnderAgent =
-                        //    VisNewAuthorize =
-                        //    VisNewMarker =
-                        //    VisSettleTranInstant =
-                        //    VisLatestSalary =
-                        //    VisNewExp =
-                        //    VisEditCredit =
-                        //    VisNew2ndShareHolderGroup = Visibility.Collapsed;
-                        //}
-                        LoadIVRStatus();
+
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _agentSummaryRp.msg);
                 }
             } finally {
                 this.IsBusy = false;
+            }
+        }
+
+        private async void UpdateCiscoInOut(List<GetAgentSummary_AgentAuthResult> pagentCodeInList) {
+
+            foreach (GetAgentSummary_AgentAuthResult _auth in pagentCodeInList) {
+                string _currAgentCodeIn = _auth.wAgentCodeIn;
+                string _currAgentCode_Display = _auth.wAgentCode_Display;
+                string _currAgentName = _auth.wCName;
+
+                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                    //user selection has higher priority
+                    if (pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Any()) {
+                        _currAgentCodeIn = pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Select(s => s.wAgentCodeIn).FirstOrDefault() ?? "";
+                        _currAgentCode_Display = pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Select(s => s.wAgentCode_Display).FirstOrDefault() ?? "";
+                        _currAgentName = pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn).Select(s => s.wCName).FirstOrDefault() ?? "";
+                    }
+
+                    if (SysInfo.CiscoOut.TelAgentList.Where(w => w.AgentCodeIn == _currAgentCodeIn).Any()) {
+                        //if (SysInfo.CiscoOut.AgentCodeIn != _currAgentCodeIn) {
+                        SetActionUpdateTelRequestAgentRp _requestAgentRtn = await __repository.SetActionUpdateTelRequestAgent(new SetActionUpdateTelRequestAgentRt() {
+                            bMainCompNo = Share.Global.LoginInfo.wCompMainNo,
+                            pAgentCodeIn = _currAgentCodeIn,
+                            pGuid = SysInfo.CiscoOut.Guid
+                        });
+
+                        if (_requestAgentRtn.msg == "OK") {
+                            SysInfo.CiscoOut.AgentCodeIn = _currAgentCodeIn;
+                            SysInfo.CiscoOut.AgentCode = _currAgentCode_Display;
+                            SysInfo.CiscoOut.AgentName = _currAgentName;
+                        } else {
+                            ShowMessage(DialogType.Caution, Lang.global_msgError + ":" + _requestAgentRtn.msg);
+                            return;
+                        }
+                        //}
+
+                        break;
+                    }
+
+                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                    //user selection has higher priority
+                    if (pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Any()) {
+                        _currAgentCodeIn = pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Select(s => s.wAgentCodeIn).FirstOrDefault() ?? "";
+                        _currAgentCode_Display = pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Select(s => s.wAgentCode_Display).FirstOrDefault() ?? "";
+                        _currAgentName = pagentCodeInList.Where(w => w.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn).Select(s => s.wCName).FirstOrDefault() ?? "";
+                    }
+
+                    if (SysInfo.CiscoIn.TelAgentList.Where(w => w.AgentCodeIn == _currAgentCodeIn).Any()) {
+                        //if (SysInfo.CiscoIn.AgentCodeIn != _currAgentCodeIn) {
+                        SetActionUpdateTelRequestAgentRp _requestAgentRtn = await __repository.SetActionUpdateTelRequestAgent(new SetActionUpdateTelRequestAgentRt() {
+                            bMainCompNo = Share.Global.LoginInfo.wCompMainNo,
+                            pAgentCodeIn = _currAgentCodeIn,
+                            pGuid = SysInfo.CiscoIn.Guid
+                        });
+
+                        if (_requestAgentRtn.msg == "OK") {
+                            SysInfo.CiscoIn.AgentCodeIn = _currAgentCodeIn;
+                            SysInfo.CiscoIn.AgentCode = _currAgentCode_Display;
+                            SysInfo.CiscoIn.AgentName = _currAgentName;
+                        } else {
+                            ShowMessage(DialogType.Caution, Lang.global_msgError + ":" + _requestAgentRtn.msg);
+                            return;
+                        }
+                        //}
+
+                        break;
+                    }
+                }
             }
         }
 
@@ -2479,9 +2471,12 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
-        private async void LoadIVRStatus() {
-            CheckAgentIVRResult = await GetAgentMobileStatus(AgentCodeIn);
-            IsActivated = (CheckAgentIVRResult.data.Where(w => w.status == "A").Any());
+        private async void LoadIVRStatus(string pAgentCodeIn) {
+            CheckAgentIVRResult = await GetAgentMobileStatus(pAgentCodeIn);
+
+            if (CheckAgentIVRResult.data != null) {
+                IsActivated = (CheckAgentIVRResult.data.Where(w => w.status == "A").Any());
+            }
         }
 
         private void Load_LookUp() {
@@ -2768,7 +2763,8 @@ namespace RollsMary.Agent.ViewModel {
                     __UcCompanyVM.IsShowCurrCode = false;
                     __UcCompanyVM.IsShowLocation = true;
                     __UcCompanyVM.wCompNo = 0;
-                    __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
+                    //  __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
                 }
                 return __UcCompanyVM;
             }
@@ -3444,6 +3440,29 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
+
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = obj.RowID;
+            UcAgentIDVM.wRefRID = obj.RowID;
+            UcAgentPassportVM.wRefRID = obj.RowID;
+            UcAgentApplicationVM.wRefRID = obj.RowID;
+            UcAgentSignatureVM.wRefRID = obj.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
+        public async void OnAgent_SelectionChanged() {
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentIDVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentPassportVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentApplicationVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentSignatureVM.wRefRID = AgentSummaryData.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
         private void EditAuthData(object pRecord) {
             var obj = (GetAgentSummary_AgentAuthResult)pRecord;
             string _helpKey = "EditAgent";
@@ -3653,7 +3672,7 @@ namespace RollsMary.Agent.ViewModel {
                         MemoryStream _ms = new MemoryStream();
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
-                        if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
+                        if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
                             BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
 
                             _ms = new MemoryStream();
@@ -3669,10 +3688,12 @@ namespace RollsMary.Agent.ViewModel {
                             var writer = new BinaryWriter(stream);
                             writer.Write(_ms.ToArray());
                         }
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
                     } catch (Exception ex) {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
                     }
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 }
             }
         }
@@ -4354,19 +4375,20 @@ namespace RollsMary.Agent.ViewModel {
 
         #region Function
 
-        private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCompNo":
-                case "SelectedLocation":
-                    UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-                    UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-                    UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
-                    break;
+        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+        //private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wCompNo":
+        //        case "SelectedLocation":
+        //            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+        //            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+        //            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+        //            break;
 
-                default:
-                    break;
-            }
-        }
+        //        default:
+        //            break;
+        //    }
+        //}
 
         private void Check_HeaderVis() {
             IsShowAgentRemark = Check_RoleFunction("VIEW", "AGENTREMARK");
@@ -4503,9 +4525,11 @@ namespace RollsMary.Agent.ViewModel {
         private void Load_UcDataSummaryByPeriodVM_Rolling() {
             UcDataSummaryByPeriodVM_Rolling.UcDateVM.wYear = __UcDateVM.wYear;
             UcDataSummaryByPeriodVM_Rolling.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+
+            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+            //UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+            //UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+            //UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
             UcDataSummaryByPeriodVM_Rolling.IsShow = true;
         }
 
@@ -4550,6 +4574,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wAgentCName") };
             GridViewColumn _Col_wDnAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wDnAgentCName") };
             GridViewColumn _Col_wBorrower = new GridViewColumn { Header = Lang.global_txtBorrower, DisplayMemberBinding = new Binding("wBorrower") };
+            GridViewColumn _Col_wRealCustName = new GridViewColumn { Header = Lang.txtHasRealCustName, DisplayMemberBinding = new Binding("wRealCustName") };
             GridViewColumn _Col_wCreditDay = new GridViewColumn { Header = Lang.txtNumOfDay, DisplayMemberBinding = new Binding("wCreditDay") };
             GridViewColumn _Col_wDaysPassed = new GridViewColumn { Header = Lang.wDaysPassed, DisplayMemberBinding = new Binding("wDaysPassed") };
 
@@ -4650,11 +4675,11 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wOutstanding_V2_NS = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_NSettle") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding_V2_Store = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //Type
             GridViewColumn _Col_wIOUType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wIOUType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
@@ -4728,7 +4753,7 @@ namespace RollsMary.Agent.ViewModel {
             //修改明細
             GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
             GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
-            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options } };
+            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options_All } };
             GridViewColumn _Col_wDealCName = new GridViewColumn { Header = Lang.global_txtAgentStaffName, DisplayMemberBinding = new Binding("wDealCName") };
             GridViewColumn _Col_wPlayRatio = new GridViewColumn { Header = Lang.global_txtPercentageSign, DisplayMemberBinding = new Binding("wPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
             GridViewColumn _Col_wCapitalRemark = new GridViewColumn { Header = Lang.global_txtCapitalRemark, DisplayMemberBinding = new Binding("wCapitalRemark") };
@@ -7301,6 +7326,7 @@ namespace RollsMary.Agent.ViewModel {
             GridColumn _Dev_Col_wAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wAgentCName") };
             GridColumn _Dev_Col_wDnAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wDnAgentCName") };
             GridColumn _Dev_Col_wBorrower = new GridColumn { Header = Lang.global_txtBorrower, Binding = new Binding("wBorrower") };
+            GridColumn _Dev_Col_wRealCustName = new GridColumn { Header = Lang.txtHasRealCustName, Binding = new Binding("wRealCustName") };
             GridColumn _Dev_Col_wCreditDay = new GridColumn { Header = Lang.txtNumOfDay, Binding = new Binding("wCreditDay") };
             GridColumn _Dev_Col_wDaysPassed = new GridColumn { Header = Lang.wDaysPassed, Binding = new Binding("wDaysPassed") };
 
@@ -7534,6 +7560,7 @@ namespace RollsMary.Agent.ViewModel {
                     _DevGridCol.Add(_Dev_Col_wAgentCName);
                     _DevGridCol.Add(_Dev_Col_wCheckOutDateTime);
                     _DevGridCol.Add(_Dev_Col_wBorrower);
+                    _DevGridCol.Add(_Dev_Col_wRealCustName);
                     _DevGridCol.Add(_Dev_Col_wRefNo);
                     _DevGridCol.Add(_Dev_Col_wAmount);
                     _DevGridCol.Add(_Dev_Col_wOutstanding);
@@ -7552,6 +7579,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
+                    _GridView.Columns.Add(_Col_wRealCustName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);
@@ -8784,8 +8812,7 @@ namespace RollsMary.Agent.ViewModel {
             if (_agentRemarkHistoryRp.mLst != null)
                 _agentRemarkHistoryRp.mLst.ToList().ForEach(e => _AgentRemarkResult.Add(e.CastWithPropertyNames<Base.BaseService.GetAgentRemarkHisForAgentSummayResult>()));
 
-            //CreatePopup(typeof(Base.View.Popup.PopupRemarkView), string.Empty, new ModelBase() { bData = _AgentRemarkResult.ToArray(), bAgentCodeIn = pAgentCodeIn });
-            CreatePopup_AgentRemark(pAgentCodeIn, _AgentRemarkResult.ToArray());
+            new Task(() => CreatePopup_AgentRemark(pAgentCodeIn, _AgentRemarkResult.ToArray())).Start();
         }
 
         private async void Load_AgentIdentity() {

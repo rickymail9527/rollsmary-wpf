@@ -13,7 +13,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-	   --SELECT * FROM [mServiceCounter]
+        --SELECT * FROM [mServiceCounter]
 
         DECLARE @sThisTableName VARCHAR(50) = 'mServiceCounter' , -- For RowID
             @sBeginTranCount INT = 0 ,
@@ -53,7 +53,9 @@ AS
 				wStoreAgentCodeIn VARCHAR(14) ,
 				wHandlingFee NUMERIC(18, 4) ,
 				wUpdBy BIGINT ,
-				wUpdDt DATETIME2(7)
+				wUpdDt DATETIME2(7),
+				wAddress NVARCHAR(500),
+                wSMSName NVARCHAR(50)
 			);
 		
 		 --better don't put everything within try, for example
@@ -98,13 +100,15 @@ AS
                               [wRemark] ,
                               [wStatus] ,
                               [wSeqNo] ,
-						[wStoreAgentCodeIn],
-						[wHandlingFee],
+                              [wStoreAgentCodeIn],
+                              [wHandlingFee],
                               [wCrtBy] ,
                               [wCrtDt] ,
                               [wUpdBy] ,
-                              [wUpdDt] 
-							)
+                              [wUpdDt] ,
+                              [wAddress],
+                              [wSMSName]
+                            )
                             SELECT  s.RowID ,
                                     s.wCode ,
                                     s.wName ,
@@ -116,12 +120,14 @@ AS
                                     s.wRemark ,
                                     s.wStatus ,
                                     s.wSeqNo ,
-							 s.wStoreAgentCodeIn ,
-							 s.wHandlingFee ,
+                                    s.wStoreAgentCodeIn ,
+                                    s.wHandlingFee ,
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now() ,
                                     s.wUpdBy ,
-                                    dbo.fnUTC8Now()
+                                    dbo.fnUTC8Now(),
+                                    s.wAddress,
+                                    s.wSMSName
                             FROM    #sDataSet_SetServiceCounter s;
 
 
@@ -141,10 +147,12 @@ AS
                                 msc.wRemark = tmp.wRemark ,
                                 msc.wStatus = tmp.wStatus ,
                                 msc.wSeqNo = tmp.wSeqNo ,
-						  msc.wStoreAgentCodeIn = tmp.wStoreAgentCodeIn ,
-						  msc.wHandlingFee = tmp.wHandlingFee ,
+                                msc.wStoreAgentCodeIn = tmp.wStoreAgentCodeIn ,
+                                msc.wHandlingFee = tmp.wHandlingFee ,
                                 msc.wUpdBy = tmp.wUpdBy ,
-                                msc.wUpdDt = dbo.fnUTC8Now()
+                                msc.wUpdDt = dbo.fnUTC8Now(),
+                                msc.wAddress =tmp.wAddress ,
+                                msc.wSMSName = tmp.wSMSName
                         FROM    dbo.mServiceCounter AS msc
                                 INNER JOIN #sDataSet_SetServiceCounter tmp ON msc.RowID = tmp.RowID
                         WHERE   msc.RowID = tmp.RowID;

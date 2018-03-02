@@ -34,6 +34,7 @@
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -110,7 +111,7 @@
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
-                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                    <TextBlock Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
@@ -119,8 +120,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <StackPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -160,7 +160,7 @@
                                         Margin="5,0,0,0"
                                         DisplayMemberPath="Title"
                                         IsEditable="True"
-                                        IsEnabled="{Binding IsEnable}"
+                                        IsEnabled="{Binding IsPaymentMethod_DC}"
                                         IsTextSearchEnabled="True"
                                         ItemsSource="{Binding PaymentMethodLst}"
                                         SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
@@ -220,7 +220,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -265,7 +265,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{Binding HotelSupplier}"
-                                        Text=""
+                                        Text="{Binding HotelSupplierName, Mode=TwoWay}"
                                         Visibility="{Binding CanShowHotelList, Converter={StaticResource YesNoToVisibilityConverter}}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -296,7 +296,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{Binding TravelSupplier}"
-                                        Text=""
+                                        Text="{Binding TravelSupplierName, Mode=TwoWay}"
                                         Visibility="{Binding CanShowAgencyList, Converter={StaticResource YesNoToVisibilityConverter}}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -492,7 +492,7 @@
                                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                             MaxLength="50"
                                                             Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
-                                                            Text=""
+                                                            Text="{Binding DepartureAirportName, Mode=TwoWay}"
                                                             Watermark="{x:Static lang:Lang.wDepartureAirport}">
                                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                                 <Binding
@@ -513,7 +513,7 @@
                                                             Width="220"
                                                             Margin="5,0,0,0"
                                                             Style="{StaticResource TextBoxStyle}"
-                                                            Text="{Binding DepartureDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                                            Text="{Binding DepartureDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                             <i:Interaction.Behaviors>
                                                                 <basebehav:ClickSelectAllBehavior />
                                                             </i:Interaction.Behaviors>
@@ -533,7 +533,7 @@
                                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                             MaxLength="50"
                                                             Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
-                                                            Text=""
+                                                            Text="{Binding ArrivalAirportName, Mode=TwoWay}"
                                                             Watermark="{x:Static lang:Lang.wArrivalAirport}">
                                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                                 <Binding
@@ -554,7 +554,7 @@
                                                             Width="220"
                                                             Margin="5,0,0,0"
                                                             Style="{StaticResource TextBoxStyle}"
-                                                            Text="{Binding ArrivalDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                                            Text="{Binding ArrivalDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                             <i:Interaction.Behaviors>
                                                                 <basebehav:ClickSelectAllBehavior />
                                                             </i:Interaction.Behaviors>
@@ -672,7 +672,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravelDocType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -739,7 +739,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -750,7 +750,7 @@
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"

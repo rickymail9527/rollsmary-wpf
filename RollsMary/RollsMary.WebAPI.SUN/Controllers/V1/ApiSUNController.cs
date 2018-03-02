@@ -16,6 +16,7 @@ using System.Data.Linq;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 
@@ -940,6 +941,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        // 1.16   Get CHIPI Detail (存單明細)
+        [HttpPost]
+        public CHIPIDtlLst GetChipiDtl(string pData) {
+            CHIPIDtlLst _rtn = new CHIPIDtlLst();
+            List<CHIPIData> _list = new List<CHIPIData>();
+            bool _isValid = true;
+            try {
+                SUN_GetCHIPIDetailRt _rp = JsonConvert.DeserializeObject<SUN_GetCHIPIDetailRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.currency_code))
+                        _rp.currency_code = "";
+
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+                if (_isValid) {
+                    List<SUN_GetChipiDtlResult> _resultLst = _webApiInfo.SUN_GetChipiDtl(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetChipiDtlResult _m in _resultLst) {
+                        _list.Add(new CHIPIData() {
+                            company_name = _m.wCompCName,
+                            company_no = _m.wCompNo,
+                            company_no_TT = _m.wcompany_no_TT,
+                            currency_code = _m.wCurrCode,
+                            currency_code_TT = _m.wcurrency_code_TT,
+                            depositor = _m.wDepositor,
+                            freeze_deposit = _m.wCashChip,
+                            process_time = _m.wCurDateTime,
+                            process_type = _m.wTranType,
+                            process_type_TT = _m.wprocess_type_TT,
+                            reference_no = _m.wRefNo,
+                            remark = _m.wRemark
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
         // Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
         [HttpPost]
         public ShareRollingRankLst GetShareRollingRank(string pData) {
@@ -1247,7 +1306,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
                         sex = _m.wSex.ToString(),
-                        account_type_name = AgentAccountTypeLst.Options.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                        account_type_name = AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,
@@ -3904,6 +3963,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<DataSet_CreditPreset> _DataSet_CreditPreset = new List<DataSet_CreditPreset>();
             List<DataSet_MDLabel> _DataSet_MDLabel = new List<DataSet_MDLabel>();
             List<DataSet_RelationAccount> _DataSet_RelationAccount = new List<DataSet_RelationAccount>();
+            List<DataSet_ContactCount> _DataSet_ContactCount = new List<DataSet_ContactCount>();
+            List<DataSet_ContactDtl> _DataSet_ContactDtl = new List<DataSet_ContactDtl>();
 
             string _agentCode = "";
             bool _isValid = true;
@@ -3934,7 +3995,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<GetRptMDWinLossInfoV2Result> _infoLst = _webApiInfo.SUN_GetRptMDWinLossInfoV2(_rt, ref __errMsg);
+
+                    var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => _webApiInfo.SUN_GetRptMDWinLossInfoV2(_rt, ref __errMsg));
+                    var Task2 = new Task<List<GetAgentRelationResult>>(() => _webApiInfo.GetAgentRelation(new GetAgentRelationRt { pAgentCodeIn = _rt.agent_codein, pOtherAgent = 'N' }, ref __errMsg));
+                    var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => _webApiInfo.SUN_GetAgentCreditV2(_rt, ref __errMsg));
+                    var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => _webApiInfo.SUN_GetAgentMDWinLossMthDtl(_rt, ref __errMsg));
+                    var Task5 = new Task<List<GetAgentContactDtlResult>>(() => _webApiInfo.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw"));
+                    Task1.Start();
+                    Task2.Start();
+                    Task3.Start();
+                    Task4.Start();
+                    Task5.Start();
+
+                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5);
+
+                    List<GetRptMDWinLossInfoV2Result> _infoLst = Task1.Result;
+                    List<GetAgentRelationResult> _relationLst = Task2.Result;
+                    List<GetAgentCredit_AgentCodeIn_V2Result> _creditLst = Task3.Result;
+                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = Task4.Result;
+                    List<GetAgentContactDtlResult> _agentContactDtlLst = Task5.Result;
+
+
                     if (_infoLst != null) {
                         foreach (GetRptMDWinLossInfoV2Result _m in _infoLst) {
                             byte[] wBossPhoto = null;
@@ -3990,7 +4071,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wHiddenBossPhoto = wBossPhoto,
                                 wMDBossBirthDate = _m.wMDBossBirthDate,
                                 wMDBossAge = _m.wMDBossAge,
-                                wUplvlAgentIdentity = _m.wUplvlAgentIdentity,
+                                wUplvlAgentIdentity = AgentIdentityDtlLst.Options.Where(w => w.Key == _m.wUplvlAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "",
                                 wUplvlAgentNickName = _m.wUplvlAgentNickName,
                                 wUplvlMDBossCName = _m.wUplvlMDBossCName,
                                 wUplvlMDBossNickName = _m.wUplvlMDBossNickName,
@@ -4001,13 +4082,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     //_DataSet_RelatedAccount
 
-                    List<GetAgentRelationResult> _relationLst = _webApiInfo.GetAgentRelation(new GetAgentRelationRt { pAgentCodeIn = _rt.agent_codein, pOtherAgent = 'N' }, ref __errMsg);
+
                     if (_relationLst != null) {
                         foreach (GetAgentRelationResult _m in _relationLst) {
                             _DataSet_RelationAccount.Add(new DataSet_RelationAccount {
                                 wCName = _m.wCName,
                                 wNickName = _m.wNickName,
-                                wRealtion = _m.wRelation,
+                                wRelation = _m.wRelation,
                                 wAgentCode_Display = _m.wAgentCode_Display,
                                 wMDBossCName = _m.wMDBossCName,
                                 wMDBossNickName = _m.wNickName
@@ -4016,7 +4097,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
 
-                    List<GetAgentCredit_AgentCodeIn_V2Result> _creditLst = _webApiInfo.SUN_GetAgentCreditV2(_rt, ref __errMsg);
+
                     if (_creditLst != null) {
                         foreach (GetAgentCredit_AgentCodeIn_V2Result _m in _creditLst) {
                             _DataSet_CreditV2.Add(new DataSet_CreditV2() {
@@ -4033,7 +4114,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             });
                         }
                     }
-                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = _webApiInfo.SUN_GetAgentMDWinLossMthDtl(_rt, ref __errMsg);
+
                     if (_winlossdtlLst != null) {
                         foreach (SUN_GetAgentMDWinLossMthDtlResult _m in _winlossdtlLst) {
                             _DataSet_WinLossDtl.Add(new DataSet_WinLossDtl() {
@@ -4087,6 +4168,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     }
 
+                    List<GetAgentContactCountResult> _agentContactCountLst = _webApiInfo.GetAgentContactCount(_rt.agent_codein, "zh-tw");
+                    if (_agentContactCountLst != null) {
+                        int _rowNum = 1;
+                        int _totalContactCount = _agentContactCountLst.Sum(c => (int)c.wConactCount);
+
+                        foreach (GetAgentContactCountResult _m in _agentContactCountLst) {
+                            _DataSet_ContactCount.Add(new DataSet_ContactCount() {
+                                wTitle = _m.wTitle,
+                                wConactCount = string.Format("{0}({1:P0})", _m.wConactCount, _totalContactCount == 0 ? 0 : ((decimal)_m.wConactCount / _totalContactCount))
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
+
+                    if (_agentContactDtlLst != null) {
+                        int _rowNum = 1;
+
+                        foreach (GetAgentContactDtlResult _m in _agentContactDtlLst) {
+                            _DataSet_ContactDtl.Add(new DataSet_ContactDtl() {
+                                wContentDate = _m.wContentDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY),
+                                wType = _m.wType,
+                                wContactTypeName = _m.wContactTypeName,
+                                wFollowCName = _m.wFollowCName,
+                                wContent = _m.wContent
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
 
 
                     _rtn.DataSet_InfoV2 = _DataSet_InfoV2;
@@ -4095,6 +4212,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.DataSet_CreditPreset = _DataSet_CreditPreset;
                     _rtn.DataSet_MDLabel = _DataSet_MDLabel;
                     _rtn.DataSet_RelatedAccount = _DataSet_RelationAccount;
+                    _rtn.DataSet_ContactCount = _DataSet_ContactCount;
+                    _rtn.DataSet_ContactDtl = _DataSet_ContactDtl;
+
 
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
@@ -4427,6 +4547,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
+        }
+
+        [HttpPost]
+        public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    binding_tel = binding_tel.Replace(" ", "");
+                    List<SUN_SetBindingSunAppTelResult> _resultLst = _webApiInfo.SUN_SetBindingSunAppTel(agent_codein, binding_tel, ref __errNo, ref __errMsg);
+                    if (_resultLst == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Agent Not Found; ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
         }
     }
 }

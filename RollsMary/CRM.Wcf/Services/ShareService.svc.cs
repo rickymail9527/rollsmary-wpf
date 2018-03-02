@@ -587,6 +587,41 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType type) {
+            GetTaskSheetUsr_ShareRp _rp = new GetTaskSheetUsr_ShareRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.SetTaskSheetUsr(pRt, type, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pRt) {
+            GetTaskSheetUsrLstRp _rp = new GetTaskSheetUsrLstRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetTaskSheetUsrLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
         #endregion
 
         #region Restaurant Settings
@@ -690,6 +725,21 @@ namespace CRM.Wcf.Services {
             try {
                 ShareInfo _info = new ShareInfo();
                 _rp.wLst = _info.GetAgentSMSPreference(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt) {
+            GetSMSSendToSunPeopleRp _rp = new GetSMSSendToSunPeopleRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSSendToSunPeople(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
@@ -1036,13 +1086,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
-            var response = new GetRoomBookingDetails_ShareRp();
+        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
+            var response = new GetRoomBookingRefNoByRid_ShareRp();
             string msg = string.Empty;
 
             try {
                 var info = new ShareInfo();
-                response.wLst = info.GetRoomBookingDetails(pRt, ref msg);
+                response.wLst = info.GetRoomBookingRefNoByRid(pRt, ref msg);
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {
                 response.msg = (e.Message ?? "") + (msg ?? "");
@@ -1084,9 +1134,63 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
         #endregion
+
+        #region GetTravelAgencyList
+        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
+            GetTravelAgencyList_ShareRp _rp = new GetTravelAgencyList_ShareRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetTravelAgencyList(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
+
         private Tout Convert<Tin, Tout>(Tin obj) {
             return Newtonsoft.Json.JsonConvert.DeserializeObject<Tout>(Newtonsoft.Json.JsonConvert.SerializeObject(obj));
         }
+
+        #region 
+        public CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt) {
+            CRM_GetUsrSMSTel_ForManageRp _rp = new CRM_GetUsrSMSTel_ForManageRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.CRM_GetUsrSMSTel_ForManage(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
+        public CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt) {
+            CRM_GetUsrSMSGroupBySMSTypeRp _rp = new CRM_GetUsrSMSGroupBySMSTypeRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.CRM_GetUsrSMSGroupBySMSType(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
     }
 }
 

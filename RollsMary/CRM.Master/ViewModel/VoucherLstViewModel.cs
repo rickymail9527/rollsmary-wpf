@@ -101,7 +101,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadVoucherData();
+            //LoadVoucherData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -189,6 +190,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetVoucher(rt, ActionType.DELETE);
@@ -343,7 +345,8 @@ namespace CRM.Master.ViewModel {
                     bLangCd = LoginInfo.wUsrSysLang,
                     pFromVoucherRefNo = null,
                     pToVoucherRefNo = null,
-                    pSort = SortedCustomQueryColumn
+                    pSort = SortedCustomQueryColumn,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg == "OK") {
@@ -425,7 +428,8 @@ namespace CRM.Master.ViewModel {
                     bLangCd = LoginInfo.wUsrSysLang,
                     pFromVoucherRefNo = null,
                     pToVoucherRefNo = null,
-                    pSort = SortedCustomQueryColumn
+                    pSort = SortedCustomQueryColumn,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg == "OK") {
@@ -454,7 +458,8 @@ namespace CRM.Master.ViewModel {
                     @pDefaultHotelCode = "",
                     @pName = "",
                     @pStatus = ' ',
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 list.Add(new Option { Title = string.Empty, Key = "0" });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {

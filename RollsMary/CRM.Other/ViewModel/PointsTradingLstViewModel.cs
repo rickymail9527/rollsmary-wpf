@@ -35,7 +35,7 @@ namespace CRM.Other.ViewModel {
         private IOtherRepository __repository;
         #endregion private properties
 
-       
+
         public PointsTradingLstViewModel(IOtherRepository pRepository) {
             __repository = pRepository;
         }
@@ -58,8 +58,8 @@ namespace CRM.Other.ViewModel {
 
             __statusKey = "INPROGRESS";
             __spvm.UcList1VM.SelectedValue = __statusKey;
-                     
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
 
             base.Preload();
         }
@@ -82,7 +82,7 @@ namespace CRM.Other.ViewModel {
         public override void Run_ResetCommand() {
             if (__spvm != null) {
                 __spvm.Reset();
-            }            
+            }
             __statusKey = "";
             __agentCodeIn = "";
             LoadData();
@@ -96,21 +96,21 @@ namespace CRM.Other.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-             SearchStr = __spvm.GetSearchStr();
+            SearchStr = __spvm.GetSearchStr();
             __agentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __statusKey = __spvm.UcList1VM.Key;
-            
-            LoadData();           
+            __UcPagerVM.PageNum = 1;
+            LoadData();
             base.Run_SearchCommand();
         }
 
-        public override void Run_AddCommand() {            
-            ModelBase _param = new ModelBase() { bData = PointsTradingLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.POINTSTRADINGLST};
+        public override void Run_AddCommand() {
+            ModelBase _param = new ModelBase() { bData = PointsTradingLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.POINTSTRADINGLST };
             CreatePopup(typeof(PointsTradingDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
         }
         #endregion
-        
+
         private bool __isReturnBusy = false;
         public bool IsReturnBusy {
             get { return __isReturnBusy; }
@@ -140,15 +140,14 @@ namespace CRM.Other.ViewModel {
             LoadData();
         }
 
-        #endregion        
-        
+        #endregion
+
         //Grid Command
 
 
         #region Data Binding
         private ObservableCollection<GetPointsTradingLstResult> __PointsTradingLstData;
-        public ObservableCollection<GetPointsTradingLstResult> PointsTradingLstData
-        {
+        public ObservableCollection<GetPointsTradingLstResult> PointsTradingLstData {
             get { return __PointsTradingLstData; }
             set { Set(() => PointsTradingLstData, ref __PointsTradingLstData, value); }
         }
@@ -179,19 +178,20 @@ namespace CRM.Other.ViewModel {
         private string __statusKey = "";
 
         private async void LoadData() {
-            
+
             IsBusy = true;
             try {
                 GetPointsTradingLstRt _rt = new GetPointsTradingLstRt() {
                     pAgentCodeIn = (__agentCodeIn == null) ? "" : __agentCodeIn,
-                    pTradingStatus = __statusKey,                    
+                    pTradingStatus = __statusKey,
                     pFromDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pToDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pLangCd = LoginInfo.wUsrSysLang,
-                    pStatus='A',
+                    pStatus = 'A',
                     pPageSize = __UcPagerVM.PageSize,
-                    pPageNum = __UcPagerVM.PageNum                    
-                           
+                    pPageNum = __UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
+
                 };
                 GetPointsTradingLstRp _u = await __repository.GetPointsTradingLstAsync(_rt);
 
@@ -199,7 +199,7 @@ namespace CRM.Other.ViewModel {
                     if (_u.wRecordCount > 0) {
 
                         GetPointsTradingLstResult[] _lst = _u.wLst;
-                      
+
 
                         PointsTradingLstData = new ObservableCollection<GetPointsTradingLstResult>(_lst);
                         __UcPagerVM.RecordCount = PointsTradingLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
@@ -209,7 +209,7 @@ namespace CRM.Other.ViewModel {
                     } else {
                         __UcPagerVM.RecordCount = 0;
                         if (PointsTradingLstData != null)
-                        PointsTradingLstData.Clear();
+                            PointsTradingLstData.Clear();
 
                         __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -222,15 +222,15 @@ namespace CRM.Other.ViewModel {
             } finally {
                 IsBusy = false;
             }
-            
+
         }
-              
+
         private void LoadStatus() {
             IsBusy = true;
             try {
-                ObservableCollection<Option> statusList = new  ObservableCollection<Option>();
+                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
                 statusList.Add(new Option { Title = Lang.txtAll, Key = "" });
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {                    
+                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                     foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_STATUS").ToList())
                         statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
@@ -241,7 +241,7 @@ namespace CRM.Other.ViewModel {
                 IsBusy = false;
             }
         }
-      
+
         #endregion
 
         #region UC
@@ -252,7 +252,7 @@ namespace CRM.Other.ViewModel {
                 if (__spvm == null) {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
-                    
+
                     LoadStatus();
 
                     __spvm.SearchPanelModel.Add(
@@ -300,8 +300,8 @@ namespace CRM.Other.ViewModel {
                     break;
             }
         }
-   
-        #endregion       
-     
+
+        #endregion
+
     }
 }

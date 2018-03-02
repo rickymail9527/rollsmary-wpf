@@ -12,8 +12,6 @@ namespace RollsMary.Wcf.Inspectors {
         private const int MAX_LENGTH = 2000;
 
         public void AfterCall(string operationName, object[] outputs, object returnValue, object correlationState) {
-            Logger _log = LogManager.GetLogger("requestLogger");
-
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = operationName;
             theEvent.Properties["type"] = "RESPONSE";
@@ -33,7 +31,9 @@ namespace RollsMary.Wcf.Inspectors {
                     theEvent.Properties["timeSpent"] = DateTime.Today.Add(_operationDuration).ToString("HH:mm:ss.fff");
             }
 
-            _log.Log(theEvent);
+            //NLog
+            //Logger _log = LogManager.GetLogger("requestLogger");
+            //_log.Log(theEvent);
 
             //--Write DB Log
             BaseInfo _info = new BaseInfo();
@@ -55,8 +55,6 @@ namespace RollsMary.Wcf.Inspectors {
         public object BeforeCall(string operationName, object[] inputs) {
             __threadID = Thread.CurrentThread.ManagedThreadId;//int.Parse(DateTime.Now.ToString("ffffff"));
 
-            Logger _log = LogManager.GetLogger("requestLogger");
-
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = operationName;
             theEvent.Properties["type"] = "REQUEST";
@@ -67,7 +65,9 @@ namespace RollsMary.Wcf.Inspectors {
                 theEvent.Properties["queryParms"] = _str.Length > MAX_LENGTH ? _str.Substring(0, MAX_LENGTH) : _str;
             }
 
-            _log.Log(theEvent);
+            //NLog
+            //Logger _log = LogManager.GetLogger("requestLogger");
+            //_log.Log(theEvent);
 
             //--Write DB Log
             BaseInfo _info = new BaseInfo();

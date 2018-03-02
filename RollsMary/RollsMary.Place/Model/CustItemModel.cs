@@ -6,12 +6,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Linq;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace RollsMary.Place.Model {
 
@@ -66,11 +61,12 @@ namespace RollsMary.Place.Model {
             {1, new System.Drawing.Point() {X=25,Y=-27 } },
             {2, new System.Drawing.Point() {X=-2,Y=-17} },
             {3, new System.Drawing.Point() {X=-22,Y=2} },
-            {4, new System.Drawing.Point() {X=-32,Y=31 } },
-            {5, new System.Drawing.Point() {X=-32,Y=61} },
-            {6, new System.Drawing.Point() {X=-23,Y=90} },
-            {7, new System.Drawing.Point() {X=-3,Y=112} },
-            {8, new System.Drawing.Point() {X=25,Y=122 } }
+			//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+            {5, new System.Drawing.Point() {X=-32,Y=31 } },
+            {6, new System.Drawing.Point() {X=-32,Y=61} },
+            {7, new System.Drawing.Point() {X=-23,Y=90} },
+            {8, new System.Drawing.Point() {X=-3,Y=112} },
+            {9, new System.Drawing.Point() {X=25,Y=122 } }
         };
 
         public long wCustWinLossTranRID { get; set; }
@@ -184,14 +180,11 @@ namespace RollsMary.Place.Model {
             get {
                 if (!string.IsNullOrEmpty(wShowType)) {
                     return wShowType;
-                }
-                else if (!string.IsNullOrEmpty(wOperateType)) {
+                } else if (!string.IsNullOrEmpty(wOperateType)) {
                     return wOperateType ?? __wCustType;
-                }
-                else if (!string.IsNullOrEmpty(wPlayType)) {
+                } else if (!string.IsNullOrEmpty(wPlayType)) {
                     return wPlayType ?? __wCustType;
-                }
-                else {
+                } else {
                     return __wCustType;
                 }
             }
@@ -208,8 +201,7 @@ namespace RollsMary.Place.Model {
                     return "L";
                 else if (wCapitalAmt > 0) {
                     return "S";
-                }
-                else
+                } else
                     return __wCustAmtType;
                 //else if (wCustCapital < 10)
                 //    return "S";
@@ -257,7 +249,8 @@ namespace RollsMary.Place.Model {
         public int wSeatLeft {
             get {
                 int _displaySeatID = (wSeatID ?? 0) == 0 ? wDisplayID : (int)wSeatID;
-                return (int)((_displaySeatID > 0 && _displaySeatID < 9 ? SeatLocationDict[(int)_displaySeatID].X : 0) * wMultiplyValue) + wLeft;
+                //Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+                return (int)((_displaySeatID > 0 && _displaySeatID <= 9 && SeatLocationDict.ContainsKey(_displaySeatID) ? SeatLocationDict[(int)_displaySeatID].X : 0) * wMultiplyValue) + wLeft;
             }
         }
 
@@ -268,7 +261,8 @@ namespace RollsMary.Place.Model {
         public int wSeatTop {
             get {
                 int _displaySeatID = (wSeatID ?? 0) == 0 ? wDisplayID : (int)wSeatID;
-                return (int)((_displaySeatID > 0 && _displaySeatID < 9 ? SeatLocationDict[(int)_displaySeatID].Y : 0) * wMultiplyValue) + wTop;
+                //Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24     
+                return (int)((_displaySeatID > 0 && _displaySeatID <= 9 && SeatLocationDict.ContainsKey(_displaySeatID) ? SeatLocationDict[(int)_displaySeatID].Y : 0) * wMultiplyValue) + wTop;
             }
         }
 
@@ -365,7 +359,8 @@ namespace RollsMary.Place.Model {
 
         private double __wLineY1 = 0;
         public double wLineY1 {
-            get { __wLineY1= wSeatTop + 11;
+            get {
+                __wLineY1 = wSeatTop + 11;
                 return __wLineY1;
             }
             set { __wLineY1 = value; }
@@ -389,7 +384,7 @@ namespace RollsMary.Place.Model {
             set { __wLineY2 = value; }
         }
 
-        
+
 
         public string wTextTableCName { get; set; }
 
@@ -508,7 +503,7 @@ namespace RollsMary.Place.Model {
         }
 
         public string wAgentTypeStr {
-            get { return AgentAccountTypeLst.Options.Where(w => w.Key == wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""; }
+            get { return AgentAccountTypeLst.Options_All.Where(w => w.Key == wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""; }
         }
 
         private char __wStoreLock = '\0';

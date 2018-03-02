@@ -105,7 +105,7 @@ AS
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eComplaint', '', 'N', '', 'Y', 's')
-								RowID, wTranDt, wRefNo, wAgentCodeIn, wComplainantName, wPersonRid, wComplainantNickname, wComplainantTitle, wComplainantTel, wType, wChannel, wReceivedBy, wReceivedDeptCd, wReceivedLocation, wComplainBy, wComplainDeptCd, wComplainLocation, wComplainCompNo, wContent, wComplaintStatus, wCancelRemark, wStatus, dbo.fnUTC8Now(), wCrtBy, dbo.fnUTC8Now(), wUpdBy
+								RowID, wTranDt, wRefNo, wAgentCodeIn, wComplainantName, wPersonRid, wComplainantNickname, wComplainantTitle, wComplainantTel, wType, wChannel, wReceivedBy, wReceivedDeptCd, wReceivedLocation, wComplainBy, wComplainDeptCd, wComplainLocation, wComplainCompNo, wContent, wComplaintStatus, wCancelRemark, wStatus, dbo.fnUTC8Now(), wUpdBy, dbo.fnUTC8Now(), wUpdBy
                             FROM    
 								#sDataSet_SetComplaint s;
                 END;
@@ -154,6 +154,22 @@ AS
 							INNER JOIN 
 								#sDataSet_SetComplaint t ON d.RowID = t.RowID
                         END;
+
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetComplaint WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_Complaint CURSOR FOR SELECT RowID FROM #sDataSet_SetComplaint WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_Complaint;
+                FETCH NEXT FROM c_Complaint INTO @vRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @vRowID, @pBookingType = 'eComplaint';
+
+                    FETCH NEXT FROM c_Complaint INTO @vRowID;
+                END;
+                CLOSE c_Complaint;
+                DEALLOCATE c_Complaint;
+            END;
 
             IF @vBeginTranCount = 0
                 AND @@trancount > 0

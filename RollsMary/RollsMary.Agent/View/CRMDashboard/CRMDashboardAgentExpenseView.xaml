@@ -158,7 +158,7 @@
                     <AdornerDecorator>
                         <StackPanel>
                             <!--<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" >-->
-                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                                 <uc:UcCRMCreditDescView DataContext="{Binding UcCreditDescVM}" />
 
                             </ScrollViewer>

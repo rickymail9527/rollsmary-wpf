@@ -45,15 +45,15 @@ namespace RollsMary.Web.Api_For_UO {
 
                     if (__valCollect["token"] is string) _token = __valCollect["token"].ToString();
 
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "UOCard",
-                        pTranType = "I",
-                        pApiName = Path.GetFileName(Request.Path).Replace(".aspx", ""),
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = _postData,
-                        pFailCnt = 0,
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "UOCard",
+                    //    pTranType = "I",
+                    //    pApiName = Path.GetFileName(Request.Path).Replace(".aspx", ""),
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = _postData,
+                    //    pFailCnt = 0,
+                    //};
 
                     //Sync Once by PUSH API
                     //List<UOAPP_vwUsr> _usrLst = __wcf.GetUOAPP_vwUsr().ToList();
@@ -69,32 +69,35 @@ namespace RollsMary.Web.Api_For_UO {
 
                     //return;
 
-                    try {
-                        List<GetUOAPP_UsrResult> _result = _WebApiInfo.GetUOAPP_Usr(ref __errMsg);
-                        _resultCount = _result.Count;
-                        __responseXml = new XElement("result",
-                                        new XElement("token", _token),
-                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)),
-                                        from p in _result
-                                        select new XElement("Data",
-                                                new XElement("acsid", p.RowID.ToString()),
-                                                new XElement("groupCd", p.wDept),
-                                                new XElement("usrId", p.wUsrId),
-                                                new XElement("name", p.wCName),
-                                                new XElement("status", p.wStatus == "ACTIVE" ? "A" : "D")
-                                            )
-                                        );
+                    string __systableErrMsg = "";
+                    string __UOAppAddress = _WebApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "UOAPP_URL" }, ref __systableErrMsg).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    if (__UOAppAddress != "") {
+                        try {
+                            List<GetUOAPP_UsrResult> _result = _WebApiInfo.GetUOAPP_Usr(ref __errMsg);
+                            _resultCount = _result.Count;
+                            __responseXml = new XElement("result",
+                                            new XElement("token", _token),
+                                            new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)),
+                                            from p in _result
+                                            select new XElement("Data",
+                                                    new XElement("acsid", p.RowID.ToString()),
+                                                    new XElement("groupCd", p.wDept),
+                                                    new XElement("usrId", p.wUsrId),
+                                                    new XElement("name", p.wCName),
+                                                    new XElement("status", p.wStatus == "ACTIVE" ? "A" : "D")
+                                                )
+                                            );
 
-                        _log.pResponse = __responseXml.ToString();
+                            //_log.pResponse = __responseXml.ToString();
 
-                        string __systableErrMsg = "";
-                        string __UOAppAddress = _WebApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "UOAPP_URL" }, ref __systableErrMsg).Select(s => s.wValue).FirstOrDefault();
-                        //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
 
-                        string _res = PostDataToRESTSimple(__UOAppAddress + "UserAuth/ClearUserInformation", "data=" + _log.pResponse);
-                    } catch (Exception ex) {
-                        _errorCode = 1;
-                        _errorMsg = "Unhandled Exception: " + ex.Message;
+                            //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
+
+                            string _res = PostDataToRESTSimple(__UOAppAddress + "UserAuth/ClearUserInformation", "data=" + __responseXml.ToString());
+                        } catch (Exception ex) {
+                            _errorCode = 1;
+                            _errorMsg = "Unhandled Exception: " + ex.Message;
+                        }
                     }
 
                     __responseXml = new XElement("result",
@@ -104,15 +107,16 @@ namespace RollsMary.Web.Api_For_UO {
                         new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME))
                     );
 
-                    //__wcfSync.InserteAPILog(_log);
-                    _WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    ////__wcfSync.InserteAPILog(_log);
+                    //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("RefreshUsr", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_UO_Other", "RefreshUsr", "RefreshUsr", __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("RefreshUsr", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "RefreshUsr", "RefreshUsr", __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }

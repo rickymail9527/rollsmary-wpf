@@ -1,19 +1,23 @@
 ﻿using CRM.Share.ShareService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Share.Service {
     public class ShareRepository : IShareRepository {
 
         private ShareServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             ShareServiceClient _client = new ShareServiceClient(_certBaseBinding, ConnectionSet.CRM_ShareEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<ShareService.IShareService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<ShareService.IShareService>.Configure(_client);
+
+            //ShareServiceClient _client = new ShareServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IShareService>(_client);
             return _client;
         }
 
@@ -653,6 +657,31 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+
+        public GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType pType) {
+            GetTaskSheetUsr_ShareRp _rtn = new GetTaskSheetUsr_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetTaskSheetUsr(pRt, pType);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pLstRt) {
+            GetTaskSheetUsrLstRp _rtn = new GetTaskSheetUsrLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTaskSheetUsrLst(pLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #endregion        
 
         #region Restaurant Setting
@@ -719,6 +748,18 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAgentSMSPreference(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt) {
+            GetSMSSendToSunPeopleRp _rtn = new GetSMSSendToSunPeopleRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSSendToSunPeople(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -991,17 +1032,10 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Booking Related Expenses Transaction
-        public async Task<GetBookingRelatedExpTranLstRp> GetBookingRelatedExpTranLstAsync(GetBookingRelatedExpTranLstRt pRt) {
-            GetBookingRelatedExpTranLstRp _rtn = new GetBookingRelatedExpTranLstRp();
+        public GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingRelatedExpTranLstAsync(pRt);
-
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
+                return _client.GetBookingRelatedExpTranLst(pRt);
             }
-            return _rtn;
         }
         #endregion
 
@@ -1012,9 +1046,9 @@ namespace CRM.Share.Service {
             }
         }
 
-        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
+        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetRoomBookingDetails(pRt);
+                return _client.GetRoomBookingRefNoByRid(pRt);
             }
         }
 
@@ -1031,6 +1065,45 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetAirportList(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region 
+        public CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt) {
+            CRM_GetUsrSMSTel_ForManageRp _rtn = new CRM_GetUsrSMSTel_ForManageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CRM_GetUsrSMSTel_ForManage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt) {
+            CRM_GetUsrSMSGroupBySMSTypeRp _rtn = new CRM_GetUsrSMSGroupBySMSTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CRM_GetUsrSMSGroupBySMSType(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region GetTravelAgencyList
+        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
+            GetTravelAgencyList_ShareRp _rtn = new GetTravelAgencyList_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTravelAgencyList(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

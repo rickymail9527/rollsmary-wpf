@@ -221,7 +221,6 @@ namespace CRM.Master.Service {
         #endregion 
 
         #region RoomAllotmentQuantity
-        Task<GetAllotmentHotelRp> GetAllotmentHotelAsync(GetAllotmentHotelRt GetAllotmentHotelRt);
         GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt GetAllotmentHotelRt);
         #endregion
 
@@ -238,6 +237,8 @@ namespace CRM.Master.Service {
 
         #region Work Log
         Task<GetWorkLogRp> GetWorkLogAsync(GetWorkLogRt getWorkLogRt);
+
+        GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
 
         #region Counter Log
@@ -284,29 +285,14 @@ namespace CRM.Master.Service {
         GetBookingRp GetBooking(GetBookingRt pRt);
         Task<GetBookingRp> GetBookingAsync(GetBookingRt pRt);
 
-        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
-        Task<GetRoomBookingDetailsRp> GetRoomBookingDetailsAsync(GetRoomBookingDetailsRt pRt);
-
-        GetAdditionalExpensesByRowIdRp GetAdditionalExpensesByRowId(GetAdditionalExpensesByRowIdRt pRt);
-        Task<GetAdditionalExpensesByRowIdRp> GetAdditionalExpensesByRowIdAsync(GetAdditionalExpensesByRowIdRt pRt);
-
-        GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt);
-        Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt pRt);
-
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt pRt);
-        Task<GetBookingAirTicketRp> GetBookingAirTicketAsync(GetBookingAirTicketRt pRt);
+        GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
+        Task<GetRoomBookingRefNoByRidRp> GetRoomBookingRefNoByRidAsync(GetRoomBookingRefNoByRidRt pRt);
 
         GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
         Task<GetCheckInServiceRp> GetCheckInServiceAsync(GetCheckInServiceRt pRt);
 
-        GetBookingFerryRp GetBookingFerry(GetBookingFerryRt pRt);
-        Task<GetBookingFerryRp> GetBookingFerryAsync(GetBookingFerryRt pRt);
-
         GetBookingHeliRp GetBookingHeli(GetBookingHeliRt pRt);
         Task<GetBookingHeliRp> GetBookingHeliAsync(GetBookingHeliRt pRt);
-
-        GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt);
-        Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt);
 
         GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt);
         Task<GetBookingLeadingRp> GetBookingLeadingAsync(GetBookingLeadingRt pRt);
@@ -347,6 +333,13 @@ namespace CRM.Master.Service {
         Task<GetTravelPackageTypeRp> GetTravelPackageTypeAsync(GetTravelPackageTypeRt GetSpaDetailRt);
         GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt GetSpaDetailRt);
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
+        #endregion
+        #region Event
+        Task<GetEventLstRp> GetEventLstAsync(GetEventLstRt GetSpaDetailRt);
+        GetEventLstRp GetEventLst(GetEventLstRt GetSpaDetailRt);
+        Task<GetEventRp> GetEventAsync(GetEventRt GetSpaDetailRt);
+        GetEventRp GetEvent(GetEventRt GetSpaDetailRt);
+        SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
     }
 }

@@ -7,12 +7,14 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Other.ViewModel {
@@ -70,7 +72,8 @@ namespace CRM.Other.ViewModel {
             __deptKey = LoginInfo.wDept;
             __spvm.UcList1VM.SelectedValue = __statusKey;
             __spvm.UcList2VM.SelectedValue = __deptKey;
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
 
             base.Preload();
         }
@@ -81,6 +84,7 @@ namespace CRM.Other.ViewModel {
                 __spvm.Reset();
             }
             __statusKey = "";
+            __typeKey = "";
             __deptKey = "";
             LoadData();
             base.Run_ResetCommand();
@@ -95,7 +99,9 @@ namespace CRM.Other.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key;
+            __typeKey = __spvm.UcList3VM.Key;
             __deptKey = __spvm.UcList2VM.Key;
+            __UcPagerVM.PageNum = 1;
             LoadData();
             LoadDepartment();
             base.Run_SearchCommand();
@@ -105,6 +111,35 @@ namespace CRM.Other.ViewModel {
             ModelBase _param = new ModelBase() { bData = AdviceLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ADVICELST };
             CreatePopup(typeof(AdviceDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
+        }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                var _rt = new GetRptAdviceRt {
+                    pAdviceStatus = __spvm.UcList1VM.Key,
+                    pDeptCd = __spvm.UcList2VM.Key,
+                    pFromDate = __spvm.UcDateTimePeriod2VM.wFmDate,
+                    pToDate = __spvm.UcDateTimePeriod2VM.wToDate,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRptAdvice(_rt));
+
+                if (_rp.msg == "OK") {
+                    if (_rp.pData == null || _rp.pData.Length == 0) {
+                        throw new CustomException(Lang.global_msgNoRecord);
+                    }
+                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
         }
         #endregion
 
@@ -154,7 +189,6 @@ namespace CRM.Other.ViewModel {
             get { return this.__DepartmentLst; }
             set {
                 Set(() => DepartmentLst, ref __DepartmentLst, value);
-                RaisePropertyChanged("DepartmentLst");
             }
         }
         private ObservableCollection<Option> __statusLst;
@@ -162,16 +196,22 @@ namespace CRM.Other.ViewModel {
             get { return __statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
-
+        private ObservableCollection<Option> __TypeLst;
+        public ObservableCollection<Option> TypeLst {
+            get { return this.__TypeLst; }
+            set {
+                Set(() => TypeLst, ref __TypeLst, value);
+            }
+        }
         #endregion
 
         #region Function
         private string __deptKey = "";
         private string __statusKey = "";
+        private string __typeKey = "";
 
         private async void LoadData() {
 
@@ -181,13 +221,15 @@ namespace CRM.Other.ViewModel {
                 GetAdviceLstRt _rt = new GetAdviceLstRt() {
 
                     pAdviceStatus = __statusKey,
+                    pType = __typeKey,
                     pDeptCd = __deptKey,
                     pFromDate = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pToDate = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
                     pPageSize = __UcPagerVM.PageSize,
-                    pPageNum = __UcPagerVM.PageNum
+                    pPageNum = __UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetAdviceLstRp _u = await __repository.GetAdviceLstAsync(_rt);
@@ -275,7 +317,21 @@ namespace CRM.Other.ViewModel {
                 IsBusy = false;
             }
         }
+        private void LoadType() {
+            try {
 
+                ObservableCollection<Option> optList = new ObservableCollection<Option>();
+                optList.Add(new Option { Title = Lang.txtAll, Key = "" });
+                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "ADVICE_TYPE").ToList())
+                        optList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                }
+                TypeLst = optList;
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+        }
         #endregion
 
         #region UC
@@ -289,6 +345,8 @@ namespace CRM.Other.ViewModel {
 
                     LoadDepartment();
                     LoadStatus();
+                    LoadType();
+
                     __spvm.SearchPanelModel.Add(
                     new SearchPanelModel {
                         pControl = SearchControl.UcList1,
@@ -302,11 +360,23 @@ namespace CRM.Other.ViewModel {
                     });
 
                     __spvm.SearchPanelModel.Add(
+                   new SearchPanelModel {
+                       pControl = SearchControl.UcList3,
+                       pUcList_ItemListName = Lang.global_txtTypeCode,
+                       pVisibility = true,
+                       pSeq = 2,
+                       pParentPanel = ParentPanel.NormalPanel,
+                       pUcList_ItemList = __TypeLst.ToList(),
+                       pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                       pUcList_ShowType = UcListShowType.ComboBox
+                   });
+
+                    __spvm.SearchPanelModel.Add(
                     new SearchPanelModel {
                         pControl = SearchControl.UcList2,
                         pUcList_ItemListName = Lang.wCollectDeptCd,
                         pVisibility = true,
-                        pSeq = 2,
+                        pSeq = 3,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = __DepartmentLst.OrderBy(s => s.Key).ToList(),
                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -314,7 +384,7 @@ namespace CRM.Other.ViewModel {
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod2,
-                        pSeq = 3,
+                        pSeq = 4,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pDatePeriod_txtDatePeriod = Lang.wCollectDt,

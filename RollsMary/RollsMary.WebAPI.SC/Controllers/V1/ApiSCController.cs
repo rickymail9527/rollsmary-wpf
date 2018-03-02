@@ -2,6 +2,8 @@
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.CRMWebApiContext;
 using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.SMS;
@@ -27,6 +29,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
     public class ApiSCController : ApiController {
         WebApiInfo _webApiInfo = new WebApiInfo();
         SMSInfo _smsInfo = new SMSInfo();
+        IVRInfo _IVRInfo = new IVRInfo();
 
         private string __errMsg = string.Empty;
         private int? __errNo = 0;
@@ -322,6 +325,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             } catch (Exception) {
                                 _rp.wIVRPassword = "";
                             }
+                        } else if (_systemCode == "SUN" && new string[] { "IVR_RESET" }.Contains(_actionName)) {
+
+                            _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, _symCrpt.Decrypt(_request.wIVRPwd));
+
                         } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
@@ -458,6 +465,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         switch (_rtn.wMsgNo) {
                             case 9999:
                             case 999:
+                                _rtn.wMsg = "RequestID Fail";
                                 _rtn.wMsgNo = 10016004;
                                 break;
                         }
@@ -750,6 +758,65 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 break;
                         }
 
+                        if (new string[] { "SUN", "IPAD3BO" }.Contains(_systemCode)
+                            && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "IVR_RESET" }.Contains(_actionName)
+                            && _request.wOtherRequest != null) {
+
+                            //Close another Request
+                            SC_GetRequestResult _Otherrequest = _webApiInfo.SC_GetRequest(_request.wOtherRequest ?? 0);
+
+                            SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_Otherrequest.wQueryStr);
+
+                            switch (_OtherrequestQueryData.sys_source) {
+                                case "IPAD3BO":
+
+                                    List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
+
+                                    Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
+                                    _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
+                                    _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
+                                    _IPAD3BOpostrt.pAction = "Q";
+                                    _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
+                                    _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
+                                    _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
+                                    _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
+                                    _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
+
+                                    Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                    _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+
+                                    _rtn.wMsgNo = __errNo ?? 0;
+                                    _rtn.wMsg = __errMsg;
+                                    break;
+                                case "SUN":
+
+                                    string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                                    SetIVRAction _Sunpostrt = new SetIVRAction();
+
+                                    _Sunpostrt.token = _sunlicenseKey;
+                                    _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
+                                    _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                                    _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
+                                    _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
+                                    _Sunpostrt.action = "T";
+                                    _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                                    _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                                    _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+
+                                    _IVRInfo.SetIVRAction(_Sunpostrt);
+
+                                    _rtn.wMsgNo = __errNo ?? 0;
+                                    _rtn.wMsg = __errMsg;
+
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                        }
+
+
                     }
 
                     if (new string[] { "SUN", "IPAD3BO" }.Contains(_systemCode)
@@ -761,6 +828,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wMsgNo = _appIVRRtnCode;
                         _rtn.wSuccess = _appIVRRtnCode == 0;
                         _rtn.wMsg = _appIVRRtnCode == 0 ? "Success" : _appIVRRtnMessage;
+
+
                     }
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
@@ -1314,6 +1383,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wType = hdr.wType,
                             wChannel = hdr.wChannel,
                             wReceivedBy = hdr.wReceivedBy,
+                            wRefNo = hdr.wRefNo,
                             wReceivedDeptCd = hdr.wReceivedDeptCd,
                             wReceivedLocation = hdr.wReceivedLocation,
                             wComplaintBy = hdr.wComplainBy,
@@ -1546,6 +1616,130 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
         }
 
+        /// <summary>
+        /// 3.3 狀元排名
+        /// </summary>
+        /// <param name="year_month"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_GetCompPerformanceInfoRtn GetCompPerformanceInfo(string year_month) {
+            SC_GetCompPerformanceInfoRtn _rtn = new SC_GetCompPerformanceInfoRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (string.IsNullOrEmpty(year_month)) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<GetCompPerformanceInfoResult> _Lst = _webApiInfo.GetCompPerformanceInfo(year_month);
+                    if (_Lst != null) {
+                        _rtn.wData = new List<SC_GetCompPerformanceInfoData>();
+                        foreach (var item in _Lst) {
+                            _rtn.wData.Add(new SC_GetCompPerformanceInfoData() {
+                                wRowNum = item.wRowNum,
+                                wRollTableCompNo = item.wRollTableCompNo,
+                                wRollTableAmt = item.wRollTableAmt,
+                                wRollTablePercent = item.wRollTablePercent,
+                                wRoll_CCompNo = item.wRoll_CCompNo,
+                                wRoll_CAmt = item.wRoll_CAmt,
+                                wRoll_CPercent = item.wRoll_CPercent,
+                                wDailyInPlaceTimeCompNo = item.wDailyInPlaceTimeCompNo,
+                                wDailyInPlaceTimeAmt = item.wDailyInPlaceTimeAmt,
+                                wDailyInPlaceTimePercent = item.wDailyInPlaceTimePercent,
+                                wAvgWorkingHourCompNo = item.wAvgWorkingHourCompNo,
+                                wAvgWorkingHourAmt = item.wAvgWorkingHourAmt,
+                                wAvgWorkingHourPercent = item.wAvgWorkingHourPercent,
+                                wAgentCntCompNo = item.wAgentCntCompNo,
+                                wAgentCntAmt = item.wAgentCntAmt,
+                                wAgentCntPercent = item.wAgentCntPercent,
+                                wRollTranCntCompNo = item.wRollTranCntCompNo,
+                                wRollTranCntAmt = item.wRollTranCntAmt,
+                                wRollTranCntPercent = item.wRollTranCntPercent,
+                                wWinLossCompNo = item.wWinLossCompNo,
+                                wWinLossAmt = item.wWinLossAmt,
+                                wWinLossPercent = item.wWinLossPercent,
+                                wRollCNYCompNo = item.wRollCNYCompNo,
+                                wRollCNYAmt = item.wRollCNYAmt,
+                                wRollCNYPercent = item.wRollCNYPercent,
+                                wAgentCntCNYCompNo = item.wAgentCntCNYCompNo,
+                                wAgentCntCNYAmt = item.wAgentCntCNYAmt,
+                                wAgentCntCNYPercent = item.wAgentCntCNYPercent,
+                                wRollTranCntCNYCompNo = item.wRollTranCntCNYCompNo,
+                                wRollTranCntCNYAmt = item.wRollTranCntCNYAmt,
+                                wRollTranCntCNYPercent = item.wRollTranCntCNYPercent,
+                                wBookingCntCompNo = item.wBookingCntCompNo,
+                                wBookingCntAmt = item.wBookingCntAmt,
+                                wBookingCntPercent = item.wBookingCntPercent
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 3.4 各館 - 業績概要
+        /// </summary>
+        /// <param name="year_month"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_GetCompPerformanceInfoOverviewRtn GetCompPerformanceInfoOverview(string year_month) {
+            SC_GetCompPerformanceInfoOverviewRtn _rtn = new SC_GetCompPerformanceInfoOverviewRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (string.IsNullOrEmpty(year_month)) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<GetCompPerformanceInfoOverviewResult> _Lst = _webApiInfo.GetCompPerformanceInfoOverview(year_month);
+                    if (_Lst != null) {
+                        _rtn.wData = new List<SC_GetCompPerformanceInfoOverviewData>();
+                        foreach (var item in _Lst) {
+                            _rtn.wData.Add(new SC_GetCompPerformanceInfoOverviewData() {
+                                wRowNum = item.wRowNum,
+                                wCompNo = item.wCompNo,
+                                wLocation = item.wLocation,
+                                wRolling = item.wRolling,
+                                wRollingLastMth = item.wRollingLastMth,
+                                wRollingPercent = item.wRollingPercent,
+                                wTargetAmt = item.wTargetAmt,
+                                wWinLoss = item.wWinLoss,
+                                wWinLossRatio = item.wWinLossRatio
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
 
         //-------------------------------------------------------------------------------------------------
         // 10.1 GetCaller Info
@@ -1608,6 +1802,58 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         //    }
         //    return _rtn;
         //}
+
+        /// <summary>
+        /// 1.5 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetResetAgentLockRtn SetResetAgentLock(string pData) {
+            {
+
+                bool _isValid = true;
+
+                SC_SetResetAgentLockRt _rt = JsonConvert.DeserializeObject<SC_SetResetAgentLockRt>(pData);
+
+                SC_SetResetAgentLockRtn _rtn = new SC_SetResetAgentLockRtn();
+                try {
+                    //checking parameters
+                    if (_rt != null) {
+                        if (string.IsNullOrEmpty(_rt.agent_codein)) {
+                            _rtn.wMsgNo = 301;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: agent_codein";
+                            _isValid = false;
+                        }
+                    }
+                    if (_isValid) {
+
+                        SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(_rt.agent_codein, _rt.agent_codein_auth, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+
+                            _rtn.wMsgNo = 0;
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg = "Success";
+
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
 
 
         private string Convert_10K(decimal? pvalue) {

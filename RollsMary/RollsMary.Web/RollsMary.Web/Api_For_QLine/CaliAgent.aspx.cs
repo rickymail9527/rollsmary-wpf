@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using Newtonsoft.Json;
-using RollsMary.Web.Models;
-using RollsMary.Web.Helpers;
-using RollsMary.Share.Helper;
+﻿using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Web.Helpers;
+using RollsMary.Web.Models;
+using System;
 //RollsMary.Web.Api_For_QLine.CaliAgent
 namespace RollsMary.Web.Api_For_QLine {
     public partial class CaliAgent : System.Web.UI.Page {
@@ -31,8 +26,7 @@ namespace RollsMary.Web.Api_For_QLine {
                             if (_key == "data") {
                                 _agentJson = Request.Form.GetValues(_key)[0];
                                 _agent = JsonConvert.DeserializeObject<ApiAgent>(_agentJson);
-                            }
-                            else if (_key == "action") {
+                            } else if (_key == "action") {
                                 _action = Request.Form.GetValues(_key)[0];
                             }
                         }
@@ -53,11 +47,11 @@ namespace RollsMary.Web.Api_For_QLine {
                     SysUtil.WriteErrorLog(0, 0, "agent_test Result", JsonConvert.SerializeObject(_result));
                 }
                 SysUtil.AddHostNameToResponse(_result);
+
                 //Log
-                _logUtil.LogApi("CaliAgent", __startCallDate, Request.Form, _result);
+                _logUtil.LogApi("API_QLine", "CaliAgent", "CaliAgent", __startCallDate, Request.Form, _result);
                 Response.Write(JsonConvert.SerializeObject(_result));
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 //error
                 _result.Code = "-1";
                 _result.Datetime = DateTime.Now;
@@ -67,7 +61,7 @@ namespace RollsMary.Web.Api_For_QLine {
 
                 string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                 Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                _logUtil.LogApi("CaliAgent", __startCallDate, Request.Form, string.Empty, ex);
+                _logUtil.LogApi("API_QLine", "CaliAgent", "CaliAgent", __startCallDate, Request.Form, string.Empty, ex);
 
 
                 Response.Write(JsonConvert.SerializeObject(_result));
