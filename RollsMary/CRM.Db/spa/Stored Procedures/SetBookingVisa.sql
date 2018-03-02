@@ -137,7 +137,7 @@ AS
             -- Sync Expense to rollsmary
             ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
-            FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
+            FROM    RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';
             SET @vDateUsingCRM = ( SELECT TOP 1
                                             wValue
                                    FROM     RollsMary.dbo.mSysTable

@@ -13,6 +13,7 @@ namespace CRM.Data.Infos.Marketing {
     public class MarketingInfo {
         private string connectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
         private string rollsMaryConnectionString = CRM.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
 
         #region ParentChild             
 
@@ -941,7 +942,7 @@ namespace CRM.Data.Infos.Marketing {
         public List<SetDocumentResult> CRMSetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
             try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                using (MarketingDataContext _dc = new MarketingDataContext(crmdocConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pDocumentModel).InnerXml;

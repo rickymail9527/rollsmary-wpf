@@ -34,6 +34,7 @@
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -119,8 +120,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <StackPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -513,7 +513,7 @@
                                                             Width="220"
                                                             Margin="5,0,0,0"
                                                             Style="{StaticResource TextBoxStyle}"
-                                                            Text="{Binding DepartureDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                                            Text="{Binding DepartureDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                             <i:Interaction.Behaviors>
                                                                 <basebehav:ClickSelectAllBehavior />
                                                             </i:Interaction.Behaviors>
@@ -554,7 +554,7 @@
                                                             Width="220"
                                                             Margin="5,0,0,0"
                                                             Style="{StaticResource TextBoxStyle}"
-                                                            Text="{Binding ArrivalDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                                            Text="{Binding ArrivalDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                             <i:Interaction.Behaviors>
                                                                 <basebehav:ClickSelectAllBehavior />
                                                             </i:Interaction.Behaviors>
@@ -672,7 +672,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravelDocType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -739,7 +739,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay,  StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

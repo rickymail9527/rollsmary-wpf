@@ -157,7 +157,7 @@ namespace CRM.DataTests.StepDefinitions {
             //GetServiceCounter
             _msg = "";
             var _list6 = __coreInfo.GetServiceCounter(ref _msg);
-            Assert.IsTrue(_list6 != null && _list6.Count > 0, "GetRestaurantSettings: no data loaded");
+            Assert.IsTrue(_list6 != null && _list6.Count > 0, "GetServiceCounter: no data loaded");
             _list6.ToList().ForEach(e => __mServiceCounter.Add(e.CastWithPropertyNames<mServiceCounterModel>()));
 
 
@@ -251,7 +251,6 @@ namespace CRM.DataTests.StepDefinitions {
 
             __actionAdditionalExpensesResultData.pBookingResult.wReqDepartment = __departmentList.Where(x => x.Key == "IT").Select(x => x.Key).FirstOrDefault();//要求部门
 
-            __actionAdditionalExpensesResultData.pBookingResult.wReqUserRid = 0;
             __actionAdditionalExpensesResultData.pBookingResult.wReqUserRid = 0;
 
             __actionAdditionalExpensesResultData.pBookingResult.wAsstBooker = _accountOwnerName;

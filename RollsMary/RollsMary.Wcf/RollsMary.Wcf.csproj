@@ -336,6 +336,12 @@
     <Content Include="ExcelTemplate\RptAgentType.xlsx" />
     <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingSharedItem.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingIncome.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingSupportComp.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingIncomeDividend.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingCompSalary.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -357,6 +363,16 @@
     <Compile Include="Interfaces\IMarketingService.cs" />
     <Compile Include="Interfaces\IOperateDbService.cs" />
     <Compile Include="Interfaces\IPlaceService_NotePad.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingAgentShareRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingConditionRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingIncomeItemRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingConditionLstRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscItemRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstByGrpRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingIncomeLstRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingIncomeRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCOAOptionsRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCompExpGrpRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCompExpShareListRp.cs" />
@@ -384,6 +400,9 @@
     <Compile Include="ResponseModels\Accounting\GetGlCoaLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetVouListRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetVouPrefixListRp.cs" />
+    <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
+    <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
+    <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />
@@ -493,6 +512,7 @@
     <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_Dtl_V3Rp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3Rp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_UpLvl_V3Rp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentPointExp_V2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
@@ -519,6 +539,8 @@
     <Compile Include="ResponseModels\Base\GetMDTeamAnalysisRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDTeamContactRp.cs" />
     <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_BaseRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />
     <Compile Include="ResponseModels\Base\GetMthEndCurrListRp.cs" />
     <Compile Include="ResponseModels\Base\GetBFPointSummary_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetHtmlRp.cs" />
@@ -754,6 +776,7 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentExpensesRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentFavoriteVIPHotelRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentFollowRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentFollow_LeaderRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentGamingProductsRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentLastActivityRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentMeetUpDtlRp.cs" />
@@ -859,6 +882,8 @@
     <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoleTargetDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoleTargetLst_ByHeaderRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCalendarInfoList_ByTripRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentCredit_AgentCodeInRp.cs" />
@@ -916,6 +941,7 @@
     <Compile Include="ResponseModels\Marketing\GetTeamList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTrip_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompVIPMembershipClubRp.cs" />
@@ -944,6 +970,9 @@
     <Compile Include="ResponseModels\Master\GetSpecialSMSWorkLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableEditRp.cs" />
     <Compile Include="ResponseModels\Master\GetSysTableLstRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTeamMember_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamMemberLst_ByUsrRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamLst_ByUsrRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamMemberListRp.cs" />
     <Compile Include="ResponseModels\Master\GetTeamTargetSetRp.cs" />

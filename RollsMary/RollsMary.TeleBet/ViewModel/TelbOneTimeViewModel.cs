@@ -137,6 +137,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetCustomerTelbResult _CustomerTelbResult = ParamIn.bData as GetCustomerTelbResult;
                 pTelSMS = _CustomerTelbResult.wTelbSMS;
                 TelbOneTimeResult.pTelbCustId = _CustomerTelbResult.wTelbCustomerID;
+                TelbOneTimeResult.pIsVoiceCall = "Y";//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
                 if (string.IsNullOrEmpty(_CustomerTelbResult.wTelbCurrCode)) {
                     pCurrCode = "CNY";
                 } else {
@@ -146,6 +147,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetCustomer_ByRowID_TelebetResult _CustomerTelbResult = ParamIn.bData as GetCustomer_ByRowID_TelebetResult;
                 pTelSMS = _CustomerTelbResult.wTelbSMS;
                 TelbOneTimeResult.pTelbCustId = _CustomerTelbResult.wTelbCustomerID;
+                TelbOneTimeResult.pIsVoiceCall = "Y";//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
                 if (string.IsNullOrEmpty(_CustomerTelbResult.wTelbCurrCode)) {
                     pCurrCode = "CNY";
                 } else {
@@ -162,7 +164,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 TelbOneTimeResult.pRolling = GetCustomerTelebetReservation_TelebetResult.wRolling;
                 TelbOneTimeResult.pTelbCustId = GetCustomerTelebetReservation_TelebetResult.wTelbCustomerID;
-
+                TelbOneTimeResult.pIsVoiceCall = GetCustomerTelebetReservation_TelebetResult.wIsVoiceCall;//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
                 if (string.IsNullOrEmpty(GetCustomerTelebetReservation_TelebetResult.wTelbCurrCode)) {
                     pCurrCode = "CNY";
                 } else {

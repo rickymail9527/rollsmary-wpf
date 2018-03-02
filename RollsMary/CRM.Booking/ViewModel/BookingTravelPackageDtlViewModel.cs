@@ -78,6 +78,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<SeteVoucherResult> __oldVoucherLstData;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __originalBookingStatus = string.Empty;
+        private bool __isFisrtLoad = true;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY        
@@ -1863,6 +1864,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override async void Preload() {
+            __isFisrtLoad = true;
             //Convert GetBookingTravelPackage_MasterResult to GetBookingTravelPackageResult, which come from worklog
             if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
                 ParamIn.bData = Utils.CopyTo<object, GetBookingTravelPackageResult>(ParamIn.bData);
@@ -1907,7 +1909,7 @@ namespace CRM.Booking.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
             UcDebitDateVM.IsEnable = true;
-            UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UcDebitDateVM.wExpenseDateTime = DateTime.Now;
             UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             UcDebitDateVM.wCancelDate = DateTime.Now.Date;
 
@@ -1937,7 +1939,9 @@ namespace CRM.Booking.ViewModel {
                 wEndDate = DateTime.Now.Date;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                //IsShowCopy = Visibility.Visible;
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                    IsShowCopy = Visibility.Visible;
+                }
                 IsEnable = false;
                 this.IsBusy = true;
                 GetBookingTravelPackageRp _rp = await Task.Factory.StartNew(() => __repository.GetBookingTravelPackage(new GetBookingTravelPackageRt() { pwBookingId = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
@@ -2059,6 +2063,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
             UcStrCounterAndAccountVM.IsInitState = false;
             __originalBookingStatus = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus;
+            __isFisrtLoad = false;
             base.Preload();
         }
 
@@ -2539,6 +2544,8 @@ namespace CRM.Booking.ViewModel {
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bIp = LoginInfo.wCurrentIp;
                 SetDefualtValue(_rt);
+                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+
                 ActionBookingTravelPackageRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Package Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -3191,7 +3198,7 @@ namespace CRM.Booking.ViewModel {
             GetCashTransferLst_UserControlResult _rec = pRecord as GetCashTransferLst_UserControlResult;
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
-            UcCashTransferVM.BookingRid = BookingTravelPackageResultData.RowID;
+            UcCashTransferVM.BookingRid = BookingTravelPackageResultData.wBookingRid;
             await UcCashTransferVM.LoadData();
         }
 
@@ -3377,6 +3384,11 @@ namespace CRM.Booking.ViewModel {
                         UcStrCounterAndAccountVM.IsEditMode = true;
                         UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
                         UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
+                        //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                        if (BookingResultData?.wDepositAmt == 0 && BookingTravelPackageResultData?.wBookingStatus == "P" && __isFisrtLoad) {
+                            BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                            UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                        }
                         await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                             BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                             BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
@@ -3389,7 +3401,8 @@ namespace CRM.Booking.ViewModel {
                         UcStrCounterAndAccountVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                         UcDebitDateVM.Status = pStatus;
                         UcDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
-                        UcDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                        //UcDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                        UcDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                         UcDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
                         UcDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
                         UcDebitDateVM.wCancelReason = BookingResultData.wCancelReasonCd;

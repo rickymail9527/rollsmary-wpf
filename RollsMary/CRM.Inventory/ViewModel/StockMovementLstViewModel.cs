@@ -107,8 +107,8 @@ namespace CRM.Inventory.ViewModel {
             __spvm.UcList7VM.SelectedValue = LoginInfo.wDept;
             __indepartmentKey = LoginInfo.wDept;
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

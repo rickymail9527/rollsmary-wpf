@@ -43,7 +43,8 @@ namespace CRM.Agent.ViewModel {
             __repository = pRepository;
         }
         public override void Preload() {
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 

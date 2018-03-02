@@ -129,7 +129,9 @@
     <Compile Include="ViewModel\SpecialSMSLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSLstViewModel.cs" />
     <Compile Include="ViewModel\SysTableLstViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberByUsrDtlViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberDtlViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberByUsrLstViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberLstViewModel.cs" />
     <Compile Include="ViewModel\TeamTargetSettingViewModel.cs" />
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
@@ -232,8 +234,14 @@
     <Compile Include="View\SysTableLstView.xaml.cs">
       <DependentUpon>SysTableLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\TeamMemberByUsrDtlView.xaml.cs">
+      <DependentUpon>TeamMemberByUsrDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TeamMemberDtlView.xaml.cs">
       <DependentUpon>TeamMemberDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamMemberByUsrLstView.xaml.cs">
+      <DependentUpon>TeamMemberByUsrLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TeamMemberLstView.xaml.cs">
       <DependentUpon>TeamMemberLstView.xaml</DependentUpon>
@@ -375,7 +383,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\TeamMemberByUsrDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TeamMemberDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamMemberByUsrLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -578,7 +594,13 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamLst_ByUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamMemberLst_ByUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamTargetSetRp.datasource">
@@ -608,6 +630,9 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamMember_ByUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -619,7 +644,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Design\" />

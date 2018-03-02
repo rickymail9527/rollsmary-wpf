@@ -83,6 +83,15 @@
                                     </MouseBinding.CommandParameter>
                                 </MouseBinding>
                             </TextBlock.InputBindings>
+							<TextBlock.ToolTip>
+								<ToolTip Visibility="{Binding VisRemark, Converter={StaticResource BoolToVisibilityConverter}}">
+									<Grid>
+										<StackPanel Orientation="Vertical">
+											<TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wRemark}" />
+										</StackPanel>
+									</Grid>
+								</ToolTip>
+							</TextBlock.ToolTip>
                         </TextBlock>
                     </Border>                    
                 </DataTemplate>

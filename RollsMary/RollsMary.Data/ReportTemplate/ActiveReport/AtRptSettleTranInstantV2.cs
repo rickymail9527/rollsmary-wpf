@@ -95,6 +95,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtAustralia.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "australia").Select(s => s.wTitle).FirstOrDefault() ?? "";
             txtKorea.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "korea").Select(s => s.wTitle).FirstOrDefault() ?? "";
             txtVietnam.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "vietnam").Select(s => s.wTitle).FirstOrDefault() ?? "";
+            txtCambodia.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "cambodia").Select(s => s.wTitle).FirstOrDefault() ?? "";
             txtMacau_Share.Text = __LangList.Where(w => w.wFieldName == "txtShare").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtMacau_NonShare.Text = __LangList.Where(w => w.wFieldName == "txtNonShare").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBFDrinkTeleBetPoint.Text = __LangList.Where(w => w.wFieldName == "txtBFDrinkTeleBetPoint").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -206,6 +207,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkTeleBetPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkTeleBetPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkTeleBetPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkTeleBetPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrinkMthIntPoint") {
                         txtBFDrinkMthIntPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkMthIntPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -222,6 +226,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkMthIntPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkMthIntPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkMthIntPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkMthIntPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrink") {
                         txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -238,6 +245,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "CurDrink") {
                         txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -254,6 +264,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtCurDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtCurDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtCurDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtCurDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExp") {
                         txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -270,6 +283,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExpCard") {
                         txtBFExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -302,6 +318,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpCard") {
                         txtExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -318,6 +337,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "PointTransfer") {
                         txtPointTransfer_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtPointTransfer_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -350,6 +372,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtPointTransfer_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtPointTransfer_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtPointTransfer_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpRemainDedByComm") {
                         txtExpRemainDedByComm_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemainDedByComm_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -366,6 +391,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemainDedByComm_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemainDedByComm_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemainDedByComm_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpRemainDedByComm_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpRemainDedByComm_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpRemainDedByComm_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
 
@@ -419,6 +447,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkTeleBetPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkTeleBetPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkTeleBetPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkTeleBetPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkTeleBetPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrinkMthIntPoint") {
                         txtBFDrinkMthIntPoint_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrinkMthIntPoint_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -435,6 +466,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrinkMthIntPoint_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrinkMthIntPoint_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrinkMthIntPoint_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrinkMthIntPoint_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrinkMthIntPoint_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFDrink") {
                         txtBFDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -451,6 +485,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "CurDrink") {
                         txtCurDrink_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtCurDrink_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -467,6 +504,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtCurDrink_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtCurDrink_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtCurDrink_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtCurDrink_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtCurDrink_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExp") {
                         txtBFExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -483,6 +523,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "BFExpCard") {
                         txtBFExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtBFExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -515,6 +558,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExp_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExp_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExp_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExp_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExp_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpCard") {
                         txtExpCard_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpCard_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -531,6 +577,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "PointTransfer") {
                         txtPointTransfer_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtPointTransfer_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -563,6 +612,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtPointTransfer_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtPointTransfer_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtPointTransfer_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpRemainDedByComm") {
                         txtExpRemainDedByComm_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemainDedByComm_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -579,6 +631,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemainDedByComm_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemainDedByComm_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemainDedByComm_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtExpRemainDedByComm_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpRemainDedByComm_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpRemainDedByComm_Camb_USD.Value = item.wRpt_Camb_USD;
                     }
                 }
 

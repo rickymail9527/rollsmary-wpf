@@ -1,0 +1,4 @@
+[spa].[SetCompPerformanceInfo]
+
+[spq].[GetCompPerformanceInfo]
+[spq].[GetCompPerformanceInfoOverview]

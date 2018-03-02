@@ -294,5 +294,14 @@ namespace CRM.Share.Service {
         #region get static AirportList
         GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt);
         #endregion
+
+        #region 
+        CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt);
+        CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt);
+        #endregion
+
+        #region GetTravelAgencyList
+        GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt);
+        #endregion
     }
 }

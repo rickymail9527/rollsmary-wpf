@@ -99,7 +99,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelSettingData();
+            //LoadHotelSettingData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

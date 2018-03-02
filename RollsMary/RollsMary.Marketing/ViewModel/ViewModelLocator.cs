@@ -30,7 +30,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
-
+                SimpleIoc.Default.Register<RoleTargetLstViewModel>();
+                SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -46,6 +47,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
+                SimpleIoc.Default.Register<RoleTargetLstViewModel>();
+                SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
             }
 
         }
@@ -142,6 +145,20 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static RoleTargetLstViewModel RoleTargetLstView(string pKey) {
+            string _key = Func.Get_RealKey<RoleTargetLstViewModel>(pKey);
+            RoleTargetLstViewModel _vm = ServiceLocator.Current.GetInstance<RoleTargetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static RoleTargetDtlViewModel RoleTargetDtlView(string pKey) {
+            string _key = Func.Get_RealKey<RoleTargetDtlViewModel>(pKey);
+            RoleTargetDtlViewModel _vm = ServiceLocator.Current.GetInstance<RoleTargetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -161,6 +178,8 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDAgentFollowMovementDtlViewModel>();
             SimpleIoc.Default.Unregister<MDAgentFollowPreviewViewModel>();
             SimpleIoc.Default.Unregister<TeamAnalysisViewModel>();
+            SimpleIoc.Default.Unregister<RoleTargetLstViewModel>();
+            SimpleIoc.Default.Unregister<RoleTargetDtlViewModel>();
         }
     }
 }

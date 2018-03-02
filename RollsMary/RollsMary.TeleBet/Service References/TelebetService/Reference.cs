@@ -1705,6 +1705,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Nullable<long> pCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsVoiceCallField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLogTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1821,6 +1824,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.pCustomerRidField.Equals(value) != true)) {
                     this.pCustomerRidField = value;
                     this.RaisePropertyChanged("pCustomerRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsVoiceCall {
+            get {
+                return this.pIsVoiceCallField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsVoiceCallField, value) != true)) {
+                    this.pIsVoiceCallField = value;
+                    this.RaisePropertyChanged("pIsVoiceCall");
                 }
             }
         }
@@ -2002,6 +2018,9 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelbCustIdField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -2073,6 +2092,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.pTelbCustIdField, value) != true)) {
                     this.pTelbCustIdField = value;
                     this.RaisePropertyChanged("pTelbCustId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -3726,6 +3758,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string pExtNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsVoiceCallField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLogTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3845,6 +3880,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.pExtNoField, value) != true)) {
                     this.pExtNoField = value;
                     this.RaisePropertyChanged("pExtNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsVoiceCall {
+            get {
+                return this.pIsVoiceCallField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsVoiceCallField, value) != true)) {
+                    this.pIsVoiceCallField = value;
+                    this.RaisePropertyChanged("pIsVoiceCall");
                 }
             }
         }
@@ -4028,6 +4076,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pReservedByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pTelebetRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4052,6 +4103,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pReservedBy {
+            get {
+                return this.pReservedByField;
+            }
+            set {
+                if ((this.pReservedByField.Equals(value) != true)) {
+                    this.pReservedByField = value;
+                    this.RaisePropertyChanged("pReservedBy");
                 }
             }
         }
@@ -4118,6 +4182,9 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelbCustIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -4203,6 +4270,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.pTelbCustIdField, value) != true)) {
                     this.pTelbCustIdField = value;
                     this.RaisePropertyChanged("pTelbCustId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -12000,6 +12080,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wCustCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsVoiceCallField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wRequestStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12091,6 +12174,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wCustCNameField, value) != true)) {
                     this.wCustCNameField = value;
                     this.RaisePropertyChanged("wCustCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsVoiceCall {
+            get {
+                return this.wIsVoiceCallField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsVoiceCallField, value) != true)) {
+                    this.wIsVoiceCallField = value;
+                    this.RaisePropertyChanged("wIsVoiceCall");
                 }
             }
         }
@@ -12264,6 +12360,9 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsReservedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsVoiceCallField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -12500,6 +12599,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wIsReservedField, value) != true)) {
                     this.wIsReservedField = value;
                     this.RaisePropertyChanged("wIsReserved");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsVoiceCall {
+            get {
+                return this.wIsVoiceCallField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsVoiceCallField, value) != true)) {
+                    this.wIsVoiceCallField = value;
+                    this.RaisePropertyChanged("wIsVoiceCall");
                 }
             }
         }

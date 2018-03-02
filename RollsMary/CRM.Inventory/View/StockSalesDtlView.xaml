@@ -532,7 +532,7 @@
                                                     <StackPanel Margin="20,0,0,5" Orientation="Horizontal">
                                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtItemCategory}" />
                                                         <editors:AutoCompleteTextBox
-                                                            Width="100"
+                                                            Width="210"
                                                             Height="26"
                                                             HorizontalAlignment="Left"
                                                             CharacterCasing="Upper"
@@ -555,7 +555,7 @@
                                                     <StackPanel Margin="20,0,0,5" Orientation="Horizontal">
                                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}" />
                                                         <editors:AutoCompleteTextBox
-                                                            Width="100"
+                                                            Width="210"
                                                             Height="26"
                                                             HorizontalAlignment="Left"
                                                             CharacterCasing="Upper"
@@ -668,7 +668,7 @@
                                                     <StackPanel Margin="20,0,0,5" Orientation="Horizontal">
                                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtItemCategory}" />
                                                         <editors:AutoCompleteTextBox
-                                                            Width="100"
+                                                            Width="210"
                                                             Height="26"
                                                             HorizontalAlignment="Left"
                                                             CharacterCasing="Upper"
@@ -691,7 +691,7 @@
                                                     <StackPanel Margin="20,0,0,5" Orientation="Horizontal">
                                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}" />
                                                         <editors:AutoCompleteTextBox
-                                                            Width="100"
+                                                            Width="210"
                                                             Height="26"
                                                             HorizontalAlignment="Left"
                                                             CharacterCasing="Upper"

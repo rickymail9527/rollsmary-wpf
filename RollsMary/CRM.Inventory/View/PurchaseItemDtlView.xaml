@@ -183,7 +183,7 @@
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}" />
                                         <editors:AutoCompleteTextBox
-                                            Width="100"
+                                            Width="210"
                                             Height="26"
                                             HorizontalAlignment="Left"
                                             CharacterCasing="Upper"
@@ -209,7 +209,7 @@
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}" />
                                         <editors:AutoCompleteTextBox
-                                            Width="100"
+                                             Width="210"
                                             Height="26"
                                             HorizontalAlignment="Left"
                                             CharacterCasing="Upper"

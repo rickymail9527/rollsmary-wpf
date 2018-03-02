@@ -717,6 +717,13 @@ namespace RollsMary.Base.ViewModel {
             return long.Parse(string.Concat(DateTime.UtcNow.AddHours(8).ToString("yyMMddHHmmssfff"), LoginInfo.wCompMainNo.ToString().PadRight(4, '0')));
         }
 
+        public bool CheckCRMBar_Special_Right(string pAgentCodeIn) {
+            bool _rtn = false;
+
+            _rtn = SysInfo.mLookup.Where(q => q.wType == "CRMBAR_SPECIAL_RIGHT" && q.wCode == pAgentCodeIn).Count() > 0;
+
+            return _rtn;
+        }
 
         #region Credit Summary
 
@@ -831,5 +838,6 @@ namespace RollsMary.Base.ViewModel {
         }
 
         #endregion
+
     }
 }

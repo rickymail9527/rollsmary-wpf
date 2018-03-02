@@ -5,12 +5,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
-using System.Linq;
 using System.Net;
 using System.Text;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Xml.Linq;
 
 namespace RollsMary.Web.Api_For_UO {
@@ -49,14 +46,14 @@ namespace RollsMary.Web.Api_For_UO {
                         _request = "type=1&returnMode=1&username=test&password=test66&company=3&number=%2b" + _num.Replace(" ", "").Replace("+", "%2b").Replace(";", "%2b") + "&content=" + _timestamp + " Test%20Count:%20" + i + "&roomId=1";
                         _rtn = PostDataToRESTSimple("http://202.175.82.118:8083/ssms/send", _request);
                         //LogApi
-                        _logUtil.LogApi("SmsTest", __startCallDate, __valCollect, _rtn);
+                        _logUtil.LogApi("API_UO_Other", "SmsTest", "SmsTest", __startCallDate, __valCollect, _rtn);
 
                         Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), _request, _rtn));
                     }
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     //LogApi         
-                    _logUtil.LogApi("SmsTest", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "SmsTest", "SmsTest", __startCallDate, __valCollect, string.Empty, ex);
 
                     //return
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));

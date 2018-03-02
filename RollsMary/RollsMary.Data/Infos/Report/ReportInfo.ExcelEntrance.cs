@@ -312,6 +312,10 @@ namespace RollsMary.Data.Infos {
                 case "REXPTRANDTLRPT":
                     _rpt = new ExRptExpTranDtl(__valCollect);
                     break;
+                //月息&即出積分調配報表
+                case "POINTTRANSFERRPT":
+                    _rpt = new ExRptPointTransferReport(__valCollect);
+                    break;
                 #endregion
 
                 #region 貴賓房使用率報表(RVIPUSAGERPT)
@@ -1055,6 +1059,30 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptGAccountRateDiff(__valCollect);
                     break;
 
+                //澳門區各項攤分
+                case "RACCOUNTINGSHAREDITEM":
+                    _rpt = new ExRptSharedItem(__valCollect);
+                    break;
+
+                //薪金調整表
+                case "RINCOMEREPORT":
+                    _rpt = new ExRptIncomeReport(__valCollect);
+                    break;
+
+                //會計各館薪金表
+                case "RCOMPSALARYREPORT":
+                    _rpt = new ExRptCompSalaryReport(__valCollect);
+                    break;
+
+                //業績分紅表
+                case "RINCOMEDIVIDENDREPORT":
+                    _rpt = new ExRptIncomeDividendReport(__valCollect);
+                    break;
+
+                //支援各館分配表
+                case "RACCOUNTINGSUPPORTCOMP":
+                    _rpt = new ExRptSupportComp(__valCollect);
+                    break;
                 #endregion Accounting Report
 
                 #region GrpReport_Operate
@@ -1210,6 +1238,12 @@ namespace RollsMary.Data.Infos {
 
                 case "RMARKERIOULOANDAYRPT":
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
+                    break;
+
+
+                case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
+                    _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
+
                     break;
 
 

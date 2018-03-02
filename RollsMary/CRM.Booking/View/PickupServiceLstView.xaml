@@ -17,6 +17,7 @@
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:OptionConverter x:Key="OptionConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -137,7 +138,7 @@
                             <!--  服務類型  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wServiceType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMPickupDropOffLst.Options}}" Header="{x:Static lang:Lang.txtQueryServiceType}" />
                             <!--  使用日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wApplyDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryApplyDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wApplyDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryApplyDt}" />
                             <!--  總值  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryTotalAmt}" />
                             <!--  消費按金  -->

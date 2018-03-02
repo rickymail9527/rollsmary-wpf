@@ -82,6 +82,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadRoveData();
 
             base.Run_SearchCommand();
@@ -325,7 +326,11 @@ namespace RollsMary.Agent.ViewModel {
                 case "PageNum":
                 case "PageSize":
                     //LoadRoveData();
-                    LoadPagedData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadPagedData();
+                    }
                     break;
             }
         }

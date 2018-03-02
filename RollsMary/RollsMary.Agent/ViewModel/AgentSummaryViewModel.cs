@@ -4750,6 +4750,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAmount_CashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wGrpTotAmt = new GridViewColumn { Header = Lang.wTotalAmount10k, DisplayMemberBinding = new Binding("wGrpTotAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wAmount_Total = new GridViewColumn { Header = Lang.wSumAmount, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wAmountHKD_Total = new GridViewColumn { Header = Lang.wSumAmountHKD, DisplayMemberBinding = new Binding("wAmountHKD") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wRoomExpAmt = new GridViewColumn { Header = Lang.wRoomExpAmt, DisplayMemberBinding = new Binding("wRoomExpAmt") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wPrice = new GridViewColumn { Header = Lang.wPrice, DisplayMemberBinding = new Binding("wPrice") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wCashRollS = new GridViewColumn { Header = Lang.wCashRollS_10k, DisplayMemberBinding = new Binding("wCashRollS") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -5287,6 +5288,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wCurCode);
                     _GridView.Columns.Add(_Col_wPrice);
                     _GridView.Columns.Add(_Col_wAmount_Total);
+                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
 
                     _GridView.Columns.Add(_Col_wRoomExpAmt);
                     _GridView.Columns.Add(_Col_wRoomBookDt);

@@ -8850,6 +8850,9 @@ namespace CRM.Inventory.InventoryService {
         private System.Nullable<long> pCategoryRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pHadStockGoodsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pItemRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8887,6 +8890,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pCategoryRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pHadStockGoods {
+            get {
+                return this.pHadStockGoodsField;
+            }
+            set {
+                this.pHadStockGoodsField = value;
             }
         }
         

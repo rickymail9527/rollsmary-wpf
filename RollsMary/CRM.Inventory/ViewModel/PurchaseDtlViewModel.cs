@@ -1251,7 +1251,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> sList = new ObservableCollection<Option>();
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE").ToList())
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE" && (obj.wStatus == 'A' || (!string.IsNullOrEmpty(SelectedPurchaseType) && obj.wCode == SelectedPurchaseType))))
                         sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
                 PurchaseTypeLst = sList;

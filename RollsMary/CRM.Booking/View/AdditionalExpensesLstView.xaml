@@ -32,7 +32,7 @@
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                b:GridViewSort.PagerObj="{Binding ElementName=lvAdditionalExpenseInfoData}"
+                b:GridViewSort.PagerObj="{Binding RelativeSource={RelativeSource Self}}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
                 ItemsSource="{Binding AdditionalExpenseInfoData}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"

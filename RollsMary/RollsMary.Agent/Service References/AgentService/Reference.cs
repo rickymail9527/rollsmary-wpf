@@ -74546,6 +74546,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wAmountActual_CRMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAuthorizer_CRMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -74926,6 +74929,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wAmountActual_CRMField.Equals(value) != true)) {
                     this.wAmountActual_CRMField = value;
                     this.RaisePropertyChanged("wAmountActual_CRM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmountHKD {
+            get {
+                return this.wAmountHKDField;
+            }
+            set {
+                if ((this.wAmountHKDField.Equals(value) != true)) {
+                    this.wAmountHKDField = value;
+                    this.RaisePropertyChanged("wAmountHKD");
                 }
             }
         }
@@ -81437,6 +81453,9 @@ namespace RollsMary.Agent.AgentService {
         private decimal wAmountActual_CRMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -81525,6 +81544,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wAmountActual_CRMField.Equals(value) != true)) {
                     this.wAmountActual_CRMField = value;
                     this.RaisePropertyChanged("wAmountActual_CRM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmountHKD {
+            get {
+                return this.wAmountHKDField;
+            }
+            set {
+                if ((this.wAmountHKDField.Equals(value) != true)) {
+                    this.wAmountHKDField = value;
+                    this.RaisePropertyChanged("wAmountHKD");
                 }
             }
         }

@@ -2173,7 +2173,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockInventorySummaryLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockInventorySummaryLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pHadStockGoods, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

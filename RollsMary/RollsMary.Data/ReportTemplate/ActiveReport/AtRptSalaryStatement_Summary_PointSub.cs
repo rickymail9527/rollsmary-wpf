@@ -1,11 +1,9 @@
-﻿using System;
-using System.Drawing;
-using System.Collections.Generic;
+﻿using DataDynamics.ActiveReports;
 using DataDynamics.ActiveReports.Document;
 using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Resources;
-using DataDynamics.ActiveReports.DataSources;
-using DataDynamics.ActiveReports;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
@@ -13,10 +11,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// Summary description for AtRptSalarySummaryLocalComplex.
     /// </summary>
     public partial class AtRptSalaryStatement_Summary_PointSub : DataDynamics.ActiveReports.ActiveReport {
-		private List<GetRptLangResult> __PointLangList;
-		private string __LangCode = "zh-TW";
+        private List<GetRptLangResult> __PointLangList;
+        private string __LangCode = "zh-TW";
 
-		public AtRptSalaryStatement_Summary_PointSub() {
+        public AtRptSalaryStatement_Summary_PointSub() {
             //
             // Required for Windows Form Designer support
             //
@@ -34,27 +32,26 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         }
 
-		public void SetParam(List<GetRptLangResult> _PointLangList, string _LangCode) {
-			__PointLangList = _PointLangList;
-			__LangCode = _LangCode;
+        public void SetParam(List<GetRptLangResult> _PointLangList, string _LangCode) {
+            __PointLangList = _PointLangList;
+            __LangCode = _LangCode;
 
-			BindingLangList();
-		}
-		
-		private void BindingLangList() {
-			txtPointsExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtPointsExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtCycle.Text = __PointLangList.Where(w => w.wFieldName == "txtCycle").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtAustralia.Text = __PointLangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtBalance.Text = __PointLangList.Where(w => w.wFieldName == "txtBalance").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtUniversal.Text = __PointLangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtNotUniversal.Text = __PointLangList.Where(w => w.wFieldName == "txtNotUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
-		}
+            BindingLangList();
+        }
 
-		private void detail_Format(object sender, EventArgs e) {
+        private void BindingLangList() {
+            txtPointsExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtPointsExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtCycle.Text = __PointLangList.Where(w => w.wFieldName == "txtCycle").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtBalance.Text = __PointLangList.Where(w => w.wFieldName == "txtBalance").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtUniversal.Text = __PointLangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtNotUniversal.Text = __PointLangList.Where(w => w.wFieldName == "txtNotUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
+        }
+
+        private void detail_Format(object sender, EventArgs e) {
             CheckField(wCNY_SharePoint);
             CheckField(wHKD_SharePoint);
-            
+
             CheckField(wHKD_NonSharePoint);
             //CheckField(wAgentAll_CommOrg);
             //CheckField(wAllAgent_CommOrg);
@@ -169,7 +166,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void groupHeader2_Format(object sender, EventArgs e) {
-			/*
+            /*
             txtTitleName.Text = GetRptTranslatedCode(__LangCode, "txtTitleName", "", txtTitleName.Text);
             txtNo.Text = GetRptTranslatedCode(__LangCode, "txtNo", ":", txtNo.Text);
             txtFullName.Text = GetRptTranslatedCode(__LangCode, "txtFullName", ":", txtFullName.Text);
@@ -239,6 +236,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             lblTotComm.Text = __LangDict["txtReceivable"];
             lblSymbolPaid.Text = __LangDict["txtPayable"];
             */
-		}
-	}
+        }
+    }
 }

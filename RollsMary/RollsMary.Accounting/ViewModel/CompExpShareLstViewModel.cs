@@ -143,6 +143,7 @@ namespace RollsMary.Accounting.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
+                    //沒有搜尋條件Filter, 所以不用加SearchStr_Org Check
                     LoadData();
                     break;
             }

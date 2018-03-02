@@ -725,7 +725,7 @@ namespace CRM.Booking.ViewModel {
             IsShowByPassAgent = true;
             IsShowIVRProcess = true;
             SelectedBookingRefNoLstData = new DataList<GetBookingByCashTransferResult>();
-            LoadInAgentLst();
+            //LoadInAgentLst();
 
             if (ParamIn != null)
                 PageActionType = ParamIn.bActionType;
@@ -783,6 +783,21 @@ namespace CRM.Booking.ViewModel {
         #region EVENTS
         private void __ucOutAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
+                if (e.PropertyName == "wAgentCode" || e.PropertyName == "wAgentCodeIn") {
+                    if (!string.IsNullOrEmpty(UcOutAgentVM?.wAgentCodeIn) && !string.IsNullOrEmpty(UcOutAgentVM?.wAgentCode)) {
+                        if (InAgentLst != null)
+                            InAgentLst.Clear();
+                        LoadInAgentLst();
+                        InAgentLst.Add(new Option { Title = UcOutAgentVM.wAgentCode, Key = UcOutAgentVM.wAgentCodeIn });
+                    }
+                    if (IsByPass) {
+                        IsByPass = false;
+                    } else if (IsIVRProcess) {
+                        IsIVRProcess = false;
+                        IsByPass = false;
+                    }
+                }
+
                 if (e.PropertyName != "wAgentCodeIn") {
                     return;
                 } else {
@@ -806,6 +821,7 @@ namespace CRM.Booking.ViewModel {
                         IsStoreNegative = UcOutAgentVM.AgentData.wStoreNegative == 'Y' && UcOutAgentVM.AgentData.wStoreNegativeAmt < 0;
                     }
                 }
+
                 CashTransferResultData.wOutAgentCodeIn = UcOutAgentVM.wAgentCodeIn;
                 if (!string.IsNullOrEmpty(UcOutAgentVM.wAgentCodeIn) && UcOutAgentVM.AgentData != null) {
                     if (UcOutAgentVM.AgentData.wExpAutoTransfer == 'Y') {

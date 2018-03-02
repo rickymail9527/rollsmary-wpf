@@ -48,7 +48,7 @@
 
         </Style>
 
-        
+
 
         <Style
             x:Key="DataGridCell_MD_Local"
@@ -123,10 +123,10 @@
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />-->
                 <Button
-                    Margin="10,0,10,0"
+                    Margin="10,1,10,0"
                     Command="{Binding Compare_Command}"
                     DockPanel.Dock="Right"
-                    Style="{StaticResource ButtonStyle_Compare_CRM}" />
+                    Style="{StaticResource ButtonStyle_Compare_CRM}" VerticalAlignment="Top" />
             </DockPanel>
         </Border>
 
@@ -186,7 +186,7 @@
                     SelectedItem="{Binding Path=DataContext.SelectedDataSetTeam, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
                     SelectionMode="Single"
                     SelectionUnit="FullRow">
-                    
+
 
                     <DataGrid.Columns>
                         <DataGridTemplateColumn>
@@ -240,7 +240,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTextColumn Binding="{Binding wLocation}" Header="{x:Static lang:Lang.txtArea}">
+                        <DataGridTextColumn Binding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" Header="{x:Static lang:Lang.txtArea}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -249,7 +249,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wGroupID}" Header="{x:Static lang:Lang.txtGroupType}">
+                        <DataGridTextColumn Binding="{Binding wGroupID, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDTeamLst.Options}}" Header="{x:Static lang:Lang.txtGroupType}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />

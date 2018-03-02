@@ -33,6 +33,7 @@
                 <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
                 <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -92,8 +93,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <DockPanel>
@@ -529,7 +529,7 @@
                                     </GridViewColumn>
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wFerryDateAndFerryTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wFerryDateAndFerryTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wTicketNo}" DisplayMemberBinding="{Binding}" />-->
                                     <GridViewColumn DisplayMemberBinding="{Binding wQuantity}" Header="{x:Static lang:Lang.wQuantity}" />
@@ -588,7 +588,7 @@
                                     </GridViewColumn>
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartureDateTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartureDateTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
@@ -723,7 +723,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding DepartureAirport}" Header="{x:Static lang:Lang.wDeparture}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding ArrivalAirport}" Header="{x:Static lang:Lang.wDestination}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDatetime, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartureDateTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDatetime, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartureDateTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus}" Header="{x:Static lang:Lang.wStatus}" />
@@ -865,7 +865,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wShowName}" Header="{x:Static lang:Lang.txtShow}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wSupplier}" Header="{x:Static lang:Lang.wSupplier}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wShowDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtShowDateTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wShowDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtShowDateTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalQuantity}" Header="{x:Static lang:Lang.txtTotalQuantity}" />
                                     <GridViewColumn
@@ -931,7 +931,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAgencyName}" Header="{x:Static lang:Lang.wSupplier}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wStartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wApplyDateTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wStartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wApplyDateTime}" />
                                     <GridViewColumn
                                         Width="100"
                                         DisplayMemberBinding="{Binding wNoofPolice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
@@ -1120,7 +1120,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAgencyName}" Header="{x:Static lang:Lang.wSupplier}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wServiceTypeTitle}" Header="{x:Static lang:Lang.wPickupDropOff}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartureDateTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartureDateTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wFlightNo}" Header="{x:Static lang:Lang.wFlightNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrency}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
@@ -1309,7 +1309,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <!--<GridViewColumn DisplayMemberBinding="{Binding wDepartCityCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CITY'}" Header="{x:Static lang:Lang.wDepartureCity}" />-->
                                     <GridViewColumn DisplayMemberBinding="{Binding ArrivalAirport}" Header="{x:Static lang:Lang.wDestination}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDepartDt}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PRIVATE_PLANE_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />

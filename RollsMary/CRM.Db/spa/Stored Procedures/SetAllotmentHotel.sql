@@ -33,19 +33,19 @@ AS
                 *
         INTO    #sDataSet_SetAllotmentHotel
         FROM    OPENXML (@sDocHandle, 'DataSet/SetAllotmentHotelResult', 1)
-		WITH (
-				RowID BIGINT ,
-				wHotelRid BIGINT,
-				wRoomRid BIGINT,
-				wIsSpecialDate CHAR(1),
-				wStartDate DATE,
-				wEndDate DATE,
-				wStatus CHAR(1) ,				
-				wSeqNo INT ,				
-				wUpdBy BIGINT ,
-				wUpdDt DATETIME2(7),
+        WITH (
+                RowID BIGINT ,
+                wHotelRid BIGINT,
+                wRoomRid BIGINT,
+                wIsSpecialDate CHAR(1),
+                wStartDate DATE,
+                wEndDate DATE,
+                wStatus CHAR(1) ,				
+                wSeqNo INT ,				
+                wUpdBy BIGINT ,
+                wUpdDt DATETIME2(7),
                 wDepartment VARCHAR(30)
-			);
+        );
 
 		 --better don't put everything within try, for example	     
 		    -- Try to make the transaction scope as small as possible to reduce locking
@@ -65,8 +65,7 @@ AS
                     FROM    #sDataSet_SetAllotmentHotel;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetAllotmentHotel
                             SET     RowID = @sRowID
@@ -112,34 +111,32 @@ AS
                 END; 
             IF @pActionType = 'U'
                 BEGIN
-                    UPDATE  met
-                    SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-                            met.wHotelRid = tmp.wHotelRid ,
-                            met.wRoomRid = tmp.wRoomRid ,
-                            met.wIsSpecialDate = tmp.wIsSpecialDate ,
-                            met.wStartDate = tmp.wStartDate ,
-                            met.wEndDate = tmp.wEndDate ,
-                            met.wStatus = tmp.wStatus ,
-                            met.wSeqNo = tmp.wSeqNo ,
-                            met.wUpdBy = tmp.wUpdBy ,
-                            met.wUpdDt = dbo.fnUTC8Now() ,
-                            @pAllotmentHotelRid = met.RowID,
-                            met.wDepartment = tmp.wDepartment 
-                    FROM    dbo.eAllotmentHotel AS met
-                            INNER JOIN #sDataSet_SetAllotmentHotel tmp ON met.RowID = tmp.RowID
-                    WHERE   met.RowID = tmp.RowID;
+                   UPDATE  met
+                   SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
+                      met.wHotelRid = tmp.wHotelRid ,
+                      met.wRoomRid = tmp.wRoomRid ,
+                      met.wStartDate = tmp.wStartDate ,
+                      met.wEndDate = tmp.wEndDate ,
+                      met.wStatus = tmp.wStatus ,
+                      met.wSeqNo = tmp.wSeqNo ,
+                      met.wUpdBy = tmp.wUpdBy ,
+                      met.wUpdDt = dbo.fnUTC8Now() ,
+                      @pAllotmentHotelRid = met.RowID,
+                      met.wDepartment = tmp.wDepartment 
+                   FROM dbo.eAllotmentHotel AS met
+                   INNER JOIN #sDataSet_SetAllotmentHotel tmp ON met.RowID = tmp.RowID
+                   WHERE met.RowID = tmp.RowID;                   
                 END;
             ELSE
                 IF @pActionType = 'D'
-                    BEGIN
-
-                        UPDATE  met
-                        SET     met.wStatus = 'T' ,
-                                wUpdDt = dbo.fnUTC8Now() ,
-                                wUpdBy = tmp.wUpdBy
-                        FROM    dbo.eAllotmentHotel AS met
-                                INNER JOIN #sDataSet_SetAllotmentHotel tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;                            		
+                    BEGIN                     
+                       UPDATE  met
+                       SET met.wStatus = 'T' , 
+                           wUpdDt = dbo.fnUTC8Now() ,
+                           wUpdBy = tmp.wUpdBy
+                       FROM dbo.eAllotmentHotel AS met
+                       INNER JOIN #sDataSet_SetAllotmentHotel tmp ON met.RowID = tmp.RowID
+                       WHERE met.RowID = tmp.RowID;                                                  		
                     END;    
 
             IF @sBeginTranCount = 0
@@ -173,16 +170,13 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-                                  @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
-                        @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;

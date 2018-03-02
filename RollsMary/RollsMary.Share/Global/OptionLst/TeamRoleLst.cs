@@ -23,5 +23,9 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options { get { return __lst; } }
 
         public static List<Option> OptionsAll { get { return __lstAll; } }
+
+        public static List<Option> RoleTargetOptions { get { return __lst.FindAll(s => s.Key != "MANAGEMENT" && s.Key != "MEMBER"); } }
+
+        public static List<Option> RoleTargetOptionsAll { get { return __lstAll.FindAll(s => s.Key != "MANAGEMENT" && s.Key != "MEMBER"); } }
     }
 }

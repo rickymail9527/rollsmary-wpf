@@ -1087,5 +1087,60 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetRoleTargetLst_ByHeaderResult> GetRoleTargetLst_ByHeader(GetRoleTargetRt pRt, ref string pMsg) {
+            List<GetRoleTargetLst_ByHeaderResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetRoleTargetLst_ByHeader(pRt.pDeptRid, pRt.pRole, pRt.pYearMth, pRt.pGroupID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRoleTargetLst_ByHeader", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRoleTargetDtlResult> GetRoleTargetDtl(GetRoleTargetRt pRt, ref string pMsg) {
+            List<GetRoleTargetDtlResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetRoleTargetDtl(pRt.pDeptRid, pRt.pRole, pRt.pYearMth, pRt.pGroupID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRoleTargetDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRoleTargetSetResult> SetRoleTargetSet(SetRoleTargetSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetRoleTargetSetResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetRoleTargetDtlResult>(pRt.pData).InnerXml;
+                    _pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetRoleTargetSet(_pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRoleTargetSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

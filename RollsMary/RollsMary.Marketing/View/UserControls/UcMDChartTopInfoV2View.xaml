@@ -27,7 +27,25 @@
                 <ResourceDictionary.MergedDictionaries>
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Devexpress/Template.xaml" />
                 </ResourceDictionary.MergedDictionaries>
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="AchieveBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="UserBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="PlayGrpBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="AgentGrpBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="ManagerBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="Manager2BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="Manager3BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="Manager4BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="MarkerBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="MarkerBusy2Ctrl" />
+                <uc:UcBusyCtrl x:Key="MarkerBusy3Ctrl" />
+                <uc:UcBusyCtrl x:Key="MarkerBusy4Ctrl" />
+                <uc:UcBusyCtrl x:Key="AgentBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="PlaceBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="ContactBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="KPIRankBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="KPIRankBusy2Ctrl" />
+                <uc:UcBusyCtrl x:Key="KPIMeetingBusyCtrl" />
+                <uc:UcBusyCtrl x:Key="KPIDinningBusyCtrl" />
                 <converter:AmountConvertor x:Key="AmountConvertor" />
                 <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
                 <converter:BoolToMDChartTopColumnColorConverter x:Key="BoolToMDChartTopColumnColorConverter" />
@@ -80,7 +98,7 @@
         </DockPanel.Resources>
 
         <AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <StackPanel>
                 <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Bottom">
                     <TextBlock Text="{x:Static lang:Lang.wModifiedDate}" VerticalAlignment="Bottom"/>
                     <TextBlock Text=" : " VerticalAlignment="Bottom"/>
@@ -90,9 +108,11 @@
                 <StackPanel
                     Margin="0,2,0,0"
                     HorizontalAlignment="Left"
-                    Orientation="Horizontal">
+                    Orientation="Horizontal"
+                   >
+                    
                     <!--<Image Source="../Resources/CustTop1.png" />-->
-                    <Grid>
+                    <Grid  b:AdornerBehaviour.Control="{StaticResource UserBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition />
@@ -189,7 +209,7 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>
-
+                        
                         <Border
                             Grid.Row="1"
                             Grid.Column="0"
@@ -277,7 +297,9 @@
                             </TextBlock>
                         </StackPanel>
                     </Border>-->
-                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
+                                b:AdornerBehaviour.Control="{StaticResource AgentBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding AgentBusy}"
+                                >
                         <Border
                             Width="100"
                             Height="52"
@@ -341,7 +363,9 @@
                     </StackPanel>
 
                     <!--Leader Player Grp-->
-                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                b:AdornerBehaviour.Control="{StaticResource PlayGrpBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}"
+                                >
                         <Border Height="108" Width="120" Margin="1">
                             <Border.Style>
                                 <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_Rating}">
@@ -418,7 +442,9 @@
                     </StackPanel>
 
                     <!--Leader Agent Grp-->
-                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                b:AdornerBehaviour.Control="{StaticResource AgentGrpBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}"
+                                >
                         <Border Height="108" Width="120" Margin="1">
                             <Border.Style>
                                 <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_Rating}">
@@ -518,7 +544,10 @@
                             </Style>
                         </Border.Style>
 
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130"
+                                    b:AdornerBehaviour.Control="{StaticResource KPIRankBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding KPIRankBusy}"
+                                    
+                                    >
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPerformanceRating}" />
                             <TextBlock
                                      VerticalAlignment="Bottom"
@@ -532,7 +561,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiTotalColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiTotal, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}">
+                                    Text="{Binding KpiTotal, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
@@ -565,7 +594,7 @@
                                     <TextBlock
                                     Foreground="{Binding KpiBounsColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiBouns, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiBouns, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     >
                                     <!--<TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
@@ -603,7 +632,9 @@
                             </Style>
                         </Border.Style>
 
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130" Height="160">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130" Height="160"
+                                    b:AdornerBehaviour.Control="{StaticResource ManagerBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
+                                    >
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPerformanceRating}" Margin="25" FontSize="16"/>
                             <TextBlock
                                      VerticalAlignment="Bottom"
@@ -618,7 +649,7 @@
                                     Foreground="{Binding KpiTotalColor}"
                                     FontSize="30"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiTotal, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}">
+                                    Text="{Binding KpiTotal, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
@@ -633,7 +664,9 @@
                     </Border>
 
                     <!--Member -->
-                    <Grid Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
+                          b:AdornerBehaviour.Control="{StaticResource KPIRankBusy2Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding KPIRankBusy}"
+                          >
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition />
@@ -658,7 +691,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiOnDutyColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiOnDuty, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiOnDuty, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
@@ -692,7 +725,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiAreaColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiArea, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiArea, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
@@ -713,7 +746,9 @@
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            Style="{StaticResource BorderStyle_MDChart_Rating}"
+                            
+                            >
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -722,7 +757,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiProductColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiProduct, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiProduct, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="PRODUCT" MouseAction="LeftClick" />
@@ -757,7 +792,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiInPlaceColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiInPlace, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiInPlace, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
@@ -791,7 +826,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiNewMarkerAgentColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiNewMarkerAgent, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiNewMarkerAgent, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="CREDIT" MouseAction="LeftClick" />
@@ -851,7 +886,7 @@
                                 <TextBlock
                                     Foreground="{Binding KpiBookingRatioColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiBookingRatio, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue=0}, ConverterParameter=25, StringFormat='{}{0:F1}'}"
+                                    Text="{Binding KpiBookingRatio, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="BOOKINGRATIO" MouseAction="LeftClick" />
@@ -992,7 +1027,9 @@
 
 
                     <!--Leader 收帳/總批-->
-                    <Grid Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}" >
+                    <Grid Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}" 
+                          
+                          >
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition />
@@ -1003,12 +1040,16 @@
                             <RowDefinition Height="53"/>
                             <RowDefinition Height="53"/>
                         </Grid.RowDefinitions>
+                        
+                        
                         <Border
                             Grid.Row="0"
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            Style="{StaticResource BorderStyle_MDChart_Rating}"
+                            b:AdornerBehaviour.Control="{StaticResource Manager2BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
+                            >
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -1040,7 +1081,9 @@
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            Style="{StaticResource BorderStyle_MDChart_Rating}"
+                            b:AdornerBehaviour.Control="{StaticResource Manager3BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding MeetingBusy}"
+                            >
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -1098,7 +1141,9 @@
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            Style="{StaticResource BorderStyle_MDChart_Rating}"
+                            b:AdornerBehaviour.Control="{StaticResource Manager4BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding DinningBusy}"
+                            >
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -1164,11 +1209,13 @@
                             </Border.InputBindings>
                         </Border>
 
+
                         <Border
                             Grid.Row="0"
                             Grid.Column="1"
                             MinWidth="140"
                             Margin="1"
+                            b:AdornerBehaviour.Control="{StaticResource MarkerBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}"
                             >
 
                             <Border.Style>
@@ -1218,12 +1265,12 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>-->
                         </Border>
-
                         <Border
                             Grid.Row="1"
                             Grid.Column="1"
                             MinWidth="140"
                             Margin="1"
+                            b:AdornerBehaviour.Control="{StaticResource MarkerBusy2Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}"
                             >
                             <Border.Style>
                                 <Style TargetType="Border" >
@@ -1271,12 +1318,12 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>-->
                         </Border>
-
                         <Border
                             Grid.Row="2"
                             Grid.Column="1"
                             MinWidth="140"
                             Margin="1"
+                            b:AdornerBehaviour.Control="{StaticResource MarkerBusy3Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}"
                             >
                             <Border.Style>
                                 <Style TargetType="Border" >
@@ -1331,7 +1378,9 @@
                     <!--  業績  -->
                     <Border
                         Width="240"
-                        Height="158">
+                        Height="158"
+                        
+                        >
 
                         <Border.Style>
                             <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_MainAchieve}">
@@ -1348,7 +1397,7 @@
                             </Style>
                         </Border.Style>
 
-                        <Grid>
+                        <Grid  b:AdornerBehaviour.Control="{StaticResource AchieveBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsAchieveBusy}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
                             </Grid.ColumnDefinitions>
@@ -1458,7 +1507,7 @@
                             </Style>
                         </Border.Style>
 
-                        <Grid>
+                        <Grid b:AdornerBehaviour.Control="{StaticResource PlaceBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding PlaceBusy}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
                             </Grid.ColumnDefinitions>
@@ -1543,7 +1592,7 @@
                             </Style>
                         </Border.Style>
 
-                        <Grid>
+                        <Grid b:AdornerBehaviour.Control="{StaticResource ContactBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding ContactBusy}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
                             </Grid.ColumnDefinitions>
@@ -1643,7 +1692,7 @@
                             </Style>
                         </Border.Style>
 
-                        <Grid>
+                        <Grid b:AdornerBehaviour.Control="{StaticResource MarkerBusy4Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
                             </Grid.ColumnDefinitions>

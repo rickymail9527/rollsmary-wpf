@@ -17,7 +17,6 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <providers:FerryRouteSuggestionProvider x:Key="FerryRouteSuggestionProvider" />
                 <providers:HeliRouteSuggestionProvider x:Key="HeliRouteSuggestionProvider" />
                 <providers:FerryTicketTypeSuggestionProvider x:Key="FerryTicketTypeSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -122,7 +121,7 @@
                                     DisplayMember="Title"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource ResourceKey=FerryRouteSuggestionProvider}"
+                                    Provider="{Binding FerryRouteSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                     Text="{Binding RouteName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>

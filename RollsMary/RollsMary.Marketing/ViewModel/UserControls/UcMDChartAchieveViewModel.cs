@@ -83,8 +83,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_Area,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        //ChartWidth = 470,
+                        // ChartHeight = 470,
                         ChartRotation = 45,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
 
@@ -103,8 +103,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieProductVM == null) {
                     _UcChartPieProductVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_Product,
-                        ChartWidth = 470,
-                        ChartHeight = 470, ChartRotation = 45,
+                        // ChartWidth = 470,
+                        // ChartHeight = 470,
+                        ChartRotation = 45,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
                         ChartResolveOverlappingMode = DevExpress.Xpf.Charts.ResolveOverlappingMode.JustifyAllAroundPoint
                     };
@@ -121,8 +122,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieRollingCashVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_RollingCash,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor2,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        // ChartHeight = 470,
                         ChartResolveOverlappingMode = DevExpress.Xpf.Charts.ResolveOverlappingMode.HideOverlapped
                     };
                 }
@@ -140,7 +141,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYBarForeignTourVM = new UcChartXYBarViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_ForeignTourCnt,
                         ChartWidth = 600,
-                        ChartHeight = 450
+                        ChartHeight = 400
                     };
                 }
                 return _UcChartXYBarForeignTourVM;
@@ -155,8 +156,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaMacauProductVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AreaMacauProduct,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        //ChartWidth = 470,
+                        //ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -175,8 +176,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaManilaProductVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AreaManilaProduct,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        // ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -194,8 +195,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaForeignVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AreaForeign,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor3,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        // ChartWidth = 470,
+                        // ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -212,8 +213,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaForeignProductVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AreaForeignProduct,
                         ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                        //  ChartWidth = 470,
+                        // ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 

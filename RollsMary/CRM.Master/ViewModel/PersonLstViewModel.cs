@@ -467,7 +467,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadPersonAuthData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadPersonAuthData();
             base.Preload();
         }
 

@@ -76,6 +76,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ActionBookingAdditionalExpenses.feature</DependentUpon>
     </Compile>
+    <Compile Include="Features\ActionBookingAirTicket.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ActionBookingAirTicket.feature</DependentUpon>
+    </Compile>
     <Compile Include="Infos\Agent\AgentInfoTests.cs" />
     <Compile Include="Infos\Booking\BookingInfoTests.cs" />
     <Compile Include="Infos\Inventory\InventoryInfoTests.cs" />
@@ -94,6 +99,8 @@
     <Compile Include="StepDefinitions\ActionAccountRelationshipsAnalysisSteps.cs" />
     <Compile Include="StepDefinitions\ActionAllotmentHotelSteps.cs" />
     <Compile Include="StepDefinitions\ActionBookingAdditionalExpensesSteps.cs" />
+    <Compile Include="StepDefinitions\ActionBookingAirTicketSteps.cs" />
+    <Compile Include="Helpers\Utils.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config">
@@ -115,9 +122,19 @@
       <Generator>SpecFlowSingleFileGenerator</Generator>
       <LastGenOutput>ActionBookingAdditionalExpenses.feature.cs</LastGenOutput>
     </None>
-    <None Include="packages.config" />
+    <None Include="Features\ActionBookingAirTicket.feature">
+      <Generator>SpecFlowSingleFileGenerator</Generator>
+      <LastGenOutput>ActionBookingAirTicket.feature.cs</LastGenOutput>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\CRM.Booking\CRM.Booking.csproj">
+      <Project>{5B606C75-A432-4A54-A734-EADDB8C609D3}</Project>
+      <Name>CRM.Booking</Name>
+    </ProjectReference>
     <ProjectReference Include="..\CRM.Data\CRM.Data.csproj">
       <Project>{3556EFA7-8CF2-47CF-A5C1-4A62E91B1F90}</Project>
       <Name>CRM.Data</Name>

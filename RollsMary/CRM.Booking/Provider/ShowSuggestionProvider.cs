@@ -11,7 +11,7 @@ using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class ShowSuggestionProvider : ISuggestionProvider {
+    public class ShowSuggestionProvider : ISuggestionProvider {
 
         public ShowSuggestionProvider() {
             var repository = new BookingRepository();
@@ -19,7 +19,7 @@ namespace CRM.Booking.Provider {
                 pwName = "",
                 pwStatus = "",
                 bPageNum = 1,
-                bPageSize = 99,
+                bPageSize = int.MaxValue,
                 pLangcd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

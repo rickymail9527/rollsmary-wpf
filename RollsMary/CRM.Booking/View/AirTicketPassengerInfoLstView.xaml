@@ -53,7 +53,7 @@
                                         <Button
                                             Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
-                                            IsEnabled="{Binding wPassengerBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
+                                            IsEnabled="False"
                                             Style="{StaticResource ButtonStyle_ListView_Del}" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -205,7 +205,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  狀態  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  經手人  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wUpdByName"
