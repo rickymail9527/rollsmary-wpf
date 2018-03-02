@@ -1778,8 +1778,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? LASTCHECKIN_COMPDATETIME { get; set; }
         public string LASTCHECKIN_COMPBY { get; set; }
         public string LASTCHECKIN_COMPCONTENT { get; set; }
-        public string LASTCHECKIN_COMPRECEIVED { get; set; }
-        public string LASTCHECKIN_COMPSTATUS { get; set; }
+        public char LASTCHECKIN_COMPRECEIVED { get; set; }
+        public char LASTCHECKIN_COMPSTATUS { get; set; }
     }
 
     #endregion

@@ -8593,6 +8593,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
+
         public List<GetRptMDLastCheckInRemarkResult> GetRptMDLastCheckInRemark(string pAgentCodeIn) {
             List<GetRptMDLastCheckInRemarkResult> _rtnList = new List<GetRptMDLastCheckInRemarkResult>();
             try {
@@ -8601,6 +8602,19 @@ namespace RollsMary.Data.Infos.WebApi {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDLastCheckInRemark", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentLastEntryGiftResult> SUNCRM_GetAgentLastEntryGift(string pAgentCodeIn) {
+            List<SUNCRM_GetAgentLastEntryGiftResult> _rtnList = new List<SUNCRM_GetAgentLastEntryGiftResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.SUNCRM_GetAgentLastEntryGift(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentLastEntryGift", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

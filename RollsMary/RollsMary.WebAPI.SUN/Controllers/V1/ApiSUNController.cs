@@ -3889,6 +3889,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     var Task6 = new Task<List<GetRptMDLastCheckInResult>>(() => _webApiInfo.GetRptMDLastCheckIn(_rt.agent_codein));
                     var Task7 = new Task<List<GetRptMDWinLossRateResult>>(() => _webApiInfo.GetRptMDWinLossRate(_rt.agent_codein));
                     var Task8 = new Task<List<GetRptMDLastCheckInRemarkResult>>(() => _webApiInfo.GetRptMDLastCheckInRemark(_rt.agent_codein));
+                    var Task9 = new Task<List<SUNCRM_GetAgentLastEntryGiftResult>>(() => _webApiInfo.SUNCRM_GetAgentLastEntryGift(_rt.agent_codein));
 
                     Task1.Start();
                     Task2.Start();
@@ -3898,8 +3899,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     Task6.Start();
                     Task7.Start();
                     Task8.Start();
+                    Task9.Start();
 
-                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5, Task6, Task7, Task8);
+                    Task.WaitAll(Task1, Task2, Task3, Task4, Task5, Task6, Task7, Task8, Task9);
 
                     List<GetRptMDWinLossInfoV2Result> _infoLst = Task1.Result;
                     List<GetAgentRelationResult> _relationLst = Task2.Result;
@@ -3909,6 +3911,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<GetRptMDLastCheckInResult> _rptMDLastCheckInLst = Task6.Result;
                     List<GetRptMDWinLossRateResult> _rptMDWinLossRateLst = Task7.Result;
                     List<GetRptMDLastCheckInRemarkResult> _rptMDLastCheckInRemarkLst = Task8.Result;
+                    List<SUNCRM_GetAgentLastEntryGiftResult> _agentLastEntryGiftLst = Task9.Result;
 
                     if (_infoLst != null) {
                         foreach (GetRptMDWinLossInfoV2Result _m in _infoLst) {
@@ -4115,6 +4118,43 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
 
                     }
+
+                    decimal _totalAmount = 0;
+                    if (_rptMDLastCheckInLst != null) {
+                        int _rowNum = 1;
+
+                        foreach (SUNCRM_GetAgentLastEntryGiftResult _m in _agentLastEntryGiftLst) {
+                            /*
+                                4- LASTCHECKIN_COMPROWID 
+                                4- LASTCHECKIN_COMPCATEGORY [上次入場禮遇類型]
+                                4- LASTCHECKIN_COMPSUBCATEGORY [上次入場禮遇子類型]
+                                4- LASTCHECKIN_COMPDATETIME [上次入場禮遇日期時間]
+                                4- LASTCHECKIN_COMPBY [上次入場禮遇負責人] 
+                                4- LASTCHECKIN_COMPCONTENT [上次入場禮遇內容]
+                                4- LASTCHECKIN_COMPRECEIVED [上次入場禮遇已接收]
+                                4- LASTCHECKIN_COMPSTATUS [上次入場禮遇狀態] 
+                            */
+
+                            _LASTCHECKIN_COMPDATA.Add(new LASTCHECKIN_COMPDATA() {
+                                LASTCHECKIN_COMPROWID = _m.RowID,
+                                LASTCHECKIN_COMPCATEGORY = _m.wTitle,
+                                LASTCHECKIN_COMPSUBCATEGORY = _m.wSubTitle,
+                                LASTCHECKIN_COMPDATETIME = _m.wUpdDt,
+                                LASTCHECKIN_COMPBY = _m.wUpdByName,
+                                LASTCHECKIN_COMPCONTENT = _m.wRemark,
+                                LASTCHECKIN_COMPRECEIVED = _m.wIsReceived,
+                                LASTCHECKIN_COMPSTATUS = _m.wStatus
+                            });
+
+                            _totalAmount += _m.wAmount;
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
+                    _rtn.LASTCHECKIN_COMPAMOUNTINHKD = _totalAmount;
 
                     _rtn.DataSet_InfoV2 = _DataSet_InfoV2;
                     _rtn.DataSet_CreditV2 = _DataSet_CreditV2;
