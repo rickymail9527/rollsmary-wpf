@@ -50930,7 +50930,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 支援各館分配表記錄.
+        ///   Looks up a localized string similar to 支援各館分配記錄.
         /// </summary>
         public static string typeACCOUNTINGSUPPORTCOMPDTL_Core {
             get {
@@ -50939,7 +50939,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 支援各館分配表管理.
+        ///   Looks up a localized string similar to 支援各館分配管理.
         /// </summary>
         public static string typeACCOUNTINGSUPPORTCOMPLST_Core {
             get {
@@ -56168,7 +56168,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 業績分紅表記錄.
+        ///   Looks up a localized string similar to 業績分紅記錄.
         /// </summary>
         public static string typeINCOMEDIVIDENDDTL_Core {
             get {
@@ -56177,7 +56177,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 業績分紅表管理.
+        ///   Looks up a localized string similar to 業績分紅管理.
         /// </summary>
         public static string typeINCOMEDIVIDENDLST_Core {
             get {
@@ -56195,7 +56195,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 薪金調整表記錄.
+        ///   Looks up a localized string similar to 薪金調整記錄.
         /// </summary>
         public static string typeINCOMEDTL_Core {
             get {
@@ -56204,7 +56204,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 薪金調整表管理.
+        ///   Looks up a localized string similar to 薪金調整管理.
         /// </summary>
         public static string typeINCOMELST_Core {
             get {
@@ -58490,7 +58490,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 澳門區各項攤分.
+        ///   Looks up a localized string similar to 各項攤分表.
         /// </summary>
         public static string typeRACCOUNTINGSHAREDITEM_Report {
             get {
