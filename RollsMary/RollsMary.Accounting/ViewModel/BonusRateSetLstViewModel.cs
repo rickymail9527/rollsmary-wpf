@@ -47,10 +47,14 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
-            Set_CommandEnable(CommandLst.DelCommand, false);        
-            _spvm.UcDateVM.wYearMth =  DateTime.UtcNow.AddHours(8).ToString("yyyyMM");   // LoginInfo.wYearMth;
+            Set_CommandEnable(CommandLst.DelCommand, false);
+
+            if (IsInitState) {
+                _spvm.UcDateVM.wYearMth = DateTime.UtcNow.AddHours(8).ToString("yyyyMM");   // LoginInfo.wYearMth;
+            }
 
             Run_Base_Command(CommandLst.SearchCommand);
+            IsInitState = false;
             base.Preload();
         }
 
@@ -95,7 +99,7 @@ namespace RollsMary.Accounting.ViewModel {
             ActionType _actionType = (ActionType)Enum.Parse(typeof(ActionType), pActionType);
             ModelBase _param = new ModelBase();
 
-            switch (_actionType) {             
+            switch (_actionType) {
 
                 case ActionType.EDIT:
                     _param.bActionType = ActionType.EDIT;

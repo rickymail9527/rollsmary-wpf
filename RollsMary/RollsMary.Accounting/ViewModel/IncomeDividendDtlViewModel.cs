@@ -46,7 +46,7 @@ namespace RollsMary.Accounting.ViewModel {
                 _rc = (GetAccountingIncomeLstResult)ParamIn.bData;
                 __curLocationGrp = _rc.wLocationGrp;
                 __curYearMth = _rc.wYearMth;
-                SetDtlTitleName(Lang.typeINCOMEDIVIDENDDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeINCOMEDIVIDENDDTL_Core + ": " + _rc.wLocationName + " - " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
                 LoadData();
             }

@@ -32,6 +32,7 @@ namespace RollsMary.Accounting.ViewModel {
         private IAccountingRepository __repository = new AccountingRepository();
         private string __curYearMth = "";
         private string __curLocationGrp = "";
+        private string __curLocationGrpName = "";
         private string __showType = "";
         private List<MultipleSelection<string>> __CompNoXMLKeys;
         private List<MultipleSelection<string>> __MiscItemXMLKeys;
@@ -56,6 +57,7 @@ namespace RollsMary.Accounting.ViewModel {
                     GetAccountingMiscLstResult _rc = new GetAccountingMiscLstResult();
                     _rc = (GetAccountingMiscLstResult)ParamIn.bData;
                     __curLocationGrp = _rc.wLocationGrp;
+                    __curLocationGrpName = _rc.wLocationName + " - ";
                     __curYearMth = _rc.wYearMth;
                     IsVisLocation = Visibility.Visible;
                     IsVisGroup = Visibility.Collapsed;
@@ -65,13 +67,14 @@ namespace RollsMary.Accounting.ViewModel {
                     GetAccountingMiscLstByGrpResult _rc = new GetAccountingMiscLstByGrpResult();
                     _rc = (GetAccountingMiscLstByGrpResult)ParamIn.bData;
                     __curLocationGrp = "";
+                    __curLocationGrpName = "";
                     __curYearMth = _rc.wYearMth;
                     IsVisLocation = Visibility.Collapsed;
                     IsVisGroup = Visibility.Visible;
                     LoadMiscTitle();
                 }
 
-                SetDtlTitleName(Lang.typeMISCDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeMISCDTL_Core + ": " + __curLocationGrpName + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
                 LoadData();
             }
