@@ -102,9 +102,9 @@
                                     </GridViewColumn>
                                     <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByName}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

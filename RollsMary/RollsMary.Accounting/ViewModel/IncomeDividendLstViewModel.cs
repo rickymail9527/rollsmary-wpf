@@ -51,12 +51,14 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+            if (IsInitState) {
+                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                } else {
+                    _spvm.UcList1VM.SelectedValue = "";
+                }
             }
-            else {
-                _spvm.UcList1VM.SelectedValue = "";
-            }
+            IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -110,6 +112,7 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Run_AddCommand() {
             GetAccountingIncomeLstResult _result = new GetAccountingIncomeLstResult();
             _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+            _result.wLocationName = _spvm.UcList1VM.SelectedItem.Title;
             _result.wYearMth = _spvm.UcDateVM.wYearMth;
 
             ModelBase _param = new ModelBase();

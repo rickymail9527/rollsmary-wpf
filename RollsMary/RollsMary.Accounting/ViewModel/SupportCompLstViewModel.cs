@@ -18,7 +18,7 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Accounting.ViewModel {
-   public class SupportCompLstViewModel : ViewModelBase {
+    public class SupportCompLstViewModel : ViewModelBase {
         public override void Cleanup() {
             if (_spvm != null) {
                 _spvm.Cleanup();
@@ -50,12 +50,14 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+            if (IsInitState) {
+                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                } else {
+                    _spvm.UcList1VM.SelectedValue = "";
+                }
             }
-            else {
-                _spvm.UcList1VM.SelectedValue = "";
-            }
+            IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -88,8 +90,7 @@ namespace RollsMary.Accounting.ViewModel {
             if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
                 return false;
-            }
-            else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
+            } else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
                 return false;
             }
@@ -104,6 +105,7 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Run_AddCommand() {
             GetAccountingIncomeLstResult _result = new GetAccountingIncomeLstResult();
             _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+            _result.wLocationName = _spvm.UcList1VM.SelectedItem.Title;
             _result.wYearMth = _spvm.UcDateVM.wYearMth;
 
             ModelBase _param = new ModelBase();
@@ -251,16 +253,14 @@ namespace RollsMary.Accounting.ViewModel {
                     if (_u.wRecordCount > 0) {
                         IncomeLst = new ObservableCollection<GetAccountingIncomeLstResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
-                    }
-                    else {
+                    } else {
                         //ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.txtLocation);
                         if (IncomeLst != null) {
                             IncomeLst.Clear();
                         }
                         _UcPagerVM.RecordCount = 0;
                     }
-                }
-                else {
+                } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     if (IncomeLst != null) {
                         IncomeLst.Clear();
@@ -268,8 +268,7 @@ namespace RollsMary.Accounting.ViewModel {
                     _UcPagerVM.RecordCount = 0;
                 }
 
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -321,11 +320,9 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                 }
 
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -358,8 +355,7 @@ namespace RollsMary.Accounting.ViewModel {
                     if (_rtn.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
                         LoadData();
-                    }
-                    else {
+                    } else {
                         ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
                     }
                 }
@@ -393,33 +389,27 @@ namespace RollsMary.Accounting.ViewModel {
                                 throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
                             }
                             Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
-                        }
-                        else {
+                        } else {
                             _isNoData = true;
                             ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
                         }
-                    }
-                    else {
+                    } else {
                         //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
                     }
-                }
-                catch (Share.Helper.CustomException _ce) {
+                } catch (Share.Helper.CustomException _ce) {
                     _isNoData = true;
                     ShowMessage(_ce.dialogType, _ce.Message);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     _isNoData = true;
                     throw ex;
-                }
-                finally {
+                } finally {
                     this.IsBusy = false;
                     bool _isShowMsg = (_isNoData) ? false : true;
                     bool _isRemoveProgress = (_isNoData) ? true : false;
                     SetTaskInProgress(false, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.EXPORT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
 
                 }
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }

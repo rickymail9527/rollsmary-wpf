@@ -53,7 +53,7 @@ namespace RollsMary.Accounting.ViewModel {
                 //    IsVisCard = Visibility.Collapsed;
                 //    IsVisWinLossDividends = Visibility.Collapsed;
                 //}
-                SetDtlTitleName(Lang.typeACCOUNTINGSUPPORTCOMPDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeACCOUNTINGSUPPORTCOMPDTL_Core + ": " + _rc.wLocationName + " - " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
                 LoadData();
             }
             IsInitState = false;

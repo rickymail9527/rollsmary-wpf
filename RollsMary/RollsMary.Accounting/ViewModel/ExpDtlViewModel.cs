@@ -48,14 +48,14 @@ namespace RollsMary.Accounting.ViewModel {
                 _rc = (GetAccountingMiscLstResult)ParamIn.bData;
                 __curLocationGrp = _rc.wLocationGrp;
                 __curYearMth = _rc.wYearMth;
-                SetDtlTitleName(Lang.typeEXPDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeEXPDTL_Core + ": " + _rc.wLocationName + " - " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
-                if (__curLocationGrp != "philip02") {                    
+                if (__curLocationGrp != "philip02") {
                     IsVisExpense = Visibility.Visible;
                     IsVisRolling = Visibility.Visible;
                     IsVisCommission = Visibility.Visible;
                     IsVisCurrency = Visibility.Collapsed;
-                } else {                    
+                } else {
                     IsVisExpense = Visibility.Collapsed;
                     IsVisRolling = Visibility.Collapsed;
                     IsVisCommission = Visibility.Collapsed;

@@ -50,12 +50,14 @@ namespace RollsMary.Accounting.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
-
-            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-            } else {
-                _spvm.UcList1VM.SelectedValue = "";
+            if (IsInitState) {
+                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                } else {
+                    _spvm.UcList1VM.SelectedValue = "";
+                }
             }
+            IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -77,13 +79,13 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Run_ResetCommand() {
+
             if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
                 _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
             } else {
                 _spvm.UcList1VM.SelectedValue = "";
             }
             _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
-
 
             Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
@@ -107,6 +109,7 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Run_AddCommand() {
             GetAccountingIncomeLstResult _result = new GetAccountingIncomeLstResult();
             _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+            _result.wLocationName = _spvm.UcList1VM.SelectedItem.Title;
             _result.wYearMth = _spvm.UcDateVM.wYearMth;
 
             ModelBase _param = new ModelBase();
@@ -119,10 +122,10 @@ namespace RollsMary.Accounting.ViewModel {
         private void CreatePageDtl(ModelBase pParam) {
             CreatePage(typeof(IncomeDtlView).Module.Name, typeof(IncomeDtlView).FullName, "INCOMEDTL", pParam, pParam.bActionType);
         }
-        
-        private void OnExportData() {           
+
+        private void OnExportData() {
             string strExtend = string.Format("pReport=RINCOMEREPORT&pLocationGrp={0}&pGroup={1}&pYearMth={2}",
-            _spvm.UcList1VM.SelectedValue, __curGrp, _spvm.UcDateVM.wYearMth, "A");           
+            _spvm.UcList1VM.SelectedValue, __curGrp, _spvm.UcDateVM.wYearMth, "A");
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
