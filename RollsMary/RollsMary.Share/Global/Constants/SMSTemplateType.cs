@@ -243,9 +243,12 @@
 
         //SunPeople越南峴港內部訊息優化 越南場面電投
         public const string SMS_PLACE_LOCATION_TEL = "SMS_PLACE_LOCATION_TEL";
-		
-		//針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
+
+        //針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
         public const string SMS_IOUWARN_ONEDAYTOOVERDUE = "SMS_IOUWARN_ONEDAYTOOVERDUE";
 
+        //越南禮遇金
+        public const string SMS_MONTH_END_SETTLE_REWARDS = "SMS_MONTH_END_SETTLE_REWARDS";
+        public const string SMS_MONTH_END_SETTLE_CANCEL_REWARDS = "SMS_MONTH_END_SETTLE_CANCEL_REWARDS";
     }
 }

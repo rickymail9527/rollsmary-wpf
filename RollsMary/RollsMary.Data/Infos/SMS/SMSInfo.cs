@@ -1815,6 +1815,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP://場面玩家行程SMS(R#43084,OP#15883)
+                                #region SMS_CUSTWINLOSS_GAMBLERS_TRIP
                                 _CustWinLossLst = _dc.GetSMSCustWinLoss(pRt.pRowID).ToList();
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
                                 _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
@@ -1915,7 +1916,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _dataHeader.wUsrID : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName);
                                 _globalModel.wGlobalAuthBy = "";
                                 break;
-
+                            #endregion
                             case SMSTemplateType.SMS_ROLLING_CASH:
                                 #region SMS_ROLLING_CASH
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH.ToString()) {
@@ -1993,6 +1994,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX:
                             case SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX:
                                 #region SMS_MONTH_END_SETTLE_COMPLEX||SMS_MONTH_END_SETTLE_CANCEL_COMPLEX
+                                bool _hasH_PaidRewards = false;
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "Settle";
@@ -2011,9 +2013,54 @@ namespace RollsMary.Data.Infos.SMS {
                                 _commStr = "";
 
                                 foreach (var item in _ComplexCommSummaryByGuid.OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
-                                    _commStr += "||" + item.wCurrCode + "," + item.wComm + "," + item.wLocationCName + "," + item.wLocation;
-
+                                    if (item.wTranType == "H_Paid")
+                                        _commStr += "||" + item.wCurrCode + "," + item.wComm + "," + item.wLocationCName + "," + item.wLocation;
+                                    else if (item.wTranType == "H_Paid_Rewards")
+                                        _hasH_PaidRewards = true;
                                 }
+
+                                _SettleTranComplex.wWrittenLang = _agent.wWrittenLang;
+                                _SettleTranComplex.wCageCName = pRt.pCageCName;
+                                _SettleTranComplex.wCageEName = pRt.pCageEName;
+                                _SettleTranComplex.wCommStr = _commStr;
+                                _SettleTranComplex.wChipBalanceStr = _dc.GetSMSChipBalance(_SettleTranComplex.wAgentCodeIn).FirstOrDefault().wChipBalance;
+                                _smsDataObj = _SettleTranComplex;
+
+                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SettleTranComplex.wPaidByUsrId : (_SettleTranComplex.wPaidByUsrId + " " + _SettleTranComplex.wPaidByCName);
+                                _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SettleTranComplex.wAuthByUsrId : (_SettleTranComplex.wAuthByUsrId + " " + _SettleTranComplex.wAuthByCName);
+
+                                if (_hasH_PaidRewards) {
+                                    SetTransferSMSRt _tmpRt = pRt;
+                                    _tmpRt.pSMSType = pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX ? SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS : SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS;
+                                    _rtnSMSList = SetTransferSMS(_tmpRt, ref pMsg);
+                                }
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS:
+                            case SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS:
+                                #region SMS_MONTH_END_SETTLE_REWARDS||SMS_MONTH_END_SETTLE_CANCEL_REWARDS
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "Settle";
+                                _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS ? TemplateType.SMS_MONTH_END_SETTLE_REWARDS : TemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS;
+                                _smsTemplateType = pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS ? SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS : SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS;
+                                _smsRecipientType = RecipientType.AGENT;
+                                // pRt.pSMSSettleTranModel.wWrittenLang = _agent.wWrittenLang;
+                                //_smsDataObj = pRt.pSMSSettleTranModel;
+
+                                if (pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS)
+                                    _SettleTranComplex = _dc.GetSMSSettleTranByGuid(pRt.pGuid).Where(s => s.wStatus == 'X').Select(s => s.CastWithPropertyNames<SMSSettleTranComplexModel>()).FirstOrDefault();
+                                else
+                                    _SettleTranComplex = _dc.GetSMSSettleTranByGuid(pRt.pGuid).Select(s => s.CastWithPropertyNames<SMSSettleTranComplexModel>()).FirstOrDefault();
+
+                                _ComplexCommSummaryByGuid = _dc.GetComplexCommSummaryByGuid(pRt.pGuid).ToList();
+                                _commStr = "";
+
+                                foreach (var item in _ComplexCommSummaryByGuid.OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                                    if (item.wTranType == "H_Paid_Rewards")
+                                        _commStr += "||" + item.wCurrCode + "," + item.wComm + "," + item.wLocationCName + "," + item.wLocation;
+                                }
+
                                 _SettleTranComplex.wWrittenLang = _agent.wWrittenLang;
                                 _SettleTranComplex.wCageCName = pRt.pCageCName;
                                 _SettleTranComplex.wCageEName = pRt.pCageEName;
