@@ -579,35 +579,35 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override bool Before_SaveCommand() {
             foreach (GetSettleItemSetResult s in SettleItemSetLst) {
-                s.wCommRateTot = (decimal)(s.wCompCommRate + s.wCommRate01 + s.wCommRate02 + s.wCommRate03 + s.wCommRate04 + s.wCommRate05 +
-                       (s.wCommRate06 ?? 0) + (s.wCommRate07 ?? 0) + (s.wCommRate08 ?? 0) + (s.wCommRate09 ?? 0) + (s.wCommRate ?? 0) + (s.wIntroCommRate01 ?? 0) + (s.wIntroCommRate02 ?? 0) +
-                       (s.wRewardsCommRate01 ?? 0));
+                //s.wCommRateTot = (decimal)(s.wCompCommRate + s.wCommRate01 + s.wCommRate02 + s.wCommRate03 + s.wCommRate04 + s.wCommRate05 +
+                //       (s.wCommRate06 ?? 0) + (s.wCommRate07 ?? 0) + (s.wCommRate08 ?? 0) + (s.wCommRate09 ?? 0) + (s.wCommRate ?? 0) + (s.wIntroCommRate01 ?? 0) + (s.wIntroCommRate02 ?? 0) +
+                //       (s.wRewardsCommRate01 ?? 0));
 
-                s.wDrinkRateTot = (decimal)(s.wCompDrinkRate + s.wDrinkRate01 + s.wDrinkRate02 + s.wDrinkRate03 + s.wDrinkRate04 + s.wDrinkRate05 +
-                    (s.wDrinkRate06 ?? 0) + (s.wDrinkRate07 ?? 0) + (s.wDrinkRate08 ?? 0) + (s.wDrinkRate09 ?? 0) + (s.wDrinkRate ?? 0) + (s.wIntroDrinkRate01 ?? 0) + (s.wIntroDrinkRate02 ?? 0) +
-                    (s.wRewardsDrinkRate01 ?? 0));
+                //s.wDrinkRateTot = (decimal)(s.wCompDrinkRate + s.wDrinkRate01 + s.wDrinkRate02 + s.wDrinkRate03 + s.wDrinkRate04 + s.wDrinkRate05 +
+                //    (s.wDrinkRate06 ?? 0) + (s.wDrinkRate07 ?? 0) + (s.wDrinkRate08 ?? 0) + (s.wDrinkRate09 ?? 0) + (s.wDrinkRate ?? 0) + (s.wIntroDrinkRate01 ?? 0) + (s.wIntroDrinkRate02 ?? 0) +
+                //    (s.wRewardsDrinkRate01 ?? 0));
 
 
-                SettleItemSetDef = GetSettleItemSetDef(s.wCurrCode, s.wChipCode, s.wPlayTypeCode ?? "");
-                // Check not greater than default setting
-                if (SettleItemSetDef != null) {
-                    SettleItemSetDef.wCommRateTot = (decimal)(SettleItemSetDef.wCompCommRate + SettleItemSetDef.wCommRate01 + SettleItemSetDef.wCommRate02 + SettleItemSetDef.wCommRate03 + SettleItemSetDef.wCommRate04 + SettleItemSetDef.wCommRate05 +
-                       (SettleItemSetDef.wCommRate06 ?? 0) + (SettleItemSetDef.wCommRate07 ?? 0) + (SettleItemSetDef.wCommRate08 ?? 0) + (SettleItemSetDef.wCommRate09 ?? 0) + (SettleItemSetDef.wCommRate ?? 0) +
-                       (SettleItemSetDef.wRewardsCommRate01 ?? 0));
+                //SettleItemSetDef = GetSettleItemSetDef(s.wCurrCode, s.wChipCode, s.wPlayTypeCode ?? "");
+                //// Check not greater than default setting
+                //if (SettleItemSetDef != null) {
+                //    SettleItemSetDef.wCommRateTot = (decimal)(SettleItemSetDef.wCompCommRate + SettleItemSetDef.wCommRate01 + SettleItemSetDef.wCommRate02 + SettleItemSetDef.wCommRate03 + SettleItemSetDef.wCommRate04 + SettleItemSetDef.wCommRate05 +
+                //       (SettleItemSetDef.wCommRate06 ?? 0) + (SettleItemSetDef.wCommRate07 ?? 0) + (SettleItemSetDef.wCommRate08 ?? 0) + (SettleItemSetDef.wCommRate09 ?? 0) + (SettleItemSetDef.wCommRate ?? 0) +
+                //       (SettleItemSetDef.wRewardsCommRate01 ?? 0));
 
-                    SettleItemSetDef.wDrinkRateTot = (decimal)(SettleItemSetDef.wCompDrinkRate + SettleItemSetDef.wDrinkRate01 + SettleItemSetDef.wDrinkRate02 + SettleItemSetDef.wDrinkRate03 + SettleItemSetDef.wDrinkRate04 + SettleItemSetDef.wDrinkRate05 +
-                                    (SettleItemSetDef.wDrinkRate06 ?? 0) + (SettleItemSetDef.wDrinkRate07 ?? 0) + (SettleItemSetDef.wDrinkRate08 ?? 0) + (SettleItemSetDef.wDrinkRate09 ?? 0) + (SettleItemSetDef.wDrinkRate ?? 0) +
-                                    (SettleItemSetDef.wRewardsDrinkRate01 ?? 0));
+                //    SettleItemSetDef.wDrinkRateTot = (decimal)(SettleItemSetDef.wCompDrinkRate + SettleItemSetDef.wDrinkRate01 + SettleItemSetDef.wDrinkRate02 + SettleItemSetDef.wDrinkRate03 + SettleItemSetDef.wDrinkRate04 + SettleItemSetDef.wDrinkRate05 +
+                //                    (SettleItemSetDef.wDrinkRate06 ?? 0) + (SettleItemSetDef.wDrinkRate07 ?? 0) + (SettleItemSetDef.wDrinkRate08 ?? 0) + (SettleItemSetDef.wDrinkRate09 ?? 0) + (SettleItemSetDef.wDrinkRate ?? 0) +
+                //                    (SettleItemSetDef.wRewardsDrinkRate01 ?? 0));
 
-                    if (s.wCommRateTot > SettleItemSetDef.wCommRateTot || s.wCommRateTot < 0) {
-                        ShowMessage(DialogType.Caution, Lang.txtMsgInfoCommRateGreatThanDefaultOrNegative);
-                        return false;
-                    }
-                    if (s.wDrinkRateTot > SettleItemSetDef.wDrinkRateTot || s.wDrinkRateTot < 0) {
-                        ShowMessage(DialogType.Caution, Lang.txtMsgInfoCommRateGreatThanDefaultOrNegative);
-                        return false;
-                    }
-                }
+                //    if (s.wCommRateTot > SettleItemSetDef.wCommRateTot || s.wCommRateTot < 0) {
+                //        ShowMessage(DialogType.Caution, Lang.txtMsgInfoCommRateGreatThanDefaultOrNegative);
+                //        return false;
+                //    }
+                //    if (s.wDrinkRateTot > SettleItemSetDef.wDrinkRateTot || s.wDrinkRateTot < 0) {
+                //        ShowMessage(DialogType.Caution, Lang.txtMsgInfoCommRateGreatThanDefaultOrNegative);
+                //        return false;
+                //    }
+                //}
 
                 //Check Reward Comm || Reward Drink > 0 Then Check Agent Exist
                 if ((s.wRewardsCommRate01 > 0 || s.wRewardsDrinkRate01 > 0) && String.IsNullOrEmpty(s.wRewardsCodeIn01)) {
