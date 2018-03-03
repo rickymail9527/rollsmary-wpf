@@ -511,17 +511,6 @@
       <Column Name="wChipBalance" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetComplexCommSummaryByGuid" Method="GetComplexCommSummaryByGuid">
-    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetComplexCommSummaryByGuidResult">
-      <Column Name="wSettleTranNo" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wComm" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wLocationCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentIOUOutstandingHKD" Method="GetAgentIOUOutstandingHKD">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentIOUOutstandingHKDResult">
@@ -2301,6 +2290,18 @@
       <Column Name="wPreTripMsg" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wCurTripMsg" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wMDAgentFollowStr" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetComplexCommSummaryByGuid" Method="GetComplexCommSummaryByGuid">
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetComplexCommSummaryByGuidResult">
+      <Column Name="wSettleTranNo" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wComm" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLocationCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
