@@ -467,5 +467,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTeamMember_ByUsr")]
         SetTeamMember_ByUsrRp SetTeamMember_ByUsr(SetTeamMember_ByUsrRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCategoryLst_ByAgentCodeIn")]
+        GetAgentCategoryLst_ByAgentCodeInRp GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt);
     }
 }

@@ -45024,6 +45024,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口.
+        /// </summary>
+        public static string txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC {
+            get {
+                return ResourceManager.GetString("txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 海外貸款.
         /// </summary>
         public static string txtSpecialMarker_F {
@@ -60646,6 +60655,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSPALST_Core {
             get {
                 return ResourceManager.GetString("typeSPALST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口設定記錄.
+        /// </summary>
+        public static string typeSPECIALAGENTCATEGORYDTL_Core {
+            get {
+                return ResourceManager.GetString("typeSPECIALAGENTCATEGORYDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口設定管理.
+        /// </summary>
+        public static string typeSPECIALAGENTCATEGORYLST_Core {
+            get {
+                return ResourceManager.GetString("typeSPECIALAGENTCATEGORYLST_Core", resourceCulture);
             }
         }
         

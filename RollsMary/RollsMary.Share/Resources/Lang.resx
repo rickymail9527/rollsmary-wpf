@@ -24725,7 +24725,7 @@
     <value>實際出席人數</value>
   </data>
   <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
-    <value>邀請戶口已存在，重覆匯入將取代原來的資料，是否要繼續進行？</value>
+    <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
   </data>
   <data name="Msg_ImportExistsCustomeForWaiting" xml:space="preserve">
     <value>戶口下已存在客戶姓名，是否繼續匯入</value>
@@ -24838,35 +24838,17 @@
   <data name="txtCustomerIDNo" xml:space="preserve">
     <value>客人ID</value>
   </data>
-  <data name="txtTransferOut" xml:space="preserve">
-     <value>轉出</value>
-  </data>
   <data name="txtGreen" xml:space="preserve">
     <value>綠色</value>
   </data>
   <data name="txtAllotment" xml:space="preserve">
     <value>預設</value>
   </data>
-  <data name="txtRequest" xml:space="preserve">
-    <value>需求</value>
-  </data>
   <data name="txtCompleted" xml:space="preserve">
     <value>完成</value>
   </data>
   <data name="txtYear" xml:space="preserve">
     <value>年</value>
-  </data>
-  <data name="yuan" xml:space="preserve">
-    <value>元</value>
-  </data>
-  <data name="txtGuestAttendInfo" xml:space="preserve">
-    <value>出席賓客名單</value>
-  </data>
-  <data name="wConfirmGuestAttend" xml:space="preserve">
-    <value>確認出席人數</value>
-  </data>
-  <data name="wRealGuestAttend" xml:space="preserve">
-    <value>實際出席人數</value>
   </data>
   <data name="txtLocalAreaNetwork" xml:space="preserve">
     <value>區域連線</value>
@@ -24979,15 +24961,6 @@
   <data name="txtRegionAccount" xml:space="preserve">
     <value>地區使用戶口</value>
   </data>
-  <data name="txtNumberCount" xml:space="preserve">
-    <value>數</value>
-  </data>
-  <data name="txtTelbetRolling" xml:space="preserve">
-    <value>電投轉碼</value>
-  </data>
-  <data name="txteTelbetRolling" xml:space="preserve">
-    <value>好e投轉碼</value>
-  </data>
   <data name="typeRROLLTRANNATIONLOGRPT_Core" xml:space="preserve">
     <value>帳房轉碼省/縣/市報表</value>
   </data>
@@ -25085,19 +25058,19 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床&#13;房型</value>
+    <value>大床房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床&#13;房型</value>
+    <value>雙床房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間&#13;數量</value>
+    <value>房間數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住&#13;天數</value>
+    <value>入住天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25130,10 +25103,10 @@
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後&#13;修改人</value>
+    <value>最後修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後&#13;修改日期</value>
+    <value>最後修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -25146,12 +25119,6 @@
   </data>
   <data name="txtYearMonthFormat" xml:space="preserve">
     <value>yyyy年MM月</value>
-  </data>
-  <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
-    <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
-  </data>
-  <data name="Msg_ImportExistsCustomeForWaiting" xml:space="preserve">
-    <value>戶口下已存在客戶姓名，是否繼續匯入</value>
   </data>
   <data name="Msg_NoMDBoss" xml:space="preserve">
     <value>找不到戶口授權人 : 幕佬-MD提供</value>
@@ -25197,9 +25164,6 @@
   </data>
   <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
     <value>此電話號碼未有登錄apps</value>
-  </data>
-  <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
-    <value>沒有銷售產品, 不可更改為- 完成</value>
   </data>
   <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
     <value>凍結柴本金(萬)</value>
@@ -25633,7 +25597,7 @@
   <data name="typeRAGENTTYPERPT_Report" xml:space="preserve">
     <value>戶口身份判定報表</value>
   </data>
-  <data name="txtNumOfMonth"  xml:space="preserve">
+  <data name="txtNumOfMonth" xml:space="preserve">
     <value>結算週期前(月)</value>
   </data>
   <data name="global_txtAgentAccountType_G01" xml:space="preserve">
@@ -25867,9 +25831,6 @@
   <data name="txtMDChartGroupType_ContactTypeCnt_MEETING" xml:space="preserve">
     <value>本月接觸類型 - 約見</value>
   </data>
-  <data name="txtMDChartGroupType_AgentComplaintCnt" xml:space="preserve">
-    <value>需求及投訴個案</value>
-  </data>  
   <data name="typeChip_Lose" xml:space="preserve">
     <value>輸錢</value>
   </data>
@@ -26014,9 +25975,6 @@
   <data name="txtGamblersTripSMS" xml:space="preserve">
     <value>玩家行程訊息</value>
   </data>
-  <data name="typeRMDMANAGEKPIRPT_Report" xml:space="preserve">
-    <value>MD KPI管理報表</value>
-  </data>
   <data name="txtNewCreditAgentUsage_NotUsed" xml:space="preserve">
     <value>新增批額使用狀況 - 未使用</value>
   </data>
@@ -26076,7 +26034,7 @@
   </data>
   <data name="txtTeamMemberCompare" xml:space="preserve">
     <value>組員比較</value>
-  </data>  
+  </data>
   <data name="typeTEAMMEMBERBYUSRDTL_Core" xml:space="preserve">
     <value>員工組別管理</value>
   </data>
@@ -26178,5 +26136,14 @@
   </data>
   <data name="wRewardsCutOff10K" xml:space="preserve">
     <value>禮遇金(萬)</value>
+  </data>
+  <data name="typeSPECIALAGENTCATEGORYDTL_Core" xml:space="preserve">
+    <value>特批營運B數戶口設定記錄</value>
+  </data>
+  <data name="typeSPECIALAGENTCATEGORYLST_Core" xml:space="preserve">
+    <value>特批營運B數戶口設定管理</value>
+  </data>
+  <data name="txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC" xml:space="preserve">
+    <value>特批營運B數戶口</value>
   </data>
 </root>

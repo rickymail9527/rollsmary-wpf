@@ -1751,5 +1751,26 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetAgentCategoryLst_ByAgentCodeInResult> GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentCategoryLst_ByAgentCodeInResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetAgentCategoryLst_ByAgentCodeIn(pRt.pType, pRt.pAgentCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentCategoryLst_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
     }
 }
