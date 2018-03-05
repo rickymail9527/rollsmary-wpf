@@ -1810,7 +1810,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _smsDataObj = _dataHeader;
 
-                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? (_dataHeader.wUsrID + "(user://{" + _dataHeader.wUsrID + "})") : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName + "(user://{" + _dataHeader.wUsrID + "})");
+                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? ("[" + _dataHeader.wUsrID + "](user://" + _dataHeader.wUsrID + ")") : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName + "(user://{" + _dataHeader.wUsrID + "})");
                                 _globalModel.wGlobalAuthBy = "";
                                 break;
                             #endregion
