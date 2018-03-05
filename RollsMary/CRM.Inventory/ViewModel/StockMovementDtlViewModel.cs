@@ -443,7 +443,7 @@ namespace CRM.Inventory.ViewModel {
         public ObservableCollection<GetStockMovementDtlLstResult> StockMovementDtlLstData {
             get { return __stockMovementDtlLstData; }
             set {
-                Set(() => StockMovementDtlLstData, ref __stockMovementDtlLstData, value );
+                Set(() => StockMovementDtlLstData, ref __stockMovementDtlLstData, value);
                 this.SetStockMovementDtlPropertyChanged(value);
                 if (__stockMovementDtlLstData != null) {
                     __stockMovementDtlLstData.CollectionChanged += StockMovementDtlLstDataCollectionChanged;
@@ -1807,7 +1807,7 @@ namespace CRM.Inventory.ViewModel {
                 }
 
                 _pDtlList.Add(_pStockMovementDtlLstResultData);
-                StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(q => q.RecordState != "D").ToList());
+                StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(item => item.RecordState != "D"));
 
                 ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
                 ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
