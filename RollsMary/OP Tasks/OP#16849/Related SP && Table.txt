@@ -1,4 +1,5 @@
 ﻿[spq].[GetAgentCategoryLst_ByAgentCodeIn]
+[spq].[GetAgentCategoryLst]
 
 INSERT INTO dbo.mFunction
         ( wFunctionCd ,
