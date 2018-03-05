@@ -2717,13 +2717,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<spqCheckMthEndCommBalResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccountingSharedItem")]
-		public ISingleResult<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
-			return ((ISingleResult<GetRptAccountingSharedItemResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAccountingIncomeItem")]
 		public ISingleResult<GetAccountingIncomeItemResult> GetAccountingIncomeItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGroup, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
 		{
@@ -2750,6 +2743,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocationGrp, pGroup, pYearMth, pStatus);
 			return ((ISingleResult<GetAccountingMiscItemResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccountingSharedItem")]
+		public ISingleResult<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLocationGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pLocationGrp);
+			return ((ISingleResult<GetRptAccountingSharedItemResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -152025,86 +152025,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptAccountingSharedItemResult
-	{
-		
-		private System.Nullable<decimal> _wAmt;
-		
-		private string _wItemCd;
-		
-		private System.Nullable<int> _wSeqNo;
-		
-		private System.Nullable<int> _wType;
-		
-		public GetRptAccountingSharedItemResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmt", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wAmt
-		{
-			get
-			{
-				return this._wAmt;
-			}
-			set
-			{
-				if ((this._wAmt != value))
-				{
-					this._wAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wItemCd", DbType="VarChar(30)")]
-		public string wItemCd
-		{
-			get
-			{
-				return this._wItemCd;
-			}
-			set
-			{
-				if ((this._wItemCd != value))
-				{
-					this._wItemCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int")]
-		public System.Nullable<int> wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="Int")]
-		public System.Nullable<int> wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAccountingIncomeItemResult
 	{
 		
@@ -153086,6 +153006,86 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._RecordState != value))
 				{
 					this._RecordState = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAccountingSharedItemResult
+	{
+		
+		private System.Nullable<decimal> _wAmt;
+		
+		private string _wItemCd;
+		
+		private System.Nullable<int> _wSeqNo;
+		
+		private System.Nullable<int> _wType;
+		
+		public GetRptAccountingSharedItemResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAmt
+		{
+			get
+			{
+				return this._wAmt;
+			}
+			set
+			{
+				if ((this._wAmt != value))
+				{
+					this._wAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wItemCd", DbType="VarChar(30)")]
+		public string wItemCd
+		{
+			get
+			{
+				return this._wItemCd;
+			}
+			set
+			{
+				if ((this._wItemCd != value))
+				{
+					this._wItemCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int")]
+		public System.Nullable<int> wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="Int")]
+		public System.Nullable<int> wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
 				}
 			}
 		}

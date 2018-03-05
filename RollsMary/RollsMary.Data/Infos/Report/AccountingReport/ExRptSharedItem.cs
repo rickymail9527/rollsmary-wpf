@@ -20,18 +20,27 @@ namespace RollsMary.Data.Infos.Report {
             //int _tenThousand = 10000;
 
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
+            string _locationGrpCName = "";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingSharedItem.xlsx";
 
 
             try {
 
+
                 ReportInfo _info = new ReportInfo();
 
+                if (string.IsNullOrEmpty(pLocationGrp)) {
+                    _locationGrpCName = Lang.global_txtAll;
+                }
+                else {
+                    _locationGrpCName = _info.GetRptFnLocationGrpCName(pLocationGrp);
+                }
 
                 List<GetRptAccountingSharedItemResult> Lst = new List<GetRptAccountingSharedItemResult>();
 
-                Lst = _info.GetRptAccountingSharedItem(pYearMth);
+                Lst = _info.GetRptAccountingSharedItem(pYearMth, pLocationGrp);
                 //Lst.Where(x => x.wType == 3).ToList().foreach (x => XlsLoadOptions) {
 
                 //}
@@ -41,11 +50,14 @@ namespace RollsMary.Data.Infos.Report {
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
+
+
                 //Set report info 
                 _ws.Cells["A1"].Value = Lang.typeRACCOUNTINGSHAREDITEM_Report;
-                _ws.Cells["A2"].Value += pYearMth;
-                _ws.Cells["J3"].Value += __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                _ws.Cells["J4"].Value = __compMainName;
+                _ws.Cells["B2"].Value += pYearMth;
+                _ws.Cells["B3"].Value += _locationGrpCName;
+                _ws.Cells["J2"].Value += __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["J3"].Value = __compMainName;
 
                 //Set start row
                 int _startRow = 7;

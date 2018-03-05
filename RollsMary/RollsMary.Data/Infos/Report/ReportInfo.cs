@@ -2068,11 +2068,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem(string pYearMth) {
+        public List<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem(string pYearMth,string pLocationGrp) {
             try {
                 List<GetRptAccountingSharedItemResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptAccountingSharedItem(pYearMth).ToList();
+                    _return = _dc.GetRptAccountingSharedItem(pYearMth , pLocationGrp).ToList();
                 }
                 return _return;
             }
