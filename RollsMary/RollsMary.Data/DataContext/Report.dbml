@@ -4718,16 +4718,6 @@
       <Column Name="wAgentType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMDWinLossMthDtl" Method="GetRptMDWinLossMthDtl">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptMDWinLossMthDtlResult">
-      <Column Name="wShowType" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
-      <Column Name="wValue" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptAgentData" Method="GetRptAgentData">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRptAgentDataResult">
@@ -11207,6 +11197,17 @@
       <Column Name="wVIP" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wVVIP" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wHolder" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDWinLossMthDtl" Method="GetRptMDWinLossMthDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetRptMDWinLossMthDtlResult">
+      <Column Name="wShowType" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
