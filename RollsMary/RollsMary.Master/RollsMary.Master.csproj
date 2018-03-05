@@ -97,8 +97,6 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
-    <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
-    <Compile Include="ViewModel\SpecialAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
@@ -139,12 +137,6 @@
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
     <Compile Include="ViewModel\UsrLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
-    <Compile Include="View\SpecialAgentCategoryDtlView.xaml.cs">
-      <DependentUpon>SpecialAgentCategoryDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\SpecialAgentCategoryLstView.xaml.cs">
-      <DependentUpon>SpecialAgentCategoryLstView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
     </Compile>
@@ -263,14 +255,6 @@
     <Compile Include="View\UsrLstView.xaml.cs">
       <DependentUpon>UsrLstView.xaml</DependentUpon>
     </Compile>
-    <Page Include="View\SpecialAgentCategoryDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\SpecialAgentCategoryLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="View\AuthorSourceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -457,6 +441,9 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MasterService\MasterService1111.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -482,9 +469,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLst_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">

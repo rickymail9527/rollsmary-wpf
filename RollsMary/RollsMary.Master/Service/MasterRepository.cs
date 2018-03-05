@@ -1021,18 +1021,5 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
-
-        public async Task<GetAgentCategoryLst_ByAgentCodeInRp> GetAgentCategoryLst_ByAgentCodeInAsync(GetAgentCategoryLst_ByAgentCodeInRt pRt) {
-            GetAgentCategoryLst_ByAgentCodeInRp _rtn = new GetAgentCategoryLst_ByAgentCodeInRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAgentCategoryLst_ByAgentCodeInAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
     }
 }

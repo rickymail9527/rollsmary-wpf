@@ -53,8 +53,6 @@ namespace RollsMary.Master.ViewModel {
 
                 SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
                 SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -99,10 +97,6 @@ namespace RollsMary.Master.ViewModel {
 
                 SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
                 SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
-
-                SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
-
             }
 
         }
@@ -372,19 +366,6 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        public static SpecialAgentCategoryLstViewModel SpecialAgentCategoryLst(string pKey) {
-            string _key = Func.Get_RealKey<SpecialAgentCategoryLstViewModel>(pKey);
-            SpecialAgentCategoryLstViewModel _vm = ServiceLocator.Current.GetInstance<SpecialAgentCategoryLstViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        public static SpecialAgentCategoryDtlViewModel SpecialAgentCategoryDtl(string pKey) {
-            string _key = Func.Get_RealKey<SpecialAgentCategoryDtlViewModel>(pKey);
-            SpecialAgentCategoryDtlViewModel _vm = ServiceLocator.Current.GetInstance<SpecialAgentCategoryDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
@@ -427,8 +408,6 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Unregister<SpecialSMSLstViewModel>();
             SimpleIoc.Default.Unregister<SpecialSMSEditViewModel>();
             SimpleIoc.Default.Unregister<SpecialSMSWorkLstViewModel>();
-            SimpleIoc.Default.Unregister<SpecialAgentCategoryLstViewModel>();
-            SimpleIoc.Default.Unregister<SpecialAgentCategoryDtlViewModel>();
         }
     }
 }
