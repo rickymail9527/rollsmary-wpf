@@ -5541,7 +5541,13 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
                                     }
                                     _smsPurchaseData.wContent = _smsContextInfo;
-                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _smsPurchaseData.wFollowByTel + "," + _smsPurchaseData.wTelNo });
+                                    string _tmpTel = string.Empty;
+                                    if (string.IsNullOrEmpty(_smsPurchaseData.wFollowByTel)) {
+                                        _tmpTel = _smsPurchaseData.wTelNo;
+                                    } else {
+                                        _tmpTel = _smsPurchaseData.wFollowByTel + "," + _smsPurchaseData.wTelNo;
+                                    }
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _tmpTel });
                                     _smsEbolaTemplateType = TemplateType.SMS_CRM_INVENTORY_PURCHASE;
                                     _smsEbolaKey = "SMS";
                                     _smsTemplateType = pRt.pSMSType;
