@@ -132,6 +132,7 @@ namespace RollsMary.Settlement.ViewModel {
                     case "philippines":
                     case "manila":
                     case "vietnam":
+                    case "cambodia":
                         if (_UcAgentVM.wAgentCodeIn == null || string.IsNullOrEmpty(chipCode) || string.IsNullOrEmpty(currCode) ||
                             string.IsNullOrEmpty(playTypeCode)) {
                             _isAllRequireFieldHasValue = false;
@@ -262,6 +263,7 @@ namespace RollsMary.Settlement.ViewModel {
                 case "philippines":
                 case "manila":
                 case "vietnam":
+                case "cambodia":
                     VisSpPlayType = Visibility.Visible;
                     VisSpChip = Visibility.Visible;
                     VisSpCurr = Visibility.Visible;
