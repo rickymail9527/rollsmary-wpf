@@ -1,0 +1,159 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.Chart.UcChartXYStackedVerticalView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
+    xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/charts"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="430"
+    d:DesignWidth="430"
+    Background="Transparent"
+    mc:Ignorable="d">
+    <StackPanel Margin="{Binding TotalMargin}">
+        <StackPanel.Resources>
+            <ResourceDictionary>
+                <dxc:BrushOverlayConverter x:Key="brushOverlayConverter" />
+                <DataTemplate x:Key="Template_ChartXYStackVerticalBar_BarToolTip">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,5,0"
+                                Padding="0"
+                                FontSize="14"
+                                FontWeight="DemiBold"
+                                Foreground="#1264C1"
+                                Text="{Binding Path=wBarDesc}" />
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ResourceDictionary>
+        </StackPanel.Resources>
+        <StackPanel Orientation="Vertical">
+            <dxc:ChartControl
+                Name="chart"
+                Width="{Binding ChartWidth}"
+                Height="{Binding ChartHeight}"
+                Margin="-20,-65,0,0"
+                Panel.ZIndex="0"
+                BorderThickness="0"
+                CrosshairEnabled="False"
+                DataSource="{Binding Path=BarDataList}"
+                IsManipulationEnabled="True"
+                Palette="{Binding PiePalette}"
+                ToolTipEnabled="True">
+                <dxc:ChartControl.Diagram>
+                    <dxc:XYDiagram2D BarDistance="0.04" SeriesDataMember="wGroupTypeCode">
+                        <dxc:XYDiagram2D.AxisX>
+                            <dxc:AxisX2D TickmarksMinorVisible="False" TickmarksVisible="False">
+                                <dxc:AxisX2D.Label>
+                                    <dxc:AxisLabel />
+                                </dxc:AxisX2D.Label>
+                                <dxc:AxisX2D.NumericScaleOptions>
+                                    <dxc:ContinuousNumericScaleOptions AutoGrid="False" GridSpacing="1" />
+                                </dxc:AxisX2D.NumericScaleOptions>
+                                <dxc:AxisX2D.WholeRange>
+                                    <dxc:Range />
+                                </dxc:AxisX2D.WholeRange>
+                            </dxc:AxisX2D>
+                        </dxc:XYDiagram2D.AxisX>
+                        <dxc:XYDiagram2D.AxisY>
+                            <dxc:AxisY2D TickmarksMinorVisible="False" TickmarksVisible="False">
+                                <dxc:AxisY2D.Title>
+                                    <dxc:AxisTitle
+                                        VerticalAlignment="Bottom"
+                                        Alignment="Far"
+                                        RenderTransformOrigin="0.5,0.5">
+                                        <dxc:AxisTitle.Content>
+                                            <Grid Margin="0,0,-40,-30">
+                                                <Grid.LayoutTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="90" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Grid.LayoutTransform>
+                                                <StackPanel Orientation="Vertical">
+                                                    <TextBlock Margin="40,0,-40,0" Text="{Binding AxisYTitle}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </dxc:AxisTitle.Content>
+                                    </dxc:AxisTitle>
+                                </dxc:AxisY2D.Title>
+                                <dxc:AxisY2D.WholeRange>
+                                    <dxc:Range
+                                        MaxValue="{Binding RangeMaxValue}"
+                                        MinValue="0"
+                                        SideMarginsValue="0" />
+                                </dxc:AxisY2D.WholeRange>
+                                <dxc:AxisY2D.Label>
+                                    <dxc:AxisLabel />
+                                </dxc:AxisY2D.Label>
+                                <dxc:AxisY2D.NumericOptions>
+                                    <dxc:NumericOptions Format="Number" Precision="0" />
+                                </dxc:AxisY2D.NumericOptions>
+                            </dxc:AxisY2D>
+                        </dxc:XYDiagram2D.AxisY>
+                        <dxc:XYDiagram2D.SeriesTemplate>
+                            <dxc:BarStackedSeries2D
+                                ArgumentDataMember="wArgumentDesc"
+                                ArgumentScaleType="Qualitative"
+                                BarWidth="0.75"
+                                LabelsVisibility="True"
+                                ToolTipHintDataMember="wBarDesc"
+                                ToolTipPointPattern=" "
+                                ValueDataMember="wBarValue">
+                                <dxc:BarStackedSeries2D.Model>
+                                    <dxc:CustomBar2DModel>
+                                        <dxc:CustomBar2DModel.PointTemplate>
+                                            <ControlTemplate>
+                                                <Grid Cursor="Hand">
+                                                    <Border
+                                                        Width="100"
+                                                        Margin="0,0,0,0"
+                                                        Background="{Binding Path=PointColor, ConverterParameter=Gray, Converter={StaticResource brushOverlayConverter}}"
+                                                        CornerRadius="0,0,0,0" />
+                                                    <!--<TextBlock Text="{Binding Path=wBarValue}" />-->
+                                                    <Grid.InputBindings>
+                                                        <MouseBinding
+                                                            Command="{Binding Path=DataContext.ViewBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                                                            CommandParameter="{Binding DataContext.SeriesPoint.Tag, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}}"
+                                                            MouseAction="LeftClick" />
+                                                    </Grid.InputBindings>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </dxc:CustomBar2DModel.PointTemplate>
+                                    </dxc:CustomBar2DModel>
+                                </dxc:BarStackedSeries2D.Model>
+
+                                <dxc:BarStackedSeries2D.Label>
+                                    <dxc:SeriesLabel
+                                        ConnectorThickness="1"
+                                        Indent="20"
+                                        ResolveOverlappingMode="Default" />
+                                </dxc:BarStackedSeries2D.Label>
+                            </dxc:BarStackedSeries2D>
+                        </dxc:XYDiagram2D.SeriesTemplate>
+                    </dxc:XYDiagram2D>
+                </dxc:ChartControl.Diagram>
+                <dxc:ChartControl.Titles>
+                    <dxc:Title HorizontalAlignment="Center">
+                        <dxc:Title.Content>
+                            <TextBlock
+                                Margin="0,10,0,3"
+                                FontSize="15"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{Binding Path=ChartTitle}" />
+                        </dxc:Title.Content>
+                    </dxc:Title>
+                </dxc:ChartControl.Titles>
+            </dxc:ChartControl>
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

@@ -1,0 +1,77 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.TeamAnalysisView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucCRM="clr-namespace:RollsMary.Base.View.CRMDashboard;assembly=RollsMary.Base"
+    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="TeamMembersBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="LocationBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="SpecialIdentityBusyCtrl" />
+        </DockPanel.Resources>
+        <StackPanel
+            HorizontalAlignment="Left"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeTeamAnalysis_Core}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel>
+                        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <!--  8.2地區  -->
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource LocationBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsLocationBusy}">
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
+                            </StackPanel>
+                            <!--  9組別比較  -->
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource TeamBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsTeamBusy}">
+                                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <!--  8.1各組客戶統計  -->
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource TeamMembersBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsTeamMembersBusy}">
+                                <ItemsControl ItemsSource="{Binding UcChartXYBarTeamMembersVMList}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="0,30,0,0">
+                                                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <!--  特殊性質比例圖  -->
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource SpecialIdentityBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsSpecialIdentityBusy}">
+                                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarSpecialIdentityVM}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="RollexSuncityDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollexConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="util.spzRecalAgentBal" Method="spzRecalAgentBal">
+    <Parameter Name="pUpdate" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="spzRecalAgentBalResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="NVarChar(18)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStoreCashChip" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wMthInterestAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wYellowAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wOperateAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHoldChipAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wSep" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn_Cal" Type="System.String" DbType="NVarChar(18)" CanBeNull="true" />
+      <Column Name="wCompNo_Cal" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCurrCode_Cal" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wBal_Cal" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wMthInterestAmt_Cal" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wFreezeAmt_Cal" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wYellowAmt_Cal" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wCapitalAmt_Cal" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wHoldChipAmt_Cal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.spaRollTranStatusUpdate" Method="spaRollTranStatusUpdate">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="NVarChar(18)" />
+    <Parameter Name="pRollCheckIn" Type="System.String" DbType="NVarChar(2)" />
+    <Parameter Name="pPlaceCheckIn" Type="System.String" DbType="NVarChar(2)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.spqGetPlaceQuitRollTran" Method="spqGetPlaceQuitRollTran">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pPlaceCheckIn" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="spqGetPlaceQuitRollTranResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="NVarChar(18)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="NVarChar(2)" CanBeNull="true" />
+      <Column Name="wStatus_Place" Type="System.String" DbType="NVarChar(2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="util.spzChangeAgentLine_All" Method="spzChangeAgentLine_All">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pPrefixOld" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pPrefixNew" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pChgUpperTo" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pEffYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pPreview" Type="System.String" DbType="NVarChar(1)" />
+    <Parameter Name="pRtn" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="spzChangeAgentLine_AllResult">
+      <Column Name="wRid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wOldGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wOldAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wOldAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wOldAgentDuplicate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOldAgentCodeUpper" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wNewGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wNewAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wNewAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wNewAgentDuplicate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wNewAgentCodeUpper" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wNewShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wNewAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wEffYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeInUpper" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

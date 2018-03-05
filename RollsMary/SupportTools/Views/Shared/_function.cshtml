@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNet.Identity
+@if (Session["User"] != null) {
+    using (Html.BeginForm("Navbar", "Home", FormMethod.Post, new { id = "NavbarForm" })) {
+        <div class="navbar-header">
+            <ul class="nav navbar-nav">
+                @if ((string)Session["UserType"] == "MASTER") {
+                <li>@Html.ActionLink(RollexSupportTools.Resources.Lang.txtFnRegister, "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink" })</li>
+                }
+                <li>@Html.ActionLink(RollexSupportTools.Resources.Lang.txtFnAgentChangeLine, "AgentChangeLine", "Rollex")</li>
+                <li>@Html.ActionLink(RollexSupportTools.Resources.Lang.txtFnRecalAgentBalance, "ReCalAgentBal", "Rollex")</li>
+                <li>@Html.ActionLink(RollexSupportTools.Resources.Lang.txtFnAgentRollCheckIn, "RollingCheckIn", "Rollex")</li>
+            </ul>
+        </div>
+    }
+}

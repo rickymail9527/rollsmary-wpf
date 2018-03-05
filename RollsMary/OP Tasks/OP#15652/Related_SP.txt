@@ -1,0 +1,7 @@
+
+ [spq].[GetDepartment]
+ [spq].[GetDepartmentLst]
+ [spq].[GetDepartment_ByRowID]
+
+
+ [spa].[SetDepartment]

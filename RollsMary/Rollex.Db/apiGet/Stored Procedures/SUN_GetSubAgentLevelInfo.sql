@@ -1,0 +1,167 @@
+﻿CREATE PROCEDURE  [apiGet].[SUN_GetSubAgentLevelInfo]
+(	
+
+	/*
+		SUN Apps 2017, 
+		7.5   Get Sub-Agent Level Info
+		下線列表
+	*/
+
+	-- exec [apiGet].[SUN_GetSubAgentLevelInfo] '1000010234'	
+	
+	@pAgentCodeIn	VARCHAR(14),		
+	@pPageNo		INT = 0,
+	@pPageSize		INT = 100
+
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+
+	--FOR DBML
+	/*
+	Select 
+		cast(1	as int )			as wLevel,
+		cast('' as varchar(14))		as wAgentCodeIn,
+		cast(1	as int)				as wAgentLevel,
+		cast('' as nvarchar(40))	as wAgentCode,
+		cast('' as nvarchar(60))	as wAgentCName,
+		cast('' as varchar(14))		as wAgentCodeIn_Up,
+		cast(1	as int)				as  wAgentLevel_Up, 
+		cast('' as nvarchar(40))	as wAgentCode_Up,
+		cast(''	as nvarchar(60))	as wAgentCName_Up,
+		cast(1	as int)				as wDirectDownLine,
+		cast(1	as int)				as wTotalDownLine	
+	return
+	*/
+	
+	CREATE TABLE #sAgentLevelInfo
+	(
+		wLevel			int,
+		wAgentCodeIn	varchar(14),
+		wAgentLevel		int,
+		wAgentCodeIn_Up	varchar(14), 
+		wAgentLevel_Up	int, 
+		wDirectDownLine	int,
+		wTotalDownLine	int
+	)
+	declare @sCurLevel int,	@sYearMth varchar(6)
+	-- Get Current YearMth
+	SELECT 
+		@sYearMth = wYear + wMonth 
+	from mSettlePeriod 
+		Where wCompNo = 10 
+			And cast(getdate() as date) between wStartDate And wEndDate 
+	
+	
+	-- Get Agent Level
+	Select 
+		@sCurLevel=wAgentLevel 
+	from 
+		dbo.mAgent with (nolock) 
+	where 
+		wAgentCodeIn=@pAgentCodeIn
+
+	;with cteAgentLevel as
+	(
+		SELECT
+			wAgentCodein 
+		FROM 
+			dbo.mAgentLevel with (index(PK_Agent) nolock)
+		WHERE 
+			wLvlAgentCodeIn = @pAgentCodeIn 
+		AND 
+			((wExpireYearMth >= @sYearMth and wEffectYearMth <= @sYearMth )   or isNull(wExpireYearMth,'') = '')
+		and
+			wType='AGENT' 		
+		GROUP BY 
+			wAgentCodein
+	)
+	insert into #sAgentLevelInfo (wLevel, wAgentCodeIn, wAgentLevel, wAgentCodeIn_Up, wAgentLevel_Up, wDirectDownLine, wTotalDownLine)
+		Select	(m.wAgentLevel- @sCurLevel),
+				m.wAgentCodeIn, 
+				m.wAgentLevel,			
+				m.wUpLvlAgentCodeIn as wAgentCodeIn_Up, 
+				m.wAgentLevel - 1,
+				0, 0
+		from 
+			dbo.mAgent m with (nolock)
+		inner join 
+			cteAgentLevel lv on lv.wAgentCodeIn=m.wAgentCodeIn
+		WHERE
+			(m.wAgentLevel != 1 AND m.wIsShareGrp != 'Y')
+		order by
+			m.wAgentLevel
+
+
+	;with cteDirectLine as 
+	(
+		Select 
+			wAgentCodeIn_Up,
+			count(*) as wDirectDownLine
+		from 
+			#sAgentLevelInfo s
+		group by
+			wAgentCodeIn_Up
+	)
+	update s 
+		set s.wDirectDownLine=d.wDirectDownLine
+	from 
+		#sAgentLevelInfo s
+	inner join 
+		cteDirectLine d on d.wAgentCodeIn_Up=s.wAgentCodeIn
+
+	;with cteTotalDownLine as
+	(
+		select 
+			lv.wLvlAgentCodeIn, count(*) as wTotalDownLine
+		from 
+			dbo.mAgentLevel lv with (nolock)
+		inner join
+			#sAgentLevelInfo s on s.wAgentCodeIn=lv.wLvlAgentCodeIn
+		where 
+			lv.wAgentCodeIn!=lv.wLvlAgentCodeIn
+			AND 
+				((wExpireYearMth >= @sYearMth and wEffectYearMth <= @sYearMth )   or isNull(wExpireYearMth,'') = '') 
+			AND
+				lv.wAgentCodeIn in (Select wAgentCodeIn from #sAgentLevelInfo)
+			and
+				lv.wType='AGENT' 
+		group by
+			lv.wLvlAgentCodeIn
+	)
+	update s set 
+		s.wTotalDownLine=tt.wTotalDownLine
+	from 
+		#sAgentLevelInfo s
+	inner join
+		cteTotalDownLine tt on tt.wLvlAgentCodeIn=s.wAgentCodeIn
+
+
+	-- return
+	select 
+		s.wLevel,
+		s.wAgentCodeIn,
+		s.wAgentLevel,
+		wAgentCode=m.wAgentCode,
+		wAgentCName=m.wCName,
+		wAgentCodeIn_Up,		
+		wAgentLevel_Up,
+		wAgentCode_Up=up.wAgentCode,
+		wAgentCName_Up=up.wCName,
+		wDirectDownLine,
+		wTotalDownLine
+	from 
+		#sAgentLevelInfo s
+	inner join 
+		dbo.mAgent m with (nolock) on m.wAgentCodeIn =s.wAgentCodeIn
+	inner join 
+		dbo.mAgent up with (nolock) on up.wAgentCodeIn =s.wAgentCodeIn_Up
+	order by 
+		wLevel, m.wAgentCode
+
+
+	IF OBJECT_ID('tempdb..#sAgentLevelInfo') IS NOT NULL
+		DROP TABLE #sAgentLevelInfo
+
+END

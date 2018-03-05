@@ -1,0 +1,34 @@
+﻿1.sp: [RollMary].[spq].[GetRptRollingSum]
+
+2. RollsMary.dbo.mParam的Data:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'ROLLING1RPT' AND wParamName IN ('pIsSpecAppMAcc={0}','pIsEasyBet={0}'))
+BEGIN
+	INSERT INTO dbo.mParam (wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption,wSort)
+	VALUES  ('ROLLING1RPT', -- wFunctionCd - varchar(40)
+			 'pIsSpecAppMAcc={0}', -- wParamName - varchar(200)
+			 'txtAgentCagegoryTypeSpecAppMAcc', -- wLabelName - varchar(50)
+			 'CHECKBOX', -- wParamType - varchar(10)
+			 N'', -- wDesc - nvarchar(50)
+			 NULL, -- wSourceType - varchar(10)
+			 NULL, -- wSource - varchar(100)
+			 NULL, -- wInputValidation - varchar(300)
+			 'N', -- wIsNull - char(1)
+			 N'特批現金M戶口', -- wInternalRemark - nvarchar(30)
+			 'N', -- wHasAllOption - char(1)
+			 9  -- wSort - int
+			 ),
+			 ('ROLLING1RPT', -- wFunctionCd - varchar(40)
+			 'pIsEasyBet={0}', -- wParamName - varchar(200)
+			 'txtTelbV2', -- wLabelName - varchar(50)
+			 'CHECKBOX', -- wParamType - varchar(10)
+			 N'', -- wDesc - nvarchar(50)
+			 NULL, -- wSourceType - varchar(10)
+			 NULL, -- wSource - varchar(100)
+			 NULL, -- wInputValidation - varchar(300)
+			 'N', -- wIsNull - char(1)
+			 N'好E投', -- wInternalRemark - nvarchar(30)
+			 'N', -- wHasAllOption - char(1)
+			 10  -- wSort - int
+			 )
+END
