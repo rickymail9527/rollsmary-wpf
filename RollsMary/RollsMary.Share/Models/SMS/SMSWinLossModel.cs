@@ -451,11 +451,13 @@ namespace RollsMary.Share.Models.SMS {
 
                     foreach (var _af in wSMSAgentFollowList) {
                         if (_af.wIsMainInCharge == 'Y') {
-                            _rtnStr += Environment.NewLine + string.Format("{0} - {1} - {2}{3}",
+                            _rtnStr += Environment.NewLine + string.Format("{0} - {1} - {2}{3}{4}",
                                 _af.wDeptCName,
                                 _af.wTeamName,
                                 _af.wCName,
-                                (_af.wIsMainInCharge == 'Y' ? " (主)" : ""));
+                                (_af.wIsMainInCharge == 'Y' ? " (主)" : ""),
+                                "(user://{" + _af.wUsrId + "})"
+                                );
                         }
                     }
 
