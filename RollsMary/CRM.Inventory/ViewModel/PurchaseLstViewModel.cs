@@ -279,87 +279,59 @@ namespace CRM.Inventory.ViewModel {
             get { return __PurchaseLstData; }
             set {
                 Set(() => PurchaseLstData, ref __PurchaseLstData, value);
-                RaisePropertyChanged("PurchaseLstData");
             }
         }
 
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
         private ObservableCollection<Option> __purchasestatusLst;
         public ObservableCollection<Option> PurchaseStatusLst {
             get { return this.__purchasestatusLst; }
-            set {
-                Set(() => PurchaseStatusLst, ref __purchasestatusLst, value);
-                RaisePropertyChanged("PurchaseStatusLst");
-            }
+            set { Set(() => PurchaseStatusLst, ref __purchasestatusLst, value); }
         }
 
         private ObservableCollection<Option> __purchasetypeLst;
         public ObservableCollection<Option> PurchaseTypeLst {
             get { return this.__purchasetypeLst; }
-            set {
-                Set(() => PurchaseTypeLst, ref __purchasetypeLst, value);
-                RaisePropertyChanged("PurchaseTypeLst");
-            }
+            set { Set(() => PurchaseTypeLst, ref __purchasetypeLst, value); }
         }
 
         private ObservableCollection<Option> __vendorLst;
         public ObservableCollection<Option> VendorLst {
             get { return this.__vendorLst; }
-            set {
-                Set(() => VendorLst, ref __vendorLst, value);
-                RaisePropertyChanged("VendorLst");
-            }
+            set { Set(() => VendorLst, ref __vendorLst, value); }
         }
         private ObservableCollection<Option> __warehouseLst;
         public ObservableCollection<Option> WarehouseLst {
             get { return this.__warehouseLst; }
-            set {
-                Set(() => WarehouseLst, ref __warehouseLst, value);
-                RaisePropertyChanged("WarehousLst");
-            }
+            set { Set(() => WarehouseLst, ref __warehouseLst, value); }
         }
         private ObservableCollection<Option> __categoryLst;
         public ObservableCollection<Option> CategoryLst {
             get { return this.__categoryLst; }
-            set {
-                Set(() => CategoryLst, ref __categoryLst, value);
-                RaisePropertyChanged("CategoryLst");
-            }
+            set { Set(() => CategoryLst, ref __categoryLst, value); }
         }
 
         private ObservableCollection<Option> __purchaseLst;
         public ObservableCollection<Option> PurchaseLst {
             get { return this.__purchaseLst; }
-            set {
-                Set(() => PurchaseLst, ref __purchaseLst, value);
-                RaisePropertyChanged("PurchaseLst");
-            }
+            set { Set(() => PurchaseLst, ref __purchaseLst, value); }
         }
 
         private List<GetWarehouseLstResult> __WarehouseLstResultByLoginData;
         public List<GetWarehouseLstResult> WarehouseLstResultByLoginData {
             get { return __WarehouseLstResultByLoginData; }
-            set {
-                Set(() => WarehouseLstResultByLoginData, ref __WarehouseLstResultByLoginData, value);
-                RaisePropertyChanged("GetWarehouseLstResultByLoginData");
-            }
+            set { Set(() => WarehouseLstResultByLoginData, ref __WarehouseLstResultByLoginData, value); }
         }
 
         private ObservableCollection<Option> __departmentLst;
         public ObservableCollection<Option> DepartmentLst {
             get { return this.__departmentLst; }
-            set {
-                Set(() => DepartmentLst, ref __departmentLst, value);
-                RaisePropertyChanged("DepartmentLst");
-            }
+            set { Set(() => DepartmentLst, ref __departmentLst, value); }
         }
         #endregion
 
