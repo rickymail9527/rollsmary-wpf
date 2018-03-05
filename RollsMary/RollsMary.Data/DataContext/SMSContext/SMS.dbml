@@ -1956,23 +1956,6 @@
       <Column Name="wRollingStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSAgentFollow" Method="GetSMSAgentFollow">
-    <Parameter Name="pSmsType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDepartment" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pIsMainInCharge" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetSMSAgentFollowResult">
-      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTeamSunPeopleID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSMSCustWinLoss" Method="GetSMSCustWinLoss">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetSMSCustWinLossResult">
@@ -2302,6 +2285,24 @@
       <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wLocationCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wTranType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSAgentFollow" Method="GetSMSAgentFollow">
+    <Parameter Name="pSmsType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDepartment" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pIsMainInCharge" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetSMSAgentFollowResult">
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamSunPeopleID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
