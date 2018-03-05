@@ -18,6 +18,7 @@ namespace RollsMary.SignalR.Hubs {
         /// The count of users connected.
         /// </summary>
         public static List<string> Users = new List<string>();
+        public static List<string> ConnectedUserRids = new List<string>();
 
         /// <summary>
         /// Sends the update user count to the listening view.
@@ -48,8 +49,12 @@ namespace RollsMary.SignalR.Hubs {
             }
 
             if (_listGroup.Count > 0) {
-                foreach (string _m in _listGroup)
+                foreach (string _m in _listGroup) {
                     Groups.Add(clientId, _m);
+                    if (!ConnectedUserRids.Contains(_m)) {
+                        ConnectedUserRids.Add(_m);
+                    }
+                }
             }
             // Send the current count of users
             Send(Users.Count);
@@ -92,8 +97,10 @@ namespace RollsMary.SignalR.Hubs {
             }
 
             if (_listGroup.Count > 0) {
-                foreach (string _m in _listGroup)
+                foreach (string _m in _listGroup) {
                     Groups.Remove(_clientId, _m);
+                    ConnectedUserRids.Remove(_m);
+                }
             }
 
             // Send the current count of users
@@ -152,6 +159,19 @@ namespace RollsMary.SignalR.Hubs {
             }
 
             return _groups;
+        }
+
+        /// <summary>
+        /// ipad client get another client status whether it's online or offline
+        /// </summary>
+        public void GetClientStatus(string user) {
+            string result;
+            if (ConnectedUserRids.Contains(user)) {
+                result = "online";
+            } else {
+                result = "offline";
+            }
+            Clients.Caller.sendQuickTranRequest(result);
         }
     }
 }
