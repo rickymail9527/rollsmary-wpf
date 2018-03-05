@@ -37,8 +37,8 @@ namespace RollsMary.Data.Infos.Report {
                 //loop for add sheets
                 _tempWs.Cells["A1"].Value = __compGroupName + Lang.typePOINTTRANSFERRPT_Report;
                 _tempWs.Cells["B3"].Value = pYearMth;
-                _tempWs.Cells["AN3"].Value = __compMainName;
-                _tempWs.Cells["AN4"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+                _tempWs.Cells["BH3"].Value = __compMainName;
+                _tempWs.Cells["BH4"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
 
                 int _startRow = 7;
 
@@ -55,7 +55,8 @@ namespace RollsMary.Data.Infos.Report {
                                     _rowNum++;
                                     _currRow = _rowNum.ToString();
 
-                                    string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP";
+                                    //string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP";
+                                    string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP,AQ,AR,AS,AT,AU,AV,AW,AX,AY,AZ,BA,BB,BC,BD,BE,BF,BG,BH,BI,BJ";
                                     foreach (string charV in Regex.Split(borderCells, ",")) {
                                         _ws.Cells[charV + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                     }
@@ -91,53 +92,93 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["Q" + _currRow].Value = item.wRpt_ManilaToKorea_Point_TWD;
                                 _ws.Cells["R" + _currRow].Value = item.wRpt_ManilaToKorea_Point_CNY;
 
+                                //馬尼拉匯出積分至柬埔寨  //20180302
+                                _ws.Cells["S" + _currRow].Value = item.wRpt_ManilaToCambodia_Point_HKD;
+                                _ws.Cells["T" + _currRow].Value = item.wRpt_ManilaToCambodia_Point_PHP;
+                                _ws.Cells["U" + _currRow].Value = item.wRpt_ManilaToCambodia_Point_TWD;
+                                _ws.Cells["V" + _currRow].Value = item.wRpt_ManilaToCambodia_Point_CNY;
+
                                 //澳門匯出積分至馬尼拉	
-                                _ws.Cells["S" + _currRow].Value = item.wRpt_MacauToManila_Point_HKD;
-                                _ws.Cells["T" + _currRow].Value = item.wRpt_MacauToManila_Point_CNY;
+                                _ws.Cells["W" + _currRow].Value = item.wRpt_MacauToManila_Point_HKD;
+                                _ws.Cells["X" + _currRow].Value = item.wRpt_MacauToManila_Point_CNY;
 
                                 //澳門匯出積分至越南	
-                                _ws.Cells["U" + _currRow].Value = item.wRpt_MacauToVietnam_Point_HKD;
-                                _ws.Cells["V" + _currRow].Value = item.wRpt_MacauToVietnam_Point_CNY;
+                                _ws.Cells["Y" + _currRow].Value = item.wRpt_MacauToVietnam_Point_HKD;
+                                _ws.Cells["Z" + _currRow].Value = item.wRpt_MacauToVietnam_Point_CNY;
 
                                 //澳門匯出積分至澳洲	
-                                _ws.Cells["W" + _currRow].Value = item.wRpt_MacauToAustralia_Point_HKD;
-                                _ws.Cells["X" + _currRow].Value = item.wRpt_MacauToAustralia_Point_CNY;
+                                _ws.Cells["AA" + _currRow].Value = item.wRpt_MacauToAustralia_Point_HKD;
+                                _ws.Cells["AB" + _currRow].Value = item.wRpt_MacauToAustralia_Point_CNY;
 
                                 //澳門匯出積分至韓國	
-                                _ws.Cells["Y" + _currRow].Value = item.wRpt_MacauToKorea_Point_HKD;
-                                _ws.Cells["Z" + _currRow].Value = item.wRpt_MacauToKorea_Point_CNY;
+                                _ws.Cells["AC" + _currRow].Value = item.wRpt_MacauToKorea_Point_HKD;
+                                _ws.Cells["AD" + _currRow].Value = item.wRpt_MacauToKorea_Point_CNY;
+
+                                //澳門匯出積分至柬埔寨 20180302
+                                _ws.Cells["AE" + _currRow].Value = item.wRpt_MacauToCambodia_Point_HKD;
+                                _ws.Cells["AF" + _currRow].Value = item.wRpt_MacauToCambodia_Point_CNY;
 
                                 //越南匯出積分至澳門	
-                                _ws.Cells["AA" + _currRow].Value = item.wRpt_VietnamToMacau_Point_HKD;
-                                _ws.Cells["AB" + _currRow].Value = item.wRpt_VietnamToMacau_Point_CNY;
+                                _ws.Cells["AG" + _currRow].Value = item.wRpt_VietnamToMacau_Point_HKD;
+                                _ws.Cells["AH" + _currRow].Value = item.wRpt_VietnamToMacau_Point_CNY;
 
                                 //越南匯出積分至馬尼拉	
-                                _ws.Cells["AC" + _currRow].Value = item.wRpt_VietnamToManila_Point_HKD;
-                                _ws.Cells["AD" + _currRow].Value = item.wRpt_VietnamToManila_Point_CNY;
+                                _ws.Cells["AI" + _currRow].Value = item.wRpt_VietnamToManila_Point_HKD;
+                                _ws.Cells["AJ" + _currRow].Value = item.wRpt_VietnamToManila_Point_CNY;
 
                                 //越南匯出積分至澳洲	
-                                _ws.Cells["AE" + _currRow].Value = item.wRpt_VietnamToAustralia_Point_HKD;
-                                _ws.Cells["AF" + _currRow].Value = item.wRpt_VietnamToAustralia_Point_CNY;
+                                _ws.Cells["AK" + _currRow].Value = item.wRpt_VietnamToAustralia_Point_HKD;
+                                _ws.Cells["AL" + _currRow].Value = item.wRpt_VietnamToAustralia_Point_CNY;
 
                                 //越南匯出積分至韓國	
-                                _ws.Cells["AG" + _currRow].Value = item.wRpt_VietnamToKorea_Point_HKD;
-                                _ws.Cells["AH" + _currRow].Value = item.wRpt_VietnamToKorea_Point_CNY;
+                                _ws.Cells["AM" + _currRow].Value = item.wRpt_VietnamToKorea_Point_HKD;
+                                _ws.Cells["AN" + _currRow].Value = item.wRpt_VietnamToKorea_Point_CNY;
+
+                                //越南匯出積分至柬埔寨	20180302
+                                _ws.Cells["AO" + _currRow].Value = item.wRpt_VietnamToCambodia_Point_HKD;
+                                _ws.Cells["AP" + _currRow].Value = item.wRpt_VietnamToCambodia_Point_CNY;
 
                                 //澳洲匯出積分至澳門	
-                                _ws.Cells["AI" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_HKD;
-                                _ws.Cells["AJ" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_CNY;
+                                _ws.Cells["AQ" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_HKD;
+                                _ws.Cells["AR" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_CNY;
 
                                 //澳洲匯出積分至馬尼拉
-                                _ws.Cells["AK" + _currRow].Value = item.wRpt_AustraliaToManila_Point_HKD;
-                                _ws.Cells["AL" + _currRow].Value = item.wRpt_AustraliaToManila_Point_CNY;
+                                _ws.Cells["AS" + _currRow].Value = item.wRpt_AustraliaToManila_Point_HKD;
+                                _ws.Cells["AT" + _currRow].Value = item.wRpt_AustraliaToManila_Point_CNY;
 
                                 //澳洲匯出積分至越南	
-                                _ws.Cells["AM" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_HKD;
-                                _ws.Cells["AN" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_CNY;
+                                _ws.Cells["AU" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_HKD;
+                                _ws.Cells["AV" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_CNY;
 
                                 //澳洲匯出積分至韓國	
-                                _ws.Cells["AO" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_HKD;
-                                _ws.Cells["AP" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_CNY;
+                                _ws.Cells["AW" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_HKD;
+                                _ws.Cells["AX" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_CNY;
+
+                                //澳洲匯出積分至柬埔寨 20180302
+                                _ws.Cells["AY" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_HKD;
+                                _ws.Cells["AZ" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_CNY;
+
+                                #region 柬埔寨匯出至.... 20180302
+                                //柬埔寨匯出積分至澳門
+                                _ws.Cells["BA" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_HKD;
+                                _ws.Cells["BB" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_USD;
+
+                                //柬埔寨匯出積分至馬尼拉
+                                _ws.Cells["BC" + _currRow].Value = item.wRpt_CambodiaToManila_Point_HKD;
+                                _ws.Cells["BD" + _currRow].Value = item.wRpt_CambodiaToManila_Point_USD;
+
+                                //柬埔寨匯出積分至越南
+                                _ws.Cells["BE" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_HKD;
+                                _ws.Cells["BF" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_USD;
+
+                                //柬埔寨匯出積分至澳洲
+                                _ws.Cells["BG" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_HKD;
+                                _ws.Cells["BH" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_USD;
+                                //柬埔寨匯出積分至韓國
+                                _ws.Cells["BI" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_HKD;
+                                _ws.Cells["BJ" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_USD;
+
+                                #endregion
 
                                 _rowNum++;
                                 _currRow = _rowNum.ToString();
