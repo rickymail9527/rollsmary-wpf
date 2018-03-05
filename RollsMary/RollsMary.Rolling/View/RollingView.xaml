@@ -1,0 +1,277 @@
+﻿<local:BaseCore x:Class="RollsMary.Rolling.View.RollingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:global="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="700">
+    <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <Style  x:Key="styleShiftNormal" TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Width" Value="60" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="{x:Type TextBox}"/>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
+    </local:BaseCore.Resources>
+    <DockPanel x:Name="LayoutRoot">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+        <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                      b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spRoot" Width="700" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wDate}"  Style="{StaticResource LabelStyle}"/>
+                    <DatePicker x:Name="dpSystemDate"  IsEnabled="{Binding SysDateEnabled}" SelectedDate="{Binding RollTranDtl.wDate,Mode=TwoWay}" Style="{StaticResource DatePickerStyle}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wShift}" Style="{StaticResource LabelStyle}"/>
+                    <b:ListBoxEx x:Name="lbShift" ItemsSource="{x:Static opt:ShiftLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding RollTranDtl.wShift}" IsEnabled="False" />
+                    <TextBox x:Name="tbInputShift"  Background="Transparent" Width="0" BorderThickness="0" HorizontalAlignment="Center" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,3">
+                    <!--<TextBlock Style="{StaticResource LabelStyle}"/>-->
+                    <uc:UcAgentView DataContext="{Binding UcAgentCodeVM}" MaxWidth="600"/>
+                    <StackPanel Orientation="Horizontal" Margin="100,3,0,0">
+                        <Button x:Name="btnReset" Content="{x:Static lang:Lang.global_btnReset}" Width="60" Margin="0,0,0,0" Command="{Binding ResetFormCommand}" IsEnabled="{Binding CanReset}"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}"/>
+                    <!--<b:ListViewEx x:Name="dgAgentInfoForRolling" ItemsSource="{Binding AgentInfoForRolling}"
+                              Height="56" HorizontalAlignment="Left"
+                                  base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wIOUOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wIOUOutstanding}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wRollDailyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRollDailyAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wRollMothlyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRollMothlyAmt}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wRollCageDailyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRollCageAmt}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wRollCageMonthlyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRollCageMonthlyAmt}"/>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>-->
+                    <uc:UcAgentRollingInfoView Margin="0,3,0,0" DataContext="{Binding UcAgentRollingInfoVM}" />
+                </StackPanel>
+
+
+                <StackPanel x:Name="spRollChipOpt" Orientation="Horizontal" Margin="0,5,0,0">
+                    <TextBlock Text="{x:Static lang:Lang.txtRollChipOpt}" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox x:Name="cbRollChipOpt" DisplayMemberPath="wRollComboCName" SelectedValuePath="wRollCombo" ItemsSource="{Binding RollComboLst}"   IsEnabled="{Binding IsEnableRollCombo}"
+                              SelectedValue="{Binding wRollCombo}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding RollChipOpt_SelectionChangedCommand}" CommandParameter="{Binding SelectedValue, ElementName=cbRollChipOpt}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,0" Visibility="Visible">
+                    <StackPanel x:Name="spChip" Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox x:Name="cbChipCode" DisplayMemberPath="wCName" SelectedValuePath="wChipCode" 
+                                              ItemsSource="{Binding ChipLst}"
+                                              IsEnabled="{Binding ChipCodeEnabled}" 
+                                              SelectedValue="{Binding RollTranDtl.wChipCode}"/>
+                        <!--<ComboBox.SelectedValue>
+                                <Binding Mode="TwoWay" Path="RollTranDtl.wChipCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </ComboBox.SelectedValue>-->
+
+                    </StackPanel>
+                    <StackPanel x:Name="spCurr" Orientation="Horizontal" Margin="0,5,0,0" >
+                        <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox x:Name="cbCurrCode" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" 
+                                              ItemsSource="{Binding CurrencyLst}" 
+                                              IsEnabled="{Binding CurrCodeEnabled}" SelectedValue="{Binding RollTranDtl.wCurrCode}" />
+                        <!--<ComboBox.SelectedValue>
+                            <Binding Mode="TwoWay" Path="RollTranDtl.wCurrCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                        </ComboBox.SelectedValue>-->
+
+                    </StackPanel>
+                    <StackPanel x:Name="spPlayType" Orientation="Horizontal" Margin="20,5,0,0" Visibility="{Binding PanelPlayTypeVisibility}">
+                        <TextBlock Text="{x:Static lang:Lang.txtBettingMethod}"  Style="{StaticResource LabelStyle}"/>
+                        <ComboBox x:Name="cbPlayType" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:PlayTypeCodeLst.Options}" 
+                             SelectedValue="{Binding RollTranDtl.wPlayType}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding PlayTypeOpt_SelectionChangedCommand}" CommandParameter="{Binding SelectedValue, ElementName=cbPlayType}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel x:Name="spOperateRefNo" Margin="0,5,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtOperateRefNo}"  Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="tbOperateRefNo" MinWidth="250" Text="{Binding RollTranDtl.wRefNoOperate,Mode=TwoWay}" IsEnabled="{Binding RefNoEnabled}"/>
+                    </StackPanel>
+                    <TextBlock Text="{x:Static lang:Lang.txtOperateRefNoSample}" Margin="90,3,0,0" Style="{x:Null}"/>
+                </StackPanel>
+                <StackPanel x:Name="spForeignRefNo" Margin="0,5,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtForeignRefNo2}"  Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="tbForeignRefNo" MinWidth="250" Text="{Binding RollTranDtl.wRefNoForeign,Mode=TwoWay}" IsEnabled="{Binding RefNoEnabled}"/>
+                        <Button x:Name="btnLookupForeign" MinWidth="24" Margin="3,0,5,0" IsEnabled="{Binding RefNoEnabled}" Command="{Binding PopupForeignItemCommand}"  VerticalAlignment="Center" HorizontalAlignment="Center" Padding="2">
+                            <Image Source="/RollsMary.Share;Component/Resources/images/icoRefresh_small.png" />
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Text="{x:Static lang:Lang.txtForeignRefNoSample}" Margin="90,3,0,0" Style="{x:Null}"/>
+                </StackPanel>
+                <StackPanel x:Name="spBPlayRefNo" Margin="0,5,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtBPlayRefNo2}"  Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="tbBPlayRefNo" MinWidth="250" MaxLength="200" Text="{Binding RollTranDtl.wRefNoBPlay,Mode=TwoWay}" IsEnabled="{Binding RefNoEnabled}"/>
+                    </StackPanel>
+                    <TextBlock Text="{x:Static lang:Lang.txtBPlayRefNoSample}" Margin="90,3,0,0" Style="{x:Null}"/>
+                </StackPanel>
+                <ToggleButton Content="{x:Static lang:Lang.btnSetType}" Margin="0,5" IsChecked="{Binding wSetType}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Checked">
+                            <i:InvokeCommandAction Command="{Binding ChangeSetTypeCommand}" CommandParameter="KEY"/>
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="Unchecked">
+                            <i:InvokeCommandAction Command="{Binding ChangeSetTypeCommand}" CommandParameter="NORM"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </ToggleButton>
+                <StackPanel x:Name="spNorm" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding PanelNormVisibility}">
+                    <TextBlock Text="{x:Static lang:Lang.wAmount}"  Style="{StaticResource LabelStyle}"/>
+                    <b:TextBoxEx x:Name="numAmount" MinWidth="80" Text="{Binding RollTranDtl.wRolling,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"  />
+                </StackPanel>
+
+
+
+                <StackPanel x:Name="spKey" Margin="0,0,0,5" Background="LightYellow" Visibility="{Binding PanelKeyVisibility}">
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.txtIOURecord}"  Style="{StaticResource LabelStyle}"/>
+                        <b:ListBoxEx x:Name="lbIOURefNo" SelectedValuePath="wRefNo" SelectionMode="Single" MinWidth="240" MaxHeight="100" 
+                                 ItemsSource="{Binding IOUTranForRollingRefList}"
+                                 SelectedValue="{Binding RollTranDtl.wIOURefNo,Mode=TwoWay,FallbackValue=''}"
+                                 SelectedItem="{Binding SelectedIOUTranForRollingRef,Mode=TwoWay}" Style="{StaticResource ListBoxStyle_Vertical}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding IOURefNoSelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lbIOURefNo}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <b:ListBoxEx.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding wRefNo}" Width="90" />
+                                        <TextBlock Text="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Width="135" Foreground="DarkGray" />
+                                        <TextBlock Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </b:ListBoxEx.ItemTemplate>
+                        </b:ListBoxEx>
+                        <Button x:Name="btnClearIOURefNo" Content="{x:Static lang:Lang.global_btnReset}" VerticalAlignment="Top" Margin="3,0,0,0" Command="{Binding ClearIOURefNoCommand}"/>
+                    </StackPanel>
+
+
+                    <!--借貸來源-->
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.wRollSource}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox IsEnabled="False" ItemsSource="{Binding IOUSourceOptList}" SelectedValue="{Binding wRollSource}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100"  />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.wCapitalAmt}"  Style="{StaticResource LabelStyle}"/>
+                        <b:TextBoxEx x:Name="numCapitalAmt" MinWidth="80" Text="{Binding RollTranDtl.wCapitalAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"/>
+                        <TextBlock Text="{x:Static lang:Lang.wCashAmt}"  Style="{StaticResource LabelStyle}"/>
+                        <b:TextBoxEx x:Name="numCashAmt" MinWidth="80" 
+                                 Text="{Binding RollTranDtl.wCashAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding CashAmtLostFocusCommand}" CommandParameter="{Binding Text,ElementName=numCashAmt}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </b:TextBoxEx>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.wIOUAmt}"  Style="{StaticResource LabelStyle}"/>
+                        <b:TextBoxEx x:Name="numIOUAmt" MinWidth="80"  Text="{Binding RollTranDtl.wIOUAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"/>
+                        <TextBlock Text="{x:Static lang:Lang.wCIOUAmt}"  Style="{StaticResource LabelStyle}"/>
+                        <b:TextBoxEx x:Name="numCIOUAmt" MinWidth="80" Text="{Binding RollTranDtl.wCIOUAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.txtShowMthInt}" Style="{StaticResource LabelStyle}" />
+                        <b:TextBoxEx MinWidth="80" Text="{Binding RollTranDtl.wMIOAmt,Mode=TwoWay,Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    </StackPanel>
+
+
+                    <StackPanel x:Name="spRollType" Orientation="Horizontal" Margin="0,5,0,0">
+                        <CheckBox x:Name="chkIsMthInterestRoll" VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsMthInterestRoll}" Margin="85,0,0,0" >
+                            <CheckBox.IsChecked>
+                                <Binding Mode="TwoWay" Path="RollTranDtl.wIsMthInterestRoll" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                        <CheckBox x:Name="chkIsLocalCapital" VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsLocalCapital}" Margin="40,0,0,0" >
+                            <CheckBox.IsChecked>
+                                <Binding Mode="TwoWay" Path="RollTranDtl.wIsLocalCapital" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                        <CheckBox x:Name="chkCustType"  VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.txtNonDoubleIdentity}" Margin="40,0,0,0" Visibility="{Binding CustTypeVisibility}">
+                            <CheckBox.IsChecked>
+                                <Binding Mode="TwoWay" Path="RollTranDtl.wCustType" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                    </StackPanel>
+                    <StackPanel x:Name="spAgentStaffName" Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.wAgentStaffName}"  Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="tbAgentStaffName" MinWidth="80" MaxLength="30" Text="{Binding RollTranDtl.wAgentStaffName}"/>
+                    </StackPanel>
+
+
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" />
+                    <TextBox x:Name="tbRemark" Width="330" MaxLength="100" TabIndex="2" Text="{Binding RollTranDtl.wRemark,Mode=TwoWay}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel x:Name="spAction">
+                        <CheckBox x:Name="chkIsCash" Content="{x:Static lang:Lang.txtchkIsCash}" Margin="80,0,0,3" Visibility="Collapsed" >
+                            <CheckBox.IsChecked>
+                                <Binding Mode="TwoWay" Path="RollTranDtl.wCashType" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <!--<TextBlock Text="{Binding Path=Str.userVerifyPassword, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}"  />
+                                <PasswordBox x:Name="tbUpdByActionCode" Style="{StaticResource pwdGeneral}" KeyDown="tbUpdByActionCode_KeyDown" TabIndex="3" />-->
+                            <!--<uc:UcActionCode x:Name="ucActionCode" Margin="0,0,0,5" KeyDown="tbUpdByActionCode_KeyDown"/>-->
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <!--<Button x:Name="btnSave" Content="{Binding Path=Str.btnSave, Source={StaticResource Lang}}" Width="80" Click="btnSave_Click" Margin="3,0,0,0" Visibility="Collapsed" />-->
+                            <!--<Button x:Name="btnSaveAndPrint" Content="{x:Static lang:Lang.btnSaveAndPrint}" Width="80" Click="btnSaveAndPrint_Click" Margin="3,0,0,0" />-->
+                        </StackPanel>
+                    </StackPanel>
+
+                </StackPanel>
+                <Border x:Name="brdPrint" Background="White" Width="285" Height="270" Margin="0,0,0,20" Visibility="Collapsed">
+                    <StackPanel>
+                        <Canvas x:Name="rtbPrintContent" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

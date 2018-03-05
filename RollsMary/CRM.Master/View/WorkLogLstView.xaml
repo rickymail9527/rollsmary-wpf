@@ -1,0 +1,119 @@
+﻿<base:BaseCore
+    x:Class="CRM.Master.View.WorkLogLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeWORK_LOGBOOK_Core}" />
+            <base:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+            <uc:UcPagerView
+                HorizontalAlignment="Right"
+                DataContext="{Binding PageBarDataContext}"
+                DockPanel.Dock="Bottom" />
+            <b:ListViewEx
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                ItemsSource="{Binding WorkLogList}">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button IsEnabled="{Binding CanBeEdited}" Style="{StaticResource ButtonStyle_ListView_Edit}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:CallMethodAction
+                                                        MethodName="EditWorkLog"
+                                                        Parameter="{Binding}"
+                                                        TargetObject="{Binding Path=Value, Source={StaticResource DataContextProxy}}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDate}" />
+                        <!--  服務櫃臺  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.txtQueryServiceCounterName}" />
+                        <!--  部門  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDepartment, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.txtQueryDepartment}" />
+                        <!--  類別  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wTaskTypeTitle}" Header="{x:Static lang:Lang.txtQueryTaskTypeTitle}" />
+                        <!--  副類別  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wSubTaskTypeTitle}" Header="{x:Static lang:Lang.txtQuerySubTaskType}" />
+                        <!--  使用戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
+                        <!--  業務內容  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wContent}" Header="{x:Static lang:Lang.txtQueryContent}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryContent}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wContent}"
+                                        TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  備註  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wRemark}"
+                                        TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  工作日誌狀態  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wTaskSheetStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='TASKSHEET_STATUS'}" Header="{x:Static lang:Lang.txtQueryTaskSheetStatus}" />
+                        <!--  相關訂務  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRelatedRidByNo}" Header="{x:Static lang:Lang.txtQueryRelatedRidByNo}" />
+                        <!--  經手人  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <!--  經手日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
+</base:BaseCore>
