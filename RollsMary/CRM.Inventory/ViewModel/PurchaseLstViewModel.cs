@@ -71,6 +71,20 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__searchPanelVM == null) {
+                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                    __searchPanelVM.ShowShortSearchPanel();
+                }
+                return __searchPanelVM;
+            }
+            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+        }
+
         public PurchaseLstViewModel(IInventoryRepository pRepository) {
             __repository = pRepository;
         }
@@ -115,13 +129,14 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _categoryLst = null;
                 ObservableCollection<Option> _purchaseStatusLst = null;
                 ObservableCollection<Option> _purchaseTypeLst = null;
-                DataList<Option> _warehouseLst = null;
+                ObservableCollection<Option> _warehouseAllLst = null;
+
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _statusLst = this.LoadStatus(),
                         () => _vendorLst = this.LoadVendor(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _warehouseLst = this.LoadWarehouse(),
+                        () => _warehouseAllLst = this.LoadWarehouse(),
                         () => _categoryLst = this.LoadCategory(),
                         () => _purchaseStatusLst = this.LoadPurchaseStatus(),
                         () => _purchaseTypeLst = this.LoadPurchaseType());
@@ -133,8 +148,7 @@ namespace CRM.Inventory.ViewModel {
                 CategoryLst = _categoryLst;
                 PurchaseStatusLst = _purchaseStatusLst;
                 PurchaseTypeLst = _purchaseTypeLst;
-                WarehouseLst = _warehouseLst;
-
+                WarehouseAllLst = _warehouseAllLst;
                 this.SearchPanelVM = this.GetSearchPanelVM();
 
             } catch (Exception e) {
@@ -160,27 +174,20 @@ namespace CRM.Inventory.ViewModel {
 
         #region Command
         public async override void Run_ResetCommand() {
-            if (__searchPanelVM != null) {
-                __searchPanelVM.Reset();
-            }
+            SearchPanelVM.Reset();
             GetFilterResult(true);
+
             this.IsBusy = true;
             await LoadData();
             this.IsBusy = false;
+
             base.Run_ResetCommand();
         }
 
-        public override bool Before_SearchCommand() {
-            return base.Before_SearchCommand();
-        }
-
-        public async override void Run_SearchCommand() {
-            SearchStr = __searchPanelVM.GetSearchStr();
+        public override void Run_SearchCommand() {
+            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
-            __UcPagerVM.PageNum = 1;
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
+            UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
 
@@ -217,31 +224,26 @@ namespace CRM.Inventory.ViewModel {
         public async override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PURCHASELST };
             CreatePopup(typeof(PurchaseDtlView), "", _param, true, ActionType.INSERT);
+
             this.IsBusy = true;
             await LoadData();
             this.IsBusy = false;
+
             base.Run_AddCommand();
         }
 
         #endregion
 
-        private bool __isReturnBusy = false;
-        public bool IsReturnBusy {
-            get { return __isReturnBusy; }
-            set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
-        }
-
-
         #region GridCommand
 
         #region EditCommand
-        private ICommand __editGrid;
-        public ICommand editGrid {
+        private ICommand __editGridCommand;
+        public ICommand EditGridCommand {
             get {
-                if (__editGrid == null) {
-                    __editGrid = new RelayCommand<object>((param) => EditData(param));
+                if (__editGridCommand == null) {
+                    __editGridCommand = new RelayCommand<object>((param) => EditData(param));
                 }
-                return __editGrid;
+                return __editGridCommand;
             }
         }
 
@@ -249,6 +251,7 @@ namespace CRM.Inventory.ViewModel {
             GetPurchaseLstResult result = pRecord as GetPurchaseLstResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PURCHASELST };
             CreatePopup(typeof(PurchaseDtlView), "", _param, true, ActionType.UPDATE);
+
             this.IsBusy = true;
             await LoadData();
             this.IsBusy = false;
@@ -257,13 +260,13 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region DelCommand
-        private ICommand __delGrid;
-        public ICommand delGrid {
+        private ICommand __delGridCommand;
+        public ICommand DelGridCommand {
             get {
-                if (__delGrid == null) {
-                    __delGrid = new RelayCommand<object>((param) => DelData(param));
+                if (__delGridCommand == null) {
+                    __delGridCommand = new RelayCommand<object>((param) => DelData(param));
                 }
-                return __delGrid;
+                return __delGridCommand;
             }
         }
         private void DelData(object pRecord) {
@@ -322,37 +325,40 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => PurchaseLst, ref __purchaseLst, value); }
         }
 
-        private List<GetWarehouseLstResult> __WarehouseLstResultByLoginData;
-        public List<GetWarehouseLstResult> WarehouseLstResultByLoginData {
-            get { return __WarehouseLstResultByLoginData; }
-            set { Set(() => WarehouseLstResultByLoginData, ref __WarehouseLstResultByLoginData, value); }
+        private ObservableCollection<Option> __warehouseAllLst;
+        public ObservableCollection<Option> WarehouseAllLst {
+            get { return __warehouseAllLst; }
+            set { Set(() => WarehouseAllLst, ref __warehouseAllLst, value); }
         }
+
 
         private ObservableCollection<Option> __departmentLst;
         public ObservableCollection<Option> DepartmentLst {
             get { return this.__departmentLst; }
             set { Set(() => DepartmentLst, ref __departmentLst, value); }
         }
+
+
+
         #endregion
 
         #region Function
 
         private async Task LoadData() {
 
-            var _rp = await Task.Factory.StartNew(() => this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize));
+            var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
             var list = this.LoadDataCallback(_rp);
             if (list?.Length > 0) {
                 PurchaseLstData = new ObservableCollection<GetPurchaseLstResult>(list);
-                PurchaseLstData.Foreach(item => item.wIsAllowDel = ((item.wStatus != 'A' || item.wPurchaseStatus == "COMPLETE" || !WarehouseLstResultByLoginData.Where(q => q.RowID == item.wInWarehouseRid).Any()) ? false : true));
-                __UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                if (__searchPanelVM != null) {
-                    __searchPanelVM.ShowShortSearchPanel();
-                }
+                PurchaseLstData.Foreach(item => item.wIsAllowDel = ((item.wStatus != 'A' || item.wPurchaseStatus == "COMPLETE" || !WarehouseLst.Where(q => q.Key == item.wInWarehouseRid.ToString()).Any()) ? false : true));
+                UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                SearchPanelVM.ShowShortSearchPanel();
+
             } else {
                 if (PurchaseLstData != null)
                     PurchaseLstData.Clear();
 
-                __UcPagerVM.RecordCount = 0;
+                UcPagerVM.RecordCount = 0;
             }
         }
 
@@ -380,28 +386,24 @@ namespace CRM.Inventory.ViewModel {
 
 
         private GetPurchaseLstResult[] LoadDataCallback(GetPurchaseLstRp _rp) {
-            try {
-                if (_rp.msg == "OK") {
-                    if ((_rp?.wLst?.Length ?? 0) > 0) {
+            if (_rp.msg == "OK") {
+                if ((_rp?.wLst?.Length ?? 0) > 0) {
 
-                        // Merge with Vendor, type, Purchase type and Warehouse List                                               
-                        foreach (var item in _rp.wLst) {
-                            item.wLotNoDisplay = item.wLotNo.Substring(item.wLotNo.IndexOf('-') + 1, item.wLotNo.Length - item.wLotNo.IndexOf('-') - 1);
-                            item.wVendorName = VendorLst.Where(v => v.Key == Convert.ToString(item.wVendorRid)).FirstOrDefault()?.Title ?? "";
-                            item.wInWarehouseName = WarehouseLst.Where(v => v.Key == Convert.ToString(item.wInWarehouseRid)).FirstOrDefault()?.Title ?? "";
-                            item.wPurchaseTypeName = PurchaseTypeLst.Where(v => v.Key == item.wType).FirstOrDefault()?.Title ?? "";
-                            item.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == item.wPurchaseStatus).FirstOrDefault()?.Title ?? "";
-                        }
-
-                        return _rp.wLst;
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    // Merge with Vendor, type, Purchase type and Warehouse List                                               
+                    foreach (var item in _rp.wLst) {
+                        item.wLotNoDisplay = item.wLotNo.Substring(item.wLotNo.IndexOf('-') + 1, item.wLotNo.Length - item.wLotNo.IndexOf('-') - 1);
+                        item.wVendorName = VendorLst.Where(v => v.Key == Convert.ToString(item.wVendorRid)).FirstOrDefault()?.Title ?? "";
+                        item.wInWarehouseName = WarehouseAllLst.Where(v => v.Key == Convert.ToString(item.wInWarehouseRid)).FirstOrDefault()?.Title ?? "";
+                        item.wPurchaseTypeName = PurchaseTypeLst.Where(v => v.Key == item.wType).FirstOrDefault()?.Title ?? "";
+                        item.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == item.wPurchaseStatus).FirstOrDefault()?.Title ?? "";
                     }
+
+                    return _rp.wLst;
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
             return null;
         }
@@ -410,15 +412,12 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> LoadStatus() {
             ObservableCollection<Option> statusList = new ObservableCollection<Option>();
             statusList.Add(new Option { Title = Lang.txtAll, Key = "" });
-            try {
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = statusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS"))
+                    statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
+
             return statusList;
         }
 
@@ -426,15 +425,11 @@ namespace CRM.Inventory.ViewModel {
             ObservableCollection<Option> _lst = new ObservableCollection<Option>();
             _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
             try {
-                string _scopeType = "STATE";
-                string _processType = "INVENTORY_PURCHASE";
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
-                _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = "STATE", pProcessType = "INVENTORY_PURCHASE", bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (var result in _rp.wLst.GroupBy(x => x.wCurrectStepValue).Select(x => new { wCurrectStepValue = x.Key }).ToList()) {
-                        //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + result.wCurrectStepValue), Key = result.wCurrectStepValue });
-                        _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(result.wCurrectStepValue)).FirstOrDefault().wTitle, Key = result.wCurrectStepValue });
+                        _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("INVENTORY_PURCHASE") && x.wCode.Equals(result.wCurrectStepValue))?.FirstOrDefault()?.wTitle, Key = result.wCurrectStepValue });
                     }
                 }
             } catch (Exception ex) {
@@ -445,14 +440,12 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> LoadPurchaseType() {
             ObservableCollection<Option> _lst = new ObservableCollection<Option>();
             _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-            try {
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE").ToList())
-                        _lst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE"))
+                    _lst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
+
             return _lst;
         }
 
@@ -460,31 +453,34 @@ namespace CRM.Inventory.ViewModel {
             ObservableCollection<Option> _lst = new ObservableCollection<Option>();
             _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
             try {
-                GetVendorLstRp _rp = __repository.GetVendorLst(new GetVendorLstRt() { pName = "", pTel = "", pStatus = ' ', pPageNum = 1, pPageSize = 9999, bIp = LoginInfo.wCurrentIp });
+                var _rp = __repository.GetVendorLst(new GetVendorLstRt() {
+                    pName = "",
+                    pTel = "",
+                    pStatus = ' ',
+                    pPageNum = 1,
+                    pPageSize = 9999,
+                    bIp = LoginInfo.wCurrentIp
+                });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetVendorLstResult result in _rp.wLst.ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
-                VendorLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
             return _lst;
         }
 
-        private DataList<Option> LoadWarehouse(string pDeptCd = "") {
-            DataList<Option> _warehouseLst = new DataList<Option>();
+        private ObservableCollection<Option> LoadWarehouse(string pDeptCd = "") {
+            ObservableCollection<Option> _warehouseLst = new ObservableCollection<Option>();
             _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
             try {
-                if (!string.IsNullOrEmpty(pDeptCd)) {
-                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
-                    foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
-                        _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
-                    }
-                    WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
-                } else {
-                    WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
+
+                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
+                foreach (GetWarehouseLstResult _result in _rp.wLst) {
+                    _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
                 }
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
@@ -494,24 +490,27 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> LoadDepartment() {
             ObservableCollection<Option> _departmentLst = new ObservableCollection<Option>();
             _departmentLst.Add(new Option { Title = Lang.txtAll, Key = "" });
-            try {
-                _departmentLst.AddRange(new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept));
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
+
+            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+
             return _departmentLst;
         }
         private ObservableCollection<Option> LoadCategory() {
             ObservableCollection<Option> _lst = new ObservableCollection<Option>();
             _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
             try {
-                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
+                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() {
+                    pName = "",
+                    pStatus = ' ',
+                    pPageNum = 1,
+                    pPageSize = 99999,
+                    bIp = LoginInfo.wCurrentIp
+                });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemCategoryLstResult result in _rp.wLst.ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
-                CategoryLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
@@ -520,21 +519,7 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region UC      
-        //Search Panel Binding
-        private SearchPanelViewModel __searchPanelVM;
-
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__searchPanelVM == null) {
-                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
-                        SearchPanelModel = new List<SearchPanelModel>()
-                    };
-                    __searchPanelVM.ShowShortSearchPanel();
-                }
-                return __searchPanelVM;
-            }
-            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
-        }
+        //Search Panel Binding      
 
         public SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
@@ -560,18 +545,6 @@ namespace CRM.Inventory.ViewModel {
                     pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox
                 });
-
-            /*__spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pControl = SearchControl.UcList2,
-                    pUcList_ItemListName = Lang.wInWarehouse,
-                    pVisibility = true,
-                    pSeq = 3,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = WarehouseLst.ToList(),
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });*/
 
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
@@ -673,16 +646,18 @@ namespace CRM.Inventory.ViewModel {
             switch (pActionType) {
                 case "DELETE":
                     DelRecord(pParam.bData);
+
                     this.IsBusy = true;
                     await LoadData();
                     this.IsBusy = false;
+
                     break;
             }
         }
         #endregion
 
         #region Del Record
-        private void DelRecord(object pRecord) {
+        private async void DelRecord(object pRecord) {
             IsBusy = true;
             try {
 
@@ -696,11 +671,12 @@ namespace CRM.Inventory.ViewModel {
                 _setRt.pLst = _lst;
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
                 _setRt.bIp = LoginInfo.wCurrentIp;
-                SetPurchaseRp _setRp = __repository.SetPurchase(_setRt);
+                SetPurchaseRp _setRp = await Task.Factory.StartNew(() => __repository.SetPurchase(_setRt));
 
                 if (!_setRp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
                 } else {
+                    await LoadData();
                     ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
                 }
 
@@ -718,8 +694,9 @@ namespace CRM.Inventory.ViewModel {
                 this.IsBusy = true;
                 WarehouseLst = this.LoadWarehouse((sender as UcListViewModel).SelectedValue);
                 this.IsBusy = false;
-                __searchPanelVM.UcList7VM.ItemList = WarehouseLst.OrderBy(ob => ob.Title).ToList();
-                __searchPanelVM.RefreshLayout();
+
+                SearchPanelVM.UcList7VM.ItemList = WarehouseLst.OrderBy(ob => ob.Title).ToList();
+                SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
