@@ -349,7 +349,6 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
 
             SelectedCategoryId = "";
             LoadCategory();
@@ -401,12 +400,8 @@ namespace CRM.Inventory.ViewModel {
                 SelectedHandleStatus = "ACTIVE";
             }
 
-            if (((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N") {
-                IsEnable = true;
-            } else {
-                IsEnable = false;
-                Set_CommandEnable(CommandLst.SaveCommand, false);
-            }
+            IsEnable = ((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N" ? true : false;
+
             if (CategoryLst != null && CategoryLst.Count > 0 && !string.IsNullOrEmpty(SelectedCategoryId)) {
                 SelectedCategory = CategoryLst.FirstOrDefault(obj => obj.Key == SelectedCategoryId);
             }

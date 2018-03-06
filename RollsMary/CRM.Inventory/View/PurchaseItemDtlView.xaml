@@ -243,7 +243,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PurchaseDtlResultData.wQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnable}">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wValidDate1}" />
                                         <TextBox
                                                 Width="160"
@@ -256,8 +256,7 @@
                                         </TextBox>
                                     </StackPanel>
                                     <StackPanel
-                                        Margin="0,0,0,5"
-                                        IsEnabled="{Binding IsEnable}"
+                                        Margin="0,0,0,5"                                       
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandleStatus}" />
                                         <ComboBox
@@ -267,8 +266,7 @@
                                             SelectedValuePath="Key" />
                                     </StackPanel>
                                     <StackPanel
-                                        Margin="0,0,0,5"
-                                        IsEnabled="{Binding IsEnable}"
+                                        Margin="0,0,0,5"                                       
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandleRemark}" />
                                         <TextBox
