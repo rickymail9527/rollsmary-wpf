@@ -21161,6 +21161,10 @@ namespace RollsMary.Data.DataContext
 		
 		private string _wTelNo;
 		
+		private string _wReqlink;
+		
+		private string _wFollowlink;
+		
 		public GetSMSInventoryPurchaseResult()
 		{
 		}
@@ -21293,7 +21297,7 @@ namespace RollsMary.Data.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotal", DbType="Decimal(29,4)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotal", DbType="Decimal(18,2)")]
 		public System.Nullable<decimal> wTotal
 		{
 			get
@@ -21325,7 +21329,7 @@ namespace RollsMary.Data.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByName", DbType="NVarChar(40)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByName", DbType="NVarChar(83)")]
 		public string wFollowByName
 		{
 			get
@@ -21385,6 +21389,38 @@ namespace RollsMary.Data.DataContext
 				if ((this._wTelNo != value))
 				{
 					this._wTelNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqlink", DbType="VarChar(26) NOT NULL", CanBeNull=false)]
+		public string wReqlink
+		{
+			get
+			{
+				return this._wReqlink;
+			}
+			set
+			{
+				if ((this._wReqlink != value))
+				{
+					this._wReqlink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowlink", DbType="VarChar(24)")]
+		public string wFollowlink
+		{
+			get
+			{
+				return this._wFollowlink;
+			}
+			set
+			{
+				if ((this._wFollowlink != value))
+				{
+					this._wFollowlink = value;
 				}
 			}
 		}
