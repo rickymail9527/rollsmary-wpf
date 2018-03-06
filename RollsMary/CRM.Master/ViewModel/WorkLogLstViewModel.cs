@@ -164,7 +164,8 @@ namespace CRM.Master.ViewModel {
                             pControl = SearchControl.AgentCode,
                             pSeq = 4,
                             pVisibility = true,
-                            pAgentCode_Text = Lang.txtQueryReqAgentCode_Display
+                            pAgentCode_Text = Lang.txtQueryReqAgentCode_Display,
+
                         });
 
                     __spvm.SearchPanelModel.Add(
