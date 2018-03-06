@@ -71,12 +71,12 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            <Button Command="{Binding Path=DataContext.EditGridCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <!--<Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
                                                             IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}"/>-->
-                                        <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            <Button Command="{Binding Path=DataContext.DelGridCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
                                                             IsEnabled="{Binding wIsAllowDel}"/>
                                     </StackPanel>
