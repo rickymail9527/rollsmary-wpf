@@ -186,6 +186,7 @@
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockSalesDtlLstResult.cs" />
+    <Compile Include="Extend\Marketing\GetContactTranResult.cs" />
     <Compile Include="Extend\Master\SetPersonRelationshipResult.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />
@@ -829,7 +830,6 @@
     <Compile Include="RequestModels\Share\GetTaskSheetLst_Base_ShareRt.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Extend\Marketing\" />
     <Folder Include="Extend\Other\" />
     <Folder Include="Extend\Report\" />
     <Folder Include="ReportTemplate\" />

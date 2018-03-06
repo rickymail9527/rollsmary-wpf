@@ -335,6 +335,7 @@
     <Compile Include="ResponseModels\Marketing\GetAgentPreferenceByRefTableRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentPreferenceRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAdviceRefNoLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetDocumentByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEventCodeListRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />

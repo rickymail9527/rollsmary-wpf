@@ -425,6 +425,20 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+        public GetAdviceRefNoLstRp GetAdviceRefNoLst() {
+            GetAdviceRefNoLstRp _rp = new GetAdviceRefNoLstRp();
+            string _msg = String.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetAdviceRefNoLst(ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region 節目管理
