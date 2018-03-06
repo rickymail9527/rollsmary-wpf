@@ -689,6 +689,7 @@ namespace CRM.Marketing.ViewModel {
         }
 
         public override void Preload() {
+            Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             IsVisAddMode = Visibility.Collapsed;
             IsVisCancelRemark = Visibility.Collapsed;

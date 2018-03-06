@@ -78,7 +78,7 @@ namespace CRM.Marketing.ViewModel {
         public override void Preload() {
             //Set_CommandEnable(CommandLst.SearchCommand, false);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
-            //Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.AddCommand, false);
             //Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
