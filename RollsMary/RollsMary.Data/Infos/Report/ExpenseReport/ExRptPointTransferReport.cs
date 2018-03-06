@@ -37,8 +37,8 @@ namespace RollsMary.Data.Infos.Report {
                 //loop for add sheets
                 _tempWs.Cells["A1"].Value = __compGroupName + Lang.typePOINTTRANSFERRPT_Report;
                 _tempWs.Cells["B3"].Value = pYearMth;
-                _tempWs.Cells["BH3"].Value = __compMainName;
-                _tempWs.Cells["BH4"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+                _tempWs.Cells["BM3"].Value = __compMainName;
+                _tempWs.Cells["BM4"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
 
                 int _startRow = 7;
 
@@ -56,7 +56,7 @@ namespace RollsMary.Data.Infos.Report {
                                     _currRow = _rowNum.ToString();
 
                                     //string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP";
-                                    string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP,AQ,AR,AS,AT,AU,AV,AW,AX,AY,AZ,BA,BB,BC,BD,BE,BF,BG,BH,BI,BJ";
+                                    string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP,AQ,AR,AS,AT,AU,AV,AW,AX,AY,AZ,BA,BB,BC,BD,BE,BF,BG,BH,BI,BJ,BK,BL,BM,BN,BO";
                                     foreach (string charV in Regex.Split(borderCells, ",")) {
                                         _ws.Cells[charV + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                     }
@@ -161,22 +161,27 @@ namespace RollsMary.Data.Infos.Report {
                                 #region 柬埔寨匯出至.... 20180302
                                 //柬埔寨匯出積分至澳門
                                 _ws.Cells["BA" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_HKD;
-                                _ws.Cells["BB" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_USD;
+                                _ws.Cells["BB" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_CNY;
+                                _ws.Cells["BC" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_USD;
 
                                 //柬埔寨匯出積分至馬尼拉
-                                _ws.Cells["BC" + _currRow].Value = item.wRpt_CambodiaToManila_Point_HKD;
-                                _ws.Cells["BD" + _currRow].Value = item.wRpt_CambodiaToManila_Point_USD;
+                                _ws.Cells["BD" + _currRow].Value = item.wRpt_CambodiaToManila_Point_HKD;
+                                _ws.Cells["BE" + _currRow].Value = item.wRpt_CambodiaToManila_Point_CNY;
+                                _ws.Cells["BF" + _currRow].Value = item.wRpt_CambodiaToManila_Point_USD;
 
                                 //柬埔寨匯出積分至越南
-                                _ws.Cells["BE" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_HKD;
-                                _ws.Cells["BF" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_USD;
+                                _ws.Cells["BG" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_HKD;
+                                _ws.Cells["BH" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_CNY;
+                                _ws.Cells["BI" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_USD;
 
                                 //柬埔寨匯出積分至澳洲
-                                _ws.Cells["BG" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_HKD;
-                                _ws.Cells["BH" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_USD;
+                                _ws.Cells["BJ" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_HKD;
+                                _ws.Cells["BK" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_CNY;
+                                _ws.Cells["BL" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_USD;
                                 //柬埔寨匯出積分至韓國
-                                _ws.Cells["BI" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_HKD;
-                                _ws.Cells["BJ" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_USD;
+                                _ws.Cells["BM" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_HKD;
+                                _ws.Cells["BN" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_CNY;
+                                _ws.Cells["BO" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_USD;
 
                                 #endregion
 
