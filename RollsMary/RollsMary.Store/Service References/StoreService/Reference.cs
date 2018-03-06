@@ -15123,6 +15123,12 @@ namespace RollsMary.Store.StoreService {
         private System.Nullable<long> wCapitalTranRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wChargeBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wChargeBFExpCardAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wChargePenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15130,6 +15136,12 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wConfirmBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wConfirmBFExpCardAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wConfrimInterestAmountField;
@@ -15183,6 +15195,12 @@ namespace RollsMary.Store.StoreService {
         private System.Nullable<decimal> wRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRealBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRealBFExpCardAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRealInterestAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15196,6 +15214,12 @@ namespace RollsMary.Store.StoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTtlBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTtlBFExpCardAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTtlCapitalAmountField;
@@ -15343,6 +15367,32 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wChargeBFExpAmount {
+            get {
+                return this.wChargeBFExpAmountField;
+            }
+            set {
+                if ((this.wChargeBFExpAmountField.Equals(value) != true)) {
+                    this.wChargeBFExpAmountField = value;
+                    this.RaisePropertyChanged("wChargeBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wChargeBFExpCardAmount {
+            get {
+                return this.wChargeBFExpCardAmountField;
+            }
+            set {
+                if ((this.wChargeBFExpCardAmountField.Equals(value) != true)) {
+                    this.wChargeBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wChargeBFExpCardAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wChargePenalty {
             get {
                 return this.wChargePenaltyField;
@@ -15377,6 +15427,32 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wConfirmBFExpAmount {
+            get {
+                return this.wConfirmBFExpAmountField;
+            }
+            set {
+                if ((this.wConfirmBFExpAmountField.Equals(value) != true)) {
+                    this.wConfirmBFExpAmountField = value;
+                    this.RaisePropertyChanged("wConfirmBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wConfirmBFExpCardAmount {
+            get {
+                return this.wConfirmBFExpCardAmountField;
+            }
+            set {
+                if ((this.wConfirmBFExpCardAmountField.Equals(value) != true)) {
+                    this.wConfirmBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wConfirmBFExpCardAmount");
                 }
             }
         }
@@ -15603,6 +15679,32 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRealBFExpAmount {
+            get {
+                return this.wRealBFExpAmountField;
+            }
+            set {
+                if ((this.wRealBFExpAmountField.Equals(value) != true)) {
+                    this.wRealBFExpAmountField = value;
+                    this.RaisePropertyChanged("wRealBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRealBFExpCardAmount {
+            get {
+                return this.wRealBFExpCardAmountField;
+            }
+            set {
+                if ((this.wRealBFExpCardAmountField.Equals(value) != true)) {
+                    this.wRealBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wRealBFExpCardAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wRealInterestAmount {
             get {
                 return this.wRealInterestAmountField;
@@ -15663,6 +15765,32 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTtlBFExpAmount {
+            get {
+                return this.wTtlBFExpAmountField;
+            }
+            set {
+                if ((this.wTtlBFExpAmountField.Equals(value) != true)) {
+                    this.wTtlBFExpAmountField = value;
+                    this.RaisePropertyChanged("wTtlBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTtlBFExpCardAmount {
+            get {
+                return this.wTtlBFExpCardAmountField;
+            }
+            set {
+                if ((this.wTtlBFExpCardAmountField.Equals(value) != true)) {
+                    this.wTtlBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wTtlBFExpCardAmount");
                 }
             }
         }
