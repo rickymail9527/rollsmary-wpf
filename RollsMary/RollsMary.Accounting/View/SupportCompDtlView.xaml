@@ -7,6 +7,7 @@
                 xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
                 xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
                 xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
                 mc:Ignorable="d">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -76,19 +77,17 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                        <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                        <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                        <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
@@ -167,19 +166,17 @@
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                        <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                        <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                        <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>

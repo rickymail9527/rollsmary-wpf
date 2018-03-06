@@ -329,6 +329,7 @@
     <Compile Include="SystemClass\ListBoxDropBehavior.cs" />
     <Compile Include="SystemClass\IgnoreMouseWheelBehavior.cs" />
     <Compile Include="SystemClass\GridViewSort.cs" />
+    <Compile Include="SystemClass\TextBoxExAccounting.cs" />
     <Compile Include="SystemClass\TextBoxEx.cs" />
     <Compile Include="SystemClass\ListBoxEx.cs" />
     <Compile Include="SystemClass\ListViewEx.cs" />
