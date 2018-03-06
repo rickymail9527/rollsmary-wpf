@@ -183,7 +183,7 @@ namespace RollsMary.Share.Models.SMS {
                 }
                 _rtn += wCapitalCurrCode +
                         ((wCapitalCurrCode != wCustCurrCode) ? " (" +
-                        Func.FormatAmtWithBillionString(Func.GetValueByBase(_totalAddCapital) * wCapitalFxRate / wCapitalFxRateDiv, wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCustCurrCode + ")"
+                        Func.FormatAmtWithBillionString(_totalAddCapital * wCapitalFxRate / wCapitalFxRateDiv, wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCustCurrCode + ")"
                         : "");
 
                 return _rtn;
@@ -696,7 +696,7 @@ namespace RollsMary.Share.Models.SMS {
                     _rtn = ((wTotCashOut != 0) ? (Environment.NewLine + "<wtxtTakeCashTot>: " +
                            Func.FormatAmtWithBillionString(Func.GetValueByBase(Math.Abs(wTotCashOut ?? 0)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCapitalCurrCode +
                             " (" +
-                           Func.FormatAmtWithBillionString(Func.GetValueByBase(Math.Abs(wTotCashOut ?? 0)) * wCapitalFxRate / wCapitalFxRateDiv, wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + +wCustCurrCode +
+                           Func.FormatAmtWithBillionString(Func.GetValueByBase(Math.Abs(wTotCashOut ?? 0)) * wCapitalFxRate / wCapitalFxRateDiv, wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCustCurrCode +
                             ")") : "");
                 } else {
                     _rtn = "";
