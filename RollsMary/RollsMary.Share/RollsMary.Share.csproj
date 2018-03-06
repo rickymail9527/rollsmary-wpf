@@ -813,6 +813,7 @@
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
+    <Compile Include="Models\SMS\SMSSpecialAgentCategoryModel.cs" />
     <Compile Include="Models\SMS\SMSTelBetStartModel.cs" />
     <Compile Include="Models\SMS\SMSSettleTranComplexModel.cs" />
     <Compile Include="Models\SMS\SMSTelbAgentDailySumModel.cs" />

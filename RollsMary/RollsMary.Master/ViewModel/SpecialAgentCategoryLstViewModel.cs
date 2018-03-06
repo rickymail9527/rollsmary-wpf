@@ -6,9 +6,11 @@ using RollsMary.Master.MasterService;
 using RollsMary.Master.Model;
 using RollsMary.Master.Service;
 using RollsMary.Master.View;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -203,6 +205,7 @@ namespace RollsMary.Master.ViewModel {
                 SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
                 if (_rtn.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    ProcessSMS(_AgentCategoryResult, 'D');
                     base.Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
@@ -221,6 +224,28 @@ namespace RollsMary.Master.ViewModel {
                         LoadData();
                     }
                     break;
+            }
+        }
+
+        private void ProcessSMS(GetAgentCategoryLst_ByAgentCodeInResult pAgentCagegoryData, char pActionType) {
+            try {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+
+                _smsModel.SMSType = SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                _smsModel.pSMSSpecialAgentCategoryModel = new Share.Models.SMS.SMSSpecialAgentCategoryModel();
+                _smsModel.pSMSSpecialAgentCategoryModel.wActionType = pActionType;
+                _smsModel.pSMSSpecialAgentCategoryModel.wUpdDtStr = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+                _smsModel.pSMSSpecialAgentCategoryModel.wAgentListStr = string.Format("{0} {1}(rollsmary://{2})", pAgentCagegoryData.wValue_Display, pAgentCagegoryData.wValue_CName, pAgentCagegoryData.wValue);
+
+                smsModelList.Add(_smsModel);
+
+                BaseSetSMS(smsModelList);
+            } finally {
+
             }
         }
         #endregion

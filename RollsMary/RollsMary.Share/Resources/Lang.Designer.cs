@@ -14668,6 +14668,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口.
+        /// </summary>
+        public static string SMS_SPECIAL_AGENT_CATEGORY {
+            get {
+                return ResourceManager.GetString("SMS_SPECIAL_AGENT_CATEGORY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 負數咭.
         /// </summary>
         public static string SMS_STORE_NEGATIVE {

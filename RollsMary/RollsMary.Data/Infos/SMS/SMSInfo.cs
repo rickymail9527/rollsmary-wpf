@@ -318,6 +318,7 @@ namespace RollsMary.Data.Infos.SMS {
                         SMSOneTimePWModel _oneTimePWModel = new SMSOneTimePWModel();
                         SMSFirstRollFollowModel _firstrollModel = new SMSFirstRollFollowModel();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
+                        SMSSpecialAgentCategoryModel _specialAgentCategoryModel = new SMSSpecialAgentCategoryModel();
                         List<GetSMSCustWinLossResult> _TmpCustWinLossLst = new List<GetSMSCustWinLossResult>();
                         List<GetSMSCustWinLossRemarkResult> _CustWinLossRemarkLst = new List<GetSMSCustWinLossRemarkResult>();
                         GetSMSBPlaySettleResult _BPlaySettle = new GetSMSBPlaySettleResult();
@@ -2151,7 +2152,20 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsRecipientType = RecipientType.MANAGEMENT;
                                 _smsDataObj = _agentfollowupd;
                                 break;
-                                #endregion
+                            #endregion
+                            case SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY://2018-03-06 R#44920,OP#16849 系統-->特批營運B數戶口設定管理，加/減戶口后需要發送SMS
+                                _specialAgentCategoryModel = pRt.pSMSSpecialAgentCategoryModel;
+                                GetUsr_ByRowIDResult _updbyResult = new GetUsr_ByRowIDResult();
+                                _updbyResult = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                _specialAgentCategoryModel.wUpdByCName = _updbyResult == null ? string.Empty : _updbyResult.wCName;
+                                _specialAgentCategoryModel.wUpdByUsrId = _updbyResult == null ? string.Empty : _updbyResult.wUsrId;
+                                _smsEbolaKey = "SpecialAgentCategory";
+                                _smsEbolaTemplateType = TemplateType.SMS_SPECIAL_AGENT_CATEGORY;
+                                _smsTemplateType = SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsDataObj = _specialAgentCategoryModel;
+                                break;
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);
@@ -2313,7 +2327,8 @@ namespace RollsMary.Data.Infos.SMS {
                             if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                                 pRt.pSMSType != SMSTemplateType.SMS_OUTSTORE_LIMIT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENTTYPE && pRt.pSMSType != SMSTemplateType.SMS_STORE_NEGATIVE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
+                                pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD&&
+                                pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER)) {
 
@@ -2388,6 +2403,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL) {
                                     _trm.wIOUBody = "";
                                     _ReturnSMSEbola.Data.Add("iou", _dataTableRollIOU);
+                                }
+                                if(pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
+                                    isSendBD = false;//特批營運B數戶口設定管理 暫時不需要發給跟進人和wADAccount
                                 }
                                 _ReturnSMSEbola = _se.SMSEngineProcess(
                                 _ReturnSMSEbola
@@ -2504,7 +2522,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP ||
                                         pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_EXIT || pRt.pSMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ||
                                         pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE || pRt.pSMSType == SMSTemplateType.SMS_STORE_NEGATIVE || pRt.pSMSType == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW ||
-                                        pRt.pSMSType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
+                                        pRt.pSMSType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD || pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
                                         _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                         _SMSResultModel.wAgentCName = _agent.wCName;
                                         _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;

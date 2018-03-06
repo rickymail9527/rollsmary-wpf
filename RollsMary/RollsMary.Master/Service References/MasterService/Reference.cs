@@ -20069,6 +20069,9 @@ namespace RollsMary.Master.MasterService {
         private string wValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wValue_CNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wValue_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20184,6 +20187,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wValueField, value) != true)) {
                     this.wValueField = value;
                     this.RaisePropertyChanged("wValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wValue_CName {
+            get {
+                return this.wValue_CNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wValue_CNameField, value) != true)) {
+                    this.wValue_CNameField = value;
+                    this.RaisePropertyChanged("wValue_CName");
                 }
             }
         }

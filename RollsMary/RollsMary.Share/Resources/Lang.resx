@@ -26146,4 +26146,7 @@
   <data name="txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC" xml:space="preserve">
     <value>特批營運B數戶口</value>
   </data>
+  <data name="SMS_SPECIAL_AGENT_CATEGORY" xml:space="preserve">
+    <value>特批營運B數戶口</value>
+  </data>
 </root>

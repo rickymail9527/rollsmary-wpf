@@ -457,12 +457,6 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>

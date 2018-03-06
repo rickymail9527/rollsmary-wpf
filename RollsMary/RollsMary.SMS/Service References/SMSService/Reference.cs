@@ -1287,6 +1287,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(string[]))]
@@ -1403,6 +1404,9 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SMS.SMSFirstRollFollowModel pSMSFirstRollFollowModelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pSMSTypeField;
@@ -1899,6 +1903,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pSMSFirstRollFollowModelField, value) != true)) {
                     this.pSMSFirstRollFollowModelField = value;
                     this.RaisePropertyChanged("pSMSFirstRollFollowModel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModel {
+            get {
+                return this.pSMSSpecialAgentCategoryModelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSMSSpecialAgentCategoryModelField, value) != true)) {
+                    this.pSMSSpecialAgentCategoryModelField = value;
+                    this.RaisePropertyChanged("pSMSSpecialAgentCategoryModel");
                 }
             }
         }
@@ -2641,6 +2658,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(string[]))]

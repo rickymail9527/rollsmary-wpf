@@ -4940,7 +4940,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5278,7 +5278,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -6846,7 +6846,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pSpParamXML", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pSpParamXML", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement pSpParamXML
 		{
 			get
@@ -16496,6 +16496,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		
 		private string _wRemark;
 		
+		private string _wValue_CName;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetAgentCategoryLst_ByAgentCodeInResult()
@@ -16642,6 +16644,22 @@ namespace RollsMary.Data.DataContext.MasterContext
 				if ((this._wRemark != value))
 				{
 					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue_CName", DbType="NVarChar(30)")]
+		public string wValue_CName
+		{
+			get
+			{
+				return this._wValue_CName;
+			}
+			set
+			{
+				if ((this._wValue_CName != value))
+				{
+					this._wValue_CName = value;
 				}
 			}
 		}

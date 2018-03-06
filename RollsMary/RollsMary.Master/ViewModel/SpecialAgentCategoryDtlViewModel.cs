@@ -2,8 +2,11 @@
 using RollsMary.Master.MasterService;
 using RollsMary.Master.Service;
 using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -148,6 +151,7 @@ namespace RollsMary.Master.ViewModel {
             SetBaseRp _rtn = await _repository.SetAgentCategory(AgentCategoryLstResult.Select(s => s.CastWithPropertyNames<GetAgentCategoryLstResult>()).ToList(), 'I');
             if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                ProcessSMS(AgentCategoryLstResult, 'I');
                 base.Run_CloseCommand();
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
@@ -162,7 +166,7 @@ namespace RollsMary.Master.ViewModel {
                     if (AgentCategoryLstResult != null && AgentCategoryLstResult.Where(w => w.wValue == UcAgentCodeVM.wAgentCodeIn).Any()) {
                         ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
                     } else {
-                        AgentCategoryLstResult.Add(new GetAgentCategoryLst_ByAgentCodeInResult { wType = AgentCategoryType, wValue = UcAgentCodeVM.wAgentCodeIn, wValue_Display = UcAgentCodeVM.wAgentCode_DisPlay, wYearMth = "", wRemark = wRemark ?? "" });
+                        AgentCategoryLstResult.Add(new GetAgentCategoryLst_ByAgentCodeInResult { wType = AgentCategoryType, wValue = UcAgentCodeVM.wAgentCodeIn, wValue_Display = UcAgentCodeVM.wAgentCode_DisPlay, wValue_CName = UcAgentCodeVM.wAgentCName, wYearMth = "", wRemark = wRemark ?? "" });
                         RaisePropertyChanged("AgentCategoryLstResult");
                     }
                 }
@@ -189,6 +193,32 @@ namespace RollsMary.Master.ViewModel {
                 }
             } catch (System.Exception) {
                 throw;
+            }
+        }
+
+        private void ProcessSMS(ObservableCollection<GetAgentCategoryLst_ByAgentCodeInResult> pAgentCagegoryLstData, char pActionType) {
+            try {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+
+                _smsModel.SMSType = SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                _smsModel.pSMSSpecialAgentCategoryModel = new Share.Models.SMS.SMSSpecialAgentCategoryModel();
+                _smsModel.pSMSSpecialAgentCategoryModel.wActionType = pActionType;
+                _smsModel.pSMSSpecialAgentCategoryModel.wUpdDtStr = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+                if (pAgentCagegoryLstData != null && pAgentCagegoryLstData.Count > 0) {
+                    List<string> _agentList = new List<string>();
+                    pAgentCagegoryLstData.ToList().ForEach(s => _agentList.Add(string.Format("{0} {1}(rollsmary://{2})", s.wValue_Display, s.wValue_CName, s.wValue)));
+                    _smsModel.pSMSSpecialAgentCategoryModel.wAgentListStr = string.Join(",\r\n", _agentList.ToArray());
+                }
+
+                smsModelList.Add(_smsModel);
+
+                BaseSetSMS(smsModelList);
+            } finally {
+
             }
         }
         #endregion
