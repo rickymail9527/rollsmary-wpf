@@ -187,7 +187,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B14"].Value = LstMDInfo[0].wTeamFollow.ToString();
             _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wNickName.ToString();
             _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
-            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString();
+            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType;//.ToString(); fix bug 20180307
 
             CurrRow = 14;
             int _labelRow = 0;
