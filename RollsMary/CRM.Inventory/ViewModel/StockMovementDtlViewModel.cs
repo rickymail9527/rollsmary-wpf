@@ -478,16 +478,7 @@ namespace CRM.Inventory.ViewModel {
             get { return this.__SelectedServiceCounter; }
             set {
                 Set(() => SelectedServiceCounter, ref __SelectedServiceCounter, value);
-                SelectedServCounter = value != null ? value.Key : string.Empty;
-            }
-        }
-
-        private string _SelectedServCounter;
-        public string SelectedServCounter {
-            get { return this._SelectedServCounter; }
-            set {
-                Set(() => SelectedServCounter, ref _SelectedServCounter, value);
-                _currentServiceCounter = Func.ConvertStringToInt64(_SelectedServCounter);
+                _currentServiceCounter = value != null ? Func.ConvertStringToInt64(value.Key) : 0;
                 LoadInWarehouse();
                 SelectedInhouse = new Option { Key = string.Empty, Title = "" };
             }
@@ -549,15 +540,11 @@ namespace CRM.Inventory.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 _currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
                 _currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
-                SelectedServCounter = _currentServiceCounter.ToString();
                 if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                     mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == _currentServiceCounter).FirstOrDefault();
                     SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = _currentServiceCounter.ToString() };
                 }
                 SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
-                if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
-                    SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
-                }
 
                 Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                 (string.Equals(StockMovementResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
@@ -618,8 +605,6 @@ namespace CRM.Inventory.ViewModel {
             } else {
                 _currentDeptCd = LoginInfo.wDept;
             }
-
-
 
             if (InWarehouseLst != null && InWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedInWarehouse)) {
                 SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
@@ -1005,7 +990,6 @@ namespace CRM.Inventory.ViewModel {
                     // reload setting
                     _currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
                     _currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
-                    SelectedServCounter = _currentServiceCounter.ToString();
                     if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                         mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == _currentServiceCounter).FirstOrDefault();
                         SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = _currentServiceCounter.ToString() };
@@ -1017,16 +1001,6 @@ namespace CRM.Inventory.ViewModel {
                         SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
                     }
                     IsInitState = false;
-
-                    //} else {
-                    //    Run_CloseCommand();
-                    //}
-                    //  IsVisEditMode = Visibility.Visible;
-                    // LoadMovementStatus();
-                    // LoadData(CurrentRid);
-                    //} else {
-
-                    //}
 
                     if (SelectedMovementStatus == "STOCK_IN" || SelectedMovementStatus == "STOCK_OUT") {
                         Set_CommandEnable(CommandLst.DelCommand, false);
@@ -1132,22 +1106,6 @@ namespace CRM.Inventory.ViewModel {
                     }
                 }
 
-                /*   GetStockMovementDtlLstResult _result = pRecord as GetStockMovementDtlLstResult;
-                   _result.wUpdBy = (long)base.UpdateUserRid;
-                   _result.RecordState = "D";
-
-                   SetStockMovementDtlRt _setRt = new SetStockMovementDtlRt();
-                   GetStockMovementDtlResult[] _lst = new GetStockMovementDtlResult[1];
-                   _lst[0] = Utils.CastWithPropertyNames<GetStockMovementDtlResult>(_result);
-                   _setRt.pLst = _lst;
-                   _setRt.bMainCompNo = LoginInfo.wCompMainNo;
-
-                   SetStockMovementDtlRp _setRp = _repository.SetStockMovementDtl(_setRt);
-                   if (!_setRp.msg.Equals("OK")) {
-                       ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
-                   } else {
-                       ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
-                   }*/
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Movement Details - Delete", ex.Message));
             }
@@ -1252,16 +1210,15 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-
                 if (!string.IsNullOrEmpty(_currentDeptCd) && _currentServiceCounter > 0) {
                     GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         if (LoginInfo.wDept == "CENTRALPURCHASE") {
-                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wCounterRid == _currentServiceCounter))).ToList()) {
+                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wStatus == 'A' && q.wCounterRid == _currentServiceCounter))) {
                                 _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                             }
                         } else {
-                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wDepartmentCode == _currentDeptCd && q.wCounterRid == _currentServiceCounter))).ToList()) {
+                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wStatus == 'A' && q.wDepartmentCode == _currentDeptCd && q.wCounterRid == _currentServiceCounter))) {
                                 _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                             }
 
