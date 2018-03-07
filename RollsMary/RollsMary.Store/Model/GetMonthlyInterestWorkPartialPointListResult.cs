@@ -154,6 +154,36 @@
         //    }
         //}
 
+        public decimal wTConfirmBFExpAmount {
+            get {
+                if (wConfirmBFExpAmount.HasValue)
+                    if (wConfirmBFExpAmount.Value >= 0)
+                        return wConfirmBFExpAmount.Value;
+                    else { //prevent negative numbers
+                        wConfirmBFExpAmount = 0;
+                        return 0;
+                    } else return 0;
+            }
+            set {
+                wConfirmBFExpAmount = value;
+                RaisePropertyChanged("wTConfirmBFExpAmount");
+            }
+        }
 
+        public decimal wTConfirmBFExpCardAmount {
+            get {
+                if (wConfirmBFExpCardAmount.HasValue)
+                    if (wConfirmBFExpCardAmount.Value >= 0)
+                        return wConfirmBFExpCardAmount.Value;
+                    else { //prevent negative numbers
+                        wConfirmBFExpCardAmount = 0;
+                        return 0;
+                    } else return 0;
+            }
+            set {
+                wConfirmBFExpCardAmount = value;
+                RaisePropertyChanged("wTConfirmBFExpCardAmount");
+            }
+        }
     }
 }

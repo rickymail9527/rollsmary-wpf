@@ -407,6 +407,14 @@ namespace RollsMary.Store.ViewModel {
                     _data.wYearMth = (_spqGetMonthlylst.wInterestDate ?? DateTime.MinValue).ToString("yyyyMM");
                     _data.wPoint = 0;
                     _data.wIsPartialPoint = 'N';
+                    _data.wBFExpAmount = 0;
+                    _data.wChargeBFExpAmount = 0;
+                    _data.wRealBFExpAmount = 0;
+                    _data.wConfrimBFExpAmount = 0;
+                    _data.wBFExpCardAmount = 0;
+                    _data.wChargeBFExpCardAmount = 0;
+                    _data.wRealBFExpCardAmount = 0;
+                    _data.wConfrimBFExpCardAmount = 0;
                     __changeset.Add(_data);
                 }
             } else {
@@ -458,6 +466,14 @@ namespace RollsMary.Store.ViewModel {
                     _data.wOrgPoint = _spqGetMonthlylst.wOrgPoint ?? 0;
                     _data.wGuid = _spqGetMonthlylst.wGuid;
                     _data.wIsPartialPoint = 'Y';
+                    _data.wBFExpAmount = _spqGetMonthlylst.wBFExpAmount.HasValue ? _data.wBFExpAmount = (decimal)_spqGetMonthlylst.wBFExpAmount : 0;
+                    _data.wChargeBFExpAmount = _spqGetMonthlylst.wChargeBFExpAmount.HasValue ? _data.wChargeBFExpAmount = (decimal)_spqGetMonthlylst.wChargeBFExpAmount : 0;
+                    _data.wRealBFExpAmount = _spqGetMonthlylst.wRealBFExpAmount.HasValue ? _data.wRealBFExpAmount = (decimal)_spqGetMonthlylst.wRealBFExpAmount : 0;
+                    _data.wConfrimBFExpAmount = _spqGetMonthlylst.wConfirmBFExpAmount.HasValue ? _data.wConfrimBFExpAmount = (decimal)_spqGetMonthlylst.wConfirmBFExpAmount : 0;
+                    _data.wBFExpCardAmount = _spqGetMonthlylst.wBFExpCardAmount.HasValue ? _data.wBFExpCardAmount = (decimal)_spqGetMonthlylst.wBFExpCardAmount : 0;
+                    _data.wChargeBFExpCardAmount = _spqGetMonthlylst.wChargeBFExpCardAmount.HasValue ? _data.wChargeBFExpCardAmount = (decimal)_spqGetMonthlylst.wChargeBFExpCardAmount : 0;
+                    _data.wRealBFExpCardAmount = _spqGetMonthlylst.wRealBFExpCardAmount.HasValue ? _data.wRealBFExpCardAmount = (decimal)_spqGetMonthlylst.wRealBFExpCardAmount : 0;
+                    _data.wConfrimBFExpCardAmount = _spqGetMonthlylst.wConfirmBFExpCardAmount.HasValue ? _data.wConfrimBFExpCardAmount = (decimal)_spqGetMonthlylst.wConfirmBFExpCardAmount : 0;
                     __changeset.Add(_data);
                 }
             }
@@ -748,6 +764,18 @@ namespace RollsMary.Store.ViewModel {
                 } else if (obj.wTConfrimPoint > obj.wOrgInterestAmount) {
                     obj.wTConfrimPoint = obj.wOrgInterestAmount ?? 0;
                 }
+            } else if (e.PropertyName == "wTConfirmBFExpAmount") {
+                if (obj.wTConfirmBFExpAmount < 0) {
+                    obj.wTConfirmBFExpAmount = 0;
+                } else if (obj.wTConfirmBFExpAmount > obj.wChargeBFExpAmount) {
+                    obj.wTConfirmBFExpAmount = obj.wChargeBFExpAmount ?? 0;
+                }
+            } else if (e.PropertyName == "wTConfirmBFExpCardAmount") {
+                if (obj.wTConfirmBFExpCardAmount < 0) {
+                    obj.wTConfirmBFExpCardAmount = 0;
+                } else if (obj.wTConfirmBFExpCardAmount > obj.wChargeBFExpCardAmount) {
+                    obj.wTConfirmBFExpCardAmount = obj.wChargeBFExpCardAmount ?? 0;
+                }
             }
         }
 
@@ -969,6 +997,14 @@ namespace RollsMary.Store.ViewModel {
                 _data.wYearMth = "";
                 _data.wPoint = 0;
                 _data.wIsPartialPoint = 'N';
+                _data.wBFExpAmount = 0;
+                _data.wChargeBFExpAmount = 0;
+                _data.wRealBFExpAmount = 0;
+                _data.wConfrimBFExpAmount = 0;
+                _data.wBFExpCardAmount = 0;
+                _data.wChargeBFExpCardAmount = 0;
+                _data.wRealBFExpCardAmount = 0;
+                _data.wConfrimBFExpCardAmount = 0;
             }
 
             var __hasError = false;
@@ -1056,6 +1092,14 @@ namespace RollsMary.Store.ViewModel {
                 _data.wOrgPoint = cancelData.wOrgPoint ?? 0;
                 _data.wGuid = cancelData.wGuid;
                 _data.wIsPartialPoint = 'Y';
+                _data.wBFExpAmount = cancelData.wBFExpAmount.HasValue ? _data.wBFExpAmount = (decimal)cancelData.wBFExpAmount : 0;
+                _data.wChargeBFExpAmount = cancelData.wChargeBFExpAmount.HasValue ? _data.wChargeBFExpAmount = (decimal)cancelData.wChargeBFExpAmount : 0;
+                _data.wRealBFExpAmount = cancelData.wRealBFExpAmount.HasValue ? _data.wRealBFExpAmount = (decimal)cancelData.wRealBFExpAmount : 0;
+                _data.wConfrimBFExpAmount = cancelData.wConfirmBFExpAmount.HasValue ? _data.wConfrimBFExpAmount = (decimal)cancelData.wConfirmBFExpAmount : 0;
+                _data.wBFExpCardAmount = cancelData.wBFExpCardAmount.HasValue ? _data.wBFExpCardAmount = (decimal)cancelData.wBFExpCardAmount : 0;
+                _data.wChargeBFExpCardAmount = cancelData.wChargeBFExpCardAmount.HasValue ? _data.wChargeBFExpCardAmount = (decimal)cancelData.wChargeBFExpCardAmount : 0;
+                _data.wRealBFExpCardAmount = cancelData.wRealBFExpCardAmount.HasValue ? _data.wRealBFExpCardAmount = (decimal)cancelData.wRealBFExpCardAmount : 0;
+                _data.wConfrimBFExpCardAmount = cancelData.wConfirmBFExpCardAmount.HasValue ? _data.wConfrimBFExpCardAmount = (decimal)cancelData.wConfirmBFExpCardAmount : 0;
             }
 
             var __hasError = false;
