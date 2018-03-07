@@ -284,6 +284,7 @@
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingVisaLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferCageDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferByBookingRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferDtlLstRt.cs" />
@@ -537,7 +538,6 @@
     <Compile Include="RequestModels\Master\GetBookingPrivatePlaneRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingRestaurantRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingTravelPackageRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingVisaRt.cs" />
     <Compile Include="RequestModels\Master\GetCheckInServiceRt.cs" />

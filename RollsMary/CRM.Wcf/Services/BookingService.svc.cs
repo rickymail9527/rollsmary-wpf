@@ -2286,7 +2286,7 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaRt pRt) {
+        public GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt) {
             GetBookingVisaLstRp _rp = new GetBookingVisaLstRp();
             string _msg = String.Empty;
             try {

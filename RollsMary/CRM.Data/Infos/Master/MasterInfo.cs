@@ -1961,24 +1961,6 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetBookingTourGuide_MasterResult> GetBookingTourGuide(GetBookingTourGuideRt pRt, ref string pMsg) {
-            List<GetBookingTourGuide_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingTourGuide_Master(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingTour", e);
-            }
-
-
-            return list;
-        }
-
         public List<GetBookingShowTicket_MasterResult> GetBookingShowTicket(GetShowTicketBookingLstRt pRt, ref string pMsg) {
             List<GetBookingShowTicket_MasterResult> list = null;
 

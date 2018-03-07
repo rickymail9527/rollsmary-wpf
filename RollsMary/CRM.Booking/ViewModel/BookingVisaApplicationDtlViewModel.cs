@@ -1430,7 +1430,7 @@ namespace CRM.Booking.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pBookingRid <= 0 ? null : __repository.GetBookingVisaResult(_rt);
+            return pBookingRid <= 0 ? null : __repository.GetBookingVisa(_rt);
         }
         private bool LoadVisaDataCallback(GetBookingVisaRp _rp) {
             bool hasError = true;
@@ -1785,7 +1785,7 @@ namespace CRM.Booking.ViewModel {
 
                 //获取签证的总值、数量，否则退款时会出现“完成状态不能更新总值或数量”
                 if (this.VisaBookingStatus?.ToUpper() == "RF") {
-                    var _rpVisa = await Task.Factory.StartNew(() => __repository.GetBookingVisaResult(new GetBookingVisaRt() { pBookingRid = ParamIn.bRowID, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                    var _rpVisa = await Task.Factory.StartNew(() => __repository.GetBookingVisa(new GetBookingVisaRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
                     if (_rpVisa.msg == "OK" && _rpVisa.wLst?.Count() == 1) {
                         var visa = _rpVisa.wLst.First();
                         _rt.pBookingVisaResult.wPaymentMethod = visa.wPaymentMethod;

@@ -650,17 +650,8 @@ namespace CRM.Master.ViewModel {
                     }
                     break;
                 //導遊預訂  RefNo like 'G%'
-                case "tour": {
-                        var request = new GetBookingTourGuideRt {
-                            pBookingRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingTourGuideAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "tour":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //旅遊套票  RefNo like 'K%'
                 case "travel_package": {

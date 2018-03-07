@@ -1357,6 +1357,7 @@ namespace CRM.Booking.ViewModel {
                         this.LoadCashTransfer(pBookingRid);
                     }
                 } catch (Exception e) {
+                    hasError = true;
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), e.Message));
                 }
             } else {
@@ -2234,7 +2235,7 @@ namespace CRM.Booking.ViewModel {
                     EditedPassInfoLst = null;//不清空 会出现这种情况 有两个客户 一个可以做退款 大单save 后，没退出大单继续做另一个客户改票动作 在大单save，会弹出退款消费 
                 }
 
-                LoadAdditionalExpenseData(pBookingRid);
+                this.LoadAdditionalExpenseDataCallback(LoadAdditionalExpenseData(pBookingRid));
             }
         }
 
@@ -3805,7 +3806,8 @@ namespace CRM.Booking.ViewModel {
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }
-            LoadAdditionalExpenseData(BookingResultData.RowID);
+
+            this.LoadAdditionalExpenseDataCallback(LoadAdditionalExpenseData(BookingResultData.RowID));
             SetAdditionalFee();
         }
 

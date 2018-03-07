@@ -683,9 +683,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHeliRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHotelByBookingRidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingLeadingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -702,9 +699,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingShowTicketRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingTourGuideRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingTravelPackageRp.datasource">

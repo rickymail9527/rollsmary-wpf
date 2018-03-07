@@ -739,7 +739,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingVisaLst")]
-        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaRt pRt);
+        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
 
         #endregion
 

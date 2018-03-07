@@ -2158,8 +2158,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
         private GetBookingVisaRp LoadVisaData(long pPackageId) {
-            var _rt = new GetBookingVisaRt() { pBookingStatus = "", pwTravelPackageRid = pPackageId, bLangCd = LoginInfo.wUsrSysLang, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
-            return pPackageId <= 0 ? null : __repository.GetBookingVisaResult(_rt);
+            var _rt = new GetBookingVisaRt() { pBookingStatus = "", pTravelPackageRid = pPackageId, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
+            return pPackageId <= 0 ? null : __repository.GetBookingVisa(_rt);
         }
         private void LoadVisaDataCallback(GetBookingVisaRp _rp, bool pIsFirstLoad = false) {
             GetBookingVisaResultData = new GetBookingVisaResult[0];

@@ -306,9 +306,6 @@ namespace CRM.Master.Service {
         GetBookingShowTicketRp GetBookingShowTicket(GetShowTicketBookingLstRt pRt);
         Task<GetBookingShowTicketRp> GetBookingShowTicketAsync(GetShowTicketBookingLstRt pRt);
 
-        GetBookingTourGuideRp GetBookingTourGuide(GetBookingTourGuideRt pRt);
-        Task<GetBookingTourGuideRp> GetBookingTourGuideAsync(GetBookingTourGuideRt pRt);
-
         GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
         Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt pRt);
 

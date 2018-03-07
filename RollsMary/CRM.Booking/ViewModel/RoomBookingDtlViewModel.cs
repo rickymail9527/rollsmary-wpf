@@ -1333,18 +1333,22 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_ConfirmPaymentCommand() {
-            string tempStatus = Status;
-            Status = "C";
-            RoomBookingDetailsResultData.wBookingStatus = Status;
-            if (!BeforeRoomBookingDetail() || !BeforeBookingRuslt()) {
-                Status = tempStatus;
+            if (this.RoomBookingDetailsResultData?.RowID > 0) {
+                string tempStatus = Status;
+                Status = "C";
                 RoomBookingDetailsResultData.wBookingStatus = Status;
-                return;
+                if (!BeforeRoomBookingDetail() || !BeforeBookingRuslt()) {
+                    Status = tempStatus;
+                    RoomBookingDetailsResultData.wBookingStatus = Status;
+                    return;
+                } else {
+                    __IsCheckAvailability = true;
+                    UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcDebitDateVM.IsOtherReasonVisible = false;
+                    UcDebitDateVM.IsCancelVisible = false;
+                }
             } else {
-                __IsCheckAvailability = true;
-                UcStrCounterAndAccountVM.wDepositAmt = 0;
-                UcDebitDateVM.IsOtherReasonVisible = false;
-                UcDebitDateVM.IsCancelVisible = false;
+                ShowMessage(DialogType.Caution, Lang.Msg_SaveBookingValidationMessage);
             }
         }
 

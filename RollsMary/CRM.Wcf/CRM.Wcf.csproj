@@ -364,7 +364,6 @@
     <Compile Include="ResponseModels\Master\GetBookingPrivatePlaneRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingRestaurantRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingTourGuideRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingTravelPackageRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingVisaRp.cs" />
     <Compile Include="ResponseModels\Master\GetCheckInServiceRp.cs" />

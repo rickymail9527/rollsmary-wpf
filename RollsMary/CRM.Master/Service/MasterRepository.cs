@@ -1700,24 +1700,6 @@ namespace CRM.Master.Service {
             return response;
         }
 
-        public GetBookingTourGuideRp GetBookingTourGuide(GetBookingTourGuideRt pRt) {
-            var response = new GetBookingTourGuideRp();
-            using (var client = CreateClient()) {
-                response = client.GetBookingTourGuide(pRt);
-            }
-
-            return response;
-        }
-
-        public async Task<GetBookingTourGuideRp> GetBookingTourGuideAsync(GetBookingTourGuideRt pRt) {
-            var response = new GetBookingTourGuideRp();
-            using (var client = CreateClient()) {
-                response = await client.GetBookingTourGuideAsync(pRt);
-            }
-
-            return response;
-        }
-
         public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
             var response = new GetBookingTravelPackageRp();
             using (var client = CreateClient()) {

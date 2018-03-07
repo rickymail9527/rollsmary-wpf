@@ -3138,7 +3138,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.pwLangCd, pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
+                    _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.bLangCd, pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pTravelPackageStatus).ToList();
                 }
                 foreach (var item in _rtnList) {
                     item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
@@ -3152,7 +3152,7 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetBookingVisaLstResult> GetBookingVisaLst(GetBookingVisaRt pRt, ref string pMsg) {
+        public List<GetBookingVisaLstResult> GetBookingVisaLst(GetBookingVisaLstRt pRt, ref string pMsg) {
             List<GetBookingVisaLstResult> _rtnList = null;
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
@@ -3178,8 +3178,8 @@ namespace CRM.Data.Infos.Booking {
                     }
 
                     _rtnList = _dc.GetBookingVisaLst(pRt.pRefNo, pRt.pFromDebitDt, pRt.pToDebitDt, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode, pRt.pDebitAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pTravelAgencyRid,
-                                                     pRt.pApplyDt, pRt.pPlaceOfIssue, pRt.pPaymentMethod, _ticketCollectionCdXML, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum,
-                                                     pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
+                                                     pRt.pApplyDt, pRt.pPlaceOfIssue, pRt.pPaymentMethod, _ticketCollectionCdXML, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum,
+                                                     pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pTravelPackageStatus).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

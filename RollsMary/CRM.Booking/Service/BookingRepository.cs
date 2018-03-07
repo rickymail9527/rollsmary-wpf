@@ -1077,7 +1077,19 @@ namespace CRM.Booking.Service {
 
         #region "Visa Repository"
 
-        public GetBookingVisaRp GetBookingVisaResult(GetBookingVisaRt pRt) {
+        public ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType) {
+            ActionBookingVisaRp _rtn = new ActionBookingVisaRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.ActionBookingVisa(pActionBookingVisaRt, bookingId, pActionType);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt) {
             GetBookingVisaRp _rtn = new GetBookingVisaRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1089,46 +1101,11 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetBookingVisaRp> GetBookingVisaResultAsync(GetBookingVisaRt pRt) {
-            GetBookingVisaRp _rtn = new GetBookingVisaRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingVisaAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetBookingVisaLstRp> GetBookingVisaLstResultAsync(GetBookingVisaRt pRt) {
-            GetBookingVisaLstRp _rtn = new GetBookingVisaLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingVisaLstAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        public GetBookingVisaLstRp GetBookingVisaLstResult(GetBookingVisaRt pRt) {
+        public GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt) {
             GetBookingVisaLstRp _rtn = new GetBookingVisaLstRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetBookingVisaLst(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType) {
-            ActionBookingVisaRp _rtn = new ActionBookingVisaRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.ActionBookingVisa(pActionBookingVisaRt, bookingId, pActionType);
                 } catch (Exception ex) {
                     throw ex;
                 }

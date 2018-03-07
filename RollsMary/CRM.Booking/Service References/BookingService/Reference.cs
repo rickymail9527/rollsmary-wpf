@@ -27517,13 +27517,10 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<long> pTravelAgencyRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwLangCdField;
+        private long pTravelPackageRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pwTravelPackageRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwTravelPackageStatusField;
+        private string pTravelPackageStatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pApplyDt {
@@ -27706,32 +27703,289 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwLangCd {
+        public long pTravelPackageRid {
             get {
-                return this.pwLangCdField;
+                return this.pTravelPackageRidField;
             }
             set {
-                this.pwLangCdField = value;
+                this.pTravelPackageRidField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pwTravelPackageRid {
+        public string pTravelPackageStatus {
             get {
-                return this.pwTravelPackageRidField;
+                return this.pTravelPackageStatusField;
             }
             set {
-                this.pwTravelPackageRidField = value;
+                this.pTravelPackageStatusField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBookingVisaLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.SerializableAttribute()]
+    public partial class GetBookingVisaLstRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pApplyDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pBookingRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBookingStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.MultipleSelection<string>[] pBookingStatusXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDebitAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.MultipleSelection<long>[] pDebitCounterRidXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFollowUpDeptCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFromDebitDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsTicketCollectedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPaymentMethodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPlaceOfIssueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReqAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReqDeptCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSortField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.MultipleSelection<long>[] pTicketCollectionCdXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDebitDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTravelAgencyRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTravelPackageRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTravelPackageStatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pApplyDt {
+            get {
+                return this.pApplyDtField;
+            }
+            set {
+                this.pApplyDtField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwTravelPackageStatus {
+        public long pBookingRid {
             get {
-                return this.pwTravelPackageStatusField;
+                return this.pBookingRidField;
             }
             set {
-                this.pwTravelPackageStatusField = value;
+                this.pBookingRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBookingStatus {
+            get {
+                return this.pBookingStatusField;
+            }
+            set {
+                this.pBookingStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.MultipleSelection<string>[] pBookingStatusXML {
+            get {
+                return this.pBookingStatusXMLField;
+            }
+            set {
+                this.pBookingStatusXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDebitAgentCodeIn {
+            get {
+                return this.pDebitAgentCodeInField;
+            }
+            set {
+                this.pDebitAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.MultipleSelection<long>[] pDebitCounterRidXML {
+            get {
+                return this.pDebitCounterRidXMLField;
+            }
+            set {
+                this.pDebitCounterRidXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFollowUpDeptCode {
+            get {
+                return this.pFollowUpDeptCodeField;
+            }
+            set {
+                this.pFollowUpDeptCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFromDebitDt {
+            get {
+                return this.pFromDebitDtField;
+            }
+            set {
+                this.pFromDebitDtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsTicketCollected {
+            get {
+                return this.pIsTicketCollectedField;
+            }
+            set {
+                this.pIsTicketCollectedField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPaymentMethod {
+            get {
+                return this.pPaymentMethodField;
+            }
+            set {
+                this.pPaymentMethodField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPlaceOfIssue {
+            get {
+                return this.pPlaceOfIssueField;
+            }
+            set {
+                this.pPlaceOfIssueField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNo {
+            get {
+                return this.pRefNoField;
+            }
+            set {
+                this.pRefNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReqAgentCodeIn {
+            get {
+                return this.pReqAgentCodeInField;
+            }
+            set {
+                this.pReqAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReqDeptCode {
+            get {
+                return this.pReqDeptCodeField;
+            }
+            set {
+                this.pReqDeptCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSort {
+            get {
+                return this.pSortField;
+            }
+            set {
+                this.pSortField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.MultipleSelection<long>[] pTicketCollectionCdXML {
+            get {
+                return this.pTicketCollectionCdXMLField;
+            }
+            set {
+                this.pTicketCollectionCdXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDebitDt {
+            get {
+                return this.pToDebitDtField;
+            }
+            set {
+                this.pToDebitDtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTravelAgencyRid {
+            get {
+                return this.pTravelAgencyRidField;
+            }
+            set {
+                this.pTravelAgencyRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTravelPackageRid {
+            get {
+                return this.pTravelPackageRidField;
+            }
+            set {
+                this.pTravelPackageRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTravelPackageStatus {
+            get {
+                return this.pTravelPackageStatusField;
+            }
+            set {
+                this.pTravelPackageStatusField = value;
             }
         }
     }
@@ -98980,10 +99234,10 @@ namespace CRM.Booking.BookingService {
         System.Threading.Tasks.Task<CRM.Booking.BookingService.GetBookingVisaRp> GetBookingVisaAsync(CRM.Booking.BookingService.GetBookingVisaRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetBookingVisaLst", ReplyAction="http://tempuri.org/IBookingService/GetBookingVisaLstResponse")]
-        CRM.Booking.BookingService.GetBookingVisaLstRp GetBookingVisaLst(CRM.Booking.BookingService.GetBookingVisaRt pRt);
+        CRM.Booking.BookingService.GetBookingVisaLstRp GetBookingVisaLst(CRM.Booking.BookingService.GetBookingVisaLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetBookingVisaLst", ReplyAction="http://tempuri.org/IBookingService/GetBookingVisaLstResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetBookingVisaLstRp> GetBookingVisaLstAsync(CRM.Booking.BookingService.GetBookingVisaRt pRt);
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetBookingVisaLstRp> GetBookingVisaLstAsync(CRM.Booking.BookingService.GetBookingVisaLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetPassengerDetails", ReplyAction="http://tempuri.org/IBookingService/SetPassengerDetailsResponse")]
         CRM.Booking.BookingService.SetPassengerDetailsRp SetPassengerDetails(CRM.Booking.BookingService.SetPassengerDetailsRt pRt, RollsMary.Share.Global.Constants.ActionType type);
@@ -100369,11 +100623,11 @@ namespace CRM.Booking.BookingService {
             return base.Channel.GetBookingVisaAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.GetBookingVisaLstRp GetBookingVisaLst(CRM.Booking.BookingService.GetBookingVisaRt pRt) {
+        public CRM.Booking.BookingService.GetBookingVisaLstRp GetBookingVisaLst(CRM.Booking.BookingService.GetBookingVisaLstRt pRt) {
             return base.Channel.GetBookingVisaLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetBookingVisaLstRp> GetBookingVisaLstAsync(CRM.Booking.BookingService.GetBookingVisaRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetBookingVisaLstRp> GetBookingVisaLstAsync(CRM.Booking.BookingService.GetBookingVisaLstRt pRt) {
             return base.Channel.GetBookingVisaLstAsync(pRt);
         }
         

@@ -575,15 +575,12 @@ namespace CRM.Booking.Service {
         #endregion "ITravelPackageRepository"
 
         #region "IVisaRepository"
-
-        GetBookingVisaRp GetBookingVisaResult(GetBookingVisaRt pGetEBookingVisaRt);
-
-        Task<GetBookingVisaRp> GetBookingVisaResultAsync(GetBookingVisaRt pGetEBookingVisaRt);
-
         ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType);
 
-        Task<GetBookingVisaLstRp> GetBookingVisaLstResultAsync(GetBookingVisaRt pRt);
-        GetBookingVisaLstRp GetBookingVisaLstResult(GetBookingVisaRt pRt);
+        GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pGetEBookingVisaRt);
+
+        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
+
 
         #region VisaCollection
 

@@ -1996,11 +1996,11 @@ namespace CRM.Booking.ViewModel {
                         pBookingStatus = string.Empty,
                         bPageNum = 1,
                         bPageSize = 999,
-                        pwLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
+                        bLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
                         pBookingRid = GetAdditionalExpensesResultData.wBookingRid,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    GetBookingVisaRp _ul = __repository.GetBookingVisaResult(_rt);
+                    GetBookingVisaRp _ul = __repository.GetBookingVisa(_rt);
                     if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
                         GetBookingVisaResult result = _ul.wLst[0];
                         ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.VISAAPPLICATIONBOOKINGDTL };

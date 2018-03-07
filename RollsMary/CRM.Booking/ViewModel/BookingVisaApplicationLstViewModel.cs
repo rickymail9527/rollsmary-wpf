@@ -447,7 +447,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingVisaLstRp LoadData(int pageNum, int pageSize) {
-            var request = new GetBookingVisaRt() {
+            var request = new GetBookingVisaLstRt() {
                 pRefNo = __refNoKey,
                 pFromDebitDt = __fromDebitDtKey,
                 pToDebitDt = __toDebitDtKey,
@@ -464,14 +464,14 @@ namespace CRM.Booking.ViewModel {
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 pBookingRid = 0,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetBookingVisaLstResult(request);
+            return __repository.GetBookingVisaLst(request);
         }
         private GetBookingVisaLstResult[] LoadDataCallback(GetBookingVisaLstRp rp) {
             GetBookingVisaLstResult[] list = null;
