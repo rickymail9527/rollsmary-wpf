@@ -875,7 +875,7 @@ namespace RollsMary.Data.Infos.Telebet {
                         _dict.Add("countryDialingCode", (_telList == null) ? "" : "+" + _telList[0]);
                         _dict.Add("telNo", (_telList == null) ? "" : _telList[1]);
                         _dict.Add("reserveRollingRowId", (pRt.pReservationRid ?? -1).ToString());
-                        //_dict.Add("isVoiceCall", _result.FirstOrDefault().wIsVoiceCall.ToString());
+                        _dict.Add("isVoiceCall", _result.FirstOrDefault().wIsVoiceCall.ToString());
 
                         _res = Utils.PostDataToRESTSimple2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
                     }

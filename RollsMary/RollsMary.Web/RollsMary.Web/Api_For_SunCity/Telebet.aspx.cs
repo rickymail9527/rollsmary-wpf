@@ -3390,8 +3390,8 @@ namespace RollsMary.Web.Api_For_SunCity {
         private string TelBetAgentLogin(string pAgentLoginID, string pAgentLoginPW, string pLoginUserType) {
             string _rtnCode = "999";
             if (pLoginUserType == "CAGE") {
-                string _sysValue = StaticSysInfo.mSysTable.Where(q => q.wType == "SYS" && q.wItemCode == "SCM_AGENTSITE_LOGIN_GROUP").Select(s => s.wValue).FirstOrDefault() ?? "";
-                string[] _allowGrp = _sysValue.Split(',');
+                //string _sysValue = StaticSysInfo.mSysTable.Where(q => q.wType == "SYS" && q.wItemCode == "SCM_AGENTSITE_LOGIN_GROUP").Select(s => s.wValue).FirstOrDefault() ?? "";
+                //string[] _allowGrp = _sysValue.Split(',');
 
                 List<GetMUser_WebApiResult> _lst = _webApiInfo.GetMUserByUsrId(
                                             new GetMUser_WebApiRt() {
@@ -3401,7 +3401,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                             },
                                             ref __errMsg
                                         );
-                GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
+                //GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
+                GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID).FirstOrDefault();
 
                 if (_usr == null) {
                     _rtnCode = "5004";  //User not found.
