@@ -58,11 +58,11 @@ namespace RollsMary.Accounting.ViewModel {
                     IsVisSingleCol = Visibility.Visible;
                     IsVisCurrency = Visibility.Collapsed;
                 } else {
-                    IsVisExpense = Visibility.Collapsed;
-                    IsVisRolling = Visibility.Collapsed;
+                    IsVisExpense = Visibility.Collapsed;                    
                     IsVisCommission = Visibility.Collapsed;
                     IsVisSingleCol = Visibility.Collapsed;
                     IsVisCurrency = Visibility.Visible;
+                    IsVisRolling = Visibility.Visible;
                 }
 
                 LoadData();
@@ -269,6 +269,8 @@ namespace RollsMary.Accounting.ViewModel {
                 LoadMiscTitle_SingleColumn();
                 LoadMiscData_SingleColumn();
             } else {
+                LoadMiscTitle_Rolling();
+                LoadMiscData_Rolling();
                 LoadMiscTitle_Currency();
                 LoadMiscData_Currency();
             }
@@ -565,6 +567,27 @@ namespace RollsMary.Accounting.ViewModel {
                         }
                     }
                 } else {
+                    // Rolling
+                    foreach (ExpRowItemModel _rec in AccountingMiscList_Rolling.ToList()) {
+                        foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingMiscResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingMiscItemRid = _dtlLst.wAccountingMiscItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wRollType = _dtlLst.wRollType;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
+                    // Currency
                     foreach (ExpRowItemModel _rec in AccountingMiscList_Currency.ToList()) {
                         foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                             _rc = new GetAccountingMiscResult();
