@@ -135,6 +135,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "toDate")]
         public DateTime? pToDate { get; set; }
+
+        [JsonProperty(PropertyName = "Date")]
+        public DateTime? pDate { get; set; }
     }
 
     public class GetAgentContactByRowIDRt {
