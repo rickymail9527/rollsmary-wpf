@@ -1614,9 +1614,15 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 var _agentExtupdate = _dc.GetAgentExtUpdate_byAgentCodeIn(pRt.pAgentCodeIn).FirstOrDefault();
+                                GetUsr_ByRowIDResult _user = null;
+
+                                if (pRt.pUpdBy != null && pRt.pUpdBy != 0) {
+                                    _user = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                }
+
                                 //_agentDtl = 
-                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = _agentExtupdate.wUsrID;
-                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : _agentExtupdate.wUsrCName;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = (_user == null) ? _agentExtupdate.wUsrID : _user.wUsrId;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : (_user == null) ? _agentExtupdate.wUsrCName : _user.wCName;
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByUsrId = string.Empty;
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByCName = string.Empty;
                                 //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
