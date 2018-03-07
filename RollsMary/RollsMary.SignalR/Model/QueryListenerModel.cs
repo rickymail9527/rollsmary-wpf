@@ -429,7 +429,9 @@ namespace RollsMary.SignalR.Model {
                                             }
 
                                             string fromFollowBy = "IPAD_" + _quickTran_Confirm.Select(x => x.wFromFollowBy).Distinct().FirstOrDefault().ToString();
+                                            string toFollowBy = "IPAD_" + _quickTran_Confirm.Select(x => x.wToFollowBy).Distinct().FirstOrDefault().ToString();
                                             _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Confirm[0], "confirm");
+                                            _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Confirm[0], "confirm");
                                         }
 
                                         if (_quickTran_Cancel.Count > 0) {
