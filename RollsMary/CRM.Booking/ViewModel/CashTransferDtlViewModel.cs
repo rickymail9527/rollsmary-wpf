@@ -1153,7 +1153,7 @@ namespace CRM.Booking.ViewModel {
                         wCounter = item.wCounter,
                         wAmount = item.wWithdrawAmt ?? 0,
                         wCurrCode = UcAmountVM.wCurrCode,
-                        wFxRate = UcAmountVM.wFxRate,
+                        wFxRate = UcAmountVM.wCurrCode == UcAmountVM_To.wCurrCode ? 1 : wExchangeFxRate ?? 1,
                         wFxRateToHKD = UcAmountVM.wFxRate,
                         wRefNo = "",
                         wRemark = _Final_Remark,
@@ -1178,7 +1178,7 @@ namespace CRM.Booking.ViewModel {
                     wCounter = "",
                     wAmount = UcAmountVM.wAmount_Win,
                     wCurrCode = UcAmountVM.wCurrCode,
-                    wFxRate = UcAmountVM.wFxRate,
+                    wFxRate = UcAmountVM.wCurrCode == UcAmountVM_To.wCurrCode ? 1 : wExchangeFxRate ?? 1,
                     wFxRateToHKD = UcAmountVM.wFxRate,
                     wRefNo = "",
                     wRemark = _Final_Remark,
@@ -1189,8 +1189,44 @@ namespace CRM.Booking.ViewModel {
                 _tmpDtlCount++;
             }
 
+            //如果自己轉自己, 需要加入CASH OUT
+            int _SpecialTran = 1;
+
+            if (UcOutAgentVM.wAgentCodeIn == CashTransferResultData.wInAgentCodeIn) {
+
+                //要Set 返wSelfTransfer = 'Y'
+                pTM.wSelfTransfer = 'Y';
+                _SpecialTran = 2;
+
+                pTM.TransferDtl.Add(new TransferModelDtl() {
+                    //自己轉自己..用第二條TRAN
+                    TranID = 1,
+                    DtlID = _tmpDtlCount,
+                    wTranSeq = _tmpDtlCount,
+                    wTransferTranType = TransferTranType.TO,
+                    wTransferType = TransferType.CHIP,
+                    RowID = 0,
+                    wAgentCodeIn = CashTransferResultData.wInAgentCodeIn,
+                    wType = "B",
+                    wCompNo = UcAmountVM_To.wCompNo,
+                    wCageCodeIn = UcAmountVM_To.wCageCodeIn,
+                    wCounter = LoginInfo.wCounter,
+                    wAmount = UcAmountVM_To.wAmount_Win,
+                    wCurrCode = UcAmountVM_To.wCurrCode,
+                    wFxRate = 1,
+                    wFxRateToHKD = UcAmountVM_To.wFxRate,
+                    wRefNo = "",
+                    wRemark = "",
+                    wSysRemark = wSysRemark_Org,
+                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+                });
+
+                _tmpDtlCount++;
+            }
+
+
             pTM.TransferDtl.Add(new TransferModelDtl() {
-                TranID = 1,
+                TranID = _SpecialTran,
                 DtlID = _tmpDtlCount,
                 wTranSeq = _tmpDtlCount,
                 wTransferTranType = TransferTranType.TO,
@@ -1203,7 +1239,7 @@ namespace CRM.Booking.ViewModel {
                 wCounter = LoginInfo.wCounter,
                 wAmount = UcAmountVM_To.wAmount_Win,
                 wCurrCode = UcAmountVM_To.wCurrCode,
-                wFxRate = UcAmountVM_To.wFxRate,
+                wFxRate = 1,
                 wFxRateToHKD = UcAmountVM_To.wFxRate,
                 wRefNo = "",
                 wRemark = "",
