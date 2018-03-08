@@ -2788,6 +2788,9 @@ namespace RollsMary.Accounting.AccountingService {
         private string wLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRollTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSortSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2977,6 +2980,19 @@ namespace RollsMary.Accounting.AccountingService {
                 if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
                     this.wLocationGrpField = value;
                     this.RaisePropertyChanged("wLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRollType {
+            get {
+                return this.wRollTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRollTypeField, value) != true)) {
+                    this.wRollTypeField = value;
+                    this.RaisePropertyChanged("wRollType");
                 }
             }
         }

@@ -26192,10 +26192,10 @@
     <value>禮遇金(萬)</value>
   </data>
   <data name="typeINCOMEDTL_Core" xml:space="preserve">
-    <value>薪金調整表記錄</value>
+    <value>薪金調整記錄</value>
   </data>
   <data name="typeINCOMELST_Core" xml:space="preserve">
-    <value>薪金調整表管理</value>
+    <value>薪金調整管理</value>
   </data>
   <data name="txtTeaTimeInfo" xml:space="preserve">
     <value>茶資</value>
@@ -26216,13 +26216,13 @@
     <value>殺數分紅份數</value>
   </data>
   <data name="typeRACCOUNTINGSHAREDITEM_Report" xml:space="preserve">
-    <value>澳門區各項攤分</value>
+    <value>各項攤分表</value>
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPLST_Core" xml:space="preserve">
-    <value>支援各館分配表管理</value>
+    <value>支援各館分配管理</value>
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPDTL_Core" xml:space="preserve">
-    <value>支援各館分配表記錄</value>
+    <value>支援各館分配記錄</value>
   </data>
   <data name="txtSupCompTips" xml:space="preserve">
     <value>支援場館(水錢)</value>
@@ -26282,10 +26282,10 @@
     <value>記錄已重疊</value>
   </data>
   <data name="typeINCOMEDIVIDENDDTL_Core" xml:space="preserve">
-    <value>業績分紅表記錄</value>
+    <value>業績分紅記錄</value>
   </data>
   <data name="typeINCOMEDIVIDENDLST_Core" xml:space="preserve">
-    <value>業績分紅表管理</value>
+    <value>業績分紅管理</value>
   </data>
   <data name="typeINCOMEDIVIDENDLST_Report" xml:space="preserve">
     <value>業績分紅表</value>

@@ -1059,7 +1059,7 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptGAccountRateDiff(__valCollect);
                     break;
 
-                //澳門區各項攤分
+                //各項攤分
                 case "RACCOUNTINGSHAREDITEM":
                     _rpt = new ExRptSharedItem(__valCollect);
                     break;

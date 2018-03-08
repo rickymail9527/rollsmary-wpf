@@ -38,6 +38,12 @@ namespace RollsMary.Accounting.Model {
             set { Set(() => wCurrCode, ref _wCurrCode, value); }
         }
 
+        private string _wRollType;
+        public string wRollType {
+            get { return _wRollType; }
+            set { Set(() => wRollType, ref _wRollType, value); }
+        }
+
         private decimal _wAmt;
         public decimal wAmt {
             get { return _wAmt; }
