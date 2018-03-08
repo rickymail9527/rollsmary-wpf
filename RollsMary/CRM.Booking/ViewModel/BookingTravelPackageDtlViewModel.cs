@@ -394,19 +394,19 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TotalCost, ref __TotalCost, value); }
         }
 
-        private GetAddExpDetailsByPackageIdResult __getAddExpDetailsByPackageIdResult;
-        public GetAddExpDetailsByPackageIdResult GetAddExpDetailsByPackageIdResult {
+        private GetAdditionalExpensesByPackageIdResult __getAddExpDetailsByPackageIdResult;
+        public GetAdditionalExpensesByPackageIdResult GetAddExpDetailsByPackageIdResult {
             get {
                 if (__getAddExpDetailsByPackageIdResult == null) {
-                    __getAddExpDetailsByPackageIdResult = new GetAddExpDetailsByPackageIdResult();
+                    __getAddExpDetailsByPackageIdResult = new GetAdditionalExpensesByPackageIdResult();
                 }
                 return __getAddExpDetailsByPackageIdResult;
             }
             set { Set(() => GetAddExpDetailsByPackageIdResult, ref __getAddExpDetailsByPackageIdResult, value); }
         }
 
-        private GetAddExpDetailsByPackageIdResult[] __lstAddExpResult;
-        public GetAddExpDetailsByPackageIdResult[] LstAddExpResult {
+        private GetAdditionalExpensesByPackageIdResult[] __lstAddExpResult;
+        public GetAdditionalExpensesByPackageIdResult[] LstAddExpResult {
             get { return __lstAddExpResult; }
             set { Set(() => LstAddExpResult, ref __lstAddExpResult, value); }
         }
@@ -1428,17 +1428,9 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
+                long pBookingRid = ParamIn.bRowID;
 
-                if (ParamIn.bMsg?.ToLower() == "voucher") {
-                    BookingTravelPackageResultData = Utils.CopyTo<object, GetBookingTravelPackageResult>(ParamIn.bData);
-                    ParamIn.bRowID = BookingTravelPackageResultData.wBookingRid;
-                    UcDebitDateVM.Status = BookingTravelPackageResultData.wBookingStatus;
-                }
-
-                pBookingRid = ParamIn.bRowID;
-
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -1813,7 +1805,7 @@ namespace CRM.Booking.ViewModel {
                         GetFerryDetailsByPackageIdRp _ferryRp = null;
                         GetHeliDetailsByPackageIdRp _heliRp = null;
                         GetAirTicketDetailsByPackageIdRp _airTicketRp = null;
-                        GetAdditionalExpensesByBookingIdRp _addExpRp = null;
+                        GetAdditionalExpensesByPackageIdRp _addExpRp = null;
                         GetShowTicketBookingInfoRp _showTicketRp = null;
                         GetRoomBookingLstRp _roomRp = null;
                         GetBookingLeadingRp _leadingRp = null;
@@ -1831,7 +1823,7 @@ namespace CRM.Booking.ViewModel {
                                 () => _ferryRp = LoadFerryTicketData(BookingTravelPackageResultData.RowID),
                                 () => _heliRp = LoadHeliData(BookingTravelPackageResultData.RowID),
                                 () => _airTicketRp = LoadAirTicketData(BookingTravelPackageResultData.RowID),
-                                () => _addExpRp = LoadAdditionalExpenseData(pBookingRid),
+                                () => _addExpRp = LoadAdditionalExpenseData(BookingTravelPackageResultData.RowID),
                                 () => _showTicketRp = LoadShowTicketData(BookingTravelPackageResultData.RowID),
                                 () => _roomRp = LoadRoomBookingData(BookingTravelPackageResultData.RowID),
                                 () => _leadingRp = LoadLeadingData(BookingTravelPackageResultData.RowID),
@@ -2200,12 +2192,20 @@ namespace CRM.Booking.ViewModel {
                     __checkInServiceCount = LstCheckInServiceResult == null ? 0 : LstCheckInServiceResult.Length;
             }
         }
-        private GetAdditionalExpensesByBookingIdRp LoadAdditionalExpenseData(long pBookingRid) {
-            var _rt = new GetAdditionalExpensesByBookingIdRt() { pwBookingId = pBookingRid, pLangcd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
 
-            return pBookingRid <= 0 ? null : __repository.GetAdditionalExpensesByBookingId(_rt);
+        private GetAdditionalExpensesByPackageIdRp LoadAdditionalExpenseData(long pPackageId) {
+            var _rt = new GetAdditionalExpensesByPackageIdRt() {
+                pPackageId = pPackageId,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pPackageId <= 0 ? null : __repository.GetAdditionalExpensesByPackageId(_rt);
         }
-        private async void LoadAdditionalExpenseDataCallback(GetAdditionalExpensesByBookingIdRp _rp) {
+
+        private async void LoadAdditionalExpenseDataCallback(GetAdditionalExpensesByPackageIdRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var addExpLst = new List<AdditionalExpensesDetails>();
                 foreach (var result in _rp.wLst) {
@@ -2510,7 +2510,7 @@ namespace CRM.Booking.ViewModel {
             this.LoadVoucherDataCallback(LoadVoucherData((long)pBookingRid));
             this.LoadBookingDataCallback(LoadBookingData((long)pBookingRid));
             await LoadBookingDetailData(BookingStatus);
-            var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(pBookingRid.GetValueOrDefault(0)));
+            var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(pTravelPkgRid.Value));
             this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
             KeepOldValues();
             this.LoadPassengerDataCallback(LoadPassengerData((long)pBookingRid));
@@ -2546,7 +2546,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Travel Package";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
                 this.IsBusy = true;
-                var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPackageResultData.wBookingRid));
+                var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPackageResultData.RowID));
                 this.LoadAdditionalExpenseDataCallback(_rp);
                 this.IsBusy = false;
             }
@@ -2886,7 +2886,7 @@ namespace CRM.Booking.ViewModel {
             LstAirTicketResult = new GetAirTicketDetailsByPackageIdResult[0];
             LstShowTikcetBookingResult = new GetBookingShowTicketResult[0];
             LstLeadingResult = new GetBookingLeadingResult[0];
-            LstAddExpResult = new GetAddExpDetailsByPackageIdResult[0];
+            LstAddExpResult = new GetAdditionalExpensesByPackageIdResult[0];
             LstTourGuideResult = new GetBookingTourDetailsByPackageIdResult[0];
             GetBookingPickUpResultData = new GetBookingPickUpResult[0];
             GetBookingRestaurantResultData = new GetBookingRestaurantResult[0];
@@ -3056,21 +3056,17 @@ namespace CRM.Booking.ViewModel {
 
         private async void EditAdditonalExpenses(object pRecord) {
             AdditionalExpensesDetails result = pRecord as AdditionalExpensesDetails;
-
-            ModelBase _param = new ModelBase() { bData = new GetAdditionalExpenseResult(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            _param.bPageActionType = "AdditionalExpenseDetails";
-            _param.bRowID = result.wBookingRefRid;
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRefRid, bPageActionType = "AdditionalExpenseDetails", bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             this.IsBusy = true;
-            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPackageResultData.wBookingRid));
+            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPackageResultData.RowID));
             this.LoadAdditionalExpenseDataCallback(_rp);
             this.IsBusy = false;
         }
 
         private void EditAirTicket(object pRecord) {
             GetAirTicketDetailsByPackageIdResult result = pRecord as GetAirTicketDetailsByPackageIdResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            _param.bPageActionType = "AirTicketTravelPackage";
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = null, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingAirTicketDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadAirTicketDataCallback(LoadAirTicketData(BookingTravelPackageResultData.RowID));
@@ -3079,8 +3075,7 @@ namespace CRM.Booking.ViewModel {
 
         private void EditBookingPickUp(object pRecord) {
             GetBookingPickUpResult result = pRecord as GetBookingPickUpResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PICKUPSERVICEDTL };
-            _param.bPageActionType = "PickupServiceTravelPackage";
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = null, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PICKUPSERVICEDTL };
             CreatePopup(typeof(PickupServiceDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadPickUpDataCallback(LoadPickUpData(BookingTravelPackageResultData.RowID));
@@ -3115,8 +3110,7 @@ namespace CRM.Booking.ViewModel {
 
         private void EditFerryTicket(object pRecord) {
             GetFerryDetailsByPackageIdResult result = pRecord as GetFerryDetailsByPackageIdResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            _param.bPageActionType = "FerryTravelPackage";
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadFerryTicketDataCallback(LoadFerryTicketData(BookingTravelPackageResultData.RowID));
@@ -3125,8 +3119,7 @@ namespace CRM.Booking.ViewModel {
 
         private void EditHeliTicket(object pRecord) {
             GetHeliDetailsByPackageIdResult result = pRecord as GetHeliDetailsByPackageIdResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            _param.bPageActionType = "HeliTravelPackage";
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingHeliDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadHeliDataCallback(LoadHeliData(BookingTravelPackageResultData.RowID));
@@ -3137,8 +3130,7 @@ namespace CRM.Booking.ViewModel {
             GetBookingLeadingResult result = pRecord as GetBookingLeadingResult;
             SetLeadingDetailsObject(result);
 
-            ModelBase _param = new ModelBase() { bRowID = BookingLeadingResultData.wBookingRid, bData = BookingLeadingResultData, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            //_param.bPageActionType = "LeadingServiceTravelPackage";
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = null, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(LeadingServiceDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadLeadingDataCallback(LoadLeadingData(BookingTravelPackageResultData.RowID));
@@ -3189,10 +3181,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void EditTourGuide(object pRecord) {
-            //GetBookingTourDetailsByPackageIdResult
             GetBookingTourDetailsByPackageIdResult result = pRecord as GetBookingTourDetailsByPackageIdResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            _param.bPageActionType = "TourGuideTravelPackage";
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(TourGuideDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadTourDataCallback(LoadTourData(BookingTravelPackageResultData.RowID));
@@ -3201,7 +3191,7 @@ namespace CRM.Booking.ViewModel {
 
         private void EditVisaBooking(object pRecord) {
             GetBookingVisaResult result = pRecord as GetBookingVisaResult;
-            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadVisaDataCallback(LoadVisaData(BookingTravelPackageResultData.RowID));
@@ -3636,7 +3626,7 @@ namespace CRM.Booking.ViewModel {
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }
-            var _addRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(result.wBookingRefRid));
+            var _addRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTravelPackageResultData.RowID));
             this.LoadAdditionalExpenseDataCallback(_addRp);
             this.IsBusy = false;
         }
@@ -4016,24 +4006,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SetAdditionalExpensesBookingDetails(GetAddExpDetailsByPackageIdResult result) {
-            if (result != null) {
-                ActionBookingAddExpResultData.pAdditionalExpenses.RowID = result.RowID;
-
-                if (!string.IsNullOrEmpty(result.wBookingStatus) && result.wBookingStatus.ToLower().Equals("c")) {
-                    ActionBookingAddExpResultData.pAdditionalExpenses.wBookingStatus = "RF";
-                } else {
-                    ActionBookingAddExpResultData.pAdditionalExpenses.wBookingStatus = "CL";
-                }
-                //ActionBookingAddExpResultData.pAdditionalExpenses.wUpdBy = (Int64)LoginInfo.wUserRid;
-                ActionBookingAddExpResultData.pAdditionalExpenses.wUpdBy = base.UpdateUserRid ?? 0;
-
-                if (ActionBookingAddExpResultData.pAdditionalExpenses.wIsUseBlackCard == '\0') {
-                    ActionBookingAddExpResultData.pAdditionalExpenses.wIsUseBlackCard = 'F';
-                }
-            }
-        }
-
         private AdditionalExpensesResult[] SetAdditionalExpensesList() {
             List<AdditionalExpensesResult> additionalExpenseResult = new List<AdditionalExpensesResult>();
             AdditionalExpensesResult objAdditionalExpensesResult;
@@ -4180,24 +4152,6 @@ namespace CRM.Booking.ViewModel {
             }
             if (string.IsNullOrEmpty(wCategory)) {
                 wCategory = "Visa";
-            }
-        }
-
-        private void SetBookingAddExpActivityLogForDelete(GetAddExpDetailsByPackageIdResult result) {
-            if (result == null) {
-                return;
-            }
-            string wCategory = string.Empty;
-            if (SysInfo.mCRMDBLookup?.Count > 0) {
-                foreach (var item in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "BOOKING_CATEGORY")) {
-                    if (item.wTitle.ToUpper().Equals("ADDEXP BOOKING")) {
-                        wCategory = item.wCode;
-                        break;
-                    }
-                }
-            }
-            if (string.IsNullOrEmpty(wCategory)) {
-                wCategory = "ADDEXP BOOKING";
             }
         }
 

@@ -240,12 +240,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private ActionBookingTravelPackageRt __actionBookingTravelPkgResultData;
-        public ActionBookingTravelPackageRt ActionBookingTravelPkgResultData {
-            get { return __actionBookingTravelPkgResultData ?? (new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp }); }
-            set { Set(() => ActionBookingTravelPkgResultData, ref __actionBookingTravelPkgResultData, value); }
-        }
-
         private AdditionalExpensesDetails __additionalExpense;
         public AdditionalExpensesDetails AdditionalExpense {
             get { return __additionalExpense; }
@@ -528,7 +522,7 @@ namespace CRM.Booking.ViewModel {
 
         private string __selectedGiftReasonCd = string.Empty;
         public string SelectedGiftReasonCd {
-            get { return __selectedGiftReasonCd; }
+            get { return __selectedGiftReasonCd ?? (__selectedGiftReasonCd = string.Empty); }
             set { Set(() => SelectedGiftReasonCd, ref __selectedGiftReasonCd, value); }
         }
 
@@ -678,20 +672,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】
-                if (ParamIn.bPageActionType?.ToString() == "TourGuideTravelPackage") {
-                    var data = ParamIn.bData as GetBookingTourDetailsByPackageIdResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                    }
-
-                } else {
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -710,11 +694,11 @@ namespace CRM.Booking.ViewModel {
                     if (ParamIn?.bData != null) {
                         PaymentMethod = "TP";
                         BookingTourResultData.wCurrCode = "HKD";
-                        ActionBookingTravelPkgResultData = (ParamIn.bData as ActionBookingTravelPackageRt);
-                        if (ActionBookingTravelPkgResultData != null) {
-                            UcTravelPackageVM.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
-                            BookingResultData.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
-                            await SetBookingDetail(ActionBookingTravelPkgResultData.pBookingResult);
+                        var pkg = (ParamIn.bData as ActionBookingTravelPackageRt);
+                        if (pkg != null) {
+                            UcTravelPackageVM.wTravePkgRid = pkg.pBookingTravelPackageResult.RowID.ToString();
+                            BookingResultData.wTravePkgRid = pkg.pBookingTravelPackageResult.RowID;
+                            await SetBookingDetail(pkg.pBookingResult);
                         }
 
                         BookingTourResultData.wBookingStatus = "P";
@@ -762,7 +746,6 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 KeepOldValues();
                 UcStrCounterAndAccountVM.SetOldObject();
-                ActionBookingTravelPkgResultData = (ParamIn.bData as ActionBookingTravelPackageRt);
                 BookingTourResultData.wStartDt = DateTime.Now;
                 BookingTourResultData.wEndtDt = DateTime.Now;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -832,9 +815,12 @@ namespace CRM.Booking.ViewModel {
 
             if (PaymentMethod == "DC" && UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count > 0)
                 IsPaymentMethod_DC = false;
-            UcStrCounterAndAccountVM.IsInitState = false;
+
             __originalBookingStatus = BookingTourResultData.wBookingStatus;
+
             base.Preload();
+            UcStrCounterAndAccountVM.IsInitState = false;
+            this.IsDirty = false;
             this.IsBusy = false;
         }
 
@@ -1834,7 +1820,7 @@ namespace CRM.Booking.ViewModel {
                     wOrderNo = string.IsNullOrWhiteSpace(item.wCheckInServiceOrderNo) ? string.Empty : item.wCheckInServiceOrderNo,
                     wOtherReason = string.IsNullOrWhiteSpace(item.wOtherReason) ? string.Empty : item.wOtherReason,
                     ///如果大单状态是 完成  小单的状态 也要变为 完成
-                    wPassengerBookingStatus = BookingTourResultData.wBookingStatus == "C" ? "C" : item.wPassengerBookingStatus
+                    wPassengerBookingStatus = BookingTourResultData.wBookingStatus == "C" && item.wStatus == "A" ? "C" : item.wPassengerBookingStatus
                 }));
             }
 

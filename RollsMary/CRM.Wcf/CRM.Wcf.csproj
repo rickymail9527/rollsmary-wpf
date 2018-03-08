@@ -97,6 +97,7 @@
     <Compile Include="ResponseModels\Booking\ActionBookingShowTicketRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionBookingTourRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionCashTransferRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAdditionalExpensesByPackageIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentHoldAmount_ByCurrCode_CRMRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentChipsByCage_CRMRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentIdentityRp.cs" />
@@ -141,7 +142,6 @@
     <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelBookingsByRequestRidRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetAddExpDetailsByPackageIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAdditionalExpenseRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAirTicketDetailsByPackageIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAirTicketDetailsByOrderNoRp.cs" />
@@ -358,14 +358,9 @@
     <Compile Include="ResponseModels\Master\ActionAllotHotelRp.cs" />
     <Compile Include="ResponseModels\Master\ActionRoomAllotRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingHeliRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingLeadingRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingPickUpRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingPrivatePlaneRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingRestaurantRp.cs" />
     <Compile Include="ResponseModels\Master\GetBookingRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingTravelPackageRp.cs" />
-    <Compile Include="ResponseModels\Master\GetBookingVisaRp.cs" />
     <Compile Include="ResponseModels\Master\GetCheckInServiceRp.cs" />
     <Compile Include="ResponseModels\Master\GetCmpLineGrpRp.cs" />
     <Compile Include="ResponseModels\Master\GetComplaintRp.cs" />

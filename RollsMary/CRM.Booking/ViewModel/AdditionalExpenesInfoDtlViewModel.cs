@@ -117,12 +117,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingTravelPkgResultData ?? (__actionBookingTravelPkgResultData = new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp }); }
             set { Set(() => ActionBookingTravelPkgResultData, ref __actionBookingTravelPkgResultData, value); }
         }
-
-        private GetAddExpDetailsByPackageIdResult __getAddExpDetailsByPackageIdResult;
-        public GetAddExpDetailsByPackageIdResult GetAddExpDetailsByPackageIdResult {
-            get { return __getAddExpDetailsByPackageIdResult ?? (__getAddExpDetailsByPackageIdResult = new GetAddExpDetailsByPackageIdResult()); }
-            set { Set(() => GetAddExpDetailsByPackageIdResult, ref __getAddExpDetailsByPackageIdResult, value); }
-        }
         #endregion
 
         #region CONSTRUCTOR
@@ -169,7 +163,7 @@ namespace CRM.Booking.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 long pBookingRid = ParamIn.bRowID;
 
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 //No Record, close the detail window
                 if (hasError) {
@@ -222,36 +216,6 @@ namespace CRM.Booking.ViewModel {
 
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SetOldObject();
                     SetOldValues();
-                } else if (ParamIn.bActionType == ActionType.UPDATE) { // 以下代碼沒用，Debug沒有進到這裡
-                    //EnableAddExpFieldsForTravelPkg();
-
-                    //GetAddExpDetailsByPackageIdResult = (ParamIn.bData as GetAddExpDetailsByPackageIdResult);
-                    //UcAdditionalExpensesDtlVM.GetDocumentByRefTableRt.pRefRID = GetAdditionalExpensesResultData.wBookingRefRid;
-                    //UcAdditionalExpensesDtlVM.GetDocumentByRefTableRt.pRefTable = "eBooking";
-                    //UcAdditionalExpensesDtlVM.ExpenseStatusId = GetAddExpDetailsByPackageIdResult.wBookingStatus;
-                    //if (!string.IsNullOrEmpty(GetAddExpDetailsByPackageIdResult.wRefNo)) {
-                    //    RelatedBookingTicketNo = Lang.wBookingRefNo + " " + GetAddExpDetailsByPackageIdResult.wRefNo;
-                    //}
-
-                    //UcAdditionalExpensesDtlVM.BookingRefNo = RelatedBookingTicketNo;
-                    //UcAdditionalExpensesDtlVM.ExpenseStatusId = GetAddExpDetailsByPackageIdResult.wBookingStatus;
-                    //if (GetAddExpDetailsByPackageIdResult != null) {
-                    //    ActionAdditionalExpensesResultData.pBookingResult.wTravePkgRid = GetAddExpDetailsByPackageIdResult.wTravePkgRid;
-                    //    UcAdditionalExpensesDtlVM.UcDebitDateVM.Status = ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus;
-
-                    //    await LoadBookingDetailsByTravelPackage(GetAddExpDetailsByPackageIdResult);
-
-                    //    List<Task> _taskList = new List<Task>();
-                    //    _taskList.Add(Task.Factory.StartNew(() => LoadAddExpBookingDetailsByTravelPkg(GetAddExpDetailsByPackageIdResult)));
-                    //    _taskList.Add(Task.Factory.StartNew(() => LoadOtherDataByTravelPkg(GetAddExpDetailsByPackageIdResult)));
-                    //    Task.WaitAll(_taskList.ToArray());
-                    //}
-
-                    //__originalBookingStatus = UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus;
-                    //__originalBookingRid = UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
-                    //ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = UcAdditionalExpensesDtlVM.ExpenseStatusId;
-                    //UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SetOldObject();
-                    //SetOldValues();
                 }
             } else {
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
@@ -1883,31 +1847,15 @@ namespace CRM.Booking.ViewModel {
                 long pBookingRefRid = GetAdditionalExpensesResultData.wBookingRid;
 
                 if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("heli")) {
-                    GetBookingHeliResult result = await Task.Factory.StartNew(() => this.LoadHeliTicket());
-                    this.IsBusy = false;
-                    if (result != null) {
-                        ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST };
-                        CreatePopup(typeof(BookingHeliDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST };
+                    CreatePopup(typeof(BookingHeliDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("airticket")) {
-                    this.IsBusy = false;
                     // 只需要傳機票wBookingRid，不需要在此處再get一次機票Detail
-                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bData = null, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST };
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST };
                     CreatePopup(typeof(BookingAirTicketDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("ferry")) {
-                    GetBookingFerryRt _rt = new GetBookingFerryRt() {
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        pBookingRefRid = GetAdditionalExpensesResultData.wBookingRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetBookingFerryRp _ul = await __repository.GetBookingFerryAsync(_rt);
-                    if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
-                        GetBookingFerryResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST };
-                        CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST };
+                    CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("showticket")) {
                     GetShowTicketBookingLstRt _rt = new GetShowTicketBookingLstRt() {
                         bLangCd = LoginInfo.wUsrSysLang,
@@ -1923,45 +1871,14 @@ namespace CRM.Booking.ViewModel {
                         CreatePopup(typeof(BookingShowTicketInfoDtlView), "", _param, true, ActionType.UPDATE);
                     }
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("leading_service")) {
-                    GetBookingLeadingRt _rt = new GetBookingLeadingRt() {
-                        bLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        pBookingRid = GetAdditionalExpensesResultData.wBookingRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetBookingLeadingRp _ul = await __repository.GetBookingLeadingAsync(_rt);
-                    if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
-                        GetBookingLeadingResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.LEADINGSERVICELST };
-                        CreatePopup(typeof(LeadingServiceDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.LEADINGSERVICELST };
+                    CreatePopup(typeof(LeadingServiceDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("tour")) {
-                    GetBookingTourGuideRt _rt = new GetBookingTourGuideRt() {
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        pBookingRid = GetAdditionalExpensesResultData.wBookingRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetBookingTourGuideRp _ul = await __repository.GetBookingTourGuideAsync(_rt);
-                    if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
-                        GetBookingTourGuideResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                        CreatePopup(typeof(TourGuideDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
+                    CreatePopup(typeof(TourGuideDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("pickup_service")) {
-                    GetBookingPickUpRt _rt = new GetBookingPickUpRt() {
-                        pBookingRid = GetAdditionalExpensesResultData.wBookingRid,
-                        bLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetBookingPickUpRp _ul = await __repository.GetBookingPickUpAsync(_rt);
-                    if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
-                        GetBookingPickUpResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PICKUPSERVICEDTL };
-                        CreatePopup(typeof(PickupServiceDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PICKUPSERVICEDTL };
+                    CreatePopup(typeof(PickupServiceDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("pp")) {
                     GetBookingPrivatePlaneRt _rt = new GetBookingPrivatePlaneRt() {
                         bLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
@@ -1992,20 +1909,8 @@ namespace CRM.Booking.ViewModel {
                         CreatePopup(typeof(BookingCheckInDtlView), "", _param, true, ActionType.UPDATE);
                     }
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("visa")) {
-                    GetBookingVisaRt _rt = new GetBookingVisaRt() {
-                        pBookingStatus = string.Empty,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        bLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
-                        pBookingRid = GetAdditionalExpensesResultData.wBookingRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetBookingVisaRp _ul = __repository.GetBookingVisa(_rt);
-                    if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
-                        GetBookingVisaResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.VISAAPPLICATIONBOOKINGDTL };
-                        CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.VISAAPPLICATIONBOOKINGDTL };
+                    CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("restaurant")) {
                     GetBookingRestaurantRt _rt = new GetBookingRestaurantRt() {
                         bLangCd = LoginInfo.wUsrSysLang,
@@ -2021,19 +1926,8 @@ namespace CRM.Booking.ViewModel {
                         CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
                     }
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("travel_package")) {
-                    GetBookingTravelPackageRt _rt = new GetBookingTravelPackageRt() {
-                        bLangCd = RollsMary.Share.Global.LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        pwBookingId = GetAdditionalExpensesResultData.wBookingRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetBookingTravelPackageRp _ul = __repository.GetBookingTravelPackage(_rt);
-                    if (_ul.msg == "OK" && _ul.wRecordCount > 0) {
-                        GetBookingTravelPackageResult result = _ul.wLst[0];
-                        ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGTRAVELPACKAGEDTL };
-                        CreatePopup(typeof(BookingTravelPackageDtlView), "", _param, true, ActionType.UPDATE);
-                    }
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRefRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGTRAVELPACKAGEDTL };
+                    CreatePopup(typeof(BookingTravelPackageDtlView), "", _param, true, ActionType.UPDATE);
                 } else if (GetAdditionalExpensesResultData.wParentBookingType.ToLower().Equals("room")) {
                     if (__getRoomBookingResult != null) {
                         ModelBase _param = new ModelBase() { bRowID = __getRoomBookingResult.RowID, bData = __getRoomBookingResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
@@ -2413,70 +2307,6 @@ namespace CRM.Booking.ViewModel {
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wCurrcode = "HKD";
             UcAdditionalExpensesDtlVM.OldPaymentMethod = UcAdditionalExpensesDtlVM.PaymentMethod = "DA";
             UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
-        }
-
-        private async Task LoadBookingDetailsByTravelPackage(GetAddExpDetailsByPackageIdResult objTravelPackage) {
-            GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = objTravelPackage.wBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (!_rp.msg.Equals("OK") || _rp.wRecordCount <= 0) {
-                return;
-            }
-
-            BookingResultData = _rp.wLst.FirstOrDefault();
-            await UpdateBookingDetailData();
-        }
-
-        private void LoadAddExpBookingDetailsByTravelPkg(GetAddExpDetailsByPackageIdResult objTravelPackage) {
-            if (objTravelPackage != null) {
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.PaymentMethodName = objTravelPackage.PaymentMethodName;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.RowID = objTravelPackage.RowID;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId = objTravelPackage.wBookingRid;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wCost = objTravelPackage.wCost;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wCurrcode = objTravelPackage.wCurrcode;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitAccount = objTravelPackage.wDebitAccountName;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitClient = objTravelPackage.wDebitClientName;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitDate = objTravelPackage.wDebitDate;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitServiceCounter = objTravelPackage.wDebitServiceCounter;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = objTravelPackage.wExpAmt;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseSubtype = objTravelPackage.wExpenseSubtype;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseSubtypeName = objTravelPackage.wExpenseSubtypeName;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseType = objTravelPackage.wExpenseType;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseTypeName = objTravelPackage.wExpenseTypeName;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wIsUseBlackCard = objTravelPackage.wIsUseBlackCard;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo = objTravelPackage.wOrderNo;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod = objTravelPackage.wPaymentMethod;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo = objTravelPackage.wReceiptNo;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks = objTravelPackage.wRemark;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wSeqNo = objTravelPackage.wSeqNo;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = objTravelPackage.wBookingStatus;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wUnqualifiedRid = objTravelPackage.wUnqualifiedRid;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = objTravelPackage.wStatusName;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wTotalAmt = objTravelPackage.wTotalAmt;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = objTravelPackage.wUpdBy;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = objTravelPackage.wUpdDt;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = objTravelPackage.wCrtDt;
-                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtBy = objTravelPackage.wCrtBy;
-
-                UcAdditionalExpensesDtlVM.ExpenseStatusId = objTravelPackage.wBookingStatus;
-
-                UcAdditionalExpensesDtlVM.OldPaymentMethod = UcAdditionalExpensesDtlVM.PaymentMethod = objTravelPackage.wPaymentMethod;
-                UcAdditionalExpensesDtlVM.PaymentMethodName = objTravelPackage.PaymentMethodName;
-
-                UcAdditionalExpensesDtlVM.ExpenseTypeId = objTravelPackage.wExpenseType;
-                UcAdditionalExpensesDtlVM.ExpenseTypeName = objTravelPackage.wExpenseTypeName;
-                if (UcAdditionalExpensesDtlVM.ExpenseTypeLst != null && UcAdditionalExpensesDtlVM.ExpenseTypeLst.Count > 0 && UcAdditionalExpensesDtlVM.ExpenseTypeId > 0) {
-                    UcAdditionalExpensesDtlVM.ExpenseTypeOption = UcAdditionalExpensesDtlVM.ExpenseTypeLst.Where(obj => obj.Key == UcAdditionalExpensesDtlVM.ExpenseTypeId.ToString()).FirstOrDefault();
-                }
-
-                UcAdditionalExpensesDtlVM.ExpenseSubTypeId = objTravelPackage.wExpenseSubtype;
-                UcAdditionalExpensesDtlVM.ExpenseSubTypeName = objTravelPackage.wExpenseSubtypeName;
-
-                UcAdditionalExpensesDtlVM.Currency = objTravelPackage.wCurrcode;
-
-                UcAdditionalExpensesDtlVM.TotalAmoumt = objTravelPackage.wTotalAmt;
-                UcAdditionalExpensesDtlVM.ExpAmount = objTravelPackage.wExpAmt;
-
-                UcAdditionalExpensesDtlVM.RefreshAdditionalExpensesDtlModel(UcAdditionalExpensesDtlVM.AdditionalExpensesModel);
-            }
         }
         #endregion
 

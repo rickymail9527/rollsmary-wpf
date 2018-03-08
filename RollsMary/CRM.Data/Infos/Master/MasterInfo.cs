@@ -1927,40 +1927,6 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetBookingVisa_MasterResult> GetBookingVisa(GetBookingVisaRt pRt, ref string pMsg) {
-            List<GetBookingVisa_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingVisa_Master(pRt.pBookingStatus, pRt.pwLangCd, pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GeteBookingVisa", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingTravelPackage_MasterResult> GetBookingTravelPackage(GetBookingTravelPackageRt pRt, ref string pMsg) {
-            List<GetBookingTravelPackage_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingTravelPackage_Master(pRt.pwBookingId, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingTravelPackage", e);
-            }
-
-            return list;
-        }
-
         public List<GetBookingShowTicket_MasterResult> GetBookingShowTicket(GetShowTicketBookingLstRt pRt, ref string pMsg) {
             List<GetBookingShowTicket_MasterResult> list = null;
 
@@ -2009,57 +1975,6 @@ namespace CRM.Data.Infos.Master {
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("MasterInfo.GetBookingPrivatePlane", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingPickUp_MasterResult> GetBookingPickUp(GetBookingPickUpRt pRt, ref string pMsg) {
-            List<GetBookingPickUp_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingPickUp_Master(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingPickUp", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingLeading_MasterResult> GetBookingLeading(GetBookingLeadingRt pRt, ref string pMsg) {
-            List<GetBookingLeading_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingLeading_Master(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingLeadings", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingHeli_MasterResult> GetBookingHeli(GetBookingHeliRt pRt, ref string pMsg) {
-            List<GetBookingHeli_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHeli_Master(pRt.pBookingRefRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingHeli", e);
             }
 
             return list;

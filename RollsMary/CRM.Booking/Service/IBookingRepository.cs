@@ -229,8 +229,6 @@ namespace CRM.Booking.Service {
 
         GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt getBookingAirTicketRt);
 
-        Task<GetBookingAirTicketRp> GetBookingAirTicketAsync(GetBookingAirTicketRt getBookingAirTicketRt);
-
         ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType);
 
         GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt);
@@ -552,9 +550,7 @@ namespace CRM.Booking.Service {
 
         GetAirTicketDetailsByPackageIdRp GetAirTicketDetailsByPackageId(GetAirTicketDetailsByPackageIdRt pRt);
 
-        Task<GetAddExpDetailsByPackageIdRp> GetAddExpDetailsByPackageIdAsync(GetAddExpDetailsByPackageIdRt getAddExpDetailsByPackageIdRt);
-
-        GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt);
+        GetAdditionalExpensesByPackageIdRp GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt);
 
         Task<GetShowTicketBookingDetailsByPkgIdRp> GetShowTicketBookingDetailsByPkgIdAsync(GetShowTicketBookingDetailsByPkgIdRt getShowTicketBookingDetailsByPkgIdRt);
 

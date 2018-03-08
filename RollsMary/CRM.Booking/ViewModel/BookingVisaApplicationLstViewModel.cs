@@ -364,9 +364,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void EditData(object pRecord) {
-            GetBookingVisaLstResult _rec = pRecord as GetBookingVisaLstResult;
-            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = (pRecord as GetBookingVisaLstResult).wBookingRid };
+            GetBookingVisaLstResult result = pRecord as GetBookingVisaLstResult;
+            ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = result.wBookingRid };
             CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, _param.bActionType);
+
             this.IsBusy = true;
             await LoadData();
             this.IsBusy = false;

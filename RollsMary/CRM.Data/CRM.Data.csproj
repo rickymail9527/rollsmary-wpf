@@ -249,6 +249,7 @@
     <Compile Include="RequestModels\Booking\ActionBookingTourRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingTravelPackageRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingVisaRt.cs" />
+    <Compile Include="RequestModels\Booking\GetAdditionalExpensesByPackageIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentHoldAmount_ByCurrCode_CRMRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentChipsByCage_CRMRt.cs" />
     <Compile Include="RequestModels\Booking\ActionCashTransferRt.cs" />
@@ -262,7 +263,6 @@
     <Compile Include="RequestModels\Booking\ActionHotelRequestRt.cs" />
     <Compile Include="RequestModels\Booking\ActionRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Booking\AdditionalExpensesServiceCounterRt.cs" />
-    <Compile Include="RequestModels\Booking\GetAddExpDetailsByPackageIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpensesByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
@@ -532,14 +532,9 @@
     <Compile Include="RequestModels\Master\ActionShowTicketDetailsSubRt.cs" />
     <Compile Include="RequestModels\Master\ActionShowTicketDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingHeliRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingLeadingRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingPickUpRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingPrivatePlaneRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingRestaurantRt.cs" />
     <Compile Include="RequestModels\Master\GetBookingRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingTravelPackageRt.cs" />
-    <Compile Include="RequestModels\Master\GetBookingVisaRt.cs" />
     <Compile Include="RequestModels\Master\GetCheckInServiceRt.cs" />
     <Compile Include="RequestModels\Master\GetComplaintRt.cs" />
     <Compile Include="RequestModels\Master\GetCounterRt.cs" />

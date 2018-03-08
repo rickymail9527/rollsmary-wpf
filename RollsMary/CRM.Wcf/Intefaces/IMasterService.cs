@@ -582,21 +582,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingHeli")]
-        GetBookingHeliRp GetBookingHeli(GetBookingHeliRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingLeading")]
-        GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingPickUp")]
-        GetBookingPickUpRp GetBookingPickUp(GetBookingPickUpRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingPrivatePlane")]
         GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
 
@@ -609,16 +594,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingShowTicket")]
         GetBookingShowTicketRp GetBookingShowTicket(GetShowTicketBookingLstRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingTravelPackage")]
-        GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingVisa")]
-        GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt);
         #endregion
 
         #region edit serverCounter status for ecounterLog

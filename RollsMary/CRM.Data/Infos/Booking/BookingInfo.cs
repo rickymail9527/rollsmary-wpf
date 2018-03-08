@@ -374,6 +374,22 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
+        public List<GetAdditionalExpensesByPackageIdResult> GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt, ref string pMsg) {
+            List<GetAdditionalExpensesByPackageIdResult> _rtnList = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAdditionalExpensesByPackageId(pRt.pPackageId, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAdditionalExpensesByPackageId", e);
+                throw new Exception(e.Message);
+            }
+        }
+
         public List<GetAdditionalExpenseResult> GetAdditionalExpense(GetAdditionalExpenseRt pRt, ref string pMsg) {
             List<GetAdditionalExpenseResult> _rtnList = null;
             try {
@@ -2754,22 +2770,6 @@ namespace CRM.Data.Infos.Booking {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAirTicketDetailsByPackageId", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public List<GetAddExpDetailsByPackageIdResult> GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt, ref string pMsg) {
-            List<GetAddExpDetailsByPackageIdResult> _rtnList = null;
-            try {
-                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAddExpDetailsByPackageId(pRt.pwAddExpStatus, pRt.pwTravelPackageId, pRt.pwTravelPackageStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAddExpDetailsByPackageId", _ex);
                 throw new Exception(_ex.Message);
             }
         }

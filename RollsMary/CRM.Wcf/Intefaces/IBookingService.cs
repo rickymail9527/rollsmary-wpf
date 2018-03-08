@@ -646,8 +646,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAddExpDetailsByPackageId")]
-        GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpensesByPackageId")]
+        GetAdditionalExpensesByPackageIdRp GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

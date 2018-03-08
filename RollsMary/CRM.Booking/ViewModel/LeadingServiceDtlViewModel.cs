@@ -695,25 +695,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "LeadingServiceTravelPackage") {
-                    var data = ParamIn.bData as GetBookingLeadingResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingLeadingResultData = (ParamIn.bData as GetBookingLeadingResult);
-                        ParamIn.bRowID = BookingLeadingResultData.wBookingRid;
-                        UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
-                    }
-
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();

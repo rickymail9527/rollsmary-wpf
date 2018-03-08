@@ -1849,24 +1849,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt) {
-            GetAddExpDetailsByPackageIdRp _rp = new GetAddExpDetailsByPackageIdRp();
-            string _msg = String.Empty;
-
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetAddExpDetailsByPackageId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
         public GetShowTicketBookingDetailsByPkgIdRp GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt) {
             GetShowTicketBookingDetailsByPkgIdRp _rp = new GetShowTicketBookingDetailsByPkgIdRp();
             string _msg = String.Empty;
@@ -1959,6 +1941,23 @@ namespace CRM.Wcf.Services {
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAdditionalExpensesByPackageIdRp GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt) {
+            var _rp = new GetAdditionalExpensesByPackageIdRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetAdditionalExpensesByPackageId(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 

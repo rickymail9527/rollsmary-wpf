@@ -791,27 +791,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
-                long? pTravelPkgRid = null;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "AirTicketTravelPackage") {
-                    var data = ParamIn.bData as GetAirTicketDetailsByPackageIdResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                        pTravelPkgRid = data.wTravePkgRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingAirTicketResultData = (ParamIn.bData as GetBookingAirTicketResult);
-                        ParamIn.bRowID = BookingAirTicketResultData.wBookingRid;
-                        UCDebitDateVM.Status = BookingAirTicketResultData.wBookingStatus;
-                    }
-
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid, pTravelPkgRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -1308,7 +1291,7 @@ namespace CRM.Booking.ViewModel {
         #endregion EVENTS
 
         #region ASYNC CALLS
-        private async Task<bool> LoadData(long pBookingRid, long? pTravelPkgRid) {
+        private async Task<bool> LoadData(long pBookingRid) {
             bool hasError = false;
             if (pBookingRid > 0) {
                 try {
@@ -1318,7 +1301,7 @@ namespace CRM.Booking.ViewModel {
                     await Task.Factory.StartNew(() => {
                         Parallel.Invoke(
                             () => _bookingRp = LoadBookingData(pBookingRid),
-                            () => _airTicketRp = LoadAirTicketData(pBookingRid, pTravelPkgRid));
+                            () => _airTicketRp = LoadAirTicketData(pBookingRid));
                     });
 
                     if (!hasError)
@@ -1393,10 +1376,9 @@ namespace CRM.Booking.ViewModel {
         }
 
         // eBookingAirTicket Record
-        private GetBookingAirTicketRp LoadAirTicketData(long pBookingRid, long? pTravelPkgRid) {
+        private GetBookingAirTicketRp LoadAirTicketData(long pBookingRid) {
             var _rt = new GetBookingAirTicketRt() {
                 pBookingRid = pBookingRid,
-                pTravePkgRid = pTravelPkgRid,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

@@ -1004,23 +1004,6 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        /// <summary>
-        /// Get booking airticket async
-        /// </summary>
-        /// <param name="getBookingAirTicketRt"></param>
-        /// <returns></returns>
-        public async Task<GetBookingAirTicketRp> GetBookingAirTicketAsync(GetBookingAirTicketRt getBookingAirTicketRt) {
-            GetBookingAirTicketRp _rtn = new GetBookingAirTicketRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingAirTicketAsync(getBookingAirTicketRt);
-                } catch {
-                    throw;
-                }
-            }
-            return _rtn;
-        }
-
         public GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt) {
             using (var _client = CreateClient()) {
                 return _client.GetBookingAirTicketLst(getBookingAirTicketRt);
@@ -2493,28 +2476,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetAddExpDetailsByPackageIdRp> GetAddExpDetailsByPackageIdAsync(GetAddExpDetailsByPackageIdRt getAddExpDetailsByPackageIdRt) {
-            GetAddExpDetailsByPackageIdRp _rtn = new GetAddExpDetailsByPackageIdRp();
+        public GetAdditionalExpensesByPackageIdRp GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAddExpDetailsByPackageIdAsync(getAddExpDetailsByPackageIdRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetAdditionalExpensesByPackageId(pRt);
             }
-            return _rtn;
-        }
-
-        public GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt) {
-            GetAddExpDetailsByPackageIdRp _rtn = new GetAddExpDetailsByPackageIdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetAddExpDetailsByPackageId(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
         }
 
         public async Task<GetShowTicketBookingDetailsByPkgIdRp> GetShowTicketBookingDetailsByPkgIdAsync(GetShowTicketBookingDetailsByPkgIdRt getShowTicketBookingDetailsByPkgIdRt) {

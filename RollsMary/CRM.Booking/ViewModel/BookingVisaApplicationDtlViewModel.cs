@@ -966,27 +966,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
-                long? pTravelPkgRid = null;
-
                 //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "VisaTravelPackage") {
-                    var data = ParamIn.bData as GetBookingVisaResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                        pTravelPkgRid = data.wTravePkgRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingVisaResultData = (ParamIn.bData as GetBookingVisaResult);
-                        ParamIn.bRowID = BookingVisaResultData.wBookingRid;
-                        UcBookingDateVM.Status = BookingVisaResultData.wBookingStatus;
-                    }
+                long pBookingRid = ParamIn.bRowID;
 
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid, pTravelPkgRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -1030,9 +1013,7 @@ namespace CRM.Booking.ViewModel {
                     if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
                         IsShowCopy = Visibility.Visible;
                     }
-                    if (ParamIn.bMsg != null && ParamIn.bMsg.ToLower() == "voucher") {
-                        ParamIn.bData = BookingVisaResultData;
-                    }
+
                     UcStrCounterAndAccountVM.IsEnable = false;
                     GetDocumentByRefTableRt.pRefRID = BookingVisaResultData.wBookingRid;
                     GetDocumentByRefTableRt.pRefTable = "eBooking";
@@ -1346,7 +1327,7 @@ namespace CRM.Booking.ViewModel {
         #endregion OVERRIDE FUNCTIONS
 
         #region ASYNC CALLS
-        private async Task<bool> LoadData(long pBookingRid, long? pTravelPkgRid) {
+        private async Task<bool> LoadData(long pBookingRid) {
             bool hasError = false;
             if (pBookingRid > 0) {
                 try {
@@ -2548,8 +2529,9 @@ namespace CRM.Booking.ViewModel {
 
             return travelAgencyList;
         }
+
         private void LoadVisaBookingDetailData(GetBookingVisaResult pGeteBookingVisaResult) {
-            if (pGeteBookingVisaResult != null && ParamIn != null && ParamIn.bData != null) {
+            if (pGeteBookingVisaResult != null) {
                 ActionBookingVisaDtlResultData.pBookingVisaResult.RowId = pGeteBookingVisaResult.RowId;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid = ParamIn.bRowID;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = pGeteBookingVisaResult.wStatusCode;
@@ -3007,7 +2989,6 @@ namespace CRM.Booking.ViewModel {
             if (pGetBookingVisaResult != null) {
                 ActionBookingVisaDtlResultData.pBookingVisaResult.RowId = pGetBookingVisaResult.RowId;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid = pGetBookingVisaResult.wBookingRid;
-                //ActionBookingVisaDtlResultData.pBookingVisaResult.wClientTicketId = (ParamIn.bData as GetBookingAirTicketResult).wClientTicketId;
 
                 if (pGetBookingVisaResult.wStatusCode == "C")
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = "RF";
