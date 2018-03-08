@@ -1066,10 +1066,6 @@ namespace CRM.Marketing.ViewModel {
                 ContactTranResultData = new GetContactTranResult();
             }
 
-
-            if (string.IsNullOrEmpty(ContactTranResultData.wContactType)) {
-                ContactTranResultData.wContactType = "";
-            }
             if (string.IsNullOrEmpty(ContactTranResultData.wRefNo)) {
                 ContactTranResultData.wRefNo = "";
             }

@@ -210,10 +210,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "compNo")]
         public int wCompNo { get; set; }
 
-        [JsonProperty(PropertyName = "contactType")]
-        public string wContactType { get; set; }
-
         [JsonProperty(PropertyName = "contactTypeName")]
+
         public string wContactTypeName { get; set; }
 
         [JsonProperty(PropertyName = "refNo")]
@@ -239,9 +237,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "dateTo")]
         public DateTime? wDateTo { get; set; }
-
-        [JsonProperty(PropertyName = "isFullDay")]
-        public string wIsFullDay { get; set; }
 
         [JsonProperty(PropertyName = "content")]
         public string wContent { get; set; }
@@ -269,6 +264,30 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "updDt")]
         public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "reason")]
+        public string wReason { get; set; }
+
+        [JsonProperty(PropertyName = "purpose")]
+        public string wPurpose { get; set; }
+
+        [JsonProperty(PropertyName = "adviceRid")]
+        public long wAdviceRid { get; set; }
+
+        [JsonProperty(PropertyName = "period")]
+        public string wPeriod { get; set; }
+
+        [JsonProperty(PropertyName = "approver")]
+        public long wApprover { get; set; }
+
+        [JsonProperty(PropertyName = "region")]
+        public string wRegion { get; set; }
+
+        [JsonProperty(PropertyName = "assistantDt")]
+        public DateTime? wAssistantDt { get; set; }
+
+        [JsonProperty(PropertyName = "approverDt")]
+        public DateTime? wApproverDt { get; set; }
     }
 
     public class SetAgentDatingParticipantRt {
@@ -1160,9 +1179,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "compCName")]
         public string wCompName { get; set; }
 
-        [JsonProperty(PropertyName = "contactType")]
-        public string wContactType { get; set; }
-
         [JsonProperty(PropertyName = "contactTypeName")]
         public string wContactTypeName { get; set; }
 
@@ -1184,6 +1200,45 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "deptCName")]
         public string wDeptName { get; set; }
 
+        [JsonProperty(PropertyName = "reason")]
+        public string wReason { get; set; }
+
+        [JsonProperty(PropertyName = "purpose")]
+        public string wPurpose { get; set; }
+
+        [JsonProperty(PropertyName = "purposeName")]
+        public string wPurposeName { get; set; }
+
+        [JsonProperty(PropertyName = "adviceRid")]
+        public long wAdviceRid { get; set; }
+
+        [JsonProperty(PropertyName = "adviceName")]
+        public string wAdviceName { get; set; }
+
+        [JsonProperty(PropertyName = "period")]
+        public string wPeriod { get; set; }
+
+        [JsonProperty(PropertyName = "periodName")]
+        public string wPeriodName { get; set; }
+
+        [JsonProperty(PropertyName = "approver")]
+        public long wApprover { get; set; }
+
+        [JsonProperty(PropertyName = "approverName")]
+        public string wApproverName { get; set; }
+
+        [JsonProperty(PropertyName = "region")]
+        public string wRegion { get; set; }
+
+        [JsonProperty(PropertyName = "regionName")]
+        public string wRegionName { get; set; }
+
+        [JsonProperty(PropertyName = "assistantDt")]
+        public DateTime? wAssistantDt { get; set; }
+
+        [JsonProperty(PropertyName = "approverDt")]
+        public DateTime? wApproverDt { get; set; }
+
         [JsonProperty(PropertyName = "expAmount")]
         public decimal wExpAmount { get; set; }
 
@@ -1198,9 +1253,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "dateTo")]
         public DateTime? wDateTo { get; set; }
-
-        [JsonProperty(PropertyName = "isFullDay")]
-        public char wIsFullDay { get; set; }
 
         [JsonProperty(PropertyName = "content")]
         public string wContent { get; set; }

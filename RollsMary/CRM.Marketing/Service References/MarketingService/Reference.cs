@@ -344,9 +344,6 @@ namespace CRM.Marketing.MarketingService {
         private string wContactStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wContactTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContactTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -558,19 +555,6 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wContactStatusField, value) != true)) {
                     this.wContactStatusField = value;
                     this.RaisePropertyChanged("wContactStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wContactType {
-            get {
-                return this.wContactTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wContactTypeField, value) != true)) {
-                    this.wContactTypeField = value;
-                    this.RaisePropertyChanged("wContactType");
                 }
             }
         }
@@ -10536,9 +10520,6 @@ namespace CRM.Marketing.MarketingService {
         private string wContactStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wContactTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContactTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10610,19 +10591,6 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wContactStatusField, value) != true)) {
                     this.wContactStatusField = value;
                     this.RaisePropertyChanged("wContactStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wContactType {
-            get {
-                return this.wContactTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wContactTypeField, value) != true)) {
-                    this.wContactTypeField = value;
-                    this.RaisePropertyChanged("wContactType");
                 }
             }
         }
