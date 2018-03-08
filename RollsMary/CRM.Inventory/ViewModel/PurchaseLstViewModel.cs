@@ -29,9 +29,9 @@ namespace CRM.Inventory.ViewModel {
                 __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 __UcPagerVM.Cleanup();
             }
-            if (__searchPanelVM != null) {
-                __searchPanelVM.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
-                __searchPanelVM.Cleanup();
+            if (SearchPanelVM != null) {
+                SearchPanelVM.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
+                SearchPanelVM.Cleanup();
             }
 
             base.Cleanup();
@@ -108,14 +108,14 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = true;
             await this.LoadSearchPanelData();
             this.SearchPanelVM.ShowShortSearchPanel();
-            __searchPanelVM.UcList5VM.SelectedValue = "A";
+            SearchPanelVM.UcList5VM.SelectedValue = "A";
             __statusKey = "A";
-            __fromDate = (__searchPanelVM.UcDateTimePeriodVM != null) ? __searchPanelVM.UcDateTimePeriodVM.wFmDate : null;
-            __toDate = (__searchPanelVM.UcDateTimePeriodVM != null) ? __searchPanelVM.UcDateTimePeriodVM.wToDate : null;
+            __fromDate = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wFmDate : null;
+            __toDate = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wToDate : null;
 
-            __searchPanelVM.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
-            __searchPanelVM.UcList6VM.PropertyChanged += UcList6VM_PropertyChanged;
-            __searchPanelVM.UcList6VM.SelectedValue = LoginInfo.wDept;
+            SearchPanelVM.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
+            SearchPanelVM.UcList6VM.PropertyChanged += UcList6VM_PropertyChanged;
+            SearchPanelVM.UcList6VM.SelectedValue = LoginInfo.wDept;
             __departmentKey = LoginInfo.wDept;
             this.IsBusy = false;
             Run_Base_Command(CommandLst.SearchCommand);
@@ -206,17 +206,17 @@ namespace CRM.Inventory.ViewModel {
             __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
-                __lotNoKey = __searchPanelVM.wText1;
-                __vendorKey = __searchPanelVM.UcList1VM.Key;
+                __lotNoKey = SearchPanelVM.wText1;
+                __vendorKey = SearchPanelVM.UcList1VM.Key;
                 // __warehouseKey = __spvm.UcList2VM.Key;
-                __categoryKey = __searchPanelVM.UcList3VM.Key;
-                __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__searchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : __searchPanelVM.UcAgentCodeVM.wAgentCodeIn);
-                __fromDate = (__searchPanelVM.UcDateTimePeriodVM != null) ? __searchPanelVM.UcDateTimePeriodVM.wFmDate : null;
-                __toDate = (__searchPanelVM.UcDateTimePeriodVM != null) ? __searchPanelVM.UcDateTimePeriodVM.wToDate : null;
-                __purchaseStatusKey = __searchPanelVM.UcList4VM.Key;
-                __statusKey = __searchPanelVM.UcList5VM?.Key ?? __statusKey;
-                __departmentKey = __searchPanelVM.UcList6VM.Key;
-                __searchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true && obj.Key != "").ToList().ForEach(obj => { __warehouseRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+                __categoryKey = SearchPanelVM.UcList3VM.Key;
+                __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn);
+                __fromDate = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wFmDate : null;
+                __toDate = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wToDate : null;
+                __purchaseStatusKey = SearchPanelVM.UcList4VM.Key;
+                __statusKey = SearchPanelVM.UcList5VM?.Key ?? __statusKey;
+                __departmentKey = SearchPanelVM.UcList6VM.Key;
+                SearchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true && obj.Key != "").ToList().ForEach(obj => { __warehouseRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
             }
         }
 
@@ -521,7 +521,7 @@ namespace CRM.Inventory.ViewModel {
         #region UC      
         //Search Panel Binding      
 
-        public SearchPanelViewModel GetSearchPanelVM() {
+        private SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
                 SearchPanelModel = new List<SearchPanelModel>()
             };
