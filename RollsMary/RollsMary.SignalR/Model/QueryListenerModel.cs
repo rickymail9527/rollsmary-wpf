@@ -403,8 +403,8 @@ namespace RollsMary.SignalR.Model {
                                                 QuickTranRequestChangeModel _model = item.Value[0];
                                                 string fromFollowBy = "IPAD_" + _model.wFromFollowBy.ToString();
                                                 string toFollowBy = "IPAD_" + _model.wToFollowBy.ToString();
-                                                List<string> connectedUser = RollsMaryHub.ConnectedUserRids;
-                                                if (connectedUser.Contains(toFollowBy)) {
+                                                var connectedUser = RollsMaryHub.ConnectedUserRids;
+                                                if (connectedUser.ContainsValue(toFollowBy)) {
                                                     _context.Clients.Group(toFollowBy).pushQuickTranRequest(_model, "request");
                                                 } else {
                                                     _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_model, "noLogin");
