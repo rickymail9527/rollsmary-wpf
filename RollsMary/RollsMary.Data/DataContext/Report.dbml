@@ -11225,4 +11225,27 @@
       <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMaxRollingKey" Method="GetRptMaxRollingKey">
+    <Parameter Name="pFromDT" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pToDT" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pIsMDOnly" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRollSource" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetRptMaxRollingKeyResult">
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMarketLevelType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -19664,6 +19664,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本金大於(萬).
+        /// </summary>
+        public static string txtCapitalAmtLargerThan {
+            get {
+                return ResourceManager.GetString("txtCapitalAmtLargerThan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金貨幣.
         /// </summary>
         public static string txtCapitalCurrCode {
@@ -58819,6 +58828,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRMARKRETTYOLSTRPT_Report {
             get {
                 return ResourceManager.GetString("typeRMARKRETTYOLSTRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 最高本金開場報表.
+        /// </summary>
+        public static string typeRMAXROLLINGKETRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRMAXROLLINGKETRPT_Report", resourceCulture);
             }
         }
         

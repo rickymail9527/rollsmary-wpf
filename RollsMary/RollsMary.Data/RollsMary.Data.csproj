@@ -774,6 +774,7 @@
     <Compile Include="Infos\Report\ReportInfo.Function.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part1.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part2.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMaxRollingKey.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRolling1Report.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRollingAllReport.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRollingDetailsReport.cs" />

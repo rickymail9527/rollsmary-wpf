@@ -26071,4 +26071,10 @@
   <data name="typeAGENTMDCONTACTNOTERPT_Report" xml:space="preserve">
     <value>原跟進入場拍卡/行動碼記錄報表</value>
   </data>
+  <data name="txtCapitalAmtLargerThan" xml:space="preserve">
+    <value>本金大於(萬)</value>
+  </data>
+  <data name="typeRMAXROLLINGKETRPT_Report" xml:space="preserve">
+    <value>最高本金開場報表</value>
+  </data>
 </root>
