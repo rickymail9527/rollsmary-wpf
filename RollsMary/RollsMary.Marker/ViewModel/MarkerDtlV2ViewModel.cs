@@ -1415,6 +1415,10 @@ namespace RollsMary.Marker.ViewModel {
                             switch (((MarkerModel)ParamIn).bFlowCd) {
                                 case "BPlay":
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
+                                    wRateType = Convert.ToChar(((MarkerModel)ParamIn).wRateType);
+                                    // UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+
+
                                     if (((MarkerModel)ParamIn).wHoldAmt > 0) {
                                         if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollSource)) {
                                             MarkerActionType = ((MarkerModel)ParamIn).wRollSource;
@@ -1428,6 +1432,10 @@ namespace RollsMary.Marker.ViewModel {
                                             }
                                         }
                                     }
+
+                                    // if(wRateType == 'M')
+                                    // UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+
                                     break;
 
                                 case "Telebet":
@@ -1479,7 +1487,10 @@ namespace RollsMary.Marker.ViewModel {
                             }
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
-                            UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
+                            if (wRateType == 'M')
+                                UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+                            else
+                                UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
@@ -2405,14 +2416,14 @@ namespace RollsMary.Marker.ViewModel {
             } else {
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Count() > 0) {
                     if (wRateType == 'D') {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate ?? 1;
+                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Select(x => x.wFxRate).FirstOrDefault() ?? 1;
 
                         wHoldStoreRate = 1 / wHoldStoreRate;
                     } else {
                         if (UcAmountVM_Hold.wCurrCode == UcAmountVM.wSourceCurrCode) {
                             wHoldStoreRate = UcAmountVM.wSourceFxRate;
                         } else {
-                            wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wSourceCurrCode).FirstOrDefault().wFxRate ?? 1;
+                            wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wSourceCurrCode).Select(x => x.wFxRate).FirstOrDefault() ?? 1;
 
                             wHoldStoreRate = 1 / wHoldStoreRate;
                         }

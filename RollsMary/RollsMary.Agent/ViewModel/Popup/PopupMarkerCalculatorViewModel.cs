@@ -320,7 +320,11 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-        public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila" }.Contains(LoginInfo.wLocation)); } }
+        public bool IsRateTypeEnable {
+            get {
+                return !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
+            }
+        }
 
 
         private UcAmountViewModel __UcAmountVM;
