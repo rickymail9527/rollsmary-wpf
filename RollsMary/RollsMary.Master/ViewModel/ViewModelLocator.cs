@@ -50,6 +50,10 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
+
+                SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
+        
+
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -91,6 +95,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
+
+                SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
+    
             }
 
         }
@@ -135,6 +142,17 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static CompanyPublicIPViewModel CompanyPublicIPLst(string pKey)
+        {
+            string _key = Func.Get_RealKey<CompanyPublicIPViewModel>(pKey);
+            CompanyPublicIPViewModel _vm = ServiceLocator.Current.GetInstance<CompanyPublicIPViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+      
+
 
         public static AgentCategoryDtlViewModel AgentCategoryDtl(string pKey) {
             string _key = Func.Get_RealKey<AgentCategoryDtlViewModel>(pKey);

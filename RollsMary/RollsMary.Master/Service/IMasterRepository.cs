@@ -77,6 +77,10 @@ namespace RollsMary.Master.Service {
 
         Task<SetBaseRp> SetDevice(List<GetDevice_ByRowIDResult> pDeviceData, char pActionType);
 
+        Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt);
+
+        SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt);
+
         Task<GetFunctionByRootRp> GetFunctionByRoot(OnlyBaseRt pRt);
 
         Task<SetBaseRp> SetAuthorSource(SetAuthorSourceRt pRt);

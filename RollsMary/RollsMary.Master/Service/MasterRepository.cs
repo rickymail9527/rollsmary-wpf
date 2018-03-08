@@ -985,5 +985,41 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt)
+        {
+            GetCompanyPublicIPRp _rtn = new GetCompanyPublicIPRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetCompanyPublicIPAsync(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt)
+        {
+            SetCompanyPublicIPRp _rtn = new SetCompanyPublicIPRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = _client.SetCompanyPublicIP(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

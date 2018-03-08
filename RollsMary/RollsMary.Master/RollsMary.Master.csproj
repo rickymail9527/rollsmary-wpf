@@ -77,6 +77,7 @@
     <Compile Include="Model\ActionItemParamModel.cs" />
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
     <Compile Include="Model\EventArgs\ResultsArgs.cs" />
+    <Compile Include="Model\Extend\GetCompanyPublicIPResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
     <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
+    <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompDtlViewModel.cs" />
@@ -137,6 +139,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyPublicIPView.xaml.cs">
+      <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\GiftLstView.xaml.cs">
       <DependentUpon>GiftLstView.xaml</DependentUpon>
@@ -250,6 +255,10 @@
     <Page Include="View\AuthorSourceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CompanyPublicIPView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\GiftLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -467,6 +476,9 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyPublicIPRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -609,6 +621,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">

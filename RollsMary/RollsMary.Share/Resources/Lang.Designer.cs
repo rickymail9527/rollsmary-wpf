@@ -27633,6 +27633,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 網際網路位址.
+        /// </summary>
+        public static string txtIP {
+            get {
+                return ResourceManager.GetString("txtIP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 是否查詢所有線.
         /// </summary>
         public static string txtIsAllLine {
@@ -49198,6 +49207,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCOMPANY_PROMOTION_Core {
             get {
                 return ResourceManager.GetString("typeCOMPANY_PROMOTION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司網路地址查詢.
+        /// </summary>
+        public static string typeCOMPANY_PUBLIC_IP_Core {
+            get {
+                return ResourceManager.GetString("typeCOMPANY_PUBLIC_IP_Core", resourceCulture);
             }
         }
         

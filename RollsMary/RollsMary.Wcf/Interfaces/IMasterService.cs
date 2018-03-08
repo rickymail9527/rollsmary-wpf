@@ -452,5 +452,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSTel_BySMSGrp")]
         GetUsrSMSTel_BySMSGrpRp GetUsrSMSTel_BySMSGrp(GetUsrSMSTel_BySMSGrpRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyPublicIP")]
+        GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCompanyPublicIP")]
+        SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt);
+
+
     }
 }

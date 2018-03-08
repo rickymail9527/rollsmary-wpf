@@ -24706,4 +24706,10 @@
   <data name="action_CONTACT_type" xml:space="preserve">
     <value>聯絡資料</value>
   </data>
+  <data name="typeCOMPANY_PUBLIC_IP_Core" xml:space="preserve">
+    <value>公司網路地址查詢</value>
+  </data>
+  <data name="txtIP" xml:space="preserve">
+    <value>網際網路位址</value>
+  </data>
 </root>
