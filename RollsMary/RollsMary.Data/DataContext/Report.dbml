@@ -11413,4 +11413,14 @@
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptAccountingIncomeDividendRollingHKD" Method="GetRptAccountingIncomeDividendRollingHKD">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetRptAccountingIncomeDividendRollingHKDResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingAPlayHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wRollingBPlayHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
