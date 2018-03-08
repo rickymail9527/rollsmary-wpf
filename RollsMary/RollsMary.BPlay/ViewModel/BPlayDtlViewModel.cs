@@ -503,6 +503,15 @@ namespace RollsMary.BPlay.ViewModel {
         }
 
 
+        private bool _AllowMType = false;
+
+        public bool AllowMType {
+            get { return _AllowMType; }
+            set {
+                Set(() => AllowMType, ref _AllowMType, value);
+            }
+        }
+
         private string _adminAction;
 
         public string AdminAction {
@@ -744,10 +753,12 @@ namespace RollsMary.BPlay.ViewModel {
             if (pFieldName == "wCapitalType") {
                 if (BPlayTranDtlData.wCapitalType == "C") {
                     RateComboSource = Share.Global.OptionLst.RateTypeOption.Options.Where(x => x.Key == "D").ToList();
-
+                    AllowMType = false;
 
                 } else {
                     RateComboSource = Share.Global.OptionLst.RateTypeOption.Options.ToList();
+                    AllowMType = true;
+
                     //BPlayTranDtlData.wRateType = 'M';
 
                 }

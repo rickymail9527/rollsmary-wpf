@@ -475,6 +475,7 @@
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="13" Visibility="{Binding IsRateTypeEnable, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <ComboBox ItemsSource="{Binding RateComboSource}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding BPlayTranDtlData.wRateType}"
+                                                  IsEnabled="{Binding AllowMType}"
                                               />
                                     </Border>
                                 </Border>
@@ -511,7 +512,9 @@
 
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="14" Visibility="{Binding IsRateTypeEnable, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <ComboBox ItemsSource="{Binding CompCurrCodeSource}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" SelectedValue="{Binding BPlayTranDtlData.wSourceCurrCode}"/>
+                                        <ComboBox ItemsSource="{Binding CompCurrCodeSource}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" SelectedValue="{Binding BPlayTranDtlData.wSourceCurrCode}"
+                                                  IsEnabled="{Binding AllowMType}"
+                                                  />
                                     </Border>
                                 </Border>
 
