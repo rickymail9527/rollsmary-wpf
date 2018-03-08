@@ -1488,9 +1488,9 @@ namespace RollsMary.Marker.ViewModel {
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
                             if (wRateType == 'M')
-                                UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
-                            else
-                                UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
+                                UcAmountVM.wSourceCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+
+                            UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 

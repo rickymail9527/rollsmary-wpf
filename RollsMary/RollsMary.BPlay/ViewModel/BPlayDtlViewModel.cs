@@ -524,7 +524,7 @@ namespace RollsMary.BPlay.ViewModel {
 
         public bool IsRateTypeEnable {
             get {
-                return !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
+                return true;// !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
             }
         }
         #endregion
@@ -757,6 +757,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                 } else {
                     RateComboSource = Share.Global.OptionLst.RateTypeOption.Options.ToList();
+                    if(IsEnabled == BPlayStatusType.NEW)
                     AllowMType = true;
 
                     //BPlayTranDtlData.wRateType = 'M';
