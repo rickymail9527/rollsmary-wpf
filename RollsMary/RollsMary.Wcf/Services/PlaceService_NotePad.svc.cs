@@ -1051,5 +1051,13 @@ namespace RollsMary.Wcf.Services {
             }
         }
 
+        /// <summary>
+        /// ipad check network
+        /// </summary>
+        /// <returns></returns>
+        public string CheckNetwork() {
+            return "OK";
+        }
+
     }
 }
