@@ -913,6 +913,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long? wMDFollowBy { get; set; }
         [JsonProperty(PropertyName = "wUpdBy")]
         public long wMDUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "wPublicIP")]
+        public string wPublicIP { get; set; }
+        [JsonProperty(PropertyName = "wOnsitePublicIP")]
+        public string wOnsitePublicIP { get; set; }
+
     }
 
     public class AgentModel {
