@@ -524,7 +524,7 @@ namespace RollsMary.BPlay.ViewModel {
 
         public bool IsRateTypeEnable {
             get {
-                return true;// !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
+                return !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
             }
         }
         #endregion
@@ -757,8 +757,8 @@ namespace RollsMary.BPlay.ViewModel {
 
                 } else {
                     RateComboSource = Share.Global.OptionLst.RateTypeOption.Options.ToList();
-                    if(IsEnabled == BPlayStatusType.NEW)
-                    AllowMType = true;
+                    if (IsEnabled == BPlayStatusType.NEW)
+                        AllowMType = true;
 
                     //BPlayTranDtlData.wRateType = 'M';
 
@@ -771,13 +771,14 @@ namespace RollsMary.BPlay.ViewModel {
 
             if (BPlayTranDtlData.wRateType == 'D') {
                 this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCode == "HKD" && q.wToCurrCode == "HKD").ToList();
-
-            } else
-
+                BPlayTranDtlData.wSourceCurrCode = "HKD";
+            } else {
                 this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == LoginInfo.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
+                BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
+            }
             //}
 
-            BPlayTranDtlData.wSourceCurrCode = "HKD";
+
         }
 
         private void BPlayDtlViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e) {
@@ -1269,6 +1270,11 @@ namespace RollsMary.BPlay.ViewModel {
                 return false;
             }
 
+
+            if (string.IsNullOrEmpty(BPlayTranDtlData.wSourceCurrCode)) {
+                ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInfoInputMissing, ' ', Lang.txtCompRateCurrCode));
+                return false;
+            }
             return true;
         }
 
