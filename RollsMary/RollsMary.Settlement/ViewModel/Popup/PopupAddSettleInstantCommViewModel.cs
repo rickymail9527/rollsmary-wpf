@@ -70,7 +70,6 @@ namespace RollsMary.Settlement.ViewModel.Popup {
 
         public override void Preload() {
 
-            UcCompanyVM2.IsPlayTypeFollowRollComp = true;
             UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
             UcAgentCodeVM2.PropertyChanged += UcAgentCodeVM2_PropertyChanged;
             UcCompanyVM2.PropertyChanged += UcCompanyVM2_PropertyChanged;
@@ -171,7 +170,6 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                     _UcCompanyVM2.IsShowAllCompany = false;
                     _UcCompanyVM2.IsShowAllLocation = false;
                     _UcCompanyVM2.IsCompanyAll = false;
-                    _UcCompanyVM2.IsChipAll = false;
                     _UcCompanyVM2.IsShowChipCode = false;
                     _UcCompanyVM2.IsShowChipType = false;
                     _UcCompanyVM2.IsShowPlayType = false;
