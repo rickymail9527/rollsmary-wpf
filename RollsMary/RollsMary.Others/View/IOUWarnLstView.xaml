@@ -55,6 +55,8 @@
                         <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvIOUWarnLst}" />
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
+                
+                
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn>
@@ -144,6 +146,28 @@
                                                 />
                     </GridView>
                 </b:ListViewEx.View>
+
+                <b:ListViewEx.ContextMenu>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem 
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                        <MenuItem 
+                                    Header="{x:Static lang:Lang.global_btnExportAll}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportAllCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                    </ContextMenu>
+                </b:ListViewEx.ContextMenu>
+                
             </b:ListViewEx>
 
         </AdornerDecorator>

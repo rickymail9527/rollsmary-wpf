@@ -10509,7 +10509,9 @@
   <data name="txtSameOperateRefNo" xml:space="preserve">
     <value>撞貨編號</value>
   </data>
-    <value>週六</value>
+  <data name="txtSaturday" xml:space="preserve">
+    <value>六</value>
+  </data>
   <data name="txtSaving" xml:space="preserve">
     <value>儲蓄</value>
   </data>
@@ -25168,7 +25170,6 @@
   </data>
   <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
     <value>此電話號碼未有登錄apps</value>
-  </data>
   <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
     <value>凍結柴本金(萬)</value>
   </data>
@@ -26207,7 +26208,6 @@
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
   </data>
-  <data name="wExpiryYearMth" xml:space="preserve">
     <value>到期月份</value>
   </data>
   <data name="txtBonusRate" xml:space="preserve">
@@ -26226,7 +26226,6 @@
     <value>等於或細於</value>
   </data>
   <data name="txtPercentageSign" xml:space="preserve">
-    <value>%</value>
   </data>
   <data name="txtBonusRateInPercent" xml:space="preserve">
     <value>分紅比例%</value>
@@ -26287,5 +26286,8 @@
   </data>
   <data name="txtLastUpdateUsr" xml:space="preserve">
     <value>最後修改人</value>
+  </data>
+  <data name="txtEngMarker" xml:space="preserve">
+    <value>Marker</value>
   </data>
 </root>
