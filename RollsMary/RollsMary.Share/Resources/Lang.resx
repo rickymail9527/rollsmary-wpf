@@ -26282,4 +26282,10 @@
   <data name="typeRMAXROLLINGKETRPT_Report" xml:space="preserve">
     <value>最高本金開場報表</value>
   </data>
+<data name="action_SAVETRAVEL_type" xml:space="preserve">
+    <value>判定身份</value>
+  </data>
+  <data name="txtLastUpdateUsr" xml:space="preserve">
+    <value>最後修改人</value>
+  </data>
 </root>
