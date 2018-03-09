@@ -654,5 +654,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantV3")]
         SetSettleInstantV3Rp SetSettleInstantV3(SetSettleInstantV3Rt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChip_ByCompNo")]
+        GetChip_ByCompNoRp GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
     }
 }

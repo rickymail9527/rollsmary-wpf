@@ -263,5 +263,7 @@ namespace RollsMary.Settlement.Service {
         Task<GetSettleInstantRollingV3Rp> GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt);
 
         Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt);
+
+        Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
     }
 }

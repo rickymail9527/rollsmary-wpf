@@ -80,7 +80,7 @@
 
                             <!-- 1 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtComp}"
-                                            DisplayMemberBinding="{Binding wCompanyCName}" />
+                                            DisplayMemberBinding="{Binding wCageCName}" />
 
                             <!-- 2 -->
                             <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" 
@@ -98,7 +98,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCash_CommRate}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wCommRate_C}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wCommRate_C, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -107,7 +108,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCash_PointRate}" Width="{Binding WidthCashPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wDrinkRate_C}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wDrinkRate_C, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -116,7 +118,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCapital_CommRate}" Width="{Binding WidthCapitalCommCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wCommRate_S}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wCommRate_S, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -125,7 +128,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCapital_PointRate}" Width="{Binding WidthCapitalPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wDrinkRate_S}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wDrinkRate_S, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -134,7 +138,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOUCommRate}" Width="{Binding WidthIOUCommCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wCommRate_I}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wCommRate_I, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -143,7 +148,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOUPointRate}" Width="{Binding WidthIOUPointCol}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wDrinkRate_I}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wDrinkRate_I, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -152,7 +158,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCompIOUCommRate}" Width="{Binding WidthCompIOUCommCol}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wCommRate_CI}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wCommRate_CI, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -161,7 +168,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCompIOUPointRate}" Width="{Binding WidthCompIOUPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wDrinkRate_CI}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wDrinkRate_CI, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -170,7 +178,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtInterestCommRate}">
                                   <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wCommRate_MI}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wCommRate_MI, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -179,7 +188,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtInterestPointRate}" Width="{Binding WidthMonthPointCol}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding wDrinkRate_MI}" />
+                                        <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wDrinkRate_MI, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

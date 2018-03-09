@@ -1176,6 +1176,7 @@
     <Compile Include="ResponseModels\Settlement\GetCalcChipTranInterestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetChipTranForInterestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetChipTranInterestRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetChip_ByCompNoRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetChip_ByLocationRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetComplexCommSummaryRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetCustomerByAgentCodeInRp.cs" />

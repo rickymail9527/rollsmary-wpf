@@ -1698,5 +1698,17 @@ namespace RollsMary.Settlement.Service {
 
             return _rtn;
         }
+
+        public async Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt) {
+            GetChip_ByCompNoRp _rtnList = new GetChip_ByCompNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetChip_ByCompNoAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
     }
 }

@@ -557,6 +557,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChipTranInterestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChip_ByCompNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChip_ByLocationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

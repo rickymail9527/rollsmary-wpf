@@ -2070,5 +2070,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetChip_ByCompNoRp GetChip_ByCompNo(GetChip_ByCompNoRt pRt) {
+            GetChip_ByCompNoRp _rtn = new GetChip_ByCompNoRp();
+
+            string _msg = String.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rtn.wLst = _info.GetChip_ByCompNo(pRt, ref _msg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.wLst = null;
+            }
+            return _rtn;
+        }
     }
 }

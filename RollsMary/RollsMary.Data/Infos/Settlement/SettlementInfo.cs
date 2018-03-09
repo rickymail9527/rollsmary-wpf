@@ -2605,6 +2605,23 @@ namespace RollsMary.Data.Infos.Settlement {
             }
             return _rtn;
         }
+
+        public List<GetChip_ByCompNoResult> GetChip_ByCompNo(GetChip_ByCompNoRt pRt, ref string pMsg) {
+            List<GetChip_ByCompNoResult> _rtnList = new List<GetChip_ByCompNoResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetChip_ByCompNo(pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetChip_ByCompNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
         #endregion
     }
 }

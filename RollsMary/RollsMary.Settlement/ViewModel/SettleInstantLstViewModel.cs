@@ -11,6 +11,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Input;
 
 namespace RollsMary.Settlement.ViewModel {
@@ -18,6 +19,7 @@ namespace RollsMary.Settlement.ViewModel {
         public override void Cleanup() {
             if (_spvm != null) {
                 _spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
+                _spvm.UcCompanyVM2.PropertyChanged -= UcCompanyVM2_PropertyChanged;
                 _spvm.Cleanup();
             }
             base.Cleanup();
@@ -27,6 +29,8 @@ namespace RollsMary.Settlement.ViewModel {
 
         #region Private Properties
         private ISettlementRepository _repository;
+
+        private Regex __reg = new Regex("^[0-9]+$");
         #endregion
 
         #region Constructor
@@ -94,12 +98,14 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private void ResetIsDownLevelListVM() {
-            if (SearchPanelVM.UcCompanyVM2.SelectedCompany.wCompNo == 0 && SearchPanelVM.UcList1VM.SelectedValue == "I") {
-                SearchPanelVM.UcList2VM.wIsEnabled = false;
-                SearchPanelVM.UcList2VM.SelectedValue = "N";
-            } else {
-                SearchPanelVM.UcList2VM.wIsEnabled = true;
-                SearchPanelVM.UcList2VM.SelectedValue = "Y";
+            if (SearchPanelVM.UcCompanyVM2.SelectedCompany != null) {
+                if (SearchPanelVM.UcCompanyVM2.SelectedCompany.wCompNo == 0 && SearchPanelVM.UcList1VM.SelectedValue == "I") {
+                    SearchPanelVM.UcList2VM.wIsEnabled = false;
+                    SearchPanelVM.UcList2VM.SelectedValue = "N";
+                } else {
+                    SearchPanelVM.UcList2VM.wIsEnabled = true;
+                    SearchPanelVM.UcList2VM.SelectedValue = "Y";
+                }
             }
         }
 
@@ -116,6 +122,8 @@ namespace RollsMary.Settlement.ViewModel {
             DataList<GetSettleInstantCommSetLstResult> EditedData = SettleInstantCommSetLst.GetChange();
             if (EditedData.Count == 0) {
                 ShowMessage(DialogType.Information, Lang.global_msgInfoNoChange);
+
+                return false;
             }
 
             return base.Before_SaveCommand();
