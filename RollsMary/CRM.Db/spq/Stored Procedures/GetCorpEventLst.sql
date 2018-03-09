@@ -20,6 +20,8 @@ EXEC spq.GetCorpEventLst ' ', NULL, NULL, ' ', ' ', 'en-GB', 20, 1
 		SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
     SET @pEventName = ISNULL(@pEventName, '');
+    SET @pDateFrom = ISNULL(@pDateFrom, '0001-01-01');
+    SET @pDateTo = ISNULL(@pDateTo, '9999-12-31'); 
 
     WITH  tResult
             AS ( SELECT
@@ -56,8 +58,8 @@ EXEC spq.GetCorpEventLst ' ', NULL, NULL, ' ', ' ', 'en-GB', 20, 1
                         AND lu.wLangCd = @pLangCd
                  WHERE  ( @pEventName = ''
                           OR ce.wName LIKE @pEventName + '%' )
-                        AND ( ISNULL(@pDateFrom, ce.wStartDt) BETWEEN ce.wStartDt AND ce.wEndDt
-                              OR ISNULL(@pDateTo, ce.wEndDt) BETWEEN ce.wStartDt AND ce.wEndDt )
+                        AND ((ce.wStartDt BETWEEN @pDateFrom AND @pDateTo)
+                             AND (ce.wEndDt BETWEEN @pDateFrom AND @pDateTo))
                         AND ( @pEventType = ''
                               OR ce.wCategory = @pEventType )
                         AND ( @pStatus = ' '

@@ -44,6 +44,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_DAIROLLRPT.ToString(), Title = Lang.txtRollingDailyRpt });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), Title = Lang.txtOpenSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), Title = Lang.txtOutSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(), Title = Lang.txtGamblersTripSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE.ToString(), Title = Lang.txtMonthEndSettleSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL.ToString(), Title = Lang.txtMonthEndSettleCanelSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(), Title = Lang.txtMonthEndSettleComplexSMS });
@@ -69,6 +70,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MANILA.ToString(), Title = Lang.SMS_SHAREROLLING_MANILA });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MIX.ToString(), Title = Lang.SMS_SHAREROLLING_MIX });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_COMPANYGROUP.ToString(), Title = Lang.SMS_SHAREROLLING_COMPANYGROUP });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString(), Title = Lang.SMS_IOUWARN_ONEDAYTOOVERDUE });
 
         }
 

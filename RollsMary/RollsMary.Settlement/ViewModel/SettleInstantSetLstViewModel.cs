@@ -93,6 +93,12 @@ namespace RollsMary.Settlement.ViewModel {
         private bool __isBusy12;
         public bool IsBusy12 { get { return __isBusy12; } set { Set(() => IsBusy12, ref __isBusy12, value); } }
 
+        private bool __isBusy13;
+        public bool IsBusy13 { get { return __isBusy13; } set { Set(() => IsBusy13, ref __isBusy13, value); } }
+
+        private bool __isBusy14;
+        public bool IsBusy14 { get { return __isBusy14; } set { Set(() => IsBusy14, ref __isBusy14, value); } }
+
         private ObservableCollection<GetSettleInstantSetResult> __SettleInstantSetI_Sys = new ObservableCollection<GetSettleInstantSetResult>();
         public ObservableCollection<GetSettleInstantSetResult> SettleInstantSetI_Sys { get { return __SettleInstantSetI_Sys; } set { Set(() => SettleInstantSetI_Sys, ref __SettleInstantSetI_Sys, value); } }
 
@@ -128,6 +134,13 @@ namespace RollsMary.Settlement.ViewModel {
 
         private ObservableCollection<GetSettleInstantSetResult> __SettleInstantSetVietnam_I = new ObservableCollection<GetSettleInstantSetResult>();
         public ObservableCollection<GetSettleInstantSetResult> SettleInstantSetVietnam_I { get { return __SettleInstantSetVietnam_I; } set { Set(() => SettleInstantSetVietnam_I, ref __SettleInstantSetVietnam_I, value); } }
+
+
+        private ObservableCollection<GetSettleInstantSetResult> __SettleInstantSetCambodia_Sys = new ObservableCollection<GetSettleInstantSetResult>();
+        public ObservableCollection<GetSettleInstantSetResult> SettleInstantSetCambodia_Sys { get { return __SettleInstantSetCambodia_Sys; } set { Set(() => SettleInstantSetCambodia_Sys, ref __SettleInstantSetCambodia_Sys, value); } }
+
+        private ObservableCollection<GetSettleInstantSetResult> __SettleInstantSetCambodia_I = new ObservableCollection<GetSettleInstantSetResult>();
+        public ObservableCollection<GetSettleInstantSetResult> SettleInstantSetCambodia_I { get { return __SettleInstantSetCambodia_I; } set { Set(() => SettleInstantSetCambodia_I, ref __SettleInstantSetCambodia_I, value); } }
 
         #endregion
 
@@ -372,6 +385,46 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        private async void LoadSettleInstantSetCambodia_Sys() {
+            try {
+                IsBusy13 = true;
+                var _u = await _repository.GetSettleInstantSet("CB", "SYS");
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        SettleInstantSetCambodia_Sys = new ObservableCollection<GetSettleInstantSetResult>(_u.wLst);
+                    } else {
+                        if (SettleInstantSetCambodia_Sys != null) {
+                            SettleInstantSetCambodia_Sys.Clear();
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } finally {
+                IsBusy13 = false;
+            }
+        }
+
+        private async void LoadSettleInstantSetCambodia_I() {
+            try {
+                IsBusy14 = true;
+                var _u = await _repository.GetSettleInstantSet("CB", "I");
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        SettleInstantSetCambodia_I = new ObservableCollection<GetSettleInstantSetResult>(_u.wLst);
+                    } else {
+                        if (SettleInstantSetCambodia_I != null) {
+                            SettleInstantSetCambodia_I.Clear();
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } finally {
+                IsBusy14 = false;
+            }
+        }
+
         private void LoadData() {
             LoadSettleInstantSetC_D();
             LoadSettleInstantSetC_Sys();
@@ -385,6 +438,8 @@ namespace RollsMary.Settlement.ViewModel {
             LoadSettleInstantSetMI_Sys();
             LoadSettleInstantSetVietnam_I();
             LoadSettleInstantSetVietnam_Sys();
+            LoadSettleInstantSetCambodia_I();
+            LoadSettleInstantSetCambodia_Sys();
         }
 
         private async void SaveData() {
@@ -403,6 +458,8 @@ namespace RollsMary.Settlement.ViewModel {
                 _list.AddRange(SettleInstantSetMI_Sys);
                 _list.AddRange(SettleInstantSetVietnam_I);
                 _list.AddRange(SettleInstantSetVietnam_Sys);
+                _list.AddRange(SettleInstantSetCambodia_I);
+                _list.AddRange(SettleInstantSetCambodia_Sys);
                 foreach (var item in _list) {
                     item.wUpdBy = base.UpdateUserRid ?? 0;
                 }

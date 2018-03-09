@@ -29,7 +29,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 _UcDataSummaryByPeriodVM_Rolling.Cleanup();
             }
             if (__UcCompanyVM != null) {
-                __UcCompanyVM.PropertyChanged -= __UcCompanyVM_PropertyChanged;
+                __UcCompanyVM.Cleanup();
+                // __UcCompanyVM.PropertyChanged -= __UcCompanyVM_PropertyChanged;
             }
             if (__UcTopDateVM != null) {
                 __UcTopDateVM.PropertyChanged -= __UcTopDateVM_PropertyChanged;
@@ -852,25 +853,28 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     __UcCompanyVM = new UcCompanyViewModel();
                     __UcCompanyVM.IsShowCurrCode = false;
                     __UcCompanyVM.IsShowLocation = true;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
                     __UcCompanyVM.wCompNo = 0;
-                    __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
+                    // __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
                 }
                 return __UcCompanyVM;
             }
         }
-        private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCompNo":
-                case "SelectedLocation":
-                    UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-                    UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-                    UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
-                    break;
 
-                default:
-                    break;
-            }
-        }
+        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+        //private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wCompNo":
+        //        case "SelectedLocation":
+        //            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+        //            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+        //            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+        //            break;
+
+        //        default:
+        //            break;
+        //    }
+        //}
 
 
         private UcDateViewModel __UcTopDateVM;
@@ -1152,9 +1156,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public void Load_UcDataSummaryByPeriodVM_Rolling() {
             UcDataSummaryByPeriodVM_Rolling.UcDateVM.wYear = __UcDateVM.wYear;
             UcDataSummaryByPeriodVM_Rolling.AgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+
+            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+            //UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+            //UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+            //UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
             UcDataSummaryByPeriodVM_Rolling.Init();
         }
 

@@ -64,7 +64,8 @@ AS
         wDeptFollwedCd VARCHAR(30),
         wStaffFollwedRid BIGINT,
         wStaffTelephone VARCHAR(100),
-        wOwnerAuthTelephone VARCHAR(100)  
+        wOwnerAuthTelephone VARCHAR(100),
+        wGiftReasonCd VARCHAR(30)
     );  
 
     -- Delete unwanted records from table   
@@ -73,7 +74,7 @@ AS
     
     SELECT * INTO #sDataSet_SetBooking2 FROM (SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ), RowID,TempRowId,wBookingType,wRefNo,wGUID,wReqCounterRid,wDebitCounterRid,wReqAgentCodeIn,wDebitAgentCodeIn,wReqCustomerRid,
            wDebitCustomerRid,wReqDepartment,wReqUserRid,wAsstBooker,wAssBookerTel,wApprovalAgentCodeIn,wDebitDt,wExpDt,wCancelDebitDt,wCancelReasonCd,wOtherReason,wCancelBy,
-           wCancelDt,wUpdBy,wUpdDt,wTravePkgRid,wEventCodeRid,wAsstBookerEmail, wDeptFollwedCd ,wStaffFollwedRid,wStaffTelephone,wOwnerAuthTelephone
+           wCancelDt,wUpdBy,wUpdDt,wTravePkgRid,wEventCodeRid,wAsstBookerEmail, wDeptFollwedCd ,wStaffFollwedRid,wStaffTelephone,wOwnerAuthTelephone, wGiftReasonCd
     FROM #sDataSet_SetBooking) as temp		
  
     BEGIN 
@@ -134,7 +135,8 @@ AS
                         wDeptFollwedCd,
                         wStaffFollwedRid,
                         wStaffTelephone,
-                        wOwnerAuthTelephone
+                        wOwnerAuthTelephone,
+                        wGiftReasonCd
                     FROM #sDataSet_SetBooking2	
                     WHERE wRowNum = @sRuningIndex AND TempRowId = @TempRowId
                     FOR XML RAW ('SetBookingResult'), ROOT ('DataSet'));

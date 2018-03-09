@@ -480,5 +480,433 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_AchieveRp> GetMD_AgentDataAnalysis_V2_Top_AchieveAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_AchieveRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_AchieveRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_AchieveAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_AchieveRp> GetMD_AgentDataAnalysis_V2_AchieveAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_AchieveRp _rtn = new GetMD_AgentDataAnalysis_V2_AchieveRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_AchieveAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_PlaceInRp> GetMD_AgentDataAnalysis_V2_Top_PlaceInAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_PlaceInRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_PlaceInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_PlaceInAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_PlaceInRp> GetMD_AgentDataAnalysis_V2_PlaceInAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_PlaceInRp _rtn = new GetMD_AgentDataAnalysis_V2_PlaceInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_PlaceInAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_MarkerRp> GetMD_AgentDataAnalysis_V2_Top_MarkerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_MarkerRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_MarkerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_MarkerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetMD_AgentDataAnalysis_V2_MarkerRp> GetMD_AgentDataAnalysis_V2_MarkerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_MarkerRp _rtn = new GetMD_AgentDataAnalysis_V2_MarkerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_MarkerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_AgentRp> GetMD_AgentDataAnalysis_V2_Top_AgentAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_AgentRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_AgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_AgentAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_UserInfoRp> GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_UserInfoRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_UserInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_ContactRp> GetMD_AgentDataAnalysis_V2_Top_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_ContactRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_ContactRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_ContactAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_AccountStructureRp> GetMD_AgentDataAnalysis_V2_AccountStructureAsync(GetMD_AgentDataAnalysis_V2_AccountStructureRt rt) {
+            GetMD_AgentDataAnalysis_V2_AccountStructureRp _rtn = new GetMD_AgentDataAnalysis_V2_AccountStructureRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_AccountStructureAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_AgentChangeRp> GetMD_AgentDataAnalysis_V2_AgentChangeAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_AgentChangeRp _rtn = new GetMD_AgentDataAnalysis_V2_AgentChangeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_AgentChangeAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_LocationRp> GetMD_AgentDataAnalysis_V2_LocationAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_LocationRp _rtn = new GetMD_AgentDataAnalysis_V2_LocationRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_LocationAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_ContactRp> GetMD_AgentDataAnalysis_V2_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_ContactRp _rtn = new GetMD_AgentDataAnalysis_V2_ContactRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_ContactAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_KPIRp> GetMD_AgentDataAnalysis_V2_Top_KPIAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_KPIRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_KPIRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_KPIAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_KPI_V2Rp> GetMD_AgentDataAnalysis_V2_Top_KPI_V2Async(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_KPI_V2Rp _rtn = new GetMD_AgentDataAnalysis_V2_Top_KPI_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_KPI_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_NoOfDaysRp> GetMD_AgentDataAnalysis_V2_NoOfDaysAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_NoOfDaysRp _rtn = new GetMD_AgentDataAnalysis_V2_NoOfDaysRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_NoOfDaysAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetMD_AgentDataAnalysis_V2_ProductRp> GetMD_AgentDataAnalysis_V2_ProductAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_ProductRp _rtn = new GetMD_AgentDataAnalysis_V2_ProductRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_ProductAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_CreditRp> GetMD_AgentDataAnalysis_V2_CreditAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_CreditRp _rtn = new GetMD_AgentDataAnalysis_V2_CreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_CreditAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_AppointmentRp> GetMD_AgentDataAnalysis_V2_AppointmentAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_AppointmentRp _rtn = new GetMD_AgentDataAnalysis_V2_AppointmentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_AppointmentAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMDTeamList_MDD_V2Rp> GetMDTeamList_MDD_V2Async(GetMDTeamList_MDD_V2Rt rt) {
+            GetMDTeamList_MDD_V2Rp _rtn = new GetMDTeamList_MDD_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDTeamList_MDD_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp> GetMD_AgentDataAnalysis_V2_Manage_TeamGroupAsync(GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_TeamGroupAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp> GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp> GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMDTeamMemberList_MDD_V2Rp> GetMDTeamMemberList_MDD_V2Async(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMDTeamMemberList_MDD_V2Rp _rtn = new GetMDTeamMemberList_MDD_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDTeamMemberList_MDD_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_MeetingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_DinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_TeamCompareRp> GetMD_AgentDataAnalysis_V2_TeamCompareAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_TeamCompareRp _rtn = new GetMD_AgentDataAnalysis_V2_TeamCompareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_TeamCompareAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDDAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetTeamMemberList_MDDRp _rtn = new GetTeamMemberList_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamMemberList_MDDAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp> GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp> GetMD_AgentDataAnalysis_V2_Manage_AccountStructureAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_AccountStructureAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp> GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMDTeamContactRp> GetMDTeamContact(GetMDTeamContactRt pRt) {
+            GetMDTeamContactRp _rp = new GetMDTeamContactRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDTeamContactAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetMDTeamContactByTeamRp> GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt) {
+            GetMDTeamContactByTeamRp _rp = new GetMDTeamContactByTeamRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDTeamContactByTeamAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetRoleTargetLst_ByHeaderRp> GetRoleTargetLst_ByHeaderAsync(GetRoleTargetRt pRt) {
+            GetRoleTargetLst_ByHeaderRp _rp = new GetRoleTargetLst_ByHeaderRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetRoleTargetLst_ByHeaderAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetRoleTargetDtlRp> GetRoleTargetDtlAsync(GetRoleTargetRt pRt) {
+            GetRoleTargetDtlRp _rp = new GetRoleTargetDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetRoleTargetDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetRoleTargetSetRp> SetRoleTargetSetAsync(SetRoleTargetSetRt pRt) {
+            SetRoleTargetSetRp _rp = new SetRoleTargetSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetRoleTargetSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

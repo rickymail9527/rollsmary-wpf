@@ -1038,7 +1038,7 @@ namespace CRM.Inventory.ViewModel {
                     _lst[1] = Utils.CastWithPropertyNames<GetPurchaseResult>(PurchaseResultData);
                     _lst[1].RowID = 0;
                     _lst[1].wPurchaseStatus = "OPEN";
-                    _lst[1].wCrtDt = System.DateTime.Now;
+                    _lst[1].wCrtDt = RollsMary.Share.Utils.Now;
                     _lst[1].wUpdDt = _lst[1].wCrtDt;
                     _lst[1].RecordState = "I";
 
@@ -1079,6 +1079,13 @@ namespace CRM.Inventory.ViewModel {
 
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bIp = LoginInfo.wCurrentIp;
+
+                //datime 转string 转到WCF 解决时区
+                if (_rt.pLst != null)
+                    _rt.pLst.Foreach(item => item.wMaturityDt = item.wMaturityDate?.ToString(ConstantString.STR_DATE) ?? null);
+
+                if (_rt.pDtlLst != null)
+                    _rt.pDtlLst.Foreach(item => item.wValidDt = item.wValidDate?.ToString(ConstantString.STR_DATE) ?? null);
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1244,7 +1251,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> sList = new ObservableCollection<Option>();
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE").ToList())
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE" && (obj.wStatus == 'A' || (!string.IsNullOrEmpty(SelectedPurchaseType) && obj.wCode == SelectedPurchaseType))))
                         sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
                 PurchaseTypeLst = sList;

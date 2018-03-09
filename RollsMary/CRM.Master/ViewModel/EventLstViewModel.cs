@@ -100,8 +100,8 @@ namespace CRM.Master.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            GetFilterResult(true);
-            LoadTravelPackageTypeData();
+            //LoadTravelPackageTypeData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         #endregion

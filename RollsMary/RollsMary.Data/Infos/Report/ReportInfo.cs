@@ -864,11 +864,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptVIPInOutTimeResult
-        public List<GetRptVIPInOutTimeResult> GetVIPInOutTime(int pCompNo, string pLineGrp, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, int pVIP, int pVVIP, int pHolder) {
+        public List<GetRptVIPInOutTimeResult> GetVIPInOutTime(DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, int pCompNo) {
             try {
                 List<GetRptVIPInOutTimeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptVIPInOutTime(pCompNo, pLineGrp, pAgentCodeIn, pFromDate, pToDate, pVIP, pVVIP, pHolder).ToList();
+                    _return = _db.GetRptVIPInOutTime(pFromDate, pToDate, pAgentCodeIn, pCompNo).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1688,11 +1688,11 @@ namespace RollsMary.Data.Infos {
         }
 
 
-        public List<GetSettleTranDtlSumDeduct_ReportResult> GetSettleTranDtlSumDeduct_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode, string pLang) {
+        public List<GetSettleTranDtlSumDeduct_ReportResult> GetSettleTranDtlSumDeduct_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode, string pLang, string pIsRewards) {
             List<GetSettleTranDtlSumDeduct_ReportResult> _rtn = new List<GetSettleTranDtlSumDeduct_ReportResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
-                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, pLang).ToList();
+                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, pLang, pIsRewards).ToList();
                 }
             } catch (Exception _ex) {
                 //pMsg = _ex.Message;
@@ -2064,6 +2064,75 @@ namespace RollsMary.Data.Infos {
                     }
                 }
             } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem(string pYearMth,string pLocationGrp) {
+            try {
+                List<GetRptAccountingSharedItemResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAccountingSharedItem(pYearMth , pLocationGrp).ToList();
+                }
+                return _return;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAccountingIncomeResult> GetRptAccountingIncome(string pLocationGrp, string pGroup, string pYearMth ,char pStatus) {
+            try {
+                List<GetAccountingIncomeResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetAccountingIncome(pLocationGrp, pGroup,pYearMth, pStatus, 'Y').ToList();
+                }
+                return _return;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAccountingIncomeItemResult> GetRptAccountingIncomeItem(string pLocationGrp, string pGroup, string pYearMth, char pStatus) {
+            try {
+                List<GetAccountingIncomeItemResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetAccountingIncomeItem(pLocationGrp, pGroup, pYearMth, pStatus).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAccountingMiscResult> GetRptAccountingMisc(string pLocationGrp, string pGroup, string pYearMth, char pStatus) {
+            try {
+                List<GetAccountingMiscResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetAccountingMisc(pLocationGrp, pGroup, pYearMth, pStatus, 'Y').ToList();
+                }
+                return _return;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAccountingMiscItemResult> GetRptAccountingMiscItem(string pLocationGrp, string pGroup, string pYearMth, char pStatus) {
+            try {
+                List<GetAccountingMiscItemResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetAccountingMiscItem(pLocationGrp, pGroup, pYearMth, pStatus).ToList();
+                }
+                return _return;
+            }
+            catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

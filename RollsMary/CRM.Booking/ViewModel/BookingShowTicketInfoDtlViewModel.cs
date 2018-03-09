@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -491,7 +492,7 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => wHaveTicket, ref __wHaveTicket, value);
                 if (!__isInitState) {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = value == 'Y' ? RollsMary.Share.Utils.Now : DateTime.MinValue;
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = value == 'Y' ? DateTime.Now : DateTime.MinValue;
                 }
             }
         }
@@ -664,6 +665,13 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ShowSuggestionProvider __showProvider;
+        public ShowSuggestionProvider ShowProvider {
+            get { return this.__showProvider; }
+            set { Set(() => ShowProvider, ref __showProvider, value); }
+        }
+
+
         private ObservableCollection<Option> __showLst;
         public ObservableCollection<Option> ShowLst {
             get { return this.__showLst; }
@@ -696,12 +704,24 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ShowTicketCollPointSuggestionProvider __tCPSuggestionProvider;
+        public ShowTicketCollPointSuggestionProvider TCPSuggestionProvider {
+            get { return __tCPSuggestionProvider; }
+            set { Set(() => TCPSuggestionProvider, ref __tCPSuggestionProvider, value); }
+        }
+
         private ObservableCollection<Option> _ticketCollectionPointLst;
         public ObservableCollection<Option> TicketCollectionPointLst {
             get { return this._ticketCollectionPointLst; }
             set {
                 Set(() => TicketCollectionPointLst, ref _ticketCollectionPointLst, value);
             }
+        }
+
+        private ShowTicketSupplierSuggestionProvider __supplierSuggestionProvider;
+        public ShowTicketSupplierSuggestionProvider SupplierSuggestionProvider {
+            get { return __supplierSuggestionProvider; }
+            set { Set(() => SupplierSuggestionProvider, ref __supplierSuggestionProvider, value); }
         }
 
         private ObservableCollection<SeteVoucherResult> __removeVoucherLstData;
@@ -1152,37 +1172,43 @@ namespace CRM.Booking.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
-        public async override void Preload() {
+        public override void Preload() {
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
             //Convert GetBookingShowTicket_MasterResult to GetBookingShowTicketResult, which come from worklog
             if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
                 ParamIn.bData = Utils.CopyTo<object, GetBookingShowTicketResult>(ParamIn.bData);
 
-            //工作日誌、不達標【相關訂務】
-            if (ParamIn.bActionType == ActionType.UPDATE && new[] { "TaskSheet", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
-                ParamIn.bData = null;
-                var result = await Task.Factory.StartNew(() => this.__repository.GetShowTicketBooking(new GetShowTicketBookingLstRt {
-                    pBookingRefRid = ParamIn.bRowID,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                }));
-                if (result.msg == "OK") {
-                    if (result.wLst?.Any() == true) {
-                        ParamIn.bData = result.wLst.FirstOrDefault();
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, result.msg);
-                }
+            ////工作日誌、不達標【相關訂務】
+            //if (ParamIn.bActionType == ActionType.UPDATE && new[] { "TaskSheet", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
+            //    ParamIn.bData = null;
+            //    var result = await Task.Factory.StartNew(() => this.__repository.GetShowTicketBooking(new GetShowTicketBookingLstRt {
+            //        pBookingRefRid = ParamIn.bRowID,
+            //        bLangCd = LoginInfo.wUsrSysLang,
+            //        bIp = LoginInfo.wCurrentIp
+            //    }));
+            //    if (result.msg == "OK") {
+            //        if (result.wLst?.Any() == true) {
+            //            ParamIn.bData = result.wLst.FirstOrDefault();
+            //        } else {
+            //            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+            //        }
+            //    } else {
+            //        ShowMessage(DialogType.Error, result.msg);
+            //    }
 
-                //No Record, close the detail window
-                if (ParamIn.bData == null) {
-                    base.PopupClose();
-                    return;
-                }
-            }
+            //    //No Record, close the detail window
+            //    if (ParamIn.bData == null) {
+            //        base.PopupClose();
+            //        return;
+            //    }
+            //}
 
-            //IsBusy = true;
             __isInitState = true;
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Visible;
             UcStrCounterAndAccountVM.IsUpdate = false;
@@ -1193,11 +1219,6 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsInitState = true;
 
             IsFirstLoad = true;
-            //2017-8-8 Fix新加的Role 當不點選權限時，會出現頁面可點，但Click后沒反應的現象，所以去掉true的command設定
-            Set_CommandEnable(CommandLst.SearchCommand, false);
-            // Set_CommandEnable(CommandLst.ResetCommand, true);
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            // Set_CommandEnable(CommandLst.SaveCommand, true);
 
             RemoveVoucherLstData = new ObservableCollection<SeteVoucherResult>();
             ActionBookingShowTicketResultData = new ActionBookingShowTicketRt() { bIp = LoginInfo.wCurrentIp };
@@ -1207,10 +1228,12 @@ namespace CRM.Booking.ViewModel {
             ActionBookingShowTicketResultData.pTicketCollectionResult = new SetTicketCollectionResult();
             ActionBookingShowTicketResultData.pBookingShowTicketCollectionResult = new List<GetBookingShowTicketResult>().ToArray();
 
-            List<Task> _taskList = new List<Task>();
-            _taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
-            _taskList.Add(Task.Factory.StartNew(() => LoadTicketCollectionPoint()));
-            Task.WaitAll(_taskList.ToArray());
+            //List<Task> _taskList = new List<Task>();
+            //_taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
+            //_taskList.Add(Task.Factory.StartNew(() => LoadTicketCollectionPoint()));
+            //Task.WaitAll(_taskList.ToArray());
+
+            await this.LoadDropDownData();
 
             IsVisAddMode = Visibility.Collapsed;
             IsShowCopy = Visibility.Hidden;
@@ -1236,6 +1259,12 @@ namespace CRM.Booking.ViewModel {
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     BookingShowTicketResultData = (ParamIn.bData as GetBookingShowTicketResult);
                     await LoadShowTicketData();
+
+                    //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                    if (BookingResultData?.wDepositAmt == 0 && BookingShowTicketResultData?.wBookingStatus == "P") {
+                        BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                        UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                    }
                 }
             } else {
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
@@ -1244,8 +1273,6 @@ namespace CRM.Booking.ViewModel {
                     UCDebitDateVM.IsEnable = true;
                     PaymentMethod = "DA";
                     Status = "P";
-                    //ActionBookingShowTicketResultData.pBookingShowTicketResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
-                    //if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wCurrCode == null)
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wCurrCode = "HKD";
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wStatus = 'A';
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "P";
@@ -1255,16 +1282,22 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = DateTime.Now;
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = DateTime.Now;
 
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     BookingShowTicketResultData = new GetBookingShowTicketResult();
                     KeepOldBookingObj();
                     KeepOldValues();
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    IsShowCopy = Visibility.Visible;
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                        IsShowCopy = Visibility.Visible;
+                    }
                     BookingShowTicketResultData = (ParamIn.bData as GetBookingShowTicketResult);
-                    GetShowTicketBookingInfoRp _rp = __repository.GetShowTicketBooking(new GetShowTicketBookingLstRt() { bLangCd = LoginInfo.wUsrSysLang, pBookingRefRid = ParamIn.bRowID, bIp = LoginInfo.wCurrentIp });
+                    GetShowTicketBookingInfoRp _rp = __repository.GetShowTicketBooking(new GetShowTicketBookingLstRt() {
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pBookingRefRid = ParamIn.bRowID,
+                        bIp = LoginInfo.wCurrentIp
+                    });
                     if (_rp.msg.Equals("OK")) {
                         BookingShowTicketResultData = _rp.wLst.FirstOrDefault();
                         ParamIn.bData = BookingShowTicketResultData;
@@ -1280,10 +1313,23 @@ namespace CRM.Booking.ViewModel {
                             UcCashTransferVM.BookingRid = BookingShowTicketResultData.wBookingRid;
                             await UcCashTransferVM.LoadData();
                         }
+                    } else {
+                        //No Record, close the detail window
+                        if (new[] { "TaskSheet", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
+                            base.PopupClose();
+                            return;
+                        }
                     }
                     IsEnable = false;
                     UcStrCounterAndAccountVM.IsEnable = true;
                     await LoadShowTicketData();
+
+                    //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                    if (BookingResultData?.wDepositAmt == 0 && BookingShowTicketResultData?.wBookingStatus == "P") {
+                        BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                        UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                    }
+
                 } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
                     IsEnable = true;
                     UcStrCounterAndAccountVM.IsEnable = true;
@@ -1306,7 +1352,6 @@ namespace CRM.Booking.ViewModel {
                         if (tempActionBookingShowTicketResultDataCopy.pBookingResult != null) {
                             UcTravelPackageVM.wTravePkgRid = tempActionBookingShowTicketResultDataCopy.pBookingResult.wTravePkgRid.ToString();
                             UcTravelPackageVM.wEventCodeRid = tempActionBookingShowTicketResultDataCopy.pBookingResult.wEventCodeRid;
-                            //UcTravelPackageVM.IsUseTravelPackage = tempActionBookingShowTicketResultDataCopy.pBookingResult.wUseTravelPkg == 'Y' ? true : false;
                             if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
                                 UcTravelPackageVM.SelectedEventCode = UcTravelPackageVM.EventCodeLst.Where(obj => obj.Key == UcTravelPackageVM.wEventCodeRid.ToString()).FirstOrDefault();
                             }
@@ -1395,6 +1440,7 @@ namespace CRM.Booking.ViewModel {
             if (PaymentMethod == "DC" && UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count > 0)
                 IsPaymentMethod_DC = false;
             UcStrCounterAndAccountVM.IsInitState = false;
+            this.IsBusy = false;
             base.Preload();
         }
 
@@ -1518,8 +1564,8 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsExpenseDateEnable = true;
             UCDebitDateVM.IsCancelVisible = true;
             UCDebitDateVM.IsCancelDebitVisible = true;
-            UCDebitDateVM.wCancelDate = DateTime.Now;
-            UCDebitDateVM.wCancelDebitDate = DateTime.Now;
+            UCDebitDateVM.wCancelDate = DateTime.Now.Date;
+            UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             UCDebitDateVM.IsCancelReasonEnable = true;
             UCDebitDateVM.Status = Status;
             BookingShowTicketResultData.wBookingStatus = Status;
@@ -1699,11 +1745,11 @@ namespace CRM.Booking.ViewModel {
                     rt.wTicketType = "SHOWTICKET";
                     rt.wSeqNo = 1;
                     rt.wStatus = "I";//item.wStatus;
-                    rt.wCrtDt = DateTime.Now;
+                    rt.wCrtDt = RollsMary.Share.Utils.Now;
                     rt.wCrtBy = base.UpdateUserRid ?? 0;
                     //rt.wUpdBy = (long)LoginInfo.wUserRid;
                     rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (BookingShowTicketResultData != null && BookingShowTicketResultData.wBookingRid > 0) {
                         rt.wBookingRid = BookingShowTicketResultData.wBookingRid;
@@ -1781,7 +1827,7 @@ namespace CRM.Booking.ViewModel {
                 additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
                 additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
                 additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
-                additionalExpenseServiceCounter.wDebitDate = DateTime.Now;
+                additionalExpenseServiceCounter.wDebitDate = DateTime.Now.Date;
                 additionalExpenseServiceCounter.wEventCodeRid = AdditionalExpBookingResultData.wEventCodeRid;
                 additionalExpenseServiceCounter.wTravePkgRid = AdditionalExpBookingResultData.wTravePkgRid;
                 additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
@@ -1900,7 +1946,8 @@ namespace CRM.Booking.ViewModel {
             IsBusy = false;
         }
 
-        private async void LoadShows() {
+        private ObservableCollection<Option> LoadShows() {
+            ObservableCollection<Option> showList = new ObservableCollection<Option>();
             var _rt = new BookingService.GetShowRt() {
                 pwName = "",
                 pwStatus = "",
@@ -1909,18 +1956,16 @@ namespace CRM.Booking.ViewModel {
                 pLangcd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var _u = await __repository.GetShowAsync(_rt);
+            var _u = __repository.GetShow(_rt);
             if (_u.msg == "OK") {
                 if (_u.wRecordCount > 0) {
                     __Show = new List<GetShow_BookingResult>(_u.wLst);
+                    foreach (var item in _u.wLst) {
+                        showList.Add(new Option { Title = item.wName, Key = item.RowID.ToString() });
+                    }
                 }
             }
-
-            ObservableCollection<Option> showList = new ObservableCollection<Option>();
-            foreach (var item in _u.wLst) {
-                showList.Add(new Option { Title = item.wName, Key = item.RowID.ToString() });
-            }
-            ShowLst = showList;
+            return showList;
         }
 
         private async Task LoadShowTicketData() {
@@ -1998,7 +2043,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadTicketCollectionPoint() {
+        private ObservableCollection<Option> LoadTicketCollectionPoint() {
             ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " ", wDescr = string.Empty } };
             var lst = Common.GetTicketCollectionPointLst();
             if (lst?.Count > 0) {
@@ -2007,7 +2052,7 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
-            TicketCollectionPointLst = ticketCollectionPointList;
+            return ticketCollectionPointList;
         }
 
         private async void LoadVoucher(long pBookingRid) {
@@ -2055,20 +2100,20 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowRid = SelectedShow == null ? -1 : Convert.ToInt64(SelectedShow.Key);//IS NULL  SET DEFAULT VALUE
                 ActionBookingShowTicketResultData.pAdditionalExpenseServiceCounter = null;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = DateTime.Now;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = UCDebitDateVM.UcUpdatedbyVM.wCreateDate.HasValue ? UCDebitDateVM.UcUpdatedbyVM.wCreateDate.Value : DateTime.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = UCDebitDateVM.UcUpdatedbyVM.wCreateDate.HasValue ? UCDebitDateVM.UcUpdatedbyVM.wCreateDate.Value : RollsMary.Share.Utils.Now;
                 ActionBookingShowTicketResultData.pAdditionalExpenses = null;
             } else {
                 // Booking
-                ActionBookingShowTicketResultData.pBookingResult.wCrtDt = DateTime.Now;
+                ActionBookingShowTicketResultData.pBookingResult.wCrtDt = RollsMary.Share.Utils.Now;
                 ActionBookingShowTicketResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
                 ActionBookingShowTicketResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionBookingShowTicketResultData.pBookingResult.wUpdDt = DateTime.Now;
+                ActionBookingShowTicketResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
 
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtBy = base.UpdateUserRid ?? 0;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = DateTime.Now;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = DateTime.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = RollsMary.Share.Utils.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowRid = SelectedShow == null ? -1 : Convert.ToInt64(SelectedShow.Key);//IS NULL  SET DEFAULT VALUE
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = Status = "P";
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wSupplier = string.Empty;
@@ -2123,6 +2168,18 @@ namespace CRM.Booking.ViewModel {
                 }
             }
             SetDefualtValue(_rt);
+
+            //datime 转string 转到WCF 解决时区
+            _rt.pResult.pBookingResult.wCancelDate = _rt.pResult.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+            _rt.pResult.pBookingResult.wDepositDebitDate = _rt.pResult.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+            _rt.pResult.pBookingResult.wCancelDebitDate = _rt.pResult.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+            _rt.pResult.pBookingResult.wDebitDate = _rt.pResult.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+            _rt.pResult.pBookingResult.wExpDateTime = _rt.pResult.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+            _rt.pResult.pBookingShowTicketResult.wGetTicketDateTime = _rt.pResult.pBookingShowTicketResult.wGetTicketTime.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+            _rt.pResult.pBookingShowTicketResult.wShowDateTime = _rt.pResult.pBookingShowTicketResult.wShowDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+            if (_rt.pResult.pTicketCollectionResult != null)
+                _rt.pResult.pTicketCollectionResult.wCollDateTime = _rt.pResult.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+
             ActionBookingShowTicketRp _rp = new ActionBookingShowTicketRp();
             try {
                 _rp = await Task.Factory.StartNew(() => __repository.ActionBookingShowTicket(_rt, ParamIn.bActionType));
@@ -2554,6 +2611,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                 UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                UCDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                 if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("ShowTicketTravelPackage")) {
                     if (GetShowTicketBookingDetailsByPkgId != null) {
                         UCDebitDateVM.Status = GetShowTicketBookingDetailsByPkgId.wBookingStatus;
@@ -2634,22 +2692,46 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadDropDownData() {
-            IsBusy = true;
+        private async Task LoadDropDownData() {
             try {
-                PaymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE");
-                CurrencyLst = Helper.Utils.GetLookupList("CURRENCY");
-                StatusLst = Helper.Utils.GetLookupList("PERFORMANCE_TICKET_STATUS", true, false).ToList();
-                GiftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason);
 
-                List<Task> _taskList = new List<Task>();
-                _taskList.Add(Task.Factory.StartNew(() => LoadTravelAgency()));
-                _taskList.Add(Task.Factory.StartNew(() => LoadShows()));
-                Task.WaitAll(_taskList.ToArray());
+                ObservableCollection<Option> _paymentMethodLst = null;
+                ObservableCollection<Option> _currencyLst = null;
+                ObservableCollection<Option> _giftReasonLst = null;
+                ObservableCollection<Option> _showList = null;
+                ObservableCollection<Option> _travelAgencyList = null;
+                ObservableCollection<Option> _ticketCollectionPointList = null;
+                ShowSuggestionProvider _showProvider = null;
+                ShowTicketCollPointSuggestionProvider _tCPSuggestionProvider = null;
+                ShowTicketSupplierSuggestionProvider _supplierSuggestionProvider = null;
+                List<Option> _statusLst = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE"),
+                        () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY"),
+                        () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
+                        () => _statusLst = Helper.Utils.GetLookupList("PERFORMANCE_TICKET_STATUS", true, false).ToList(),
+                        () => _showList = LoadShows(),
+                        () => _travelAgencyList = LoadTravelAgency(),
+                        () => _ticketCollectionPointList = LoadTicketCollectionPoint(),
+                        () => _showProvider = new ShowSuggestionProvider(),
+                        () => _tCPSuggestionProvider = new ShowTicketCollPointSuggestionProvider(),
+                        () => _supplierSuggestionProvider = new ShowTicketSupplierSuggestionProvider());
+                });
+
+                PaymentMethodLst = _paymentMethodLst;
+                CurrencyLst = _currencyLst;
+                StatusLst = _statusLst;
+                GiftReasonLst = _giftReasonLst;
+                ShowLst = _showList;
+                TravelAgencyLst = _travelAgencyList;
+                TicketCollectionPointLst = _ticketCollectionPointList;
+                ShowProvider = _showProvider;
+                TCPSuggestionProvider = _tCPSuggestionProvider;
+                SupplierSuggestionProvider = _supplierSuggestionProvider;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Show Ticket Details", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
         }
 
@@ -2692,6 +2774,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo = BookingShowTicketResultData.wOrderNo;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wSupplier = string.IsNullOrWhiteSpace(BookingShowTicketResultData.wSupplier) ? string.Empty : BookingShowTicketResultData.wSupplier;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = BookingShowTicketResultData.wShowDt;
+                if (!string.IsNullOrEmpty(BookingShowTicketResultData.wShowDateTime))
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = Convert.ToDateTime(BookingShowTicketResultData.wShowDateTime);
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wCurrCode = BookingShowTicketResultData.wCurrCode;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wTravelAgencyRid = BookingShowTicketResultData.wTravelAgencyRid;
 
@@ -2714,6 +2798,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wOtherName = wOtherName;
                 IsScalpedTicket = BookingShowTicketResultData.wScalpedTicket == 'Y';
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = BookingShowTicketResultData.wGetTicketTime;
+                if (!string.IsNullOrEmpty(BookingShowTicketResultData.wGetTicketDateTime))
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime = Convert.ToDateTime(BookingShowTicketResultData.wGetTicketDateTime);
                 IsShowFullDay = BookingShowTicketResultData.wIsShowFullDay == 'Y' ? true : false;
                 wHaveTicket = BookingShowTicketResultData.wHaveTicket;
                 if (BookingShowTicketResultData.wIsShowFullDay == 'Y') {
@@ -2864,8 +2950,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadTravelAgency() {
-            IsBusy = true;
+        private ObservableCollection<Option> LoadTravelAgency() {
             ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
             GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             travelAgencyList.Add(new Option { Title = string.Empty, Key = " " });
@@ -2875,8 +2960,7 @@ namespace CRM.Booking.ViewModel {
                     travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
             }
 
-            TravelAgencyLst = travelAgencyList;
-            IsBusy = false;
+            return travelAgencyList;
         }
 
         private void LoadVocherLst(List<GeteVoucherResult> pResult) {
@@ -3365,11 +3449,11 @@ namespace CRM.Booking.ViewModel {
             ActionBookingShowTicketResultData.pBookingResult.wAssBookerTel = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAssistantBookerPhn) ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;
             ActionBookingShowTicketResultData.pBookingResult.wApprovalAgentCodeIn = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerCode) ? string.Empty : UcStrCounterAndAccountVM.wOwnerCode;
 
-            ActionBookingShowTicketResultData.pBookingResult.wCrtDt = DateTime.Now;
+            ActionBookingShowTicketResultData.pBookingResult.wCrtDt = RollsMary.Share.Utils.Now;
             ActionBookingShowTicketResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
             //ActionBookingShowTicketResultData.pBookingResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionBookingShowTicketResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionBookingShowTicketResultData.pBookingResult.wUpdDt = DateTime.Now;
+            ActionBookingShowTicketResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
             ActionBookingShowTicketResultData.pBookingResult.wDebitDt = (DateTime)UCDebitDateVM.wDebitDate;
             ActionBookingShowTicketResultData.pBookingResult.wExpDt = (DateTime)UCDebitDateVM.wExpenseDateTime;
             ActionBookingShowTicketResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
@@ -3417,7 +3501,7 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wAssistantBooker) ? pAdditionalExpensesServiceCounter.wAssistantBooker : string.Empty,
                     wAssBookerTel = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wAssistantBookerPhn) ? pAdditionalExpensesServiceCounter.wAssistantBookerPhn : string.Empty,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
                     wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
@@ -3537,10 +3621,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void ShowAddionalExpInProgressMsg(bool pDisplayMsg = false) {
-            if (Status == "C" && ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
+            if (ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
                 List<AdditionalExpensesDetails> _additionalExpensesList = ucAdditionalExpensesLstVM.AdditionalExpensesList.ToList().FindAll(x => x.wBookingStatus == "P");
                 if (_additionalExpensesList != null && _additionalExpensesList.Count > 0) {
-                    if (pDisplayMsg)
+                    if (Status == "C" && pDisplayMsg)
                         ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count));
                     else
                         AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count);

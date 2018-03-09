@@ -251,45 +251,6 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetTelebCustList" Method="GetTelebCustList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustId" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLastUpdateFm" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pLastUpdateTo" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pPageNumber" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetTelebCustListResult">
-      <Column Name="RowId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTotRec" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbShadowLoginID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCustCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCustEName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAmountPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountGameOp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTelbSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCreateDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wZoneCd" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTelbBPlayRatio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRollTranID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTelbWrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTelbNotifyAgent" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTelbCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSysTable" Method="GetSysTable">
     <ElementType Name="GetSysTableResult">
       <Column Name="wItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
@@ -423,26 +384,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCustomerTelebetReservation_Telebet" Method="GetCustomerTelebetReservation_Telebet">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pShowAll" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetCustomerTelebetReservation_TelebetResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRequestStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCountryCode" Method="GetCountryCode">
     <ElementType Name="GetCountryCodeResult">
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
@@ -549,32 +490,6 @@
       <Column Name="wMonthlyRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wToken" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
       <Column Name="wIsTransfer" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.ActionTelebetMovement" Method="ActionTelebetMovement">
-    <Parameter Name="pAction" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLogType" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pTelbCustId" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTelSMS" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pRtnStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pRtnResponse" Type="System.String" DbType="VarChar(MAX)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRtnCode" Type="System.String" DbType="VarChar(10)" Direction="InOut" />
-    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
-    <Parameter Name="pRtnRequestRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pRtnSessionID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <ElementType Name="ActionTelebetMovementResult">
-      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetTelebetCompSet_Telebet" Method="GetTelebetCompSet_Telebet">
@@ -919,46 +834,6 @@
     <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
-  </Function>
-  <Function Name="spq.GetCustomerTelebetTran_Telebet" Method="GetCustomerTelebetTran_Telebet">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <ElementType Name="GetCustomerTelebetTran_TelebetResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTelbCreditAvaliable" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTelbCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTelbCashTypeStr" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wTelbNotifyAgentStr" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wTelbBPlayRatioStr" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wExtNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRollTranID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wInProgress" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wReservationRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCapitalType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCapLimit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wTelbNotifyAgent" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wReservedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wReservedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIsReserved" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsBPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsExtGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
   </Function>
   <Function Name="spa.SetTelebetExchange" Method="SetTelebetExchange">
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -1586,5 +1461,247 @@
       <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="spq.GetEasyBetGameHistBySessionID" Method="GetEasyBetGameHistBySessionID">
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetEasyBetGameHistBySessionIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wBetResult" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wTranAmt" Type="System.Decimal" DbType="Decimal(25,10)" CanBeNull="true" />
+      <Column Name="wBalAmt" Type="System.Decimal" DbType="Decimal(25,10)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetEasyBetGameRollingHistBySessionID" Method="GetEasyBetGameRollingHistBySessionID">
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetEasyBetGameRollingHistBySessionIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranAmt" Type="System.Decimal" DbType="Decimal(25,10)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTelebetTranLst_Telebet" Method="GetTelebetTranLst_Telebet1">
+    <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pTelbCustomerID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSysStage" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pShowWithDraw" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetTelebetTranLst_TelebetResult1">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTelbTranVer" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRollTranRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSysStage" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wLastTelbTranDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCustEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_C" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_S" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_I" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_CI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_MI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCapLimit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wTotCapital" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCustCurTableBal" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
+      <Column Name="wTotFundOut" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wTotRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wTotWinLoss" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsBPlay" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wBPlayTranRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBPlayTranDtlRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVisWithDraw" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTelebCustList" Method="GetTelebCustList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustId" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLastUpdateFm" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLastUpdateTo" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pPageNumber" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetTelebCustListResult">
+      <Column Name="RowId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTotRec" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbShadowLoginID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustEName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAmountPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountLiveWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountGameOp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTelbCustWallet" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTelbSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCreateDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wZoneCd" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelbBPlayRatio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRollTranID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTelbWrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTelbNotifyAgent" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTelbCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wIsTelbPremiumAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUpLvlCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpLvlCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wIsVoiceCall" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCustomerTelebetReservation_Telebet" Method="GetCustomerTelebetReservation_Telebet">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pShowAll" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetCustomerTelebetReservation_TelebetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRequestStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsVoiceCall" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCustomerTelebetTran_Telebet" Method="GetCustomerTelebetTran_Telebet">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <ElementType Name="GetCustomerTelebetTran_TelebetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTelbCreditAvaliable" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTelbCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTelbCashTypeStr" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTelbNotifyAgentStr" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTelbBPlayRatioStr" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wExtNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRollTranID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wInProgress" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wReservationRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCapitalType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCapLimit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTelbNotifyAgent" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wReservedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wReservedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsReserved" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsBPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsExtGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsVoiceCall" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.ActionTelebetMovement" Method="ActionTelebetMovement">
+    <Parameter Name="pAction" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLogType" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pTelbCustId" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTelSMS" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pRtnStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pRtnResponse" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIsVoiceCall" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pRtnCode" Type="System.String" DbType="VarChar(10)" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Parameter Name="pRtnRequestRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pRtnSessionID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

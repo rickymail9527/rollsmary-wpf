@@ -237,9 +237,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             agent_level_name_tag rtn = new agent_level_name_tag();
 
-            rtn.wAccountTypeName = AgentAccountTypeLst.Options.Where(w => w.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "";
-            rtn.wbg_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
-            rtn.wtxt_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAccountType).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
+            rtn.wAccountTypeName = AgentAccountTypeLst.Options_All.Where(w => w.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "";
+            rtn.wbg_color = CRMAgentAccountTypeLst.OptionsAllColor.Where(x => x.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
+            rtn.wtxt_color = CRMAgentAccountTypeLst.OptionsAllColor.Where(x => x.Key == pAccountType).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
 
             return rtn;
         }
@@ -2063,7 +2063,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
-                    wAccountType = AgentAccountTypeLst.Options.Where(q => q.Key == s.wAccountType).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
+                    wAccountType = AgentAccountTypeLst.Options_All.Where(q => q.Key == s.wAccountType).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wAgentIdentity = AgentIdentityDtlV2Lst.Options.Where(q => q.Key == s.wAgentIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wAgentLabel = GetAgentListForSMSLabel(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Label),
                     wSex = SexOptLst.Options.Where(q => q.Key == s.wSex.ToString()).Select(q => q.Title).FirstOrDefault() ?? string.Empty,

@@ -14,6 +14,22 @@
     [wCrtBy]               BIGINT          NOT NULL,
     [wUpdDt]               DATETIME2 (7)   NOT NULL,
     [wUpdBy]               BIGINT          NOT NULL,
+    [wOutstandAmt]         NUMERIC (18, 4) DEFAULT ((0.0000)) NOT NULL,
+    [wFollowStaffRid]      BIGINT          DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_ePointsTradingTran] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'ePointsTrading', @level2type = N'COLUMN', @level2name = N'RowID';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'餘額', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'ePointsTrading', @level2type = N'COLUMN', @level2name = N'wOutstandAmt';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'跟單員工', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'ePointsTrading', @level2type = N'COLUMN', @level2name = N'wFollowStaffRid';
 

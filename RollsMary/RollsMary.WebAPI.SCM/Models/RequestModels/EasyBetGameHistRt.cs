@@ -60,5 +60,14 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
 
         [JsonProperty(PropertyName = "wSeqNo")]
         public long wSeqNo { get; set; }
+
+        [JsonProperty(PropertyName = "wFundInRid")]
+        public long wFundInRid { get; set; }
+
+        [JsonProperty(PropertyName = "wFundOutRid")]
+        public long wFundOutRid { get; set; }
+
+        [JsonProperty(PropertyName = "wPropsChipRollTranRid")]
+        public long wPropsChipRollTranRid { get; set; }
     }
 }

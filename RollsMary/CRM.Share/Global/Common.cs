@@ -131,7 +131,8 @@ namespace CRM.Share.Global {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelLst() {
+        public static ObservableCollection<Option> GetHotelLst(string wRegionCode = "ALL") {
+            ObservableCollection<Option> tmphotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
             if (__hotelList?.Any() != true) {
                 __hotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
@@ -147,10 +148,60 @@ namespace CRM.Share.Global {
                     __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
                 }
             }
-
-            return __hotelList;
+            if (wRegionCode != "ALL") {
+                tmphotelList.AddRange(__hotelList.Where(result => result.wDescr == wRegionCode));
+            } else {
+                tmphotelList = __hotelList;
+            }
+            return tmphotelList;
         }
 
         #endregion
+
+        #region 供应商
+        private static GetTravelAgencyListForShareResult[] __travelAgencyList;
+        public static void ClearTravelAgencyList() {
+            __travelAgencyList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static GetTravelAgencyListForShareResult[] GetTravelAgencyList() {
+            if (__travelAgencyList?.Any() != true) {
+                var _rt = new GetTravelAgencyList_ShareRt() {
+                    pStatus = 'A',
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _repository = new ShareRepository();
+                var rp = _repository.GetTravelAgencyList(_rt);
+                __travelAgencyList = rp.wLst;
+            }
+            return __travelAgencyList;
+        }
+
+
+        public static ObservableCollection<Option> GetHotelTravelAgency() {
+            GetTravelAgencyList();
+
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsHotel == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+
+            return _travelAgencyList;
+        }
+
+        public static ObservableCollection<Option> GetShowTicketTravelAgency() {
+            GetTravelAgencyList();
+
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _travelAgencyList;
+        }
+
+        #endregion
+
     }
 }

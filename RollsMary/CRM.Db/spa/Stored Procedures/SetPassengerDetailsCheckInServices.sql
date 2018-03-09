@@ -837,7 +837,7 @@ AS
             -- Holly shit, Aloha 將個機票 passenger 拆左去 spa.[SetPassengerDetails_ForAir] 做 ....
             ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
-            FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
+            FROM    RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';
             SET @vDateUsingCRM = ( SELECT TOP 1
                                             wValue
                                    FROM     RollsMary.dbo.mSysTable
@@ -1112,7 +1112,8 @@ AS
                                                 ELSE 'U'
                                                 END AS RecordState ,
                                                 b.wGiftReasonCd AS wReasonCd ,
-                                                wIsReceived = 'Y' -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                wIsReceived = 'Y' ,-- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                bh.wCost
                                      FROM #sDataSet_SetPassengerDetails tmp
                                      INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND bh.wPaymentMethod = 'GC'
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid

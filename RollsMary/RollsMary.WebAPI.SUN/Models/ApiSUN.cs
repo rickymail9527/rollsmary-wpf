@@ -355,6 +355,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public decimal expense { get; set; }
+        //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        public decimal shareNetPoint { get; set; }
+        //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        public decimal nonShareNetPoint { get; set; }
     }
 
     // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
@@ -391,6 +395,33 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_codein { get; set; }
         public string currency_code { get; set; }
         public decimal net_point { get; set; }
+    }
+    // 1.16  Get CHIPI Detail (存單明細)
+    public class CHIPIDtlLst : WsMsg {
+        public List<CHIPIData> data { get; set; }
+        public CHIPIDtlLst() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+            data = new List<CHIPIData>();
+        }
+    }
+
+    public class CHIPIData {
+        public string process_type_TT { get; set; }
+        public string process_type { get; set; }
+        public DateTime? process_time { get; set; }
+        public string company_no_TT { get; set; }
+        public int company_no { get; set; }
+        public string company_name { get; set; }
+        public string depositor { get; set; }
+        public string reference_no { get; set; }
+        public string currency_code_TT { get; set; }
+        public string currency_code { get; set; }
+        public decimal freeze_deposit { get; set; }
+        public string remark { get; set; }
+
     }
 
     // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)

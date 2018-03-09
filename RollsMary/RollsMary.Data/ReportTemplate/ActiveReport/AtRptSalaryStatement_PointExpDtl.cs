@@ -80,6 +80,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtAustralia_1.Text = __LangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtKorea_1.Text = __LangList.Where(w => w.wFieldName == "txtKorea").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtVietnam_1.Text = __LangList.Where(w => w.wFieldName == "txtVietnam").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtCambodia_1.Text = __LangList.Where(w => w.wFieldName == "txtCambodia").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtGiftPoints.Text = __LangList.Where(w => w.wFieldName == "txtGiftPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBFTelbPoints.Text = __LangList.Where(w => w.wFieldName == "txtBFTelbPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtMonthlyInterestPoints.Text = __LangList.Where(w => w.wFieldName == "txtMonthlyInterestPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -169,6 +170,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtBFTelbDrinkPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtBFTelbDrinkHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtBFTelbDrinkCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtBFTelbDrinkTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtBFTelbDrinkAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtBFTelbDrinkHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -179,6 +181,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtBFTelbDrinkHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtBFTelbDrinkCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtBFTelbDrinkHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtBFTelbDrinkCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtBFTelbDrinkUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //月息積分
                 _rtn = __SubDataList.Where(q => q.wProcessType == "MTHINT_POINT").ToList();
@@ -192,6 +198,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtMthIntDrinkPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtMthIntDrinkHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtMthIntDrinkCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtMthIntDrinkTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtMthIntDrinkAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtMthIntDrinkHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -202,6 +209,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtMthIntDrinkHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtMthIntDrinkCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtMthIntDrinkHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtMthIntDrinkCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtMthIntDrinkUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //本月電投積分
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CUR_TELB_POINT").ToList();
@@ -215,6 +226,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtCurTelbDrinkPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtCurTelbDrinkHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtCurTelbDrinkCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtCurTelbDrinkTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtCurTelbDrinkAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtCurTelbDrinkHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -225,6 +237,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtCurTelbDrinkHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtCurTelbDrinkCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtCurTelbDrinkHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtCurTelbDrinkCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtCurTelbDrinkUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //前累積分
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BF_POINT").ToList();
@@ -238,6 +254,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtBFDrinkPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtBFDrinkHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtBFDrinkCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtBFDrinkTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtBFDrinkAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtBFDrinkHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -248,6 +265,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtBFDrinkHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtBFDrinkCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtBFDrinkHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtBFDrinkCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtBFDrinkUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //本月積分
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CURRENT_POINT").ToList();
@@ -261,6 +282,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtCurTotDrinkPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtCurTotDrinkHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtCurTotDrinkCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtCurTotDrinkTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtCurTotDrinkAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtCurTotDrinkHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -271,6 +293,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtCurTotDrinkHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtCurTotDrinkCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtCurTotDrinkHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtCurTotDrinkCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtCurTotDrinkUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //積分總計
                 _rtn = __SubDataList.Where(q => q.wDataType == "Sub_Total_Point").ToList();
@@ -285,6 +311,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtTotalPointPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtTotalPointHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtTotalPointCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtTotalPointTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtTotalPointAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtTotalPointHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -295,6 +322,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtTotalPointHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtTotalPointCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtTotalPointHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtTotalPointCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtTotalPointUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
 
                 //前累欠費
@@ -309,6 +340,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtBFExpPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtBFExpHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtBFExpCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtBFExpTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtBFExpAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtBFExpHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -319,6 +351,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtBFExpHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtBFExpCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtBFExpHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtBFExpCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtBFExpUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //前累卡欠費
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BF_EXP_CARD").ToList();
@@ -332,6 +368,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtBFExp_CardPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtBFExp_CardHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtBFExp_CardCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtBFExp_CardTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtBFExp_CardAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtBFExp_CardHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -342,6 +379,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtBFExp_CardHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtBFExp_CardCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtBFExp_CardHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtBFExp_CardCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtBFExp_CardUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //消費
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CUR_EXP").ToList();
@@ -355,6 +396,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtCurTotExpPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtCurTotExpHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtCurTotExpCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtCurTotExpTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtCurTotExpAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtCurTotExpHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -365,6 +407,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtCurTotExpHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtCurTotExpCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtCurTotExpHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtCurTotExpCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtCurTotExpUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //卡消費
                 _rtn = __SubDataList.Where(q => q.wProcessType == "CUR_EXP_CARD").ToList();
@@ -378,6 +424,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtCurTotExp_CardPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtCurTotExp_CardHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtCurTotExp_CardCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtCurTotExp_CardTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtCurTotExp_CardAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtCurTotExp_CardHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -388,6 +435,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtCurTotExp_CardHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtCurTotExp_CardCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtCurTotExp_CardHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtCurTotExp_CardCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtCurTotExp_CardUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //支付積分(B)
                 _rtn = __SubDataList.Where(q => q.wProcessType == "BPOINT_EXP").ToList();
@@ -401,6 +452,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtCurTotBPoint_PHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtCurTotBPoint_HKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtCurTotBPoint_CNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtCurTotBPoint_TWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtCurTotBPoint_AUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtCurTotBPoint_HKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -411,6 +463,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtCurTotBPoint_HKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtCurTotBPoint_CNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtCurTotBPoint_HKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtCurTotBPoint_CNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtCurTotBPoint_USD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 } else {
                     txtBPointExp.Value =
                     txtCurTotBPoint_HKD_M.Value =
@@ -426,7 +482,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtCurTotBPoint_KRW_K.Value =
                     txtCurTotBPoint_CNY_K.Value =
                     txtCurTotBPoint_HKD_V.Value =
-                    txtCurTotBPoint_CNY_V.Value = "";
+                    txtCurTotBPoint_CNY_V.Value =
+                    txtCurTotBPoint_HKD_C.Value =
+                    txtCurTotBPoint_CNY_C.Value =
+                    txtCurTotBPoint_USD_C.Value = "";
                 }
                 //消費總計
                 _rtn = __SubDataList.Where(q => q.wDataType == "Sub_Total_Exp").ToList();
@@ -440,6 +499,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtTotalExpPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtTotalExpHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtTotalExpCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtTotalExpTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtTotalExpAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtTotalExpHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -450,6 +510,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtTotalExpHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtTotalExpCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtTotalExpHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtTotalExpCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtTotalExpUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
                 //積分結餘/(超額)
                 _rtn = __SubDataList.Where(q => q.wDataType == "GrandTotal").ToList();
@@ -463,6 +527,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     txtGrandTotalPointExpPHP_P.Value = _rtn.FirstOrDefault().wPhilips_PHP;
                     txtGrandTotalPointExpHKD_P.Value = _rtn.FirstOrDefault().wPhilips_HKD;
                     txtGrandTotalPointExpCNY_P.Value = _rtn.FirstOrDefault().wPhilips_CNY;
+                    txtGrandTotalPointExpTWD_P.Value = _rtn.FirstOrDefault().wPhilips_TWD;
 
                     txtGrandTotalPointExpAUD_A.Value = _rtn.FirstOrDefault().wAust_AUD;
                     txtGrandTotalPointExpHKD_A.Value = _rtn.FirstOrDefault().wAust_HKD;
@@ -473,6 +538,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
                     txtGrandTotalPointExpHKD_V.Value = _rtn.FirstOrDefault().wVietnam_HKD;
                     txtGrandTotalPointExpCNY_V.Value = _rtn.FirstOrDefault().wVietnam_CNY;
+
+                    txtGrandTotalPointExpHKD_C.Value = _rtn.FirstOrDefault().wCambodia_HKD;
+                    txtGrandTotalPointExpCNY_C.Value = _rtn.FirstOrDefault().wCambodia_CNY;
+                    txtGrandTotalPointExpUSD_C.Value = _rtn.FirstOrDefault().wCambodia_USD;
                 }
 
                 ////超額消費
@@ -596,7 +665,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 foreach (ARControl ctl in c) {
                     if (ctl.Name.Contains("txt") &&
                         (ctl.Name.Contains("HKD") || ctl.Name.Contains("CNY") ||
-                            ctl.Name.Contains("PHP") || ctl.Name.Contains("AUD") || ctl.Name.Contains("KRW"))) {
+                            ctl.Name.Contains("PHP") || ctl.Name.Contains("AUD") || ctl.Name.Contains("KRW") || ctl.Name.Contains("TWD") || ctl.Name.Contains("USD"))) {
                         DataDynamics.ActiveReports.TextBox t = (DataDynamics.ActiveReports.TextBox)ctl;
                         CheckField(t);
                     }
@@ -619,6 +688,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtGrandTotalPHP_P.Value = Convert.ToDecimal((txtGrandTotalPointExpPHP_P.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wPhilips_PHP ?? 0);
             txtGrandTotalHKD_P.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_P.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wPhilips_HKD ?? 0);
             txtGrandTotalCNY_P.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_P.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wPhilips_CNY ?? 0);
+            txtGrandTotalTWD_P.Value = Convert.ToDecimal((txtGrandTotalPointExpTWD_P.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wPhilips_TWD ?? 0);
 
             txtGrandTotalAUD_A.Value = Convert.ToDecimal((txtGrandTotalPointExpAUD_A.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wAust_AUD ?? 0);
             txtGrandTotalHKD_A.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_A.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wAust_HKD ?? 0);
@@ -628,7 +698,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtGrandTotalCNY_K.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_K.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wKorea_CNY ?? 0);
 
             txtGrandTotalHKD_V.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_V.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wVietnam_HKD ?? 0);
-            txtGrandTotalCNY_V.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_V.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wVietnam_CNY ?? 0);
+            txtGrandTotalUSD_C.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_V.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wVietnam_CNY ?? 0);
+
+            txtGrandTotalHKD_C.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_C.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wCambodia_HKD ?? 0);
+            txtGrandTotalCNY_C.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_C.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wCambodia_CNY ?? 0);
+            txtGrandTotalUSD_C.Value = Convert.ToDecimal((txtGrandTotalPointExpUSD_C.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wCambodia_USD ?? 0);
 
             CheckField(txtGrandTotalPointExpHKD_M);
             CheckField(txtGrandTotalPointExpCNY_M);
@@ -637,6 +711,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(txtGrandTotalPointExpPHP_P);
             CheckField(txtGrandTotalPointExpHKD_P);
             CheckField(txtGrandTotalPointExpCNY_P);
+            CheckField(txtGrandTotalPointExpTWD_P);
             CheckField(txtGrandTotalPointExpAUD_A);
             CheckField(txtGrandTotalPointExpHKD_A);
             CheckField(txtGrandTotalPointExpCNY_A);
@@ -644,6 +719,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(txtGrandTotalPointExpCNY_K);
             CheckField(txtGrandTotalPointExpHKD_V);
             CheckField(txtGrandTotalPointExpCNY_V);
+            CheckField(txtGrandTotalPointExpHKD_C);
+            CheckField(txtGrandTotalPointExpCNY_C);
+            CheckField(txtGrandTotalPointExpUSD_C);
         }
 
         private void groupHeader1_Format(object sender, EventArgs e) {
@@ -674,13 +752,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(txtGrandTotalPHP_P);
             CheckField(txtGrandTotalHKD_P);
             CheckField(txtGrandTotalCNY_P);
+            CheckField(txtGrandTotalTWD_P);
             CheckField(txtGrandTotalAUD_A);
             CheckField(txtGrandTotalHKD_A);
             CheckField(txtGrandTotalCNY_A);
             CheckField(txtGrandTotalKRW_K);
             CheckField(txtGrandTotalCNY_K);
             CheckField(txtGrandTotalHKD_V);
-            CheckField(txtGrandTotalCNY_V);
+            CheckField(txtGrandTotalUSD_C);
+            CheckField(txtGrandTotalHKD_C);
+            CheckField(txtGrandTotalCNY_C);
+            CheckField(txtGrandTotalUSD_C);
         }
     }
 }

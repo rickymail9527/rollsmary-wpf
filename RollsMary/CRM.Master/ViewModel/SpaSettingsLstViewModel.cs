@@ -211,7 +211,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
             GetFilterResult(true);
-            LoadSpaDatailData();
+            //LoadSpaDatailData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

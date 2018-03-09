@@ -251,9 +251,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_AddCommand() {
@@ -278,9 +279,11 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
+                this.IsBusy = true;
+                await this.LoadData();
+                this.IsBusy = false;
+            }
         }
 
         public override void Run_SearchCommand() {
@@ -377,6 +380,8 @@ namespace CRM.Booking.ViewModel {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void OnUcList12VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            // 此處要先設置為空再Update，否則更新不了ListView
+            VisibleCustomColumn = null;
             VisibleCustomColumn = sender as Option;
         }
 
@@ -534,7 +539,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid = _result.wBookingRid;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wIsRefund = _result.wIsRefund;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = DateTime.Now;
+                ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpiryDt = _result.wExpiryDt;
             }
         }

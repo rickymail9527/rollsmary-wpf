@@ -21,6 +21,7 @@ namespace CRM.Booking.Service {
         GetShowTicketBookingInfoRp GetShowTicketBooking(GetShowTicketBookingLstRt GetShopRt);
 
         Task<GetShowTicketBookingLstRp> GetShowTicketBookingLstAsync(GetShowTicketBookingLstRt GetShopRt);
+        GetShowTicketBookingLstRp GetShowTicketBookingLst(GetShowTicketBookingLstRt GetShopRt);
 
         ActionBookingShowTicketRp ActionBookingShowTicket(ActionBookingShowTicketRt pRt, ActionType type);
 
@@ -373,6 +374,7 @@ namespace CRM.Booking.Service {
         Task<GetBookingHeliRp> GetBookingHeliAsync(GetBookingHeliRt GetBookingHeliRt);
 
         Task<GetBookingHeliLstRp> GetBookingHeliLstAsync(GetBookingHeliRt pGetBookingHeliRt);
+        GetBookingHeliLstRp GetBookingHeliLst(GetBookingHeliRt pGetBookingHeliRt);
 
         GetBookingHeliRp GetBookingHeli(GetBookingHeliRt GetBookingHeliRt);
 
@@ -413,9 +415,6 @@ namespace CRM.Booking.Service {
         #endregion ActionRoomBookingDetails
 
         #region RoomAllotmentDailyRecord
-
-        Task<GetRoomAllotmentDailyRecordRp> GetRoomAllotmentDailyRecordAsync(GetRoomAllotmentDailyRecordRt getRoomAllotmentDailyRecordRt);
-
         GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt getRoomAllotmentDailyRecordRt);
 
         SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType);
@@ -433,8 +432,6 @@ namespace CRM.Booking.Service {
         GetHotelRequestDtlRp GetHotelRequestDtl(GetHotelRequestDtlRt getHotelRequestDtlRt);
 
         GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt);
-
-        Task<GetLockServiceCounterForHotelRequestRp> GetLockServiceCounterForHotelRequestAsync(GetLockServiceCounterForHotelRequestRt GetLockServiceCounterForHotelRequestRt);
 
         GetLockServiceCounterForHotelRequestRp GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt getLockServiceCounterForHotelRequestRt);
 
@@ -470,7 +467,7 @@ namespace CRM.Booking.Service {
 
         Task<GetBookingHotelRp> GetBookingHotelAsync(GetBookingHotelRt getBookingHotelRt);
 
-        Task<GetBookingHotelLstRp> GetBookingHotelLstAsync(GetBookingHotelLstRt getBookingHotelRt);
+        GetBookingHotelLstRp GetBookingHotelLst(GetBookingHotelLstRt getBookingHotelRt);
 
         GetBookingHotelRp GetBookingHotel(GetBookingHotelRt getBookingHotel);
 
@@ -484,7 +481,7 @@ namespace CRM.Booking.Service {
 
         GetHotelBookingsByRequestRidRp GetHotelBookingsByRequestRid(GetHotelBookingsByRequestRidRt pGetHotelBookingsByRequestRid);
 
-        Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt);
+        GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt);
 
         #endregion Hote Booking
 
@@ -537,6 +534,7 @@ namespace CRM.Booking.Service {
         Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
 
         Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt GetBookingTravelPackageRt);
 
         GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
 
@@ -641,11 +639,7 @@ namespace CRM.Booking.Service {
 
         GetPersonListRp GetPersonList();
 
-        Task<GetPersonListRp> GetPersonListAsync();
-
         GetHotelRp GetHotel(GetHotelRt pRt);
-
-        Task<GetHotelRp> GetHotelAsync(GetHotelRt pRt);
 
         GetHotelRoomRp GetHotelRoom(GetHotelRoomRt pRt);
 
@@ -764,7 +758,8 @@ namespace CRM.Booking.Service {
 
         #endregion
 
-        #region 部門酒店訂房管理     
+        #region 部門酒店訂房管理    
+        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
         GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
 
         SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);

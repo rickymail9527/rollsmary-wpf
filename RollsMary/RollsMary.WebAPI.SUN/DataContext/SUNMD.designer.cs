@@ -306,6 +306,13 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentListXML, pFmDate, pToDate);
 			return ((ISingleResult<SUNMD_GetAgentActivityByDateResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetHasActivityAgentCountByDate")]
+		public ISingleResult<SUNMD_GetHasActivityAgentCountByDateResult> SUNMD_GetHasActivityAgentCountByDate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentListXML, pFmDate, pToDate);
+			return ((ISingleResult<SUNMD_GetHasActivityAgentCountByDateResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -5465,6 +5472,86 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wTripTitle != value))
 				{
 					this._wTripTitle = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetHasActivityAgentCountByDateResult
+	{
+		
+		private string _wDataType;
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private System.Nullable<int> _wHasActivityAgentCount;
+		
+		private string _wAgentCodeIn;
+		
+		public SUNMD_GetHasActivityAgentCountByDateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataType", DbType="VarChar(30)")]
+		public string wDataType
+		{
+			get
+			{
+				return this._wDataType;
+			}
+			set
+			{
+				if ((this._wDataType != value))
+				{
+					this._wDataType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasActivityAgentCount", DbType="Int")]
+		public System.Nullable<int> wHasActivityAgentCount
+		{
+			get
+			{
+				return this._wHasActivityAgentCount;
+			}
+			set
+			{
+				if ((this._wHasActivityAgentCount != value))
+				{
+					this._wHasActivityAgentCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
 				}
 			}
 		}

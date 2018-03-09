@@ -219,9 +219,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_AddCommand() {
@@ -246,9 +247,11 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
+                this.IsBusy = true;
+                await this.LoadData();
+                this.IsBusy = false;
+            }
         }
 
         public override void Run_SearchCommand() {
@@ -504,7 +507,7 @@ namespace CRM.Booking.ViewModel {
             }
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wStatus = 'T';
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = RollsMary.Share.Utils.Now;
 
             ActionAdditionalExpensesResultData.pBookingResult = new SetBookingResult();
             ActionAdditionalExpensesResultData.pBookingResult.RowID = result.wBookingRefRid;

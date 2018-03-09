@@ -475,4 +475,15 @@
       <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNMD_GetHasActivityAgentCountByDate" Method="SUNMD_GetHasActivityAgentCountByDate">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUNMD_GetHasActivityAgentCountByDateResult">
+      <Column Name="wDataType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wHasActivityAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -88,6 +88,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Behavior\GroupBehavior.cs" />
+    <Compile Include="Behavior\SortAdorner.cs" />
+    <Compile Include="Behavior\SortBehavior.cs" />
+    <Compile Include="Behavior\SortButton.xaml.cs">
+      <DependentUpon>SortButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Behavior\SortMethod.cs" />
     <Compile Include="Controls\Margin.cs" />
     <Compile Include="Controls\TreeListView\IndentConverter.cs" />
     <Compile Include="Controls\TreeListView\TreeListView.xaml.cs">
@@ -218,6 +225,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -362,6 +375,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelAgencyList_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelPackageList_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -452,6 +468,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="Behavior\SortButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Controls\TreeListView\TreeListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

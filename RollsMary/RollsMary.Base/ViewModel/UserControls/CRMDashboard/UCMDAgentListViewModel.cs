@@ -182,6 +182,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
 
+        private Visibility __VisDetailButton = Visibility.Collapsed;
+        public Visibility VisDetailButton { get { return __VisDetailButton; } set { Set(() => VisDetailButton, ref __VisDetailButton, value); } }
+
+        private Visibility __VisSearchButton = Visibility.Collapsed;
+        public Visibility VisSearchButton { get { return __VisSearchButton; } set { Set(() => VisSearchButton, ref __VisSearchButton, value); } }
+
         private ObservableCollection<GetMDAgentList_MDDResult> __DataSet_AgentLst_FULL;
         public ObservableCollection<GetMDAgentList_MDDResult> DataSet_AgentLst_FULL { get { return __DataSet_AgentLst_FULL; } set { Set(() => DataSet_AgentLst_FULL, ref __DataSet_AgentLst_FULL, value); } }
 
@@ -425,7 +431,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             };
             string _guid = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoGuid;
 
-            if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null) {
+            if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null && !string.IsNullOrEmpty(_guid)) {
                 GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
                     pSizeType = 'M',
                     pGuid = _guid
@@ -437,8 +443,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
                 }
 
+            } else if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null && string.IsNullOrEmpty(_guid)) {
+                ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImage;
             }
-
         }
     }
 }

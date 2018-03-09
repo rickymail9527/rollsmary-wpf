@@ -296,7 +296,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (SysInfo.CiscoOut.Status == "1200") {
                         _rtn = true;
                     }
-                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                } else if (SysInfo.CiscoIn != null && !String.IsNullOrEmpty(SysInfo.CiscoIn.AgentCodeIn) && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
                     if (SysInfo.CiscoIn.Status == "1200") {
                         _rtn = true;
                     }
@@ -1297,7 +1297,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     ((Model.ActionByModel)ParamIn).pToken = __wToken;
                                     ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
                                     ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                                    ((Model.ActionByModel)ParamIn).pIVRpw = _rp.wLst.FirstOrDefault().pwd;
+                                    ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_rp.wLst.FirstOrDefault().pwd);
 
                                     //Update IVR
                                     SysInfo.IVR = new IVRModel();
@@ -1411,7 +1411,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     ((Model.ActionByModel)ParamIn).pToken = __wToken;
                                     ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
                                     ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                                    ((Model.ActionByModel)ParamIn).pIVRpw = _rp.wLst.FirstOrDefault().pwd;
+                                    ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_rp.wLst.FirstOrDefault().pwd);
 
                                     //Update IVR
                                     SysInfo.IVR = new IVRModel();
@@ -2769,7 +2769,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ((Model.ActionByModel)ParamIn).pToken = __wToken;
                 ((Model.ActionByModel)ParamIn).pIVRStatus = IVRStatus.PASSED;
                 ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                ((Model.ActionByModel)ParamIn).pIVRpw = _decryptedPIN;
+                ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_decryptedPIN);
 
                 SysInfo.IVR = new IVRModel();
                 SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);

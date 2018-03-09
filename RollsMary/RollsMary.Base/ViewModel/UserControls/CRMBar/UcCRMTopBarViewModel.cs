@@ -439,7 +439,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     List<BarCharItem> BarCharItemList = new List<CRMBar.BarCharItem>();
 
                     if (_AgentTypeAp != "GAMBLERS") {
-                        _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
+                        _TotalRolling = _rtn2.wData.Where(x => x.wRollingHKD > 0).Select(x => x.wRollingHKD).Sum() ?? 0;
 
 
                         foreach (var item in _rtn2.wData.OrderBy(x => x.wYearMth)) {

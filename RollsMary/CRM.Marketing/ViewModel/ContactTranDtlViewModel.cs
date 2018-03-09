@@ -363,7 +363,7 @@ namespace CRM.Marketing.ViewModel {
 
         private void DeleteDocumentData(object pRecord) {
             MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
-            Check_ActionCodeProcess("DELETE", new ModelBase { bActionType = ActionType.DELETE, bRowID = _rec.RowID, bData = _rec }, ViewModelCode.POPUPUPLOADFILE);
+            Check_ActionCodeProcess("DELETE", new ModelBase { bActionType = ActionType.DELETE, bRowID = _rec.RowID, bData = _rec }, ViewModelCode.CONTACTPOPUPUPLOADFILE);
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             OnDeleteData(pParam.bRowID);

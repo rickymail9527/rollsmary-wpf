@@ -192,6 +192,7 @@ namespace RollsMary.Foreign.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
+                    //版面為 [海外開團管理 > 外來團], 用加上SearchStr_Org,
                     LoadTourDtl();
                     break;
             }

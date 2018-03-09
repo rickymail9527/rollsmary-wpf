@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using RollsMary.Report.ReportService;
 using System.Threading.Tasks;
-
-using RollsMary.Report.ReportService;
-using RollsMary.Share.Global;
 
 namespace RollsMary.Report.Service {
     public interface IReportRepository {
@@ -23,5 +17,9 @@ namespace RollsMary.Report.Service {
         Task<GetReportAccountingOptLstRp> GetReportAccountingOptLst();
 
         Task<OPDB_GetReportOperateCompOptLst_REPORTRp> OPDB_GetReportOperateCompOptLst_REPORT();
+
+        Task<GetTeamMemberList_MarketingRp> GetTeamMemberList_MarketingAsync(GetTeamMemberList_MarketingRt pRt);
+
+        Task<GetTeamListByUsrIdRp> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt);
     }
 }

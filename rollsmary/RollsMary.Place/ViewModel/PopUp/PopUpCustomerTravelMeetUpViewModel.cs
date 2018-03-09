@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -119,6 +120,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private List<GetAgentFollowMD_ByAgentCodeInResult> _GetAgentFollowMD_ByAgentCodeInLst;
+        public List<GetAgentFollowMD_ByAgentCodeInResult> GetAgentFollowMD_ByAgentCodeInLst {
+            get { return _GetAgentFollowMD_ByAgentCodeInLst; }
+            set {
+                Set(() => GetAgentFollowMD_ByAgentCodeInLst, ref _GetAgentFollowMD_ByAgentCodeInLst, value);
+            }
+        }
 
 
 
@@ -427,6 +435,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private string _OrgMeetUpAgentTypeKey;
+        public string OrgMeetUpAgentTypeKey {
+            get { return _OrgMeetUpAgentTypeKey; }
+            set {
+                Set(() => OrgMeetUpAgentTypeKey, ref _OrgMeetUpAgentTypeKey, value);
+            }
+        }
+
         private string _SelectedMDType = "A";
         public string SelectedMDType {
             get { return _SelectedMDType; }
@@ -672,6 +688,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 //LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
                 Load_AgentTypeRatio(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+
+                LoadMDFollowList(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
                 FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
@@ -932,14 +950,17 @@ namespace RollsMary.Place.ViewModel.PopUp {
             ServiceChoiceCB.IsPopupComboCheckBoxList = false;
         }
 
-        private async void SaveTravel() {
-            if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
-                ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
-                return;
-            }
+        private async void SaveTravel(string pActionType) {
 
             try {
                 IsBusy = true;
+                //if (pActionType == "SAVETRAVEL") {
+                //    if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                //        ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                //        return;
+                //    }
+                //}
+
                 List<MDTravelMeetUpModel> _tripLst = new List<MDTravelMeetUpModel>() {
                    new MDTravelMeetUpModel() {
                        wAgentCodeIn=curGetCustWinLossTranByCompV2.wAgentCodeIn,
@@ -950,7 +971,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                        wEndDateTime=CurAgentTripDtlByTranData.wEndDateTime,
                        wUpdBy=LoginInfo.wUserRid??0,
                        RowID =curGetCustWinLossTranByCompV2.RowID,
-                       wMDAgentType=MeetUpAgentTypeKey
+                       //wMDAgentType = pActionType == "SAVETRAVEL" ? MeetUpAgentTypeKey : OrgMeetUpAgentTypeKey
+                       wMDAgentType = MeetUpAgentTypeKey
                    }
 
                 };
@@ -978,7 +1000,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        private async void SaveMDContact() {
+        private async void SaveMDContact(char? pIsValid) {
 
 
 
@@ -993,6 +1015,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _model.wContactRemark = MDContactNotesData.wContactRemark ?? string.Empty;
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
+                _model.wIsValid = pIsValid;
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
                 // MD 原跟進接觸 同一樣
                 // 用SAVE 資料的經手人 密碼 去UPDATE
@@ -1078,6 +1101,42 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             if (_rtn.msg != "OK") {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            } else {
+                string _contentChangeStr = Environment.NewLine;
+                bool isSendSMS = false;
+
+                Share.Models.SMS.SMSAgentUpdateChangeModel _org = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wNickName = _OrgNickName ?? ""
+                };
+
+                Share.Models.SMS.SMSAgentUpdateChangeModel _new = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wNickName = AgentDtlResult.wNickName ?? ""
+                };
+
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
+                if (isSendSMS) {
+                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+
+                    Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                    _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                    _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                    _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    _smsTmp.wCageCName = LoginInfo.wCageCName;
+                    _smsTmp.wCageEName = LoginInfo.wCageEName;
+                    _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                    _smsModel.pAgnetUpdateModel = _smsTmp;
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
             }
         }
 
@@ -1154,9 +1213,26 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
         private void OnSaveTravelCommand() {
+
+
+            //if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
+            //    Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
+            //        //bActionType = ActionType.SAVE
+            //    }, ViewModelCode.PLACEV2TRAVEL);
+            //else
+            //    Check_ActionCodeProcess("EDIT", new ModelBase() {
+            //        bActionType = ActionType.EDIT
+            //    }, ViewModelCode.PLACEV2TRAVEL);
+
+            if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                return;
+            }
             Check_ActionCodeProcess("EDIT", new ModelBase() {
+
                 bActionType = ActionType.EDIT
             }, ViewModelCode.PLACEV2TRAVEL);
+
 
         }
 
@@ -1172,10 +1248,18 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 } else {
                     if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
-                        SaveMDContact();
 
-                        if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
-                            SaveAgentData();
+                        if (IsVaildSaveContact()) {
+                            SaveMDContact(
+                                ((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > 30))
+                                || SelectedMDType == "A") ? 'N' : 'Y');
+
+
+                            if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
+                                SaveAgentData();
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
+                        }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail);
                     }
@@ -1183,11 +1267,40 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "INSERT") {
                 AddTravel();
-            } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "EDIT") {
-                SaveTravel();
+            } else if (pFunctionCd == "PLACEV2TRAVEL" && (pActionType == "EDIT" || pActionType == "SAVETRAVEL")) {
+                SaveTravel(pActionType);
             }
 
         }
+
+        private bool IsVaildSaveContact() {
+            bool _rtn = false;
+            //base.UpdateUserRid
+            if (SelectedMDType == "A")
+                _rtn = true;
+            else if (this.GetAgentFollowMD_ByAgentCodeInLst.Where(x => x.wUsrRid == base.UpdateUserRid).Any())
+                _rtn = true;
+
+            return _rtn;
+
+        }
+
+        private async Task LoadMDFollowList(string pAgentCodeIn) {
+            try {
+                GetAgentFollowMD_ByAgentCodeInRp _u = await __repository.GetAgentFollowMD_ByAgentCodeInAsync(new GetAgentFollowMD_ByAgentCodeInRt { pAgentCodeIn = pAgentCodeIn });
+
+                if (_u.msg == "OK" && _u.wLst != null) {
+                    GetAgentFollowMD_ByAgentCodeInLst = _u.wLst.ToList();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+
+
+        }
+
 
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
             GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();

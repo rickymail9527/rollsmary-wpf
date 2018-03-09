@@ -1238,19 +1238,6 @@ namespace CRM.Master.Service {
         #endregion
 
         #region RoomAllotmentQuantity
-        //public async Task<GetRoomAllotmentQuantityRp> GetRoomAllotmentQuantityAsync(GetRoomAllotmentQuantityRt GetRoomAllotmentQuantityRt)
-        public async Task<GetAllotmentHotelRp> GetAllotmentHotelAsync(GetAllotmentHotelRt GetAllotmentHotelRt) {
-            GetAllotmentHotelRp _rtn = new GetAllotmentHotelRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAllotmentHotelAsync(GetAllotmentHotelRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt GetAllotmentHotelRt) {
             GetAllotmentHotelRp _rtn = new GetAllotmentHotelRp();
             using (var _client = CreateClient()) {
@@ -1613,42 +1600,6 @@ namespace CRM.Master.Service {
             return response;
         }
 
-        public GetAdditionalExpensesByRowIdRp GetAdditionalExpensesByRowId(GetAdditionalExpensesByRowIdRt pRt) {
-            var response = new GetAdditionalExpensesByRowIdRp();
-            using (var client = CreateClient()) {
-                response = client.GetAdditionalExpensesByRowId(pRt);
-            }
-
-            return response;
-        }
-
-        public async Task<GetAdditionalExpensesByRowIdRp> GetAdditionalExpensesByRowIdAsync(GetAdditionalExpensesByRowIdRt pRt) {
-            var response = new GetAdditionalExpensesByRowIdRp();
-            using (var client = CreateClient()) {
-                response = await client.GetAdditionalExpensesByRowIdAsync(pRt);
-            }
-
-            return response;
-        }
-
-        public GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt) {
-            var response = new GetAdditionalExpenseRp();
-            using (var client = CreateClient()) {
-                response = client.GetAdditionalExpense(pRt);
-            }
-
-            return response;
-        }
-
-        public async Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt pRt) {
-            var response = new GetAdditionalExpenseRp();
-            using (var client = CreateClient()) {
-                response = await client.GetAdditionalExpenseAsync(pRt);
-            }
-
-            return response;
-        }
-
         public GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt) {
             var response = new GetCheckInServiceRp();
             using (var client = CreateClient()) {
@@ -1667,24 +1618,6 @@ namespace CRM.Master.Service {
             return response;
         }
 
-        public GetBookingFerryRp GetBookingFerry(GetBookingFerryRt pRt) {
-            var response = new GetBookingFerryRp();
-            using (var client = CreateClient()) {
-                response = client.GetBookingFerry(pRt);
-            }
-
-            return response;
-        }
-
-        public async Task<GetBookingFerryRp> GetBookingFerryAsync(GetBookingFerryRt pRt) {
-            var response = new GetBookingFerryRp();
-            using (var client = CreateClient()) {
-                response = await client.GetBookingFerryAsync(pRt);
-            }
-
-            return response;
-        }
-
         public GetBookingHeliRp GetBookingHeli(GetBookingHeliRt pRt) {
             var response = new GetBookingHeliRp();
             using (var client = CreateClient()) {
@@ -1698,24 +1631,6 @@ namespace CRM.Master.Service {
             var response = new GetBookingHeliRp();
             using (var client = CreateClient()) {
                 response = await client.GetBookingHeliAsync(pRt);
-            }
-
-            return response;
-        }
-
-        public GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt) {
-            var response = new GetBookingHotelByBookingRidRp();
-            using (var client = CreateClient()) {
-                response = client.GetBookingHotelByBookingRid(pRt);
-            }
-
-            return response;
-        }
-
-        public async Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt) {
-            var response = new GetBookingHotelByBookingRidRp();
-            using (var client = CreateClient()) {
-                response = await client.GetBookingHotelByBookingRidAsync(pRt);
             }
 
             return response;

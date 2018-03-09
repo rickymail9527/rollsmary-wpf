@@ -1557,6 +1557,20 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentFollowMD_ByAgentCodeInRp> GetAgentFollowMD_ByAgentCodeInAsync(GetAgentFollowMD_ByAgentCodeInRt pRt) {
+            GetAgentFollowMD_ByAgentCodeInRp _rtn = new GetAgentFollowMD_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentFollowMD_ByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         public void Add_ErrorLog(Add_ErrorLogRt pRt) {
 
             using (var _client = CreateClient()) {

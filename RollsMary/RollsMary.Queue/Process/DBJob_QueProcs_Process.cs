@@ -96,6 +96,19 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessThumbnailPhoto(string pGuid) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+
+            try {
+                __info.ProcessThumbnailPhoto(pGuid, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
 
         public void SetChipTranIntSMSRequest(string pYear, string pMonth) {
             string pMsg = "";
@@ -861,6 +874,22 @@ namespace RollsMary.Queue {
                 pRt.bMainCompNo = 95;
 
                 __info.SetTransferSMS(pRt, ref pMsg);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessIOUWarnOneDayToOverdueSMS(string pRefNo) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pExtNo = pRefNo;
+            pRt.pSMSType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }

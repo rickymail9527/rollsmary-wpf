@@ -88,6 +88,9 @@ namespace RollsMary.Agent.ViewModel {
                 __UcAgentCreditLabelVM = null;
             }
 
+            if (_UcDataSummaryByPeriodVM_Rolling != null) {
+                _UcDataSummaryByPeriodVM_Rolling.Cleanup();
+            }
 
 
             base.Cleanup();
@@ -2760,7 +2763,8 @@ namespace RollsMary.Agent.ViewModel {
                     __UcCompanyVM.IsShowCurrCode = false;
                     __UcCompanyVM.IsShowLocation = true;
                     __UcCompanyVM.wCompNo = 0;
-                    __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
+                    //  __UcCompanyVM.PropertyChanged += __UcCompanyVM_PropertyChanged;
                 }
                 return __UcCompanyVM;
             }
@@ -4371,19 +4375,20 @@ namespace RollsMary.Agent.ViewModel {
 
         #region Function
 
-        private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCompNo":
-                case "SelectedLocation":
-                    UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-                    UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-                    UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
-                    break;
+        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+        //private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wCompNo":
+        //        case "SelectedLocation":
+        //            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+        //            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+        //            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+        //            break;
 
-                default:
-                    break;
-            }
-        }
+        //        default:
+        //            break;
+        //    }
+        //}
 
         private void Check_HeaderVis() {
             IsShowAgentRemark = Check_RoleFunction("VIEW", "AGENTREMARK");
@@ -4520,9 +4525,11 @@ namespace RollsMary.Agent.ViewModel {
         private void Load_UcDataSummaryByPeriodVM_Rolling() {
             UcDataSummaryByPeriodVM_Rolling.UcDateVM.wYear = __UcDateVM.wYear;
             UcDataSummaryByPeriodVM_Rolling.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
-            UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
-            UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
+
+            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+            //UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
+            //UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
+            //UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
             UcDataSummaryByPeriodVM_Rolling.IsShow = true;
         }
 
@@ -4642,6 +4649,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAmount_CashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wGrpTotAmt = new GridViewColumn { Header = Lang.wTotalAmount10k, DisplayMemberBinding = new Binding("wGrpTotAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wAmount_Total = new GridViewColumn { Header = Lang.wSumAmount, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wAmountHKD_Total = new GridViewColumn { Header = Lang.wSumAmountHKD, DisplayMemberBinding = new Binding("wAmountHKD") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wRoomExpAmt = new GridViewColumn { Header = Lang.wRoomExpAmt, DisplayMemberBinding = new Binding("wRoomExpAmt") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wPrice = new GridViewColumn { Header = Lang.wPrice, DisplayMemberBinding = new Binding("wPrice") { StringFormat = ConstantString.STR_AMT_FORMAT } };
             GridViewColumn _Col_wCashRollS = new GridViewColumn { Header = Lang.wCashRollS_10k, DisplayMemberBinding = new Binding("wCashRollS") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -4745,7 +4753,7 @@ namespace RollsMary.Agent.ViewModel {
             //修改明細
             GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
             GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
-            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options } };
+            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options_All } };
             GridViewColumn _Col_wDealCName = new GridViewColumn { Header = Lang.global_txtAgentStaffName, DisplayMemberBinding = new Binding("wDealCName") };
             GridViewColumn _Col_wPlayRatio = new GridViewColumn { Header = Lang.global_txtPercentageSign, DisplayMemberBinding = new Binding("wPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
             GridViewColumn _Col_wCapitalRemark = new GridViewColumn { Header = Lang.global_txtCapitalRemark, DisplayMemberBinding = new Binding("wCapitalRemark") };
@@ -5169,6 +5177,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wCurCode);
                     _GridView.Columns.Add(_Col_wPrice);
                     _GridView.Columns.Add(_Col_wAmount_Total);
+                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
 
                     _GridView.Columns.Add(_Col_wRoomExpAmt);
                     _GridView.Columns.Add(_Col_wRoomBookDt);

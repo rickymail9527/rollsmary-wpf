@@ -1,6 +1,7 @@
 ﻿using CRM.Share.Service;
 using CRM.Share.ShareService;
 using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -152,6 +153,15 @@ namespace CRM.Share.ViewModel.Popup {
         public override void Preload() {
             var file = ParamIn as UploadFileModel;
 
+            if (file != null) {
+                if (file.wRefTable == "eContactTran") {
+                    FunctionCd = ViewModelCode.CONTACTPOPUPUPLOADFILE;
+                } else if (file.wRefTable == "eBooking") {
+                    FunctionCd = ViewModelCode.BOOKINGPOPUPUPLOADFILE;
+                }
+                base.Set_ViewModel();
+                Messenger.Default.Send(new ReinitializeCommandStateMessage());
+            }
             UcAgentVM.wAgentCodeIn = file.wRefRID; // ??
             wFilePath = file.wFile;
             wDesc = file.wDesc;

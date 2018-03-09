@@ -67,7 +67,8 @@ namespace CRM.Agent.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadAlterationOfShareData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadAlterationOfShareData();
             base.Preload();
         }
 

@@ -1,4 +1,5 @@
 ﻿using CRM.Booking.BookingService;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 
@@ -13,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Booking.ViewModel {
     /// <summary>
@@ -50,6 +52,11 @@ namespace CRM.Booking.ViewModel {
 
         private void __ucUpdatedbyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
+        }
+
+        private FerryRouteSuggestionProvider __ferryRouteSuggestionProvider;
+        public FerryRouteSuggestionProvider FerryRouteSuggestionProvider {
+            get { return __ferryRouteSuggestionProvider ?? (__ferryRouteSuggestionProvider = new FerryRouteSuggestionProvider()); }
         }
 
         private bool __isAddMode;
@@ -233,7 +240,9 @@ namespace CRM.Booking.ViewModel {
             base.Set_ViewModel();
         }
 
-        public override void Preload() {
+        public async override void Preload() {
+            await Task.Factory.StartNew(() => this.FerryRouteSuggestionProvider.LoadData());
+
             Set_CommandEnable(CommandLst.SearchCommand, false);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);

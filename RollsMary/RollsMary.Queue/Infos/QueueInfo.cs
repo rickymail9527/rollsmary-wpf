@@ -11,6 +11,7 @@ using SMSEngine;
 using SMSEngine.Models;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -964,6 +965,7 @@ namespace RollsMary.Queue.Infos {
                         SMSAgentTranLogModel _SMSAgentTranLog = new SMSAgentTranLogModel();
                         List<SMSEasyBetAgentDaily_CustModel> _EasyBetCust = new List<SMSEasyBetAgentDaily_CustModel>();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
+                        SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
 
@@ -984,7 +986,7 @@ namespace RollsMary.Queue.Infos {
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
                         List<string> TeamFollowLst = new List<string>();
-                        string[] _smsTypeToFollowStaff = { SMSTemplateType.SMS_IOUWARN,SMSTemplateType.SMS_EASYBET_AGENTDAILY
+                        string[] _smsTypeToFollowStaff = { SMSTemplateType.SMS_IOUWARN,SMSTemplateType.SMS_EASYBET_AGENTDAILY,SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN
                                                 };
@@ -1342,6 +1344,20 @@ namespace RollsMary.Queue.Infos {
                                 _smsRecipientType = RecipientType.MANAGEMENT;
                                 _smsDataObj = _agentfollowupd;
                                 break;
+                            case SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE:
+                                _SMSIOUWarnOneDayToOverdue = _dc.GetSMSIOUWarnOneDayToOverdue(pRt.pExtNo).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUWarnOneDayToOverdueModel>()).FirstOrDefault();
+
+                                _smsEbolaTemplateType = TemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+                                _smsTemplateType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+                                _smsType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString();
+
+                                if (_SMSIOUWarnOneDayToOverdue != null && !string.IsNullOrEmpty(_SMSIOUWarnOneDayToOverdue.wAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(_SMSIOUWarnOneDayToOverdue.wAgentCodeIn).FirstOrDefault();
+                                    _smsEbolaKey = "iouwarn";
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _smsDataObj = _SMSIOUWarnOneDayToOverdue;
+                                }
+                                break;
                                 #endregion
                         }
 
@@ -1458,7 +1474,7 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN&&pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -2373,5 +2389,55 @@ namespace RollsMary.Queue.Infos {
             return _rtnList;
         }
 
+        public List<GetDocumentByGuidResult> ProcessThumbnailPhoto(string pGuid, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+            int? pErrCode = 0;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetDocumentByGuid(pGuid, 'O').ToList();
+
+                    foreach (GetDocumentByGuidResult data in _rtnList) {
+                        string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                        if (_fileExt.Contains(data.wDocExt.ToUpper())) {
+                            GetDocumentByGuidResult dataM = new GetDocumentByGuidResult();
+                            GetDocumentByGuidResult dataS = new GetDocumentByGuidResult();
+                            List<GetDocumentByGuidResult> dataMList = new List<GetDocumentByGuidResult>();
+                            List<GetDocumentByGuidResult> dataSList = new List<GetDocumentByGuidResult>();
+
+                            dataM = data;
+                            dataM.wSizeType = 'M';
+                            dataM.RowID = 0;
+                            dataMList.Add(dataM);
+                            Binary binM = dataM.wFileData;
+
+                            dataS = data;
+                            dataS.wSizeType = 'S';
+                            dataS.RowID = 0;
+                            dataSList.Add(dataS);
+                            Binary binS = dataS.wFileData;
+
+                            XElement pXML_M = null;
+                            string _pXMLStr_M = Transform.ToXML<GetDocumentByGuidResult>(dataMList).InnerXml;
+                            pXML_M = XElement.Parse(_pXMLStr_M);
+
+                            _dc.SetDocument(pXML_M, 'I', data.wCompNo, Utils.ResampleJPG(binM.ToArray(), 750), 'N', "", ref pErrCode, ref pMsg).ToList();
+
+                            XElement pXML_S = null;
+                            string _pXMLStr_S = Transform.ToXML<GetDocumentByGuidResult>(dataSList).InnerXml;
+                            pXML_S = XElement.Parse(_pXMLStr_S);
+
+                            _dc.SetDocument(pXML_M, 'I', data.wCompNo, Utils.ResampleJPG(binM.ToArray(), 75), 'N', "", ref pErrCode, ref pMsg).ToList();
+
+                        }
+                    }
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -68,8 +68,7 @@ AS
                     FROM    #sDataSet_SetContactTranParticipant;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetContactTranParticipant
                             SET     RowID = @sRowID
@@ -130,6 +129,22 @@ AS
                                     INNER JOIN #sDataSet_SetContactTranParticipant t ON d.RowID = t.RowID;
                         END;
 
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetContactTranParticipant WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_ContactTranParticipant CURSOR FOR SELECT RowID FROM #sDataSet_SetContactTranParticipant WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_ContactTranParticipant;
+                FETCH NEXT FROM c_ContactTranParticipant INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTranParticipant';
+
+                    FETCH NEXT FROM c_ContactTranParticipant INTO @sRowID;
+                END;
+                CLOSE c_ContactTranParticipant;
+                DEALLOCATE c_ContactTranParticipant;
+            END;
+
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
@@ -158,16 +173,13 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;

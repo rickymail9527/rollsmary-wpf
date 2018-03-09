@@ -474,7 +474,7 @@ namespace CRM.Marketing.ViewModel {
                     pSeq = 12,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = AgentAccountTypeLst.Options,
+                    pUcList_ItemList = AgentAccountTypeLst.Options_All,
                     pUcList_ItemListName = Lang.txtAccount_Type
                 });
 

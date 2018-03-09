@@ -234,8 +234,10 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnDeptSelectionChanged(GetAgentIdentityLstResult selection) {
             var _rid = Share.Global.OptionLst.DepartmentLst.Options.Where(m => m.Key == selection.wDept).Select(s => s.KeyID).First();
+            var _type = "AG_ID_" + selection.wDept;
+
             selection.wDeptRid = _rid != null ? (long)_rid : 0;
-            selection.AgentIdentityOptLst = Func.Get_ValueSourceLineGrp("AG_ID_" + selection.wDept, false);
+            selection.AgentIdentityOptLst = Func.Get_ValueSourceLineGrp(_type.Length > 15 ? _type.Substring(0, 15) : _type, false);
         }
 
         private async void Save_Data() {

@@ -13,6 +13,7 @@
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
         <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -22,16 +23,12 @@
                 Text="{x:Static lang:Lang.typeTRAVELAGENCYINVOICELST_Core}" />
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
-                x:Name="pvTravelAgency"
+                DockPanel.Dock="Bottom"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}"
-                DockPanel.Dock="Bottom" />
+                DataContext="{Binding UcPagerVM}" />
             <b:ListViewEx
-                x:Name="lvTravelAgencyInfo"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
                 b:GridViewSort.DataSort="True"
-                b:GridViewSort.PagerObj="{Binding ElementName=lvTravelAgencyInfo}"
+                b:GridViewSort.PagerObj="{Binding  RelativeSource={RelativeSource Self}}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
                 ItemsSource="{Binding TravelAgencyInvoiceData}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -78,12 +75,12 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.wStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wUpdByCName"
                             DisplayMemberBinding="{Binding wUpdByName}"
                             Header="{x:Static lang:Lang.wUpdBy}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

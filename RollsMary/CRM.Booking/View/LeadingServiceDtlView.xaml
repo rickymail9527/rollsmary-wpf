@@ -28,7 +28,7 @@
                 <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -88,8 +88,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <DockPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -257,7 +256,7 @@
                                         Margin="5,0,0,0"
                                         IsEnabled="{Binding IsBookingCompleted}"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding BookingLeadingResultData.wStartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding BookingLeadingResultData.wStartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>

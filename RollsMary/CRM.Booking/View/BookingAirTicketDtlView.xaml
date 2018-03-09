@@ -23,6 +23,7 @@
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
         <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
         <convert:CRMConverterGroup x:Key="CRMConverterGroupKey">
             <convert:CRMPassengerStatusConverter />
             <convert:CRMLookupConverter />
@@ -76,8 +77,7 @@
                                 Margin="10,0,0,0"
                                 Foreground="Red"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AddionalExpInProgressMsg}"
-                                Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                Text="{Binding AddionalExpInProgressMsg}" />
                         </DockPanel>
                         <!--  Service Counter And Booking Date and Ticket Collection  -->
                         <StackPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -464,10 +464,10 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirport}" Header="{x:Static lang:Lang.wDepartureAirport}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirport}" Header="{x:Static lang:Lang.txtQueryLastAirport}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAirportTravelClass}" Header="{x:Static lang:Lang.wTravalClass}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wReturnDepartureTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wReturnDepartureTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wChangeOrderCount}" Header="{x:Static lang:Lang.wChangeOrderStatusCount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMConverterGroupKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -531,7 +531,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

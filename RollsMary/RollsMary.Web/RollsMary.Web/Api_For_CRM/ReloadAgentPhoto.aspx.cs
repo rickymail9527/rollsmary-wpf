@@ -1,24 +1,17 @@
-﻿using System;
+﻿using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Web.Api_For_CRM.Models;
+using RollsMary.Web.Helpers;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-
 using System.Collections.Specialized;
 using System.Drawing;
 using System.IO;
-using System.Xml;
+using System.Linq;
 using System.Xml.Linq;
-using System.Globalization;
-using RollsMary.Share;
-using RollsMary.Web.Helpers;
-using RollsMary.Web.Api_For_CRM.Models;
-using System.Xml.XPath;
-using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.RequestModels;
-using RollsMary.Data.RequestModels.WebApi;
-using RollsMary.Share.Helper;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Web.Api_For_CRM {
     public partial class ReloadAgentPhoto : System.Web.UI.Page {
@@ -97,11 +90,11 @@ namespace RollsMary.Web.Api_For_CRM {
                         _wsCRM.CreateImage(_xml);
 
                         _returnValue = "GetCRMAgentPhotoByAgentCode:" + _CRMAgentPhotoByAgentCodeResult.Count.ToString();
-                        
+
                     }
 
                     //Log
-                    _logUtil.LogApi("ReloadAgentPhoto", __startCallDate, __valCollect, _returnValue);
+                    _logUtil.LogApi("API_CRM", "ReloadAgentPhoto", "ReloadAgentPhoto", __startCallDate, __valCollect, _returnValue);
 
                     return;
                     //using (StreamWriter sw =File.AppendText("C:\\a\\test.txt"))    {  
@@ -168,7 +161,7 @@ namespace RollsMary.Web.Api_For_CRM {
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("ReloadAgentPhoto", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_CRM", "ReloadAgentPhoto", "ReloadAgentPhoto", __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }
@@ -322,23 +315,23 @@ namespace RollsMary.Web.Api_For_CRM {
                 _res += _wsCRM.CreateImage(_xmlstring);
             }
 
-            // Write Api Log
-            _util.HttpContextCurrentAppSet("gbFromUO", "Y");
-            WriteApiLogRt _log = new WriteApiLogRt() {
-                pCompNo = 98,
-                pSrc = "CRM",
-                pApiName = "ReloadAgentPhoto",
-                pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                pPostData = _xmlstring,
-                pTranType = "I",
-                pResponse = _res,
-                pFailCnt = 0,
-                pStatus = "O",
-                pActionDt = null,
-                pType = String.Empty
-            };
+            //// Write Api Log
+            //_util.HttpContextCurrentAppSet("gbFromUO", "Y");
+            //WriteApiLogRt _log = new WriteApiLogRt() {
+            //    pCompNo = 98,
+            //    pSrc = "CRM",
+            //    pApiName = "ReloadAgentPhoto",
+            //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+            //    pPostData = _xmlstring,
+            //    pTranType = "I",
+            //    pResponse = _res,
+            //    pFailCnt = 0,
+            //    pStatus = "O",
+            //    pActionDt = null,
+            //    pType = String.Empty
+            //};
 
-            _WebApi.WriteApiLog(_log, ref __errCode, ref __errMsg);
+            //_WebApi.WriteApiLog(_log, ref __errCode, ref __errMsg);
         }
 
         private byte[] ImageToBinary(Image image, System.Drawing.Imaging.ImageFormat format) {

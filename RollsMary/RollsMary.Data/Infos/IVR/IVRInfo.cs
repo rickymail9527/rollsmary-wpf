@@ -70,7 +70,10 @@ namespace RollsMary.Data.Infos.IVR {
                     _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
-                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp == "(NEW)" ? pRt.pTelExt_Out.PadLeft(8, '0') : pRt.pTelExt_Out);
+                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
+                                ? pRt.pTelExt_Out.PadLeft(8, '0')
+                                : pRt.pTelExt_Out);
+
                     }
 
                     _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -181,7 +184,9 @@ namespace RollsMary.Data.Infos.IVR {
                     _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
-                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp == "(NEW)" ? pRt.pTelExt_Out.PadLeft(8, '0') : pRt.pTelExt_Out);
+                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
+                                ? pRt.pTelExt_Out.PadLeft(8, '0')
+                                : pRt.pTelExt_Out);
                     }
 
                     _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";

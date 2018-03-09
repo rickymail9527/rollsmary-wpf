@@ -102,6 +102,7 @@ namespace RollsMary.Queue {
             long pBookingRid = 0;
             string pGuid = "";
             string pAgentCodeIn = "";
+            string pRefNo = "";
 
             QueueInfo.AddQueProcsDone(pData.RowID);
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
@@ -185,6 +186,23 @@ namespace RollsMary.Queue {
                         }
                         pAgentTranLogRowID = Convert.ToInt64(pAgentTranLogRowIDStr);
                         ProcessAgentTranLogSMS(pAgentTranLogRowID);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "DOCTHUMBNAIL":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pGuid = "";
+
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pGuid")) {
+                                pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessThumbnailPhoto(pGuid);
                     } catch (Exception _ex) {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
@@ -566,6 +584,24 @@ namespace RollsMary.Queue {
                             }
                         }
                         ProcessInactiveAgentMDFollowSMS(pAgentCodeIn);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "IOUWARN_ONEDAYTOOVERDUESMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pRefNo = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRefNo")) {
+                                pRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessIOUWarnOneDayToOverdueSMS(pRefNo);
                     } catch (Exception _ex) {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }

@@ -42,11 +42,16 @@ AS
                                 pt.wUpdBy ,
                                 CASE WHEN @pLangCd = 'en-GB' THEN u.wName
                                      ELSE u.wCName
-                                END AS wUpdByName
+                                END AS wUpdByName,
+                                wOutstandAmt=pt.wTargetAmt-pt.wAmtDone,
+                                CASE WHEN @pLangCd = 'en-GB' THEN u_staff.wName
+                                     ELSE u_staff.wCName
+                                END AS wFollowStaffName 
                        FROM     dbo.ePointsTrading pt
                                 LEFT JOIN RollsMary.dbo.mAgent ag ON pt.wAgentCodeIn = ag.wAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = pt.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = pt.wCrtBy
+                                LEFT JOIN RollsMary.dbo.mUsr u_staff ON u_staff.RowID = pt.wFollowStaffRid
                                 LEFT JOIN CRM.dbo.mLookUp l_ptt ON l_ptt.wCode = pt.wTradingType
                                                               AND l_ptt.wType = 'POINTS_TRADING_TYPE'
                                                               AND l_ptt.wLangCd = @pLangCd

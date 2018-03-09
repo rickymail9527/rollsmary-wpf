@@ -67,7 +67,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wCreateDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.CreateAccountDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wIsShareholder, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.wShareholder}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" Header="{x:Static lang:Lang.wAgentLevel}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" Header="{x:Static lang:Lang.wAccountType}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" Header="{x:Static lang:Lang.wAccountType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Header="{x:Static lang:Lang.txtAccountCategory}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Header="{x:Static lang:Lang.wCrtAccountLocation}" />
                         <GridViewColumn CellTemplate="{StaticResource Template_LvlAgentCode}" Header="{x:Static lang:Lang.wUpLineAgent}" />

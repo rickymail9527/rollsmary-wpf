@@ -19,7 +19,7 @@ namespace CRM.DataTests.Features
     [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [NUnit.Framework.TestFixtureAttribute()]
     [NUnit.Framework.DescriptionAttribute("ActionAllotmentHotel")]
-    [NUnit.Framework.CategoryAttribute("mytag")]
+    [NUnit.Framework.CategoryAttribute("ActionAllotmentHotel")]
     public partial class ActionAllotmentHotelFeature
     {
         
@@ -33,7 +33,7 @@ namespace CRM.DataTests.Features
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
             TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "ActionAllotmentHotel", "\t房間配額數量管理", ProgrammingLanguage.CSharp, new string[] {
-                        "mytag"});
+                        "ActionAllotmentHotel"});
             testRunner.OnFeatureStart(featureInfo);
         }
         

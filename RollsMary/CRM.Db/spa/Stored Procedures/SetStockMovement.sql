@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spa].[SetStockMovement]
+﻿CREATE PROCEDURE [spa].[SetStockMovement]
     (
       @pXML XML ,
       @pMainCompNo INT ,
@@ -41,36 +40,50 @@ AS
         INTO    #sDataSet_SetStockMovement
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
         WITH (
-         RowID BIGINT, wOutWarehouseRid BIGINT, wOutUsrRid BIGINT, wOutDt DATETIME2, wInWarehouseRid BIGINT, wInUsrRid BIGINT, wInDt DATETIME2, wRemarks NVARCHAR(500), wMovementStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+          RowID BIGINT, 
+          wOutWarehouseRid BIGINT, 
+          wOutUsrRid BIGINT, 
+          wOutDt DATETIME2, 
+          wInWarehouseRid BIGINT, 
+          wInUsrRid BIGINT, 
+          wInDt DATETIME2,
+          wRemarks NVARCHAR(500), 
+          wMovementStatus VARCHAR(30), 
+          wStatus CHAR(1), 
+          wCrtDt DATETIME2, 
+          wCrtBy BIGINT, 
+          wUpdDt DATETIME2, 
+          wUpdBy BIGINT, 
+          RecordState VARCHAR(1));        
         BEGIN TRY	  
             -- check next step valid or not
             IF ( SELECT COUNT(*)
-                 FROM   #sDataSet_SetStockMovement ds
-                        INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
+                 FROM #sDataSet_SetStockMovement ds
+                 INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
                                                  AND p.wScopeType = 'STATE'
                                                  AND p.wCurrectStepValue = ds.wMovementStatus
-                 WHERE  p.wPreviousStepValue = ''
-                        AND ds.RecordState = 'I'
-               )
-                + ( SELECT  COUNT(*)
-                    FROM    #sDataSet_SetStockMovement ds
-                            INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
+                 WHERE p.wPreviousStepValue = ''
+                       AND ds.RecordState = 'I'
+               )+ 
+               ( SELECT COUNT(*)
+                 FROM #sDataSet_SetStockMovement ds
+                 INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
                                                      AND p.wScopeType = 'STATE'
                                                      AND p.wCurrectStepValue = ds.wMovementStatus
-                            INNER JOIN dbo.eStockMovement sm ON sm.RowID = ds.RowID
-                    WHERE   ( p.wPreviousStepValue = sm.wMovementStatus
-                              OR sm.wMovementStatus = ds.wMovementStatus
-                            )
-                            AND ds.RecordState = 'U'
-                  ) + ( SELECT  COUNT(*)
-                        FROM    #sDataSet_SetStockMovement ds
-                        WHERE   ds.RecordState = 'D'
-                      ) <> ( SELECT COUNT(*)
-                             FROM   #sDataSet_SetStockMovement
-                           )
+                 INNER JOIN dbo.eStockMovement sm ON sm.RowID = ds.RowID
+                 WHERE ( p.wPreviousStepValue = sm.wMovementStatus OR sm.wMovementStatus = ds.wMovementStatus )
+                        AND ds.RecordState = 'U'
+                ) + 
+                ( SELECT COUNT(*)
+                  FROM #sDataSet_SetStockMovement ds
+                  WHERE ds.RecordState = 'D'
+                ) <> 
+                ( SELECT COUNT(*)
+                  FROM #sDataSet_SetStockMovement
+                )
                 BEGIN			                    
-                    ;
-                    THROW 70002, 'process not allowed', 1;
+                  SET @pErrMsg=dbo.fnGetErroMsg('2002','zh-TW');
+                  THROW 70002, @pErrMsg, 1;
                 END;          
                     
             IF @sBeginTranCount = 0
@@ -78,33 +91,28 @@ AS
                     BEGIN TRAN;
                 END;
                 
-            IF EXISTS ( SELECT  1
-                        FROM    #sDataSet_SetStockMovement
-                        WHERE   RecordState = 'I' )
+            IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'I')
                 BEGIN
                     -- Set RowID by Sequence
-                    UPDATE  #sDataSet_SetStockMovement
-                    SET     RowID = 0
-                    WHERE   RecordState = 'I';
-                    SELECT  @sRecCount = COUNT(*)
-                    FROM    #sDataSet_SetStockMovement;
+                    UPDATE #sDataSet_SetStockMovement
+                    SET RowID = 0
+                    WHERE RecordState = 'I';
+                    SELECT @sRecCount = COUNT(*)
+                    FROM #sDataSet_SetStockMovement;
 
                     WHILE @sRuningIndex <= @sRecCount
-                        BEGIN
-                            IF EXISTS ( SELECT  1
-                                        FROM    #sDataSet_SetStockMovement
-                                        WHERE   RecordState = 'I'
-                                                AND wRowNum = @sRuningIndex )
-                                BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
-                                    UPDATE  #sDataSet_SetStockMovement
-                                    SET     RowID = @sRowID
-                                    WHERE   wRowNum = @sRuningIndex;
-                                END;
+                       BEGIN
+                         IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'I' AND wRowNum = @sRuningIndex )
+                            BEGIN
+                              EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+                              UPDATE #sDataSet_SetStockMovement
+                              SET RowID = @sRowID
+                               WHERE wRowNum = @sRuningIndex;
+                            END;
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;	
 
-                    INSERT  INTO [dbo].[eStockMovement]
+                    INSERT INTO [dbo].[eStockMovement]
                             ( RowID ,
                               wOutWarehouseRid ,
                               wOutUsrRid ,
@@ -120,70 +128,65 @@ AS
                               wUpdDt ,
                               wUpdBy
                             )
-                            SELECT  RowID ,
-                                    wOutWarehouseRid ,
-                                    wOutUsrRid ,
-                                    wOutDt ,
-                                    wInWarehouseRid ,
-                                    wInUsrRid ,
-                                    wInDt ,
-                                    wRemarks ,
-                                    wMovementStatus ,
-                                    wStatus ,
-                                    @sNow ,
-                                    wCrtBy ,
-                                    @sNow ,
-                                    wUpdBy
-                            FROM    #sDataSet_SetStockMovement
-                            WHERE   RecordState = 'I';
+                            SELECT RowID ,
+                                   wOutWarehouseRid ,
+                                   wOutUsrRid ,
+                                   wOutDt ,
+                                   wInWarehouseRid ,
+                                   wInUsrRid ,
+                                   wInDt ,
+                                   wRemarks ,
+                                   wMovementStatus ,
+                                   wStatus ,
+                                   @sNow ,
+                                   wCrtBy ,
+                                   @sNow ,
+                                   wUpdBy
+                            FROM #sDataSet_SetStockMovement
+                            WHERE RecordState = 'I';
                 END;
             
-            IF EXISTS ( SELECT  1
-                        FROM    #sDataSet_SetStockMovement
-                        WHERE   RecordState = 'U' )
+            IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'U' )
                 BEGIN
-                    UPDATE  sm_t
-                    SET     wOutWarehouseRid = tmp.wOutWarehouseRid ,
-                            wOutUsrRid = tmp.wOutUsrRid ,
-                            wOutDt = tmp.wOutDt ,
-                            wInWarehouseRid = tmp.wInWarehouseRid ,
-                            wInUsrRid = tmp.wInUsrRid ,
-                            wInDt = tmp.wInDt ,
-                            wRemarks = tmp.wRemarks ,
-                            wMovementStatus = tmp.wMovementStatus ,
-                            wStatus = tmp.wStatus ,
-                            wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
-                    FROM    [dbo].[eStockMovement] sm_t
-                            INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
-                    WHERE   tmp.RecordState = 'U';
+                  UPDATE sm_t
+                    SET wOutWarehouseRid = tmp.wOutWarehouseRid ,
+                        wOutUsrRid = tmp.wOutUsrRid ,
+                        wOutDt = tmp.wOutDt ,
+                        wInWarehouseRid = tmp.wInWarehouseRid ,
+                        wInUsrRid = tmp.wInUsrRid ,
+                        wInDt = tmp.wInDt ,
+                        wRemarks = tmp.wRemarks ,
+                        wMovementStatus = tmp.wMovementStatus ,
+                        wStatus = tmp.wStatus ,
+                        wUpdDt = @sNow ,
+                        wUpdBy = tmp.wUpdBy
+                    FROM [dbo].[eStockMovement] sm_t
+                    INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
+                    WHERE tmp.RecordState = 'U';
                 END;
 
-            IF EXISTS ( SELECT  1
-                        FROM    #sDataSet_SetStockMovement
-                        WHERE   RecordState = 'D' )
+            IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'D' )
                 BEGIN			
-                    UPDATE  sm_t
-                    SET     wStatus = 'T' ,
-                            wUpdDt = @sNow
-                    FROM    [dbo].[eStockMovement] sm_t
-                            INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
-                    WHERE   tmp.RecordState = 'D';
+                    UPDATE sm_t
+                    SET wStatus = 'T', wUpdDt = @sNow
+                    FROM [dbo].[eStockMovement] sm_t
+                    INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
+                    WHERE tmp.RecordState = 'D';
                 END;       
                 
             -- Recal Inventory
             SET @sRecalInventoryXML = ( SELECT DISTINCT
-                                                smd.wItemRid ,
-                                                tmp.wInWarehouseRid ,
-                                                tmp.wOutWarehouseRid ,
-                                                smi.wPurchaseRid
-                                        FROM    #sDataSet_SetStockMovement tmp
-                                                LEFT JOIN dbo.eStockMovementDtl smd ON smd.wStockMovementRid = tmp.RowID
-                                                LEFT JOIN dbo.eStockMovementItem smi ON smi.wStockMovementDtlRid = smd.RowID
+                                          smd.wItemRid ,
+                                          tmp.wInWarehouseRid ,
+                                          tmp.wOutWarehouseRid ,
+                                          smi.wPurchaseRid
+                                        FROM #sDataSet_SetStockMovement tmp
+                                        LEFT JOIN dbo.eStockMovementDtl smd ON smd.wStockMovementRid = tmp.RowID
+                                        LEFT JOIN dbo.eStockMovementItem smi ON smi.wStockMovementDtlRid = smd.RowID
                                         GROUP BY smd.wItemRid ,
-                                                tmp.wInWarehouseRid ,
-                                                tmp.wOutWarehouseRid ,
-                                                smi.wPurchaseRid
+                                                 tmp.wInWarehouseRid ,
+                                                 tmp.wOutWarehouseRid ,
+                                                 smi.wPurchaseRid
                                       FOR
                                         XML RAW('Record') ,
                                             ROOT('DataSet')

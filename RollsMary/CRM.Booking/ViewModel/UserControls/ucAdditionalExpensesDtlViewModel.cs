@@ -499,9 +499,11 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (ExpenseTypeResultLst != null && value != null) {
                     if (ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Any()) {
                         ExpenseTypeId = ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Select(s => s.RowID).FirstOrDefault();
+                        ExpenseSubTypeId = 0;
                     }
                 } else {
                     ExpenseTypeId = 0;
+                    ExpenseSubTypeId = 0;
                 }
             }
         }
@@ -1218,12 +1220,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                     _rt.wTicketType = "ADDITIONALEXPENSES";
                     _rt.wSeqNo = 1;
                     _rt.wStatus = "I";
-                    _rt.wCrtDt = DateTime.Now;
+                    _rt.wCrtDt = RollsMary.Share.Utils.Now;
                     _rt.wCrtBy = base.UpdateUserRid ?? 0;
                     //_rt.wUpdBy = (long)LoginInfo.wUserRid;
                     //_rt.wUpdBy = (long)base.UpdateUserRid;
                     _rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    _rt.wUpdDt = DateTime.Now;
+                    _rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (_rt.wLineGrp == null)
                         _rt.wLineGrp = string.Empty;
@@ -1266,7 +1268,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                    additionalExpensesModel.pAdditionalExpensesServiceCounter.wAsstBookerEmail, additionalExpensesModel.pAdditionalExpensesServiceCounter.wDeptFollwedCd, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffFollwedRid, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffTelephone, additionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone);
 
                 UcStrCounterAndAccountVM.IsEditMode = true;
-                UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
+                UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? DateTime.Now.Date : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
                 UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
 
                 UcDebitDateVM.wCancelDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDt;
@@ -1773,9 +1775,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid = -1;
                 AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid = -1;
             }
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = DateTime.Now;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = RollsMary.Share.Utils.Now;
             AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtBy = base.UpdateUserRid ?? 0;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = DateTime.Now;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = RollsMary.Share.Utils.Now;
             //AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)LoginInfo.wUserRid;
             AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)base.UpdateUserRid;
 
@@ -2092,7 +2094,6 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private async void LoadSubExpenseType(long expenseTypeRid) {
-            ExpenseSubTypeLst = await Task.Factory.StartNew(() => this.LoadExpenseSubType(expenseTypeRid));
 
             IsShowExpenseTypeSetting = false;
             if (!string.IsNullOrWhiteSpace(ExpenseTypeName)) {
@@ -2122,6 +2123,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsShowExpenseTypeSetting = false;
                 }
             }
+            ExpenseSubTypeLst = await Task.Factory.StartNew(() => this.LoadExpenseSubType(expenseTypeRid));
         }
 
         public void RefreshAdditionalExpensesDtlModel(AdditionalExpensesModel additionalExpensesModel) {

@@ -27,6 +27,10 @@ namespace CRM.Booking.Provider {
             RouteLst = _routeList;
         }
 
+        public HeliRouteSuggestionProvider(IEnumerable<Option> _routeList) {
+            this.RouteLst = _routeList;
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return RouteLst;
 

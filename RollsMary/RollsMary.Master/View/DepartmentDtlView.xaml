@@ -33,6 +33,14 @@
                             Text="{Binding wCode}" />
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCRMDeptCode}" />
+                        <TextBox
+                            Width="100"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wDeptCode_CRM}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLineGrp}" />
                         <TextBox
                             Width="100"

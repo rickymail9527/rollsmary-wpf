@@ -104,6 +104,7 @@
                             <RowDefinition Height="100"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>                            
                             <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
 
                         <Grid.ColumnDefinitions>
@@ -505,7 +506,16 @@
                             <TextBox Text="{Binding Path=CustWinLossData.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
                                      BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap"/>
                         </StackPanel>
-                        
+
+                        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="6"  Grid.ColumnSpan="2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtSMSRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding Path=CustWinLossData.wSMSRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                     BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap"/>
+                        </StackPanel>
+
                     </Grid>
                     
                     <!--Membership-->
