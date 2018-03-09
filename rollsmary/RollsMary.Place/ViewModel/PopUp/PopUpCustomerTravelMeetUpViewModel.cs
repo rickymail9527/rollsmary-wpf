@@ -1089,6 +1089,42 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             if (_rtn.msg != "OK") {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            } else {
+                string _contentChangeStr = Environment.NewLine;
+                bool isSendSMS = false;
+
+                Share.Models.SMS.SMSAgentUpdateChangeModel _org = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wNickName = _OrgNickName ?? ""
+                };
+
+                Share.Models.SMS.SMSAgentUpdateChangeModel _new = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wNickName = AgentDtlResult.wNickName ?? ""
+                };
+
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
+                if (isSendSMS) {
+                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+
+                    Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                    _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                    _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                    _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    _smsTmp.wCageCName = LoginInfo.wCageCName;
+                    _smsTmp.wCageEName = LoginInfo.wCageEName;
+                    _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                    _smsModel.pAgnetUpdateModel = _smsTmp;
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
             }
         }
 

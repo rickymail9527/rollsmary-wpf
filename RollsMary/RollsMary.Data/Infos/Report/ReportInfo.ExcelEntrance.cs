@@ -404,8 +404,8 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccQueFormDataSum(__valCollect);
                     break;
                 #endregion
-				
-				#region 戶口身份判定報表(RAGENTTYPERPT)
+
+                #region 戶口身份判定報表(RAGENTTYPERPT)
                 case "RAGENTTYPERPT":
                     _rpt = new ExRptAgentType(__valCollect);
                     break;
@@ -727,6 +727,12 @@ namespace RollsMary.Data.Infos {
                 #region MD Manage/Leader KPI
                 case "RMDMANAGEKPIRPT":
                     _rpt = new ExRptMDManageKpi(__valCollect);
+                    break;
+                #endregion
+
+                #region 最高本金開場報表
+                case "RMAXROLLINGKETRPT":
+                    _rpt = new ExRptMaxRollingKey(__valCollect);
                     break;
                 #endregion
 
@@ -1220,13 +1226,13 @@ namespace RollsMary.Data.Infos {
 
                 #region 場面數修改明細報表(PLACEDTLCHGRPT)
                 // 場面數修改明細報表
-				
+
                 case "PLACEDTLCHGRPT":
                     _rpt = new ExRptPlaceDtlChange(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
-				
+
 
                 #region 集團上下數報表
                 // 集團上下數報表
@@ -1234,18 +1240,15 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptCompWinLossRolling(__valCollect);
                     break;
                 #endregion
-                
+
 
                 case "RMARKERIOULOANDAYRPT":
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
                     break;
 
-
-                case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
-                    _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
-
+                case "AGENTMDCONTACTNOTERPT":
+                    _rpt = new AgentMDContactNoteRPT(__valCollect);
                     break;
-
 
                 default:
                     //PrintTest("Error Param");

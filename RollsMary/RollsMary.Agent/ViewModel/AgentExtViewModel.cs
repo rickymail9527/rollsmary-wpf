@@ -171,7 +171,26 @@ namespace RollsMary.Agent.ViewModel {
         private string __prevCityDesc;
         public string prevCityDesc { get { return __prevCityDesc; } set { Set(() => prevCityDesc, ref __prevCityDesc, value); } }
 
+        private string __prevPhotoGUID;
+        public string prevPhotoGUID { get { return __prevPhotoGUID; } set { Set(() => prevPhotoGUID, ref __prevPhotoGUID, value); } }
+
+        private string __prevEmail;
+        public string prevEmail { get { return __prevEmail; } set { Set(() => prevEmail, ref __prevEmail, value); } }
+
+        private string __prevQQ;
+        public string prevQQ { get { return __prevQQ; } set { Set(() => prevQQ, ref __prevQQ, value); } }
+
+        private string __prevWeChat;
+        public string prevWeChat { get { return __prevWeChat; } set { Set(() => prevWeChat, ref __prevWeChat, value); } }
+
+        private string __prevWhatsApp;
+        public string prevWhatsApp { get { return __prevWhatsApp; } set { Set(() => prevWhatsApp, ref __prevWhatsApp, value); } }
+
+        private string __prevLINE;
+        public string prevLINE { get { return __prevLINE; } set { Set(() => prevLINE, ref __prevLINE, value); } }
+
         private UcPhotoViewModel _ucPhotoVM;
+        private bool _NewPhoto = false;
 
         public UcPhotoViewModel UcPhotoVM {
             get {
@@ -350,6 +369,12 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (AgentDtlResult.wNationality == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
                     prevNationality = AgentDtlResult.wNationality;
+
+                    prevEmail = AgentDtlResult.wEmail;
+                    prevQQ = AgentDtlResult.wQQ;
+                    prevWeChat = AgentDtlResult.wWeChat;
+                    prevWhatsApp = AgentDtlResult.wWhatsapp;
+                    prevLINE = AgentDtlResult.wLine;
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
                 }
@@ -423,8 +448,11 @@ namespace RollsMary.Agent.ViewModel {
 
         #region private functions
         private async void SaveData() {
+            prevPhotoGUID = UcPhotoVM.wPhotoGuid ?? "";
+
             if (UcPhotoVM.NewPhoto && !string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossAgentCodeIn)) {
                 //UcPhotoVM.wRefRID = Convert.ToInt64(AgentExtByAgentCodeIn.wMDBossAgentCodeIn);
+                _NewPhoto = true;
                 UcPhotoVM.SaveFile(UcPhotoVM.wRefRID.ToString(), base.UpdateUserRid);
             }
 
@@ -466,45 +494,40 @@ namespace RollsMary.Agent.ViewModel {
                 _contentChangeStr += Environment.NewLine;
                 bool isSendSMS = false;
 
-                if (AgentDtlResult.wAgentType != AgentSummaryData.wAgentType) {
-                    _contentChangeStr += "<wtxtIdentity>： " + "<wtxtAgentType_" + AgentDtlResult.wAgentType + ">" +
-                        " -> " + "<wtxtAgentType_" + AgentSummaryData.wAgentType + ">" + Environment.NewLine;
-                    isSendSMS = true;
-                }
+                Share.Models.SMS.SMSAgentUpdateChangeModel _org = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wAgentType = AgentDtlResult.wAgentType,
+                    wMarketLevelType = prevMarketLevelType,
+                    wIsPatron = prevIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == prevNationality).Any() ? _countryList.Where(q => q.wCountryCode == prevNationality).FirstOrDefault().wCName : "",
+                    wProvince = prevProvinceDesc,
+                    wCity = prevCityDesc,
+                    wNickName = _oldNickName ?? "",
+                    wMDBossPhoto = prevPhotoGUID,
+                    wEmail = prevEmail,
+                    wQQ = prevQQ,
+                    wWeChat = prevWeChat,
+                    wWhatsApp = prevWhatsApp,
+                    wLINE = prevLINE
+                };
 
-                if (prevMarketLevelType != AgentExtByAgentCodeIn.wMarketLevelType) {
-                    _contentChangeStr += "<wtxtMarketLevelType>： " + (prevMarketLevelType != "STAR" ? "<wtxtNo>" : "<wtxtYes>") +
-                        " -> " + (AgentExtByAgentCodeIn.wMarketLevelType != "STAR" ? "<wtxtNo>" : "<wtxtYes>") + Environment.NewLine;
-                    isSendSMS = true;
-                }
+                Share.Models.SMS.SMSAgentUpdateChangeModel _new = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wAgentType = AgentSummaryData.wAgentType,
+                    wMarketLevelType = AgentExtByAgentCodeIn.wMarketLevelType,
+                    wIsPatron = AgentExtByAgentCodeIn.wIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).FirstOrDefault().wCName : "",
+                    wProvince = UcNationVM.EnteredProvince.wCName ?? "",
+                    wCity = UcNationVM.EnteredCity.wCName ?? "",
+                    wNickName = AgentSummaryData.wNickName ?? "",
+                    wMDBossPhoto = _NewPhoto ? DateTime.UtcNow.Ticks.ToString() : prevPhotoGUID, //UcPhotoVM.wPhotoGuid,
+                    wEmail = AgentDtlResult.wEmail,
+                    wQQ = AgentDtlResult.wQQ,
+                    wWeChat = AgentDtlResult.wWeChat,
+                    wWhatsApp = AgentDtlResult.wWhatsapp,
+                    wLINE = AgentDtlResult.wLine
+                };
 
-                if (prevIsPatron != AgentExtByAgentCodeIn.wIsPatron) {
-                    _contentChangeStr += "<wtxtAgentPatron>： " + (prevIsPatron == 'Y' ? "<wtxtYes>" : "<wtxtNo>") +
-                        " -> " + (AgentExtByAgentCodeIn.wIsPatron == 'Y' ? "<wtxtYes>" : "<wtxtNo>") + Environment.NewLine;
-                    isSendSMS = true;
-                }
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
 
-                if (prevNationality != AgentDtlResult.wNationality) {
-                    _fromValue = _countryList.Where(q => q.wCountryCode == prevNationality).Any() ? _countryList.Where(q => q.wCountryCode == prevNationality).FirstOrDefault().wCName : "";
-                    _toValue = _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).FirstOrDefault().wCName : "";
-                    _contentChangeStr += "<wtxtAgentNationality> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
-                    isSendSMS = true;
-                }
-
-                if (prevProvinceCode != AgentExtByAgentCodeIn.wProvinceCode) {
-                    _fromValue = prevProvinceDesc;
-                    _toValue = UcNationVM.EnteredProvince.wCName ?? ""; // AgentExtByAgentCodeIn.wProvinceDesc;
-
-                    _contentChangeStr += "<wtxtAgentProvince> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
-                    isSendSMS = true;
-                }
-                if (prevCityCode != AgentExtByAgentCodeIn.wCityCode) {
-                    _fromValue = prevCityDesc;
-                    _toValue = UcNationVM.EnteredCity.wCName ?? ""; // AgentExtByAgentCodeIn.wCityDesc;
-
-                    _contentChangeStr += "<wtxtAgentCity> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
-                    isSendSMS = true;
-                }
                 if (_msg == "OK") {
                     //OP#12731 - 代理,玩家及股東級別
                     //20180130 - 將不會上Live因此Comment
