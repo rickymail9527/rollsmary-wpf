@@ -34,7 +34,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             public decimal wExpireDue { get; set; }
             public decimal wMaxCustCapital { get; set; }
             public decimal wPlaceCnt { get; set; }
-
+            public decimal wCash { get; set; }
+            public decimal wMarker { get; set; }
         }
 
         private int __currRow;
@@ -1033,8 +1034,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["P3"].Value = "<" + Lang.txtMDWinlossData + ">";
             _ws.Cells["V2"].Value = Lang.global_txtShortenOperation;
             _ws.Cells["W3"].Value = "<" + Lang.txtMDWinlossData + ">";
-            _ws.Cells["AC2"].Value = Lang.global_txtShortenForeign;
-            _ws.Cells["AD3"].Value = "<" + Lang.txtMDWinlossData + ">";
+            _ws.Cells["AA2"].Value = Lang.global_txtShortenForeign;
+            _ws.Cells["AB3"].Value = "<" + Lang.txtMDWinlossData + ">";
             SetSheet2TitleStyle(_ws);
 
             //Column Name
@@ -1141,7 +1142,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Columns["G"].Width = 500;
             ws.Columns["N"].Width = 500;
             ws.Columns["U"].Width = 500;
-            ws.Columns["AB"].Width = 500;
+            ws.Columns["Z"].Width = 500;
 
        
 
@@ -1154,10 +1155,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells.GetSubrangeAbsolute(2, 15, 2, 17).Merged = true;
 
             ws.Cells.GetSubrangeAbsolute(1, 21, 2, 21).Merged = true;
-            ws.Cells.GetSubrangeAbsolute(2, 22, 2, 26).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(2, 22, 2, 24).Merged = true;
 
-            ws.Cells.GetSubrangeAbsolute(1, 28, 2, 28).Merged = true;
-            ws.Cells.GetSubrangeAbsolute(2, 29, 2, 31).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 26, 2, 26).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(2, 27, 2, 29).Merged = true;
 
 
             ws.Cells["B2"].Style = _style1;
@@ -1171,8 +1172,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["V2"].Style = _style2;
             ws.Cells["W3"].Style = _style3;
             _style2.Font.Color = Color.FromArgb(151, 71, 6);
-            ws.Cells["AC2"].Style = _style2;
-            ws.Cells["AD3"].Style = _style3;
+            ws.Cells["AA2"].Style = _style2;
+            ws.Cells["AB3"].Style = _style3;
 
         }
         private GetDtlTableColor GetDtlTableColorByType(string pType) {
@@ -1204,14 +1205,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     GetDtlTableColor.wRowColor = Color.FromArgb(235, 241, 222);
                     GetDtlTableColor.wAnnualColor = Color.FromArgb(0, 176, 80);
                     GetDtlTableColor.wStarColumn = 21;
-                    GetDtlTableColor.wEndColumn = 26;
+                    GetDtlTableColor.wEndColumn = 24;
                     break;
                 case "F":
                     GetDtlTableColor.wColumnHeaderColor = Color.FromArgb(247, 150, 70);
                     GetDtlTableColor.wRowColor = Color.FromArgb(253, 233, 217);
                     GetDtlTableColor.wAnnualColor = Color.FromArgb(151, 71, 6);
-                    GetDtlTableColor.wStarColumn = 28;
-                    GetDtlTableColor.wEndColumn = 33;
+                    GetDtlTableColor.wStarColumn = 26;
+                    GetDtlTableColor.wEndColumn = 29;
                     break;
             }
             return GetDtlTableColor;
@@ -1352,21 +1353,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Y":
                     //Y Column
                     pWS.Cells["V" + pCurRow].Value = pValue1;
-                    pWS.Cells["W" + pCurRow].Value = pValue2;
-                    pWS.Cells["X" + pCurRow].Value = pValue3;
-                    pWS.Cells["Y" + pCurRow].Value = pValue4;
-                    pWS.Cells["Z" + pCurRow].Value = pValue5;
-                    pWS.Cells["AA" + pCurRow].Value = pValue6;
+                  //  pWS.Cells["W" + pCurRow].Value = pValue2;
+                  //  pWS.Cells["X" + pCurRow].Value = pValue3;
+                    pWS.Cells["W" + pCurRow].Value = pValue4;
+                    pWS.Cells["X" + pCurRow].Value = pValue5;
+                    pWS.Cells["Y" + pCurRow].Value = pValue6;
                     break;
 
                 case "F":
                     //F Column
-                    pWS.Cells["AC" + pCurRow].Value = pValue1;
-                    pWS.Cells["AD" + pCurRow].Value = pValue2;
-                    pWS.Cells["AE" + pCurRow].Value = pValue3;
-                    pWS.Cells["AF" + pCurRow].Value = pValue4;
-                    pWS.Cells["AG" + pCurRow].Value = pValue5;
-                    pWS.Cells["AH" + pCurRow].Value = pValue6;
+                    pWS.Cells["AA" + pCurRow].Value = pValue1;
+                  //  pWS.Cells["AD" + pCurRow].Value = pValue2;
+                  //  pWS.Cells["AE" + pCurRow].Value = pValue3;
+                    pWS.Cells["AB" + pCurRow].Value = pValue4;
+                    pWS.Cells["AC" + pCurRow].Value = pValue5;
+                    pWS.Cells["AD" + pCurRow].Value = pValue6;
                     break;
 
                 default:
@@ -1393,6 +1394,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string PlaceCnt = FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
             string MaxCustCapital = FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
 
+            string cash = FormatDtlAmountDisplay("Cash", pGetMDWinDTLResult.wCash);
+            string marker = FormatDtlAmountDisplay("Marker", pGetMDWinDTLResult.wMarker);
+
             switch (pType) {
                 case "I":
                     pWS.Cells["B" + pCurRow].Value = pMthColVal;
@@ -1403,19 +1407,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     break;
                 case "A":
                     pWS.Cells["H" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["I" + pCurRow].Value = 0; //現金
-                    pWS.Cells["J" + pCurRow].Value = 0; //殺數比
+                    pWS.Cells["I" + pCurRow].Value = cash;
+                    pWS.Cells["J" + pCurRow].Value = marker;
                     pWS.Cells["K" + pCurRow].Value = Rolling;
                     pWS.Cells["L" + pCurRow].Value = WinLoss;
                     pWS.Cells["M" + pCurRow].Value = WinLossPercert;
-                    //pWS.Cells["L" + pCurRow].Value = ReturnM;
-                    //pWS.Cells["M" + pCurRow].Value = ExpireDue;
                     break;
                 case "B":
                     //B Column
                     pWS.Cells["O" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["P" + pCurRow].Value = 0; //現金
-                    pWS.Cells["Q" + pCurRow].Value = 0; //殺數比
+                    pWS.Cells["P" + pCurRow].Value = cash;
+                    pWS.Cells["Q" + pCurRow].Value = marker;
                     pWS.Cells["R" + pCurRow].Value = Rolling;
                     pWS.Cells["S" + pCurRow].Value = WinLoss;
                     pWS.Cells["T" + pCurRow].Value = WinLossPercert;
@@ -1424,21 +1426,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Y":
                     //Y Column
                     pWS.Cells["V" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["W" + pCurRow].Value = 0; //現金
-                    pWS.Cells["X" + pCurRow].Value = 0; //殺數比
-                    pWS.Cells["Y" + pCurRow].Value = Rolling;
-                    pWS.Cells["Z" + pCurRow].Value = WinLoss;
-                    pWS.Cells["AA" + pCurRow].Value = WinLossPercert;
+                   // pWS.Cells["W" + pCurRow].Value = cash;
+                    //pWS.Cells["X" + pCurRow].Value = marker;
+                    pWS.Cells["W" + pCurRow].Value = Rolling;
+                    pWS.Cells["X" + pCurRow].Value = WinLoss;
+                    pWS.Cells["Y" + pCurRow].Value = WinLossPercert;
                     break;
 
                 case "F":
                     //F Column
-                    pWS.Cells["AC" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["AD" + pCurRow].Value = 0; //現金
-                    pWS.Cells["AE" + pCurRow].Value = 0; //殺數比
-                    pWS.Cells["AF" + pCurRow].Value = Rolling;
-                    pWS.Cells["AG" + pCurRow].Value = WinLoss;
-                    pWS.Cells["AH" + pCurRow].Value = WinLossPercert;
+                    pWS.Cells["AA" + pCurRow].Value = pMthColVal;
+                  //  pWS.Cells["AD" + pCurRow].Value = cash;
+                 //   pWS.Cells["AE" + pCurRow].Value = marker;
+                    pWS.Cells["AB" + pCurRow].Value = Rolling;
+                    pWS.Cells["AC" + pCurRow].Value = WinLoss;
+                    pWS.Cells["AD" + pCurRow].Value = WinLossPercert;
                     break;
 
                 default:
@@ -1449,10 +1451,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private string FormatDtlAmountDisplay(string pAmountType, decimal pValue) {
             if (pValue != 0) {
                 switch (pAmountType) {
-                    case "Rolling":
                     case "WinLoss":
                     case "ReturnM":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                    case "Cash":
+                    case "Marker":
+                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
                         break;
                     case "PlaceCnt":
                     case "ExpireDue":
@@ -1463,6 +1466,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         break;
                     case "WinLossPercert":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";
+                        break;
+                    case "Rolling":
+                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
 
                 }
@@ -1480,6 +1486,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             result.wExpireDue = 0;
             result.wMaxCustCapital = 0;
             result.wPlaceCnt = 0;
+            result.wCash = 0;
+            result.wMarker = 0;
 
             if (pLst.Count() > 0) {
                 var Lst = pLst.Where(x => x.wShowType.Equals(pType) && x.wYearMth.Equals(pYearMth)).FirstOrDefault();
@@ -1497,6 +1505,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                                         && x.wYearMth.Equals(pYearMth)).FirstOrDefault()?.wValue ?? 0);
                     result.wPlaceCnt = Convert.ToDecimal(pLst.Where(x => x.wShowType.Equals(pType) && x.wAmountType.Equals("PlaceCnt")
                                         && x.wYearMth.Equals(pYearMth)).FirstOrDefault()?.wValue ?? 0);
+                    result.wCash = Convert.ToDecimal(pLst.Where(x => x.wShowType.Equals(pType) && x.wAmountType.Equals("Cash")
+                                       && x.wYearMth.Equals(pYearMth)).FirstOrDefault()?.wValue ?? 0);
+                    result.wMarker = Convert.ToDecimal(pLst.Where(x => x.wShowType.Equals(pType) && x.wAmountType.Equals("Marker")
+                                      && x.wYearMth.Equals(pYearMth)).FirstOrDefault()?.wValue ?? 0);
                 }
             }
 
@@ -1511,6 +1523,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             result.wExpireDue = 0;
             result.wPlaceCnt = 0;
             result.wMaxCustCapital = 0;
+            result.wMarker = 0;
+            result.wCash = 0;
 
             if (pLst.Count() > 0) {
                 var Lst = pLst.Where(x => x.wShowType.Equals(pType)
@@ -1531,12 +1545,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     decimal TotalMaxCustCapital = Convert.ToDecimal(pLst.Where(x => x.wShowType.Equals(pType) && x.wAmountType.Equals("MaxCustCapital")
                                 && x.wYearMth.Substring(0, 4).Equals(pYear.ToString())).Max(x => x.wValue));
 
+                    decimal TotalCash = Convert.ToDecimal(pLst.Where(x => x.wShowType.Equals(pType) && x.wAmountType.Equals("Cash")
+                               && x.wYearMth.Substring(0, 4).Equals(pYear.ToString())).Sum(x => x.wValue));
+                    decimal TotalMarker = Convert.ToDecimal(pLst.Where(x => x.wShowType.Equals(pType) && x.wAmountType.Equals("Marker")
+                               && x.wYearMth.Substring(0, 4).Equals(pYear.ToString())).Sum(x => x.wValue));
+
                     result.wRolling = TotalRolling;
                     result.wWinLoss = TotalWinLoss;
                     result.wReturnM = TotalReturnM;
                     result.wExpireDue = TotalExpireDue;
                     result.wPlaceCnt = TotalPlaceCnt;
                     result.wMaxCustCapital = TotalMaxCustCapital;
+                    result.wCash = TotalCash;
+                    result.wMarker = TotalMarker;
                 }
             }
 
