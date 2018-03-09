@@ -25610,6 +25610,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Marker.
+        /// </summary>
+        public static string txtEngMarker {
+            get {
+                return ResourceManager.GetString("txtEngMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 應酬.
         /// </summary>
         public static string txtEntertain {
@@ -42881,6 +42890,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSameOperateRefNo {
             get {
                 return ResourceManager.GetString("txtSameOperateRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 六.
+        /// </summary>
+        public static string txtSaturday {
+            get {
+                return ResourceManager.GetString("txtSaturday", resourceCulture);
             }
         }
         

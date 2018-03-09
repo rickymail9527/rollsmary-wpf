@@ -25170,6 +25170,7 @@
   </data>
   <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
     <value>此電話號碼未有登錄apps</value>
+  </data>
   <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
     <value>凍結柴本金(萬)</value>
   </data>
@@ -26208,6 +26209,7 @@
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
   </data>
+  <data name="wExpiryYearMth" xml:space="preserve">
     <value>到期月份</value>
   </data>
   <data name="txtBonusRate" xml:space="preserve">
@@ -26226,6 +26228,7 @@
     <value>等於或細於</value>
   </data>
   <data name="txtPercentageSign" xml:space="preserve">
+    <value>%</value>
   </data>
   <data name="txtBonusRateInPercent" xml:space="preserve">
     <value>分紅比例%</value>
