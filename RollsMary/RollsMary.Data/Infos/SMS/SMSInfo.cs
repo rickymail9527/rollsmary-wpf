@@ -1061,6 +1061,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _telbCust.wTelbRolling = pRt.pRolling;
                                 _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
                                 _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                                if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
+                                    _telbCust.wShowRollingAmt = true;
+                                } else {
+                                    _telbCust.wShowRollingAmt = false;
+                                }
                                 //_cust.wTelbCreditAvaliable = ObjectContext.spqGetTelbCustCredit(_data.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
                                 _smsDataObj = _telbCust;
                                 break;
@@ -1143,6 +1148,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
                                 _SMSTelBStart.wTableCheckOutAmt = pRt.wTableCheckOutAmt;
                                 _SMSTelBStart.wWinLossAmt = pRt.wWinLossAmt;
+                                if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
+                                    _SMSTelBStart.wShowRollingAmt = true;
+                                } else {
+                                    _SMSTelBStart.wShowRollingAmt = false;
+                                }
                                 _smsDataObj = _SMSTelBStart;
                                 break;
                             #endregion
