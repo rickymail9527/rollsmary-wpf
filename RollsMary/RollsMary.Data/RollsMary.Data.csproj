@@ -722,6 +722,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
@@ -784,6 +785,7 @@
     <Compile Include="Infos\Report\ReportInfo.Function.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part1.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part2.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMaxRollingKey.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRolling1Report.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRollingAllReport.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRollingDetailsReport.cs" />

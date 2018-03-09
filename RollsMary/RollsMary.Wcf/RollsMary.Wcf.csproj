@@ -342,6 +342,8 @@
     <Content Include="ExcelTemplate\RptAccountingIncomeDividend.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingCompSalary.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingSharedItem.xlsx" />
+    <Content Include="ExcelTemplate\AgentMDContactNoteRPT.xlsx" />
+    <Content Include="ExcelTemplate\RptMaxRollingKey.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

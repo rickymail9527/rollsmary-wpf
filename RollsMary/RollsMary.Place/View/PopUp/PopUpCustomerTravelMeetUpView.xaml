@@ -148,7 +148,11 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wOutDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}, Converter={converter:DateTimeConverter}}" Header="{x:Static lang:Lang.wOutDateTime}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wOnSiteContactByCName}" Header="{x:Static lang:Lang.txtMDOnSiteContacter}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtMDFollower}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wContactUpdByCName}" Header="{x:Static lang:Lang.txtFollower}" />
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding wContactUpdByCName}" Header="{x:Static lang:Lang.txtFollower}" />-->
+                                <GridViewColumn DisplayMemberBinding="{Binding wLastUpdateUsrCName}" Header="{x:Static lang:Lang.txtLastUpdateUsr}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={converter:DateTimeConverter}}" Header="{x:Static lang:Lang.wModifiedDate}" />
+                                
+                                
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>
@@ -611,24 +615,13 @@
                                 Grid.Column="5"
                                 Margin="10,10,0,0"
                                 Orientation="Vertical"
-                                Visibility="{Binding IsShowFollow, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <!--<TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txSwapContactMethod}" />-->
-                                <!--<uc:UcListView DataContext="{Binding ReferralFollowListVM}" />-->
-                                <!--<ComboBox
-                                Width="150"
-                                HorizontalAlignment="Left"
-                                DisplayMemberPath="Title"
-                                IsEnabled="True"
-                                ItemsSource="{x:Static opt:ReferralFollowOptLst.Options}"
-                                SelectedIndex="0"
-                                SelectedValue="{Binding ReferralFollowKey}"
-                                SelectedValuePath="Key"
-                                Style="{StaticResource CRM_Combobox}" />-->
+                                >
+                               
                                 <uc:UcListV2View DataContext="{Binding SwitchedCommCB}" />
 
                             </StackPanel>
 
-                            <StackPanel
+                            <!--<StackPanel
                                 Grid.Row="0"
                                 Grid.Column="5"
                                 Margin="10,10,0,0"
@@ -645,7 +638,7 @@
                                     MaxLength="50"
                                     Text="{Binding SwitchedCommStr}"
                                     TextWrapping="Wrap" />
-                            </StackPanel>
+                            </StackPanel>-->
 
 
                             <!--  row 1  -->

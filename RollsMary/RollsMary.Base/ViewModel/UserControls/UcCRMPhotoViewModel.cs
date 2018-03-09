@@ -268,6 +268,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 _PhotoItem = _PhotoItemList.Where(x => x.wType.Equals("ID")).FirstOrDefault();
                 curPhotoItem = _PhotoItem;
 
+                SetActiveBtn("ID");
+
 
 
             } catch (Exception ex) {

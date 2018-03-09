@@ -31440,7 +31440,7 @@ namespace RollsMary.Place.PlaceService {
         private string wAgentTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wBPlayRatioField;
+        private System.Nullable<decimal> wBPlayRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
@@ -31467,7 +31467,7 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<int> wCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wContactUpdByField;
@@ -31500,7 +31500,7 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wCustWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wDateField;
+        private System.Nullable<System.DateTime> wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wDaysAfterLastCheckInField;
@@ -31536,6 +31536,9 @@ namespace RollsMary.Place.PlaceService {
         private bool wIsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLastUpdateUsrCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31554,7 +31557,7 @@ namespace RollsMary.Place.PlaceService {
         private string wMarketLevelTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wMthInterestAmtField;
+        private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wMthRollCountField;
@@ -31635,7 +31638,7 @@ namespace RollsMary.Place.PlaceService {
         private string wRollCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRollingField;
+        private System.Nullable<decimal> wRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingKeyField;
@@ -31644,10 +31647,10 @@ namespace RollsMary.Place.PlaceService {
         private string wSetTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wShareAmtField;
+        private System.Nullable<decimal> wShareAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wShiftField;
+        private System.Nullable<char> wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wShowMarketLevelTypeField;
@@ -31662,16 +31665,16 @@ namespace RollsMary.Place.PlaceService {
         private string wSort3Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
+        private System.Nullable<char> wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatus_PlaceField;
+        private System.Nullable<char> wStatus_PlaceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatus_SMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wStoreCashChipField;
+        private System.Nullable<decimal> wStoreCashChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wTelbSessionIDField;
@@ -31829,7 +31832,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wBPlayRatio {
+        public System.Nullable<decimal> wBPlayRatio {
             get {
                 return this.wBPlayRatioField;
             }
@@ -31946,7 +31949,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -32089,7 +32092,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wDate {
+        public System.Nullable<System.DateTime> wDate {
             get {
                 return this.wDateField;
             }
@@ -32245,6 +32248,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLastUpdateUsrCName {
+            get {
+                return this.wLastUpdateUsrCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLastUpdateUsrCNameField, value) != true)) {
+                    this.wLastUpdateUsrCNameField = value;
+                    this.RaisePropertyChanged("wLastUpdateUsrCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLineGrp {
             get {
                 return this.wLineGrpField;
@@ -32323,7 +32339,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wMthInterestAmt {
+        public System.Nullable<decimal> wMthInterestAmt {
             get {
                 return this.wMthInterestAmtField;
             }
@@ -32674,7 +32690,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRolling {
+        public System.Nullable<decimal> wRolling {
             get {
                 return this.wRollingField;
             }
@@ -32713,7 +32729,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wShareAmt {
+        public System.Nullable<decimal> wShareAmt {
             get {
                 return this.wShareAmtField;
             }
@@ -32726,7 +32742,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wShift {
+        public System.Nullable<char> wShift {
             get {
                 return this.wShiftField;
             }
@@ -32791,7 +32807,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
+        public System.Nullable<char> wStatus {
             get {
                 return this.wStatusField;
             }
@@ -32804,7 +32820,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus_Place {
+        public System.Nullable<char> wStatus_Place {
             get {
                 return this.wStatus_PlaceField;
             }
@@ -32830,7 +32846,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wStoreCashChip {
+        public System.Nullable<decimal> wStoreCashChip {
             get {
                 return this.wStoreCashChipField;
             }
