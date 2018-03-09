@@ -74,7 +74,8 @@ namespace RollsMary.Accounting.ViewModel {
 
         public override void Run_SearchCommand() {
             UcPagerVM.PageNum = 1;
-            LoadData();
+            UcPagerVM_Group.PageNum = 1;
+            LoadData();            
             LoadData_Group();
             base.Run_SearchCommand();
         }

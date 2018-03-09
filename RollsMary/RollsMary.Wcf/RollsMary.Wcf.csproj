@@ -369,6 +369,7 @@
     <Compile Include="ResponseModels\Accounting\GetAccountingIncomeItemRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingConditionLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscItemRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingIncomeLstByGrpRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstByGrpRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingIncomeLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstRp.cs" />

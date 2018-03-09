@@ -51911,7 +51911,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉碼倍數分紅記錄.
+        ///   Looks up a localized string similar to 股東分紅比例設定記錄.
         /// </summary>
         public static string typeBONUSRATESETDTL_Core {
             get {

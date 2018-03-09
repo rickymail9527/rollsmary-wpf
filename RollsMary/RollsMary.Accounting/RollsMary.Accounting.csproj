@@ -449,6 +449,9 @@
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstByGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

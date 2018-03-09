@@ -26,7 +26,9 @@ namespace RollsMary.Accounting.ViewModel {
         private IAccountingRepository __repository = new AccountingRepository();
         private string __curYearMth = "";
         private string __curLocationGrp = "";
+        private string __curLocationGrpName = "";
         private string __curGrp = "INCOME";
+        private string __showType = "";
         #endregion
 
         #region Constructor
@@ -45,28 +47,57 @@ namespace RollsMary.Accounting.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, false);
 
             if (ParamIn != null && ParamIn.bData != null) {
-                GetAccountingIncomeLstResult _rc = new GetAccountingIncomeLstResult();
-                _rc = (GetAccountingIncomeLstResult)ParamIn.bData;
-                __curLocationGrp = _rc.wLocationGrp;
-                __curYearMth = _rc.wYearMth;
-                SetDtlTitleName(Lang.typeINCOMEDTL_Core + ": " + _rc.wLocationName + " - " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                __showType = ParamIn.bType;
+                if (__showType == "LOCATION") {
+                    GetAccountingIncomeLstResult _rc = new GetAccountingIncomeLstResult();
+                    _rc = (GetAccountingIncomeLstResult)ParamIn.bData;
+                    __curLocationGrp = _rc.wLocationGrp;
+                    __curLocationGrpName = _rc.wLocationName + " - ";
+                    __curYearMth = _rc.wYearMth;
+                    IsVisGroup = Visibility.Collapsed;
+                    IsVisOther = Visibility.Visible;
 
-                if (__curLocationGrp == "mac01") {
-                    IsVisCard = Visibility.Visible;
-                    IsVisWinLossDividends = Visibility.Visible;
-                    IsVisWynnPointComm = Visibility.Visible;
-                } else if (__curLocationGrp == "philip02") {
+                    if (__curLocationGrp == "philip02") {
+                        IsVisCard = Visibility.Collapsed;
+                        IsVisExpCard = Visibility.Collapsed;
+                        IsVisWinLossDividends = Visibility.Collapsed;
+                        IsVisWynnPointComm = Visibility.Collapsed;
+                    } else {
+                        IsVisWinLoss = Visibility.Visible;
+                        IsVisTips = Visibility.Visible;
+                        IsVisTipsDistribute = Visibility.Visible;
+                        IsVisCard = Visibility.Visible;
+                        IsVisExpCard = Visibility.Visible;
+                        IsVisWynnPointComm = Visibility.Visible;
+                        IsVisWinLossDividends = Visibility.Visible;
+                    }
+
+                } else {
+                    GetAccountingIncomeLstByGrpResult _rc = new GetAccountingIncomeLstByGrpResult();
+                    _rc = (GetAccountingIncomeLstByGrpResult)ParamIn.bData;
+                    __curLocationGrp = "";
+                    __curLocationGrpName = "";
+                    __curYearMth = _rc.wYearMth;
+                    IsVisGroup = Visibility.Visible;
+
+                    IsVisWinLoss = Visibility.Collapsed;
+                    IsVisTips = Visibility.Collapsed;
+                    IsVisTipsDistribute = Visibility.Collapsed;
                     IsVisCard = Visibility.Collapsed;
+                    IsVisExpCard = Visibility.Collapsed;
                     IsVisWinLossDividends = Visibility.Collapsed;
                     IsVisWynnPointComm = Visibility.Collapsed;
+                    IsVisWinLossDividends = Visibility.Collapsed;
+                    IsVisWynnPointComm = Visibility.Collapsed;
+                    IsVisOther = Visibility.Collapsed;
                 }
-
+                SetDtlTitleName(Lang.typeINCOMEDTL_Core + ": " + __curLocationGrpName + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
                 LoadData();
-            }
-            IsInitState = false;
-            base.Preload();
-        }
 
+                IsInitState = false;
+                base.Preload();
+            }
+        }
         public override bool Before_SaveCommand() {
             return base.Before_SaveCommand();
         }
@@ -187,6 +218,15 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ObservableCollection<IncomeRowItemModel> _AccountingIncomeTitleByGrp;
+        public ObservableCollection<IncomeRowItemModel> AccountingIncomeTitleByGrp {
+            get { return _AccountingIncomeTitleByGrp; }
+            set {
+                Set(() => AccountingIncomeTitleByGrp, ref _AccountingIncomeTitleByGrp, value);
+                RaisePropertyChanged("AccountingIncomeTitleByGrp");
+            }
+        }
+
         private ObservableCollection<IncomeRowItemModel> _AccountingIncomeList_WinLoss;
         public ObservableCollection<IncomeRowItemModel> AccountingIncomeList_WinLoss {
             get { return _AccountingIncomeList_WinLoss; }
@@ -259,12 +299,52 @@ namespace RollsMary.Accounting.ViewModel {
                 RaisePropertyChanged("AccountingIncomeList_Other");
             }
         }
+        private ObservableCollection<IncomeRowItemModel> _AccountingIncomeListByGrp;
+        public ObservableCollection<IncomeRowItemModel> AccountingIncomeListByGrp {
+            get { return _AccountingIncomeListByGrp; }
+            set {
+                Set(() => AccountingIncomeListByGrp, ref _AccountingIncomeListByGrp, value);
+                RaisePropertyChanged("AccountingIncomeListByGrp");
+            }
+        }
+
+        private Visibility _IsVisWinLoss = Visibility.Collapsed;
+        public Visibility IsVisWinLoss {
+            get { return _IsVisWinLoss; }
+            set {
+                Set(() => IsVisWinLoss, ref _IsVisWinLoss, value);
+            }
+        }
+
+        private Visibility _IsVisTips = Visibility.Collapsed;
+        public Visibility IsVisTips {
+            get { return _IsVisTips; }
+            set {
+                Set(() => IsVisTips, ref _IsVisTips, value);
+            }
+        }
+
+        private Visibility _IsVisTipsDistribute = Visibility.Collapsed;
+        public Visibility IsVisTipsDistribute {
+            get { return _IsVisTipsDistribute; }
+            set {
+                Set(() => IsVisTipsDistribute, ref _IsVisTipsDistribute, value);
+            }
+        }
 
         private Visibility _IsVisCard = Visibility.Collapsed;
         public Visibility IsVisCard {
             get { return _IsVisCard; }
             set {
                 Set(() => IsVisCard, ref _IsVisCard, value);
+            }
+        }
+
+        private Visibility _IsVisExpCard = Visibility.Collapsed;
+        public Visibility IsVisExpCard {
+            get { return _IsVisExpCard; }
+            set {
+                Set(() => IsVisExpCard, ref _IsVisExpCard, value);
             }
         }
 
@@ -283,6 +363,21 @@ namespace RollsMary.Accounting.ViewModel {
                 Set(() => IsVisWinLossDividends, ref _IsVisWinLossDividends, value);
             }
         }
+        private Visibility _IsVisOther = Visibility.Collapsed;
+        public Visibility IsVisOther {
+            get { return _IsVisOther; }
+            set {
+                Set(() => IsVisOther, ref _IsVisOther, value);
+            }
+        }
+
+        private Visibility _IsVisGroup = Visibility.Collapsed;
+        public Visibility IsVisGroup {
+            get { return _IsVisGroup; }
+            set {
+                Set(() => IsVisGroup, ref _IsVisGroup, value);
+            }
+        }
 
         #endregion
 
@@ -290,27 +385,31 @@ namespace RollsMary.Accounting.ViewModel {
         private void LoadData() {
             LoadIncomeData();
             LoadIncomeItemData();
-            LoadIncomeTitle_WinLoss();
-            LoadIncomeData_WinLoss();
-            LoadIncomeTitle_Tips();
-            LoadIncomeData_Tips();
-            LoadIncomeTitle_Tips_Distribute();
-            LoadIncomeData_Tips_Distribute();
+            if (__showType == "LOCATION") {
+                LoadIncomeTitle_WinLoss();
+                LoadIncomeData_WinLoss();
+                LoadIncomeTitle_Tips();
+                LoadIncomeData_Tips();
+                LoadIncomeTitle_Tips_Distribute();
+                LoadIncomeData_Tips_Distribute();
+                LoadIncomeTitle_ExpenseCard();
+                LoadIncomeData_ExpenseCard();
 
-            LoadIncomeTitle_ExpenseCard();
-            LoadIncomeData_ExpenseCard();
+                if (__curLocationGrp != "philip02") {
+                    LoadIncomeTitle_WynnPointComm();
+                    LoadIncomeData_WynnPointComm();
+                    LoadIncomeTitle_Card();
+                    LoadIncomeData_Card();
+                    LoadIncomeTitle_WinLossDividends();
+                    LoadIncomeData_WinLossDividends();
+                }
 
-            if (__curLocationGrp != "philip02") {
-                LoadIncomeTitle_WynnPointComm();
-                LoadIncomeData_WynnPointComm();
-                LoadIncomeTitle_Card();
-                LoadIncomeData_Card();
-                LoadIncomeTitle_WinLossDividends();
-                LoadIncomeData_WinLossDividends();
+                LoadIncomeTitle_Other();
+                LoadIncomeData_Other();
+            } else {
+                LoadIncomeTitleByGrp();
+                LoadIncomeDataByGrp();
             }
-
-            LoadIncomeTitle_Other();
-            LoadIncomeData_Other();
         }
 
         private void LoadIncomeData() {
@@ -615,70 +714,44 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private void LoadIncomeTitleByGrp() {
+            AccountingIncomeTitleByGrp = new ObservableCollection<IncomeRowItemModel>();
+            var _grpLst = IncomeLst.Where(q => q.wAccountingIncomeItemType == "SINGLE_COLUMN").ToList().GroupBy(x => new { x.wCompNo, x.wCurrCode })
+                          .Select(cl => new {
+                              wCompNo = cl.First().wCompNo,
+                              wCurrCode = cl.First().wCurrCode
+                          }).ToList();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in _grpLst) {
+                _titleColumns.Add(new IncomeColumnItemModel() { wCompNo = item.wCompNo, wCompName = "", wCurrCode = item.wCurrCode, wAccountingIncomeItemRid = 0, wSortSeq = 0 });
+            }
+            AccountingIncomeTitleByGrp.Add(new IncomeRowItemModel() { wItemRid = 0, CompList = _titleColumns });
+        }
+
+        private void LoadIncomeDataByGrp() {
+            decimal _value = 0;
+            long _rid = 0;
+            string _type = "SINGLE_COLUMN";
+            AccountingIncomeListByGrp = new ObservableCollection<IncomeRowItemModel>();
+            ObservableCollection<IncomeColumnItemModel> _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+            foreach (var item in IncomeItemLst.Where(q => q.wLocationGrp == "").OrderBy(s => s.wSeqNo)) {
+                _titleColumns = new ObservableCollection<IncomeColumnItemModel>();
+                foreach (var comp in AccountingIncomeTitleByGrp[0].CompList.ToList().ToList()) {
+                    _value = IncomeLst.Where(q => q.wAccountingIncomeItemType == _type && q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = IncomeLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingIncomeItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new IncomeColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingIncomeItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                }
+                AccountingIncomeListByGrp.Add(new IncomeRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
+            }
+        }
+
         private bool SaveData(ActionType _actionType) {
 
             try {
                 List<GetAccountingIncomeResult> _lst = new List<GetAccountingIncomeResult>();
                 GetAccountingIncomeResult _rc = new GetAccountingIncomeResult();
-
-                foreach (IncomeRowItemModel _rec in AccountingIncomeList_WinLoss.ToList()) {
-                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
-                        _rc = new GetAccountingIncomeResult();
-                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                        _rc.RowID = _dtlLst.wRid;
-                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
-                        _rc.wCompNo = _dtlLst.wCompNo;
-                        _rc.wYearMth = __curYearMth;
-                        _rc.wCurrCode = _dtlLst.wCurrCode;
-                        _rc.wAmt = _dtlLst.wAmt;
-                        _rc.wStatus = 'A';
-                        _rc.wCrtBy = (long)base.UpdateUserRid;
-                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                        _rc.wUpdby = (long)base.UpdateUserRid;
-                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                        _lst.Add(_rc);
-                    }
-                }
-
-                foreach (IncomeRowItemModel _rec in AccountingIncomeList_Tips.ToList()) {
-                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
-                        _rc = new GetAccountingIncomeResult();
-                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                        _rc.RowID = _dtlLst.wRid;
-                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
-                        _rc.wCompNo = _dtlLst.wCompNo;
-                        _rc.wYearMth = __curYearMth;
-                        _rc.wCurrCode = _dtlLst.wCurrCode;
-                        _rc.wAmt = _dtlLst.wAmt;
-                        _rc.wStatus = 'A';
-                        _rc.wCrtBy = (long)base.UpdateUserRid;
-                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                        _rc.wUpdby = (long)base.UpdateUserRid;
-                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                        _lst.Add(_rc);
-                    }
-                }
-
-                foreach (IncomeRowItemModel _rec in AccountingIncomeList_Tips_Distribute.ToList()) {
-                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
-                        _rc = new GetAccountingIncomeResult();
-                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                        _rc.RowID = _dtlLst.wRid;
-                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
-                        _rc.wCompNo = _dtlLst.wCompNo;
-                        _rc.wYearMth = __curYearMth;
-                        _rc.wCurrCode = _dtlLst.wCurrCode;
-                        _rc.wAmt = _dtlLst.wAmt;
-                        _rc.wStatus = 'A';
-                        _rc.wCrtBy = (long)base.UpdateUserRid;
-                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                        _rc.wUpdby = (long)base.UpdateUserRid;
-                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                        _lst.Add(_rc);
-                    }
-                }
-                if (__curLocationGrp == "mac01") {
-                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_Card.ToList()) {
+                if (__showType == "LOCATION") {
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_WinLoss.ToList()) {
                         foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                             _rc = new GetAccountingIncomeResult();
                             _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
@@ -697,7 +770,7 @@ namespace RollsMary.Accounting.ViewModel {
                         }
                     }
 
-                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_WinLossDividends.ToList()) {
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_Tips.ToList()) {
                         foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                             _rc = new GetAccountingIncomeResult();
                             _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
@@ -716,7 +789,7 @@ namespace RollsMary.Accounting.ViewModel {
                         }
                     }
 
-                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_WynnPointComm.ToList()) {
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_Tips_Distribute.ToList()) {
                         foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                             _rc = new GetAccountingIncomeResult();
                             _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
@@ -734,43 +807,120 @@ namespace RollsMary.Accounting.ViewModel {
                             _lst.Add(_rc);
                         }
                     }
-                }
+                    if (__curLocationGrp == "mac01") {
+                        foreach (IncomeRowItemModel _rec in AccountingIncomeList_Card.ToList()) {
+                            foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                                _rc = new GetAccountingIncomeResult();
+                                _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                                _rc.RowID = _dtlLst.wRid;
+                                _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                                _rc.wCompNo = _dtlLst.wCompNo;
+                                _rc.wYearMth = __curYearMth;
+                                _rc.wCurrCode = _dtlLst.wCurrCode;
+                                _rc.wAmt = _dtlLst.wAmt;
+                                _rc.wStatus = 'A';
+                                _rc.wCrtBy = (long)base.UpdateUserRid;
+                                _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                                _rc.wUpdby = (long)base.UpdateUserRid;
+                                _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                                _lst.Add(_rc);
+                            }
+                        }
 
-                foreach (IncomeRowItemModel _rec in AccountingIncomeList_ExpenseCard.ToList()) {
-                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
-                        _rc = new GetAccountingIncomeResult();
-                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                        _rc.RowID = _dtlLst.wRid;
-                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
-                        _rc.wCompNo = _dtlLst.wCompNo;
-                        _rc.wYearMth = __curYearMth;
-                        _rc.wCurrCode = _dtlLst.wCurrCode;
-                        _rc.wAmt = _dtlLst.wAmt;
-                        _rc.wStatus = 'A';
-                        _rc.wCrtBy = (long)base.UpdateUserRid;
-                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                        _rc.wUpdby = (long)base.UpdateUserRid;
-                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                        _lst.Add(_rc);
+                        foreach (IncomeRowItemModel _rec in AccountingIncomeList_WinLossDividends.ToList()) {
+                            foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                                _rc = new GetAccountingIncomeResult();
+                                _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                                _rc.RowID = _dtlLst.wRid;
+                                _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                                _rc.wCompNo = _dtlLst.wCompNo;
+                                _rc.wYearMth = __curYearMth;
+                                _rc.wCurrCode = _dtlLst.wCurrCode;
+                                _rc.wAmt = _dtlLst.wAmt;
+                                _rc.wStatus = 'A';
+                                _rc.wCrtBy = (long)base.UpdateUserRid;
+                                _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                                _rc.wUpdby = (long)base.UpdateUserRid;
+                                _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                                _lst.Add(_rc);
+                            }
+                        }
+
+                        foreach (IncomeRowItemModel _rec in AccountingIncomeList_WynnPointComm.ToList()) {
+                            foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                                _rc = new GetAccountingIncomeResult();
+                                _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                                _rc.RowID = _dtlLst.wRid;
+                                _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                                _rc.wCompNo = _dtlLst.wCompNo;
+                                _rc.wYearMth = __curYearMth;
+                                _rc.wCurrCode = _dtlLst.wCurrCode;
+                                _rc.wAmt = _dtlLst.wAmt;
+                                _rc.wStatus = 'A';
+                                _rc.wCrtBy = (long)base.UpdateUserRid;
+                                _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                                _rc.wUpdby = (long)base.UpdateUserRid;
+                                _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                                _lst.Add(_rc);
+                            }
+                        }
                     }
-                }
 
-                foreach (IncomeRowItemModel _rec in AccountingIncomeList_Other.ToList()) {
-                    foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
-                        _rc = new GetAccountingIncomeResult();
-                        _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
-                        _rc.RowID = _dtlLst.wRid;
-                        _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
-                        _rc.wCompNo = _dtlLst.wCompNo;
-                        _rc.wYearMth = __curYearMth;
-                        _rc.wCurrCode = _dtlLst.wCurrCode;
-                        _rc.wAmt = _dtlLst.wAmt;
-                        _rc.wStatus = 'A';
-                        _rc.wCrtBy = (long)base.UpdateUserRid;
-                        _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
-                        _rc.wUpdby = (long)base.UpdateUserRid;
-                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
-                        _lst.Add(_rc);
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_ExpenseCard.ToList()) {
+                        foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingIncomeResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
+
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeList_Other.ToList()) {
+                        foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingIncomeResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
+                    }
+                } else {
+                    foreach (IncomeRowItemModel _rec in AccountingIncomeListByGrp.ToList()) {
+                        foreach (IncomeColumnItemModel _dtlLst in _rec.CompList.ToList()) {
+                            _rc = new GetAccountingIncomeResult();
+                            _rc.RecordState = _dtlLst.wRid == 0 ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                            _rc.RowID = _dtlLst.wRid;
+                            _rc.wAccountingIncomeItemRid = _dtlLst.wAccountingIncomeItemRid;
+                            _rc.wCompNo = _dtlLst.wCompNo;
+                            _rc.wYearMth = __curYearMth;
+                            _rc.wCurrCode = _dtlLst.wCurrCode;
+                            _rc.wAmt = _dtlLst.wAmt;
+                            _rc.wStatus = 'A';
+                            _rc.wCrtBy = (long)base.UpdateUserRid;
+                            _rc.wCrtDt = DateTime.UtcNow.AddHours(8);
+                            _rc.wUpdby = (long)base.UpdateUserRid;
+                            _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                            _lst.Add(_rc);
+                        }
                     }
                 }
 
