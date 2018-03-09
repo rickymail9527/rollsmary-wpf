@@ -781,6 +781,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 判定身份.
+        /// </summary>
+        public static string action_SAVETRAVEL_type {
+            get {
+                return ResourceManager.GetString("action_SAVETRAVEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 搜尋所有.
         /// </summary>
         public static string action_SEARCH_ALL_type {
@@ -30284,6 +30293,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLastUpdate {
             get {
                 return ResourceManager.GetString("txtLastUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 最後修改人.
+        /// </summary>
+        public static string txtLastUpdateUsr {
+            get {
+                return ResourceManager.GetString("txtLastUpdateUsr", resourceCulture);
             }
         }
         
