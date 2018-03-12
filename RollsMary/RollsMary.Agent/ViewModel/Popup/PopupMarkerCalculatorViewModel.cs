@@ -1261,8 +1261,24 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         }
                     }
 
+                    //1. 市場部線的第三層/直接授信 -->出碼時爆額/過期數大於股本加月息減凍結 / M大數(已簽額+營運未結算)大於股本加月息減凍結有過期 需打市場部, +853 6300 9911
+                    //2. 非市場部線的第三層/直接授信 -->出碼時爆額/過期數大於股本加月息減凍結 / M大數(已簽額+營運未結算)大於股本加月息減凍結有過期 需打給信貸部. 熱線1: 62539191 / 熱線1: WINNIE : 62777555
+                    bool _CallMD = false;
+                    bool _CallCredit = false;
 
-                    if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+                    foreach (var item in IOUSplitLst) {
+                        _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault();
+
+                        if (_AgentSummaryCredit.wIsDirectCreditAcc == 'Y') {
+                            if (_Over || (_AgentSummaryCredit.wRealOutstanding_OD_Sum > _AgentSummaryCredit.wCapitalAmt + _AgentSummaryCredit.wMthInterestAmt + _AgentSummaryCredit.wFreezeAmt)
+                                || ((_AgentSummaryCredit.wRealOutstanding_Sum + _AgentSummaryCredit.wOutstanding_F_NSettle > _AgentSummaryCredit.wCapitalAmt + _AgentSummaryCredit.wMthInterestAmt + _AgentSummaryCredit.wFreezeAmt)
+                                && _AgentSummaryCredit.wRealOutstanding_OD_Sum > 0)) {
+                                _CallMD = true;
+                            }
+                        }
+                    }
+
+                    if (_CallMD) {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
 
@@ -1287,7 +1303,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                     }
 
-                    if (IOUSplitLst.Where(x => x.wRollSource == "").Any()) {
+                    if (_CallCredit) {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_CREDIT_TEL" && x.wType == "SYS").Select(s => s.wValue);
 
@@ -1350,7 +1366,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         private void CreatePageMarkerDtl() {
 
-            
+
 
             CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", "MARKERIVR",
                 new ModelBase() {
@@ -1361,7 +1377,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 ActionType.INSERT);
 
 
-            
+
 
             PopupClose(true);
 
