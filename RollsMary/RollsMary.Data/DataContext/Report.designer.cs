@@ -149907,9 +149907,9 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private decimal _wChargePenalty;
 		
-		private decimal _wBFExpAmount;
+		private decimal _wChargeBFExpAmount;
 		
-		private decimal _wBFExpCardAmount;
+		private decimal _wChargeBFExpCardAmount;
 		
 		private decimal _wConfrimInterestAmount;
 		
@@ -150135,34 +150135,34 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBFExpAmount", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wBFExpAmount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChargeBFExpAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wChargeBFExpAmount
 		{
 			get
 			{
-				return this._wBFExpAmount;
+				return this._wChargeBFExpAmount;
 			}
 			set
 			{
-				if ((this._wBFExpAmount != value))
+				if ((this._wChargeBFExpAmount != value))
 				{
-					this._wBFExpAmount = value;
+					this._wChargeBFExpAmount = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBFExpCardAmount", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wBFExpCardAmount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChargeBFExpCardAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wChargeBFExpCardAmount
 		{
 			get
 			{
-				return this._wBFExpCardAmount;
+				return this._wChargeBFExpCardAmount;
 			}
 			set
 			{
-				if ((this._wBFExpCardAmount != value))
+				if ((this._wChargeBFExpCardAmount != value))
 				{
-					this._wBFExpCardAmount = value;
+					this._wChargeBFExpCardAmount = value;
 				}
 			}
 		}
