@@ -270,5 +270,9 @@ namespace RollsMary.Wcf.Services {
         [WebInvoke(Method = "POST", UriTemplate = "/SetIpadCrashLog")]
         void SetIpadCrashLog(SetIpadCrashLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckNetwork")]
+        string CheckNetwork();
     }
 }
