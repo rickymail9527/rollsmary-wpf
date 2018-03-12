@@ -91,7 +91,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDWinLossInfoV2(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_AgentRelation = Task.Run(() => _info.GetAgentRelation(pAgentCodeIn, 'N').ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
-                var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel,pLocation).ToList());
+                var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
                 var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
                 var _Task_MDLabel = Task.Run(() => _info.GetRptMDLabel(pAgentCodeIn).ToList());
                 var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
@@ -1028,6 +1028,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             _ws.Cells["B2"].Value = "Info";
+            _ws.Cells["D3"].Value = "(" + __valCollect["pLocationName"] + "區數據)";
             _ws.Cells["H2"].Value = "A";
             _ws.Cells["I3"].Value = "<" + Lang.txtMDWinlossData + ">";
             _ws.Cells["O2"].Value = "B";
@@ -1144,7 +1145,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Columns["U"].Width = 500;
             ws.Columns["Z"].Width = 500;
 
-       
+
 
             ws.Cells.GetSubrangeAbsolute(1, 1, 2, 1).Merged = true;
 
@@ -1163,6 +1164,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             ws.Cells["B2"].Style = _style1;
             _style2.Font.Color = Color.FromArgb(204, 0, 204);
+            ws.Cells["D3"].Style = _style3;
             ws.Cells["H2"].Style = _style2;
             ws.Cells["I3"].Style = _style3;
             _style2.Font.Color = Color.FromArgb(0, 112, 192);
@@ -1256,39 +1258,29 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             decimal number;
 
-            for (int i = GetDtlTableColor.wStarColumn; i <= GetDtlTableColor.wEndColumn; i++)
-            {
+            for (int i = GetDtlTableColor.wStarColumn; i <= GetDtlTableColor.wEndColumn; i++) {
 
-                if (i == GetDtlTableColor.wStarColumn)
-                {
+                if (i == GetDtlTableColor.wStarColumn) {
                     _HorizontalAlignmentStyle = HorizontalAlignmentStyle.Left;
 
                     if (ws.Columns[i].Cells[currRow - 1].Value.ToString() == Lang.global_AnnualResults)
                         TextColor = GetDtlTableColor.wAnnualColor;
-                }
-                else if (decimal.TryParse(ws.Columns[i].Cells[currRow - 1].Value.ToString().Replace("%", ""), out number))
-                {
+                } else if (decimal.TryParse(ws.Columns[i].Cells[currRow - 1].Value.ToString().Replace("%", ""), out number)) {
                     _HorizontalAlignmentStyle = HorizontalAlignmentStyle.Right;
 
-                    if (Convert.ToDecimal(ws.Columns[i].Cells[currRow - 1].Value.ToString().Replace("%", "")) < 0)
-                    {
+                    if (Convert.ToDecimal(ws.Columns[i].Cells[currRow - 1].Value.ToString().Replace("%", "")) < 0) {
                         TextColor = Color.Red;
-                    }
-                    else TextColor = Color.Black;
+                    } else TextColor = Color.Black;
 
-                }
-                else
-                {
+                } else {
                     TextColor = Color.Black;
                 }
 
-                CellStyle _style1 = new CellStyle
-                {
+                CellStyle _style1 = new CellStyle {
                     VerticalAlignment = VerticalAlignmentStyle.Center,
                     HorizontalAlignment = _HorizontalAlignmentStyle
                 };
-                _style1.Font = new ExcelFont
-                {
+                _style1.Font = new ExcelFont {
                     Name = "微軟正黑體",
                     Size = 240,
                     Color = TextColor,
@@ -1299,12 +1291,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _style1.FillPattern.SetSolid(BackColor);
 
                 ws.Columns[i].Cells[currRow - 1].Style = _style1;
-                if (i == GetDtlTableColor.wEndColumn)
-                {
+                if (i == GetDtlTableColor.wEndColumn) {
                     ws.Columns[i].Width = 3500;
-                }
-                else
-                {
+                } else {
                     ws.Columns[i].AutoFit();
                 }
             }
@@ -1353,8 +1342,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Y":
                     //Y Column
                     pWS.Cells["V" + pCurRow].Value = pValue1;
-                  //  pWS.Cells["W" + pCurRow].Value = pValue2;
-                  //  pWS.Cells["X" + pCurRow].Value = pValue3;
+                    //  pWS.Cells["W" + pCurRow].Value = pValue2;
+                    //  pWS.Cells["X" + pCurRow].Value = pValue3;
                     pWS.Cells["W" + pCurRow].Value = pValue4;
                     pWS.Cells["X" + pCurRow].Value = pValue5;
                     pWS.Cells["Y" + pCurRow].Value = pValue6;
@@ -1363,8 +1352,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "F":
                     //F Column
                     pWS.Cells["AA" + pCurRow].Value = pValue1;
-                  //  pWS.Cells["AD" + pCurRow].Value = pValue2;
-                  //  pWS.Cells["AE" + pCurRow].Value = pValue3;
+                    //  pWS.Cells["AD" + pCurRow].Value = pValue2;
+                    //  pWS.Cells["AE" + pCurRow].Value = pValue3;
                     pWS.Cells["AB" + pCurRow].Value = pValue4;
                     pWS.Cells["AC" + pCurRow].Value = pValue5;
                     pWS.Cells["AD" + pCurRow].Value = pValue6;
@@ -1426,7 +1415,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Y":
                     //Y Column
                     pWS.Cells["V" + pCurRow].Value = pMthColVal;
-                   // pWS.Cells["W" + pCurRow].Value = cash;
+                    // pWS.Cells["W" + pCurRow].Value = cash;
                     //pWS.Cells["X" + pCurRow].Value = marker;
                     pWS.Cells["W" + pCurRow].Value = Rolling;
                     pWS.Cells["X" + pCurRow].Value = WinLoss;
@@ -1436,8 +1425,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "F":
                     //F Column
                     pWS.Cells["AA" + pCurRow].Value = pMthColVal;
-                  //  pWS.Cells["AD" + pCurRow].Value = cash;
-                 //   pWS.Cells["AE" + pCurRow].Value = marker;
+                    //  pWS.Cells["AD" + pCurRow].Value = cash;
+                    //   pWS.Cells["AE" + pCurRow].Value = marker;
                     pWS.Cells["AB" + pCurRow].Value = Rolling;
                     pWS.Cells["AC" + pCurRow].Value = WinLoss;
                     pWS.Cells["AD" + pCurRow].Value = WinLossPercert;
