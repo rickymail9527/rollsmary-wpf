@@ -55,19 +55,21 @@ namespace RollsMary.Accounting.ViewModel {
                     __curLocationGrpName = _rc.wLocationName + " - ";
                     __curYearMth = _rc.wYearMth;
                     IsVisGroup = Visibility.Collapsed;
-                    IsVisOther = Visibility.Visible;
+
+                    IsVisWinLoss = Visibility.Visible;
+                    IsVisTips = Visibility.Visible;
+                    IsVisTipsDistribute = Visibility.Visible;
+                    IsVisExpCard = Visibility.Visible;
+                   
 
                     if (__curLocationGrp == "philip02") {
                         IsVisCard = Visibility.Collapsed;
-                        IsVisExpCard = Visibility.Collapsed;
+                        IsVisOther = Visibility.Visible;
                         IsVisWinLossDividends = Visibility.Collapsed;
                         IsVisWynnPointComm = Visibility.Collapsed;
                     } else {
-                        IsVisWinLoss = Visibility.Visible;
-                        IsVisTips = Visibility.Visible;
-                        IsVisTipsDistribute = Visibility.Visible;
+                        IsVisOther = Visibility.Collapsed;
                         IsVisCard = Visibility.Visible;
-                        IsVisExpCard = Visibility.Visible;
                         IsVisWynnPointComm = Visibility.Visible;
                         IsVisWinLossDividends = Visibility.Visible;
                     }

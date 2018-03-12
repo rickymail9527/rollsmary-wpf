@@ -18367,6 +18367,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 底薪.
+        /// </summary>
+        public static string txtBasicSalary {
+            get {
+                return ResourceManager.GetString("txtBasicSalary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存款類型.
         /// </summary>
         public static string txtBChipStoreType {

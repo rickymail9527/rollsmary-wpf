@@ -59,11 +59,11 @@ namespace RollsMary.Accounting.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
             if (IsInitState) {
-                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-                } else {
-                    _spvm.UcList1VM.SelectedValue = "";
-                }
+                // if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                //     _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                // } else {
+                _spvm.UcList1VM.SelectedValue = "";
+                //}
             }
             IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
@@ -100,9 +100,19 @@ namespace RollsMary.Accounting.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
+        public override bool Before_ExportCommand() {
+            if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtLocation));
+                return false;
+            } else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
+                return false;
+            }
+            return base.Before_ExportCommand();
+        }
         public override bool Before_AddCommand() {
             if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtLocation));
                 return false;
             } else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));

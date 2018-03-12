@@ -56,11 +56,11 @@ namespace RollsMary.Accounting.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
             if (IsInitState) {
-                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-                } else {
-                    _spvm.UcList1VM.SelectedValue = "";
-                }
+                //if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                //    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                //} else {
+                _spvm.UcList1VM.SelectedValue = "";
+                //}
             }
             IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
@@ -75,7 +75,7 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Run_SearchCommand() {
             UcPagerVM.PageNum = 1;
             UcPagerVM_Group.PageNum = 1;
-            LoadData();            
+            LoadData();
             LoadData_Group();
             base.Run_SearchCommand();
         }

@@ -26275,4 +26275,7 @@
   <data name="typeRSHAREHOLDERPROFITANDLOSSREPORT_Report" xml:space="preserve">
     <value>股東盈虧報表</value>
   </data>
+  <data name="txtBasicSalary" xml:space="preserve">
+    <value>底薪</value>
+  </data>
 </root>

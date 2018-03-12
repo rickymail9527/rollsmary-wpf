@@ -37,7 +37,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 ReportInfo _info = new ReportInfo();
 
-                               
+
                 List<GetAccountingIncomeItemResult> _itemLst = _info.GetRptAccountingIncomeItem(pLocationGrp, pGroup, pYearMth, 'A');
                 List<GetAccountingIncomeResult> _lst = _info.GetRptAccountingIncome(pLocationGrp, pGroup, pYearMth, 'A');
 
@@ -59,6 +59,22 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (_lst != null && _itemLst != null && _lst.Count() > 0 && _itemLst.Count() > 0) {
                     string _type = "";
+                    /*
+                    IsVisWinLoss = Visibility.Visible;
+                    IsVisTips = Visibility.Visible;
+                    IsVisTipsDistribute = Visibility.Visible;
+                    IsVisExpCard = Visibility.Visible;
+                    IsVisOther = Visibility.Visible;
+
+                    if (__curLocationGrp == "philip02") {
+                        IsVisCard = Visibility.Collapsed;
+                        IsVisWinLossDividends = Visibility.Collapsed;
+                        IsVisWynnPointComm = Visibility.Collapsed;
+                    } else {
+                        IsVisCard = Visibility.Visible;
+                        IsVisWynnPointComm = Visibility.Visible;
+                        IsVisWinLossDividends = Visibility.Visible;
+                    }*/
 
                     #region 上下數
                     _type = "WINLOSS";
@@ -209,14 +225,16 @@ namespace RollsMary.Data.Infos.Report {
 
                     #endregion
 
-                    #region 刷卡數
+                    #region 茶資份數
                     _currentRow++;
-                    _type = "CARD";
-                    _currentHeaderBackColor = Color.Orange;
-                    _currentHeaderName = Lang.txtCardAmount;
-                    List<GetAccountingIncomeResult> _cardLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
+                    // 茶資 Title
+                    _type = "TIPS_DISTRIBUTE";
+                    _currentHeaderBackColor = Color.LightBlue;
+                    _currentHeaderName = Lang.txtTeaTimeInfoRatio;
+                    List<GetAccountingIncomeResult> _tipsDistributeLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
 
-                    var _cardGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+
+                    var _tipsDistributeGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
                         .Select(cl => new {
                             wCompNo = cl.First().wCompNo,
                             wCompName = cl.First().wCompName,
@@ -236,7 +254,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
                     _currentCol++;
 
-                    foreach (var _hdrTitle in _cardGrpLst.OrderBy(s => s.wSortSeq)) {
+                    foreach (var _hdrTitle in _tipsDistributeGrpLst.OrderBy(s => s.wSortSeq)) {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -248,9 +266,12 @@ namespace RollsMary.Data.Infos.Report {
                         _currentCol++;
                     }
 
-                    // Data
+                    //茶資份數 Data
                     _currentRow++;
+
+
                     foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
+
                         _currentCol = _startCurrentCol;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
@@ -258,7 +279,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
                         _currentCol++;
-                        foreach (var _col in _cardLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+                        foreach (var _col in _tipsDistributeLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -270,6 +291,71 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     #endregion
+
+                    if (pLocationGrp != "philip02") {
+                        #region 刷卡數
+
+                        _currentRow++;
+                        _type = "CARD";
+                        _currentHeaderBackColor = Color.Orange;
+                        _currentHeaderName = Lang.txtCardAmount;
+                        List<GetAccountingIncomeResult> _cardLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
+
+                        var _cardGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                            .Select(cl => new {
+                                wCompNo = cl.First().wCompNo,
+                                wCompName = cl.First().wCompName,
+                                wCurrCode = cl.First().wCurrCode,
+                                wSortSeq = cl.First().wSortSeq
+                            }).ToList();
+
+                        _currentCol = _startCurrentCol;
+
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
+                        _currentCol++;
+
+                        foreach (var _hdrTitle in _cardGrpLst.OrderBy(s => s.wSortSeq)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
+
+                            _currentCol++;
+                        }
+
+                        // Data
+                        _currentRow++;
+                        foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
+                            _currentCol = _startCurrentCol;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
+                            _currentCol++;
+                            foreach (var _col in _cardLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
+                                _currentCol++;
+                            }
+                            _currentRow++;
+                        }
+                        #endregion
+                    }
+
 
                     #region 咭消費數
                     _currentRow++;
@@ -332,131 +418,194 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     #endregion
+                    if (pLocationGrp != "philip02") {                       
+                        #region 賣永利積分佣金
+                        _currentRow++;
+                        _type = "WYNN_POINT_COMM";
+                        _currentHeaderBackColor = Color.YellowGreen;
+                        _currentHeaderName = Lang.txtBuyWynnPointComm;
+                        List<GetAccountingIncomeResult> _wynnPointCommLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
 
-                    #region 賣永利積分佣金
-                    _currentRow++;
-                    _type = "WYNN_POINT_COMM";
-                    _currentHeaderBackColor = Color.YellowGreen;
-                    _currentHeaderName = Lang.txtBuyWynnPointComm;
-                    List<GetAccountingIncomeResult> _wynnPointCommLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
+                        var _wynnPointCommGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                            .Select(cl => new {
+                                wCompNo = cl.First().wCompNo,
+                                wCompName = cl.First().wCompName,
+                                wCurrCode = cl.First().wCurrCode,
+                                wSortSeq = cl.First().wSortSeq
+                            }).ToList();
 
-                    var _wynnPointCommGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
-                        .Select(cl => new {
-                            wCompNo = cl.First().wCompNo,
-                            wCompName = cl.First().wCompName,
-                            wCurrCode = cl.First().wCurrCode,
-                            wSortSeq = cl.First().wSortSeq
-                        }).ToList();
-
-                    _currentCol = _startCurrentCol;
+                        _currentCol = _startCurrentCol;
 
 
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
-                    _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
-                    _currentCol++;
-
-                    foreach (var _hdrTitle in _wynnPointCommGrpLst.OrderBy(s => s.wSortSeq)) {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                        _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
-
+                        _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
                         _currentCol++;
-                    }
 
-                    // Data
-                    _currentRow++;
-                    foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
-                        _currentCol = _startCurrentCol;
-                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
-                        _currentCol++;
-                        foreach (var _col in _wynnPointCommLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+                        foreach (var _hdrTitle in _wynnPointCommGrpLst.OrderBy(s => s.wSortSeq)) {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                            _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
+
                             _currentCol++;
                         }
+
+                        // Data
                         _currentRow++;
-                    }
+                        foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
+                            _currentCol = _startCurrentCol;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
+                            _currentCol++;
+                            foreach (var _col in _wynnPointCommLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
+                                _currentCol++;
+                            }
+                            _currentRow++;
+                        }
 
-                    #endregion
+                        #endregion
 
-                    #region (外勤+司機)殺數分紅份數
-                    _currentRow++;
-                    _type = "WINLOSS_DIVIDENDS";
-                    _currentHeaderBackColor = Color.YellowGreen;
-                    _currentHeaderName = Lang.txtWinLossDividendsAmount;
-                    List<GetAccountingIncomeResult> _winlossDividendsCommLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
+                        #region (外勤+司機)殺數分紅份數
+                        _currentRow++;
+                        _type = "WINLOSS_DIVIDENDS";
+                        _currentHeaderBackColor = Color.YellowGreen;
+                        _currentHeaderName = Lang.txtWinLossDividendsAmount;
+                        List<GetAccountingIncomeResult> _winlossDividendsCommLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
 
-                    var _winlossDividendsCommGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
-                        .Select(cl => new {
-                            wCompNo = cl.First().wCompNo,
-                            wCompName = cl.First().wCompName,
-                            wCurrCode = cl.First().wCurrCode,
-                            wSortSeq = cl.First().wSortSeq
-                        }).ToList();
+                        var _winlossDividendsCommGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                            .Select(cl => new {
+                                wCompNo = cl.First().wCompNo,
+                                wCompName = cl.First().wCompName,
+                                wCurrCode = cl.First().wCurrCode,
+                                wSortSeq = cl.First().wSortSeq
+                            }).ToList();
 
-                    _currentCol = _startCurrentCol;
+                        _currentCol = _startCurrentCol;
 
 
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
-                    _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
-                    _currentCol++;
-
-                    foreach (var _hdrTitle in _winlossDividendsCommGrpLst.OrderBy(s => s.wSortSeq)) {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                        _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
-
+                        _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
                         _currentCol++;
-                    }
 
-                    // Data
-                    _currentRow++;
-                    foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
+                        foreach (var _hdrTitle in _winlossDividendsCommGrpLst.OrderBy(s => s.wSortSeq)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
+
+                            _currentCol++;
+                        }
+
+                        // Data
+                        _currentRow++;
+                        foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
+                            _currentCol = _startCurrentCol;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
+                            _currentCol++;
+                            foreach (var _col in _winlossDividendsCommLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
+                                _currentCol++;
+                            }
+                            _currentRow++;
+                        }
+                        #endregion
+
+                    } else {
+                        #region 底薪
+                        _currentRow++;
+                        _type = "SALARY";
+                        List<GetAccountingIncomeResult> _salaryLst = _lst.Where(x => x.wAccountingIncomeItemType == _type).OrderBy(x => x.wSortSeq).ToList();
+                        
+                        _currentHeaderBackColor = Color.LightGoldenrodYellow;
+                        _currentHeaderName = Lang.txtBasicSalary;
+                        
+                        /*
+                        var _winlossDividendsCommGrpLst = _lst.Where(q => q.wAccountingIncomeItemType == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                            .Select(cl => new {
+                                wCompNo = cl.First().wCompNo,
+                                wCompName = cl.First().wCompName,
+                                wCurrCode = cl.First().wCurrCode,
+                                wSortSeq = cl.First().wSortSeq
+                            }).ToList();
+                            */
+
                         _currentCol = _startCurrentCol;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Value = _currentHeaderName;
                         _currentCol++;
-                        foreach (var _col in _winlossDividendsCommLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+
+                        /*
+                        foreach (var _hdrTitle in _winlossDividendsCommGrpLst.OrderBy(s => s.wSortSeq)) {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                            _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
+
                             _currentCol++;
                         }
+                        */
+                        // Data
                         _currentRow++;
+                        foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
+                            _currentCol = _startCurrentCol;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
+                            _currentCol++;
+                            foreach (var _col in _salaryLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
+                                _currentCol++;
+                            }
+                            _currentRow++;
+                        }
+                        #endregion
                     }
-                    #endregion
-
-                    
 
                 } else {
                     _ws.Cells["A" + _startCurrentRow].Value = Lang.txtMsgNoRecord;

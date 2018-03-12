@@ -2164,5 +2164,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptAccountingShareholderProfitAndLossResult> GetRptAccountingShareholderProfitAndLoss(DateTime? pDate) {
+            try {
+                List<GetRptAccountingShareholderProfitAndLossResult> _return =  new List<GetRptAccountingShareholderProfitAndLossResult>();
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAccountingShareholderProfitAndLoss(pDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
