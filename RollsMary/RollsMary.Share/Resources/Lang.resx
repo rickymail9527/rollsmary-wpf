@@ -26284,7 +26284,7 @@
   <data name="typeRMAXROLLINGKETRPT_Report" xml:space="preserve">
     <value>最高本金開場報表</value>
   </data>
-<data name="action_SAVETRAVEL_type" xml:space="preserve">
+  <data name="action_SAVETRAVEL_type" xml:space="preserve">
     <value>判定身份</value>
   </data>
   <data name="txtLastUpdateUsr" xml:space="preserve">
@@ -26292,5 +26292,11 @@
   </data>
   <data name="txtEngMarker" xml:space="preserve">
     <value>Marker</value>
+  </data>
+  <data name="txtMonthEndSettleCanelRewardsSMS" xml:space="preserve">
+    <value>取消越南禮遇金</value>
+  </data>
+  <data name="txtMonthEndSettleRewardsSMS" xml:space="preserve">
+    <value>越南禮遇金</value>
   </data>
 </root>

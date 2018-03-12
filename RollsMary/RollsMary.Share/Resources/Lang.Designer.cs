@@ -33882,6 +33882,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取消越南禮遇金.
+        /// </summary>
+        public static string txtMonthEndSettleCanelRewardsSMS {
+            get {
+                return ResourceManager.GetString("txtMonthEndSettleCanelRewardsSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 取消出佣訊息.
         /// </summary>
         public static string txtMonthEndSettleCanelSMS {
@@ -33896,6 +33905,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMonthEndSettleComplexSMS {
             get {
                 return ResourceManager.GetString("txtMonthEndSettleComplexSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 越南禮遇金.
+        /// </summary>
+        public static string txtMonthEndSettleRewardsSMS {
+            get {
+                return ResourceManager.GetString("txtMonthEndSettleRewardsSMS", resourceCulture);
             }
         }
         
