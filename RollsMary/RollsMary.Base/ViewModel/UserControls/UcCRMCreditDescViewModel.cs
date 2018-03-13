@@ -677,7 +677,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string __pCurrCode;
         public string pCurrCode {
             get { return __pCurrCode; }
-            set { Set(() => pCurrCode, ref __pCurrCode, value); }
+            set {
+                Set(() => pCurrCode, ref __pCurrCode, value);
+                SetCurrencyConversionToolTipData();
+                RaisePropertyChanged("PointCurrencyConversionModelLst");
+            }
         }
 
         private Visibility _VisTick = Visibility.Collapsed;
