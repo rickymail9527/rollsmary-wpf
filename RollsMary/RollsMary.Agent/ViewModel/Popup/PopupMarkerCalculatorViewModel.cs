@@ -870,6 +870,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                     IOUSplitLst.Add(new IOUSplitModel() {
                                         wAgentCodeIn = _wCreditAgentCodeIn,
                                         wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wAgentCName = _wCreditAgentCName,
                                         wDisplayAmount = _wRealAmount,
                                         wAmount = _wRealAmount,
                                         wPendingAmount = _wRealAmount,
@@ -913,6 +914,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                     IOUSplitLst.Add(new IOUSplitModel() {
                                         wAgentCodeIn = _wCreditAgentCodeIn,
                                         wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wAgentCName = _wCreditAgentCName,
                                         wDisplayAmount = _wRealAmount,
                                         wAmount = _wRealAmount,
                                         wPendingAmount = _wRealAmount,
@@ -951,6 +953,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                     IOUSplitLst.Add(new IOUSplitModel() {
                                         wAgentCodeIn = _wCreditAgentCodeIn,
                                         wAgentCode_Display = _wCreditAgentCode_Display,
+                                        wAgentCName = _wCreditAgentCName,
                                         wDisplayAmount = _wRealAmount,
                                         wAmount = _wRealAmount,
                                         wPendingAmount = _wRealAmount,
@@ -1014,6 +1017,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                             IOUSplitLst.Add(new IOUSplitModel() {
                                                 wAgentCodeIn = _tmpAgentSummaryCredit.wAgentCodeIn,
                                                 wAgentCode_Display = _tmpAgentSummaryCredit.wAgentCode_Display,
+                                                wAgentCName = _tmpAgentSummaryCredit.wCName,
                                                 wDisplayAmount = _wRealAmount,
                                                 wAmount = _wRealAmount,
                                                 wPendingAmount = _wRealAmount,
@@ -1087,6 +1091,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         IOUSplitLst.Add(new IOUSplitModel() {
                             wAgentCodeIn = _wCreditAgentCodeIn,
                             wAgentCode_Display = _wCreditAgentCode_Display,
+                            wAgentCName = _wCreditAgentCName,
                             wDisplayAmount = _TtlIOUAmount,
                             wAmount = _TtlIOUAmount,
                             wPendingAmount = _TtlIOUAmount,
@@ -1149,6 +1154,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     IOUSplitLst.Add(new IOUSplitModel() {
                         wAgentCodeIn = UcAgentVM.wAgentCodeIn,
                         wAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display,
+                        wAgentCName = UcAgentVM.AgentData.wCName,
                         wDisplayAmount = UcAmountVM.wAmount,
                         wAmount = UcAmountVM.wAmount,
                         wPendingAmount = UcAmountVM.wAmount,
@@ -1198,6 +1204,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 IOUSplitLst.Add(new IOUSplitModel() {
                                     wAgentCodeIn = _wCreditAgentCodeIn,
                                     wAgentCode_Display = _wCreditAgentCode_Display,
+                                    wAgentCName = _wCreditAgentCName,
                                     wDisplayAmount = _wRealAmount,
                                     wAmount = _wRealAmount,
                                     wPendingAmount = _wRealAmount,
@@ -1226,7 +1233,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         IOUSplitLst.Add(new IOUSplitModel() {
                             wAgentCodeIn = _wCreditAgentCodeIn,
                             wAgentCode_Display = _wCreditAgentCode_Display,
-
+                            wAgentCName = _wCreditAgentCName,
                             wDisplayAmount = _finalAmount,
                             wAmount = _finalAmount,
                             wPendingAmount = _finalAmount,
@@ -1258,20 +1265,22 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     if (LoginInfo.wIOUCallingList_RowID == 0) {
 
                         foreach (var item in IOUSplitLst.Where(x => !string.IsNullOrEmpty(x.wAgentCodeIn) && x.wAgentCodeIn != LoginInfo.wIOUCallingList_AgentCodeIn)) {
-                            _CallingList.Add(new Base.Model.IOUCallingListModel() {
-                                RowID = 0,
-                                wAgentCodeIn = item.wAgentCodeIn,
-                                wAgentCode_Display = item.wAgentCode_Display,
-                                wAgentCName = item.wAgentCName,
-                                wKey = "",
-                                wStatus = "",
-                                IsCalled = false,
-                                wCurrCode = UcAmountVM.wCurrCode,
-                                wAmount = UcAmountVM.wAmount,
-                                wType = "AGENT",
-                                wGuid = ""
+                            if (!_CallingList.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).Any()) {
+                                _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                                    RowID = 0,
+                                    wAgentCodeIn = item.wAgentCodeIn,
+                                    wAgentCode_Display = item.wAgentCode_Display,
+                                    wAgentCName = item.wAgentCName,
+                                    wKey = "",
+                                    wStatus = "",
+                                    IsCalled = false,
+                                    wCurrCode = UcAmountVM.wCurrCode,
+                                    wAmount = UcAmountVM.wAmount,
+                                    wType = "AGENT",
+                                    wGuid = ""
 
-                            });
+                                });
+                            }
                         }
                     }
 
@@ -1383,20 +1392,23 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
 
 
-            CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", "MARKERIVR",
+            //CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", "MARKERIVR",
+            //    new ModelBase() {
+            //        bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
+            //        bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
+            //        bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
+            //    },
+            //    ActionType.INSERT);
+            //PopupClose(true);
+
+            CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", "",
                 new ModelBase() {
                     bAgentCodeIn = this.UcAgentVM.wAgentCodeIn, bData = this.UcMarkerCallingListVM.CallingList,
                     bFunctionCd = "MARKERIVR", bActionType = ActionType.INSERT, bPageActionType = ActionType.INSERT,
                     bMsg = UcAmountVM.wCurrCode.ToString() + ";" + UcAmountVM.wAmount.ToString()
-                },
-                ActionType.INSERT);
+                }, true, ActionType.INSERT, true, false
 
-
-
-
-            PopupClose(true);
-
-
+                );
         }
 
         private void __UcMarkerCallingListVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

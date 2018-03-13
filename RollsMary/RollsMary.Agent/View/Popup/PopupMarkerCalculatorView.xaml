@@ -61,7 +61,7 @@
 
 
 
-            <DockPanel DockPanel.Dock="Right" HorizontalAlignment="Left" MinWidth="800" 
+            <DockPanel DockPanel.Dock="Right" HorizontalAlignment="Left" 
                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
                 <!--限額-->
@@ -405,6 +405,7 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
                     
                     
                 </Grid.RowDefinitions>
@@ -415,7 +416,7 @@
                         <TextBlock Text="{x:Static lang:Lang.txtIOUAgent}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="0" MaxWidth="550">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="0" MaxWidth="550" Grid.ColumnSpan="2">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                         <StackPanel>
                             <uc:UcAgentView DataContext="{Binding UcAgentVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
@@ -423,12 +424,15 @@
                         </StackPanel>
                     </Border>
                 </Border>
-                
 
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="2" Grid.Row="0" MaxWidth="550">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1" Height="auto">
+                    <Border Style="{StaticResource BorderStyle_Label}"/>
+                </Border>
+
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Height="auto" Grid.Column="1" Grid.Row="1" MaxWidth="550" Grid.ColumnSpan="2">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                        <StackPanel>
-                            <Button  Command="{Binding ChangeToMarkerPageCommand}" Content="{x:Static lang:Lang.txtChangeToNewMarker}" Margin="10,0,0,0"
+                        <StackPanel Orientation="Horizontal">
+                            <Button  Command="{Binding ChangeToMarkerPageCommand}" Content="{x:Static lang:Lang.txtChangeToNewMarker}" Margin="0,0,0,0"
                             Width="140" Height="40" Style="{StaticResource ButtonStyle_Global}" HorizontalAlignment="Center" />
 
                             <Button  Command="{Binding UnlockCommand}" Content="{x:Static lang:Lang.txtReset}" Margin="10,2,0,0"
@@ -445,34 +449,34 @@
 
 
                 <!--Row 1 即日匯率-->
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1" Height="auto">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2" Height="auto">
                     <Border Style="{StaticResource BorderStyle_Label}">
                         <TextBlock Text="{x:Static lang:Lang.txtRate}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
-             <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="1" Height="auto" Grid.ColumnSpan="2">
+             <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2" Height="auto" Grid.ColumnSpan="2">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                         <ComboBox SelectedValue="{Binding wRateType}" ItemsSource="{x:Static opt:RateTypeOptLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" Width="120" HorizontalAlignment="Left" IsEnabled="{Binding IsRateTypeEnable}"/>
                     </Border>
                 </Border>
 
                 <!--Row 2 借款金額-->
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2" Height="auto">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3" Height="auto">
                     <Border Style="{StaticResource BorderStyle_Label}"/>
                 </Border>
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2" Height="auto" Grid.ColumnSpan="2">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3" Height="auto" Grid.ColumnSpan="2">
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                         <uc:UcAmountView DataContext="{Binding UcAmountVM}" Margin="0,5,0,0" HorizontalAlignment="Left"  IsEnabled="{Binding Path=DataContext.IsEnable, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
                     </Border>
                 </Border>
 
                 <!--Row 3 需致電-->
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3" Height="auto">
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="4" Height="auto">
                     <Border Style="{StaticResource BorderStyle_Label}">
                         <TextBlock Text="{x:Static lang:Lang.txtNeedCalling}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
-                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3"  Height="auto" Grid.ColumnSpan="2" >
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4"  Height="auto" Grid.ColumnSpan="2" >
                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                         <uc:UcMarkerCallingListView DataContext="{Binding UcMarkerCallingListVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
                     </Border>
