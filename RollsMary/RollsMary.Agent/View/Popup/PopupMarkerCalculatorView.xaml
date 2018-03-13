@@ -49,19 +49,21 @@
     </local:BaseCore.Resources>
 
     <!--<ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">-->
-    <DockPanel>
+    <DockPanel >
         <Border Style="{StaticResource BorderStyle_Header}" DockPanel.Dock="Top">
 
             <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtMarkerCalculator}" />
             
         </Border>
-        
-        
-        <DockPanel DockPanel.Dock="Top">
-            
-            
 
-        <DockPanel DockPanel.Dock="Right">
+
+        <DockPanel DockPanel.Dock="Top">
+
+
+
+            <DockPanel DockPanel.Dock="Right" HorizontalAlignment="Left" MinWidth="800" 
+                       b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                       b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
                 <!--限額-->
                 <StackPanel>
                 <TextBlock Text="{x:Static lang:Lang.txtLimit}" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,0,0"/>
@@ -100,7 +102,7 @@
                             <StackPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="150" />
                                         <ColumnDefinition Width="150" />
                                         <ColumnDefinition Width="150" />
@@ -391,7 +393,7 @@
                 </StackPanel>
             </DockPanel>
 
-            <Grid  DockPanel.Dock="Left">
+            <Grid  DockPanel.Dock="Left" MaxWidth="800" HorizontalAlignment="Left">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition  />
                     <ColumnDefinition  />
@@ -485,7 +487,8 @@
         </DockPanel>
 
         <StackPanel>
-        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >
+            
+        <b:ListViewEx ItemsSource="{Binding IOUSplitLst, Mode=TwoWay}" VerticalAlignment="Stretch" HorizontalAlignment="Left" Margin="0,10,0,0" >
             <b:ListViewEx.View>
                 <GridView>
                     
@@ -526,7 +529,7 @@
         </b:ListViewEx>
 
 
-        <Border Style="{StaticResource BorderStyle_Header}" >
+        <Border Style="{StaticResource BorderStyle_Header}" Margin="0,10,0,0" >
 
             <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtRateCalculator}" />
 

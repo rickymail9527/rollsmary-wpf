@@ -692,6 +692,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 //LoginInfo.wIOUCallingList_RowID = 116;
                 //IsEnable = false;
 
+                //LoginInfo.wIOUCallingList_RowID = 137;
+
                 if (((ModelBase)ParamIn).bAgentCodeIn == LoginInfo.wIOUCallingList_AgentCodeIn && LoginInfo.wIOUCallingList_RowID != 0) {
                     this.UcMarkerCallingListVM.LoadCallingList();
                 }
@@ -731,26 +733,38 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
 
         private async void LoadAgentCreditSummary(string pAgentCodeIn) {
-            GetAgentSummaryCredit_UpLvl_V3Rp _rp = await __repository.GetAgentSummaryCredit_UpLvl_V3Async(new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
+
+            IsBusy = true;
+            try {
+
+                GetAgentSummaryCredit_UpLvl_V3Rp _rp = await __repository.GetAgentSummaryCredit_UpLvl_V3Async(new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
 
 
-            if (_rp.msg == "OK") {
-                MarkerCreditTabItem = new ObservableCollection<TabItem>();
-                foreach (var item in _rp.wLst) {
-                    MarkerCreditTabItem.Add(new TabItem() { Header = item.wAgentCode_Display, Content = item });
+                if (_rp.msg == "OK") {
+                    MarkerCreditTabItem = new ObservableCollection<TabItem>();
+                    foreach (var item in _rp.wLst) {
+                        MarkerCreditTabItem.Add(new TabItem() { Header = item.wAgentCode_Display, Content = item });
+                    }
+
+                    if (MarkerCreditTabItem.Count > 0) {
+                        MarkerCreditTabSelectedItem = MarkerCreditTabItem.FirstOrDefault();
+                    }
+
+                    AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
+
+                    //======================================================================
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+            } catch (Exception ex) {
 
-                if (MarkerCreditTabItem.Count > 0) {
-                    MarkerCreditTabSelectedItem = MarkerCreditTabItem.FirstOrDefault();
-                }
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
 
-                AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
-
-                //======================================================================
-
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            } finally {
+                IsBusy = false;
             }
+
         }
 
 
@@ -1238,7 +1252,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 }
 
 
-                if (!IsCalled) {
+                if (!IsCalled && LoginInfo.wIOUCallingList_RowID == 0) {
                     UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
                     ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
                     if (LoginInfo.wIOUCallingList_RowID == 0) {
@@ -1278,7 +1292,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         }
                     }
 
-                    if (_CallMD) {
+                    if (_CallMD && LoginInfo.wIsMDAgent == "Y") {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
 
@@ -1303,7 +1317,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                     }
 
-                    if (_CallCredit) {
+                    if (_CallCredit && LoginInfo.wIsMDAgent == "N") {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_CREDIT_TEL" && x.wType == "SYS").Select(s => s.wValue);
 

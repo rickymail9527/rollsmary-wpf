@@ -288,6 +288,8 @@ namespace RollsMary.Share.Global {
         public static bool wIsPlaceNotifyTranMD { get; set; }
         public static string wIOUCallingList_AgentCodeIn { get; set; }
 
+        public static string wIsMDAgent { get; set; }
+
         public static long wIOUCallingList_RowID { get; set; }
 
     }

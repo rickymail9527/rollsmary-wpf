@@ -48,8 +48,8 @@
             <b:ListViewEx.View>
                 <GridView>
 
-                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Width="200" />
-                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Width="150"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Width="200" Header="{x:Static lang:Lang.global_txtAgentCode}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Width="150" Header="{x:Static lang:Lang.global_txtName}" />
                     <GridViewColumn  Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>

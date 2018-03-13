@@ -46606,7 +46606,7 @@ namespace RollsMary.Agent.AgentService {
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCountAuthField;
+        private System.Nullable<int> wCountAuthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCountryCNameField;
@@ -46666,19 +46666,22 @@ namespace RollsMary.Agent.AgentService {
         private string wIDTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wIOUFPenaltyField;
+        private decimal wIOUFPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wIOUPenaltyField;
+        private decimal wIOUPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wIOUYPenaltyField;
+        private decimal wIOUYPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsDirectCreditAccField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsExtGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsMDAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsPatronField;
@@ -46697,6 +46700,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wLastValidDateToKeepLvField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wLastValidDateToNextLvField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLevelTypeField;
@@ -46747,6 +46756,18 @@ namespace RollsMary.Agent.AgentService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRollingPercentToNextLvField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRollingToKeepLvField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRollingToNextLvField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRollingToPercentKeepLvField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wSexField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -46771,10 +46792,10 @@ namespace RollsMary.Agent.AgentService {
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStopMField;
+        private System.Nullable<char> wStopMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStopSettleTranField;
+        private System.Nullable<char> wStopSettleTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wStoreCashChipField;
@@ -47127,7 +47148,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCountAuth {
+        public System.Nullable<int> wCountAuth {
             get {
                 return this.wCountAuthField;
             }
@@ -47387,7 +47408,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wIOUFPenalty {
+        public decimal wIOUFPenalty {
             get {
                 return this.wIOUFPenaltyField;
             }
@@ -47400,7 +47421,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wIOUPenalty {
+        public decimal wIOUPenalty {
             get {
                 return this.wIOUPenaltyField;
             }
@@ -47413,7 +47434,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wIOUYPenalty {
+        public decimal wIOUYPenalty {
             get {
                 return this.wIOUYPenaltyField;
             }
@@ -47447,6 +47468,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsExtGrpField.Equals(value) != true)) {
                     this.wIsExtGrpField = value;
                     this.RaisePropertyChanged("wIsExtGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsMDAgent {
+            get {
+                return this.wIsMDAgentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsMDAgentField, value) != true)) {
+                    this.wIsMDAgentField = value;
+                    this.RaisePropertyChanged("wIsMDAgent");
                 }
             }
         }
@@ -47525,6 +47559,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wLang2Field, value) != true)) {
                     this.wLang2Field = value;
                     this.RaisePropertyChanged("wLang2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wLastValidDateToKeepLv {
+            get {
+                return this.wLastValidDateToKeepLvField;
+            }
+            set {
+                if ((this.wLastValidDateToKeepLvField.Equals(value) != true)) {
+                    this.wLastValidDateToKeepLvField = value;
+                    this.RaisePropertyChanged("wLastValidDateToKeepLv");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wLastValidDateToNextLv {
+            get {
+                return this.wLastValidDateToNextLvField;
+            }
+            set {
+                if ((this.wLastValidDateToNextLvField.Equals(value) != true)) {
+                    this.wLastValidDateToNextLvField = value;
+                    this.RaisePropertyChanged("wLastValidDateToNextLv");
                 }
             }
         }
@@ -47738,6 +47798,58 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRollingPercentToNextLv {
+            get {
+                return this.wRollingPercentToNextLvField;
+            }
+            set {
+                if ((this.wRollingPercentToNextLvField.Equals(value) != true)) {
+                    this.wRollingPercentToNextLvField = value;
+                    this.RaisePropertyChanged("wRollingPercentToNextLv");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRollingToKeepLv {
+            get {
+                return this.wRollingToKeepLvField;
+            }
+            set {
+                if ((this.wRollingToKeepLvField.Equals(value) != true)) {
+                    this.wRollingToKeepLvField = value;
+                    this.RaisePropertyChanged("wRollingToKeepLv");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRollingToNextLv {
+            get {
+                return this.wRollingToNextLvField;
+            }
+            set {
+                if ((this.wRollingToNextLvField.Equals(value) != true)) {
+                    this.wRollingToNextLvField = value;
+                    this.RaisePropertyChanged("wRollingToNextLv");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRollingToPercentKeepLv {
+            get {
+                return this.wRollingToPercentKeepLvField;
+            }
+            set {
+                if ((this.wRollingToPercentKeepLvField.Equals(value) != true)) {
+                    this.wRollingToPercentKeepLvField = value;
+                    this.RaisePropertyChanged("wRollingToPercentKeepLv");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wSex {
             get {
                 return this.wSexField;
@@ -47842,7 +47954,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStopM {
+        public System.Nullable<char> wStopM {
             get {
                 return this.wStopMField;
             }
@@ -47855,7 +47967,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStopSettleTran {
+        public System.Nullable<char> wStopSettleTran {
             get {
                 return this.wStopSettleTranField;
             }

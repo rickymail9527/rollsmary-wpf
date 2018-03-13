@@ -172,6 +172,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             try {
                 //List<GetIOUDialResult> _listhdr = new List<GetIOUDialResult>();
                 //List<GetIOUDialDtlResult> _listdtl = new List<GetIOUDialDtlResult>();
+                ObservableCollection<IOUCallingListModel> _rtn = new ObservableCollection<IOUCallingListModel>();
                 List<IOUCallingListModel> _CallingList = new List<IOUCallingListModel>();
                 decimal _amount = 0;
                 string _currCode = "";
@@ -206,8 +207,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         }
                     }
                 }
-
-                this.CallingList = new ObservableCollection<IOUCallingListModel>(_CallingList);
+                _rtn = new ObservableCollection<IOUCallingListModel>(_CallingList);
+                this.CallingList = _rtn;
 
                 if (DtlList.Where(x => x.wStatus == "1200").Any()) IsCalled = true;
 
