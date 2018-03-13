@@ -150,7 +150,7 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtMDFollower}" />
                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wContactUpdByCName}" Header="{x:Static lang:Lang.txtFollower}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wContactUpdByCName}" Header="{x:Static lang:Lang.txtLastUpdateUsr}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={converter:DateTimeConverter}}" Header="{x:Static lang:Lang.wModifiedDate}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wContactUpdDt, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={converter:DateTimeConverter}}" Header="{x:Static lang:Lang.wModifiedDate}" />
                                 
                                 
                             </GridView>

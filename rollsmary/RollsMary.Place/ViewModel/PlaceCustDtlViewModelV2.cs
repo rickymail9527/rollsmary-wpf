@@ -1559,7 +1559,7 @@ namespace RollsMary.Place.ViewModel {
                 string[] PreCapitalLst = PreCustWinLossData.wCapitalRemark.Split('+');
                 string[] PostCapitalLst = PostCustWinLossData.wCapitalRemark.Split('+');
 
-                if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus == 'Y') {
+                if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus != 'N') {
                     if (IsUpdateCapital() && PreCapitalLst.Count() != PostCapitalLst.Count()) {
                         foreach (GetRemark_PLACEResult changeDate in __capitalRemarkChangeList) {
                             if (changeDate.RecordState == "I" && changeDate.wIsAddCapital == 'Y') {
@@ -1578,8 +1578,8 @@ namespace RollsMary.Place.ViewModel {
                             _isPreStatusAddCap = true;
                     }
                 }
-                if (CustWinLossData.wOpenSMSStatus == 'N')
-                    CustWinLossData.wOpenSMSStatus = 'Y';
+
+                CustWinLossData.wOpenSMSStatus = 'Y';
 
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";

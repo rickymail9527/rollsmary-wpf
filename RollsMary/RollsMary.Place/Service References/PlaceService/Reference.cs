@@ -31556,6 +31556,9 @@ namespace RollsMary.Place.PlaceService {
         private string wContactUpdByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wContactUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCounterField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -32066,6 +32069,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wContactUpdByCNameField, value) != true)) {
                     this.wContactUpdByCNameField = value;
                     this.RaisePropertyChanged("wContactUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wContactUpdDt {
+            get {
+                return this.wContactUpdDtField;
+            }
+            set {
+                if ((this.wContactUpdDtField.Equals(value) != true)) {
+                    this.wContactUpdDtField = value;
+                    this.RaisePropertyChanged("wContactUpdDt");
                 }
             }
         }
