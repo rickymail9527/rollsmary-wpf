@@ -273,11 +273,12 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                         _rtn.wMsg += "Missing parameter: agent_codein; ";
                         _isValid = false;
                     }
-                    if (String.IsNullOrEmpty(_rp.exp_type)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: exp_type; ";
-                        _isValid = false;
-                    }
+                    //exp_type可以選填 20180312
+                    //if (String.IsNullOrEmpty(_rp.exp_type)) {
+                    //    _rtn.wSuccess = false;
+                    //    _rtn.wMsg += "Missing parameter: exp_type; ";
+                    //    _isValid = false;
+                    //}
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
@@ -293,6 +294,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                     foreach (UO_GetAgentExpenseDetailResult _m in _resultLst) {
                         _list.Add(new AgentExpenseDetail() {
                             process_time = _m.wCurDateTime,
+                            exp_type = _m.wExpType,
                             customer_Name = _m.wCustName,
                             company_no_TT = _m.wCompNo_TT,
                             company_no = _m.wCompNo,
@@ -496,6 +498,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                     foreach (UO_GetAgentBFSummaryResult _m in _resultLst) {
                         _list.Add(new AgentBFSummaryExp() {
                             period = _m.wYearMth,
+                            exp_type = _m.wExpType,
                             company_no_TT = _m.wCompNo_TT,
                             company_no = _m.wCompNo,
                             company_name = _m.wCompCName,
