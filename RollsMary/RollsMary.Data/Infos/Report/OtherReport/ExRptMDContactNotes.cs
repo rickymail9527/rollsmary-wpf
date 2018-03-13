@@ -93,6 +93,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }
+
+                    _tempWS.Columns["O"].AutoFit();
                 } else {
                     _tempWS.Cells["A" + _tempStartRow.ToString()].Value = Lang.global_msgNoRecord;
                 }
