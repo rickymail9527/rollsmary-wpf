@@ -213,6 +213,9 @@
         public const string SMS_CRM_TOURGUIDEBOOKING_REFUND = "SMS_CRM_TOURGUIDEBOOKING_REFUND";
         public const string SMS_CRM_TOURGUIDEBOOKING_REMINDER = "SMS_CRM_TOURGUIDEBOOKING_REMINDER";
 
+        //庫存
+        public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_TEL = "SMS_PLACE_POTENTIAL_FOREIGN_TEL";
@@ -243,8 +246,8 @@
 
         //SunPeople越南峴港內部訊息優化 越南場面電投
         public const string SMS_PLACE_LOCATION_TEL = "SMS_PLACE_LOCATION_TEL";
-		
-		//針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
+
+        //針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
         public const string SMS_IOUWARN_ONEDAYTOOVERDUE = "SMS_IOUWARN_ONEDAYTOOVERDUE";
 
         //越南禮遇金

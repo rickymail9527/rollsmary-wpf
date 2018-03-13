@@ -1,6 +1,7 @@
 ﻿using CRM.Inventory.InventoryService;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
+using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -52,6 +53,8 @@ namespace CRM.Inventory.ViewModel {
         private decimal OrgFxRate = 0;
         private string OrgPurchaseStatus = "";
         private bool isReadOnly = false;
+        private string __nonceGuid = Guid.NewGuid().ToString();
+        private string __original_Status = string.Empty;
         #endregion private properties
 
         #region Original Data
@@ -567,6 +570,9 @@ namespace CRM.Inventory.ViewModel {
                     }
                 }
             }
+
+            __original_Status = PurchaseResultData.wPurchaseStatus;
+
             //设置初始数据 check click Esc button 要改成詢問是否跳出
             SetOriginalData();
             base.Preload();
@@ -802,6 +808,17 @@ namespace CRM.Inventory.ViewModel {
                             PurchaseDtlLstData.Where(p => p.wIsSerialItem != 'Y').ToList().ForEach(fe => fe.wConfirmQty = PurchaseDtlLstOldData.Where(o => o.RowID == fe.RowID).Select(s => s.wConfirmQty).FirstOrDefault());
                         }
                         //__UcPagerVM.RecordCount = PurchaseDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+
+
+                        //已到期是當有設定有效期而又過期時, 由系統要自動改其狀態做 "已到期"
+                        foreach (var item in PurchaseDtlLstData) {
+                            if (item?.wValidDate != null && item.wValidDate?.ToString("yyyy-MM-dd") != "0001-01-01" && DateTime.Now.Date.CompareTo(item.wValidDate) > 0) {
+                                item.wHandleStatus = "EXPIRE";
+                                item.wHandleStatusName = SysInfo.mCRMDBLookup.FirstOrDefault(obj => obj.wType == "PURCHASE_HANDLE_STATUS" && obj.wStatus == 'A' && obj.wCode == "EXPIRE")?.wTitle ?? "";
+                            } else {
+                                item.wHandleStatusName = SysInfo.mCRMDBLookup.FirstOrDefault(obj => obj.wType == "PURCHASE_HANDLE_STATUS" && obj.wStatus == 'A' && obj.wCode == item.wHandleStatus)?.wTitle ?? "";
+                            }
+                        }
 
                     } else {
                         IsAddMode = true;
@@ -1081,11 +1098,16 @@ namespace CRM.Inventory.ViewModel {
                 _rt.bIp = LoginInfo.wCurrentIp;
 
                 //datime 转string 转到WCF 解决时区
-                if (_rt.pLst != null)
-                    _rt.pLst.Foreach(item => item.wMaturityDt = item.wMaturityDate?.ToString(ConstantString.STR_DATE) ?? null);
+                if (_rt.pLst != null) {
+                    foreach (var item in _rt.pLst) {
+                        item.wMaturityDt = item.wMaturityDate?.ToString(ConstantString.STR_DATE);
+                        item.wCrtDateTime = item.RecordState == "I" ? DateTime.Now.ToString(ConstantString.STR_DATETIME_LONG) : item.wCrtDt.ToString(ConstantString.STR_DATETIME_LONG);
+                        item.wUpDateTime = DateTime.Now.ToString(ConstantString.STR_DATETIME_LONG);
+                    }
+                }
 
                 if (_rt.pDtlLst != null)
-                    _rt.pDtlLst.Foreach(item => item.wValidDt = item.wValidDate?.ToString(ConstantString.STR_DATE) ?? null);
+                    _rt.pDtlLst.Foreach(item => item.wValidDt = item.wValidDate?.ToString(ConstantString.STR_DATE));
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1109,12 +1131,35 @@ namespace CRM.Inventory.ViewModel {
                     //设置初始数据 check click Esc button 要改成詢問是否跳出
                     SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                    if (IsCustomerOrder && __original_Status == "OPEN" && PurchaseResultData.wPurchaseStatus == "COMPLETE"
+                        && __original_Status != PurchaseResultData.wPurchaseStatus) {
+                        this.SendSMS(PurchaseResultData.RowID);
+                    }
+                    __original_Status = PurchaseResultData.wPurchaseStatus;
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Details", ParamIn.bActionType.ToString(), ex.Message));
                 return false;
             }
             return true;
+        }
+        #endregion
+
+        #region Send SMS
+        private void SendSMS(long pPurchaseRid) {
+            if (pPurchaseRid > 0) {
+                try {
+                    CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                        bPageActionType = SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE,
+                        bRowID = pPurchaseRid,
+                        bRefNo = "SMS_CRM_INVENTORY_PURCHASE",
+                        bGuid = __nonceGuid
+                    }, true);
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.global_msgErrSMS, ex.Message));
+                }
+            }
         }
         #endregion
 

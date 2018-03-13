@@ -73,6 +73,7 @@ namespace CRM.Booking.ViewModel {
                     };
                     __searchPanelVM.ShowShortSearchPanel();
                 }
+
                 return __searchPanelVM;
             }
             private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }

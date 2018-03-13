@@ -1225,6 +1225,8 @@ namespace CRM.Share.ViewModel.UserControls {
         private async void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
+                    this.IsBusy2 = true;
+
                     if (UcAgentVM.AgentData?.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
 
@@ -1240,11 +1242,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
                             AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>();
                             //不能在非UI线程更改绑定集合
-                            Utils.Invoke(() => {
-                                foreach (var agent in _filteredList) {
-                                    AssistantBookerLst.Add(new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity });
-                                }
-                            });
+                            Utils.Invoke(() => AssistantBookerLst.AddRange(_filteredList.Select(agent => new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity })));
                             __tmpassistantBookerLst = AssistantBookerLst.ToList();
 
                             ComboText = string.Empty;
@@ -1258,9 +1256,8 @@ namespace CRM.Share.ViewModel.UserControls {
 
                             // Client Requested
                             ClientRequestLst = new ObservableCollection<GetAgentAuthListsResult>();
-                            foreach (var agent in _filteredList) {
-                                ClientRequestLst.Add(new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity });
-                            }
+                            ClientRequestLst.AddRange(_filteredList.Select(agent => new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity }));
+
                             __tmpClientRequestLst = ClientRequestLst.ToList();
 
                             if (!string.IsNullOrWhiteSpace(_accountOwnerName)) {
@@ -1326,6 +1323,11 @@ namespace CRM.Share.ViewModel.UserControls {
                         wAssistantBookerPhn = string.Empty;
                         wDebitAccountName = string.Empty;
                     }
+
+                    this.IsBusy2 = false;
+
+                    if (!this.IsInitState)
+                        this.IsBusy = this.IsBusy2 || UcAgentVM.IsLoadingAgentInfo;
                 } else {
                     wAssistantBooker = string.Empty;
                     wAssistantBookerPhn = string.Empty;
@@ -1339,6 +1341,9 @@ namespace CRM.Share.ViewModel.UserControls {
                 } else {
                     IsOwnerShow = false;
                 }
+            } else if (e.PropertyName == "IsLoadingAgentInfo") {
+                if (!this.IsInitState)
+                    this.IsBusy = this.IsBusy2 || UcAgentVM.IsLoadingAgentInfo;
             }
         }
 

@@ -246,6 +246,17 @@ namespace CRM.Marketing.Service {
             }
             return _rtn;
         }
+        public GetAdviceRefNoLstRp GetAdviceRefNoLst() {
+            GetAdviceRefNoLstRp _rtn = new GetAdviceRefNoLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAdviceRefNoLst();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
 
         #region 節目管理
