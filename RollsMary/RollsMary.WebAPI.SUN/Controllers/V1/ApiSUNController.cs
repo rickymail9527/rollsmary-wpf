@@ -288,11 +288,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wMsg += "Missing parameter: agent_codein; ";
                         _isValid = false;
                     }
-                    if (String.IsNullOrEmpty(_rp.exp_type)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: exp_type; ";
-                        _isValid = false;
-                    }
+                    // exp_type 可以選填 20180312
+                    //if (String.IsNullOrEmpty(_rp.exp_type)) {
+                    //    _rtn.wSuccess = false;
+                    //    _rtn.wMsg += "Missing parameter: exp_type; ";
+                    //    _isValid = false;
+                    //}
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
@@ -309,6 +310,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _list.Add(new AgentExpenseDetail() {
                             process_time = _m.wCurDateTime,
                             customer_Name = _m.wCustName,
+                            exp_type = _m.wExpType,
                             company_no_TT = _m.wCompNo_TT,
                             company_no = _m.wCompNo,
                             company_name = _m.wCompCName,
@@ -511,6 +513,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     foreach (SUN_GetAgentBFSummaryResult _m in _resultLst) {
                         _list.Add(new AgentBFSummaryExp() {
                             period = _m.wYearMth,
+                            exp_type = _m.wExpType,
                             company_no_TT = _m.wCompNo_TT,
                             company_no = _m.wCompNo,
                             company_name = _m.wCompCName,
@@ -744,7 +747,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             AgentSummaryInHKDLst _rtn = new AgentSummaryInHKDLst();
             List<AgentSummaryInHKD> _list = new List<AgentSummaryInHKD>();
             bool _isValid = true;
-            string _lineGrp = string.Empty;
             try {
                 SUN_GetAgentSummaryInHKDRt _rp = JsonConvert.DeserializeObject<SUN_GetAgentSummaryInHKDRt>(pData);
 
@@ -760,73 +762,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
                     List<SUN_GetAgentSummaryInHKDResult> _resultLst = _webApiInfo.SUN_GetAgentSummaryInHKD(_rp, ref __errMsg);
-                    if (_resultLst != null && _resultLst.Count() > 0) {
-                        foreach (SUN_GetAgentSummaryInHKDResult _m in _resultLst) {
-                            _list.Add(new AgentSummaryInHKD() {
-                                agent_codein = _m.wAgentCodeIn,
-                                currency_code = _m.wCurrCode,
-                                capital_deposit = _m.wSumCapital ?? 0,
-                                deposit = _m.wSumChip ?? 0,
-                                rolling = _m.wSumRoll ?? 0,
-                                win_loss = _m.wSumWinLoss ?? 0,
-                                expense = _m.wExpense ?? 0
-                            });
-                        }
-                    }
-
-                    if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
-                        _lineGrp = _agent.wLineGrp;
-                    }
-
-                    GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
-                        pAgentCodeIn = _rp.agent_codein,
-                        pLineGrp = _lineGrp,
-                        pYearMth = _rp.yearmth
-                    };
-                    List<GetAgentPointExp_V2Result> _getAgentPointExp_V2Lst = _webApiInfo.GetAgentPointExp_V2(_rt, ref __errMsg);
-                    if (_getAgentPointExp_V2Lst != null && _getAgentPointExp_V2Lst.Count() > 0) {
-                        GetMthEndCurrListRt _getMthEndCurrListRt = new GetMthEndCurrListRt() { pYearMth = _rp.yearmth };
-                        List<GetMthEndCurrListResult> _getMthEndCurrList = _webApiInfo.GetMthEndCurrList(_getMthEndCurrListRt, ref __errMsg);
-                        if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
-                            List<AgentSummaryInHKD> _ExpLst = (from o in _getAgentPointExp_V2Lst
-                                                               where o.wType == "SHARE_POINT_REMAIN"
-                                                               group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCurrCode } into g
-                                                               select new AgentSummaryInHKD {
-                                                                   agent_codein = g.Key.wAgentCodeIn,
-                                                                   currency_code = "HKD",
-                                                                   capital_deposit = 0,
-                                                                   deposit = 0,
-                                                                   rolling = 0,
-                                                                   win_loss = 0,
-                                                                   expense = 0,
-                                                                   shareNetPoint = g.Sum(s => s.wAmount_Share).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode),
-                                                                   nonShareNetPoint = g.Sum(s => s.wAmount_NonShare).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
-                                                               }).ToList();
-
-                            if (_list == null || _list.Count == 0) {
-                                _list = new List<AgentSummaryInHKD>();
-                                _list.Add(new AgentSummaryInHKD() {
-                                    agent_codein = _rp.agent_codein,
-                                    currency_code = "HKD",
-                                    capital_deposit = 0,
-                                    deposit = 0,
-                                    rolling = 0,
-                                    win_loss = 0,
-                                    expense = 0,
-                                    shareNetPoint = 0,
-                                    nonShareNetPoint = 0,
-                                });
-                            }
-                            _list.ForEach(r => r.shareNetPoint = Math.Round(_ExpLst.Sum(s => s.shareNetPoint), 4));
-                            _list.ForEach(r => r.nonShareNetPoint = Math.Round(_ExpLst.Sum(s => s.nonShareNetPoint), 4));
-                        }
-                    }
-
-                    if (_list == null || _list.Count() == 0) {
+                    if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
+                    }
+                    foreach (SUN_GetAgentSummaryInHKDResult _m in _resultLst) {
+                        _list.Add(new AgentSummaryInHKD() {
+                            agent_codein = _m.wAgentCodeIn,
+                            currency_code = _m.wCurrCode,
+                            capital_deposit = _m.wSumCapital ?? 0,
+                            deposit = _m.wSumChip ?? 0,
+                            rolling = _m.wSumRoll ?? 0,
+                            win_loss = _m.wSumWinLoss ?? 0,
+                            expense = _m.wExpense ?? 0
+                        });
                     }
 
                     _rtn.data = _list;
@@ -841,11 +791,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private decimal GetFxRate(List<GetMthEndCurrListResult> lst, string currCode) {
-            decimal _fxRate = 0;
-            _fxRate = lst.Where(r => r.wCurrCode == currCode && r.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
-            return _fxRate == 0 ? 1 : _fxRate;
-        }
+
         #endregion
 
 
@@ -896,11 +842,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         // 1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
+        #region  1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
         [HttpPost]
         public AgentNetPointInHKDLst GetAgentNetPointInHKD(string pData) {
             AgentNetPointInHKDLst _rtn = new AgentNetPointInHKDLst();
             List<AgentNetPointInHKD> _list = new List<AgentNetPointInHKD>();
             bool _isValid = true;
+            string _lineGrp = string.Empty;
             try {
                 SUN_GetAgentNetPointInHKDRt _rp = JsonConvert.DeserializeObject<SUN_GetAgentNetPointInHKDRt>(pData);
 
@@ -915,19 +863,44 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentNetPointInHKDResult> _resultLst = _webApiInfo.SUN_GetAgentNetPointInHKD(_rp, ref __errMsg);
+                    //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
+                    // List<SUN_GetAgentNetPointInHKDResult> _resultLst = _webApiInfo.SUN_GetAgentNetPointInHKD(_rp, ref __errMsg);
+                    if (!string.IsNullOrEmpty(_rp.agent_codein)) {
+                        GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                        _lineGrp = _agent.wLineGrp;
+                    }
+                    GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
+                        pAgentCodeIn = _rp.agent_codein,
+                        pLineGrp = _lineGrp,
+                        pYearMth = _rp.yearmth
+                    };
+                    List<GetAgentPointExp_V2Result> _resultLst = _webApiInfo.GetAgentPointExp_V2(_rt, ref __errMsg);
+
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
-                    foreach (SUN_GetAgentNetPointInHKDResult _m in _resultLst) {
-                        _list.Add(new AgentNetPointInHKD() {
-                            agent_codein = _m.wAgentCodeIn,
-                            currency_code = _m.wCurrCode,
-                            net_point = _m.wNetPoint ?? 0
-                        });
+                    GetMthEndCurrListRt _getMthEndCurrListRt = new GetMthEndCurrListRt() { pYearMth = _rp.yearmth };
+                    List<GetMthEndCurrListResult> _getMthEndCurrList = _webApiInfo.GetMthEndCurrList(_getMthEndCurrListRt, ref __errMsg);
+                    if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
+                        _list = (from o in _resultLst
+                                 group o by new { o.wType, o.wAgentCodeIn, o.wCurrCode, o.wAmount_NonShare, o.wAmount_Share } into g
+                                 where g.Key.wType == "SHARE_POINT_REMAIN"
+                                 select new AgentNetPointInHKD() {
+                                     agent_codein = g.Key.wAgentCodeIn,
+                                     currency_code = g.Key.wCurrCode,
+                                     net_point = Math.Round((g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode), 4)
+                                 }).ToList();
                     }
+
+                    //foreach (GetAgentPointExp_V2Result _m in _resultLst) {
+                    //    _list.Add(new AgentNetPointInHKD() {
+                    //        agent_codein = _m.wAgentCodeIn,
+                    //        currency_code = _m.wCurrCode,
+                    //        net_point = _m.wNetPoint ?? 0
+                    //    });
+                    //}
 
                     _rtn.data = _list;
                     _rtn.wSuccess = true;
@@ -940,6 +913,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
+        private decimal GetFxRate(List<GetMthEndCurrListResult> lst, string currCode) {
+            decimal _fxRate = 0;
+            _fxRate = lst.Where(r => r.wCurrCode == currCode && r.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+            return _fxRate == 0 ? 1 : _fxRate;
+        }
+        #endregion
 
         // 1.16   Get CHIPI Detail (存單明細)
         [HttpPost]
