@@ -2005,14 +2005,15 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private async void EditClient() {
-            var _rt = new GetPersonRt() {
-                pwAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString(),
-                pwAgentCode = "",
-                pwCName = ClientData == null ? null : ClientData.wCName,
-                pwRole = "",
-                pwStatus = ' ',
-                pwLangCd = LoginInfo.wUsrSysLang,
-                pwIsCompanyAgentCode = false,
+            var _rt = new GetPersonAuthRt() {
+                pAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString(),
+                pAgentCode = "",
+                pCName = ClientData?.wCName,
+                pRole = "",
+                pStatus = ' ',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -2085,7 +2086,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             _getPassengerDetailsResult.wEName = ClientData.wEName;
             _getPassengerDetailsResult.wBirthdate = ClientData.wBirthdate;
             _getPassengerDetailsResult.wNickname = ClientData.wNickname;
-            _getPassengerDetailsResult.wPersonRole = ClientData.wRoleName;
+            _getPassengerDetailsResult.wPersonRole = SysInfo.mCRMDBLookup?.Where(item => item.wType == "PERSON_ROLE").FirstOrDefault(item => item.wCode == ClientData.wRole)?.wTitle;
             _getPassengerDetailsResult.wGender = ClientData.wGender;
             _getPassengerDetailsResult.wExpiryDt = PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt;
             // Keep original action for air ticket / heli identification
@@ -2378,14 +2379,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             SelectedImageList = new ObservableCollection<ImageExtension>();
 
             var _rt = new GetPersonRt {
-                pwAgentCodeIn = wAgentCodeIn,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = 'A',
-                pwLangCd = LoginInfo.wUsrSysLang,
-                pwIsCompanyAgentCode = false,
+                pAgentCodeIn = wAgentCodeIn,
+                pCName = null,
+                pRole = null,
+                pStatus = 'A',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

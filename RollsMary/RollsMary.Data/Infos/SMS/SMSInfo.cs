@@ -1707,6 +1707,13 @@ namespace RollsMary.Data.Infos.SMS {
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_OPEN:
                                 #region SMS_CUSTWINLOSS_OPEN || SMS_CUSTWINLOSS_EXIT
+                                if (string.IsNullOrEmpty(pRt.pCageCName)) {
+                                    List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
+                                    if (_cageByCompNoDataLst.Count() > 0) {
+                                        pRt.pCageCName = _cageByCompNoDataLst.FirstOrDefault().wCName;
+                                        pRt.pCageEName = _cageByCompNoDataLst.FirstOrDefault().wEName;
+                                    }
+                                }
                                 _CustWinLossLst = _dc.GetSMSCustWinLoss(pRt.pRowID).ToList();
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
                                 _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
@@ -5580,6 +5587,45 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsDataObj = _smsHeliChangeDataSet;
                                 }
                                 break;
+                            case SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE:
+                                List<GetSMSInventoryPurchaseResult> _smsPurchaseDataList = GetSMSInventoryPurchase(new GetSMSInventoryPurchaseRt() {
+                                    pPurchaseRid = pRt.pRowID,
+                                    pGuid = pRt.pGuid,
+                                    pLangCd = pRt.bLang
+                                });
+                                if (_smsPurchaseDataList != null) {
+                                    GetSMSInventoryPurchaseResult _smsPurchaseData = _smsPurchaseDataList.FirstOrDefault();
+                                    string _smsContextInfo = "";
+                                    // Get Lookup
+                                    _agent = _dc.GetAgent_ByKey(_smsPurchaseData.wAgentCodeIn).FirstOrDefault();
+                                    _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                    foreach (var item in _smsPurchaseDataList) {
+                                        if (item.wQty > 0) {
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.wExpensesType, item.wExpensesType, "\r\n");
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.wProductCategory, item.wCategoryName, "\r\n");
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.wProductDetail, item.wItemName, "\r\n");
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.txtQueryQuantity, item.wQty, "\r\n");
+                                            _smsContextInfo += string.Format("{0}HKD ： {1}{2}", Lang.wAmount, item.wTotal, "\r\n");
+                                            _smsContextInfo += "\r\n";
+                                        }
+                                    }
+                                    _smsPurchaseData.wContent = _smsContextInfo;
+                                    string _tmpTel = string.Empty;
+                                    if (string.IsNullOrEmpty(_smsPurchaseData.wFollowByTel)) {
+                                        _tmpTel = _smsPurchaseData.wTelNo;
+                                    } else {
+                                        _tmpTel = _smsPurchaseData.wFollowByTel + "," + _smsPurchaseData.wTelNo;
+                                    }
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _tmpTel });
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_INVENTORY_PURCHASE;
+                                    _smsEbolaKey = "SMS";
+                                    _smsTemplateType = pRt.pSMSType;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = _smsPurchaseData;
+
+                                }
+                                break;
                         }
 
                         // May be SP return null 
@@ -6168,6 +6214,18 @@ namespace RollsMary.Data.Infos.SMS {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetUsrSMSTel_ByUserResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+        private List<GetSMSInventoryPurchaseResult> GetSMSInventoryPurchase(GetSMSInventoryPurchaseRt pRt) {
+            List<GetSMSInventoryPurchaseResult> _result = new List<GetSMSInventoryPurchaseResult>();
+            try {
+                using (CRMSMSDataContext _dc = new CRMSMSDataContext(crmDbConnectionString)) {
+                    _result = _dc.GetSMSInventoryPurchase(pRt.pPurchaseRid, pRt.pGuid, pRt.pLangCd).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSHeliChange", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

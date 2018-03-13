@@ -13198,6 +13198,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wOpWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wOpenSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14092,6 +14095,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wOpWinLossField.Equals(value) != true)) {
                     this.wOpWinLossField = value;
                     this.RaisePropertyChanged("wOpWinLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wOpenSMSStatus {
+            get {
+                return this.wOpenSMSStatusField;
+            }
+            set {
+                if ((this.wOpenSMSStatusField.Equals(value) != true)) {
+                    this.wOpenSMSStatusField = value;
+                    this.RaisePropertyChanged("wOpenSMSStatus");
                 }
             }
         }
@@ -19905,6 +19921,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wOpWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wOpenSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20785,6 +20804,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wOpWinLossField.Equals(value) != true)) {
                     this.wOpWinLossField = value;
                     this.RaisePropertyChanged("wOpWinLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wOpenSMSStatus {
+            get {
+                return this.wOpenSMSStatusField;
+            }
+            set {
+                if ((this.wOpenSMSStatusField.Equals(value) != true)) {
+                    this.wOpenSMSStatusField = value;
+                    this.RaisePropertyChanged("wOpenSMSStatus");
                 }
             }
         }
@@ -30086,6 +30118,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wOpWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wOpenSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30123,6 +30158,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRouteUsrIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSMSRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wSeatIDField;
@@ -30177,6 +30215,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVIPCardField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wViewGrpField;
@@ -30916,6 +30957,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wOpenSMSStatus {
+            get {
+                return this.wOpenSMSStatusField;
+            }
+            set {
+                if ((this.wOpenSMSStatusField.Equals(value) != true)) {
+                    this.wOpenSMSStatusField = value;
+                    this.RaisePropertyChanged("wOpenSMSStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> wOperateTranDtlRID {
             get {
                 return this.wOperateTranDtlRIDField;
@@ -31080,6 +31134,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wRouteUsrIDField, value) != true)) {
                     this.wRouteUsrIDField = value;
                     this.RaisePropertyChanged("wRouteUsrID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSMSRemark {
+            get {
+                return this.wSMSRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSMSRemarkField, value) != true)) {
+                    this.wSMSRemarkField = value;
+                    this.RaisePropertyChanged("wSMSRemark");
                 }
             }
         }
@@ -31319,6 +31386,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVIPCard {
+            get {
+                return this.wVIPCardField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVIPCardField, value) != true)) {
+                    this.wVIPCardField = value;
+                    this.RaisePropertyChanged("wVIPCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wViewGrp {
             get {
                 return this.wViewGrpField;
@@ -31504,6 +31584,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wDaysAfterLastCheckInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wDaysCreatedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wFollowByField;
@@ -32113,6 +32196,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wDaysAfterLastCheckInField.Equals(value) != true)) {
                     this.wDaysAfterLastCheckInField = value;
                     this.RaisePropertyChanged("wDaysAfterLastCheckIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wDaysCreated {
+            get {
+                return this.wDaysCreatedField;
+            }
+            set {
+                if ((this.wDaysCreatedField.Equals(value) != true)) {
+                    this.wDaysCreatedField = value;
+                    this.RaisePropertyChanged("wDaysCreated");
                 }
             }
         }
@@ -33589,6 +33685,9 @@ namespace RollsMary.Place.PlaceService {
         private string wRefNoBPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wRollDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -33684,6 +33783,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wRefNoBPlayField, value) != true)) {
                     this.wRefNoBPlayField = value;
                     this.RaisePropertyChanged("wRefNoBPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }

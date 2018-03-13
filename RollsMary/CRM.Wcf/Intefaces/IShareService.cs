@@ -19,25 +19,6 @@ namespace CRM.Wcf.Interfaces {
 
         #endregion
 
-        #region Person
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPerson")]
-        GetPerson_ShareRp GetPerson(GetPerson_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPeronAuth")]
-        GetPersonAuth_ShareRp GetPeronAuth(GetPerson_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonList")]
-        GetPersonList_ShareRp GetPersonList();
-
-        #endregion
-
         #region PersonTravelDoc
         [OperationInspectorBehavior]
         [OperationContract]

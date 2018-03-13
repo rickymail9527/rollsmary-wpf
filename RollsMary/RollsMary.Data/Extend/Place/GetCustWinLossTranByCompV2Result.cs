@@ -28,12 +28,12 @@ namespace RollsMary.Data.DataContext.PlaceContext {
         [DataMember]
         public string wWinLossTxtColor {
             get {
+                //2018-03-13更改顏色  嬴是藍色, 輸是紅色
                 if (wWinLossHKD > 0) {
-                    _wWinLossTxtColor = "#f15454";
-
-                } else if (wWinLossHKD < 0) {
                     _wWinLossTxtColor = "#5ecbb8";
 
+                } else if (wWinLossHKD < 0) {
+                    _wWinLossTxtColor = "#f15454";
                 }
 
                 return _wWinLossTxtColor;

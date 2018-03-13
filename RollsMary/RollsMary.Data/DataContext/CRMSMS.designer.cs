@@ -187,6 +187,13 @@ namespace RollsMary.Data.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pHotelChangeRowId, pGuid, pLangCd);
 			return ((ISingleResult<GetSMSHotelChangeResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSInventoryPurchase")]
+		public ISingleResult<GetSMSInventoryPurchaseResult> GetSMSInventoryPurchase([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPurchaseRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPurchaseRid, pGuid, pLangCd);
+			return ((ISingleResult<GetSMSInventoryPurchaseResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSAirTicketStandbyResult
@@ -21118,6 +21125,302 @@ namespace RollsMary.Data.DataContext
 				if ((this._wGetKeyMethod != value))
 				{
 					this._wGetKeyMethod = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSInventoryPurchaseResult
+	{
+		
+		private string _wReqAgentCode_Display;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wReqAgentName;
+		
+		private string _wServiceCounterName;
+		
+		private string _wExpensesType;
+		
+		private string _wItemName;
+		
+		private string _wCategoryName;
+		
+		private int _wQty;
+		
+		private System.Nullable<decimal> _wTotal;
+		
+		private System.DateTime _wArrivalTime;
+		
+		private string _wFollowByName;
+		
+		private string _wFollowByTel;
+		
+		private string _wContent;
+		
+		private string _wTelNo;
+		
+		private string _wReqlink;
+		
+		private string _wFollowlink;
+		
+		public GetSMSInventoryPurchaseResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentCode_Display", DbType="NVarChar(30)")]
+		public string wReqAgentCode_Display
+		{
+			get
+			{
+				return this._wReqAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wReqAgentCode_Display != value))
+				{
+					this._wReqAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentName", DbType="NVarChar(40)")]
+		public string wReqAgentName
+		{
+			get
+			{
+				return this._wReqAgentName;
+			}
+			set
+			{
+				if ((this._wReqAgentName != value))
+				{
+					this._wReqAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterName", DbType="NVarChar(20)")]
+		public string wServiceCounterName
+		{
+			get
+			{
+				return this._wServiceCounterName;
+			}
+			set
+			{
+				if ((this._wServiceCounterName != value))
+				{
+					this._wServiceCounterName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpensesType", DbType="NVarChar(14) NOT NULL", CanBeNull=false)]
+		public string wExpensesType
+		{
+			get
+			{
+				return this._wExpensesType;
+			}
+			set
+			{
+				if ((this._wExpensesType != value))
+				{
+					this._wExpensesType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wItemName", DbType="NVarChar(100)")]
+		public string wItemName
+		{
+			get
+			{
+				return this._wItemName;
+			}
+			set
+			{
+				if ((this._wItemName != value))
+				{
+					this._wItemName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryName", DbType="NVarChar(100)")]
+		public string wCategoryName
+		{
+			get
+			{
+				return this._wCategoryName;
+			}
+			set
+			{
+				if ((this._wCategoryName != value))
+				{
+					this._wCategoryName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQty", DbType="Int NOT NULL")]
+		public int wQty
+		{
+			get
+			{
+				return this._wQty;
+			}
+			set
+			{
+				if ((this._wQty != value))
+				{
+					this._wQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotal", DbType="Decimal(18,2)")]
+		public System.Nullable<decimal> wTotal
+		{
+			get
+			{
+				return this._wTotal;
+			}
+			set
+			{
+				if ((this._wTotal != value))
+				{
+					this._wTotal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wArrivalTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wArrivalTime
+		{
+			get
+			{
+				return this._wArrivalTime;
+			}
+			set
+			{
+				if ((this._wArrivalTime != value))
+				{
+					this._wArrivalTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByName", DbType="NVarChar(83)")]
+		public string wFollowByName
+		{
+			get
+			{
+				return this._wFollowByName;
+			}
+			set
+			{
+				if ((this._wFollowByName != value))
+				{
+					this._wFollowByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByTel", DbType="VarChar(8000)")]
+		public string wFollowByTel
+		{
+			get
+			{
+				return this._wFollowByTel;
+			}
+			set
+			{
+				if ((this._wFollowByTel != value))
+				{
+					this._wFollowByTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelNo", DbType="VarChar(200)")]
+		public string wTelNo
+		{
+			get
+			{
+				return this._wTelNo;
+			}
+			set
+			{
+				if ((this._wTelNo != value))
+				{
+					this._wTelNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqlink", DbType="VarChar(26) NOT NULL", CanBeNull=false)]
+		public string wReqlink
+		{
+			get
+			{
+				return this._wReqlink;
+			}
+			set
+			{
+				if ((this._wReqlink != value))
+				{
+					this._wReqlink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowlink", DbType="VarChar(24)")]
+		public string wFollowlink
+		{
+			get
+			{
+				return this._wFollowlink;
+			}
+			set
+			{
+				if ((this._wFollowlink != value))
+				{
+					this._wFollowlink = value;
 				}
 			}
 		}

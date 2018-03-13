@@ -207,7 +207,7 @@
                                         IsEnabled="{Binding IsActive}"
                                         Orientation="Horizontal"
                                         Visibility="{Binding IsShow}">
-                                        <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM}"  />
                                     </StackPanel>
                                     <StackPanel
                                         Margin="0,0,0,5"
