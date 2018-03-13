@@ -13198,6 +13198,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wOpWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wOpenSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14092,6 +14095,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wOpWinLossField.Equals(value) != true)) {
                     this.wOpWinLossField = value;
                     this.RaisePropertyChanged("wOpWinLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wOpenSMSStatus {
+            get {
+                return this.wOpenSMSStatusField;
+            }
+            set {
+                if ((this.wOpenSMSStatusField.Equals(value) != true)) {
+                    this.wOpenSMSStatusField = value;
+                    this.RaisePropertyChanged("wOpenSMSStatus");
                 }
             }
         }
@@ -19905,6 +19921,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wOpWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wOpenSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20785,6 +20804,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wOpWinLossField.Equals(value) != true)) {
                     this.wOpWinLossField = value;
                     this.RaisePropertyChanged("wOpWinLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wOpenSMSStatus {
+            get {
+                return this.wOpenSMSStatusField;
+            }
+            set {
+                if ((this.wOpenSMSStatusField.Equals(value) != true)) {
+                    this.wOpenSMSStatusField = value;
+                    this.RaisePropertyChanged("wOpenSMSStatus");
                 }
             }
         }
@@ -30086,6 +30118,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wOpWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wOpenSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30917,6 +30952,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wOpWinLossField.Equals(value) != true)) {
                     this.wOpWinLossField = value;
                     this.RaisePropertyChanged("wOpWinLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wOpenSMSStatus {
+            get {
+                return this.wOpenSMSStatusField;
+            }
+            set {
+                if ((this.wOpenSMSStatusField.Equals(value) != true)) {
+                    this.wOpenSMSStatusField = value;
+                    this.RaisePropertyChanged("wOpenSMSStatus");
                 }
             }
         }

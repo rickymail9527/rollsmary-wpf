@@ -5,11 +5,9 @@ using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.Infos.Base;
 using RollsMary.Data.Infos.Core;
 using RollsMary.Data.Infos.Place;
-using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.Core;
 using RollsMary.Data.RequestModels.Place;
-using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.ResponseModels.Base;
@@ -433,11 +431,12 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 PlaceInfo _info = new PlaceInfo();
-                SMSInfo _smsInfo = new SMSInfo();
+                //SMSInfo _smsInfo = new SMSInfo();
                 _rp.wCustWinLossRowID = _info.SetCustWinLoss(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
                 //if (string.IsNullOrEmpty(_msg)) {
+                /*
                 SetTransferSMSRt smsRt = new SetTransferSMSRt();
                 smsRt.pRowID = _rp.wCustWinLossRowID;
                 smsRt.pAgentCodeIn = pRt.pData.wAgentCodeIn;
@@ -450,7 +449,7 @@ namespace RollsMary.Wcf.Services {
                 smsRt.pCageCodeIn = pRt.pData.wCageCodeIn;
                 smsRt.wActionType = 'I';
                 _smsInfo.SetTransferSMS(smsRt, ref _msg);
-
+                */
                 //}
 
             } catch (Exception _ex) {
