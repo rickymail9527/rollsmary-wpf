@@ -36077,6 +36077,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 原股數.
+        /// </summary>
+        public static string txtOrgDividendsAmt {
+            get {
+                return ResourceManager.GetString("txtOrgDividendsAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原消費為.
         /// </summary>
         public static string txtOrgExpenseIs {

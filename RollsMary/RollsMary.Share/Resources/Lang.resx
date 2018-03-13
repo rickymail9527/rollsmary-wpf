@@ -26278,4 +26278,7 @@
   <data name="txtBasicSalary" xml:space="preserve">
     <value>底薪</value>
   </data>
+  <data name="txtOrgDividendsAmt" xml:space="preserve">
+    <value>原股數</value>
+  </data>
 </root>

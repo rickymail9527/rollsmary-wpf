@@ -45027,7 +45027,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -45349,7 +45349,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -111715,7 +111715,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -120477,7 +120477,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDDoc
 		{
 			get
@@ -120493,7 +120493,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPPDoc
 		{
 			get
@@ -121313,7 +121313,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wDoc1
 		{
 			get
@@ -121329,7 +121329,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wDoc2
 		{
 			get
@@ -133813,7 +133813,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -134167,7 +134167,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -153293,8 +153293,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 	public partial class GetRptAccountingShareholderProfitAndLossResult
 	{
 		
-		private string _wAgentCodeIn;
-		
 		private string _wAgentCode;
 		
 		private string _wAgentCName;
@@ -153304,6 +153302,12 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private string _wAgentCode_Old;
 		
 		private string _wAgentCode_Display;
+		
+		private string _wRptSection;
+		
+		private string _wAgentCodeIn;
+		
+		private decimal _wCapitalAmt;
 		
 		private decimal _wAgentShareMultiple;
 		
@@ -153319,26 +153323,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private decimal _wRealDividendsRate;
 		
+		private decimal _wDividends;
+		
+		private decimal _wExtraBonus;
+		
 		private decimal _wIOUPenality;
+		
+		private decimal _wNetBalance;
+		
+		private decimal _wNetCommDiff;
+		
+		private decimal _wProfitAndLossAmt;
+		
+		private decimal _wDeductAmt;
 		
 		public GetRptAccountingShareholderProfitAndLossResult()
 		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
@@ -153421,7 +153421,55 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentShareMultiple", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRptSection", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRptSection
+		{
+			get
+			{
+				return this._wRptSection;
+			}
+			set
+			{
+				if ((this._wRptSection != value))
+				{
+					this._wRptSection = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentShareMultiple", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAgentShareMultiple
 		{
 			get
@@ -153437,7 +153485,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDividendsAmt", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDividendsAmt", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wDividendsAmt
 		{
 			get
@@ -153453,7 +153501,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentRollingMultiple", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentRollingMultiple", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAgentRollingMultiple
 		{
 			get
@@ -153469,7 +153517,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOrgDividendsRate", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOrgDividendsRate", DbType="Decimal(14,6) NOT NULL")]
 		public decimal wOrgDividendsRate
 		{
 			get
@@ -153485,7 +153533,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDividendsRate", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDividendsRate", DbType="Decimal(14,6) NOT NULL")]
 		public decimal wDividendsRate
 		{
 			get
@@ -153501,7 +153549,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExtraBonusRate", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExtraBonusRate", DbType="Decimal(14,6) NOT NULL")]
 		public decimal wExtraBonusRate
 		{
 			get
@@ -153517,7 +153565,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealDividendsRate", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealDividendsRate", DbType="Decimal(14,6) NOT NULL")]
 		public decimal wRealDividendsRate
 		{
 			get
@@ -153533,7 +153581,39 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenality", DbType="Decimal(18,6) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDividends", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wDividends
+		{
+			get
+			{
+				return this._wDividends;
+			}
+			set
+			{
+				if ((this._wDividends != value))
+				{
+					this._wDividends = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExtraBonus", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wExtraBonus
+		{
+			get
+			{
+				return this._wExtraBonus;
+			}
+			set
+			{
+				if ((this._wExtraBonus != value))
+				{
+					this._wExtraBonus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenality", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wIOUPenality
 		{
 			get
@@ -153545,6 +153625,70 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wIOUPenality != value))
 				{
 					this._wIOUPenality = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNetBalance", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wNetBalance
+		{
+			get
+			{
+				return this._wNetBalance;
+			}
+			set
+			{
+				if ((this._wNetBalance != value))
+				{
+					this._wNetBalance = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNetCommDiff", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wNetCommDiff
+		{
+			get
+			{
+				return this._wNetCommDiff;
+			}
+			set
+			{
+				if ((this._wNetCommDiff != value))
+				{
+					this._wNetCommDiff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProfitAndLossAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wProfitAndLossAmt
+		{
+			get
+			{
+				return this._wProfitAndLossAmt;
+			}
+			set
+			{
+				if ((this._wProfitAndLossAmt != value))
+				{
+					this._wProfitAndLossAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeductAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wDeductAmt
+		{
+			get
+			{
+				return this._wDeductAmt;
+			}
+			set
+			{
+				if ((this._wDeductAmt != value))
+				{
+					this._wDeductAmt = value;
 				}
 			}
 		}
