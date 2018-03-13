@@ -104,9 +104,20 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __StatusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__StatusLst; }
+            set { Set(() => StatusLst, ref __StatusLst, value); }
+        }
+
+        private ObservableCollection<Option> __handleStatusLst;
+        public ObservableCollection<Option> HandleStatusLst {
+            get { return this.__handleStatusLst; }
+            set { Set(() => HandleStatusLst, ref __handleStatusLst, value); }
+        }
+
+        private string _selectedHandleStatus;
+        public string SelectedHandleStatus {
+            get { return this._selectedHandleStatus; }
             set {
-                Set(() => StatusLst, ref __StatusLst, value);
-                RaisePropertyChanged("StatusLst");
+                Set(() => SelectedHandleStatus, ref _selectedHandleStatus, value);
             }
         }
 
@@ -144,19 +155,13 @@ namespace CRM.Inventory.ViewModel {
         private GetPurchaseResult __PurchaseResultData;
         public GetPurchaseResult PurchaseResultData {
             get { return __PurchaseResultData; }
-            set {
-                Set(() => PurchaseResultData, ref __PurchaseResultData, value);
-                RaisePropertyChanged("PurchaseResultData");
-            }
+            set { Set(() => PurchaseResultData, ref __PurchaseResultData, value); }
         }
 
         private GetPurchaseDtlResult __PurchaseDtlResultData;
         public GetPurchaseDtlResult PurchaseDtlResultData {
             get { return __PurchaseDtlResultData; }
-            set {
-                Set(() => PurchaseDtlResultData, ref __PurchaseDtlResultData, value);
-                RaisePropertyChanged("PurchaseDtlResultData");
-            }
+            set { Set(() => PurchaseDtlResultData, ref __PurchaseDtlResultData, value); }
         }
 
         private ObservableCollection<GetItemSerialLstByItemResult> __PurchaseItemSerialLstByItemData;
@@ -344,7 +349,6 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
 
             SelectedCategoryId = "";
             LoadCategory();
@@ -377,30 +381,34 @@ namespace CRM.Inventory.ViewModel {
                     PurchaseRid = ((GetPurchaseResult)ParamIn.bData).RowID;
                     LoadData(ParamIn.bRowID);
                     PurchaseResultData = (GetPurchaseResult)ParamIn.bData;
-                } else {
-                    PurchaseDtlResultData.wStatus = 'A';
+
+                    //已到期是當有設定有效期而又過期時, 由系統要自動改其狀態做 "已到期"
+                    if (PurchaseDtlResultData?.wValidDate != null && PurchaseDtlResultData.wValidDate?.ToString("yyyy-MM-dd") != "0001-01-01") {
+                        if (DateTime.Now.Date.CompareTo(PurchaseDtlResultData.wValidDate) > 0) {
+                            PurchaseDtlResultData.wHandleStatus = "EXPIRE";
+                            SelectedHandleStatus = "EXPIRE";
+                        }
+                    }
                 }
             } else {
-                PurchaseDtlResultData.wStatus = 'A';
                 SelectedStatus = "A";
                 PurchaseDtlResultData.wPurchaseRid = ParamIn.bRowID;
                 PurchaseRid = ParamIn.bRowID;
                 PurchaseResultData = (GetPurchaseResult)ParamIn.bData;
                 IsAddMode = true;
+                PurchaseDtlResultData.wHandleStatus = "ACTIVE";
+                SelectedHandleStatus = "ACTIVE";
             }
 
-            if (((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N") {
-                IsEnable = true;
-            } else {
-                IsEnable = false;
-                Set_CommandEnable(CommandLst.SaveCommand, false);
-            }
+            IsEnable = ((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N" ? true : false;
+
             if (CategoryLst != null && CategoryLst.Count > 0 && !string.IsNullOrEmpty(SelectedCategoryId)) {
                 SelectedCategory = CategoryLst.FirstOrDefault(obj => obj.Key == SelectedCategoryId);
             }
             if (ItemLst != null && ItemLst.Count > 0 && !string.IsNullOrEmpty(ItemId))
                 SelectedItem = ItemLst.FirstOrDefault(obj => obj.Key == ItemId);
             LoadStatus();
+            LoadHanldStatus();
             this.ItemCategoryProvider.LoadData();
             SetOriginalData();
             base.Preload();
@@ -466,6 +474,7 @@ namespace CRM.Inventory.ViewModel {
                         UcAmountVM.wAmount = PurchaseDtlResultData.wUnitCost;
                         IsAddMode = false;
                         SelectedStatus = PurchaseDtlResultData.wStatus.ToString();
+                        SelectedHandleStatus = PurchaseDtlResultData.wHandleStatus;
                         ////if (_itemRp != null && _itemRp.wLst.Count() > 0 && _itemRp.wLst.FirstOrDefault().wIsSerialItem == 'Y') {
                         ////    LoadLstData(PurchaseDtlResultData.wItemRid);
                         ////}
@@ -563,11 +572,15 @@ namespace CRM.Inventory.ViewModel {
                 PurchaseDtlResultData.wCurrRate = UcAmountVM.wFxRate;
                 PurchaseDtlResultData.wUnitCost = UcAmountVM.wAmount;
                 PurchaseDtlResultData.wStatus = Convert.ToChar(SelectedStatus);
+                PurchaseDtlResultData.wHandleStatus = SelectedHandleStatus;
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     PurchaseDtlResultData.wCrtBy = (long)base.UpdateUserRid;
                 }
                 PurchaseDtlResultData.wUpdBy = (long)base.UpdateUserRid;
                 PurchaseDtlResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
+
+                //datime 转string 转到WCF 解决时区
+                PurchaseDtlResultData.wValidDt = PurchaseDtlResultData?.wValidDate?.ToString(ConstantString.STR_DATE);
 
                 SetPurchaseDtlRt _rt = new SetPurchaseDtlRt();
                 GetPurchaseDtlResult[] _lst = new GetPurchaseDtlResult[1];
@@ -612,6 +625,18 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private void LoadHanldStatus() {
+            try {
+                ObservableCollection<Option> sList = new ObservableCollection<Option>();
+                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_HANDLE_STATUS").ToList())
+                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                }
+                HandleStatusLst = sList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+        }
 
 
         private void LoadCategory() {

@@ -479,7 +479,6 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGRESTAURANTDETAIL };
             CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
-            //CreatePage(typeof(BookingFerryDtlView).Module.Name, typeof(BookingFerryDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
             LoadData();
         }
 

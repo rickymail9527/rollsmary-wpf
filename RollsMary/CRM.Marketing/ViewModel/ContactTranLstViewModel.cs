@@ -59,8 +59,8 @@ namespace CRM.Marketing.ViewModel {
             ModuleTitle = "CRM_CONTACTTRANLST";
             TitleName = Lang.typeCRM_CONTACTTRANLST_Core;
             base.Set_ViewModel();
-
         }
+
         public override void Preload() {
 
             //Set_CommandEnable(CommandLst.AddCommand, true);

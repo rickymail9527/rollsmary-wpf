@@ -857,21 +857,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
-                long? pTravelPkgRid = null;
-
                 //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "FerryTravelPackage") {
-                    var data = ParamIn.bData as GetFerryDetailsByPackageIdResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                        pTravelPkgRid = data.wTravePkgRid;
-                    }
-                } else {
-                    pBookingRid = (ParamIn.bData as GetBookingFerryResult)?.wBookingRid ?? ParamIn.bRowID;
-                }
+                long pBookingRid = ParamIn.bRowID;
 
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();

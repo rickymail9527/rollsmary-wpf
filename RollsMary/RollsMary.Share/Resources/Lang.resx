@@ -26152,6 +26152,42 @@
   <data name="wRewardsCutOff10K" xml:space="preserve">
     <value>禮遇金(萬)</value>
   </data>
+  <data name="SMS_CRM_INVENTORY_PURCHASE" xml:space="preserve">
+    <value>購物消費</value>
+  </data>
+  <data name="wAdviceRefNo" xml:space="preserve">
+    <value>編號</value>
+  </data>
+  <data name="txtDataChanged" xml:space="preserve">
+    <value>信息已修改，请先保存。</value>
+  </data>
+  <data name="txtAdviceRefNo" xml:space="preserve">
+    <value>意見需求編號</value>
+  </data>
+  <data name="txtApproveManager" xml:space="preserve">
+    <value>批准經理</value>
+  </data>
+  <data name="txtApproverDt" xml:space="preserve">
+    <value>經理交報告日期</value>
+  </data>
+  <data name="txtAssistantDt" xml:space="preserve">
+    <value>助理交報告日期</value>
+  </data>
+  <data name="txtExpenseReason" xml:space="preserve">
+    <value>應酬原因</value>
+  </data>
+  <data name="txtPeriod" xml:space="preserve">
+    <value>時段</value>
+  </data>
+  <data name="txtPurpose" xml:space="preserve">
+    <value>效益</value>
+  </data>
+  <data name="txtQueryInitialsTkt" xml:space="preserve">
+    <value>船票字首</value>
+  </data>
+  <data name="txtQueryTicketNum" xml:space="preserve">
+    <value>票號</value>
+  </data>
   <data name="typeINCOMEDTL_Core" xml:space="preserve">
     <value>薪金調整記錄</value>
   </data>

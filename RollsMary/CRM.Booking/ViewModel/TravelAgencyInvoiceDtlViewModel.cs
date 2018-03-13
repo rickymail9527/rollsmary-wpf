@@ -20,17 +20,17 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    class TravelAgencyInvoiceDtlViewModel : ViewModelBase {
-        //Cleanup Action
+    public class TravelAgencyInvoiceDtlViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.PropertyChanged -= UcUpdatedbyVM_PropertyChanged;
                 __ucUpdatedbyVM.Cleanup();
             }
-            if (__UcAgentVM != null) {
-                __UcAgentVM.PropertyChanged -= UcAgentVM_PropertyChanged;
-                __UcAgentVM.Cleanup();
+            if (__ucAgentVM != null) {
+                __ucAgentVM.PropertyChanged -= UcAgentVM_PropertyChanged;
+                __ucAgentVM.Cleanup();
             }
 
             base.Cleanup();
@@ -38,6 +38,7 @@ namespace CRM.Booking.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TravelAgencyInvoiceDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
         #region FIELD
         private IBookingRepository __repository;
@@ -56,16 +57,17 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private UcAgentViewModel __UcAgentVM;
+        private UcAgentViewModel __ucAgentVM;
         public UcAgentViewModel UcAgentVM {
             get {
-                if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd);
-                    __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
-                    __UcAgentVM.wAgentCodeText = Lang.wAccountRequest;
-                    __UcAgentVM.IsShowAgentRemark = false;
+                if (__ucAgentVM == null) {
+                    __ucAgentVM = new UcAgentViewModel(this.FunctionCd) {
+                        wAgentCodeText = Lang.wAccountRequest,
+                        IsShowAgentRemark = false
+                    };
+                    __ucAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
-                return __UcAgentVM;
+                return __ucAgentVM;
             }
         }
 
@@ -204,9 +206,9 @@ namespace CRM.Booking.ViewModel {
         #endregion PUBLIC PROPERTY
 
         #region ICOMMAND
-        private ICommand __openHotelBooking;
-        public ICommand OpenHotelBooking {
-            get { return __openHotelBooking ?? (__openHotelBooking = new RelayCommand(() => OpenHotelBookingPage())); }
+        private ICommand __openHotelBookingCommand;
+        public ICommand OpenHotelBookingCommand {
+            get { return __openHotelBookingCommand ?? (__openHotelBookingCommand = new RelayCommand(() => OpenHotelBooking())); }
         }
         #endregion
 
@@ -231,8 +233,6 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-            //Set_CommandEnable(CommandLst.PrintCommand, false); //2017.08.09默認要有權限比較合適，不然控制權限的邏輯會有問題
 
             this.OnLoaded();
         }
@@ -361,7 +361,7 @@ namespace CRM.Booking.ViewModel {
                     ParamIn.bActionType = ActionType.UPDATE;
                     Set_ViewModel();
                     TravelAgencyInvoiceResult.RowID = _rp.wTravelAgencyRid;
-                    await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(_rp.wTravelAgencyRid));
+                    this.LoadTravelAgencyInvoiceCallback(await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(_rp.wTravelAgencyRid)));
                     KeepOldValues();
                     ShowMessage(DialogType.Information, string.Format("{0}- {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, Lang.Msg_SaveSuccess));
                 }
@@ -374,9 +374,18 @@ namespace CRM.Booking.ViewModel {
             base.Run_SaveCommand();
         }
 
+        public override bool Before_PrintCommand() {
+            if (CompareChanges()) {
+                ShowMessage(DialogType.Caution, Lang.txtDataChanged);
+                return false;
+            } else {
+                return base.Before_PrintCommand();
+            }
+        }
+
         public async override void Run_PrintCommand() {
             this.IsBusy = true;
-            await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(TravelAgencyInvoiceResult.RowID));
+            this.LoadTravelAgencyInvoiceCallback(await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(TravelAgencyInvoiceResult.RowID)));
             this.ExportTravelInvoice(TravelAgencyInvoiceResult);
             this.IsBusy = false;
         }
@@ -589,30 +598,35 @@ namespace CRM.Booking.ViewModel {
         }
 
         //Export Excel
-        private void ExportTravelInvoice(GetTravelAgencyInvoiceResult _getTravelAgencyInvoiceResult) {
-            Dictionary<string, string> dataItems = new Dictionary<string, string>();
-            dataItems.Add("致：[Supplier]", Lang.txtToSomeOne + "：" + _getTravelAgencyInvoiceResult.wTravelAgencyName);
-            dataItems.Add("[invoice no]", _getTravelAgencyInvoiceResult.wInvoiceNo);
-            dataItems.Add("[Guest Name]", _getTravelAgencyInvoiceResult.wPersonName);
-            dataItems.Add("[Hotel]", _getTravelAgencyInvoiceResult.HotelName);
-            dataItems.Add("[check in date]", StartDate != null ? ((DateTime)StartDate).ToShortDateString() : string.Empty);
-            dataItems.Add("[Room QTY]", $"{NumberOfRoom}{Lang.txtRoomQuatity}{(StartDate == null || EndDate == null || EndDate < StartDate ? "0" : EndDate.Value.Subtract(StartDate.Value).TotalDays.ToString("f0"))}{Lang.txtNigth}");
-            dataItems.Add("[account Number]", _getTravelAgencyInvoiceResult.wAgentCode_Display);
-            dataItems.Add("[Room Type]", _getTravelAgencyInvoiceResult.wBedTypeName);
-            dataItems.Add("[Check out date]", EndDate != null ? ((DateTime)EndDate).ToShortDateString() : string.Empty);
-            dataItems.Add("[Remark]", _getTravelAgencyInvoiceResult.wRemark);
-            dataItems.Add("[Authority Name]", _getTravelAgencyInvoiceResult.wCrtByName);
+        private void ExportTravelInvoice(GetTravelAgencyInvoiceResult result) {
+            if (result != null) {
+                var _startDate = result.wStartDate == DateTime.MinValue ? default(DateTime?) : result.wStartDate;
+                var _endDate = result.wEndDate == DateTime.MinValue ? default(DateTime?) : result.wEndDate;
 
-            DataTable dt = new DataTable();
-            dt.Columns.Add("number");
-            dt.Columns.Add("number1");
-            dt.Columns.Add("number2");
-            dt.Columns.Add("number3");
+                var dataItems = new Dictionary<string, string>();
+                dataItems.Add("致：[Supplier]", Lang.txtToSomeOne + "：" + result.wTravelAgencyName);
+                dataItems.Add("[invoice no]", result.wInvoiceNo);
+                dataItems.Add("[Guest Name]", result.wPersonName);
+                dataItems.Add("[Hotel]", result.wHotelName);
+                dataItems.Add("[check in date]", _startDate?.ToShortDateString());
+                dataItems.Add("[Room QTY]", $"{result.wNumberOfRoom}{Lang.txtRoomQuatity}{(_startDate == null || _endDate == null || _endDate < _startDate ? "0" : _endDate.Value.Subtract(_startDate.Value).TotalDays.ToString("f0"))}{Lang.txtNigth}");
+                dataItems.Add("[account Number]", result.wAgentCode_Display);
+                dataItems.Add("[Room Type]", SysInfo.mCRMDBLookup.FirstOrDefault(item => item.wType == "BED_TYPE" && item.wCode == result.wBedType)?.wTitle);
+                dataItems.Add("[Check out date]", _endDate?.ToShortDateString());
+                dataItems.Add("[Remark]", result.wRemark);
+                dataItems.Add("[Authority Name]", result.wCrtByName);
 
-            DataRow dr = dt.NewRow();
+                DataTable dt = new DataTable();
+                dt.Columns.Add("number");
+                dt.Columns.Add("number1");
+                dt.Columns.Add("number2");
+                dt.Columns.Add("number3");
 
-            var excel = new ExportExcel();
-            excel.ExportToExcel(System.IO.Path.Combine(PathUtils.CurrentPath(), @"Templates\TravelAgencyInvoiceTemplate.xlsx"), dataItems, true, 2, 12, GetInvoiceTable(), _getTravelAgencyInvoiceResult.wInvoiceNo);
+                DataRow dr = dt.NewRow();
+
+                var excel = new ExportExcel();
+                excel.ExportToExcel(System.IO.Path.Combine(PathUtils.CurrentPath(), @"Templates\TravelAgencyInvoiceTemplate.xlsx"), dataItems, true, 2, 12, GetInvoiceTable(), result.wInvoiceNo);
+            }
         }
 
         private DataTable GetInvoiceTable() {
@@ -637,15 +651,8 @@ namespace CRM.Booking.ViewModel {
             return table;
         }
 
-        private void OpenHotelBookingPage() {
-            var hotelRequestResult = new GetHotelBookingRequestResult {
-                wBookingRowID = TravelAgencyInvoiceResult.wBookingRid,
-                wNumberOfRoom = TravelAgencyInvoiceResult.wQuantity,
-                wStatus = TravelAgencyInvoiceResult.wHotelRequestStatus,
-                RowID = TravelAgencyInvoiceResult.wHotelRequestRid
-            };
-
-            ModelBase _param = new ModelBase() { bRowID = TravelAgencyInvoiceResult.wBookingRid, bData = hotelRequestResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
+        private void OpenHotelBooking() {
+            ModelBase _param = new ModelBase() { bRowID = TravelAgencyInvoiceResult.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
         }
         #endregion

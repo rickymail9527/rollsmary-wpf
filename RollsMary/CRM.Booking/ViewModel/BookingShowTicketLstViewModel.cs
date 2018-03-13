@@ -240,7 +240,7 @@ namespace CRM.Booking.ViewModel {
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-            GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
             this.IsBusy = true;
@@ -591,7 +591,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             var _rp = await Task.Factory.StartNew(() => __repository.GeteVoucher(_rt));
-            this.VoucherLstData = this.LoadVocherCallback(_rp.wLst);
+            this.VoucherLstData = this.LoadVocherCallback(_rp?.wLst);
         }
 
         private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GeteVoucherResult> list) {
@@ -609,7 +609,8 @@ namespace CRM.Booking.ViewModel {
         private async void OnDeleteData(GetBookingShowTicketLstResult result) {
             try {
                 this.IsBusy = true;
-                await Task.Factory.StartNew(() => LoadVoucher(result.wBookingRid));
+
+                await this.LoadVoucher(result.wBookingRid);
 
                 ActionBookingShowTicketResultData = new ActionBookingShowTicketRt() { pBookingShowTicketResult = new GetBookingShowTicketResult(), bIp = LoginInfo.wCurrentIp };
 

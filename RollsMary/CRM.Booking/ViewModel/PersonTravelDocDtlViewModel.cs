@@ -337,11 +337,11 @@ namespace CRM.Booking.ViewModel {
         private async void LoadPerson() {
             ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
             var request = new GetPersonRt {
-                pwAgentCodeIn = null,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = null,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                pAgentCodeIn = null,
+                pCName = null,
+                pRole = null,
+                pStatus = null,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
