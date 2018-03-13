@@ -1287,12 +1287,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             if (_Over || (_AgentSummaryCredit.wRealOutstanding_OD_Sum > _AgentSummaryCredit.wCapitalAmt + _AgentSummaryCredit.wMthInterestAmt + _AgentSummaryCredit.wFreezeAmt)
                                 || ((_AgentSummaryCredit.wRealOutstanding_Sum + _AgentSummaryCredit.wOutstanding_F_NSettle > _AgentSummaryCredit.wCapitalAmt + _AgentSummaryCredit.wMthInterestAmt + _AgentSummaryCredit.wFreezeAmt)
                                 && _AgentSummaryCredit.wRealOutstanding_OD_Sum > 0)) {
-                                _CallMD = true;
+                                _CallMD = LoginInfo.wIsMDAgent == "Y";
+                                _CallCredit = LoginInfo.wIsMDAgent == "N";
                             }
                         }
                     }
 
-                    if (_CallMD && LoginInfo.wIsMDAgent == "Y") {
+                    if (_CallMD) {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
 
@@ -1317,7 +1318,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                     }
 
-                    if (_CallCredit && LoginInfo.wIsMDAgent == "N") {
+                    if (_CallCredit) {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_CREDIT_TEL" && x.wType == "SYS").Select(s => s.wValue);
 
