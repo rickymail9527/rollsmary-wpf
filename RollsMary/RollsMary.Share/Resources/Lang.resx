@@ -26083,4 +26083,7 @@
   <data name="txtLastUpdateUsr" xml:space="preserve">
     <value>最後修改人</value>
   </data>
+  <data name="txtValidMDContactNotes" xml:space="preserve">
+    <value>預約成立</value>
+  </data>
 </root>

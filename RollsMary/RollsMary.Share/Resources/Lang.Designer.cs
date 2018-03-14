@@ -49193,6 +49193,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 預約成立.
+        /// </summary>
+        public static string txtValidMDContactNotes {
+            get {
+                return ResourceManager.GetString("txtValidMDContactNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 只有有效記錄.
         /// </summary>
         public static string txtValidRecordOnly {

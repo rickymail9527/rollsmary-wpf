@@ -120,6 +120,7 @@
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />
     <Compile Include="Model\GetCRMReportLstResult.cs" />
     <Compile Include="Service References\CRMReportService\Reference.cs">
