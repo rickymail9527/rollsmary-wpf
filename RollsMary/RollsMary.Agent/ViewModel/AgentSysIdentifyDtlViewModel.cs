@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -59,7 +60,7 @@ namespace RollsMary.Agent.ViewModel {
         public ICommand ExportSampleCommand {
             get {
                 if (_ExportSampleCommand == null) {
-                    //   _ExportSampleCommand = new RelayCommand(OnExcelReport);
+                    _ExportSampleCommand = new RelayCommand(OnExcelReport);
                 }
                 return _ExportSampleCommand;
             }
@@ -76,29 +77,29 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
 
 
-                    //部門
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.UcList1,
-                        pVisibility = true,
-                        pSeq = 1,
-                        pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptAll,
-                        pUcList_ItemListName = Lang.global_txtDept,
-                        pUcList_ShowType = UcListShowType.ComboBox,
-                        pParentPanel = ParentPanel.NormalPanel
-                    });
+                    ////部門
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                    //    pControl = SearchControl.UcList1,
+                    //    pVisibility = true,
+                    //    pSeq = 1,
+                    //    pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptAll,
+                    //    pUcList_ItemListName = Lang.global_txtDept,
+                    //    pUcList_ShowType = UcListShowType.ComboBox,
+                    //    pParentPanel = ParentPanel.NormalPanel
+                    //});
 
                     ////戶口
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.AgentCode,
-                        pSeq = 2,
+                        pSeq = 1,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel
                     });
 
                     //修改類型
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList2,
-                        pSeq = 3,
+                        pControl = SearchControl.UcList1,
+                        pSeq = 2,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = Share.Global.OptionLst.AgentGamblersOptLst.OptionsAll,
@@ -109,42 +110,38 @@ namespace RollsMary.Agent.ViewModel {
 
                 }
                 if (_spvm != null) {
-                    //_spvm.UcAgentCodeVM.PropertyChanged -= UcAgentCodeVM_PropertyChanged;
-                    //_spvm.UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
+                    _spvm.UcAgentCodeVM.PropertyChanged -= UcAgentCodeVM_PropertyChanged;
+                    _spvm.UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
 
-                    //_spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
-                    //_spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
-
-                    //_spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
-                    //_spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
+                    _spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
+                    _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
 
 
-                    //_spvm.UcList3VM.PropertyChanged -= UcList3VM_PropertyChanged;
-                    //_spvm.UcList3VM.PropertyChanged += UcList3VM_PropertyChanged;
 
-                    //_spvm.UcList4VM.PropertyChanged -= UcList4VM_PropertyChanged;
-                    //_spvm.UcList4VM.PropertyChanged += UcList4VM_PropertyChanged;
-
-                    //_spvm.UcList5VM.PropertyChanged -= UcList5VM_PropertyChanged;
-                    //_spvm.UcList5VM.PropertyChanged += UcList5VM_PropertyChanged;
-
-                    //_spvm.PropertyChanged -= _spvm_PropertyChanged;
-                    //_spvm.PropertyChanged += _spvm_PropertyChanged;
                 }
                 return _spvm;
             }
 
         }
 
-        private void _spvm_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCheckBox1":
-                    // LoadData();
-                    break;
-                default:
-                    break;
-            }
+        private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            //   LoadData();
+            FilterPageList();
         }
+
+        private void UcAgentCodeVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            FilterPageList();
+        }
+
+        //private void _spvm_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "wCheckBox1":
+        //            // LoadData();
+        //            break;
+        //        default:
+        //            break;
+        //    }
+        //}
 
         private UcPagerViewModel _UcPagerVM;
 
@@ -228,9 +225,9 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.AGENTSYSIDENTIFYLST;
-            SetDtlTitleName(Lang.txtAgentDtl);
-            ModuleTitle = Lang.txtAgentDtl;
+            FunctionCd = ViewModelCode.AGENTSYSIDENTIFYDTL;
+            // SetDtlTitleName(Lang.txtAgentDtl);
+            //ModuleTitle = Lang.txtAgentDtl;
 
             base.Set_ViewModel();
         }
@@ -250,9 +247,13 @@ namespace RollsMary.Agent.ViewModel {
                     VisFunctionKey = Visibility.Collapsed;
 
                     LoadGetAgentTypeImportDtl();
+                } else {
+                    this.Set_CommandEnable(CommandLst.SaveCommand, true);
+
                 }
 
             }
+
             base.Preload();
 
         }
@@ -294,8 +295,9 @@ namespace RollsMary.Agent.ViewModel {
                         data.wAgentCodeIn = (string)myReader["wAgentCodeIn"].ToString();
                         data.wAgentCode_Old = (string)myReader["戶口編號"].ToString();
                         data.wCName = (string)myReader["戶口名稱"].ToString();
-                        data.wAgentType_Org = (string)myReader["戶口原身份"].ToString();
-                        data.wAgentType_New = (string)myReader["戶口新身份"].ToString();
+                        data.wAgentType_Org = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(x => x.Title == (string)myReader["戶口原身份"].ToString()).Select(x => x.Key).FirstOrDefault();
+                        data.wAgentType_New = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(x => x.Title == (string)myReader["戶口新身份"].ToString()).Select(x => x.Key).FirstOrDefault();
+                        data.wUpdBy = LoginInfo.wUserRid ?? 0;
 
 
                         ImportLst.Add(data);
@@ -431,6 +433,65 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+
+        private void FilterPageList() {
+
+            string _wAgentCodeIn = "";
+            string _AgentType = "";
+
+            if (_spvm.UcList1VM.SelectedItem != null && _spvm.UcList1VM.SelectedItem.Key != "")
+                _AgentType = _spvm.UcList1VM.SelectedItem.Key;
+
+            _wAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn == null ? "" : _spvm.UcAgentCodeVM.wAgentCodeIn;
+
+            if (this.GetAgentTypeImportDtlLst_ALL != null || GetAgentTypeImportDtlLst_ALL.Count > 0) {
+                var _filterLst = this.GetAgentTypeImportDtlLst_ALL.Where(x => (x.wAgentCodeIn == _wAgentCodeIn || _wAgentCodeIn == "")
+                                                                                        && (x.wAgentType_New == _AgentType || _AgentType == "")
+                                                                                        );
+                GetAgentTypeImportDtlPageList = new DataList<GetAgentTypeImportDtlResult>(_filterLst);
+
+                ResetIndexOfPageList(true);
+                LoadPagerFilterAndSetPageNum(true);
+            }
+        }
+
+
+
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+
+            strExtend = string.Format("pReport={0}"
+                                                , "ExAGENTTYPEIMPORTDTL_Template"
+                                                );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
 
 
 

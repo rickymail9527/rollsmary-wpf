@@ -4383,9 +4383,10 @@ namespace RollsMary.Data.Infos.Agent {
                     string _pXMLStr = Transform.ToXML(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _result = _dc.ProcessAgentTypeImport(pXML, pRt.bMainCompNo, pRt.pTryRun, ref _errCode, ref _msg).ToList();
-                    if (AcsUtils.IsOutputMessageOK(_msg, _errCode)) {
-                        _msg = "OK";
-                    }
+                    //if (AcsUtils.IsOutputMessageOK(_msg, _errCode)) {
+                    //    //_msg = "OK";
+
+                    //}
                 }
             } catch (Exception _ex) {
                 _msg = _ex.Message;

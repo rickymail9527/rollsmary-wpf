@@ -404,8 +404,8 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccQueFormDataSum(__valCollect);
                     break;
                 #endregion
-				
-				#region 戶口身份判定報表(RAGENTTYPERPT)
+
+                #region 戶口身份判定報表(RAGENTTYPERPT)
                 case "RAGENTTYPERPT":
                     _rpt = new ExRptAgentType(__valCollect);
                     break;
@@ -1220,13 +1220,13 @@ namespace RollsMary.Data.Infos {
 
                 #region 場面數修改明細報表(PLACEDTLCHGRPT)
                 // 場面數修改明細報表
-				
+
                 case "PLACEDTLCHGRPT":
                     _rpt = new ExRptPlaceDtlChange(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
-				
+
 
                 #region 集團上下數報表
                 // 集團上下數報表
@@ -1234,7 +1234,7 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptCompWinLossRolling(__valCollect);
                     break;
                 #endregion
-                
+
 
                 case "RMARKERIOULOANDAYRPT":
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
@@ -1245,8 +1245,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
 
                     break;
+                #region 戶口身份批量管理 Template
+                // 戶口身份批量管理 Template
+                case "ExAGENTTYPEIMPORTDTL_Template":
+                    _rpt = new ExAgentTypeImportDtl_Template(__valCollect);
 
+                    break;
 
+                #endregion
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
