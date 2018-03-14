@@ -1246,10 +1246,12 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
                     break;
 
+                #region 原跟進入場拍卡/行動碼記錄報表
+                //原跟進入場拍卡/行動碼記錄報表
                 case "AGENTMDCONTACTNOTERPT":
                     _rpt = new AgentMDContactNoteRPT(__valCollect);
                     break;
-
+                #endregion
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
