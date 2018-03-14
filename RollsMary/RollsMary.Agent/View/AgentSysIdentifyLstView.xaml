@@ -25,7 +25,7 @@
             Text="{x:Static lang:Lang.typeAGENTSYSIDENTIFYLST_Core}" />
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
-                x:Name="pvMDAgentFollow"
+                x:Name="pvMDAgentIdentify"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
         </StackPanel>
@@ -35,10 +35,10 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                b:GridViewSort.DataDetails="MDAgentFollow_LST|GetMDAgentFollowLst"
+                
                 b:GridViewSort.DataSort="True"
-                b:GridViewSort.PagerObj="{Binding ElementName=pvMDAgentFollow}"
-                ItemsSource="{Binding MDAgentFollowMovementList}"
+                b:GridViewSort.PagerObj="{Binding ElementName=pvMDAgentIdentify}"
+                ItemsSource="{Binding GetAgentTypeImportList}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
@@ -54,12 +54,12 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="wBatchNo" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="{x:Static lang:Lang.wBatchNo}" />
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wUpdDt"
                             DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
-                            Header="{x:Static lang:Lang.wUpdDate}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
+                            Header="{x:Static lang:Lang.wUpdDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUsrCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
                         
                    
 

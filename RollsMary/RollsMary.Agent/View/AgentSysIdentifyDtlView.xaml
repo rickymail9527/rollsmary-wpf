@@ -16,6 +16,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -54,7 +55,7 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding MDAgentFollowMovementDtPagePvList}"
+                ItemsSource="{Binding GetAgentTypeImportDtlPagePvList}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <!--<i:Interaction.Triggers>
@@ -64,39 +65,23 @@
                 </i:Interaction.Triggers>-->
                 <b:ListViewEx.View>
                     <GridView>
-                        <!--    <GridViewColumn Header="{x:Static lang:Lang.global_btnAdd}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button
-                                        Command="{Binding DataContext.AddGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                        CommandParameter="{Binding}"
-                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                        Style="{StaticResource ButtonStyle_ListView_Add}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>-->
 
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button
-                                        Command="{Binding DataContext.DeleteGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                        CommandParameter="{Binding}"
-                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>-->
-
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeIn}" Header="wAgentCodeIn" />
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wAgentCode"
-                            CellTemplate="{StaticResource Template_AgentCode}"
-                            Header="{x:Static lang:Lang.mAgentCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="{x:Static lang:Lang.wBatchNo}" />
                         
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeIn}" Header="{x:Static lang:Lang.wAgentCodeIn}" />
+                        <!--<GridViewColumn
+                            b:GridViewSort.PropertyName="wAgentCode_Old"
+                            CellTemplate="{StaticResource Template_AgentCode}"
+                            Header="{x:Static lang:Lang.mAgentCode}" />-->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Old}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType_org}" Header="{x:Static lang:Lang.txtAgentType_Org}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType_New}" Header="{x:Static lang:Lang.txtAgentType_New}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType_Org , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Header="{x:Static lang:Lang.txtAgentType_Org}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType_New , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Header="{x:Static lang:Lang.txtAgentType_New}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdDt"
+                            DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                            Header="{x:Static lang:Lang.wUpdDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUsrCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
                       
                     </GridView>
                 </b:ListViewEx.View>

@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Agent.View;
 using RollsMary.Base.ViewModel.UserControls;
@@ -8,6 +9,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
     public class AgentSysIdentifyLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -30,6 +32,17 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        #region "Command"
+        private ICommand _EditGrid;
+        public ICommand EditGrid {
+            get {
+                if (_EditGrid == null) {
+                    _EditGrid = new RelayCommand<object>((param) => EditData(param));
+                }
+                return _EditGrid;
+            }
+        }
+        #endregion "Command"
         #region "getters and setters"
 
         private UcPagerViewModel _UcPagerVM;
@@ -126,10 +139,12 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void EditData(object pRecord) {
-            //if (pRecord != null && pRecord is GetMDAgentFollowMovementResult) {
-            //    GetMDAgentFollowMovementResult _model = (GetMDAgentFollowMovementResult)pRecord;
-            //    CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
-            //}
+            if (pRecord != null && pRecord is GetAgentTypeImportListResult) {
+                GetAgentTypeImportListResult _model = (GetAgentTypeImportListResult)pRecord;
+                CreatePage(typeof(AgentSysIdentifyDtlView).Module.Name, typeof(AgentSysIdentifyDtlView).FullName, ViewModelCode.AGENTSYSIDENTIFYDTL, new ModelBase() {
+                    bData = _model, bActionType = ActionType.EDIT
+                }, ActionType.EDIT);
+            }
 
         }
 
