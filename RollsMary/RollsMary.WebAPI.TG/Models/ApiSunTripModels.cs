@@ -50,6 +50,11 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "expCategory")]
         public EXP_CATEGORY expCategory { get; set; }
     }
+
+    public class GetAgentBalRt {
+        [JsonProperty(PropertyName = "AgentId")]
+        public string pAgentCodeIn { get; set; }
+    }
     #endregion
 
     #region Response Models 
