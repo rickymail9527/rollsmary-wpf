@@ -26335,4 +26335,7 @@
   <data name="txtMonthEndSettleRewardsSMS" xml:space="preserve">
     <value>越南禮遇金</value>
   </data>
+  <data name="txtValidMDContactNotes" xml:space="preserve">
+    <value>預約成立</value>
+  </data>
 </root>

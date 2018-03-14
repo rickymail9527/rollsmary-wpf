@@ -1,47 +1,37 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Drawing;
-using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.DataContext.StaticSysContext;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
 
-namespace RollsMary.Data.Infos.Report
-{
-    public class AgentMDContactNoteRPT : BaseExcelReport, IExcelReport
-    {
+namespace RollsMary.Data.Infos.Report {
+    public class AgentMDContactNoteRPT : BaseExcelReport, IExcelReport {
         const int _startRowNum = 6;
 
-        public AgentMDContactNoteRPT(NameValueCollection valCollect)
-        {
+        public AgentMDContactNoteRPT(NameValueCollection valCollect) {
             __valCollect = valCollect;
             InitParam();
         }
 
-        public byte[] ExportExcelReport()
-        {
+        public byte[] ExportExcelReport() {
             string pYearMth = "";
             long pDeptRID = 0;
             long pTeamRID = 0;
-            string pIsValid = "Y";
+            string pIsValid = "";
             string pLangCode = "";
 
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pDeptRID"] is string) if (!long.TryParse(__valCollect["pDeptRID"].ToString(), out pDeptRID)) pDeptRID = -1;
             if (__valCollect["pTeamRID"] is string) if (!long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID)) pTeamRID = -1;
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+            if (__valCollect["pIsValid"] is string) pIsValid = __valCollect["pIsValid"].ToString();
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\AgentMDContactNoteRPT.xlsx"; // Server.MapPath("~/ExcelTemplate/RptIOUPenaltyPreview.xlsx");
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
 
-            try
-            {
+            try {
                 List<GetRptAgentMDContactNoteResult> _Data = new List<GetRptAgentMDContactNoteResult>();
                 _Data = _info.GetRptAgentMDContactNoteResult(pYearMth, pDeptRID, pTeamRID, pIsValid);
 
@@ -61,8 +51,7 @@ namespace RollsMary.Data.Infos.Report
                 int _rowNum = _startRowNum;
                 string _rowNumStr = _rowNum.ToString();
                 //fill content
-                foreach (GetRptAgentMDContactNoteResult item in _Data)
-                {
+                foreach (GetRptAgentMDContactNoteResult item in _Data) {
 
                     _ws.Cells["A" + _rowNumStr].Value = item.wAgentCodeIn;
                     _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
@@ -87,9 +76,7 @@ namespace RollsMary.Data.Infos.Report
 
                 return ExportExcelStream(__excel);
 
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
 
