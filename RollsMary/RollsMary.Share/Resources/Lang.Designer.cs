@@ -18763,6 +18763,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績獎賞比例.
+        /// </summary>
+        public static string txtBonusAchievementRate {
+            get {
+                return ResourceManager.GetString("txtBonusAchievementRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績獎賞比例%.
+        /// </summary>
+        public static string txtBonusAchievementRateInPercent {
+            get {
+                return ResourceManager.GetString("txtBonusAchievementRateInPercent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 贈送禮物.
         /// </summary>
         public static string txtBonusGiftSMS {
@@ -51871,6 +51889,24 @@ namespace RollsMary.Share.Resources {
         public static string typeBFTRANTRANSFERLST_Core {
             get {
                 return ResourceManager.GetString("typeBFTRANTRANSFERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東分紅業績獎賞比例設定記錄.
+        /// </summary>
+        public static string typeBONUSACHIEVEMENTRATESETDTL_Core {
+            get {
+                return ResourceManager.GetString("typeBONUSACHIEVEMENTRATESETDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東分紅業績獎賞比例設定.
+        /// </summary>
+        public static string typeBONUSACHIEVEMENTRATESETLST_Core {
+            get {
+                return ResourceManager.GetString("typeBONUSACHIEVEMENTRATESETLST_Core", resourceCulture);
             }
         }
         

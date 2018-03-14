@@ -26281,4 +26281,16 @@
   <data name="txtOrgDividendsAmt" xml:space="preserve">
     <value>原股數</value>
   </data>
+  <data name="typeBONUSACHIEVEMENTRATESETDTL_Core" xml:space="preserve">
+    <value>股東分紅業績獎賞比例設定記錄</value>
+  </data>
+  <data name="typeBONUSACHIEVEMENTRATESETLST_Core" xml:space="preserve">
+    <value>股東分紅業績獎賞比例設定</value>
+  </data>
+  <data name="txtBonusAchievementRate" xml:space="preserve">
+    <value>業績獎賞比例</value>
+  </data>
+  <data name="txtBonusAchievementRateInPercent" xml:space="preserve">
+    <value>業績獎賞比例%</value>
+  </data>
 </root>

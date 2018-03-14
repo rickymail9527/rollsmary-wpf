@@ -700,6 +700,10 @@
         public const string BONUSRATESETLST = "BONUSRATESETLST";
         public const string BONUSRATESETDTL = "BONUSRATESETDTL";
 
+        //股東分紅業績獎賞比例設定表
+        public const string BONUSACHIEVEMENTRATESETLST = "BONUSACHIEVEMENTRATESETLST";
+        public const string BONUSACHIEVEMENTRATESETDTL = "BONUSACHIEVEMENTRATESETDTL";
+
         //支援各館分配表
         public const string ACCOUNTINGSUPPORTCOMPLST = "ACCOUNTINGSUPPORTCOMPLST";
         public const string ACCOUNTINGSUPPORTCOMPDTL = "ACCOUNTINGSUPPORTCOMPDTL";
