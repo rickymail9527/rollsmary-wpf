@@ -696,6 +696,8 @@ namespace RollsMary.Place.ViewModel {
         public override void Preload() {
             ShowCRMRightBar = false;
             ShowTelbDet = false;
+
+            RegisterMessage();
             if (LoginInfo.wLineGrp == "") {
                 ShowTelbDet = true;
             }
@@ -713,6 +715,8 @@ namespace RollsMary.Place.ViewModel {
 
             Set_CommandEnable(CommandLst.SMSCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
+
+
 
             base.Preload();
         }
