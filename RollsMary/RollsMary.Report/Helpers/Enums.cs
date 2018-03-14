@@ -104,7 +104,7 @@
         /// <summary>
         /// MD部門專用
         /// </summary>
-        UC_DEPT_MD,
+        UC_DEPT,
         /// <summary>
         /// 滿意度問卷, UcQuestionnaireView.xaml
         /// </summary>
