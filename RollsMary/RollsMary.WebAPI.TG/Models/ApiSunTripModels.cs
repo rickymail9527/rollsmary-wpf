@@ -90,6 +90,11 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "wLst")]
         public List<SUNTrip_GetAuthPermissionResult> wLst { get; set; }
     }
+
+    public class GetAgentBalRp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "Amount")]
+        public decimal wAmount { get; set; }
+    }
     #endregion
 
     #region Data Models

@@ -105,58 +105,49 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
 
         //1.3 Get AgentBal
         [HttpPost]
-        public TG_GetAgentBalLst GetAgentBal([FromBody] GetAgentBalRt pRt) {
-            TG_GetAgentBalLst _rtn = new TG_GetAgentBalLst();
-            List<TG_GetAgentBal> _list = new List<TG_GetAgentBal>();
+        public JsonResult<GetAgentBalRp> GetAgentBal([FromBody] GetAgentBalRt pRt) {
+            GetAgentBalRp _rtn = new GetAgentBalRp();
+            _rtn.wDatetime = DateTime.UtcNow;
+
             bool _isValid = true;
-            try {
-                //checking parameters
-                if (pRt != null) {
-                    if (pRt.pAgentCodeIn == null) {
-                        _rtn.wMsgNo = 1;
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: AgentId;";
-                        _isValid = false;
-                    }
-                } else if (pRt == null) {
-                    _rtn.wMsgNo = 2;
+            //checking parameters
+            if (pRt != null) {
+                if (pRt.pAgentCodeIn == null) {
+                    _rtn.wCode = 1000;
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing All parameters;";
+                    _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
-                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn).ToList();
+            } else if (pRt == null) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+                _isValid = false;
+            }
+            if (_isValid) {
+                using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                    List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn).ToList();
 
-                        if (_agentInfo.Count == 0) {
-                            _rtn.wMsgNo = 3;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "Agent Not Found;";
-                            _isValid = false;
-                        } else {
-                            List<TG_GetAgentBalResult> _resultLst = _dc.TG_GetAgentBal(pRt.pAgentCodeIn).ToList();
+                    if (_agentInfo.Count == 0) {
+                        _rtn.wCode = 1000;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage += "Agent Not Found;";
+                        _isValid = false;
+                    } else {
+                        List<TG_GetAgentBalResult> _resultLst = _dc.TG_GetAgentBal(pRt.pAgentCodeIn).ToList();
 
-                            foreach (TG_GetAgentBalResult _m in _resultLst) {
-                                _list.Add(new TG_GetAgentBal() {
-                                    //  AgentId = _m.wAgentCodeIn,
-                                    // Currency = _m.wCurrCode,
-                                    Status = _m.wStatus,
-                                    Amount = _m.wAmount,
-                                    RemainTime = _m.wRemainTime ?? 0
-                                });
-                            }
-                            _rtn.data = _list;
-                            _rtn.wSuccess = true;
-                            _rtn.wMsgNo = 0;
-                            _rtn.wMsg = "";
+                        foreach (TG_GetAgentBalResult _m in _resultLst) {
+                            _rtn.wAmount = _m.wAmount;
                         }
+                        _rtn.wSuccess = true;
+                        _rtn.wMessage = "";
+                        
                     }
                 }
-
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
             }
-            return _rtn;
+
+
+            return Json(_rtn);
         }
 
         //1.4 GetAuthPermission 
@@ -174,7 +165,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             } else {
                 try {
                     using (TGDataContext _dc = new TGDataContext(__cs_API)) {
-                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeIn, pRt.pAgentCodeInAuth).ToList();
+                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn).ToList();
 
                     }
 
