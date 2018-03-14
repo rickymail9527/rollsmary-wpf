@@ -19,13 +19,12 @@ namespace RollsMary.Accounting.ViewModel {
 
         public override void Cleanup() {
             base.Cleanup();
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BonusRateSetDtlViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BonusAchievementRateSetDtlViewModel>(TypeKey);
         }
 
         #region private properties
         private IAccountingRepository __repository = new AccountingRepository();
-        private string __curQueryType = "BONUS_ACHIEVEMENT_PERCENT";
-        //private string __curQueryTypeByAgent = "BONUS_ORIGINAL_PERCENT_AGENT";
+        private string __curQueryType = "BONUS_ACHIEVEMENT_PERCENT";    
         private string __curYearMth = "";
         private string __curExpiryYearMth = "";
         #endregion
