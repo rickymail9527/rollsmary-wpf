@@ -20,6 +20,7 @@
         public const string SMS_WELCOMEUNDER = "SMS_WELCOMEUNDER";
         public const string SMS_WELCOMEUNDERXZ = "SMS_WELCOMEUNDERXZ";
         public const string SMS_WELCOME_UPAGENT_NOTICE = "SMS_WELCOME_UPAGENT_NOTICE";
+        public const string SMS_WELCOME_V2 = "SMS_WELCOME_V2";
         public const string SMS_EXP = "SMS_EXP";
         public const string SMS_MONTHLYINT = "SMS_MONTHLYINT";
         public const string SMS_IOUWARN = "SMS_IOUWARN";
@@ -44,6 +45,7 @@
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
         public const string SMS_BECOMESHAREHOLDER = "SMS_BECOMESHAREHOLDER";
+        public const string SMS_BECOMESHAREHOLDER_V2 = "SMS_BECOMESHAREHOLDER_V2";
         public const string SMS_MONTH_END_SETTLE = "SMS_MONTH_END_SETTLE"; //出糧管理 > 出佣SMS
         public const string SMS_MONTH_END_SETTLE_CANCEL = "SMS_MONTH_END_SETTLE_CANCEL"; //出糧管理 > 取消出佣SMS
         public const string SMS_BONUSPOINTS = "SMS_BONUSPOINTS"; //贈送積分批核後出SMS

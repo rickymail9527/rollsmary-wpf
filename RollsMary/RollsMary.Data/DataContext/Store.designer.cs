@@ -146,13 +146,6 @@ namespace RollsMary.Data.DataContext.StoreContext
 			return ((ISingleResult<GetChipTran_BySearchResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditTranCapitalAmt")]
-		public ISingleResult<GetCreditTranCapitalAmtResult> GetCreditTranCapitalAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pStatus);
-			return ((ISingleResult<GetCreditTranCapitalAmtResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetChipTran_RefNo")]
 		public ISingleResult<GetChipTran_RefNoResult> GetChipTran_RefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(2)")] string pTranType)
 		{
@@ -548,6 +541,13 @@ namespace RollsMary.Data.DataContext.StoreContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pLocationGrp, pLineGrp, pCurrCode, pShowSubsidiary);
 			return ((ISingleResult<GetIOUOutstandingByAgentResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditTranCapitalAmt")]
+		public ISingleResult<GetCreditTranCapitalAmtResult> GetCreditTranCapitalAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pStatus);
+			return ((ISingleResult<GetCreditTranCapitalAmtResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -10002,86 +10002,6 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetCreditTranCapitalAmtResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private decimal _wCapitalAmt;
-		
-		private decimal _wCapitalAmtDiff;
-		
-		private string _wCurrCode;
-		
-		public GetCreditTranCapitalAmtResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCapitalAmt
-		{
-			get
-			{
-				return this._wCapitalAmt;
-			}
-			set
-			{
-				if ((this._wCapitalAmt != value))
-				{
-					this._wCapitalAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmtDiff", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCapitalAmtDiff
-		{
-			get
-			{
-				return this._wCapitalAmtDiff;
-			}
-			set
-			{
-				if ((this._wCapitalAmtDiff != value))
-				{
-					this._wCapitalAmtDiff = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
 				}
 			}
 		}
@@ -26448,6 +26368,122 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wDaysLeft != value))
 				{
 					this._wDaysLeft = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCreditTranCapitalAmtResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private decimal _wCapitalAmt;
+		
+		private decimal _wCapitalAmtDiff;
+		
+		private string _wCurrCode;
+		
+		private decimal _wForeignCapitalAmt;
+		
+		private decimal _wForeignCapitalAmtDiff;
+		
+		public GetCreditTranCapitalAmtResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmtDiff", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmtDiff
+		{
+			get
+			{
+				return this._wCapitalAmtDiff;
+			}
+			set
+			{
+				if ((this._wCapitalAmtDiff != value))
+				{
+					this._wCapitalAmtDiff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeignCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wForeignCapitalAmt
+		{
+			get
+			{
+				return this._wForeignCapitalAmt;
+			}
+			set
+			{
+				if ((this._wForeignCapitalAmt != value))
+				{
+					this._wForeignCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeignCapitalAmtDiff", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wForeignCapitalAmtDiff
+		{
+			get
+			{
+				return this._wForeignCapitalAmtDiff;
+			}
+			set
+			{
+				if ((this._wForeignCapitalAmtDiff != value))
+				{
+					this._wForeignCapitalAmtDiff = value;
 				}
 			}
 		}

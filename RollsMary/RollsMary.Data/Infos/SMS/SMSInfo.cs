@@ -343,6 +343,8 @@ namespace RollsMary.Data.Infos.SMS {
                         string _SCDNWebSite = "www.scdn888.com";
                         string _SCPPWebSite = "www.scpp888.com";
 
+                        string _isEnable_SMS_Welcome_V2 = "N";
+                        string _isEnable_SMS_BecomeShareHolder_V2 = "N";
                         string _IS_SMS_IOU_V2 = _dc.GetSysTable_ByItemCode_SMS("IS_SMS_IOU_V2").Select(s => s.wValue).FirstOrDefault() ?? "N";
                         string _upLvCustWrittenLang = "";
                         bool _isUpLvCust = false;
@@ -399,12 +401,20 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_BECOMESHAREHOLDER:
                                 #region SMS_BECOMESHAREHOLDER
                                 GetSMSBecomeShareholderResult _BecomeShareholder = _dc.GetSMSBecomeShareholder(pRt.pAgentCodeIn).FirstOrDefault();
+                                _isEnable_SMS_BecomeShareHolder_V2 = _dc.GetSysTable_ByItemCode_SMS("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2").Select(s => s.wValue).FirstOrDefault() ?? "N";
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "Shareholder";
-                                _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER;
+                                if(_isEnable_SMS_BecomeShareHolder_V2 == "Y") {//R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+                                    _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER_V2;
+                                    _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER_V2;
+                                } else {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER;
+                                    _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
+                                }
+                                
                                 _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
+                                
                                 _smsDataObj = _BecomeShareholder;
                                 break;
                             #endregion
@@ -1503,6 +1513,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 #region SMS_WELCOME
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_WELCOME.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _isEnable_SMS_Welcome_V2 = _dc.GetSysTable_ByItemCode_SMS("IS_ENABLE_SMS_WELCOME_V2").Select(s => s.wValue).FirstOrDefault() ?? "N";
                                 Share.Models.SMS.SMSAgentWelcomeModel _SMSAgent = new Share.Models.SMS.SMSAgentWelcomeModel();
                                 AcsUtils.CopyClassProperties(_agent, _SMSAgent);
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -1510,19 +1521,25 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsEbolaTemplateType = TemplateType.SMS_WELCOME;
                                 _smsTemplateType = SMSTemplateType.SMS_WELCOME;
                                 _smsRecipientType = RecipientType.AGENT;
-                                if (_agent.wAgentLevel == 3) {
-                                    _smsTemplateType = SMSTemplateType.SMS_WELCOMELVL3;
-                                    _smsEbolaTemplateType = TemplateType.SMS_WELCOMELVL3;
-                                } else if (_agent.wLineGrp == "X" || _agent.wLineGrp == "Z") {
-                                    _smsTemplateType = SMSTemplateType.SMS_WELCOMEUNDERXZ;
-                                    _smsRecipientType = RecipientType.AGENT_XZ;
-                                    _smsEbolaTemplateType = TemplateType.SMS_WELCOMEUNDERXZ;
+                                if (_isEnable_SMS_Welcome_V2 == "Y") {//2018-03-12 R#45388，OP#16177 新開戶及新會籍SMS的 新開戶訊息部分
+                                    _smsTemplateType = SMSTemplateType.SMS_WELCOME_V2;
+                                    _smsEbolaTemplateType = TemplateType.SMS_WELCOME_V2;
                                 } else {
-                                    _smsTemplateType = SMSTemplateType.SMS_WELCOMEUNDER;
-                                    _smsEbolaTemplateType = TemplateType.SMS_WELCOMEUNDER;
+                                    if (_agent.wAgentLevel == 3) {
+                                        _smsTemplateType = SMSTemplateType.SMS_WELCOMELVL3;
+                                        _smsEbolaTemplateType = TemplateType.SMS_WELCOMELVL3;
+                                    } else if (_agent.wLineGrp == "X" || _agent.wLineGrp == "Z") {
+                                        _smsTemplateType = SMSTemplateType.SMS_WELCOMEUNDERXZ;
+                                        _smsRecipientType = RecipientType.AGENT_XZ;
+                                        _smsEbolaTemplateType = TemplateType.SMS_WELCOMEUNDERXZ;
+                                    } else {
+                                        _smsTemplateType = SMSTemplateType.SMS_WELCOMEUNDER;
+                                        _smsEbolaTemplateType = TemplateType.SMS_WELCOMEUNDER;
+                                    }
+                                    //_smsTemplateType = SMSTemplateType.SMS_WELCOME;
+                                    //_smsRecipientType = RecipientType.AGENT_XZ;
                                 }
-                                //_smsTemplateType = SMSTemplateType.SMS_WELCOME;
-                                //_smsRecipientType = RecipientType.AGENT_XZ;
+
                                 _smsDataObj = _SMSAgent;
                                 pRt.pRowID = _agent.RowID;
                                 break;
@@ -2327,7 +2344,7 @@ namespace RollsMary.Data.Infos.SMS {
                             if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                                 pRt.pSMSType != SMSTemplateType.SMS_OUTSTORE_LIMIT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENTTYPE && pRt.pSMSType != SMSTemplateType.SMS_STORE_NEGATIVE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD&&
+                                pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER)) {
@@ -2404,7 +2421,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _trm.wIOUBody = "";
                                     _ReturnSMSEbola.Data.Add("iou", _dataTableRollIOU);
                                 }
-                                if(pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
+                                if (pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
                                     isSendBD = false;//特批營運B數戶口設定管理 暫時不需要發給跟進人和wADAccount
                                 }
                                 _ReturnSMSEbola = _se.SMSEngineProcess(

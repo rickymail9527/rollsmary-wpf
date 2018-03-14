@@ -24169,6 +24169,12 @@ namespace RollsMary.Store.StoreService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wForeignCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wForeignCapitalAmtDiffField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -24227,6 +24233,32 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wForeignCapitalAmt {
+            get {
+                return this.wForeignCapitalAmtField;
+            }
+            set {
+                if ((this.wForeignCapitalAmtField.Equals(value) != true)) {
+                    this.wForeignCapitalAmtField = value;
+                    this.RaisePropertyChanged("wForeignCapitalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wForeignCapitalAmtDiff {
+            get {
+                return this.wForeignCapitalAmtDiffField;
+            }
+            set {
+                if ((this.wForeignCapitalAmtDiffField.Equals(value) != true)) {
+                    this.wForeignCapitalAmtDiffField = value;
+                    this.RaisePropertyChanged("wForeignCapitalAmtDiff");
                 }
             }
         }
