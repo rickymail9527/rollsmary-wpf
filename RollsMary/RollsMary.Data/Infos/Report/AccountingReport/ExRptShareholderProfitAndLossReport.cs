@@ -84,36 +84,40 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _currentRow].Style.NumberFormat = "##0.00%";
 
                         //實可得分紅(比例)
-                        _ws.Cells["K" + _currentRow].Value = _rc.wExtraBonusRate;
+                        _ws.Cells["K" + _currentRow].Value = _rc.wRealDividendsRate;
                         _ws.Cells["K" + _currentRow].Style.NumberFormat = "##0.00%";
 
-                        //扣減轉碼不達標/分紅業績獎賞後實收分紅金額
-                        _ws.Cells["L" + _currentRow].Value = _rc.wDividends + _rc.wExtraBonus;
-                        _ws.Cells["L" + _currentRow].Style.NumberFormat = _stringFormat_Dec2;
+                        //扣減轉碼不達標後實收分紅金額                        
+                        _ws.Cells["L" + _currentRow].Value = _rc.wDividends;
+                        _ws.Cells["L" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //付過期M息
-                        _ws.Cells["M" + _currentRow].Value = _rc.wIOUPenality;
+                        //分紅業績獎賞
+                        _ws.Cells["M" + _currentRow].Value = _rc.wExtraBonus;
                         _ws.Cells["M" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //實收金額
-                        _ws.Cells["N" + _currentRow].Value = _rc.wNetBalance;
+                        //收過期M息
+                        _ws.Cells["N" + _currentRow].Value = 0;
                         _ws.Cells["N" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //實收金額
-                        _ws.Cells["N" + _currentRow].Value = _rc.wNetBalance;
-                        _ws.Cells["N" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
-
-                        //實收之佣金差額數
-                        _ws.Cells["O" + _currentRow].Value = _rc.wNetCommDiff;
+                        //付過期M息
+                        _ws.Cells["O" + _currentRow].Value = _rc.wIOUPenality;
                         _ws.Cells["O" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //應收/付盈虧為
-                        _ws.Cells["P" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        //實收金額
+                        _ws.Cells["P" + _currentRow].Value = _rc.wNetBalance;
                         _ws.Cells["P" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
+                        //實收之佣金差額數
+                        _ws.Cells["Q" + _currentRow].Value = _rc.wNetCommDiff;
+                        _ws.Cells["Q" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+
+                        //應收/付盈虧為
+                        _ws.Cells["R" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        _ws.Cells["R" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+
                         //扣減金額
-                        _ws.Cells["Q" + _currentRow].Value = _rc.wProfitAndLossAmt;
-                        _ws.Cells["Q" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
+                        _ws.Cells["S" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        _ws.Cells["S" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
 
                         _currentRow++;
                     }
@@ -122,7 +126,7 @@ namespace RollsMary.Data.Infos.Report {
                         CellStyle _tmpStyle = new CellStyle();
                         _tmpStyle.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _tmpStyle.VerticalAlignment = VerticalAlignmentStyle.Center;
-                        _tmpStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.SlateBlue, Color.SlateBlue);
+                        _tmpStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Thistle, Color.Thistle);
                         _tmpStyle.WrapText = true;
 
                         CellRange _mergedRange = _ws.Cells.GetSubrangeAbsolute(_currentRow - 1, 1, _currentRow - 1, 2);
@@ -131,11 +135,11 @@ namespace RollsMary.Data.Infos.Report {
                         _mergedRange.Style = _tmpStyle;
 
                         CellStyle _tmpStyle_BackColor = new CellStyle();
-                        _tmpStyle_BackColor.FillPattern.SetPattern(FillPatternStyle.Solid, Color.SlateBlue, Color.DarkBlue);
+                        _tmpStyle_BackColor.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Thistle, Color.Thistle);
 
 
 
-                        CellRange _mergedRange_BackColor = _ws.Cells.GetSubrangeAbsolute(_currentRow - 1, 3, _currentRow - 1, 16);
+                        CellRange _mergedRange_BackColor = _ws.Cells.GetSubrangeAbsolute(_currentRow - 1, 3, _currentRow - 1, 18);
                         _mergedRange_BackColor.Style = _tmpStyle_BackColor;
 
                         //股數
@@ -151,7 +155,7 @@ namespace RollsMary.Data.Infos.Report {
 
                         //轉碼倍數
                         _ws.Cells["G" + _currentRow].Value = _rc.wAgentRollingMultiple;
-                        _ws.Cells["G" + _currentRow].Style.NumberFormat = "#,##0";
+                        _ws.Cells["G" + _currentRow].Style.NumberFormat = "#,##0.00";
 
                         //原可得分紅(比例)
                         _ws.Cells["H" + _currentRow].Value = _rc.wOrgDividendsRate;
@@ -166,36 +170,40 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _currentRow].Style.NumberFormat = "##0.00%";
 
                         //實可得分紅(比例)
-                        _ws.Cells["K" + _currentRow].Value = _rc.wExtraBonusRate;
+                        _ws.Cells["K" + _currentRow].Value = _rc.wRealDividendsRate;
                         _ws.Cells["K" + _currentRow].Style.NumberFormat = "##0.00%";
 
                         //扣減轉碼不達標後實收分紅金額
-                        _ws.Cells["L" + _currentRow].Value = _rc.wDividends + _rc.wExtraBonus;
-                        _ws.Cells["L" + _currentRow].Style.NumberFormat = _stringFormat_Dec2;
+                        _ws.Cells["L" + _currentRow].Value = _rc.wDividends;
+                        _ws.Cells["L" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //付過期M息
-                        _ws.Cells["M" + _currentRow].Value = _rc.wIOUPenality;
+                        //分紅業績獎賞
+                        _ws.Cells["M" + _currentRow].Value = _rc.wExtraBonus;
                         _ws.Cells["M" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //實收金額
-                        _ws.Cells["N" + _currentRow].Value = _rc.wNetBalance;
+                        //收過期M息
+                        _ws.Cells["N" + _currentRow].Value = 0;
                         _ws.Cells["N" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //實收金額
-                        _ws.Cells["N" + _currentRow].Value = _rc.wNetBalance;
-                        _ws.Cells["N" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
-
-                        //實收之佣金差額數
-                        _ws.Cells["O" + _currentRow].Value = _rc.wNetCommDiff;
+                        //付過期M息
+                        _ws.Cells["O" + _currentRow].Value = _rc.wIOUPenality;
                         _ws.Cells["O" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
-                        //應收/付盈虧為
-                        _ws.Cells["P" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        //實收金額
+                        _ws.Cells["P" + _currentRow].Value = _rc.wNetBalance;
                         _ws.Cells["P" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
 
+                        //實收之佣金差額數
+                        _ws.Cells["Q" + _currentRow].Value = _rc.wNetCommDiff;
+                        _ws.Cells["Q" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+
+                        //應收/付盈虧為
+                        _ws.Cells["R" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        _ws.Cells["R" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+
                         //扣減金額
-                        _ws.Cells["Q" + _currentRow].Value = _rc.wProfitAndLossAmt;
-                        _ws.Cells["Q" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
+                        _ws.Cells["S" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        _ws.Cells["S" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
 
                         _currentRow++;
                     }
@@ -225,50 +233,79 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["F" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
                         //扣減轉碼不達標後實收分紅金額
-                        _ws.Cells["L" + _currentRow].Value = _rc.wDividends + _rc.wExtraBonus;
+                        _ws.Cells["L" + _currentRow].Value = _rc.wDividends;
                         _ws.Cells["L" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
                         _ws.Cells["L" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
-                        //付過期M息
-                        _ws.Cells["M" + _currentRow].Value = _rc.wIOUPenality;
+                        //分紅業績獎賞
+                        _ws.Cells["M" + _currentRow].Value = _rc.wExtraBonus;
                         _ws.Cells["M" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
                         _ws.Cells["M" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
-                        //實收金額
-                        _ws.Cells["N" + _currentRow].Value = _rc.wNetBalance;
+                        //收過期M息
+                        _ws.Cells["N" + _currentRow].Value = 0;
                         _ws.Cells["N" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
                         _ws.Cells["N" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
-                        //實收之佣金差額數
-                        _ws.Cells["O" + _currentRow].Value = _rc.wNetCommDiff;
-                        _ws.Cells["O" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+                        //付過期M息
+                        _ws.Cells["O" + _currentRow].Value = _rc.wIOUPenality;
+                        _ws.Cells["O" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
                         _ws.Cells["O" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
-                        //應收/付盈虧為
-                        _ws.Cells["P" + _currentRow].Value = _rc.wProfitAndLossAmt;
-                        _ws.Cells["P" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+                        //實收金額
+                        _ws.Cells["P" + _currentRow].Value = _rc.wNetBalance;
+                        _ws.Cells["P" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
                         _ws.Cells["P" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
-                        //扣減金額
-                        _ws.Cells["Q" + _currentRow].Value = _rc.wProfitAndLossAmt;
-                        _ws.Cells["Q" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
+                        //實收之佣金差額數
+                        _ws.Cells["Q" + _currentRow].Value = _rc.wNetCommDiff;
+                        _ws.Cells["Q" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
                         _ws.Cells["Q" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
+
+                        //應收/付盈虧為
+                        _ws.Cells["R" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        _ws.Cells["R" + _currentRow].Style.NumberFormat = _stringFormat_Dec3;
+                        _ws.Cells["R" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
+
+                        //扣減金額
+                        _ws.Cells["S" + _currentRow].Value = _rc.wProfitAndLossAmt;
+                        _ws.Cells["S" + _currentRow].Style.NumberFormat = _stringFormat_Dec4;
+                        _ws.Cells["S" + _currentRow].Style.Font.Weight = ExcelFont.BoldWeight;
 
                         CellStyle _tmpStyle_TT = new CellStyle();
                         _tmpStyle_TT.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _tmpStyle_TT.VerticalAlignment = VerticalAlignmentStyle.Center;
                         _tmpStyle_TT.WrapText = true;
-                        _tmpStyle_TT.Font = _ws.Cells["Q" + _currentRow].Style.Font;
-                        _tmpStyle_TT.Font.Size = _ws.Cells["Q" + _currentRow].Style.Font.Size;
+                        _tmpStyle_TT.Font = _ws.Cells["S" + _currentRow].Style.Font;
+                        _tmpStyle_TT.Font.Size = _ws.Cells["S" + _currentRow].Style.Font.Size;
                         _tmpStyle_TT.NumberFormat = _stringFormat_Dec4;
                         _tmpStyle_TT.Font.Weight = ExcelFont.BoldWeight;
 
-                        CellRange _mergedRange_TT = _ws.Cells.GetSubrangeAbsolute(_currentRow - 1, 17, _currentRow - 1, 18);
+                        CellRange _mergedRange_TT = _ws.Cells.GetSubrangeAbsolute(_currentRow - 1, 19, _currentRow - 1, 20);
                         _mergedRange_TT.Merged = true;
-                        _mergedRange_TT.Value = _rc.wDividendsAmt + _rc.wNetBalance + _rc.wProfitAndLossAmt + _rc.wIOUPenality + _rc.wExtraBonus;
+                        _mergedRange_TT.Value = _rc.wDividendsAmt - _rc.wNetBalance + _rc.wDeductAmt + _rc.wIOUPenality + _rc.wExtraBonus;
                         _mergedRange_TT.Style = _tmpStyle_TT;
 
                     }
+
+                    
+
+                    CellStyle _tmpStyle_Remark = new CellStyle();
+                    _tmpStyle_Remark.HorizontalAlignment = HorizontalAlignmentStyle.Left;
+                    _tmpStyle_Remark.VerticalAlignment = VerticalAlignmentStyle.Center;
+
+                    _currentRow += 3;
+                    _ws.Cells["A" + _currentRow].Value = Lang.txtAccountingShareholderProfitAndLossRemark1;
+                    _ws.Cells["A" + _currentRow].Style = _tmpStyle_Remark;
+
+                    _currentRow++;
+                    _ws.Cells["A" + _currentRow].Value = Lang.txtAccountingShareholderProfitAndLossRemark2;
+                    _ws.Cells["A" + _currentRow].Style = _tmpStyle_Remark;
+
+                    _currentRow++;
+                    _ws.Cells["A" + _currentRow].Value = Lang.txtAccountingShareholderProfitAndLossRemark3;
+                    _ws.Cells["A" + _currentRow].Style = _tmpStyle_Remark;
+
                 } else {
                     _ws.Cells["A" + _startCurrentRow].Value = Lang.txtMsgNoRecord;
                 }

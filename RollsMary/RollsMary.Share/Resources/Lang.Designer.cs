@@ -15613,6 +15613,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ***當股東欠之過期利息大於分紅數, 即扣曬成份分紅後都係欠過期息者, 就不用考慮倍數問題, 所以 &quot;原可得&quot; 及 &quot;實可得&quot; 分紅百分比都以 &quot;100%&quot; 表示***.
+        /// </summary>
+        public static string txtAccountingShareholderProfitAndLossRemark1 {
+            get {
+                return ResourceManager.GetString("txtAccountingShareholderProfitAndLossRemark1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 &quot;實可得&quot; 分紅百分比為100%者, 就直接分紅數減利息數就可***.
+        /// </summary>
+        public static string txtAccountingShareholderProfitAndLossRemark2 {
+            get {
+                return ResourceManager.GetString("txtAccountingShareholderProfitAndLossRemark2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 &quot;實可得&quot; 分紅百分比小於100%者, 就要先用分紅數扣減左利息數後得出之數再作倍數% 計算***.
+        /// </summary>
+        public static string txtAccountingShareholderProfitAndLossRemark3 {
+            get {
+                return ResourceManager.GetString("txtAccountingShareholderProfitAndLossRemark3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會計年度.
         /// </summary>
         public static string txtAccountingYear {
