@@ -43,8 +43,8 @@ namespace RollsMary.Place.ViewModel {
 
 
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
-            //Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
-            //Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
+            Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
+            Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
 
             /*****一定要加***********************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceV2ViewModel>(TypeKey);
@@ -1652,14 +1652,14 @@ namespace RollsMary.Place.ViewModel {
 
         private void RegisterMessage() {
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
-
+            Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
             Messenger.Default.Unregister<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
-
+            Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
 
             Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
-
+            Messenger.Default.Register<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
             Messenger.Default.Register<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
-
+            Messenger.Default.Register<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
         }
 
         private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
@@ -1673,6 +1673,26 @@ namespace RollsMary.Place.ViewModel {
             }
 
         }
+
+        private void OnPlaceShiftCutMessage(PlaceShiftCutMessage pMessage) {
+            if (!IsShiftCutOff)
+                OnTodayCommand();
+        }
+
+        private void OnTodayCommand() {
+            if (_UcDateVM.wDate != LoginInfo.wPlaceDate) {
+                _UcDateVM.wDate = LoginInfo.wPlaceDate;
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
+        }
+
+        private void OnUpdateRowIDMessage(UpdateRowIDMessage pMsg) {
+            if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest) { // && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)
+
+                LoadData();
+            }
+        }
+
 
 
         private async void LoadPlaceNotifyCount() {
