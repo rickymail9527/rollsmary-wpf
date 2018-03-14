@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -17355,6 +17355,24 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentType {
             get {
                 return ResourceManager.GetString("txtAgentType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口新身份.
+        /// </summary>
+        public static string txtAgentType_New {
+            get {
+                return ResourceManager.GetString("txtAgentType_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口原身份.
+        /// </summary>
+        public static string txtAgentType_Org {
+            get {
+                return ResourceManager.GetString("txtAgentType_Org", resourceCulture);
             }
         }
         
@@ -51547,6 +51565,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENTSUMMARYMAIN_Core {
             get {
                 return ResourceManager.GetString("typeAGENTSUMMARYMAIN_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口身份批量管理.
+        /// </summary>
+        public static string typeAGENTSYSIDENTIFYLST_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTSYSIDENTIFYLST_Core", resourceCulture);
             }
         }
         

@@ -2878,5 +2878,41 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public async Task<ProcessAgentTypeImportRp> ProcessAgentTypeImportAsync(ProcessAgentTypeImportRt pRt) {
+            ProcessAgentTypeImportRp _rp = new ProcessAgentTypeImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.ProcessAgentTypeImportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentTypeImportListRp> GetAgentTypeImportListAsync(GetAgentTypeImportListRt pRt) {
+            GetAgentTypeImportListRp _rp = new GetAgentTypeImportListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentTypeImportListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentTypeImportDtlRp> GetAgentTypeImportDtlAsync(GetAgentTypeImportDtlRt pRt) {
+            GetAgentTypeImportDtlRp _rp = new GetAgentTypeImportDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentTypeImportDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

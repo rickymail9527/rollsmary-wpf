@@ -26314,4 +26314,13 @@
   <data name="txtExpenseByComm" xml:space="preserve">
     <value>包佣數</value>
   </data>
+  <data name="typeAGENTSYSIDENTIFYLST_Core" xml:space="preserve">
+    <value>戶口身份批量管理</value>
+  </data>
+  <data name="txtAgentType_Org" xml:space="preserve">
+    <value>戶口原身份</value>
+  </data>
+  <data name="txtAgentType_New" xml:space="preserve">
+    <value>戶口新身份</value>
+  </data>
 </root>

@@ -1534,6 +1534,8 @@
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
@@ -1586,6 +1588,7 @@
     <Compile Include="RequestModels\Agent\GetRoveListRt .cs" />
     <Compile Include="RequestModels\Agent\GetTeamList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberList_AgentRt.cs" />
+    <Compile Include="RequestModels\Agent\ProcessAgentTypeImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactMethodRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
