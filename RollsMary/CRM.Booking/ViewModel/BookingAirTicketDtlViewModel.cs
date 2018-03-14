@@ -1046,7 +1046,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_CancelCommand() {
-            StatusCoOrdination(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus, "CL");
+            UpdatePassengerStatus("CL");
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "CL";
             UCDebitDateVM.Status = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
             StatusName = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
@@ -1075,12 +1075,7 @@ namespace CRM.Booking.ViewModel {
 
                 if (ValidateBooking() && UCDebitDateVM.ValidateCancelStatus(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus, Lang.wBookingAirTicket)) {
                     StatusName = "C";
-                    if (ActionBookingAirTicketResultData != null && ActionBookingAirTicketResultData.pBookingAirTicketResult != null
-                        && !string.IsNullOrEmpty(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus)
-                        && ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus != "C")
-                        StatusCoOrdination(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus, "C");
-                    else
-                        StatusCoOrdination("P", "C");
+                    UpdatePassengerStatus("C");
                     UCDebitDateVM.IsOtherReasonVisible = false;
                     UCDebitDateVM.IsCancelVisible = false;
                     CalculateTotalAmount();
@@ -1151,12 +1146,16 @@ namespace CRM.Booking.ViewModel {
 
             TicketCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
 
+            UpdatePassengerStatus("C");
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "C";
             StatusName = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
 
             UCDebitDateVM.IsOtherReasonVisible = false;
             UCDebitDateVM.IsCancelDebitVisible = false;
             UCDebitDateVM.IsCancelVisible = false;
+
+            // 如果先Click退款，此时值为True，此时再Click取票保存，如果不把值设置为false，save完后会提示【退款手续费】
+            __isPassengerInfoRF = false;
         }
 
         public override void Run_UnqualifiedCommand() {
@@ -1178,7 +1177,7 @@ namespace CRM.Booking.ViewModel {
                     Set_CommandEnable(CommandLst.Ext2Command, false);
                     Set_CommandEnable(CommandLst.Ext3Command, false);
 
-                    StatusCoOrdination(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus, "UQ");
+                    UpdatePassengerStatus("UQ");
                     ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "UQ";
                     UCDebitDateVM.Status = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
                     StatusName = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
@@ -4241,20 +4240,26 @@ namespace CRM.Booking.ViewModel {
                 AddionalExpInProgressMsg = string.Empty;
         }
 
-        private void StatusCoOrdination(string pPreStatusCode, string pStatusCode) {
-            if (PassengerInfoListData?.Count > 0) {
-                if (pPreStatusCode == "UQ") {
-                    pPreStatusCode = "CL";
-                }
-                if (pStatusCode == "UQ")
-                    pStatusCode = "CL";
+        private void UpdatePassengerStatus(string pBookingStatus) {
+            string passengerBookingStatus = pBookingStatus;
+            if (pBookingStatus == "UQ")
+                passengerBookingStatus = "CL";
 
-                var _list = PassengerInfoListData.Where(x => x.wPassengerBookingStatus == pPreStatusCode && x.wStatus == "A").ToList();
-                PassengerInfoListData.ToList().RemoveAll(y => y.wPassengerBookingStatus == pPreStatusCode);
-                _list.ForEach(z => z.wPassengerBookingStatus = pStatusCode);
-                PassengerInfoListData.ToList().AddRange(_list);
-                PassengerInfoListData.OrderBy(x => x.wPassengerSeqNo);
-            }
+            PassengerInfoListData.Where(item => item.wPassengerBookingStatus != "DL" && item.wStatus == "A").Foreach(item => item.wPassengerBookingStatus = passengerBookingStatus);
+
+            //if (PassengerInfoListData?.Count > 0) {
+            //    if (pPreStatusCode == "UQ") {
+            //        pPreStatusCode = "CL";
+            //    }
+            //    if (pStatusCode == "UQ")
+            //        pStatusCode = "CL";
+
+            //    var _list = PassengerInfoListData.Where(x => x.wPassengerBookingStatus == pPreStatusCode && x.wStatus == "A").ToList();
+            //    PassengerInfoListData.ToList().RemoveAll(y => y.wPassengerBookingStatus == pPreStatusCode);
+            //    _list.ForEach(z => z.wPassengerBookingStatus = pStatusCode);
+            //    PassengerInfoListData.ToList().AddRange(_list);
+            //    PassengerInfoListData.OrderBy(x => x.wPassengerSeqNo);
+            //}
         }
 
         private void UpdateBookingByPassengerActions() {
@@ -4647,7 +4652,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void Refund() {
-            StatusCoOrdination(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus, "RF");
+            UpdatePassengerStatus("RF");
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "RF";
             StatusName = "RF";
             UCDebitDateVM.Status = "RF";
