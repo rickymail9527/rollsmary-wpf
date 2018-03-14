@@ -1,5 +1,7 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.TG.DataContext;
 using System;
+using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.TG.Models {
 
@@ -63,6 +65,13 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "AgentId")]
         public string pAgentCodeIn { get; set; }
     }
+
+    public class GetAuthPermissionRt {
+        [JsonProperty(PropertyName = "AgentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "AgentCodeInAuth")]
+        public string pAgentCodeInAuth { get; set; }
+    }
     #endregion
 
     #region Response Models 
@@ -72,9 +81,14 @@ namespace RollsMary.WebAPI.TG.Models {
 
     }
 
-    public class GetPointBalanceRp : SUNTripApiResponseBase {
+    public class GetPointBalanceRp : SunTripApiResponseBase {
         [JsonProperty(PropertyName = "Points")]
         public decimal wPoint { get; set; }
+    }
+
+    public class GetAuthPermissionRp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "wLst")]
+        public List<SUNTrip_GetAuthPermissionResult> wLst { get; set; }
     }
     #endregion
 
@@ -93,16 +107,6 @@ namespace RollsMary.WebAPI.TG.Models {
         public DateTime wDatetime { get; set; }
     }
 
-    public class SUNTripApiResponseBase {
-        [JsonProperty(PropertyName = "wMsgNo")]
-        public int wCode { get; set; }
-
-        [JsonProperty(PropertyName = "wSuccess")]
-        public bool wSuccess { get; set; }
-
-        [JsonProperty(PropertyName = "wMsg")]
-        public string wMessage { get; set; }
-    }
 
     public enum EXP_TYPE {
         LIMO,

@@ -158,5 +158,40 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             }
             return _rtn;
         }
+
+        //1.4 GetAuthPermission 
+        [HttpPost]
+        public JsonResult<GetAuthPermissionRp> GetAuthPermission([FromBody] GetAuthPermissionRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            GetAuthPermissionRp _rtn = new GetAuthPermissionRp();
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pAgentCodeInAuth)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeIn, pRt.pAgentCodeInAuth).ToList();
+
+                    }
+
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    _rtn.wDatetime = DateTime.UtcNow;
+
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                    _rtn.wDatetime = DateTime.UtcNow;
+                }
+            }
+
+            return Json(_rtn);
+        }
     }
 }
