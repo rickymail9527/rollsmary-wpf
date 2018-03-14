@@ -1575,6 +1575,19 @@ namespace RollsMary.Data.Infos.SMS {
                                 _noUplevelFlow = false;
                                 break;
                             #endregion
+                            case SMSTemplateType.SMS_WELCOME_LVL4TO9://2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）
+                                #region SMS_WELCOME_LVL4TO9
+                                SMSAgentWelcomeLvl4To9Model _smsAgent = new SMSAgentWelcomeLvl4To9Model();
+                                GetSMSWELCOME_LVL4TO9Result _smsWelcomeResult = _dc.GetSMSWELCOME_LVL4TO9(pRt.pAgentCodeIn).FirstOrDefault();
+                                AcsUtils.CopyClassProperties(_smsWelcomeResult, _smsAgent);
+                                _smsEbolaKey = "DownAgent";
+                                _smsEbolaTemplateType = TemplateType.SMS_WELCOME_LVL4TO9;
+                                _smsTemplateType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsDataObj = _smsAgent;
+                                break;
+                            #endregion
                             case SMSTemplateType.SMS_AGENTUPD:
                                 #region SMS_AGENTUPD
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
@@ -2345,7 +2358,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 pRt.pSMSType != SMSTemplateType.SMS_OUTSTORE_LIMIT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENTTYPE && pRt.pSMSType != SMSTemplateType.SMS_STORE_NEGATIVE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD &&
-                                pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
+                                pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER)) {
 
@@ -2421,8 +2434,10 @@ namespace RollsMary.Data.Infos.SMS {
                                     _trm.wIOUBody = "";
                                     _ReturnSMSEbola.Data.Add("iou", _dataTableRollIOU);
                                 }
-                                if (pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
-                                    isSendBD = false;//特批營運B數戶口設定管理 暫時不需要發給跟進人和wADAccount
+                                if (pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY|| pRt.pSMSType == SMSTemplateType.SMS_WELCOME_LVL4TO9) {
+                                    //特批營運B數戶口設定管理 暫時不需要發給跟進人和wADAccount
+                                    //2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）新代理讯息, 暫時不需要發給跟進人和wADAccount
+                                    isSendBD = false;
                                 }
                                 _ReturnSMSEbola = _se.SMSEngineProcess(
                                 _ReturnSMSEbola
@@ -2539,7 +2554,8 @@ namespace RollsMary.Data.Infos.SMS {
                                     if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP ||
                                         pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_EXIT || pRt.pSMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ||
                                         pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE || pRt.pSMSType == SMSTemplateType.SMS_STORE_NEGATIVE || pRt.pSMSType == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW ||
-                                        pRt.pSMSType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD || pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY) {
+                                        pRt.pSMSType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD || pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY ||
+                                        pRt.pSMSType == SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                         _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                         _SMSResultModel.wAgentCName = _agent.wCName;
                                         _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;

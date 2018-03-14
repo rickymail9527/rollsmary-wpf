@@ -26149,4 +26149,7 @@
   <data name="SMS_SPECIAL_AGENT_CATEGORY" xml:space="preserve">
     <value>特批營運B數戶口</value>
   </data>
+  <data name="SMS_WELCOME_LVL4TO9" xml:space="preserve">
+    <value>新開戶代理及股東下線(4-9層)</value>
+  </data>
 </root>

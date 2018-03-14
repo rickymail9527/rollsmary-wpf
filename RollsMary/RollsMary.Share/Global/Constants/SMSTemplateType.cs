@@ -21,6 +21,7 @@
         public const string SMS_WELCOMEUNDERXZ = "SMS_WELCOMEUNDERXZ";
         public const string SMS_WELCOME_UPAGENT_NOTICE = "SMS_WELCOME_UPAGENT_NOTICE";
         public const string SMS_WELCOME_V2 = "SMS_WELCOME_V2";
+        public const string SMS_WELCOME_LVL4TO9 = "SMS_WELCOME_LVL4TO9";
         public const string SMS_EXP = "SMS_EXP";
         public const string SMS_MONTHLYINT = "SMS_MONTHLYINT";
         public const string SMS_IOUWARN = "SMS_IOUWARN";

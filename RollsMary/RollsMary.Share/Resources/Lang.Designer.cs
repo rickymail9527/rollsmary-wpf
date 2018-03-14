@@ -14695,6 +14695,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新開戶代理及股東下線(4-9層).
+        /// </summary>
+        public static string SMS_WELCOME_LVL4TO9 {
+            get {
+                return ResourceManager.GetString("SMS_WELCOME_LVL4TO9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 下線新開戶.
         /// </summary>
         public static string SMS_WELCOME_UPAGENT_NOTICE {
