@@ -10,57 +10,48 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200"
     MaxWidth="1200"
     Padding="10">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+        <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
+        <DataTemplate x:Key="AutoTemplate">
+            <Grid>
+                <TextBlock Text="{Binding Path=Title}" />
+            </Grid>
+        </DataTemplate>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="Width" Value="160" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </local:BaseCore.Resources>
 
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <providers:DepartureSuggestionProvider x:Key="DepartureSuggestionProvider" />
-                <providers:TeavelPackageSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
-                <providers:TravelPackageTypeSuggestionProvider x:Key="TravelPackageTypeProvider" />
-                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-                <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
-                <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
-                <DataTemplate x:Key="AutoTemplate">
-                    <Grid>
-                        <TextBlock Text="{Binding Path=Title}" />
-                    </Grid>
-                </DataTemplate>
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <DockPanel Margin="0,0,10,0" DockPanel.Dock="Top">
-            <StackPanel Margin="0,0,10,0">
-                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeTRAVELPACKAGEDTL_Core}" />
-            </StackPanel>
-        </DockPanel>
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <Style x:Key="LabelStyle" TargetType="TextBlock">
-                        <Setter Property="Margin" Value="0,0,5,0" />
-                        <Setter Property="FontSize" Value="16" />
-                        <Setter Property="VerticalAlignment" Value="Center" />
-                        <Setter Property="Padding" Value="5" />
-                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
-                        <Setter Property="TextAlignment" Value="Right" />
-                        <Setter Property="Width" Value="160" />
-                        <Setter Property="TextWrapping" Value="Wrap" />
-                    </Style>
-                </DockPanel.Resources>
-                <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <DockPanel Margin="10">
+                <TextBlock
+                    Padding="0,0,20,0"
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="{x:Static lang:Lang.typeTRAVELPACKAGEDTL_Core}" />
+                <DockPanel>
                     <!--  Service Counter and Account & Booking Date  -->
                     <!--  Booking Reference No and Status  -->
                     <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top">
@@ -100,11 +91,6 @@
                             <DockPanel Margin="0,0,10,10" DockPanel.Dock="Top">
                                 <ucShare:UcDebitDateView DataContext="{Binding UcDebitDateVM}" />
                             </DockPanel>
-                            <!--<DockPanel DockPanel.Dock="Left">
-                                    <Border BorderBrush="Black" Margin="0,31,10,0" BorderThickness="0,2,0,0" VerticalAlignment="Top" HorizontalAlignment="Stretch">
-                                        <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
-                                    </Border>
-                                </DockPanel>-->
                             <ucShare:UcStrCounterAndAccountView
                                 Margin="0,10,0,0"
                                 DataContext="{Binding UcStrCounterAndAccountVM}"
@@ -223,10 +209,6 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDeparture}" />
-                                    <!--<ComboBox ItemsSource="{Binding DepartureCityLst}"
-                                                      SelectedValue="{Binding BookingTravelPackageResultData.wDeptCd,Mode=TwoWay}"
-                                                      SelectedValuePath="Key" DisplayMemberPath="Title" Width="220"
-                                                      IsEditable="True" IsTextSearchEnabled="True"  Text="{Binding DepartureText, Mode=TwoWay}" />-->
                                     <editors:AutoCompleteTextBox
                                         Width="220"
                                         Height="26"
@@ -237,7 +219,7 @@
                                         IsEnabled="{Binding IsBookingSectionEnable}"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=DepartureSuggestionProvider}"
+                                        Provider="{Binding DepartureSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                         Text="{Binding DepartureName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -261,10 +243,6 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDestination}" />
-                                    <!--<ComboBox ItemsSource="{Binding DestinationCityLst}"
-                                                      SelectedValue="{Binding BookingTravelPackageResultData.wDestCd,Mode=TwoWay}"
-                                                      SelectedValuePath="Key" DisplayMemberPath="Title" Width="220"
-                                                      IsEditable="True" IsTextSearchEnabled="True"  Text="{Binding DestinationText, Mode=TwoWay}" />-->
                                     <editors:AutoCompleteTextBox
                                         Width="220"
                                         Height="26"
@@ -275,7 +253,7 @@
                                         IsEnabled="{Binding IsBookingSectionEnable}"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=DepartureSuggestionProvider}"
+                                        Provider="{Binding DepartureSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                         Text="{Binding DestinationName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -322,7 +300,7 @@
                                             DisplayMember="Title"
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=TravelPackageTypeProvider}"
+                                            Provider="{Binding TravelPackageTypeProvider, Mode=OneWay, IsAsync=True}"
                                             Text="{Binding TravelPackageTypeName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
@@ -370,10 +348,6 @@
                                         Text="{Binding BookingTravelPackageResultData.wRemark}"
                                         TextWrapping="Wrap" />
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" />
-                                    <!--<ComboBox Width="220" ItemsSource="{Binding TravelAgencyLst}"
-                                                      SelectedValue="{Binding BookingTravelPackageResultData.wTravelAgencyRid,Mode=TwoWay}"
-                                                      SelectedValuePath="Key" DisplayMemberPath="Title"
-                                                      IsEditable="True" IsTextSearchEnabled="True" />-->
                                     <editors:AutoCompleteTextBox
                                         Width="220"
                                         Height="28"
@@ -384,7 +358,7 @@
                                         IsEnabled="{Binding IsBookingSectionEnable}"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
+                                        Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                         Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -947,53 +921,6 @@
                         </b:ListViewEx>
                     </DockPanel>
 
-                    <!--  Additional Expenses  -->
-                    <!--<DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
-                            <DockPanel DockPanel.Dock="Top">
-                                <Button
-                                Margin="15,0"
-                                DockPanel.Dock="Right"
-                                Command="{Binding AddAdditonalExpensesCmd}"
-                                Style="{StaticResource GridAddButton}" IsEnabled="{Binding IsShowGrid}" />
-                                <TextBlock Style="{StaticResource TextStyle_Data}">
-                                    <Run FontWeight="Bold" Text="{x:Static lang:Lang.wAddExp}" />
-                                </TextBlock>
-                            </DockPanel>
-                            <Border
-                            Margin="0,4,0,4"
-                            BorderBrush="Black"
-                            BorderThickness="1"
-                            DockPanel.Dock="Top" />
-                            <b:ListViewEx x:Name="lvAdditionalExpenses"  ItemsSource="{Binding LstAddExpResult}"
-                                          SelectionMode="Single" Tag="AdditionalExpenseData"
-                                          ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                          VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
-                                <b:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Button Command="{Binding Path=DataContext.EditAdditionalExpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                        <Button Command="{Binding Path=DataContext.DeleteAdditionalExpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wBookingStatus,Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}" />
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wBookingRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wExpensesType}" DisplayMemberBinding="{Binding wExpenseTypeName}" Width="100" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wExpenseSubtype}" DisplayMemberBinding="{Binding wExpenseSubtypeName}" Width="100" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wOrderNo}" DisplayMemberBinding="{Binding wOrderNo}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wTotalAmount}" DisplayMemberBinding="{Binding wTotalAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatusName}" Width="100" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCreateDateAt}" DisplayMemberBinding="{Binding wCrtDt,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
-                                    </GridView>
-                                </b:ListViewEx.View>
-                            </b:ListViewEx>
-                        </DockPanel>-->
                     <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top">
                         <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
@@ -1422,6 +1349,6 @@
                     </DockPanel>
                 </DockPanel>
             </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

@@ -364,6 +364,18 @@ namespace CRM.Inventory.Service {
             return _rtn;
         }
 
+        public GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt GetStockAdjustmentLstRt) {
+            GetStockAdjustmentLstRp _rtn = new GetStockAdjustmentLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockAdjustmentLst(GetStockAdjustmentLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt GetStockAdjustmentRt) {
             GetStockAdjustmentRp _rtn = new GetStockAdjustmentRp();
             using (var _client = CreateClient()) {

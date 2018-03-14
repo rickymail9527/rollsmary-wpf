@@ -256,10 +256,10 @@ namespace RollsMary.Base.ViewModel {
             }
 
             if (_photoLst.Count > 0) {
-                _contentChangeStr += "<wtxtPhoto>： ";
+                _contentChangeStr += "<wtxtPhoto>： " + Environment.NewLine;
 
                 for (var _i = 0; _i < _photoLst.Count; _i++) {
-                    _contentChangeStr += (_i > 0 ? "\t " : "") + _photoLst[_i];
+                    _contentChangeStr += "\t " + _photoLst[_i];
                 }
             }
 
@@ -293,10 +293,10 @@ namespace RollsMary.Base.ViewModel {
             }
 
             if (_locationLst.Count > 0) {
-                _contentChangeStr += "<wtxtLocation>： ";
+                _contentChangeStr += "<wtxtLocation>： " + Environment.NewLine;
 
                 for (var _i = 0; _i < _locationLst.Count; _i++) {
-                    _contentChangeStr += (_i > 0 ? "\t " : "") + _locationLst[_i];
+                    _contentChangeStr += "\t " + _locationLst[_i];
                 }
             }
 
@@ -376,10 +376,10 @@ namespace RollsMary.Base.ViewModel {
             }
 
             if (_contactLst.Count > 0) {
-                _contentChangeStr += "<wtxtDigitalContact>： ";
+                _contentChangeStr += "<wtxtDigitalContact>： " + Environment.NewLine;
 
                 for (var _i = 0; _i < _contactLst.Count; _i++) {
-                    _contentChangeStr += (_i > 0 ? "\t " : "") + _contactLst[_i];
+                    _contentChangeStr += "\t " + _contactLst[_i];
                 }
             }
 

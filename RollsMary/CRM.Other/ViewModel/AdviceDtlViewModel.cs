@@ -287,6 +287,7 @@ namespace CRM.Other.ViewModel {
                     AdviceRid = (ParamIn.bData as GetAdviceLstResult).RowID;
                 }
                 AdviceResultData.wAim = "";
+                AdviceResultData.wRefNo = "";
                 AdviceResultData.wStatus = 'A';
                 AdviceResultData.wAgentCodeIn = "";
                 AdviceResultData.wContent = "";

@@ -364,26 +364,89 @@ namespace RollsMary.SignalR.Model {
                                         }
                                     }
                                 } else if (__queryName == QueryName.QuickTranRequest.ToString()) {
+                                    //ipad quicktran
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                                     if (_dataList.Count() > 0) {
                                         List<QuickTranRequestChangeModel> _modelList = _tbl.DataTableToList<QuickTranRequestChangeModel>().ToList();
-                                        Dictionary<int, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<int, List<QuickTranRequestChangeModel>>();
-                                        foreach (QuickTranRequestChangeModel item in _modelList) {
-                                            if (_modelDict.ContainsKey(item.wCompNo)) {
-                                                _modelDict[item.wCompNo].Add(item);
-                                            } else {
-                                                _modelDict.Add(item.wCompNo, new List<QuickTranRequestChangeModel>() { item });
+                                        List<QuickTranRequestChangeModel> _refresh = _modelList.Where(x => x.wCustWinLossTranRID < 0 && x.wAction == "REQUEST").ToList();
+                                        List<QuickTranRequestChangeModel> _quickTran_Request = _modelList.Where(x => x.wCustWinLossTranRID >= 0 && x.wAction == "REQUEST").ToList();
+                                        List<QuickTranRequestChangeModel> _quickTran_Confirm = _modelList.Where(x => x.wCustWinLossTranRID >= 0 && x.wAction == "CONFIRM").ToList();
+                                        List<QuickTranRequestChangeModel> _quickTran_Cancel = _modelList.Where(x => x.wCustWinLossTranRID >= 0 && x.wAction == "CANCEL").ToList();
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                                        if (_refresh.Count > 0) {
+                                            Dictionary<int, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<int, List<QuickTranRequestChangeModel>>();
+                                            foreach (QuickTranRequestChangeModel item in _refresh) {
+                                                if (_modelDict.ContainsKey(item.wCompNo)) {
+                                                    _modelDict[item.wCompNo].Add(item);
+                                                } else {
+                                                    _modelDict.Add(item.wCompNo, new List<QuickTranRequestChangeModel>() { item });
+                                                }
+                                            }
+                                            foreach (var item in _modelDict) {
+                                                List<QuickTranRequestChangeModel> _modelLst = item.Value;
+                                                List<long> _rowIDLst = new List<long>();
+                                                _rowIDLst.AddRange(_modelLst.Select(s => s.wToFollowBy).ToList());
+                                                _context.Clients.Group(item.Key.ToString()).pushUpdateRowIDLst(__queryName, _rowIDLst);
                                             }
                                         }
 
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        foreach (var item in _modelDict) {
-                                            List<QuickTranRequestChangeModel> _modelLst = item.Value;
-                                            List<long> _rowIDLst = new List<long>();
-                                            _rowIDLst.AddRange(_modelLst.Select(s => s.RowID).ToList());
-                                            _context.Clients.Group(item.Key.ToString()).pushUpdateRowIDLst(__queryName, _rowIDLst);
-
+                                        if(_quickTran_Request.Count > 0) {
+                                            Dictionary<long, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<long, List<QuickTranRequestChangeModel>>();
+                                            foreach (QuickTranRequestChangeModel item in _quickTran_Request) {
+                                                if (_modelDict.ContainsKey(item.wToFollowBy)) {
+                                                    _modelDict[item.wToFollowBy].Add(item);
+                                                } else {
+                                                    _modelDict.Add(item.wToFollowBy, new List<QuickTranRequestChangeModel>() { item });
+                                                }
+                                            }
+                                            foreach (var item in _modelDict) {
+                                                QuickTranRequestChangeModel _model = item.Value[0];
+                                                string fromFollowBy = "IPAD_" + _model.wFromFollowBy.ToString();
+                                                string toFollowBy = "IPAD_" + _model.wToFollowBy.ToString();
+                                                var connectedUser = RollsMaryHub.ConnectedUserRids;
+                                                if (connectedUser.ContainsValue(toFollowBy)) {
+                                                    _context.Clients.Group(toFollowBy).pushQuickTranRequest(_model, "request");
+                                                } else {
+                                                    _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_model, "noLogin");
+                                                }
+                                            }
                                         }
+
+                                        if (_quickTran_Confirm.Count > 0) {
+                                            Dictionary<int, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<int, List<QuickTranRequestChangeModel>>();
+                                            foreach (QuickTranRequestChangeModel item in _quickTran_Confirm) {
+                                                if (_modelDict.ContainsKey(item.wCompNo)) {
+                                                    _modelDict[item.wCompNo].Add(item);
+                                                } else {
+                                                    _modelDict.Add(item.wCompNo, new List<QuickTranRequestChangeModel>() { item });
+                                                }
+                                            }
+                                            foreach (var item in _modelDict) {
+                                                List<QuickTranRequestChangeModel> _modelLst = item.Value;
+                                                List<long> _rowIDLst = new List<long>();
+                                                _rowIDLst.AddRange(_modelLst.Select(s => s.wToFollowBy).ToList());
+                                                _context.Clients.Group(item.Key.ToString()).pushUpdateRowIDLst(__queryName, _rowIDLst);
+                                            }
+
+                                            string fromFollowBy = "IPAD_" + _quickTran_Confirm.Select(x => x.wFromFollowBy).Distinct().FirstOrDefault().ToString();
+                                            string toFollowBy = "IPAD_" + _quickTran_Confirm.Select(x => x.wToFollowBy).Distinct().FirstOrDefault().ToString();
+                                            _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Confirm[0], "confirm");
+                                            _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Confirm[0], "confirm");
+                                        }
+
+                                        if (_quickTran_Cancel.Count > 0) {
+                                            string fromFollowBy = "IPAD_" + _quickTran_Cancel.Select(x => x.wFromFollowBy).Distinct().FirstOrDefault().ToString();
+                                            string toFollowBy = "IPAD_" + _quickTran_Cancel.Select(x => x.wToFollowBy).Distinct().FirstOrDefault().ToString();
+                                            string cancelFollowBy = "IPAD_" + _quickTran_Cancel.Select(x => x.wUpdBy).Distinct().FirstOrDefault().ToString();
+                                            //if (fromFollowBy.Equals(cancelFollowBy)) {
+                                                _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "canceled");
+                                                _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "beingCancel");
+                                            //} else {
+                                            //    _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "beingCancel");
+                                            //    _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "canceled");
+                                            //}
+                                        }
+
                                     }
                                 }
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);

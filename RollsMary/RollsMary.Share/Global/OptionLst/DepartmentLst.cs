@@ -12,6 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstRealDeptWithCode = new List<Option>();
         private static List<Option> __lstAll = new List<Option>();
         private static List<Option> __lstRealDeptAll = new List<Option>();
+        private static List<Option> __lstRealDeptWithCRMCode = new List<Option>();
 
         static DepartmentLst() {
             __lst = SysInfo.Department.Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp).OrderBy(x => x.wSeqNo).Select(x => new Option() { Title = x.wCName, Key = x.wCode, KeyID = x.RowID }).ToList();
@@ -22,6 +23,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstAll.AddRange(__lst);
             __lstRealDeptAll.Add(new Option() { Title = Lang.txtAll, Key = "", KeyID = 0 });
             __lstRealDeptAll.AddRange(__lstRealDept);
+            __lstRealDeptWithCRMCode = SysInfo.Department.Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y').OrderBy(x => x.wSeqNo).Select(x => new Option() { Title = (x.wDeptCode_CRM + " - " + x.wCName), Key = x.wCode, KeyID = x.RowID }).ToList();
         }
 
 
@@ -46,6 +48,11 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> OptionsForRealDeptWithCode {
             get {
                 return __lstRealDeptWithCode;
+            }
+        }
+        public static List<Option> OptionsForRealDeptWithCRMCode {
+            get {
+                return __lstRealDeptWithCRMCode;
             }
         }
 

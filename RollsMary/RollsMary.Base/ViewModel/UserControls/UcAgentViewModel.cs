@@ -494,7 +494,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool _isCallGetAgentInfo = true;
         private bool _isUseCardCode = false;
         private string __IncludeTerminate = "";
-        public bool IsLoadingAgentInfo = false;
+
+        private bool __isLoadingAgentInfo;
+        public bool IsLoadingAgentInfo {
+            get { return __isLoadingAgentInfo; }
+            set { Set(() => IsLoadingAgentInfo, ref __isLoadingAgentInfo, value); }
+        }
 
         private List<GetAgentIdentityLstResult> AgentIdentityLstData = new List<GetAgentIdentityLstResult>();
 

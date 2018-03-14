@@ -605,7 +605,7 @@ namespace CRM.Booking.ViewModel {
             var _expenseSubTypeLst = new DataList<Option> { new Option { Title = string.Empty, Key = "0" } };
 
             if (__expenseTypeKey > 0) {
-                var _rp = __repository.GetExpenseSubtype(new GetExpenseSubtypeRt() { wExpenseTypeId = __expenseTypeKey.Value, bIp = LoginInfo.wCurrentIp });
+                var _rp = __repository.GetExpenseSubtype(new GetExpenseSubtypeRt() { wExpenseTypeId = __expenseTypeKey.Value, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                 if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
                     _expenseSubTypeLst.AddRange(_rp.wLst.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
             }

@@ -152,6 +152,10 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefTable")]
         GetDocumentByRefTableRp GetDocumentByRefTable(GetDocumentByRefTableRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdviceRefNoLst")]
+        GetAdviceRefNoLstRp GetAdviceRefNoLst();
 
         #region 節目管理
         [OperationInspectorBehavior]

@@ -555,28 +555,15 @@ namespace CRM.Booking.ViewModel {
         }
 
 
-        public async void ShowRelatedBooking() {
+        public void ShowRelatedBooking() {
             //Messenger.Default.Send((ParamIn.bData as GetAllotmentsofFerryRecordResult).wRefNo, ViewModelCode.WORK_LOGBOOK);
             //船票訂務  RefNo like 'F%'
-            var request = new GetBookingFerryRt() {
-                pBookingRefRid = (long)(ParamIn.bData as GetAllotmentsofFerryRecordResult).wBookingRid,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var response = await this.bookingRepository.GetBookingFerryAsync(request);
-            this.TryShowRelatedView(response.msg, response.wLst?.FirstOrDefault(), response.wLst?.FirstOrDefault()?.wBookingRid, typeof(BookingFerryDtlView));
-        }
-
-        private void TryShowRelatedView(string msg, object data, long? rowId, Type viewType, object pageActionType = null) {
-            if (msg == "OK") {
-                if (data != null && rowId.HasValue && (rowId.Value == -1 || rowId.Value > 0)) {
-                    ModelBase _param = new ModelBase() { bData = data, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = rowId.Value, bPageActionType = pageActionType };
-                    CreatePopup(viewType, "", _param, true, _param.bActionType);
-                } else {
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                }
+            long? pBookingRid = (ParamIn.bData as GetAllotmentsofFerryRecordResult)?.wBookingRid;
+            if (pBookingRid > 0) {
+                ModelBase _param = new ModelBase() { bRowID = pBookingRid.Value, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+                CreatePopup(typeof(BookingFerryDtlView), "", _param, true, _param.bActionType);
             } else {
-                ShowMessage(DialogType.Information, msg);
+                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
             }
         }
     }

@@ -168,6 +168,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class AgentExpenseDetail {
         public DateTime? process_time { get; set; }
         public string customer_Name { get; set; }
+        public string exp_type { get; set; }
 
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
@@ -251,7 +252,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
     public class AgentBFSummaryExp {
         public string period { get; set; }
-
+        public string exp_type { get; set; }
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
         public string company_name { get; set; }
@@ -355,10 +356,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public decimal expense { get; set; }
-        //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
-        public decimal shareNetPoint { get; set; }
-        //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
-        public decimal nonShareNetPoint { get; set; }
+        // 還原 20180313 API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
+        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        //public decimal shareNetPoint { get; set; }
+        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        //public decimal nonShareNetPoint { get; set; }
     }
 
     // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
