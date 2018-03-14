@@ -1,6 +1,4 @@
-﻿using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Infos.WebApi;
-using Microsoft.AspNet.WebApi.Extensions.Compression.Server.Attributes;
+﻿using Microsoft.AspNet.WebApi.Extensions.Compression.Server.Attributes;
 using RollsMary.WebAPI.TG.DataContext;
 using RollsMary.WebAPI.TG.Models;
 using System;
@@ -13,17 +11,12 @@ using System.Web.Http.Results;
 namespace RollsMary.WebAPI.TG.Controllers.V1 {
     public class ApiSunTripController : ApiController {
 
-        WebApiInfo _webApiInfo = new WebApiInfo();
-        private string __errMsg = string.Empty;
-        private int? __errNo = 0;
-        private string __msg = string.Empty;
-        private int? __codeNo = 0;
-
         //write db        
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
+        //1.1 SyncExpense
         [HttpPost]
         [Compression(Enabled = true)]
         public JsonResult<SyncExpenseRp> SyncExpense([FromBody] SyncExpenseRt pRt) {
@@ -69,59 +62,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             return Json(_rp);
         }
 
-        //1.2 Get AgentBal
-        [HttpPost]
-        public TG_GetAgentBalLst GetAgentBal([FromBody] GetAgentBalRt pRt) {
-            TG_GetAgentBalLst _rtn = new TG_GetAgentBalLst();
-            List<TG_GetAgentBal> _list = new List<TG_GetAgentBal>();
-            bool _isValid = true;
-            try {
-                //checking parameters
-                if (pRt != null) {
-                    if (pRt.pAgentCodeIn == null) {
-                        _rtn.wMsgNo = 1;
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: AgentId;";
-                        _isValid = false;
-                    }
-                } else if (pRt == null) {
-                    _rtn.wMsgNo = 2;
-                    _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing All parameters;";
-                    _isValid = false;
-                }
-                if (_isValid) {
-                    List<GetAgentByCodeInResult> _agentInfo = _webApiInfo.GetAgentByCodeIn(pRt.pAgentCodeIn);
-                    if (_agentInfo.Count == 0) {
-                        _rtn.wMsgNo = 3;
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Agent Not Found;";
-                        _isValid = false;
-                    } else {
-                        List<TG_GetAgentBalResult> _resultLst = _webApiInfo.TG_GetAgentBal(new Data.RequestModels.WebApi.TG_GetAgentBalRt() { AgentId = pRt.pAgentCodeIn }, ref __errMsg);
-
-                        foreach (TG_GetAgentBalResult _m in _resultLst) {
-                            _list.Add(new TG_GetAgentBal() {
-                                //  AgentId = _m.wAgentCodeIn,
-                                // Currency = _m.wCurrCode,
-                                Status = _m.wStatus,
-                                Amount = _m.wAmount ?? 0,
-                                RemainTime = _m.wRemainTime ?? 0
-                            });
-                        }
-                        _rtn.data = _list;
-                        _rtn.wSuccess = true;
-                        _rtn.wMsgNo = 0;
-                        _rtn.wMsg = "";
-                    }
-                }
-
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-            return _rtn;
-        }
-
+        //1.2 GetPointBalance
         [HttpPost]
         public JsonResult<GetPointBalanceRp> GetPointBalance([FromBody] GetPointBalanceRt pRt) {
             string _msg = "";
@@ -160,6 +101,62 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             }
 
             return Json(_rtn);
+        }
+
+        //1.3 Get AgentBal
+        [HttpPost]
+        public TG_GetAgentBalLst GetAgentBal([FromBody] GetAgentBalRt pRt) {
+            TG_GetAgentBalLst _rtn = new TG_GetAgentBalLst();
+            List<TG_GetAgentBal> _list = new List<TG_GetAgentBal>();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (pRt != null) {
+                    if (pRt.pAgentCodeIn == null) {
+                        _rtn.wMsgNo = 1;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: AgentId;";
+                        _isValid = false;
+                    }
+                } else if (pRt == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn).ToList();
+
+                        if (_agentInfo.Count == 0) {
+                            _rtn.wMsgNo = 3;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Agent Not Found;";
+                            _isValid = false;
+                        } else {
+                            List<TG_GetAgentBalResult> _resultLst = _dc.TG_GetAgentBal(pRt.pAgentCodeIn).ToList();
+
+                            foreach (TG_GetAgentBalResult _m in _resultLst) {
+                                _list.Add(new TG_GetAgentBal() {
+                                    //  AgentId = _m.wAgentCodeIn,
+                                    // Currency = _m.wCurrCode,
+                                    Status = _m.wStatus,
+                                    Amount = _m.wAmount,
+                                    RemainTime = _m.wRemainTime ?? 0
+                                });
+                            }
+                            _rtn.data = _list;
+                            _rtn.wSuccess = true;
+                            _rtn.wMsgNo = 0;
+                            _rtn.wMsg = "";
+                        }
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
         }
     }
 }
