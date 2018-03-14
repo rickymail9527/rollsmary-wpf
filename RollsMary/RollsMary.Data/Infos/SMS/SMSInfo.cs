@@ -1148,6 +1148,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
                                 _SMSTelBStart.wTableCheckOutAmt = pRt.wTableCheckOutAmt;
                                 _SMSTelBStart.wWinLossAmt = pRt.wWinLossAmt;
+                                _SMSTelBStart.wTelbRolling = _rollTran.wRolling ?? 0;
                                 if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
                                     _SMSTelBStart.wShowRollingAmt = true;
                                 } else {
