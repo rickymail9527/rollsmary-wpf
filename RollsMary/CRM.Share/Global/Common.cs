@@ -159,37 +159,46 @@ namespace CRM.Share.Global {
         #endregion
 
         #region 供应商
-
-        private static ObservableCollection<Option> __travelAgencyList;
+        private static GetTravelAgencyListForShareResult[] __travelAgencyList;
         public static void ClearTravelAgencyList() {
             __travelAgencyList = null;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetTravelAgencyList(string wType = "") {
-            ObservableCollection<Option> tmptravelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+        public static GetTravelAgencyListForShareResult[] GetTravelAgencyList() {
             if (__travelAgencyList?.Any() != true) {
-                __travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+                var _rt = new GetTravelAgencyList_ShareRt() {
+                    pStatus = 'A',
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
                 var _repository = new ShareRepository();
-                var _rp = _repository.GetTravelAgencyList(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                if (_rp?.wLst?.Length > 0) {
-                    switch (wType) {
-                        case "wIsHotel":
-                            __travelAgencyList.AddRange(_rp.wLst.Where(result => result.wIsHotel == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
-                            break;
-                        case "wIsAirTic":
-                            __travelAgencyList.AddRange(_rp.wLst.Where(result => result.wIsAirTic == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
-                            break;
-                        case "wIsTourGuide":
-                            __travelAgencyList.AddRange(_rp.wLst.Where(result => result.wIsTourGuide == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
-                            break;
-                        default:
-                            __travelAgencyList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
-                            break;
-                    }
-                }
+                var rp = _repository.GetTravelAgencyList(_rt);
+                __travelAgencyList = rp.wLst;
             }
             return __travelAgencyList;
+        }
+
+
+        public static ObservableCollection<Option> GetHotelTravelAgency() {
+            GetTravelAgencyList();
+
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsHotel == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+
+            return _travelAgencyList;
+        }
+
+        public static ObservableCollection<Option> GetShowTicketTravelAgency() {
+            GetTravelAgencyList();
+
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _travelAgencyList;
         }
 
         #endregion

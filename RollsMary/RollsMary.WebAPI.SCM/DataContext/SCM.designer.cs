@@ -242,6 +242,13 @@ namespace RollsMary.WebAPI.SCM.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCustomerRid);
 			return ((ISingleResult<GetUsrSMSTel_ByUser_WebApiResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SCM_GetTelebetTranInfo")]
+		public ISingleResult<SCM_GetTelebetTranInfoResult> SCM_GetTelebetTranInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pSessionID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pVersion)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSessionID, pVersion);
+			return ((ISingleResult<SCM_GetTelebetTranInfoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSysTable_ByItemCodeResult
@@ -7805,6 +7812,122 @@ namespace RollsMary.WebAPI.SCM.DataContext
 				if ((this._wCountryCode != value))
 				{
 					this._wCountryCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SCM_GetTelebetTranInfoResult
+	{
+		
+		private System.Nullable<long> _wSessionID;
+		
+		private string _wVersion;
+		
+		private string _wType;
+		
+		private System.Nullable<decimal> _wRatio;
+		
+		private System.Nullable<decimal> _wRealCapital;
+		
+		private string _wRefNo;
+		
+		public SCM_GetTelebetTranInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSessionID", DbType="BigInt")]
+		public System.Nullable<long> wSessionID
+		{
+			get
+			{
+				return this._wSessionID;
+			}
+			set
+			{
+				if ((this._wSessionID != value))
+				{
+					this._wSessionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVersion", DbType="VarChar(5)")]
+		public string wVersion
+		{
+			get
+			{
+				return this._wVersion;
+			}
+			set
+			{
+				if ((this._wVersion != value))
+				{
+					this._wVersion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(5)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRatio
+		{
+			get
+			{
+				return this._wRatio;
+			}
+			set
+			{
+				if ((this._wRatio != value))
+				{
+					this._wRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealCapital", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRealCapital
+		{
+			get
+			{
+				return this._wRealCapital;
+			}
+			set
+			{
+				if ((this._wRealCapital != value))
+				{
+					this._wRealCapital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(50)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
 				}
 			}
 		}

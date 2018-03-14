@@ -43,8 +43,8 @@ namespace RollsMary.Place.ViewModel {
 
 
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
-            //Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
-            //Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
+            Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
+            Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
 
             /*****一定要加***********************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceV2ViewModel>(TypeKey);
@@ -200,7 +200,7 @@ namespace RollsMary.Place.ViewModel {
         public bool ShowCRMBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMBar == true; } }
 
         private bool __showCRMRightBar = (LoginInfo.wLineGrp == "" ? true : false);
-        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); wMaxWidth = ShowCRMRightBar ? 1550 : 2000; } }
+        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); wMaxWidth = ShowCRMRightBar ? 1550 : 2500; } }
 
         private ObservableCollection<Option> _PlaceManagementTypeLst;
 
@@ -264,7 +264,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private decimal _wMaxWidth = 2000;
+        private decimal _wMaxWidth = 2500;
         public decimal wMaxWidth {
             get {
                 return _wMaxWidth;
@@ -1368,7 +1368,9 @@ namespace RollsMary.Place.ViewModel {
                 } else if (_pat.HasFlag(PlaceActionType.CHECKOUT)) {
                     Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_CHECKOUT", m => {
                         Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_CHECKOUT");
-                        LoadCustomer();
+                        if (m.pResult == PopupResultType.Success) {
+                            LoadCustomer();
+                        }
 
                     });
                     if ((((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID ?? -1) != -1) {
@@ -1650,14 +1652,14 @@ namespace RollsMary.Place.ViewModel {
 
         private void RegisterMessage() {
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
-
+            Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
             Messenger.Default.Unregister<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
-
+            Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
 
             Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
-
+            Messenger.Default.Register<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
             Messenger.Default.Register<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
-
+            Messenger.Default.Register<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
         }
 
         private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
@@ -1671,6 +1673,26 @@ namespace RollsMary.Place.ViewModel {
             }
 
         }
+
+        private void OnPlaceShiftCutMessage(PlaceShiftCutMessage pMessage) {
+            if (!IsShiftCutOff)
+                OnTodayCommand();
+        }
+
+        private void OnTodayCommand() {
+            if (_UcDateVM.wDate != LoginInfo.wPlaceDate) {
+                _UcDateVM.wDate = LoginInfo.wPlaceDate;
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
+        }
+
+        private void OnUpdateRowIDMessage(UpdateRowIDMessage pMsg) {
+            if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest) { // && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)
+
+                LoadData();
+            }
+        }
+
 
 
         private async void LoadPlaceNotifyCount() {
@@ -1749,9 +1771,9 @@ namespace RollsMary.Place.ViewModel {
                                              "rPlaceCust", _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : _UcCompanyVM.SelectedCompany.wCompNo,
                                              Utils.DateTimeToString(UcDateVM.wDate),
                                              LoginInfo.wLineGrp,
-                                             LoginInfo.wLocation,
-                                             LoginInfo.wCompLocationGrp,
-                                             _UcCompanyVM.wCurrCode ?? "",
+                                            string.Empty, //LoginInfo.wLocation, //因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空 20180129 R#43114  匯出報表時沒有顯示人民幣
+                                            string.Empty, //LoginInfo.wCompLocationGrp,//因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空  20180129 R#43114  匯出報表時沒有顯示人民幣
+                                             UcCurrCodeVM.wCurrCode ?? "",
                                              _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCageCodeIn : _UcCompanyVM.SelectedCompany.wCageCodeIn);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
@@ -1875,11 +1897,19 @@ namespace RollsMary.Place.ViewModel {
                     }
                     break;
 
+                case "wCustWinLoss":
+
+                    _CustomerListItem.SortingList.wCustWinLossDesc = !_CustomerListItem.SortingList.wCustWinLossDesc;
+                    if (_CustomerListItem.SortingList.wCustWinLossDesc) {
+                        _CustomerListItem.GetRollTranInForPlaceByCageV2Lst = _CustomerListItem.GetRollTranInForPlaceByCageV2Lst.OrderByDescending(x => x.wCustWinLoss).ToList();
+                    } else {
+                        _CustomerListItem.GetRollTranInForPlaceByCageV2Lst = _CustomerListItem.GetRollTranInForPlaceByCageV2Lst.OrderBy(x => x.wCustWinLoss).ToList();
+                    }
+                    break;
+
             }
 
             IsBusy = false;
-
-
         }
 
 
@@ -1895,6 +1925,7 @@ namespace RollsMary.Place.ViewModel {
             if (pOrderStr != "wProductRefNo") pSortList.wProductRefNoDesc = true;
             if (pOrderStr != "wMDBossNickName") pSortList.wMDBossNickNameDesc = true;
             if (pOrderStr != "wMDBossCName") pSortList.wMDBossCNameDesc = true;
+            if (pOrderStr != "wCustWinLoss") pSortList.wCustWinLossDesc = true;
 
 
         }

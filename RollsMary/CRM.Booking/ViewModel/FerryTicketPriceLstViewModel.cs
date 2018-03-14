@@ -137,7 +137,8 @@ namespace CRM.Booking.ViewModel {
                 __spvm.RefreshLayout();
             }
 
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

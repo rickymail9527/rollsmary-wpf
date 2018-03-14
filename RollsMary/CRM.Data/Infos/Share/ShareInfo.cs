@@ -318,55 +318,6 @@ namespace CRM.Data.Infos.Share {
 
         #region Person
 
-        public List<GetPersonResult> GetPerson(GetPerson_ShareRt pRt, ref string pMsg) {
-            List<GetPersonResult> _rtnList = null;
-            try {
-                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPerson(pRt.pwAgentCodeIn, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd, pRt.pwIsCompanyAgentCode, pRt.pwAgentCode).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPerson", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public List<GetPersonAuthResult> GetPersonAuth(GetPerson_ShareRt pRt, out string msg) {
-            List<GetPersonAuthResult> resultList = null;
-            try {
-                using (ShareDataContext dc = new ShareDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    resultList = dc.GetPersonAuth(pRt.pwAgentCodeIn, pRt.pwAgentCode, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
-
-                    msg = "OK";
-                }
-            } catch (Exception e) {
-                AcsUtils.WriteEvtLog("GetPersonAuth", e);
-                msg = e.Message;
-            }
-
-            return resultList;
-        }
-
-        public List<GetPersonListResult> GetPersonList(ref string pMsg) {
-            List<GetPersonListResult> _rtnList = null;
-            try {
-                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnList = _dc.GetPersonList().ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetPersonList", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public List<GetPersonTravelDocResult> GetPersonTravelDoc(GetPersonTravelDoc_ShareRt pRt, ref string pMsg) {
             List<GetPersonTravelDocResult> _rtnList = null;
             try {

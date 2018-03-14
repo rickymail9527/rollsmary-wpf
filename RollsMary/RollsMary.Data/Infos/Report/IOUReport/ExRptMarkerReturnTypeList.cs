@@ -93,6 +93,7 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtAccount", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAccount", Lang.mAgent, "rMarkerReturnTypeList"));                      //戶口
             AddLangDict("txtAccName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAccName", Lang.txtAgentCName, "rMarkerReturnTypeList"));                //戶口名稱
             AddLangDict("txtBorrower", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBorrower", Lang.wRptBorrower, "rMarkerReturnTypeList"));                //貸款人
+            AddLangDict("txtRealCustName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRealCustName", Lang.txtHasRealCustName, "rMarkerReturnTypeList")); //有實名登記客人名稱
             AddLangDict("txtRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRefNo", Lang.wVoucherNo, "rMarkerReturnTypeList"));                //單編號
             AddLangDict("txtReturnCurrency", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnCurrency", Lang.txtReturnCurrency, "rMarkerReturnTypeList"));  //還款貨幣
             AddLangDict("txtCurDateTime", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCurDateTime", Lang.txtBorrowerDate, "rMarkerReturnTypeList"));                //貸款日期
@@ -157,10 +158,10 @@ namespace RollsMary.Data.Infos.Report {
 
                 _tempWS.Cells["A2"].Value = langDict["txtType"] + ":";
                 _tempWS.Cells["A3"].Value = langDict["txtLocation"] + ":";
-                _tempWS.Cells["D3"].Value = langDict["txtCurrCode"] + ":";
-                _tempWS.Cells["M3"].Value = langDict["txtPrintLocation"] + ":";
+                _tempWS.Cells["E3"].Value = langDict["txtCurrCode"] + ":";
+                _tempWS.Cells["N3"].Value = langDict["txtPrintLocation"] + ":";
                 _tempWS.Cells["A4"].Value = langDict["txtDate"] + ":";
-                _tempWS.Cells["M4"].Value = langDict["txtPrintDate"] + ":";
+                _tempWS.Cells["N4"].Value = langDict["txtPrintDate"] + ":";
 
                 _tempWS.Cells["A1"].Value = (pLangCode == "en-GB" ? __compGroupEName : __compGroupName) + " " + langDict["txtTitle"];
 
@@ -175,8 +176,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 //_ws.Cells["E3"].Value = __wcf.GetCurrCode(pLocation);
                 _tempWS.Cells["B3"].Value = pLocationName;
-                _tempWS.Cells["N3"].Value = pLangCode == "en-GB" ? __compMainEName : __compMainName;
-                _tempWS.Cells["N4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _tempWS.Cells["O3"].Value = pLangCode == "en-GB" ? __compMainEName : __compMainName;
+                _tempWS.Cells["O4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 _tempWS.Cells["B4"].Value = langDict["txtFrom"] + " " + ((pFDate == null) ? langDict["txtPreliminary"] : pFDate.Value.ToString(ConstantString.STR_DATE)) + " " + langDict["txtTo"] + " " + ((pTDate == null) ? langDict["txtLatest"] : pTDate.Value.ToString(ConstantString.STR_DATE));
 
                 int _tempStartRow = 6;
@@ -187,24 +188,25 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["D" + _headerRowStr].Value = langDict["txtAccName"];
                 _tempWS.Cells["E" + _headerRowStr].Value = langDict["txtAccount"];
                 _tempWS.Cells["F" + _headerRowStr].Value = langDict["txtBorrower"];
-                _tempWS.Cells["G" + _headerRowStr].Value = langDict["txtCurDateTime"];
-                _tempWS.Cells["H" + _headerRowStr].Value = langDict["txtCheckOutDateTime"];
-                _tempWS.Cells["I" + _headerRowStr].Value = langDict["txtType"];
-                _tempWS.Cells["J" + _headerRowStr].Value = langDict["txtIOUSource"];
-                _tempWS.Cells["K" + _headerRowStr].Value = langDict["txtReturnCurrency"];
-                _tempWS.Cells["L" + _headerRowStr].Value = langDict["txtTotSetAmtHKD10K"];
-                _tempWS.Cells["M" + _headerRowStr].Value = langDict["txtAmount10K"];
-                _tempWS.Cells["N" + _headerRowStr].Value = langDict["txtExpirePeriod"];
-                _tempWS.Cells["O" + _headerRowStr].Value = langDict["txtTotSetAmt10K"];
-                _tempWS.Cells["P" + _headerRowStr].Value = langDict["txtReturnType_M10K"];
-                _tempWS.Cells["Q" + _headerRowStr].Value = langDict["txtReturnType_R10K"];
-                _tempWS.Cells["R" + _headerRowStr].Value = langDict["txtReturnType_C10K"];
-                _tempWS.Cells["S" + _headerRowStr].Value = langDict["txtReturnType_W10K"];
-                _tempWS.Cells["T" + _headerRowStr].Value = langDict["txtReturnType_S10K"];
-                _tempWS.Cells["U" + _headerRowStr].Value = langDict["txtReturnDate"];
-                _tempWS.Cells["V" + _headerRowStr].Value = langDict["txtUpdBy"];
-                _tempWS.Cells["W" + _headerRowStr].Value = langDict["txtIOURtnDays"];
-                _tempWS.Cells["X" + _headerRowStr].Value = langDict["txtIOUNoOfOverDue"];
+                _tempWS.Cells["G" + _headerRowStr].Value = langDict["txtRealCustName"];
+                _tempWS.Cells["H" + _headerRowStr].Value = langDict["txtCurDateTime"];
+                _tempWS.Cells["I" + _headerRowStr].Value = langDict["txtCheckOutDateTime"];
+                _tempWS.Cells["J" + _headerRowStr].Value = langDict["txtType"];
+                _tempWS.Cells["K" + _headerRowStr].Value = langDict["txtIOUSource"];
+                _tempWS.Cells["L" + _headerRowStr].Value = langDict["txtReturnCurrency"];
+                _tempWS.Cells["M" + _headerRowStr].Value = langDict["txtTotSetAmtHKD10K"];
+                _tempWS.Cells["N" + _headerRowStr].Value = langDict["txtAmount10K"];
+                _tempWS.Cells["O" + _headerRowStr].Value = langDict["txtExpirePeriod"];
+                _tempWS.Cells["P" + _headerRowStr].Value = langDict["txtTotSetAmt10K"];
+                _tempWS.Cells["Q" + _headerRowStr].Value = langDict["txtReturnType_M10K"];
+                _tempWS.Cells["R" + _headerRowStr].Value = langDict["txtReturnType_R10K"];
+                _tempWS.Cells["S" + _headerRowStr].Value = langDict["txtReturnType_C10K"];
+                _tempWS.Cells["T" + _headerRowStr].Value = langDict["txtReturnType_W10K"];
+                _tempWS.Cells["U" + _headerRowStr].Value = langDict["txtReturnType_S10K"];
+                _tempWS.Cells["V" + _headerRowStr].Value = langDict["txtReturnDate"];
+                _tempWS.Cells["W" + _headerRowStr].Value = langDict["txtUpdBy"];
+                _tempWS.Cells["X" + _headerRowStr].Value = langDict["txtIOURtnDays"];
+                _tempWS.Cells["Y" + _headerRowStr].Value = langDict["txtIOUNoOfOverDue"];
 
                 foreach (KeyValuePair<string, List<GetRptMarkerReturnTypeLstResult>> _itemLst in _dict) {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
@@ -222,27 +224,28 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["D" + _rowId].Value = item.wAgentName;
                         _ws.Cells["E" + _rowId].Value = item.wAgentCode_Old;
                         _ws.Cells["F" + _rowId].Value = item.wBorrower;
-                        _ws.Cells["G" + _rowId].Value = (item.wIOUDate == null) ? "" : item.wIOUDate.Value.ToString("yy-MM-dd HH:mm");
-                        _ws.Cells["H" + _rowId].Value = (item.wCheckOutDateTime == null) ? "" : item.wCheckOutDateTime.Value.ToString("yy-MM-dd HH:mm");
-                        _ws.Cells["I" + _rowId].Value = item.wTranTypeName;
-                        _ws.Cells["J" + _rowId].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
-                        _ws.Cells["K" + _rowId].Value = item.wCurrCode;
-                        _ws.Cells["L" + _rowId].Value = ((item.wRtnAmtHKD ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["M" + _rowId].Value = ((item.wIOUAmount ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["N" + _rowId].Value = item.wCreditDay;
-                        _ws.Cells["O" + _rowId].Value = ((item.wRtnAmt ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["P" + _rowId].Value = ((item.wReturnM_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["Q" + _rowId].Value = ((item.wDeposit_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["R" + _rowId].Value = ((item.wCashChip_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["S" + _rowId].Value = ((item.wWinCash_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["T" + _rowId].Value = ((item.wComm_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
-                        _ws.Cells["U" + _rowId].Value = item.wRtnDate.Value.ToString("yy-MM-dd HH:mm");
-                        _ws.Cells["V" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
-                        _ws.Cells["W" + _rowId].Value = item.wRtnDays;
-                        _ws.Cells["X" + _rowId].Value = item.wNoOfOverDue;
+                        _ws.Cells["G" + _rowId].Value = item.wRealCustName;
+                        _ws.Cells["H" + _rowId].Value = (item.wIOUDate == null) ? "" : item.wIOUDate.Value.ToString("yy-MM-dd HH:mm");
+                        _ws.Cells["I" + _rowId].Value = (item.wCheckOutDateTime == null) ? "" : item.wCheckOutDateTime.Value.ToString("yy-MM-dd HH:mm");
+                        _ws.Cells["J" + _rowId].Value = item.wTranTypeName;
+                        _ws.Cells["K" + _rowId].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
+                        _ws.Cells["L" + _rowId].Value = item.wCurrCode;
+                        _ws.Cells["M" + _rowId].Value = ((item.wRtnAmtHKD ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["N" + _rowId].Value = ((item.wIOUAmount ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["O" + _rowId].Value = item.wCreditDay;
+                        _ws.Cells["P" + _rowId].Value = ((item.wRtnAmt ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["Q" + _rowId].Value = ((item.wReturnM_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["R" + _rowId].Value = ((item.wDeposit_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["S" + _rowId].Value = ((item.wCashChip_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["T" + _rowId].Value = ((item.wWinCash_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["U" + _rowId].Value = ((item.wComm_toM ?? 0) / 10000).ToString("#,##0;-#,##0");
+                        _ws.Cells["V" + _rowId].Value = item.wRtnDate.Value.ToString("yy-MM-dd HH:mm");
+                        _ws.Cells["W" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
+                        _ws.Cells["X" + _rowId].Value = item.wRtnDays;
+                        _ws.Cells["Y" + _rowId].Value = item.wNoOfOverDue;
 
-                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 23, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        for (int i = 0; i < 23; i++) {
+                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 25, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        for (int i = 0; i < 25; i++) {
                             ExcelCell _cell = _ws.Cells[startRow - 1, i];
                             _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         }
@@ -261,24 +264,24 @@ namespace RollsMary.Data.Infos.Report {
                                      wComm_toM = _lst.Sum(s => s.wComm_toM)
                                  }).FirstOrDefault();
 
-                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 23, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    for (int i = 0; i < 23; i++) {
+                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 25, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                    for (int i = 0; i < 25; i++) {
                         ExcelCell _cell = _ws.Cells[startRow - 1, i];
                         _cell.Style.FillPattern.SetSolid(Color.LightGray);
                         _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                     }
-                    _ws.Cells["K" + _rowId].Value = langDict["txtGrandTotal"];
-                    _ws.Cells["L" + _rowId].Value = (((Total.wRtnAmtHKD ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["N" + _rowId].Value = (((Total.wIOUAmount ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["O" + _rowId].Value = (((Total.wRtnAmt ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["P" + _rowId].Value = (((Total.wReturnM_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["Q" + _rowId].Value = (((Total.wDeposit_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["R" + _rowId].Value = (((Total.wCashChip_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["S" + _rowId].Value = (((Total.wWinCash_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
-                    _ws.Cells["T" + _rowId].Value = (((Total.wComm_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["L" + _rowId].Value = langDict["txtGrandTotal"];
+                    _ws.Cells["M" + _rowId].Value = (((Total.wRtnAmtHKD ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["O" + _rowId].Value = (((Total.wIOUAmount ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["P" + _rowId].Value = (((Total.wRtnAmt ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["Q" + _rowId].Value = (((Total.wReturnM_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["R" + _rowId].Value = (((Total.wDeposit_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["S" + _rowId].Value = (((Total.wCashChip_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["T" + _rowId].Value = (((Total.wWinCash_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
+                    _ws.Cells["U" + _rowId].Value = (((Total.wComm_toM ?? 0) / 10000).ToString("#,##0;-#,##0"));
 
                     if (pReport == "RMARKRETTYLSTRPT") {
-                        _ws.Columns["H"].Hidden = true;
+                        _ws.Columns["I"].Hidden = true;
                     }
                 }
 

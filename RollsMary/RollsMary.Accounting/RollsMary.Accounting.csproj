@@ -84,11 +84,18 @@
     <Compile Include="Model\CheckDebitCreditSumResultType.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\ExpColumnItemModel.cs" />
+    <Compile Include="Model\ExpRowItemModel.cs" />
     <Compile Include="Model\Extend\GetGlCoaLstResult.cs" />
     <Compile Include="Model\Extend\GetGlVouImageListResult.cs" />
     <Compile Include="Model\Extend\GetSysPeriodListResult.cs" />
+    <Compile Include="Model\Extend\GetAccountingConditionResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlListResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlResult.cs" />
+    <Compile Include="Model\IncomeColumnItemModel.cs" />
+    <Compile Include="Model\MiscColumnItemModel.cs" />
+    <Compile Include="Model\IncomeRowItemModel.cs" />
+    <Compile Include="Model\MiscRowItemModel.cs" />
     <Compile Include="Model\GrpValuesModel.cs" />
     <Compile Include="Model\IDataService.cs" />
     <Compile Include="Model\LevelModel.cs" />
@@ -105,6 +112,18 @@
     <Compile Include="ViewModel\BalanceSheetViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccDtlViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccViewModel.cs" />
+    <Compile Include="ViewModel\ExpDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpLstViewModel.cs" />
+    <Compile Include="ViewModel\IncomeDividendDtlViewModel.cs" />
+    <Compile Include="ViewModel\IncomeDtlViewModel.cs" />
+    <Compile Include="ViewModel\IncomeDividendLstViewModel.cs" />
+    <Compile Include="ViewModel\IncomeLstViewModel.cs" />
+    <Compile Include="ViewModel\CompSalaryDtlViewModel.cs" />
+    <Compile Include="ViewModel\MiscDtlViewModel.cs" />
+    <Compile Include="ViewModel\BonusRateSetLstViewModel.cs" />
+    <Compile Include="ViewModel\BonusRateSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\CompSalaryLstViewModel.cs" />
+    <Compile Include="ViewModel\MiscLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\ActionVouDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareLstViewModel.cs" />
@@ -115,11 +134,43 @@
     <Compile Include="ViewModel\FxRateDtlViewModel.cs" />
     <Compile Include="ViewModel\ProfitAndLossStandardViewModel.cs" />
     <Compile Include="ViewModel\ProfitAndLossViewModel.cs" />
+    <Compile Include="ViewModel\SupportCompDtlViewModel.cs" />
+    <Compile Include="ViewModel\SupportCompLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcChartOfAccViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\VouDtlViewModel.cs" />
     <Compile Include="ViewModel\VouLstViewModel.cs" />
     <Compile Include="ViewModel\VouDtlLstEnquiryViewModel.cs" />
+    <Compile Include="View\BonusRateSetLstView.xaml.cs">
+      <DependentUpon>BonusRateSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusRateSetDtlView.xaml.cs">
+      <DependentUpon>BonusRateSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpDtlView.xaml.cs">
+      <DependentUpon>ExpDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpLstView.xaml.cs">
+      <DependentUpon>ExpLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IncomeDividendDtlView.xaml.cs">
+      <DependentUpon>IncomeDividendDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IncomeDividendLstView.xaml.cs">
+      <DependentUpon>IncomeDividendLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompSalaryLstView.xaml.cs">
+      <DependentUpon>CompSalaryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompSalaryDtlView.xaml.cs">
+      <DependentUpon>CompSalaryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SupportCompDtlView.xaml.cs">
+      <DependentUpon>SupportCompDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SupportCompLstView.xaml.cs">
+      <DependentUpon>SupportCompLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BalanceSheetView.xaml.cs">
       <DependentUpon>BalanceSheetView.xaml</DependentUpon>
     </Compile>
@@ -137,6 +188,18 @@
     </Compile>
     <Compile Include="View\DepartmentLstView.xaml.cs">
       <DependentUpon>DepartmentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IncomeDtlView.xaml.cs">
+      <DependentUpon>IncomeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IncomeLstView.xaml.cs">
+      <DependentUpon>IncomeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MiscDtlView.xaml.cs">
+      <DependentUpon>MiscDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MiscLstView.xaml.cs">
+      <DependentUpon>MiscLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\FxRateLstView.xaml.cs">
       <DependentUpon>FxRateLstView.xaml</DependentUpon>
@@ -183,6 +246,46 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\BonusRateSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BonusRateSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\IncomeDividendDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\IncomeDividendLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompSalaryLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompSalaryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SupportCompDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SupportCompLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\BalanceSheetView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -206,6 +309,22 @@
     <Page Include="View\DepartmentLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IncomeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\IncomeLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MiscDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MiscLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\FxRateLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -270,6 +389,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="app.config" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.GenAccessTokenRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.GetExcelExportRp.datasource" />
     <None Include="Properties\Settings.settings">
@@ -285,6 +405,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\AccountingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService111.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\AccountingService2.xsd">
@@ -312,6 +438,36 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingAgentShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingConditionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstByGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCOAOptionsRp.datasource">
@@ -389,12 +545,18 @@
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingConditionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingIncomeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingMiscRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">

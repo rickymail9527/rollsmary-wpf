@@ -19,6 +19,7 @@ namespace RollsMary.Data.RequestModels.Telebet {
 
         [DataMember]
         public string pTelSMS { get; set; }
-
+        [DataMember]
+        public long? pUpdBy { get; set; }
     }
 }

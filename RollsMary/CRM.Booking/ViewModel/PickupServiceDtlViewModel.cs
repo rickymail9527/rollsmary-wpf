@@ -626,7 +626,7 @@ namespace CRM.Booking.ViewModel {
                 //Load when using control
                 if (__ucApplyDateVM == null) {
                     __ucApplyDateVM = new UcDateViewModel() {
-                        wDate = RollsMary.Share.Utils.Now,
+                        wDate = DateTime.Now,
                         IsShowYear = false,
                         IsShowYearMth = false,
                         IsShowDateText = false,
@@ -886,27 +886,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
-                long? pTravelPkgRid = null;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "PickupServiceTravelPackage") {
-                    var data = ParamIn.bData as GetBookingPickUpResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                        pTravelPkgRid = data.wTravePkgRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingPickUpResultData = (ParamIn.bData as GetBookingPickUpResult);
-                        ParamIn.bRowID = BookingPickUpResultData.wBookingRid;
-                        UCDebitDateVM.Status = BookingPickUpResultData.wBookingStatus;
-                    }
-
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid, pTravelPkgRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -1018,7 +1001,7 @@ namespace CRM.Booking.ViewModel {
 
                     await LoadBookingDetailData();
                     LoadBookingDetails(BookingPickUpResultData);
-                    UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wDebitDate = DateTime.Now.Date;
                     UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
                     PickUpServicestatus = BookingPickUpResultData.wBookingStatus;
@@ -1358,7 +1341,7 @@ namespace CRM.Booking.ViewModel {
         #endregion EVENTS
 
         #region ASYNC CALLS
-        private async Task<bool> LoadData(long pBookingRid, long? pTravelPkgRid) {
+        private async Task<bool> LoadData(long pBookingRid) {
             bool hasError = false;
             if (pBookingRid > 0) {
                 try {
@@ -1656,7 +1639,7 @@ namespace CRM.Booking.ViewModel {
                     additionalExpenseServiceCounter.wDepartmentRequested = bookingResult.wReqDepartment;
                     additionalExpenseServiceCounter.wReqStrCounter = bookingResult.wReqCounterRid.ToString();
                     additionalExpenseServiceCounter.wStaffRequested = bookingResult.wReqUserRid.ToString();
-                    additionalExpenseServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
+                    additionalExpenseServiceCounter.wDebitDate = DateTime.Now.Date;
                     additionalExpenseServiceCounter.wEventCodeRid = bookingResult.wEventCodeRid;
                     additionalExpenseServiceCounter.wTravePkgRid = bookingResult.wTravePkgRid;
                     additionalExpenseServiceCounter.wDeptFollwedCd = bookingResult.wDeptFollwedCd;
@@ -1740,7 +1723,7 @@ namespace CRM.Booking.ViewModel {
                 actionBooking.pBookingPickUpResult = LoadBookingPickUpResult();
                 // set Voucher Lst Data
 
-                if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0) {
+                if (RemoveVoucherLstData?.Count > 0) {
                     foreach (var _rec in RemoveVoucherLstData) {
                         VoucherLstData.Add(_rec);
                     }
@@ -2393,8 +2376,8 @@ namespace CRM.Booking.ViewModel {
                 wDepartAirport = DepartAirport = string.IsNullOrEmpty(DepartAirport) ? string.Empty : DepartAirport,
                 wDestination = Destination = string.IsNullOrEmpty(Destination) ? string.Empty : Destination,
                 wFlightNo = FlightNo = string.IsNullOrEmpty(FlightNo) ? string.Empty : FlightNo,
-                wArrivalDt = BookingPickUpResultData.wArrivalDt == null ? RollsMary.Share.Utils.Now : BookingPickUpResultData.wArrivalDt,
-                wDepartDt = BookingPickUpResultData.wDepartDt == null ? RollsMary.Share.Utils.Now : BookingPickUpResultData.wDepartDt,
+                wArrivalDt = BookingPickUpResultData.wArrivalDt == null ? DateTime.Now : BookingPickUpResultData.wArrivalDt,
+                wDepartDt = BookingPickUpResultData.wDepartDt == null ? DateTime.Now : BookingPickUpResultData.wDepartDt,
                 wDisplayName = string.IsNullOrEmpty(BookingPickUpResultData.wDisplayName) ? string.Empty : BookingPickUpResultData.wDisplayName,
                 wApplyDt = BookingPickUpResultData.wApplyDt,
                 wCarNo = String.IsNullOrEmpty(BookingPickUpResultData.wCarNo) ? " " : BookingPickUpResultData.wCarNo,
@@ -2688,8 +2671,8 @@ namespace CRM.Booking.ViewModel {
             result.wDepartAirport = DepartAirport = string.IsNullOrEmpty(DepartAirport) ? string.Empty : DepartAirport;
             result.wDestination = Destination = string.IsNullOrEmpty(Destination) ? string.Empty : Destination;
             result.wFlightNo = FlightNo = string.IsNullOrEmpty(FlightNo) ? string.Empty : FlightNo;
-            result.wArrivalDt = BookingPickUpResultData.wArrivalDt == null ? RollsMary.Share.Utils.Now : BookingPickUpResultData.wArrivalDt;
-            result.wDepartDt = BookingPickUpResultData.wDepartDt == null ? RollsMary.Share.Utils.Now : BookingPickUpResultData.wDepartDt;
+            result.wArrivalDt = BookingPickUpResultData.wArrivalDt == null ? DateTime.Now : BookingPickUpResultData.wArrivalDt;
+            result.wDepartDt = BookingPickUpResultData.wDepartDt == null ? DateTime.Now : BookingPickUpResultData.wDepartDt;
             result.wDisplayName = string.IsNullOrEmpty(BookingPickUpResultData.wDisplayName) ? string.Empty : BookingPickUpResultData.wDisplayName;
             result.wApplyDt = BookingPickUpResultData.wApplyDt;
             result.wCarNo = String.IsNullOrEmpty(BookingPickUpResultData.wCarNo) ? " " : BookingPickUpResultData.wCarNo;
@@ -2737,7 +2720,7 @@ namespace CRM.Booking.ViewModel {
                          () => _pickUpLst = CRMPickupDropOffLst.Options,
                          () => _airportLst = LoadAirport(),
                          () => _supplierLst = LoadSupplier(),
-                        () => this.SupplierSuggestionProvider.LoadData());
+                         () => this.SupplierSuggestionProvider.LoadData());
                 });
 
                 PaymentMethodLst = _paymentMethodLst;
@@ -3210,8 +3193,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -3277,10 +3260,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void ShowAddionalExpInProgressMsg(bool pDisplayMsg = false) {
-            if (BookingPickUpResultData.wBookingStatus == "C" && ucAdditionalExpensesLstVM?.AdditionalExpensesList?.Count > 0) {
+            if (ucAdditionalExpensesLstVM?.AdditionalExpensesList?.Count > 0) {
                 List<AdditionalExpensesDetails> _additionalExpensesList = ucAdditionalExpensesLstVM.AdditionalExpensesList.ToList().FindAll(x => x.wBookingStatus == "P");
                 if (_additionalExpensesList != null && _additionalExpensesList.Count > 0) {
-                    if (pDisplayMsg)
+                    if (BookingPickUpResultData.wBookingStatus == "C" && pDisplayMsg)
                         ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count));
                     else
                         AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count);
@@ -3324,7 +3307,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pBookingPickUpResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingPickUpResult.wOrderNo.Trim()) ? "0" : rt.pBookingPickUpResult.wOrderNo;
                 //rt.pBookingPickUpResult.wTravelAgencyRid = rt.pBookingPickUpResult.wTravelAgencyRid <= 0 ? 1 : rt.pBookingPickUpResult.wTravelAgencyRid;
                 rt.pBookingPickUpResult.wServiceType = (rt.pBookingPickUpResult.wServiceType = rt.pBookingPickUpResult.wServiceType ?? "PU") == "" ? "PU" : rt.pBookingPickUpResult.wServiceType;
-                rt.pBookingPickUpResult.wApplyDt = rt.pBookingPickUpResult.wApplyDt.ToString("yyyy-MM-dd") == "0001-01-01" ? RollsMary.Share.Utils.Now : rt.pBookingPickUpResult.wApplyDt;
+                rt.pBookingPickUpResult.wApplyDt = rt.pBookingPickUpResult.wApplyDt.ToString("yyyy-MM-dd") == "0001-01-01" ? DateTime.Now : rt.pBookingPickUpResult.wApplyDt;
                 //UcApplyDt.wDate = UcApplyDt.wDate == null ? (DateTime)DateTime.Now.Date : (DateTime)UcApplyDt.wDate;
                 //UcApplyDt.wTime = UcApplyDt.wTime == null ? Convert.ToDateTime("09:00") : UcApplyDt.wTime;
             }

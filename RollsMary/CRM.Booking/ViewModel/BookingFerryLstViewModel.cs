@@ -268,9 +268,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_AddCommand() {
@@ -294,9 +295,11 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
+                this.IsBusy = true;
+                await this.LoadData();
+                this.IsBusy = false;
+            }
         }
 
         public override void Run_SearchCommand() {
@@ -504,8 +507,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void EditData(object pRecord) {
-            GetBookingFerryLstResult _rec = pRecord as GetBookingFerryLstResult;
-            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGFERRYLST, bRowID = _rec.wBookingRid };
+            GetBookingFerryLstResult result = pRecord as GetBookingFerryLstResult;
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGFERRYLST };
             CreatePopup(typeof(BookingFerryDtlView), "", _param, true, _param.bActionType);
 
             this.IsBusy = true;

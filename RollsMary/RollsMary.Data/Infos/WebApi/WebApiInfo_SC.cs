@@ -103,7 +103,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     string _XMLStr_TaskSheet = Transform.ToXML(pRt.TaskSheet_Data).InnerXml;
                     _pXML_TaskSheet = XElement.Parse(_XMLStr_TaskSheet);
 
-                    _rtnList = _dc.SC_SetGrpAdviceAndReq(_pXML_AdviceAndReq, _pXML_TaskSheet, ref pErrCode, ref pMsg).ToList();
+                    _rtnList = _dc.SC_SetGrpAdviceAndReq(pRt.pUpdBy, _pXML_AdviceAndReq, _pXML_TaskSheet, ref pErrCode, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -264,7 +264,8 @@ namespace RollsMary.Data.Infos.WebApi {
             // (_actionName == "IVR_PARTIAL" || _actionName == "IVR_CHANGE" || _actionName == "IVR_RESET"))
             UpdateStatusResultModel _rslt = new UpdateStatusResultModel();
             UpdateStatusModel _model = new UpdateStatusModel() {
-                guid = pGuid, type = "CISCO"
+                guid = pGuid,
+                type = "CISCO"
             };
 
             _rslt.result = "0";

@@ -598,4 +598,16 @@
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SCM_GetTelebetTranInfo" Method="SCM_GetTelebetTranInfo">
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pVersion" Type="System.String" DbType="VarChar(5)" />
+    <ElementType Name="SCM_GetTelebetTranInfoResult">
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wVersion" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRealCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

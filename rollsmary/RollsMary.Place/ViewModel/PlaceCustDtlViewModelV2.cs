@@ -1559,7 +1559,7 @@ namespace RollsMary.Place.ViewModel {
                 string[] PreCapitalLst = PreCustWinLossData.wCapitalRemark.Split('+');
                 string[] PostCapitalLst = PostCustWinLossData.wCapitalRemark.Split('+');
 
-                if (pSPActionType != 'I') {
+                if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus != 'N') {
                     if (IsUpdateCapital() && PreCapitalLst.Count() != PostCapitalLst.Count()) {
                         foreach (GetRemark_PLACEResult changeDate in __capitalRemarkChangeList) {
                             if (changeDate.RecordState == "I" && changeDate.wIsAddCapital == 'Y') {
@@ -1572,12 +1572,15 @@ namespace RollsMary.Place.ViewModel {
                                     CustWinLossData.wPotentialSMS = 'P';
                             }
                         }
-                    } else if (IsUpdateCapital() || IsUpdateOpen()) {
+                    } else if ((IsUpdateCapital() || IsUpdateOpen()) && (CustWinLossData.wStatus != 'C' && PrevStatus != 'O')) {
                         _isUpdateSMS = true;
                         if (CustWinLossData.wPotentialSMS == 'C' || CustWinLossData.wPotentialSMS == 'G' || CustWinLossData.wPotentialSMS == 'P')
                             _isPreStatusAddCap = true;
                     }
                 }
+
+                CustWinLossData.wOpenSMSStatus = 'Y';
+
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
                 string _LeaveRemarkTraceID = Func.GenTraceID() + "LeaveRemark";
@@ -1603,6 +1606,8 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
+                    if (PreCustWinLossData.wOpenSMSStatus == 'N')
+                        pSPActionType = 'I';
 
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && (IsCheckFollower == "Y" && !__compExcludeCompNo.Contains(CustWinLossData.wCompNo.ToString()))) {
@@ -1894,7 +1899,7 @@ namespace RollsMary.Place.ViewModel {
                 var preUsrId = GetOrgValueByProp("wUsrId", false) as string;
 
                 if (preUpdDt != null)
-                    _returnStr += "修改時間: " + Func.ConvertDateFormat(((DateTime)preUpdDt), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
+                    _returnStr += "上次修改時間: " + Func.ConvertDateFormat(((DateTime)preUpdDt), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
 
                 if (!string.IsNullOrEmpty(preUpdByCName)) {
                     bool _displayUserIdOnly = SysInfo.mSysTable.Where(m => m.wItemCode == "SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";

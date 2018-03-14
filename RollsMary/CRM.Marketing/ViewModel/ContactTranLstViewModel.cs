@@ -55,20 +55,20 @@ namespace CRM.Marketing.ViewModel {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CORPEVENTLST;
-            ModuleTitle = "CORPEVENTLST";
-            TitleName = Lang.typeCORPEVENTLST_Core;
+            FunctionCd = ViewModelCode.CRM_CONTACTTRANLST;
+            ModuleTitle = "CRM_CONTACTTRANLST";
+            TitleName = Lang.typeCRM_CONTACTTRANLST_Core;
             base.Set_ViewModel();
-
         }
+
         public override void Preload() {
 
             //Set_CommandEnable(CommandLst.AddCommand, true);
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

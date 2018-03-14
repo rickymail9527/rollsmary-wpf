@@ -274,8 +274,8 @@ namespace CRM.Booking.ViewModel {
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
-            await this.LoadData();
             this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_AddCommand() {

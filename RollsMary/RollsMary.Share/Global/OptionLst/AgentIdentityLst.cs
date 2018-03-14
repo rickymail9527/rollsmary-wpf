@@ -10,12 +10,16 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static AgentIdentityLst() {
             if (SysInfo.mLookup.Count > 0 && __lst.Count == 0) {
-                __lst = Func.Get_ValueSourceLineGrp("AG_ID_" + LoginInfo.wDept, false);
+                var _type = "AG_ID_" + LoginInfo.wDept;
+
+                __lst = Func.Get_ValueSourceLineGrp(_type.Length > 15 ? _type.Substring(0, 15) : _type, false);
             }
 
             if (SysInfo.mLookup.Count > 0 && __lstAll.Count == 0) {
+                var _type = "AG_ID_" + LoginInfo.wDept;
+
                 __lstAll.Add(new Option() { Key = "", Title = Lang.global_txtSelectAll });
-                __lstAll = Func.Get_ValueSourceLineGrp("AG_ID_" + LoginInfo.wDept, true);
+                __lstAll = Func.Get_ValueSourceLineGrp(_type.Length > 15 ? _type.Substring(0, 15) : _type, true);
             }
         }
 

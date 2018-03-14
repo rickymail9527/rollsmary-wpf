@@ -574,7 +574,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPerson_Master(pRt.pAgentCodeIn, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.pLangCd, pRt.pwIsCompanyAgentCode, pRt.pwAgentCode).ToList();
+                    _rtnList = _dc.GetPerson_Master(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1639,12 +1639,12 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public List<GetPersonAuth_MasterResult> GetPersonAuth(GetPersonRt pRt, out string msg) {
+        public List<GetPersonAuth_MasterResult> GetPersonAuth(GetPersonAuthRt pRt, out string msg) {
             List<GetPersonAuth_MasterResult> resultList = null;
             try {
                 using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    resultList = dc.GetPersonAuth_Master(pRt.pAgentCodeIn, pRt.pCName, pRt.pEName, pRt.pEnglishPinyin, pRt.pIDNo, pRt.pRole, pRt.pStatus, pRt.pSort, pRt.pLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    resultList = dc.GetPersonAuth_Master(pRt.pAgentCodeIn, pRt.pCName, pRt.pEName, pRt.pEnglishPinyin, pRt.pIDNo, pRt.pRole, pRt.pStatus, pRt.pSort, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     msg = "OK";
                 }
@@ -1714,24 +1714,6 @@ namespace CRM.Data.Infos.Master {
         #endregion
 
         #region Get Agent/Auth List
-
-        //public List<DataContext.OtherDataContext.CRM_GetAgentAuthList_ByAgentCodeResult> CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCodeRt pRt, ref string pMsg) {
-        //    List<DataContext.OtherDataContext.CRM_GetAgentAuthList_ByAgentCodeResult> _rtnList = null;
-        //    try {
-
-        //        using (DataContext.OtherDataContext.OtherDataContext _dc = new DataContext.OtherDataContext.OtherDataContext(connectionString)) {
-        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-        //            _rtnList = _dc.CRM_GetAgentAuthList_ByAgentCode(pRt.pAgentCode, pRt.bLangCd).ToList();
-        //        }
-        //        pMsg = "OK";
-        //        return _rtnList;
-        //    } catch (Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("CRM_GetAgentAuthList_ByAgentCodeResult", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
-
         public List<GetAgentAuthList_ByAgentCodeInForPassenger_MasterResult> GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt, ref string pMsg) {
             List<GetAgentAuthList_ByAgentCodeInForPassenger_MasterResult> _rtnList = null;
             try {
@@ -1945,58 +1927,6 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetBookingVisa_MasterResult> GetBookingVisa(GetBookingVisaRt pRt, ref string pMsg) {
-            List<GetBookingVisa_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingVisa_Master(pRt.pBookingStatus, pRt.pwLangCd, pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GeteBookingVisa", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingTravelPackage_MasterResult> GetBookingTravelPackage(GetBookingTravelPackageRt pRt, ref string pMsg) {
-            List<GetBookingTravelPackage_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingTravelPackage_Master(pRt.pwBookingId, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingTravelPackage", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingTourGuide_MasterResult> GetBookingTourGuide(GetBookingTourGuideRt pRt, ref string pMsg) {
-            List<GetBookingTourGuide_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingTourGuide_Master(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingTour", e);
-            }
-
-
-            return list;
-        }
-
         public List<GetBookingShowTicket_MasterResult> GetBookingShowTicket(GetShowTicketBookingLstRt pRt, ref string pMsg) {
             List<GetBookingShowTicket_MasterResult> list = null;
 
@@ -2045,74 +1975,6 @@ namespace CRM.Data.Infos.Master {
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("MasterInfo.GetBookingPrivatePlane", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingPickUp_MasterResult> GetBookingPickUp(GetBookingPickUpRt pRt, ref string pMsg) {
-            List<GetBookingPickUp_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingPickUp_Master(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingPickUp", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingLeading_MasterResult> GetBookingLeading(GetBookingLeadingRt pRt, ref string pMsg) {
-            List<GetBookingLeading_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingLeading_Master(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingLeadings", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingHotelByBookingRid_MasterResult> GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt, ref string pMsg) {
-            List<GetBookingHotelByBookingRid_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHotelByBookingRid_Master(pRt.pBookingRid, pRt.pLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingHotelByBookingRid", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingHeli_MasterResult> GetBookingHeli(GetBookingHeliRt pRt, ref string pMsg) {
-            List<GetBookingHeli_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHeli_Master(pRt.pBookingRefRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingHeli", e);
             }
 
             return list;

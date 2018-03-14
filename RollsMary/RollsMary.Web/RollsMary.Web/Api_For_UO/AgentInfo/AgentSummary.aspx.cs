@@ -530,12 +530,13 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
 
         private void GetVwTableHeader() {
             var _result = _webApiInfo.GetTable(new GetTableRt() { pStatus = "O", pPageNumber = 1, pPageSize = int.MaxValue }, ref __errMsg).OrderBy(q => q.RowID);
-
+            //OP#16290 [UO API] 貴賓廳返回地區 2018-02-07
             List<clsTableGroupByCompRoom> _q = (from tbl in _result
-                                                group tbl by new { tbl.wCompNo, tbl.wCompCName } into grp
+                                                group tbl by new { tbl.wCompNo, tbl.wCompCName, tbl.wCity } into grp
                                                 select new clsTableGroupByCompRoom() {
                                                     wCompNo = grp.Key.wCompNo,
                                                     wCompCName = grp.Key.wCompCName,
+                                                    wCity = grp.Key.wCity,
                                                     wTotalRoom = grp.Select(q => q.wRoomCName).Distinct().Count()
                                                 }).ToList();
 
@@ -554,7 +555,8 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                                 from p in _q
                                 select new XElement("Data",
                                         new XElement("CompNo", p.wCompNo),
-                                        new XElement("CompCName", p.wCompCName),
+                                        new XElement("CompCName", p.wCompCName),//OP#16290 2018-02-07
+                                        new XElement("City", p.wCity),
                                         new XElement("TotalRoom", p.wTotalRoom),
                                         new XElement("TotalTable", p.wTotalTable),
                                         new XElement("IdleRoom", p.wIdleRoom),
@@ -566,6 +568,9 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
         private void GetVwTableDetail() {
             var _result = _webApiInfo.GetTable(new GetTableRt() { pCompNo = __compNo, pPageNumber = 1, pPageSize = int.MaxValue }, ref __errMsg).Where(q => q.wStatus == 'O').OrderBy(q => q.RowID);
             var _comp = _webApiInfo.GetCompany_ByCompNo(new CompNoAndAgentCodeInRt() { pCompNo = __compNo }, ref __errMsg).FirstOrDefault();
+            if (_comp == null) {
+                _comp = new Data.DataContext.WebApiContext.GetCompany_ByCompNoResult() { };
+            }
             var _q = from tbl in _result
                      group tbl by new { tbl.wRoomCName } into grp
                      select new clsVIPRoom() {
@@ -583,6 +588,7 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                                         new XElement("Data",
                                         new XElement("CompNo", __compNo),
                                         new XElement("CompCName", _comp.wCName),
+                                        new XElement("City", _comp.wCity),//OP#16290  [UO API] 貴賓廳返回地區 2018-02-07
                                         from q in _q
                                         select new XElement("RoomData",
                                             new XElement("RoomId", q.wRoomCName),

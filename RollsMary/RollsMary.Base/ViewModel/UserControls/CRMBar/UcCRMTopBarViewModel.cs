@@ -306,9 +306,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             };
             try {
                 GetAgentFollowRp _rtn = await __repository.GetAgentFollowAsync(_rt);
+                GetAgentFollow_LeaderRp _rtnLeader = await __repository.GetAgentFollow_LeaderAsync(_rt);
                 if (_rtn.wData != null) {
-
-                    UcCRMBarAgentFollowViewModel.AgentFollowLst = _rtn.wData.ToList();
+                    UcCRMBarAgentFollowViewModel.SetAgentFollowLstAndLeader(_rtn.wData.ToList(), _rtnLeader.wData == null ? null : _rtnLeader.wData.ToList());
                     UcCRMBarAgentFollowViewModel.MaxAgentIndex = UcCRMBarAgentFollowViewModel.AgentFollowLst.Count();
                     UcCRMBarAgentFollowViewModel.AgentIndex = 0;
 

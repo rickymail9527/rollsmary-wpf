@@ -98,6 +98,7 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
+    <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
     <Compile Include="Global\OptionLst\AgentHabitTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
@@ -806,6 +807,7 @@
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
+    <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />

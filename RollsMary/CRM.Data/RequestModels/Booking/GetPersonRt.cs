@@ -4,25 +4,18 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetPersonRt : BaseListRt {
         [DataMember]
-        public string pwAgentCodeIn { get; set; }
+        public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pwCName { get; set; }
+        public string pAgentCode { get; set; }
 
         [DataMember]
-        public string pwRole { get; set; }
+        public string pCName { get; set; }
 
         [DataMember]
-        public char? pwStatus { get; set; }
+        public string pRole { get; set; }
 
         [DataMember]
-        public string pwLangCd { get; set; }
-
-        [DataMember]
-        public bool pwIsCompanyAgentCode { get; set; }
-
-        [DataMember]
-        public string pwAgentCode { get; set; }
+        public char? pStatus { get; set; }
     }
-
 }

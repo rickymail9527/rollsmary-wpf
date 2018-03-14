@@ -646,8 +646,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAddExpDetailsByPackageId")]
-        GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpensesByPackageId")]
+        GetAdditionalExpensesByPackageIdRp GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -739,7 +739,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingVisaLst")]
-        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaRt pRt);
+        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
 
         #endregion
 
@@ -904,7 +904,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPersonAuth")]
-        GetPersonAuthRp GetPersonAuth(GetPersonRt pRt);
+        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

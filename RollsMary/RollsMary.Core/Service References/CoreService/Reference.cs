@@ -13982,6 +13982,9 @@ namespace RollsMary.Core.CoreService {
         private System.DateTime wCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCode_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDescrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14057,6 +14060,19 @@ namespace RollsMary.Core.CoreService {
                 if ((this.wCreateDateField.Equals(value) != true)) {
                     this.wCreateDateField = value;
                     this.RaisePropertyChanged("wCreateDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode_CRM {
+            get {
+                return this.wDeptCode_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCode_CRMField, value) != true)) {
+                    this.wDeptCode_CRMField = value;
+                    this.RaisePropertyChanged("wDeptCode_CRM");
                 }
             }
         }

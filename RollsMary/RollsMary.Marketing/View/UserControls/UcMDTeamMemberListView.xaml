@@ -325,7 +325,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wKPIBonus, StringFormat={}{0:F0}}" Header="Bonus">
+                        <DataGridTextColumn Binding="{Binding wKPIBonus, StringFormat={}{0:F2}}" Header="Bonus">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />

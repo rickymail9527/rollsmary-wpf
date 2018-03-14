@@ -25,6 +25,7 @@ namespace CRM.Marketing.Service {
         Task<SetContactTranUsrRp> SetContactTranUsrAsync(SetContactTranUsrRt pRt);
         GetDocumentByRefTableRp GetDocumentByRefTable(GetDocumentByRefTableRt pRt);
         Task<GetDocumentByRefTableRp> GetDocumentByRefTableAsync(GetDocumentByRefTableRt pRt);
+        GetAdviceRefNoLstRp GetAdviceRefNoLst();
         #endregion
 
         #region 節目管理

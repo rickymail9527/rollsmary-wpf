@@ -312,6 +312,10 @@ namespace RollsMary.Data.Infos {
                 case "REXPTRANDTLRPT":
                     _rpt = new ExRptExpTranDtl(__valCollect);
                     break;
+                //月息&即出積分調配報表
+                case "POINTTRANSFERRPT":
+                    _rpt = new ExRptPointTransferReport(__valCollect);
+                    break;
                 #endregion
 
                 #region 貴賓房使用率報表(RVIPUSAGERPT)
@@ -400,8 +404,8 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccQueFormDataSum(__valCollect);
                     break;
                 #endregion
-				
-				#region 戶口身份判定報表(RAGENTTYPERPT)
+
+                #region 戶口身份判定報表(RAGENTTYPERPT)
                 case "RAGENTTYPERPT":
                     _rpt = new ExRptAgentType(__valCollect);
                     break;
@@ -723,6 +727,12 @@ namespace RollsMary.Data.Infos {
                 #region MD Manage/Leader KPI
                 case "RMDMANAGEKPIRPT":
                     _rpt = new ExRptMDManageKpi(__valCollect);
+                    break;
+                #endregion
+
+                #region 最高本金開場報表
+                case "RMAXROLLINGKETRPT":
+                    _rpt = new ExRptMaxRollingKey(__valCollect);
                     break;
                 #endregion
 
@@ -1055,6 +1065,30 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptGAccountRateDiff(__valCollect);
                     break;
 
+                //各項攤分
+                case "RACCOUNTINGSHAREDITEM":
+                    _rpt = new ExRptSharedItem(__valCollect);
+                    break;
+
+                //薪金調整表
+                case "RINCOMEREPORT":
+                    _rpt = new ExRptIncomeReport(__valCollect);
+                    break;
+
+                //會計各館薪金表
+                case "RCOMPSALARYREPORT":
+                    _rpt = new ExRptCompSalaryReport(__valCollect);
+                    break;
+
+                //業績分紅表
+                case "RINCOMEDIVIDENDREPORT":
+                    _rpt = new ExRptIncomeDividendReport(__valCollect);
+                    break;
+
+                //支援各館分配表
+                case "RACCOUNTINGSUPPORTCOMP":
+                    _rpt = new ExRptSupportComp(__valCollect);
+                    break;
                 #endregion Accounting Report
 
                 #region GrpReport_Operate
@@ -1192,13 +1226,13 @@ namespace RollsMary.Data.Infos {
 
                 #region 場面數修改明細報表(PLACEDTLCHGRPT)
                 // 場面數修改明細報表
-				
+
                 case "PLACEDTLCHGRPT":
                     _rpt = new ExRptPlaceDtlChange(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
-				
+
 
                 #region 集團上下數報表
                 // 集團上下數報表
@@ -1206,19 +1240,18 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptCompWinLossRolling(__valCollect);
                     break;
                 #endregion
-                
+
 
                 case "RMARKERIOULOANDAYRPT":
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
                     break;
 
-
-                case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
-                    _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
-
+                #region 原跟進入場拍卡/行動碼記錄報表
+                //原跟進入場拍卡/行動碼記錄報表
+                case "AGENTMDCONTACTNOTERPT":
+                    _rpt = new AgentMDContactNoteRPT(__valCollect);
                     break;
-
-
+                #endregion
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

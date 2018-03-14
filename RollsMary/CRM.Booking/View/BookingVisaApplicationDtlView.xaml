@@ -16,44 +16,39 @@
     Width="1200"
     MaxWidth="1200"
     Padding="10">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
+        <DataTemplate x:Key="AutoTemplate">
+            <Grid>
+                <TextBlock Text="{Binding Path=Title}" />
+            </Grid>
+        </DataTemplate>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Width" Value="160" />
+        </Style>
+    </local:BaseCore.Resources>
 
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-                <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
-                <DataTemplate x:Key="AutoTemplate">
-                    <Grid>
-                        <TextBlock Text="{Binding Path=Title}" />
-                    </Grid>
-                </DataTemplate>
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <DockPanel Margin="0,0,10,0" DockPanel.Dock="Top">
-            <StackPanel Margin="0,0,10,0">
-                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeVISAAPPLICATION_Core}" />
-            </StackPanel>
-        </DockPanel>
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <Style x:Key="LabelStyle" TargetType="TextBlock">
-                        <Setter Property="FontSize" Value="16" />
-                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
-                        <Setter Property="Padding" Value="5" />
-                        <Setter Property="TextAlignment" Value="Right" />
-                        <Setter Property="TextWrapping" Value="Wrap" />
-                        <Setter Property="VerticalAlignment" Value="Center" />
-                        <Setter Property="Width" Value="160" />
-                    </Style>
-                </DockPanel.Resources>
-                <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <DockPanel Margin="10">
+                <TextBlock
+                    Padding="0,0,20,0"
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="{x:Static lang:Lang.typeVISAAPPLICATION_Core}" />
+                <DockPanel>
                     <!--  Ref No and Status  -->
                     <!--  Service Counter And Booking Date and Ticket Collection  -->
                     <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top">
@@ -90,8 +85,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <DockPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -506,73 +500,6 @@
                         </b:ListViewEx>
                     </DockPanel>
 
-                    <!--  Voucher  -->
-                    <!--<DockPanel
-                        Margin="10,10,9,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsVoucherEnable}">
-                        <DockPanel DockPanel.Dock="Top">
-                            <Button
-                                Margin="15,0"
-                                Command="{Binding AddVoucherCmd}"
-                                DockPanel.Dock="Right"
-                                Style="{StaticResource GridAddButton}"
-                                Visibility="{Binding VoucherGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                            <TextBlock Style="{StaticResource TextStyle_Data}">
-                                <Run FontWeight="Bold" Text="{x:Static lang:Lang.wVoucher}" />
-                            </TextBlock>
-                        </DockPanel>
-                        <Border
-                            Margin="0,4,0,4"
-                            BorderBrush="Black"
-                            BorderThickness="1"
-                            DockPanel.Dock="Top" />
-
-                        <b:ListViewEx
-                            x:Name="lvVoucher"
-                            HorizontalAlignment="Stretch"
-                            ItemsSource="{Binding VoucherLstData}"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Visible"
-                            SelectionMode="Single"
-                            Tag="VoucherLstData">
-                            <b:ListViewEx.View>
-                                <GridView>
-                                    <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding VoucherGridStatusHandler.DeleteVisibility}" Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.removeVoucher, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                        Visibility="{Binding wStatus, Mode=TwoWay, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.wSellingCounter}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wLineGrp}" Header="{x:Static lang:Lang.wLineGrp}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wVoucherNo}">
-                                        <GridViewColumn.HeaderTemplate>
-                                            <DataTemplate>
-                                                <TextBlock>
-                                                    <Run Text="{x:Static lang:Lang.wVoucher}" />
-                                                    <Run Text="{x:Static lang:Lang.txtNumber}" />
-                                                </TextBlock>
-                                            </DataTemplate>
-                                        </GridViewColumn.HeaderTemplate>
-                                    </GridViewColumn>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wVoucherType}" Header="{x:Static lang:Lang.wType}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
-                    </DockPanel>-->
-
                     <!--  Additional Expenses  -->
                     <DockPanel
                         Margin="0,10,0,0"
@@ -621,6 +548,6 @@
                     </DockPanel>
                 </DockPanel>
             </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

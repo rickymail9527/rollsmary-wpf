@@ -3,6 +3,8 @@
 
         public long wUsrRid { get; set; }
 
+        public string wUsrId { get; set; }
+
         public string wCName { get; set; }
 
         public string wDeptCode { get; set; }

@@ -81,10 +81,7 @@ namespace CRM.Master.Service {
 
         GetPersonRp GetPerson(GetPersonRt GetPersonRt);
 
-        Task<GetPersonAuthRp> GetPeronAuthAsync(GetPersonRt getPersonRt);
-        GetPersonAuthRp GetPeronAuth(GetPersonRt getPersonRt);
-
-        //Task<GetPersonListRp> GetPersonListAsync();
+        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt getPersonRt);
         #endregion
 
         #region PersonTravelDoc      
@@ -221,7 +218,6 @@ namespace CRM.Master.Service {
         #endregion 
 
         #region RoomAllotmentQuantity
-        Task<GetAllotmentHotelRp> GetAllotmentHotelAsync(GetAllotmentHotelRt GetAllotmentHotelRt);
         GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt GetAllotmentHotelRt);
         #endregion
 
@@ -292,18 +288,6 @@ namespace CRM.Master.Service {
         GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
         Task<GetCheckInServiceRp> GetCheckInServiceAsync(GetCheckInServiceRt pRt);
 
-        GetBookingHeliRp GetBookingHeli(GetBookingHeliRt pRt);
-        Task<GetBookingHeliRp> GetBookingHeliAsync(GetBookingHeliRt pRt);
-
-        GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt);
-        Task<GetBookingHotelByBookingRidRp> GetBookingHotelByBookingRidAsync(GetBookingHotelByBookingRidRt pRt);
-
-        GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt);
-        Task<GetBookingLeadingRp> GetBookingLeadingAsync(GetBookingLeadingRt pRt);
-
-        GetBookingPickUpRp GetBookingPickUp(GetBookingPickUpRt pRt);
-        Task<GetBookingPickUpRp> GetBookingPickUpAsync(GetBookingPickUpRt pRt);
-
         GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
         Task<GetBookingPrivatePlaneRp> GetBookingPrivatePlaneAsync(GetBookingPrivatePlaneRt pRt);
 
@@ -312,15 +296,6 @@ namespace CRM.Master.Service {
 
         GetBookingShowTicketRp GetBookingShowTicket(GetShowTicketBookingLstRt pRt);
         Task<GetBookingShowTicketRp> GetBookingShowTicketAsync(GetShowTicketBookingLstRt pRt);
-
-        GetBookingTourGuideRp GetBookingTourGuide(GetBookingTourGuideRt pRt);
-        Task<GetBookingTourGuideRp> GetBookingTourGuideAsync(GetBookingTourGuideRt pRt);
-
-        GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
-        Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt pRt);
-
-        GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt);
-        Task<GetBookingVisaRp> GetBookingVisaAsync(GetBookingVisaRt pRt);
         #endregion
 
         #region edit serverCounter status for ecounterLog

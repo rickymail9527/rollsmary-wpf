@@ -1079,7 +1079,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = FirstPageTitle + Lang.txtTeamStructure;
             FirstPageLocation = MDChartGroupType.TeamStructure;
             VisSecondPage = true;
-            SecondPageName = FirstPageTitle + Lang.txtTeamMemberCompare;
+            SecondPageName = FirstPageTitle + Lang.txtMDChartTeam;
             SecondPageLocation = MDChartGroupType.TeamCompare;
 
 
@@ -1950,7 +1950,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisFirstPage = true;
             VisAchieve = Visibility.Visible;
 
-            FirstPageName = "(" + LoginInfo.wCName + ")" + Lang.txtAchievements;
+            FirstPageName = FirstPageTitle + Lang.txtAchievements;
             UcMDChartAchieveVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAchieveVM.LoadData();
             IsMeetingOrDinner = true;
@@ -1962,7 +1962,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisMarker = Visibility.Visible;
 
             FirstPageLocation = MDChartGroupType.TotalRollingMarker;
-            FirstPageName = "(" + LoginInfo.wCName + ")" + Lang.CashTypeIOU;
+            FirstPageName = FirstPageTitle + Lang.CashTypeIOU;
             UcMDChartMarkerVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartMarkerVM.LoadData();
             IsMeetingOrDinner = true;
@@ -2009,7 +2009,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisContact = Visibility.Visible;
             FirstPageLocation = MDChartGroupType.ContactAgentCnt;
 
-            FirstPageName = "(" + LoginInfo.wCName + ")" + Lang.txtContect;
+            FirstPageName = FirstPageTitle + Lang.txtContect;
             UcMDChartContactVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartContactVM.LoadData();
             IsMeetingOrDinner = true;
@@ -2021,7 +2021,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisChart = false;
             VisFirstPage = true;
 
-            FirstPageName = "(" + LoginInfo.wCName + ")" + Lang.txtMDAgentTripList;
+            FirstPageName = FirstPageTitle + Lang.txtMDAgentTripList;
             UCMDAgentTripListVM.SearchPanelVM.ClearControl();
             UCMDAgentTripListVM.SearchPanelVM.AddControl("wGroupType", MDChartGroupType.TripType.ToString());
             UCMDAgentTripListVM.VisTitle = Visibility.Collapsed;

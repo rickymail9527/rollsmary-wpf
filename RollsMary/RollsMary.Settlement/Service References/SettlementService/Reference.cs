@@ -12070,6 +12070,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRollBackRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12249,6 +12252,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wRateTypeField, value) != true)) {
                     this.wRateTypeField = value;
                     this.RaisePropertyChanged("wRateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewards {
+            get {
+                return this.wRewardsField;
+            }
+            set {
+                if ((this.wRewardsField.Equals(value) != true)) {
+                    this.wRewardsField = value;
+                    this.RaisePropertyChanged("wRewards");
                 }
             }
         }
@@ -14344,6 +14360,18 @@ namespace RollsMary.Settlement.SettlementService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRewardsAgentCode01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRewardsCodeIn01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsCommRate01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsDrinkRate01Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRollTypeCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15500,6 +15528,58 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRewardsAgentCode01 {
+            get {
+                return this.wRewardsAgentCode01Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRewardsAgentCode01Field, value) != true)) {
+                    this.wRewardsAgentCode01Field = value;
+                    this.RaisePropertyChanged("wRewardsAgentCode01");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRewardsCodeIn01 {
+            get {
+                return this.wRewardsCodeIn01Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRewardsCodeIn01Field, value) != true)) {
+                    this.wRewardsCodeIn01Field = value;
+                    this.RaisePropertyChanged("wRewardsCodeIn01");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewardsCommRate01 {
+            get {
+                return this.wRewardsCommRate01Field;
+            }
+            set {
+                if ((this.wRewardsCommRate01Field.Equals(value) != true)) {
+                    this.wRewardsCommRate01Field = value;
+                    this.RaisePropertyChanged("wRewardsCommRate01");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewardsDrinkRate01 {
+            get {
+                return this.wRewardsDrinkRate01Field;
+            }
+            set {
+                if ((this.wRewardsDrinkRate01Field.Equals(value) != true)) {
+                    this.wRewardsDrinkRate01Field = value;
+                    this.RaisePropertyChanged("wRewardsDrinkRate01");
                 }
             }
         }
@@ -31829,7 +31909,7 @@ namespace RollsMary.Settlement.SettlementService {
         private string CageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
@@ -31847,7 +31927,7 @@ namespace RollsMary.Settlement.SettlementService {
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompShortNameField;
@@ -31880,7 +31960,10 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wSortSeqField;
+        private System.Nullable<decimal> wRewardsCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wSortSeqField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -31906,7 +31989,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -31984,7 +32067,7 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -32127,7 +32210,20 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wSortSeq {
+        public System.Nullable<decimal> wRewardsCommRate {
+            get {
+                return this.wRewardsCommRateField;
+            }
+            set {
+                if ((this.wRewardsCommRateField.Equals(value) != true)) {
+                    this.wRewardsCommRateField = value;
+                    this.RaisePropertyChanged("wRewardsCommRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wSortSeq {
             get {
                 return this.wSortSeqField;
             }
@@ -51866,6 +51962,15 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wBFExpAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageENameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wCentralUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -51914,6 +52019,15 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPaidByENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPaidCageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPaidCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPaidCageENameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPaidCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -51945,6 +52059,12 @@ namespace RollsMary.Settlement.SettlementService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkCancelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRewardsHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRewardsStrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSalaryStrField;
@@ -52080,6 +52200,45 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wBFExpAmtField.Equals(value) != true)) {
                     this.wBFExpAmtField = value;
                     this.RaisePropertyChanged("wBFExpAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCName {
+            get {
+                return this.wCageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCNameField, value) != true)) {
+                    this.wCageCNameField = value;
+                    this.RaisePropertyChanged("wCageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageEName {
+            get {
+                return this.wCageENameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageENameField, value) != true)) {
+                    this.wCageENameField = value;
+                    this.RaisePropertyChanged("wCageEName");
                 }
             }
         }
@@ -52293,6 +52452,45 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPaidCageCName {
+            get {
+                return this.wPaidCageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPaidCageCNameField, value) != true)) {
+                    this.wPaidCageCNameField = value;
+                    this.RaisePropertyChanged("wPaidCageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPaidCageCodeIn {
+            get {
+                return this.wPaidCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPaidCageCodeInField, value) != true)) {
+                    this.wPaidCageCodeInField = value;
+                    this.RaisePropertyChanged("wPaidCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPaidCageEName {
+            get {
+                return this.wPaidCageENameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPaidCageENameField, value) != true)) {
+                    this.wPaidCageENameField = value;
+                    this.RaisePropertyChanged("wPaidCageEName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wPaidCompCName {
             get {
                 return this.wPaidCompCNameField;
@@ -52431,6 +52629,32 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wRemarkCancelField, value) != true)) {
                     this.wRemarkCancelField = value;
                     this.RaisePropertyChanged("wRemarkCancel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRewardsHKD {
+            get {
+                return this.wRewardsHKDField;
+            }
+            set {
+                if ((this.wRewardsHKDField.Equals(value) != true)) {
+                    this.wRewardsHKDField = value;
+                    this.RaisePropertyChanged("wRewardsHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRewardsStr {
+            get {
+                return this.wRewardsStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRewardsStrField, value) != true)) {
+                    this.wRewardsStrField = value;
+                    this.RaisePropertyChanged("wRewardsStr");
                 }
             }
         }

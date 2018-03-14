@@ -86,7 +86,7 @@
                             b:GridViewSort.PropertyName="wRoomsLeft"
                             DisplayMemberBinding="{Binding wRoomsLeft}"
                             Header="{x:Static lang:Lang.wNoOfRoomsLeft}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurrencyName}" Header="{x:Static lang:Lang.wCurrency}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Mode=OneWay}" Header="{x:Static lang:Lang.wCurrency}" />
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wRoomPrice"
                             DisplayMemberBinding="{Binding wRoomPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"

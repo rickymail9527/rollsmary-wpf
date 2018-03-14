@@ -1153,7 +1153,7 @@ namespace RollsMary.Place.ViewModel {
 
         }
         private void OnUpdateRowIDMessage(UpdateRowIDMessage pMsg) {
-            if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)) {
+            if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest) { // && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)
                 LoadData(true);
             }
         }

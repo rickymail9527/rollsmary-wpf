@@ -68,7 +68,8 @@ namespace CRM.Other.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);            
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            // LoadData();
 
             base.Preload();
         }

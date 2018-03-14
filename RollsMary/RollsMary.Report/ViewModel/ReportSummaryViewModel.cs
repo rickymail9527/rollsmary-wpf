@@ -96,7 +96,7 @@ namespace RollsMary.Report.ViewModel {
         private bool __isShowUC_CUST;
         private bool __isShowUC_FXRATE;
         private bool __isShowUC_LABEL;
-        private bool __isShowUC_DEPT_MD;
+        private bool __isShowUC_DEPT;
         private bool __isShowUC_QUE;
         private bool __IsShowSearchPanelVM;
 
@@ -621,10 +621,10 @@ namespace RollsMary.Report.ViewModel {
             }
         }
 
-        public bool IsShowUC_DEPT_MD {
-            get { return __isShowUC_DEPT_MD; }
+        public bool IsShowUC_DEPT {
+            get { return __isShowUC_DEPT; }
             set {
-                Set(() => IsShowUC_DEPT_MD, ref __isShowUC_DEPT_MD, value);
+                Set(() => IsShowUC_DEPT, ref __isShowUC_DEPT, value);
             }
         }
 
@@ -758,7 +758,7 @@ namespace RollsMary.Report.ViewModel {
             IsShowUC_CUST = false;
             IsShowUC_FXRATE = false;
             IsShowUC_LABEL = false;
-            IsShowUC_DEPT_MD = false;
+            IsShowUC_DEPT = false;
             IsShowUC_QUE = false;
             IsShowSearchPanelVM = false;
 
@@ -1358,13 +1358,15 @@ namespace RollsMary.Report.ViewModel {
                                         }
                                         IsShowUC_LABEL = true;
                                         break;
-                                    case ParamType.UC_DEPT_MD:
+                                    case ParamType.UC_DEPT:
                                         if (UcDepartmentVM == null) {
                                             UcDepartmentVM = new UcDepartmentViewModel();
-                                            UcDepartmentVM.IsShowDepartment = false;
-                                            UcDepartmentVM.IsShowTeamMember = false;
-                                            UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "FRONT").Single();
-                                            IsShowUC_DEPT_MD = true;
+                                            if (pFunctionCd == "RMDBUSINESSRPT") {
+                                                UcDepartmentVM.IsShowDepartment = false;
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            }
+                                            IsShowUC_DEPT = true;
                                         }
                                         break;
                                     case ParamType.UC_QUE:
@@ -1725,7 +1727,7 @@ namespace RollsMary.Report.ViewModel {
                                 _value = string.Format(_item.wParamName, UcMthEndFxRateVM.wYear + UcMthEndFxRateVM.wMonth, UcMthEndFxRateVM.wCurrCode);
                             }
                             break;
-                        case ParamType.UC_DEPT_MD:
+                        case ParamType.UC_DEPT:
                             if (UcDepartmentVM != null) {
                                 _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
                             }

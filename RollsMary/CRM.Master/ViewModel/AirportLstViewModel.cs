@@ -75,7 +75,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
             GetFilterResult(true);
-            LoadAirportData();
+            //LoadAirportData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
