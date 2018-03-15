@@ -1729,7 +1729,7 @@ namespace RollsMary.Report.ViewModel {
                             break;
                         case ParamType.UC_DEPT:
                             if (UcDepartmentVM != null) {
-                                _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+                                _value = string.Format(_item.wParamName, UcDepartmentVM.wDepartmentRid, UcDepartmentVM.wTeamRid, UcDepartmentVM.wTeamMemberRid);
                             }
                             break;
                         case ParamType.UC_QUE:
