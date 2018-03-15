@@ -143,6 +143,27 @@
                                     MaxLength="30"
                                     Style="{StaticResource TextBoxStyle}"
                                     Text="{Binding AgentExtByAgentCodeIn.wMDBossCName}" />
+
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtNickName}" />
+                                <TextBox
+                                    x:Name="tbNickName"
+                                    MaxLength="30"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wNickName"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSex}" />
+                                <b:ListBoxEx
+                                    Width="120"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:SexOptLst.Options}"
+                                    SelectedValue="{Binding AgentDtlResult.wSex}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
 

@@ -296,7 +296,9 @@ namespace RollsMary.Agent.ViewModel {
                             wIsPatron = 'N',
                             wIsManualAgentType = 'N',
                             wMDAdjust = 100,
-                            wAgentTypeRemark = "EMPTY"
+                            wAgentTypeRemark = "EMPTY",
+                            
+
 
                         };
 
@@ -526,7 +528,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     AgentDtlResult.wAgentType = AgentSummaryData.wAgentType;
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
-                    AgentDtlResult.wNickName = AgentSummaryData.wNickName;
+                    //AgentDtlResult.wNickName = AgentSummaryData.wNickName;
                     if (UcNationVM.EnteredCountry != null) {
                         AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
                         AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
@@ -563,6 +565,7 @@ namespace RollsMary.Agent.ViewModel {
                             _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             _smsModel.pAgnetUpdateModel = _smsTmp;
                             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
                             smsModelList.Add(_smsModel);
                             BaseSetSMS(smsModelList);
                         }
