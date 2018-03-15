@@ -369,6 +369,7 @@ namespace RollsMary.Data.Infos.Place {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     pRt.pData.wOccupiedTable = pRt.pData.wOccupiedTable == char.MinValue ? 'N' : pRt.pData.wOccupiedTable;
+                    pRt.pData.wIsCertification = pRt.pData.wIsCertification == char.MinValue ? 'N' : pRt.pData.wIsCertification;
                     List<Share.Models.CustWinLossModel> _lst = new List<Share.Models.CustWinLossModel>();
                     _lst.Add(pRt.pData);
 
@@ -1828,6 +1829,8 @@ namespace RollsMary.Data.Infos.Place {
         /// <returns></returns>
         public SUNCRM_GetAgentResult GetAgentBySPNameAndParam(string spName, string[] param, ref string pMsg) {
             SUNCRM_GetAgentResult _rtnList = new SUNCRM_GetAgentResult();
+            string errMsg = "";
+            int? errCode = 0;
             try {
                 using (Place_CRMDataContext _dc = new Place_CRMDataContext(connectionString)) {
                     _dc.CommandTimeout = 180;
@@ -1849,7 +1852,7 @@ namespace RollsMary.Data.Infos.Place {
                             _rtnList.Performance = _dc.SUNCRM_GetAgentPerformance(param[0]).ToList();
                             break;
                         case "SUNCRM_GetAgentPerformance_Rolling":
-                            _rtnList.Performance_Rolling = _dc.SUNCRM_GetAgentPerformance_Rolling(param[0], param[1]).ToList();
+                            _rtnList.Performance_Rolling = _dc.SUNCRM_GetAgentPerformance_Rolling(param[0], _rtnList.Performance.FirstOrDefault()?.wAgentTypeAP).ToList();
                             break;
                         case "SUNCRM_GetAgentCredit":
                             _rtnList.Credit = _dc.SUNCRM_GetAgentCredit(param[0]).ToList();
@@ -1886,20 +1889,23 @@ namespace RollsMary.Data.Infos.Place {
                             }
                             break;
                         case "SUNCRM_GetAgentSchedule":
-                            _rtnList.Schedule = _dc.SUNCRM_GetAgentSchedule(param[0]).ToList();
+                            _rtnList.Schedule = _dc.SUNCRM_GetAgentScheduleByDate(param[0], DateTime.Parse(param[1]).AddDays(-3), DateTime.Parse(param[1]).AddDays(3), ref errCode, ref errMsg).ToList();
+                            _rtnList.AgentActivity = _dc.SUNCRM_GetAgentActivityDate(param[0], DateTime.Parse(param[1]), ref errCode, ref errMsg).ToList();
                             break;
                         case "SUNCRM_GetAgentMeetUp":
-                            _rtnList.Meet = _dc.SUNCRM_GetAgentMeetUp(param[0]).ToList();
+                            _rtnList.Meet = _dc.SUNCRM_GetAgentMeetUpV2(param[0]).ToList();
                             break;
                         case "SUNCRM_GetAgentComment":
                             _rtnList.Request = _dc.SUNCRM_GetAgentComment(param[0], "R").ToList();
                             _rtnList.Complaint = _dc.SUNCRM_GetAgentComment(param[0], "C").ToList();
                             break;
                         case "SUNCRM_GetAgentShoppingRecord":
-                            _rtnList.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(param[0]).ToList();
+                            _rtnList.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(param[0], param[1]).ToList();
                             break;
                         case "SUNCRM_GetAgentPreferenceAndInterest":
-                            _rtnList.PreferenceAndInterest = _dc.SUNCRM_GetAgentPreferenceAndInterest(param[0]).ToList();
+                            //_rtnList.PreferenceAndInterest = _dc.SUNCRM_GetAgentPreferenceAndInterest(param[0]).ToList();
+                            _rtnList.PreferenceMaster = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                            _rtnList.PreferenceDetail = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Details(param[0]).ToList();
                             break;
                         case "SUNCRM_GetAgentFavoriteVIPHotel":
                             _rtnList.FavoriteVIPHotel = _dc.SUNCRM_GetAgentFavoriteVIPHotel(param[0]).ToList();
@@ -1942,16 +1948,16 @@ namespace RollsMary.Data.Infos.Place {
                     }
 
                     //行程
-                    agent.Schedule = _dc.SUNCRM_GetAgentSchedule(pAgentCodeIn).ToList();
+                    //agent.Schedule = _dc.SUNCRM_GetAgentSchedule(pAgentCodeIn).ToList();
                     //客戶接觸
-                    agent.Meet = _dc.SUNCRM_GetAgentMeetUp(pAgentCodeIn).ToList();
+                    //agent.Meet = _dc.SUNCRM_GetAgentMeetUp(pAgentCodeIn).ToList();
                     //需求
                     agent.Request = _dc.SUNCRM_GetAgentComment(pAgentCodeIn, "R").ToList();
 
                     //投訴
                     agent.Complaint = _dc.SUNCRM_GetAgentComment(pAgentCodeIn, "C").ToList();
                     //消費記錄
-                    agent.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn).ToList();
+                    //agent.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn).ToList();
                     //喜好
                     agent.PreferenceAndInterest = _dc.SUNCRM_GetAgentPreferenceAndInterest(pAgentCodeIn).ToList();
                     //戶口資訊

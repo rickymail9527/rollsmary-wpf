@@ -5736,6 +5736,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
 
             pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
+            pRt.pData.wIsCertification = pRt.pData.wIsCertification == char.MinValue ? 'N' : pRt.pData.wIsCertification;
 
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
