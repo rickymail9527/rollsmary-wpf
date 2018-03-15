@@ -4368,5 +4368,50 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetIOUTran_ByGuidResult> GetIOUTran_ByGuid(GetIOUTran_ByGuidRt pRt, ref string pMsg) {
+            List<GetIOUTran_ByGuidResult> _rtn = new List<GetIOUTran_ByGuidResult>();
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _rtn = _dc.GetIOUTran_ByGuid(pRt.pGuid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetAgentSummaryCredit_UpLvl_V3Result> GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_UpLvl_V3Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_V3Result>();
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetIOUContractNoResult> GetIOUContractNo(GetIOUContractNoRt pRt, ref string pMsg) {
+            List<GetIOUContractNoResult> _rtn = new List<GetIOUContractNoResult>();
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _rtn = _dc.GetIOUContractNo(pRt.pAgentCodeIn, pRt.pIOUType).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
     }
 }

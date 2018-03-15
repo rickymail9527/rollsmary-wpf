@@ -123,6 +123,14 @@
             </Style>
 
             <Style
+                x:Key="ListBoxItemStyle_Currency"
+                BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                TargetType="ListBoxItem">
+                <Setter Property="Width" Value="80" />
+            </Style>
+            
+
+            <Style
                 x:Key="ListBoxItemStyle_CC"
                 BasedOn="{StaticResource {x:Type ListBoxItem}}"
                 TargetType="ListBoxItem">
@@ -4665,7 +4673,6 @@
                         </StackPanel>
                     </StackPanel>
                 </AdornerDecorator>
-
                 <!--  信貸額概況 CreditStatus V2  -->
                 <AdornerDecorator Visibility="{Binding IsShowCreditStatus_V2, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel
@@ -4695,14 +4702,15 @@
                                     ItemsSource="{x:Static opt:AgentCreditControlTypeLst.Options}"
                                     SelectedValue="{Binding CreditStatusItemV2}"
                                     SelectedValuePath="Key"
-                                    Style="{StaticResource ListBoxStyle}" />
+                                    Style="{StaticResource ListBoxStyle}"
+                                    />
                                 <StackPanel Orientation="Horizontal">
                                     <Button
                                         Margin="10,0,0,0"
                                         Content="{x:Static lang:Lang.global_txtPaymentMethod}"
                                         Style="{StaticResource ButtonStyle_Default}">
                                         <Button.InputBindings>
-                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                 <MouseBinding.CommandParameter>
                                                     <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                         <Binding Source="PopPaymentMethod" />
@@ -4714,12 +4722,46 @@
                                 </StackPanel>
                             </StackPanel>
 
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDisplayCurrency}"/>
+                                <b:ListBoxEx
+                                    DisplayMemberPath="Title"
+                                    ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
+                                    ItemsSource="{x:Static opt:CurrCodeLst.OptionsCurrencyConvert}"
+                                    SelectedValue="{Binding SelectedCurrency}"
+                                    SelectedValuePath="Key"
+                                    Style="{StaticResource ListBoxStyle}"
+                                    
+                                    />
+                                <Border  Cursor="Hand">
+                                <TextBlock Style="{DynamicResource FontAwesome}" FontSize="20" Margin="2,0,0,0" Cursor="Hand" Foreground="#4286f4">
+                                        <Run Text="&#xf1ec;" />
+                                            <i:Interaction.Triggers>
+
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+
+                                                <i:InvokeCommandAction Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}">
+                                                    <i:InvokeCommandAction.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="PopMarkerCalculator" />
+                                                    </MultiBinding>
+                                                    </i:InvokeCommandAction.CommandParameter>
+                                                </i:InvokeCommandAction>
+
+                                            </i:EventTrigger>
+
+                                        </i:Interaction.Triggers>
+                                    </TextBlock>
+                                </Border>
+
+                            </StackPanel>
+
                             <dxg:GridControl
                                 Height="600"
                                 MaxHeight="600"
                                 b:IgnoreMouseWheelBehaviorGridCtr.IgnoreMouseWheel="True"
                                 ContextMenu="{StaticResource Template_GridControlContextMenu}"
-                                ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V2}"
+                                ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V3}"
                                 SnapsToDevicePixels="True"
                                 Style="{StaticResource Dev_GridControlStyle}"
                                 Visibility="Visible">
@@ -4735,7 +4777,7 @@
                                                     <Border x:Name="grid" Background="Transparent">
                                                         <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wAgentCode_Display}">
                                                             <TextBlock.InputBindings>
-                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                                     <MouseBinding.CommandParameter>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="Dev_PopCS_RemarkForAgent" />
@@ -4754,7 +4796,7 @@
                                                         Style="{StaticResource ButtonStyle_Default}"
                                                         Visibility="{Binding RowData.Row.wShowRemarkBtn, Converter={StaticResource BoolToVisibilityConverter}}">
                                                         <Button.InputBindings>
-                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                                 <MouseBinding.CommandParameter>
                                                                     <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                         <Binding Source="Dev_PopCS_RemarkForAgentUpLevel" />
@@ -4777,13 +4819,14 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
+                                   
+                                    <!--  暫存未取  -->
                                     <!--<dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding wCName}"
                                         FieldName="wCName"
                                         Header="AAA"
                                         ReadOnly="True" />
-
                                     <!--  總信貸額  -->
                                     <!--<dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
@@ -4797,7 +4840,6 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--  已簽額  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wOutstandingGroup}" DisplayMemberBinding="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
@@ -4810,7 +4852,7 @@
                                                     Text="{Binding RowData.Row.wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
                                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                     <Binding Source="Dev_PopCS_wRealOutstanding_Sum" />
@@ -4824,13 +4866,13 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
+                                    <!--  已簽額  -->
                                     <dxg:GridColumn
                                         Width="140"
                                         Binding="{Binding wOverOutstanding, Converter={StaticResource Amount10kConvertor}}"
                                         EditSettings="{StaticResource Mask_Num4}"
                                         FieldName="wOverOutstanding"
                                         Header="{x:Static lang:Lang.wOverOutstanding_10K}" />
-
                                     <!--  過期  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wExpireOutstanding_10K}" DisplayMemberBinding="{Binding wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
@@ -4844,7 +4886,7 @@
                                                     Text="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
                                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                     <Binding Source="Dev_PopCS_wRealOutstanding_OD_Sum" />
@@ -4857,7 +4899,6 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
-
                                     <!--  未結算  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" DisplayMemberBinding="{Binding wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
@@ -4868,7 +4909,7 @@
                                             <DataTemplate>
                                                 <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
                                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                     <Binding Source="Dev_PopCS_wOutstanding_NSettle" />
@@ -4881,7 +4922,6 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
-
                                     <!--  暫存未取  -->
                                     <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wIOUStore_10K}" DisplayMemberBinding="{Binding wOutstanding_Store, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
@@ -4892,7 +4932,7 @@
                                             <DataTemplate>
                                                 <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                             <MouseBinding.CommandParameter>
                                                                 <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                     <Binding Source="Dev_PopCS_wOutstanding_Store" />
@@ -4988,6 +5028,8 @@
                         </StackPanel>
                     </StackPanel>
                 </AdornerDecorator>
+
+                <!--  信貸額概況 CreditStatus V2  -->
 
                 <!--  信貸監控 CreditControl  -->
                 <AdornerDecorator Visibility="{Binding IsShowCreditControl, Converter={StaticResource BoolToVisibilityConverter}}">

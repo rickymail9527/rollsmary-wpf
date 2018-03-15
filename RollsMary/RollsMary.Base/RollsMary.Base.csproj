@@ -208,6 +208,8 @@
     <Compile Include="Model\Extend\GetMDAgentTransferList_MDDResult.cs" />
     <Compile Include="Model\Flow\FlowChipModel.cs" />
     <Compile Include="Model\DatePickerCalendarControl.cs" />
+    <Compile Include="Model\IOUCallingListModel.cs" />
+    <Compile Include="Model\IVRDirectCallingModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
     <Compile Include="Model\MDAgentTripSubDtlList_Month_MDDModel.cs" />
@@ -277,6 +279,7 @@
     <Compile Include="Model\PointCurrencyConversionModel.cs" />
     <Compile Include="Model\PopupAddressModel.cs" />
     <Compile Include="Model\PopupDevGridModel.cs" />
+    <Compile Include="Model\PopupIVRDirectCallPageModel.cs" />
     <Compile Include="Model\ScheduleActivityLst.cs" />
     <Compile Include="Model\ScheduleLocationLst.cs" />
     <Compile Include="Model\ScheduleModel.cs" />
@@ -369,6 +372,7 @@
     <Compile Include="SystemClass\ZoomBox.cs" />
     <Compile Include="ViewModel\ElementViewModel.cs" />
     <Compile Include="ViewModel\MvvmObserver.cs" />
+    <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
     <Compile Include="ViewModel\Popup\CountDownViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAddressViewModel.cs" />
@@ -460,6 +464,7 @@
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMDataSummaryByPeriodViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMPhotoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMarkerCallingListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcNameCardViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcNationViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoUploadViewModel.cs" />
@@ -526,6 +531,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupDeviceSelectorView.xaml.cs">
       <DependentUpon>PopupDeviceSelectorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupIVRDirectCallView.xaml.cs">
+      <DependentUpon>PopupIVRDirectCallView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupIVRStatusView.xaml.cs">
       <DependentUpon>PopupIVRStatusView.xaml</DependentUpon>
@@ -635,6 +643,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupIVRDirectCallView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopUpMDCustomerTargetView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -848,6 +860,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcCRMPhotoView.xaml.cs">
       <DependentUpon>UcCRMPhotoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMarkerCallingListView.xaml.cs">
+      <DependentUpon>UcMarkerCallingListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcNameCardView.xaml.cs">
       <DependentUpon>UcNameCardView.xaml</DependentUpon>
@@ -1489,6 +1504,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcMarkerCallingListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcNameCardView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -2019,6 +2038,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_FreezeDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2031,7 +2053,13 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryPhotoRp.datasource">
@@ -2143,6 +2171,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetHtmlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUDialDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUDialRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_ByRowIDResultRp.datasource">
@@ -2278,6 +2312,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetFunctionFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetIOUDialRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetMthEndFxRateRp.datasource">

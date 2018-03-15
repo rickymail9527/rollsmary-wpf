@@ -25987,6 +25987,61 @@
   <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
     <value>新增批額使用狀況 - 已用</value>
   </data>
+
+  <data name="txtDisplayCurrency" xml:space="preserve">
+    <value>顯示貨幣</value>
+  </data>
+  <data name="txtNeedCalling" xml:space="preserve">
+    <value>需致電</value>
+  </data>
+  <data name="txtCalled" xml:space="preserve">
+    <value>已電</value>
+  </data>
+  <data name="txtNotCalled" xml:space="preserve">
+    <value>未電</value>
+  </data>
+  <data name="OriginalBorrowAmount" xml:space="preserve">
+    <value>原借款(萬)</value>
+  </data>
+  <data name="OriginalCurrCode" xml:space="preserve">
+    <value>原貨幣(萬)</value>
+  </data>
+  <data name="OriginalOutstanding" xml:space="preserve">
+    <value>原倘欠(萬)</value>
+  </data>
+  <data name="wtxtDiscount" xml:space="preserve">
+    <value>折</value>
+  </data>
+   <data name="txtRateCalculator" xml:space="preserve">
+     <value>匯率計算機</value>
+   </data>
+   <data name="txtMarkerCalculator" xml:space="preserve">
+     <value>借貸計算機</value>
+   </data>
+    <data name="txtOrgCurr" xml:space="preserve">
+     <value>原貨幣</value>
+   </data>
+   <data name="txtExchangeCurr" xml:space="preserve">
+     <value>兌換後貨幣</value>
+   </data>
+   <data name="txtFundOut" xml:space="preserve">
+     <value>提取金額</value>
+   </data>
+  <data name="txtChangeToNewMarker" xml:space="preserve">
+     <value>轉入新增借貸</value>
+   </data>
+  <data name="txtMsgNotCallingErr" xml:space="preserve">
+     <value>未有已電</value>
+   </data>
+  <data name="txtReset" xml:space="preserve">
+     <value>重設</value>
+   </data>
+  <data name="txtCompRateCurrCode" xml:space="preserve">
+     <value>公司匯率貨幣</value>
+   </data>
+  <data name="txtcurrRate" xml:space="preserve">
+     <value>即時匯率</value>
+   </data>
   <data name="typeMISCDTL_Core" xml:space="preserve">
     <value>會計什項記錄</value>
   </data>

@@ -25920,6 +25920,10 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private System.Nullable<int> _wDaysLeft;
 		
+		private string _wSourceCurrCode;
+		
+		private decimal _wSourceFxRate;
+		
 		public GetIOUOutstandingByAgentResult()
 		{
 		}
@@ -26448,6 +26452,38 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wDaysLeft != value))
 				{
 					this._wDaysLeft = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSourceCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wSourceCurrCode
+		{
+			get
+			{
+				return this._wSourceCurrCode;
+			}
+			set
+			{
+				if ((this._wSourceCurrCode != value))
+				{
+					this._wSourceCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSourceFxRate", DbType="Decimal(12,6) NOT NULL")]
+		public decimal wSourceFxRate
+		{
+			get
+			{
+				return this._wSourceFxRate;
+			}
+			set
+			{
+				if ((this._wSourceFxRate != value))
+				{
+					this._wSourceFxRate = value;
 				}
 			}
 		}

@@ -105,7 +105,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             get { return __CreditStatusItemV2; }
             set {
                 Set(() => CreditStatusItemV2, ref __CreditStatusItemV2, value);
-                Load_AgentSummary_CreditInfo_V2(this.AgentCodeIn, this.wCreditExpiryDate, this.wCommCondition);
+                Load_AgentSummary_CreditInfo_V3(this.AgentCodeIn, this.wCreditExpiryDate, this.wCommCondition);
             }
         }
 
@@ -142,8 +142,16 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result> __agentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result>();
         public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2 { get { return __agentSummaryCredit_Summary_UpLv_V2; } set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); } }
 
+        private ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> __agentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result>();
+        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit_Summary_UpLv_V3 { get { return __agentSummaryCredit_Summary_UpLv_V3; } set { Set(() => AgentSummaryCredit_Summary_UpLv_V3, ref __agentSummaryCredit_Summary_UpLv_V3, value); } }
+
+
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result _SelectedAgentSummaryCredit_UpLvl_V2 = new Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result();
         public Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result SelectedAgentSummaryCredit_UpLvl_V2 { get { return _SelectedAgentSummaryCredit_UpLvl_V2; } set { Set(() => SelectedAgentSummaryCredit_UpLvl_V2, ref _SelectedAgentSummaryCredit_UpLvl_V2, value); } }
+
+        private Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result _SelectedAgentSummaryCredit_UpLvl_V3 = new Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result();
+        public Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result SelectedAgentSummaryCredit_UpLvl_V3 { get { return _SelectedAgentSummaryCredit_UpLvl_V3; } set { Set(() => SelectedAgentSummaryCredit_UpLvl_V3, ref _SelectedAgentSummaryCredit_UpLvl_V3, value); } }
+
 
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
@@ -287,11 +295,28 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         private string __wCommCondition;
 
-        public string wCommCondition {
-            get {
+        public string wCommCondition
+        {
+            get
+            {
                 return __wCommCondition;
             }
             set { Set(() => wCommCondition, ref __wCommCondition, value); }
+        }
+
+
+        private string __SelectedCurrency = "HKD";
+        public string SelectedCurrency
+        {
+            get
+            {
+                return __SelectedCurrency;
+            }
+            set
+            {
+                Set(() => SelectedCurrency, ref __SelectedCurrency, value);
+                Load_AgentSummary_CreditInfo_V3(this.AgentCodeIn, this.wCreditExpiryDate, this.wCommCondition, __SelectedCurrency);
+            }
         }
 
 
@@ -341,8 +366,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         #region public function
 
-        public async void Load_AgentSummary_CreditInfo_V2(string pAgentCodeIn, DateTime? pExpiryDateTime, string pCommCondition) {
-            try {
+        public async void Load_AgentSummary_CreditInfo_V3(string pAgentCodeIn, DateTime? pExpiryDateTime, string pCommCondition, string currency = "HKD")
+        {
+            try
+            {
                 IsCreditStatus_V2Busy = true;
                 AgentCodeIn = pAgentCodeIn;
                 string _wAgentCodeIn = pAgentCodeIn;
@@ -352,17 +379,18 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                 wCommCondition = pCommCondition;
 
-                Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV2.First() };
+                Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt()
+                { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV2.First(), pCurrCode = currency };
 
-                Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+                Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _u = await GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
 
-                AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+                AgentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result>(_u.wLst);
 
-                AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
+                AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
 
                 //LoadAgentPaymentSolution(pAgentCodeIn);
 
-                SelectedAgentSummaryCredit_UpLvl_V2 = AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn.Equals(this.AgentCodeIn)).FirstOrDefault();
+                SelectedAgentSummaryCredit_UpLvl_V3 = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn.Equals(this.AgentCodeIn)).FirstOrDefault();
 
                 //Load_AgentSummary_ALLIOUTrace(pAgentCodeIn);
 
@@ -370,14 +398,64 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                 LoadAgentCreditControlPieChart();
 
-            } catch (Exception ex) {
-                AgentSummaryCredit_Summary_UpLv_V2 = null;
+            }
+            catch (Exception ex)
+            {
+                AgentSummaryCredit_Summary_UpLv_V3 = null;
 
                 ShowMessage(DialogType.Error, Lang.global_msgError);
-            } finally {
+            }
+            finally
+            {
                 IsCreditStatus_V2Busy = false;
             }
         }
+
+
+        //public async void Load_AgentSummary_CreditInfo_V2(string pAgentCodeIn, DateTime? pExpiryDateTime, string pCommCondition)
+        //{
+        //    try
+        //    {
+        //        IsCreditStatus_V2Busy = true;
+        //        AgentCodeIn = pAgentCodeIn;
+        //        string _wAgentCodeIn = pAgentCodeIn;
+
+        //        wCreditExpiryDate = pExpiryDateTime;
+        //        if (pExpiryDateTime != null && pExpiryDateTime.Value.Date < DateTime.Now.Date) this.wIsExpireDate = true;
+
+        //        wCommCondition = pCommCondition;
+
+        //        Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV2.First() };
+
+        //        Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+
+        //        AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+
+        //        AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
+
+        //        //LoadAgentPaymentSolution(pAgentCodeIn);
+
+        //        SelectedAgentSummaryCredit_UpLvl_V2 = AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn.Equals(this.AgentCodeIn)).FirstOrDefault();
+
+        //        //Load_AgentSummary_ALLIOUTrace(pAgentCodeIn);
+
+        //        GetAgentLabel(this.AgentCodeIn);
+
+        //        LoadAgentCreditControlPieChart();
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        AgentSummaryCredit_Summary_UpLv_V2 = null;
+
+        //        ShowMessage(DialogType.Error, Lang.global_msgError);
+        //    }
+        //    finally
+        //    {
+        //        IsCreditStatus_V2Busy = false;
+        //    }
+        //}
+
 
         public async void Load_AgentSummary_ALLIOUTrace(string pAgentCodeIn) {
             try {
@@ -1287,7 +1365,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private void LoadAgentCreditControlPieChart() {
             List<ChartPieModel> _agentCreditList = new List<ChartPieModel>();
             //根據信貸額概況V2的數值做計算
-            Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result _pData = AgentSummaryCredit_Summary_UpLv_V2.FirstOrDefault();
+            Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result _pData = AgentSummaryCredit_Summary_UpLv_V3.FirstOrDefault();
 
             decimal _selfCredit = _pData.wOutstanding_CAP + _pData.wOutstanding_MTH + _pData.wOutstanding_MASTER + _pData.wOutstanding_CREDIT + _pData.wOutstanding_IOU + _pData.wOutstanding_CIO;
             decimal _ttlCredit = _pData.wTTLOutstanding_CAP + _pData.wTTLOutstanding_MTH + _pData.wTTLOutstanding_MASTER + _pData.wTTLOutstanding_CREDIT + _pData.wTTLOutstanding_IOU + _pData.wTTLOutstanding_CIO;

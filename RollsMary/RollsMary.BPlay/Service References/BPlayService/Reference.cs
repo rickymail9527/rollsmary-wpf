@@ -3771,7 +3771,7 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<char> wCapLimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCapLimitAmtField;
+        private System.Nullable<decimal> wCapLimitAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCapitalField;
@@ -3903,7 +3903,7 @@ namespace RollsMary.BPlay.BPlayService {
         private string wExchangeCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wExchangeStatusField;
+        private System.Nullable<char> wExchangeStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wExpenseField;
@@ -3957,7 +3957,7 @@ namespace RollsMary.BPlay.BPlayService {
         private char wIsDiffRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsMaxIOUField;
+        private System.Nullable<char> wIsMaxIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsOneTimeField;
@@ -3966,13 +3966,13 @@ namespace RollsMary.BPlay.BPlayService {
         private char wIsSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsStoreLocalField;
+        private System.Nullable<char> wIsStoreLocalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wLastBPlayTranDtlRIDField;
+        private long wLastBPlayTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wLastSeqCapitalField;
+        private decimal wLastSeqCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLastSeqCapitalCurrencyField;
@@ -3984,7 +3984,7 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<decimal> wLastSeqCapitalFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wLastSeqCommRateField;
+        private decimal wLastSeqCommRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLastSeqCustCurrencyField;
@@ -3996,10 +3996,10 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<decimal> wLastSeqCustFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wLastSeqNoField;
+        private int wLastSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wLocalFxRateField;
+        private System.Nullable<decimal> wLocalFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wMainDailySeqNoField;
@@ -4024,6 +4024,9 @@ namespace RollsMary.BPlay.BPlayService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealCapitalHKDField;
@@ -4068,6 +4071,9 @@ namespace RollsMary.BPlay.BPlayService {
         private string wShowBtnGameStartSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wStartByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4083,7 +4089,7 @@ namespace RollsMary.BPlay.BPlayService {
         private string wStatusSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wStoreLocalField;
+        private System.Nullable<decimal> wStoreLocalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTableCheckOutAmtField;
@@ -4110,13 +4116,13 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<long> wTelebetTranDtlRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTipsField;
+        private System.Nullable<decimal> wTipsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalCurRollingField;
+        private System.Nullable<decimal> wTotalCurRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalCurWinLossField;
+        private System.Nullable<decimal> wTotalCurWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -4313,7 +4319,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCapLimitAmt {
+        public System.Nullable<decimal> wCapLimitAmt {
             get {
                 return this.wCapLimitAmtField;
             }
@@ -4885,7 +4891,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wExchangeStatus {
+        public System.Nullable<char> wExchangeStatus {
             get {
                 return this.wExchangeStatusField;
             }
@@ -5119,7 +5125,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsMaxIOU {
+        public System.Nullable<char> wIsMaxIOU {
             get {
                 return this.wIsMaxIOUField;
             }
@@ -5158,7 +5164,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsStoreLocal {
+        public System.Nullable<char> wIsStoreLocal {
             get {
                 return this.wIsStoreLocalField;
             }
@@ -5171,7 +5177,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wLastBPlayTranDtlRID {
+        public long wLastBPlayTranDtlRID {
             get {
                 return this.wLastBPlayTranDtlRIDField;
             }
@@ -5184,7 +5190,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wLastSeqCapital {
+        public decimal wLastSeqCapital {
             get {
                 return this.wLastSeqCapitalField;
             }
@@ -5236,7 +5242,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wLastSeqCommRate {
+        public decimal wLastSeqCommRate {
             get {
                 return this.wLastSeqCommRateField;
             }
@@ -5288,7 +5294,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wLastSeqNo {
+        public int wLastSeqNo {
             get {
                 return this.wLastSeqNoField;
             }
@@ -5301,7 +5307,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wLocalFxRate {
+        public System.Nullable<decimal> wLocalFxRate {
             get {
                 return this.wLocalFxRateField;
             }
@@ -5413,6 +5419,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
                     this.wPlayTypeField = value;
                     this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wRateType {
+            get {
+                return this.wRateTypeField;
+            }
+            set {
+                if ((this.wRateTypeField.Equals(value) != true)) {
+                    this.wRateTypeField = value;
+                    this.RaisePropertyChanged("wRateType");
                 }
             }
         }
@@ -5600,6 +5619,19 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceCurrCode {
+            get {
+                return this.wSourceCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceCurrCodeField, value) != true)) {
+                    this.wSourceCurrCodeField = value;
+                    this.RaisePropertyChanged("wSourceCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> wStartBy {
             get {
                 return this.wStartByField;
@@ -5665,7 +5697,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wStoreLocal {
+        public System.Nullable<decimal> wStoreLocal {
             get {
                 return this.wStoreLocalField;
             }
@@ -5782,7 +5814,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTips {
+        public System.Nullable<decimal> wTips {
             get {
                 return this.wTipsField;
             }
@@ -5795,7 +5827,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalCurRolling {
+        public System.Nullable<decimal> wTotalCurRolling {
             get {
                 return this.wTotalCurRollingField;
             }
@@ -5808,7 +5840,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalCurWinLoss {
+        public System.Nullable<decimal> wTotalCurWinLoss {
             get {
                 return this.wTotalCurWinLossField;
             }
