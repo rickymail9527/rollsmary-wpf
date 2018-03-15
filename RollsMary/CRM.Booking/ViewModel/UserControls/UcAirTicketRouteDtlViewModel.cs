@@ -4,6 +4,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
@@ -149,8 +150,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             _airTicketRouteModel.wIsReturn = 'N';
             _airTicketRouteModel.wStatus = 'A';
             _airTicketRouteModel.wIsWaiting = 'N';
-            _airTicketRouteModel.wTakeOffDt = RollsMary.Share.Utils.Now;
-            _airTicketRouteModel.wArrivalDt = RollsMary.Share.Utils.Now;
+            _airTicketRouteModel.wTakeOffDt = DateTime.Now;
+            _airTicketRouteModel.wArrivalDt = DateTime.Now;
             _airTicketRouteModel.wType = BookingType.AIRTICKET.ToString();
             _airTicketRouteModel.IsVisibleDeleteBtn = AirRouteLst.Count > 1;
             _airTicketRouteModel.IsEnableReturnBtn = AirRouteLst.Count >= 1;

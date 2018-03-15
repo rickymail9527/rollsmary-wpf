@@ -175,7 +175,11 @@ namespace RollsMary.Marketing.ViewModel {
             if (e.PropertyName == "PageNum"
                 || e.PropertyName == "PageSize"
                 || e.PropertyName == "SortParam") {
-                LoadCreditResult();
+                if (SearchStr_Org != _spvm.GetSearchStr()) {
+                    Run_Base_Command(CommandLst.SearchCommand);
+                } else {
+                    LoadCreditResult();
+                }
             }
         }
 
@@ -294,7 +298,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-
+            SearchStr_Org = _spvm.GetSearchStr();
             if (_spvm.UcAgentCodeVM.AgentData != null) {
                 LoadAgentInfo();
                 LoadCreditResult();

@@ -484,7 +484,8 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -739,7 +740,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _supplierLst = new DataList<Option>();
                 _supplierLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang , bIp = LoginInfo.wCurrentIp });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst.Where(obj => obj.wIsAirTic == 'Y'))
@@ -785,7 +786,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid , bIp = LoginInfo.wCurrentIp });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {

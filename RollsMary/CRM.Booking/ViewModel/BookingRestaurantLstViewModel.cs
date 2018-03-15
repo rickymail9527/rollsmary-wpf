@@ -467,7 +467,8 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -478,7 +479,6 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGRESTAURANTDETAIL };
             CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
-            //CreatePage(typeof(BookingFerryDtlView).Module.Name, typeof(BookingFerryDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
             LoadData();
         }
 

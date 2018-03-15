@@ -21,7 +21,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <providers:RestaurantSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <providers:RestaurantSuggestionProvider x:Key="RestaurantSuggestionProvider" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -82,8 +82,7 @@
                                     Margin="10,0,0,0"
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding AddionalExpInProgressMsg}"
-                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                                    Text="{Binding AddionalExpInProgressMsg}" />
                             </StackPanel>
                         </DockPanel>
                         <DockPanel IsEnabled="{Binding IsucCounterEnable}">
@@ -161,7 +160,7 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                        Text="{Binding ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                         <i:Interaction.Behaviors>
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>

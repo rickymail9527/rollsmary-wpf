@@ -89,7 +89,9 @@ namespace RollsMary.Place.PlaceService {
             get {
                 string _rtn = "Red";
                 if (wOnSiteContactBy != null) {
-                    _rtn = "Green";
+                    if (wOnSiteContactBy != 0) {
+                        _rtn = "Green";
+                    }
                 }
                 return _rtn;
             }
@@ -100,7 +102,9 @@ namespace RollsMary.Place.PlaceService {
             get {
                 string _rtn = "Red";
                 if (wFollowBy != null) {
-                    _rtn = "Green";
+                    if (wFollowBy != 0) {
+                        _rtn = "Green";
+                    }
                 }
                 return _rtn;
             }

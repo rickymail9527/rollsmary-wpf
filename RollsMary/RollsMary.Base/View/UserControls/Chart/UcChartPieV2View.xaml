@@ -103,7 +103,7 @@
                             >
                             <dxc:PieSeries2D.Label>
                                 <dxc:SeriesLabel
-                                    dxc:PieSeries.LabelPosition="Outside"
+                                    dxc:PieSeries.LabelPosition="TwoColumns"
                                     ElementTemplate="{StaticResource Template_ChartPieText_V2}"
                                     RenderMode="Rectangle"
                                     ResolveOverlappingMode="{Binding ChartResolveOverlappingMode}"
@@ -116,6 +116,7 @@
             </dxc:ChartControl.Diagram>
             <dxc:ChartControl.Titles>
                 <dxc:Title
+                    Margin="0,10,0,0"
                     HorizontalAlignment="Center"
                     Content="{Binding Path=ChartTitle}"
                     Dock="TOP"

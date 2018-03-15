@@ -417,8 +417,14 @@ namespace CRM.Data.Infos.Inventory {
                             XElement pXML = null;
                             string _pXMLStr = string.Empty;
 
-                            if (pRt.pLst != null)
+                            if (pRt.pLst != null) {
+                                foreach (var item in pRt.pLst) {
+                                    item.wMaturityDate = !string.IsNullOrEmpty(item?.wMaturityDt) ? Convert.ToDateTime(item.wMaturityDt) : item.wMaturityDate;
+                                    item.wCrtDt = !string.IsNullOrEmpty(item?.wCrtDateTime) ? Convert.ToDateTime(item.wCrtDateTime) : item.wCrtDt;
+                                    item.wUpdDt = !string.IsNullOrEmpty(item?.wUpDateTime) ? Convert.ToDateTime(item.wUpDateTime) : item.wUpdDt;
+                                }
                                 pRt.pLst.ForEach(item => item.wMaturityDate = !string.IsNullOrEmpty(item?.wMaturityDt) ? Convert.ToDateTime(item.wMaturityDt) : item.wMaturityDate);
+                            }
 
                             if (pRt.pDtlLst != null)
                                 pRt.pDtlLst.ForEach(item => item.wValidDate = !string.IsNullOrEmpty(item?.wValidDt) ? Convert.ToDateTime(item.wValidDt) : item.wValidDate);
@@ -464,7 +470,7 @@ namespace CRM.Data.Infos.Inventory {
                                                 _result = RollsMary.Share.Utils.CastWithPropertyNames<GetItemSerialResult>(_itemSerial);
                                                 _result.RecordState = "D";
                                                 _result.wUpdBy = pRt.pLst.FirstOrDefault().wUpdBy;
-                                                _result.wUpdDt = System.DateTime.Now;
+                                                _result.wUpdDt = !string.IsNullOrEmpty(pRt.pLst[0]?.wUpDateTime) ? Convert.ToDateTime(pRt.pLst[0].wUpDateTime) : DateTime.Now; ;
                                                 _itemSerialChg.Add(_result);
                                             }
                                         }
@@ -504,7 +510,7 @@ namespace CRM.Data.Infos.Inventory {
                                 List<GetPurchaseResult> _hdrLst = _dc.GetPurchase(pRt.pLst.Select(s => s.RowID).FirstOrDefault()).ToList();
                                 if (_hdrLst != null && _hdrLst.Count() > 0) {
                                     GetPurchaseResult _hdrRec = _hdrLst.FirstOrDefault();
-                                    _hdrRec.wUpdDt = DateTime.Now;
+                                    _hdrRec.wUpdDt = !string.IsNullOrEmpty(pRt.pLst[0]?.wUpDateTime) ? Convert.ToDateTime(pRt.pLst[0].wUpDateTime) : DateTime.Now;
                                     _hdrRec.RecordState = "U";
                                     List<GetPurchaseResult> _changeLst = new List<GetPurchaseResult>();
                                     _changeLst.Add(_hdrRec);
@@ -552,6 +558,11 @@ namespace CRM.Data.Infos.Inventory {
                         using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                             XElement pXML = null;
+
+                            if (!string.IsNullOrEmpty(pRt?.pLst[0].wValidDt)) {
+                                pRt.pLst[0].wValidDate = Convert.ToDateTime(pRt.pLst[0].wValidDt);
+                            }
+
                             string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
 
@@ -2173,7 +2184,7 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockInventorySummaryLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockInventorySummaryLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pHadStockGoods, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

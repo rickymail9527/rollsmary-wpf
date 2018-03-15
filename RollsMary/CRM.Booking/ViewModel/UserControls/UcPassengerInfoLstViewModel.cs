@@ -66,7 +66,7 @@ namespace CRM.Booking.ViewModel {
                 __passengerType = "PP";
                 IsHeliPassenger = IsVisaPassenger = false;
                 // __spvm.SearchPanelModel[0].pUcList_ItemList = new List<Option>(CommonStatusLst);
-                LoadData();
+                //LoadData();
             } else if (ParamIn != null && ParamIn.bFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST) {
                 SetViewModelForHeli();
                 __passengerType = "HELI";
@@ -74,15 +74,16 @@ namespace CRM.Booking.ViewModel {
                 IsPrivatePlanePassenger = IsVisaPassenger = false;
                 StatusLst = new ObservableCollection<Option>(Helper.Utils.GetLookupList("HELICOPTER_TICKET_STATUS"));
                 __spvm.SearchPanelModel[0].pUcList_ItemList = StatusLst.ToList();
-                LoadData();
+                //LoadData();
             } else if (ParamIn != null && ParamIn.bFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST) {
                 SetViewModelForVisa();
                 __passengerType = "VISA";
                 IsPrivatePlanePassenger = IsHeliPassenger = false;
                 StatusLst = new ObservableCollection<Option>(Helper.Utils.GetLookupList("VISA_PASSENGER_STATUS"));
                 __spvm.SearchPanelModel[0].pUcList_ItemList = StatusLst.ToList();
-                LoadData();
+                //LoadData();
             }
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -420,7 +421,8 @@ namespace CRM.Booking.ViewModel {
                         bookingHeliData = _bookingHeliDetails.wLst[0];
                         _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerBookingStatus = bookingHeliData.wBookingStatus;
                         _ucPassengerInfoModel.BookingStatus = bookingHeliData.wBookingStatus;
-                        //_ucPassengerInfoModel.wRouteRid = bookingHeliData.wRouteRid;
+                        _ucPassengerInfoModel.wRouteRid = bookingHeliData.wRouteRid;
+                        _ucPassengerInfoModel.wDepartDt = bookingHeliData.wDepartDt;
                         _ucPassengerInfoModel.wTicketPrice = bookingHeliData.wUnitAmt;
                         _ucPassengerInfoModel.wHandlingFee = bookingHeliData.wHandlingFee;
                         _ucPassengerInfoModel.IsCharteredFlight = bookingHeliData.wIsCharteredFlight == 'Y';

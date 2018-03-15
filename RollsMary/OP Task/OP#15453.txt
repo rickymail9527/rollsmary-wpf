@@ -1,0 +1,2 @@
+OP#15453, OP#15708 [市場部系統] MD戶口批量管理
+SP: [spq].[GetMDAgentFollowMovementDtl], [spq].[GetMDAgentFollowMovementDtl_Import] 

@@ -58,8 +58,8 @@ namespace CRM.Other.ViewModel {
 
             __statusKey = "INPROGRESS";
             __spvm.UcList1VM.SelectedValue = __statusKey;
-
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
 
             base.Preload();
         }

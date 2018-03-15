@@ -333,6 +333,10 @@ namespace CRM.Other.ViewModel {
                 PointsTradingHistoryResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 PointsTradingHistoryResultData.wRemark = PointsTradingHistoryResultData.wRemark ?? "";
 
+                if (PointsTradingHistoryResultData.wPaymentTime?.ToString(ConstantString.STR_DATE) == "0001-01-01") {
+                    PointsTradingHistoryResultData.wPaymentTime = null;
+                }
+
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];
                 _lst[0] = PointsTradingHistoryResultData;

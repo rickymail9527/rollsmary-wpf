@@ -164,7 +164,8 @@ namespace CRM.Master.ViewModel {
                             pControl = SearchControl.AgentCode,
                             pSeq = 4,
                             pVisibility = true,
-                            pAgentCode_Text = Lang.txtQueryReqAgentCode_Display
+                            pAgentCode_Text = Lang.txtQueryReqAgentCode_Display,
+
                         });
 
                     __spvm.SearchPanelModel.Add(
@@ -258,8 +259,8 @@ namespace CRM.Master.ViewModel {
 
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
-
-            this.LoadWorkLog();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //this.LoadWorkLog();
         }
 
         public override void Set_ViewModel() {
@@ -272,8 +273,8 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_AddCommand() {
             ModelBase param = new TaskSheetModel() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            if (CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.INSERT))
-                this.LoadWorkLog();
+            CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.INSERT);
+            this.LoadWorkLog();
 
             base.Run_AddCommand();
         }
@@ -339,8 +340,8 @@ namespace CRM.Master.ViewModel {
             var booking = await this.LoadRelated(log);
 
             ModelBase param = new ModelBase() { bData = booking, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = log.RowID };
-            if (CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.UPDATE))
-                this.LoadWorkLog();
+            CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.UPDATE);
+            this.LoadWorkLog();
         }
         #endregion
 
@@ -433,9 +434,6 @@ namespace CRM.Master.ViewModel {
                     case "ebookingroom":
                         refItem = await this.LoadRelatedBookingRoom(log.wRelatedRid.Value);
                         break;
-                    case "ebookingadditionexpense":
-                        refItem = await this.LoadRelatedBookingAdditionExpense(log.wRelatedRid.Value);
-                        break;
                     case "ecomplaint":
                         refItem = await this.LoadRelatedComplaint(log.wRelatedRid.Value);
                         break;
@@ -512,27 +510,6 @@ namespace CRM.Master.ViewModel {
             return null;
         }
 
-        private async Task<TaskSheetRelatedModel> LoadRelatedBookingAdditionExpense(long refRowId) {
-            var request = new GetAdditionalExpensesByRowIdRt {
-                pRowId = refRowId,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var response = await this.repository.GetAdditionalExpensesByRowIdAsync(request);
-            if (response.msg == "OK") {
-                var item = response.wLst?.FirstOrDefault();
-                if (item != null) {
-                    return new TaskSheetRelatedModel {
-                        RefRowId = item.wBookingRefRid,
-                        RefNo = item.wRefNo,
-                        RefType = "additionalexpenses"
-                    };
-                }
-            }
-
-            return null;
-        }
-
         private async Task<TaskSheetRelatedModel> LoadRelatedHotelRequest(long refRowId, string refNo) {
             var request = new GetHotelRequestDtlByRidRt {
                 pRowId = refRowId,
@@ -586,76 +563,24 @@ namespace CRM.Master.ViewModel {
                     }
                     break;
                 //船票訂務  RefNo like 'F%'
-                case "ferry": {
-                        var request = new GetBookingFerryRt() {
-                            pBookingRefRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingFerryAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "ferry":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //直升機票預訂  RefNo like 'L%'
-                case "heli": {
-                        var request = new GetBookingHeliRt {
-                            pBookingRefRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingHeliAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.BookingHeliDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "heli":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.BookingHeliDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //酒店預訂  RefNo like 'H%'
-                case "hotel": {
-                        var request = new GetBookingHotelByBookingRidRt() {
-                            pLangCd = LoginInfo.wUsrSysLang,
-                            pBookingRid = rowId,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingHotelByBookingRidAsync(request);
-
-                        var booking = response.wLst?.FirstOrDefault();
-                        var hotelRequest = booking == null ? null : new {
-                            RowID = booking.RowID,
-                            wBookingRowID = booking.wBookingRid,
-                            wNumberOfRoom = booking.wQuantity,
-                            wStatus = booking.wBookingStatus
-                        };
-                        if (booking != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.HotelBookingDtlView", hotelRequest, booking.RowID, "WorkLogLst");
-                    }
+                case "hotel":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.HotelBookingDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //警察開路預訂  RefNo like 'E%'
-                case "leading_service": {
-                        var request = new GetBookingLeadingRt() {
-                            pBookingRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingLeadingAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.LeadingServiceDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "leading_service":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.LeadingServiceDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //機場貴賓服務  RefNo like 'U%'
-                case "pickup_service": {
-                        var request = new GetBookingPickUpRt {
-                            pBookingRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingPickUpAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.PickupServiceDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "pickup_service":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.PickupServiceDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //私人飛機預訂  RefNo like 'P%'
                 case "pp": {
@@ -698,44 +623,16 @@ namespace CRM.Master.ViewModel {
                     }
                     break;
                 //導遊預訂  RefNo like 'G%'
-                case "tour": {
-                        var request = new GetBookingTourGuideRt {
-                            pBookingRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingTourGuideAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "tour":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //旅遊套票  RefNo like 'K%'
-                case "travel_package": {
-                        var request = new GetBookingTravelPackageRt {
-                            pwBookingStatus = null,
-                            pwBookingId = rowId,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingTravelPackageAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.BookingTravelPackageDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "travel_package":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.BookingTravelPackageDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //簽證  RefNo like 'V%'
-                case "visa": {
-                        var request = new GetBookingVisaRt {
-                            pBookingStatus = string.Empty,
-                            pBookingRid = rowId,
-                            pwLangCd = LoginInfo.wUsrSysLang,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        var response = await this.repository.GetBookingVisaAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.BookingVisaApplicationDtlView", item, item.wBookingRid, "WorkLogLst");
-                    }
+                case "visa":
+                    this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.BookingVisaApplicationDtlView", rowId, rowId, "WorkLogLst");
                     break;
                 //投訴管理  RefNo  like 'CAS%'
                 case "complaint": {
@@ -749,7 +646,7 @@ namespace CRM.Master.ViewModel {
                             this.TryShowRelatedView(response.msg, "CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", new { RowID = item.RowID }, item.RowID, "WorkLogLst");
                     }
                     break;
-                //房間預訂
+                //房間預訂 eBookingRoom.RowID
                 case "ebookingroom":
                     this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId, rowId, "WorkLogLst");
                     break;

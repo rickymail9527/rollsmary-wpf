@@ -43,7 +43,7 @@ AS
                                 CASE WHEN @pLangCd = 'en-GB' THEN u.wName
                                      ELSE u.wCName
                                 END AS wUpdByName,
-                                pt.wOutstandAmt,
+                                wOutstandAmt=pt.wTargetAmt-pt.wAmtDone,
                                 CASE WHEN @pLangCd = 'en-GB' THEN u_staff.wName
                                      ELSE u_staff.wCName
                                 END AS wFollowStaffName 

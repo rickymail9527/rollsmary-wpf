@@ -348,6 +348,9 @@ namespace RollsMary.Settlement.ViewModel {
 
         private string _txtIntroAgent02 = Lang.txtOtherCodeIn2;
         public string txtIntroAgent02 { get { return _txtIntroAgent02; } set { Set(() => txtIntroAgent02, ref _txtIntroAgent02, value); } }
+
+        private string _txtRewardsAgent01 = Lang.txtRewardsAgent01;
+        public string txtRewardsAgent01 { get { return _txtRewardsAgent01; } set { Set(() => txtRewardsAgent01, ref _txtRewardsAgent01, value); } }
         #endregion
 
         //控制兩個ListView前三列顯示
@@ -574,6 +577,46 @@ namespace RollsMary.Settlement.ViewModel {
             base.Run_ExportCommand();
         }
 
+        public override bool Before_SaveCommand() {
+            foreach (GetSettleItemSetResult s in SettleItemSetLst) {
+                //SettleItemSetDef = GetSettleItemSetDef(s.wCurrCode, s.wChipCode, s.wPlayTypeCode ?? "");
+                //// Check not greater than default setting
+                //if (SettleItemSetDef != null) {
+                //    SettleItemSetDef.wCommRateTot = (decimal)(SettleItemSetDef.wCompCommRate + SettleItemSetDef.wCommRate01 + SettleItemSetDef.wCommRate02 + SettleItemSetDef.wCommRate03 + SettleItemSetDef.wCommRate04 + SettleItemSetDef.wCommRate05 +
+                //       (SettleItemSetDef.wCommRate06 ?? 0) + (SettleItemSetDef.wCommRate07 ?? 0) + (SettleItemSetDef.wCommRate08 ?? 0) + (SettleItemSetDef.wCommRate09 ?? 0) + (SettleItemSetDef.wCommRate ?? 0) +
+                //       (SettleItemSetDef.wRewardsCommRate01 ?? 0));
+
+                //    SettleItemSetDef.wDrinkRateTot = (decimal)(SettleItemSetDef.wCompDrinkRate + SettleItemSetDef.wDrinkRate01 + SettleItemSetDef.wDrinkRate02 + SettleItemSetDef.wDrinkRate03 + SettleItemSetDef.wDrinkRate04 + SettleItemSetDef.wDrinkRate05 +
+                //                    (SettleItemSetDef.wDrinkRate06 ?? 0) + (SettleItemSetDef.wDrinkRate07 ?? 0) + (SettleItemSetDef.wDrinkRate08 ?? 0) + (SettleItemSetDef.wDrinkRate09 ?? 0) + (SettleItemSetDef.wDrinkRate ?? 0) +
+                //                    (SettleItemSetDef.wRewardsDrinkRate01 ?? 0));
+
+                //    s.wCommRateTot = (decimal)(s.wCompCommRate + s.wCommRate01 + s.wCommRate02 + s.wCommRate03 + s.wCommRate04 + s.wCommRate05 +
+                //       (s.wCommRate06 ?? 0) + (s.wCommRate07 ?? 0) + (s.wCommRate08 ?? 0) + (s.wCommRate09 ?? 0) + (s.wCommRate ?? 0) +
+                //       (s.wRewardsCommRate01 ?? 0));
+
+                //    s.wDrinkRateTot = (decimal)(s.wCompDrinkRate + s.wDrinkRate01 + s.wDrinkRate02 + s.wDrinkRate03 + s.wDrinkRate04 + s.wDrinkRate05 +
+                //        (s.wDrinkRate06 ?? 0) + (s.wDrinkRate07 ?? 0) + (s.wDrinkRate08 ?? 0) + (s.wDrinkRate09 ?? 0) + (s.wDrinkRate ?? 0) +
+                //        (s.wRewardsDrinkRate01 ?? 0));
+                //}
+                //if (s.wCommRateTot > SettleItemSetDef.wCommRateTot || s.wCommRateTot < 0) {
+                //    ShowMessage(DialogType.Caution, Lang.txtMsgInfoCommRateGreatThanDefaultOrNegative);
+                //    return false;
+                //}
+                //if (s.wDrinkRateTot > SettleItemSetDef.wDrinkRateTot || s.wDrinkRateTot < 0) {
+                //    ShowMessage(DialogType.Caution, Lang.txtMsgInfoCommRateGreatThanDefaultOrNegative);
+                //    return false;
+                //}
+
+                //Check Reward Comm || Reward Drink > 0 Then Check Agent Exist
+                if ((s.wRewardsCommRate01 > 0 || s.wRewardsDrinkRate01 > 0) && String.IsNullOrEmpty(s.wRewardsCodeIn01)) {
+                    ShowMessage(DialogType.Caution, Lang.txtCOMP + Lang.txtMDWinLossReportWarningMsg);
+                    return false;
+                }
+            }
+
+            return base.Before_SaveCommand();
+        }
+
         public override void Run_SaveCommand() {
             SaveData();
             base.Run_SaveCommand();
@@ -587,6 +630,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = _spvm.GetSearchStr();
             LoadData();
             base.Run_SearchCommand();
         }
@@ -632,7 +676,11 @@ namespace RollsMary.Settlement.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadByPage();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadByPage();
+                    }
                     break;
             }
         }
@@ -1168,8 +1216,8 @@ namespace RollsMary.Settlement.ViewModel {
                 2  <-- 投注方法
                 4  <-- txtAgentCode08D
                 12 <-- txtComp
-                13 <-- (股東,代理) 回現金%
-                15 <-- 澳門結算
+                14 <-- (股東,代理) 回現金%
+                16 <-- 澳門結算
 
                 HideColumns:
                 1  <-- 籌碼代號
@@ -1177,18 +1225,18 @@ namespace RollsMary.Settlement.ViewModel {
                 3  <-- 投注方法
                 5  <-- txtAgentCode08D
                 13 <-- 公司
-                17 <-- 澳門結算
+                18 <-- 澳門結算
             */
 
             if (SysInfo.IsAllSelectRollModeComp(_spvm.UcCompanyVM.wCompNo)) {
                 // 馬尼拉 case
-                HideColumnsDef = "4,12,13,15";
-                HideColumns = "5,13,17";
+                HideColumnsDef = "4,12,14,16";
+                HideColumns = "5,13,18";
             } else {
                 if (_locationGrp == "mac01") {
                     // 澳門 case
-                    HideColumnsDef = "0,2,4,12,13,15";
-                    HideColumns = "1,3,5,13,17";
+                    HideColumnsDef = "0,2,4,12,14,16";
+                    HideColumns = "1,3,5,13,18";
                 } else {
                     // 非 馬尼拉 & 澳門 case
                     HideColumnsDef = "0,1,2,4,12,13";
@@ -1327,7 +1375,8 @@ namespace RollsMary.Settlement.ViewModel {
             SettleItemSetDef = pData as GetSettleItemSetResult;
             if (SettleItemSetDef != null) {
                 __rateTot = (decimal)(SettleItemSetDef.wCompCommRate + SettleItemSetDef.wCommRate01 + SettleItemSetDef.wCommRate02 + SettleItemSetDef.wCommRate03 + SettleItemSetDef.wCommRate04 + SettleItemSetDef.wCommRate05 +
-                                       (SettleItemSetDef.wCommRate06 ?? 0) + (SettleItemSetDef.wCommRate07 ?? 0) + (SettleItemSetDef.wCommRate08 ?? 0) + (SettleItemSetDef.wCommRate09 ?? 0) + (SettleItemSetDef.wCommRate ?? 0));
+                                       (SettleItemSetDef.wCommRate06 ?? 0) + (SettleItemSetDef.wCommRate07 ?? 0) + (SettleItemSetDef.wCommRate08 ?? 0) + (SettleItemSetDef.wCommRate09 ?? 0) + (SettleItemSetDef.wCommRate ?? 0) +
+                                       (SettleItemSetDef.wRewardsCommRate01 ?? 0));
                 SettleItemSetDef.wCommRateTot = (decimal)(__rateTot);
             }
         }
@@ -1335,7 +1384,8 @@ namespace RollsMary.Settlement.ViewModel {
             SettleItemSet = pData as GetSettleItemSetResult;
             if (SettleItemSetDef != null) {
                 __rateTot = (decimal)(SettleItemSetDef.wCompDrinkRate + SettleItemSetDef.wDrinkRate01 + SettleItemSetDef.wDrinkRate02 + SettleItemSetDef.wDrinkRate03 + SettleItemSetDef.wDrinkRate04 + SettleItemSetDef.wDrinkRate05 +
-                                    (SettleItemSetDef.wDrinkRate06 ?? 0) + (SettleItemSetDef.wDrinkRate07 ?? 0) + (SettleItemSetDef.wDrinkRate08 ?? 0) + (SettleItemSetDef.wDrinkRate09 ?? 0) + (SettleItemSetDef.wDrinkRate ?? 0));
+                                    (SettleItemSetDef.wDrinkRate06 ?? 0) + (SettleItemSetDef.wDrinkRate07 ?? 0) + (SettleItemSetDef.wDrinkRate08 ?? 0) + (SettleItemSetDef.wDrinkRate09 ?? 0) + (SettleItemSetDef.wDrinkRate ?? 0) +
+                                    (SettleItemSetDef.wRewardsDrinkRate01 ?? 0));
 
                 SettleItemSetDef.wDrinkRateTot = (decimal)(__rateTot);
             }
@@ -1395,10 +1445,13 @@ namespace RollsMary.Settlement.ViewModel {
                 } else if (__nuName == "nuIntroCommRate02") {
                     __gridAgentField = "wIntroAgentCode02";
                     __nu = SettleItemSet.wIntroCommRate02 ?? 0;
+                } else if (__nuName == "nuRewardsCommRate01") {
+                    __gridAgentField = "wRewardsAgentCode01";
+                    __nu = SettleItemSet.wRewardsCommRate01 ?? 0;
                 }
                 __rateTot = (decimal)(SettleItemSet.wCompCommRate + SettleItemSet.wCommRate01 + SettleItemSet.wCommRate02 + SettleItemSet.wCommRate03 + SettleItemSet.wCommRate04 + SettleItemSet.wCommRate05 +
                                 (SettleItemSet.wCommRate06 ?? 0) + (SettleItemSet.wCommRate07 ?? 0) + (SettleItemSet.wCommRate08 ?? 0) + (SettleItemSet.wCommRate09 ?? 0) + (SettleItemSet.wCommRate ?? 0)
-                                + (SettleItemSet.wIntroCommRate01 ?? 0) + (SettleItemSet.wIntroCommRate02 ?? 0));
+                                + (SettleItemSet.wIntroCommRate01 ?? 0) + (SettleItemSet.wIntroCommRate02 ?? 0) + (SettleItemSet.wRewardsCommRate01 ?? 0));
                 if (__nu != 0) {
 
                     if (string.IsNullOrEmpty(SettleItemSet.GetType().GetProperty(__gridAgentField).GetValue(SettleItemSet, null).ToString())) {
@@ -1471,11 +1524,14 @@ namespace RollsMary.Settlement.ViewModel {
                 } else if (__tbAgentCode.Name == "nuIntroDrinkRate02") {
                     __gridAgentField = "wIntroAgentCode02";
                     __nu = SettleItemSet.wIntroDrinkRate02 ?? 0;
+                } else if (__tbAgentCode.Name == "nuRewardsDrinkRate01") {
+                    __gridAgentField = "wRewardsAgentCode01";
+                    __nu = SettleItemSet.wRewardsDrinkRate01 ?? 0;
                 }
 
                 __rateTot = (decimal)(SettleItemSet.wCompDrinkRate + SettleItemSet.wDrinkRate01 + SettleItemSet.wDrinkRate02 + SettleItemSet.wDrinkRate03 + SettleItemSet.wDrinkRate04 + SettleItemSet.wDrinkRate05 +
                                   (SettleItemSet.wDrinkRate06 ?? 0) + (SettleItemSet.wDrinkRate07 ?? 0) + (SettleItemSet.wDrinkRate08 ?? 0) + (SettleItemSet.wDrinkRate09 ?? 0) + (SettleItemSet.wDrinkRate ?? 0)
-                                  + (SettleItemSet.wIntroDrinkRate01 ?? 0) + (SettleItemSet.wIntroDrinkRate02 ?? 0));
+                                  + (SettleItemSet.wIntroDrinkRate01 ?? 0) + (SettleItemSet.wIntroDrinkRate02 ?? 0) + (SettleItemSet.wRewardsDrinkRate01 ?? 0));
                 if (__nu != 0) {
                     if (string.IsNullOrEmpty(SettleItemSet.GetType().GetProperty(__gridAgentField).GetValue(SettleItemSet, null).ToString())) {
                         ShowMessage(DialogType.Information, Lang.txtMsgInfoPlsInput + Lang.wAgentCode);
@@ -1582,13 +1638,16 @@ namespace RollsMary.Settlement.ViewModel {
                 string[] _checkStr = { "wAgentCodeIn", "wAgentCodeIn01", "wAgentCodeIn02", "wAgentCodeIn03", "wAgentCodeIn04", "wAgentCodeIn05",
                                            "wAgentCodeIn06", "wAgentCodeIn07", "wAgentCodeIn08", "wAgentCodeIn09", "wAgentCodeIn10", "wIntroAgentCode01", "wIntroAgentCode02"};
                 __tbAgentFieldCheck = __tbAgentCode.Name.Replace("tbAgentCode", "wAgentCodeIn");
-                foreach (string sField in _checkStr) {
-                    if (sField != __tbAgentFieldCheck) {
-                        _agentCodeIn = SettleItemSet.GetType().GetProperty(sField).GetValue(SettleItemSet, null).ToString() ?? "";
-                        if (_agentCodeIn == _selectedAgent.wAgentCodeIn) {
-                            ShowMessage(DialogType.Information, Lang.txtMsgInfoAgentExisted);
-                            //__tbAgentCode.Focus();
-                            return;
+
+                if (__tbAgentFieldCheck != "tbRewardAgentCode01") {
+                    foreach (string sField in _checkStr) {
+                        if (sField != __tbAgentFieldCheck) {
+                            _agentCodeIn = SettleItemSet.GetType().GetProperty(sField).GetValue(SettleItemSet, null).ToString() ?? "";
+                            if (_agentCodeIn == _selectedAgent.wAgentCodeIn) {
+                                ShowMessage(DialogType.Information, Lang.txtMsgInfoAgentExisted);
+                                //__tbAgentCode.Focus();
+                                return;
+                            }
                         }
                     }
                 }
@@ -1669,6 +1728,10 @@ namespace RollsMary.Settlement.ViewModel {
                         case "tbIntroAgentCode02":
                             _tempItemSet.wIntroducerCodeIn02 = pAgentCodeIn;
                             _tempItemSet.wIntroAgentCode02 = pAgentCode;
+                            break;
+                        case "tbRewardAgentCode01":
+                            _tempItemSet.wRewardsCodeIn01 = pAgentCodeIn;
+                            _tempItemSet.wRewardsAgentCode01 = pAgentCode;
                             break;
                     }
                 }

@@ -2,7 +2,7 @@
 
 namespace RollsMary.Share.Models {
     public class AgentFollowImportModel : ModelBase {
-
+        public String wAgentCodeIn { get; set; }
         public String wAgentCode { get; set; }
         public String wAgentName { get; set; }
         public String wTeamName_Org { get; set; }

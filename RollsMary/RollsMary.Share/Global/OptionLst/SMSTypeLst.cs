@@ -49,6 +49,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL.ToString(), Title = Lang.txtMonthEndSettleCanelSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(), Title = Lang.txtMonthEndSettleComplexSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(), Title = Lang.txtMonthEndSettleCancelComplexSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS.ToString(), Title = Lang.txtMonthEndSettleRewardsSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS.ToString(), Title = Lang.txtMonthEndSettleCanelRewardsSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT.ToString(), Title = Lang.txtInstantSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL.ToString(), Title = Lang.txtInstantCancelSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString(), Title = Lang.txtBecomeHolderSMS });
@@ -70,6 +72,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MANILA.ToString(), Title = Lang.SMS_SHAREROLLING_MANILA });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MIX.ToString(), Title = Lang.SMS_SHAREROLLING_MIX });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_COMPANYGROUP.ToString(), Title = Lang.SMS_SHAREROLLING_COMPANYGROUP });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString(), Title = Lang.SMS_IOUWARN_ONEDAYTOOVERDUE });
 
         }
 

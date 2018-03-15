@@ -63,7 +63,8 @@ namespace RollsMary.Data.Infos.Report {    /// <summary>
                         _ws.Cells["E" + _startRow].Value = item.wCName;
                         _ws.Cells["F" + _startRow].Value = pShowUsrId ? item.wUpdUsrId : item.wUpdByCName;
                         _ws.Cells["G" + _startRow].Value = pShowUsrId ? item.wAuthUsrId : item.wAuthCName;
-                        _ws.Cells["H" + _startRow].Value = item.wRemark;
+                        _ws.Cells["H" + _startRow].Value = pShowUsrId ? item.wSkipAuthUsrId : item.wSkipAuthCName;
+                        _ws.Cells["I" + _startRow].Value = item.wRemark;
 
                         _startRow++;
                     }

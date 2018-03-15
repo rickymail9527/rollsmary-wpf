@@ -21,6 +21,7 @@
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -183,7 +184,7 @@
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}" />
                                         <editors:AutoCompleteTextBox
-                                            Width="100"
+                                            Width="210"
                                             Height="26"
                                             HorizontalAlignment="Left"
                                             CharacterCasing="Upper"
@@ -209,7 +210,7 @@
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}" />
                                         <editors:AutoCompleteTextBox
-                                            Width="100"
+                                             Width="210"
                                             Height="26"
                                             HorizontalAlignment="Left"
                                             CharacterCasing="Upper"
@@ -242,17 +243,39 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PurchaseDtlResultData.wQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnable}">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wValidDate1}" />
                                         <TextBox
                                                 Width="160"
                                                 Margin="5,0,0,0"
                                                 Style="{StaticResource TextBoxStyle}"
-                                                Text="{Binding PurchaseDtlResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                                Text="{Binding PurchaseDtlResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
                                         </TextBox>
+                                    </StackPanel>
+                                    <StackPanel
+                                        Margin="0,0,0,5"                                       
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandleStatus}" />
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{Binding HandleStatusLst}"
+                                            SelectedValue="{Binding SelectedHandleStatus, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Margin="0,0,0,5"                                       
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandleRemark}" />
+                                        <TextBox
+                                            HorizontalAlignment="Left"
+                                            AcceptsReturn="True"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding PurchaseDtlResultData.wHandleRemark, Mode=TwoWay}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Visible" />
                                     </StackPanel>
                                     <StackPanel
                                         Margin="0,0,0,5"

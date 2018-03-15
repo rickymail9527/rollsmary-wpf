@@ -661,6 +661,52 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             return Json(_rp);
         }
 
+
+        /// <summary>
+        /// OP#15556  [SCM] 入場記錄加入資料
+        /// </summary>
+        [ActionName("get_telebet_tran_info")]
+        [HttpPost]
+        public JsonResult<GetTelebetTranInfoRp> GetTelebetTranInfo([FromBody] GetTelebetTranInfoRt pRt) {
+            GetTelebetTranInfoRp _rp = new GetTelebetTranInfoRp();
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 15;
+
+                    List<SCM_GetTelebetTranInfoResult> _lst = new List<SCM_GetTelebetTranInfoResult>();
+                    _lst = _dc.SCM_GetTelebetTranInfo(pRt.pSessionID, pRt.pVersion).ToList();
+
+                    SCM_GetTelebetTranInfoResult _main = _lst.Where(s => s.wType == "MAIN").FirstOrDefault();
+                    List<SCM_GetTelebetTranInfoResult> _refNoList = _lst.Where(s => s.wType == "DTL").ToList();
+                    if (_main != null) {
+                        _rp.wData.wRatio = _main.wRatio ?? 0;
+                        _rp.wData.wRealCapital = _main.wRealCapital ?? 0;
+                        _rp.wData.wRefNoLst = new List<GetTelebetTranInfo_RefNo_Model>();
+                        foreach (var item in _refNoList) {
+                            _rp.wData.wRefNoLst.Add(new GetTelebetTranInfo_RefNo_Model() { wRefNo = item.wRefNo });
+                        }
+
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+
+                    } else {
+                        _rp.code = "1000";
+                        _rp.msg = string.Format(" SessionID Not exist pSessionID:{0},Version:{1}", pRt.pSessionID,pRt.pVersion);
+
+                    }
+
+                
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
         private long NewTelebetRollingRequest(SetTelebetRollingRequestRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = -1;
             try {

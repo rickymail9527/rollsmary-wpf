@@ -72,7 +72,8 @@ namespace CRM.Other.ViewModel {
             __deptKey = LoginInfo.wDept;
             __spvm.UcList1VM.SelectedValue = __statusKey;
             __spvm.UcList2VM.SelectedValue = __deptKey;
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
 
             base.Preload();
         }

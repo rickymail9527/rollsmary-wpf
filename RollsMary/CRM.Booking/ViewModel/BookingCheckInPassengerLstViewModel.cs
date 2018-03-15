@@ -86,7 +86,8 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -135,7 +136,7 @@ namespace CRM.Booking.ViewModel {
             SearchStr = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key == " " ? null : __spvm.UcList1VM.Key;
             UcPagerVM.PageNum = 1;
-            LoadData();
+            //LoadData();This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

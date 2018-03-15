@@ -57,6 +57,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "KPI_AREA_KOREA", Title = Lang.txtTeamTargetType_KPI_Area_Korea, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_VIETNAM", Title = Lang.txtTeamTargetType_KPI_Area_Vietnam, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_AUSTRALIA", Title = Lang.txtTeamTargetType_KPI_Area_Australia, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AREA_CAMBODIA", Title = Lang.txtTeamTargetType_KPI_Area_Cambodia, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_FOREIGNTOUR", Title = Lang.txtTeamTargetType_KPI_Area_ForeignTour, wDescr = TeamTargetTypeUnit.Person.ToString() });
             #endregion
 
@@ -123,7 +124,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "KPI_NEW_MARKER_AGENT", Title = Lang.txtTeamTargetType_KPI_New_Marker_Agent, wDescr = TeamTargetTypeUnit.Person.ToString() });
 
             //轉碼倍數
-            __lst.Add(new Option() { Key = "KPI_ROLLIG_RATIO", Title = Lang.txtTeamTargetType_KPI_Rolling_Ratio, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_ROLLING_RATIO", Title = Lang.txtTeamTargetType_KPI_Rolling_Ratio, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             #endregion
 
             #region KPI 項目分佈

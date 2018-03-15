@@ -213,7 +213,7 @@
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowUC_COMP, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,0">
                             <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowUC_DEPT_MD, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,0">
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowUC_DEPT, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,0">
                             <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowUC_DATE_P, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,5">

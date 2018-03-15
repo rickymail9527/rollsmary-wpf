@@ -374,6 +374,22 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
+        public List<GetAdditionalExpensesByPackageIdResult> GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt, ref string pMsg) {
+            List<GetAdditionalExpensesByPackageIdResult> _rtnList = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAdditionalExpensesByPackageId(pRt.pPackageId, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAdditionalExpensesByPackageId", e);
+                throw new Exception(e.Message);
+            }
+        }
+
         public List<GetAdditionalExpenseResult> GetAdditionalExpense(GetAdditionalExpenseRt pRt, ref string pMsg) {
             List<GetAdditionalExpenseResult> _rtnList = null;
             try {
@@ -612,6 +628,8 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetPassengerDetailsByBookingId_Booking(pRt.pBookingRid, pRt.pwType, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+
+                    _rtnList?.ForEach(item => item.wTakeOffDtStr = item.wTakeOffDt.ToDateTimeString());
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -708,6 +726,10 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAirTicketRouteLst(pRt.pType, pRt.pTypeRid, pRt.pBookingRid, pRt.pStatus, pRt.bLangCd).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wTakeOffDateTime = item.wTakeOffDt.ToDateTimeString();
+                    item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -908,6 +930,15 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt.pBookingAirTicketResult?.wExpiryDate)) {
                         pRt.pBookingAirTicketResult.wExpiryDt = Convert.ToDateTime(pRt.pBookingAirTicketResult.wExpiryDate);
                     }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    }
+                    if (pRt.pAirTicketRoutessResult?.Count > 0) {
+                        foreach (var item in pRt.pAirTicketRoutessResult) {
+                            item.wTakeOffDt = Convert.ToDateTime(item.wTakeOffDateTime);
+                            item.wArrivalDt = Convert.ToDateTime(item.wArrivalDateTime);
+                        }
+                    }
 
                     string _pXMLStr = Transform.ToXML<GetAirTicketRouteLstResult>(pRt.pAirTicketRoutessResult).InnerXml.Replace("<Record ", "<GetAirTicketRouteLstResult ");
                     pXMLAirTicketRouteDtl = XElement.Parse(_pXMLStr);
@@ -1038,7 +1069,17 @@ namespace CRM.Data.Infos.Booking {
                         pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
                     if (!string.IsNullOrEmpty(pRt.pBookingResult.wCancelDebitDate))
                         pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    if (!string.IsNullOrEmpty(pRt.pBookingResult.wExpDateTime))
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
                     pRt.pBookingResult.wDepositDebitDt = !string.IsNullOrEmpty(pRt.pBookingResult.wDepositDebitDate) ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+                    if (!string.IsNullOrEmpty(pRt.pGetCheckInServiceResult?.wArrivalDateTime))
+                        pRt.pGetCheckInServiceResult.wArrivalDt = Convert.ToDateTime(pRt.pGetCheckInServiceResult.wArrivalDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pGetCheckInServiceResult?.wDepartDateTime))
+                        pRt.pGetCheckInServiceResult.wDepartDt = Convert.ToDateTime(pRt.pGetCheckInServiceResult.wDepartDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pGetCheckInServiceResult?.wArrivalDateTimeToG15nG16))
+                        pRt.pGetCheckInServiceResult.wArrivalTimeToG15nG16 = Convert.ToDateTime(pRt.pGetCheckInServiceResult.wArrivalDateTimeToG15nG16);
+                    if (!string.IsNullOrEmpty(pRt.pTicketCollectionResult?.wCollDateTime))
+                        pRt.pTicketCollectionResult.wCollDate = Convert.ToDateTime(pRt.pTicketCollectionResult.wCollDateTime);
 
                     foreach (var property in propertyList) {
 
@@ -1141,6 +1182,11 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCheckInService(pRt.pBookingRid, pRt.bLangCd, pRt.pPackageId).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                    item.wDepartDateTime = item.wDepartDt.ToDateTimeString();
+                    item.wArrivalDateTimeToG15nG16 = item.wArrivalTimeToG15nG16.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1273,6 +1319,9 @@ namespace CRM.Data.Infos.Booking {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBookingLeading(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.wStartDateTime = item.wStartDt.ToDateTimeString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
@@ -1303,6 +1352,10 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt.pBookingResult.wCancelDebitDate))
                         pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
                     pRt.pBookingResult.wDepositDebitDt = !string.IsNullOrEmpty(pRt.pBookingResult.wDepositDebitDate) ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+                    if (!string.IsNullOrEmpty(pRt.pBookingResult.wExpDateTime))
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pBookingLeadingResult.wStartDateTime))
+                        pRt.pBookingLeadingResult.wStartDt = Convert.ToDateTime(pRt.pBookingLeadingResult.wStartDateTime);
 
                     foreach (var property in propertyList) {
                         if (property.GetValue(pRt, null) is SetBookingResult) {
@@ -1359,6 +1412,10 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBookingShowTicket(pRt.bLangCd, pRt.pBookingRefRid, pRt.pTravelPkgRid).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wGetTicketDateTime = item.wGetTicketTime.ToDateTimeString();
+                    item.wShowDateTime = item.wShowDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1418,17 +1475,29 @@ namespace CRM.Data.Infos.Booking {
                     XElement pXMLTicketCollection = null;
                     XElement pXMLVoucher = null;
 
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDebitDate)) {
-                        pRt.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDebitDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wDebitDate)) {
+                        pRt.pResult.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wDebitDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wCancelDate)) {
-                        pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wCancelDate)) {
+                        pRt.pResult.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wCancelDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wCancelDebitDate)) {
-                        pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wCancelDebitDate)) {
+                        pRt.pResult.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wCancelDebitDate);
                     }
-                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
-                        pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wDepositDebitDate)) {
+                        pRt.pResult.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wDepositDebitDate);
+                    }
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingResult?.wExpDateTime)) {
+                        pRt.pResult.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wExpDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingShowTicketResult?.wGetTicketDateTime)) {
+                        pRt.pResult.pBookingShowTicketResult.wGetTicketTime = Convert.ToDateTime(pRt.pResult.pBookingShowTicketResult.wGetTicketDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pBookingShowTicketResult?.wShowDateTime)) {
+                        pRt.pResult.pBookingShowTicketResult.wShowDt = Convert.ToDateTime(pRt.pResult.pBookingShowTicketResult.wShowDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt.pResult.pTicketCollectionResult?.wCollDateTime)) {
+                        pRt.pResult.pTicketCollectionResult.wCollDate = Convert.ToDateTime(pRt.pResult.pTicketCollectionResult.wCollDateTime);
                     }
 
                     var propertyList = from ps in pRt.pResult.GetType().GetProperties()
@@ -1474,7 +1543,7 @@ namespace CRM.Data.Infos.Booking {
                 return result;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("ActionBookingHeli", _ex);
+                AcsUtils.WriteEvtLog("ActionBookingShowTicket", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1540,7 +1609,15 @@ namespace CRM.Data.Infos.Booking {
                         pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
                     if (!string.IsNullOrEmpty(pRt.pBookingResult.wCancelDebitDate))
                         pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    if (!string.IsNullOrEmpty(pRt.pBookingResult.wExpDateTime))
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
                     pRt.pBookingResult.wDepositDebitDt = !string.IsNullOrEmpty(pRt.pBookingResult.wDepositDebitDate) ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+                    if (!string.IsNullOrEmpty(pRt.pBookingPickUpResult?.wApplyDateTime))
+                        pRt.pBookingPickUpResult.wApplyDt = Convert.ToDateTime(pRt.pBookingPickUpResult.wApplyDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pBookingPickUpResult?.wDepartDateTime))
+                        pRt.pBookingPickUpResult.wDepartDt = Convert.ToDateTime(pRt.pBookingPickUpResult.wDepartDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pBookingPickUpResult?.wArrivalDateTime))
+                        pRt.pBookingPickUpResult.wArrivalDt = Convert.ToDateTime(pRt.pBookingPickUpResult.wArrivalDateTime);
 
                     foreach (var property in propertyList) {
 
@@ -1597,6 +1674,11 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBookingPickUp(pRt.pBookingRid, pRt.pTravelPackageRid, pRt.bLangCd).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                    item.wDepartDateTime = item.wDepartDt.ToDateTimeString();
+                    item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1727,6 +1809,9 @@ namespace CRM.Data.Infos.Booking {
                     _rtnList = _dc.GetBookingFerry(pRt.pBookingRefRid, pRt.bLangCd).ToList();
                     //_rtnList = _dc.GetBookingFerry(pRt.pStatus, 9999, 1, pRt.bLangCd, pRt.pBookingRefRid).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.wDepartDateTime = item.wDepartDt?.ToDateTimeString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
@@ -1841,6 +1926,12 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt.pBookingHeliResult?.wDepartDateTime)) {
+                        pRt.pBookingHeliResult.wDepartDt = Convert.ToDateTime(pRt.pBookingHeliResult.wDepartDateTime);
+                    }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
@@ -1945,6 +2036,9 @@ namespace CRM.Data.Infos.Booking {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBooking(pRt.pBookingId).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.wExpDateTime = item.wExpDt.ToDateTimeString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
@@ -1989,6 +2083,15 @@ namespace CRM.Data.Infos.Booking {
                     }
                     if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
+                    }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt.pBookingFerryResult?.wDepartDateTime)) {
+                        pRt.pBookingFerryResult.wDepartDt = Convert.ToDateTime(pRt.pBookingFerryResult.wDepartDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt.pTicketCollectionResult?.wCollDateTime)) {
+                        pRt.pTicketCollectionResult.wCollDate = Convert.ToDateTime(pRt.pTicketCollectionResult.wCollDateTime);
                     }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
@@ -2112,6 +2215,9 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetTicketCollection(pRt.pwBookingRid).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wCollDateTime = item.wCollDate?.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2369,6 +2475,9 @@ namespace CRM.Data.Infos.Booking {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBookingRestaurant(pRt.pBookingStatus, pRt.bLangCd, pRt.pTravelPackageRid, pRt.pTravelPackageStatus, pRt.pBookingRid).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.wBookingDateTime = item.wBookingDt.ToDateTimeString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
@@ -2430,7 +2539,11 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt.pResult?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pResult.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wDepositDebitDate);
                     }
-
+                    if (!string.IsNullOrEmpty(pRt.pResult?.pBookingResult?.wExpDateTime)) {
+                        pRt.pResult.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pResult.pBookingResult.wExpDateTime);
+                    }
+                    if (!string.IsNullOrEmpty(pRt.pResult?.pSetBookingRestaurantResult?.wBookingDateTime))
+                        pRt.pResult.pSetBookingRestaurantResult.wBookingDt = Convert.ToDateTime(pRt.pResult.pSetBookingRestaurantResult.wBookingDateTime);
 
                     var propertyList = from ps in pRt.pResult.GetType().GetProperties()
                                        where ps.CanWrite
@@ -2661,22 +2774,6 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetAddExpDetailsByPackageIdResult> GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt, ref string pMsg) {
-            List<GetAddExpDetailsByPackageIdResult> _rtnList = null;
-            try {
-                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAddExpDetailsByPackageId(pRt.pwAddExpStatus, pRt.pwTravelPackageId, pRt.pwTravelPackageStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAddExpDetailsByPackageId", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public List<GetShowTicketBookingDetailsByPkgIdResult> GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt, ref string pMsg) {
             List<GetShowTicketBookingDetailsByPkgIdResult> _rtnList = null;
             try {
@@ -2738,6 +2835,8 @@ namespace CRM.Data.Infos.Booking {
                         pRt.pBookingTravelPackageResult.wStartDt = Convert.ToDateTime(pRt.pBookingTravelPackageResult.wStartDate);
                     if (!string.IsNullOrEmpty(pRt.pBookingTravelPackageResult.wEndDate) && Convert.ToDateTime(pRt.pBookingTravelPackageResult.wEndDate) != DateTime.MinValue)
                         pRt.pBookingTravelPackageResult.wEndDt = Convert.ToDateTime(pRt.pBookingTravelPackageResult.wEndDate);
+                    if (!string.IsNullOrEmpty(pRt.pBookingResult.wExpDateTime))
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
 
                     foreach (var property in propertyList) {
 
@@ -2824,6 +2923,9 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
@@ -2904,6 +3006,12 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt.pBookingResult.wCancelDebitDate))
                         pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
                     pRt.pBookingResult.wDepositDebitDt = !string.IsNullOrEmpty(pRt.pBookingResult.wDepositDebitDate) ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+                    if (!string.IsNullOrEmpty(pRt.pBookingResult.wExpDateTime))
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pBookingTourResult?.wStartDateTime))
+                        pRt.pBookingTourResult.wStartDt = Convert.ToDateTime(pRt.pBookingTourResult.wStartDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pBookingTourResult?.wEndtDateTime))
+                        pRt.pBookingTourResult.wEndtDt = Convert.ToDateTime(pRt.pBookingTourResult.wEndtDateTime);
 
                     foreach (var property in propertyList) {
 
@@ -3030,7 +3138,10 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.pwLangCd, pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
+                    _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.bLangCd, pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pTravelPackageStatus).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3041,7 +3152,7 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetBookingVisaLstResult> GetBookingVisaLst(GetBookingVisaRt pRt, ref string pMsg) {
+        public List<GetBookingVisaLstResult> GetBookingVisaLst(GetBookingVisaLstRt pRt, ref string pMsg) {
             List<GetBookingVisaLstResult> _rtnList = null;
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
@@ -3067,8 +3178,8 @@ namespace CRM.Data.Infos.Booking {
                     }
 
                     _rtnList = _dc.GetBookingVisaLst(pRt.pRefNo, pRt.pFromDebitDt, pRt.pToDebitDt, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode, pRt.pDebitAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pTravelAgencyRid,
-                                                     pRt.pApplyDt, pRt.pPlaceOfIssue, pRt.pPaymentMethod, _ticketCollectionCdXML, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum,
-                                                     pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
+                                                     pRt.pApplyDt, pRt.pPlaceOfIssue, pRt.pPaymentMethod, _ticketCollectionCdXML, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum,
+                                                     pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pTravelPackageStatus).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3100,6 +3211,12 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt.pBookingResult.wCancelDebitDate))
                         pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
                     pRt.pBookingResult.wDepositDebitDt = !string.IsNullOrEmpty(pRt.pBookingResult.wDepositDebitDate) ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+                    if (!string.IsNullOrEmpty(pRt.pBookingResult.wExpDateTime))
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pBookingVisaResult?.wApplyDateTime))
+                        pRt.pBookingVisaResult.wApplyDt = Convert.ToDateTime(pRt.pBookingVisaResult.wApplyDateTime);
+                    if (!string.IsNullOrEmpty(pRt.pVisaCollectionResult?.wCollDateTime))
+                        pRt.pVisaCollectionResult.wCollDate = Convert.ToDateTime(pRt.pVisaCollectionResult.wCollDateTime);
 
                     foreach (var property in propertyList) {
 
@@ -3157,6 +3274,9 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetVisaCollection(pRt.pwBookingRid).ToList();
+                }
+                foreach (var item in _rtnList) {
+                    item.wCollDateTime = item.wCollDate?.ToDateTimeString();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3296,6 +3416,15 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    }
+                    if (pRt.pSetPrivatePlaneRouteDtlResult != null) {
+                        foreach (var item in pRt.pSetPrivatePlaneRouteDtlResult) {
+                            item.wTakeOffDt = Convert.ToDateTime(item.DepartureDateTime);
+                            item.wArrivalDt = Convert.ToDateTime(item.ArrivalDateTime);
+                        }
+                    }
 
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
@@ -3364,6 +3493,10 @@ namespace CRM.Data.Infos.Booking {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetPrivatePlaneRouteDtlLst(pRt.pBookingPrivatePlaneRid, pRt.pStatus, pRt.bLangCd).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.ArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                    item.DepartureDateTime = item.wTakeOffDt.ToDateTimeString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
@@ -3421,7 +3554,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingHotelByBookingRid(pRt.pBookingRid, pRt.pLangCd).ToList();
+                    list = dc.GetBookingHotelByBookingRid(pRt.pBookingRid, pRt.pBookingHotelRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -3551,6 +3684,9 @@ namespace CRM.Data.Infos.Booking {
 
                     if (!string.IsNullOrEmpty(pRt?.pSetRoomBookingDetailsResult?.wEndDt)) {
                         pRt.pSetRoomBookingDetailsResult.wEndtDate = Convert.ToDateTime(pRt.pSetRoomBookingDetailsResult.wEndDt);
+                    }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
                     }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
@@ -3777,6 +3913,9 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pBookingHotelResult?.wEndDt)) {
                         pRt.pBookingHotelResult.wEndDate = Convert.ToDateTime(pRt.pBookingHotelResult.wEndDt);
                     }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wExpDateTime)) {
+                        pRt.pBookingResult.wExpDt = Convert.ToDateTime(pRt.pBookingResult.wExpDateTime);
+                    }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
@@ -3820,7 +3959,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingHotel(pRt.pHotelRequestRid, pRt.pHotelBookingRid, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetBookingHotel(pRt.pBookingHotelRid, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -4065,6 +4204,18 @@ namespace CRM.Data.Infos.Booking {
         public List<SetHotelRequestResult> SetHotelRequest(SetHotelRequestRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             List<SetHotelRequestResult> _rtnLst = null;
             try {
+                if (pRt.pLst?.Count > 0) {
+                    foreach (var item in pRt.pLst) {
+                        if (!string.IsNullOrEmpty(item.wStartDt))
+                            item.wStartDate = Convert.ToDateTime(item.wStartDt);
+                        if (!string.IsNullOrEmpty(item.wEndDt))
+                            item.wEndDate = Convert.ToDateTime(item.wEndDt);
+                        if (!string.IsNullOrEmpty(item.wCancelDate))
+                            item.wCancelDt = Convert.ToDateTime(item.wCancelDate);
+
+                    }
+                }
+
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
@@ -4443,6 +4594,10 @@ namespace CRM.Data.Infos.Booking {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAirticketDetailsByOrderNo(pRt.pOrderNo, pRt.bLangCd).ToList();
                 }
+                foreach (var item in _rtnList) {
+                    item.wArrivalDt = item.wArrivalDateTime?.ToDateTimeString();
+                    item.wDepartDt = item.wDepartureDateTime?.ToDateTimeString();
+                }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
@@ -4759,6 +4914,12 @@ namespace CRM.Data.Infos.Booking {
 
         private XElement GetXmlForPassengerDetailsResult(List<SetPassengerDetailsResult> pLstPassengerDetailsResult) {
             if (pLstPassengerDetailsResult != null && pLstPassengerDetailsResult.Count > 0) {
+                foreach (var item in pLstPassengerDetailsResult) {
+                    DateTime wTakeOffDt;
+                    if (DateTime.TryParse(item.wTakeOffDtStr, out wTakeOffDt))
+                        item.wTakeOffDt = wTakeOffDt;
+                }
+
                 XmlDocument xmlDocument = new XmlDocument();
                 XmlNode xmlRootNode = xmlDocument.CreateElement("DataSet");
                 xmlDocument.AppendChild(xmlRootNode);
@@ -5300,7 +5461,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetPerson_Booking(pRt.pwAgentCodeIn, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd, pRt.pwIsCompanyAgentCode, pRt.pwAgentCode).ToList();
+                    list = dc.GetPerson_Booking(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return list;
@@ -5311,12 +5472,12 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetPersonAuth_BookingResult> GetPersonAuth(GetPersonRt pRt, ref string msg) {
+        public List<GetPersonAuth_BookingResult> GetPersonAuth(GetPersonAuthRt pRt, ref string msg) {
             List<GetPersonAuth_BookingResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetPersonAuth_Booking(pRt.pwAgentCodeIn, pRt.pwAgentCode, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    list = dc.GetPersonAuth_Booking(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                     msg = "OK";
                 }
             } catch (Exception e) {

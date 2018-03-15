@@ -161,6 +161,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbMacauExp_AUD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbMacauExp_KRW.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbMacauExp_TWD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbMacauExp_USD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbMacauExp_TotalHKD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wExpGroup == "").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
 
             tbMacauShareCardExp_HKD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "HKD" && w.wExpGroup == "UO").Sum(s => s.wExpShare_Org);
@@ -170,6 +171,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbMacauCardExp_AUD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "AUD" && w.wExpGroup == "UO").Sum(s => s.wExpShare_Org);
             tbMacauCardExp_KRW.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "KRW" && w.wExpGroup == "UO").Sum(s => s.wExpShare_Org);
             tbMacauCardExp_TWD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "TWD" && w.wExpGroup == "UO").Sum(s => s.wExpShare_Org);
+            tbMacauCardExp_USD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wCurCode == "USD" && w.wExpGroup == "UO").Sum(s => s.wExpShare_Org);
             tbMacauCardExp_TotalHKD.Value = __SubDataList.Where(w => w.wLocationGrp == "mac01" && w.wExpGroup == "UO").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
 
             tbPhilippinesShare_HKD.Value = __SubDataList.Where(w => (w.wLocationGrp == "philip01" || w.wLocationGrp == "philip02") && w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
@@ -179,6 +181,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbPhilippines_AUD.Value = __SubDataList.Where(w => (w.wLocationGrp == "philip01" || w.wLocationGrp == "philip02") && w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbPhilippines_KRW.Value = __SubDataList.Where(w => (w.wLocationGrp == "philip01" || w.wLocationGrp == "philip02") && w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbPhilippines_TWD.Value = __SubDataList.Where(w => (w.wLocationGrp == "philip01" || w.wLocationGrp == "philip02") && w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbPhilippines_USD.Value = __SubDataList.Where(w => (w.wLocationGrp == "philip01" || w.wLocationGrp == "philip02") && w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbPhilippines_TotalHKD.Value = __SubDataList.Where(w => (w.wLocationGrp == "philip01" || w.wLocationGrp == "philip02") && w.wExpGroup == "").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
 
             tbAustShare_HKD.Value = __SubDataList.Where(w => w.wLocationGrp == "aust01" && w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
@@ -188,6 +191,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbAust_AUD.Value = __SubDataList.Where(w => w.wLocationGrp == "aust01" && w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbAust_KRW.Value = __SubDataList.Where(w => w.wLocationGrp == "aust01" && w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbAust_TWD.Value = __SubDataList.Where(w => w.wLocationGrp == "aust01" && w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbAust_USD.Value = __SubDataList.Where(w => w.wLocationGrp == "aust01" && w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbAust_TotalHKD.Value = __SubDataList.Where(w => w.wLocationGrp == "aust01" && w.wExpGroup == "").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
 
             tbKoreaShare_HKD.Value = __SubDataList.Where(w => w.wLocationGrp == "kor01" && w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
@@ -197,6 +201,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbKorea_AUD.Value = __SubDataList.Where(w => w.wLocationGrp == "kor01" && w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbKorea_KRW.Value = __SubDataList.Where(w => w.wLocationGrp == "kor01" && w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbKorea_TWD.Value = __SubDataList.Where(w => w.wLocationGrp == "kor01" && w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbKorea_USD.Value = __SubDataList.Where(w => w.wLocationGrp == "kor01" && w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbKorea_TotalHKD.Value = __SubDataList.Where(w => w.wLocationGrp == "kor01" && w.wExpGroup == "").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
 
             tbVietnamShare_HKD.Value = __SubDataList.Where(w => w.wLocationGrp == "viet01" && w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
@@ -206,7 +211,18 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbVietnam_AUD.Value = __SubDataList.Where(w => w.wLocationGrp == "viet01" && w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbVietnam_KRW.Value = __SubDataList.Where(w => w.wLocationGrp == "viet01" && w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbVietnam_TWD.Value = __SubDataList.Where(w => w.wLocationGrp == "viet01" && w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbVietnam_USD.Value = __SubDataList.Where(w => w.wLocationGrp == "viet01" && w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbVietnam_TotalHKD.Value = __SubDataList.Where(w => w.wLocationGrp == "viet01" && w.wExpGroup == "").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
+
+            tbCambodiaShare_HKD.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodiaNonShare_HKD.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpNonShare_Org);
+            tbCambodia_CNY.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "CNY" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodia_PHP.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "PHP" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodia_AUD.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodia_KRW.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodia_TWD.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodia_USD.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbCambodia_TotalHKD.Value = __SubDataList.Where(w => w.wLocationGrp == "camb01" && w.wExpGroup == "").Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
 
             tbTotalShare_HKD.Value = __SubDataList.Where(w => w.wCurCode == "HKD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbTotalNonShare_HKD.Value = __SubDataList.Where(w => w.wCurCode == "HKD" && w.wExpGroup == "UO").Sum(s => s.wExpNonShare_Org);
@@ -215,6 +231,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbTotal_AUD.Value = __SubDataList.Where(w => w.wCurCode == "AUD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbTotal_KRW.Value = __SubDataList.Where(w => w.wCurCode == "KRW" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbTotal_TWD.Value = __SubDataList.Where(w => w.wCurCode == "TWD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
+            tbTotal_USD.Value = __SubDataList.Where(w => w.wCurCode == "USD" && w.wExpGroup == "").Sum(s => s.wExpShare_Org);
             tbTotalExp_HKD.Value = __SubDataList.Sum(s => s.wExpShareHKD + s.wExpNonShareHKD);
         }
 

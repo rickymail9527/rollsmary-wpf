@@ -114,7 +114,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
             GetFilterResult(true);
-            LoadEventCodeData();
+            //LoadEventCodeData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         #endregion

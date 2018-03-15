@@ -47,82 +47,6 @@ namespace CRM.Share.Service {
         }
         #endregion
 
-        #region Person
-        public async Task<GetPerson_ShareRp> GetPersonAsync(GetPerson_ShareRt GetPersonRt) {
-            GetPerson_ShareRp _rtn = new GetPerson_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPersonAsync(GetPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPerson_ShareRp GetPerson(GetPerson_ShareRt GetPersonRt) {
-            GetPerson_ShareRp _rtn = new GetPerson_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPerson(GetPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-
-        public async Task<GetPersonAuth_ShareRp> GetPeronAuthAsync(GetPerson_ShareRt getPersonRt) {
-            GetPersonAuth_ShareRp _rtn = new GetPersonAuth_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPeronAuthAsync(getPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPersonAuth_ShareRp GetPeronAuth(GetPerson_ShareRt getPersonRt) {
-            GetPersonAuth_ShareRp _rtn = new GetPersonAuth_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPeronAuth(getPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetPersonList_ShareRp> GetPersonListAsync() {
-            GetPersonList_ShareRp _rtn = new GetPersonList_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPersonListAsync();
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPersonList_ShareRp GetPersonList() {
-            GetPersonList_ShareRp _rtn = new GetPersonList_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPersonList();
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        #endregion
-
         #region PersonTravelDoc
         public async Task<GetPersonTravelDoc_ShareRp> GetPersonTravelDocAsync(GetPersonTravelDoc_ShareRt GetPersonTravelDocRt) {
             GetPersonTravelDoc_ShareRp _rtn = new GetPersonTravelDoc_ShareRp();
@@ -1090,6 +1014,20 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.CRM_GetUsrSMSGroupBySMSType(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region GetTravelAgencyList
+        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
+            GetTravelAgencyList_ShareRp _rtn = new GetTravelAgencyList_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTravelAgencyList(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

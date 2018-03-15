@@ -636,6 +636,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 41) ? "G" :
                                                 (p.wCompNo == 39) ? "H" :
                                                 (p.wCompNo == 43) ? "I" :
+                                                (p.wCompNo == 52) ? "J" :
                                                 "")
                                             )
                                             )
@@ -1916,7 +1917,7 @@ namespace RollsMary.Web.Api_For_SunCity {
             List<GetUsrSMSTel_ByUser_WebApiResult> _newSMSTelByUserLst = new List<GetUsrSMSTel_ByUser_WebApiResult>();
             GetCustomer_ByRowID_WebApiResult _cust = new GetCustomer_ByRowID_WebApiResult();
             __resultCode = "0001";
-            string[] _platformLst = { "SCM", "SCDN" };
+            string[] _platformLst = { "SCM", "SCDN", "SCPP" };
             if (string.IsNullOrEmpty(__platform))
                 __platform = "SCM";
 
@@ -2844,6 +2845,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (_result.wCompNo == 41) ? "G" :
                                                 (_result.wCompNo == 39) ? "H" :
                                                 (_result.wCompNo == 43) ? "I" :
+                                                (_result.wCompNo == 52) ? "J" :
                                                 ""),
                                     new XElement("reserveRollingRowId", _result.RowID),
                                     new XElement("wAgentCodeIn", _result.wAgentCodeIn),
@@ -2901,6 +2903,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                         (p.wCompNo == 41) ? "G" :
                                                         (p.wCompNo == 39) ? "H" :
                                                         (p.wCompNo == 43) ? "I" :
+                                                        (p.wCompNo == 52) ? "J" :
                                                         ""),
                                                     new XElement("reserveRollingRowId", p.RowID),
                                                     new XElement("wAgentCodeIn", p.wAgentCodeIn),
@@ -3387,8 +3390,8 @@ namespace RollsMary.Web.Api_For_SunCity {
         private string TelBetAgentLogin(string pAgentLoginID, string pAgentLoginPW, string pLoginUserType) {
             string _rtnCode = "999";
             if (pLoginUserType == "CAGE") {
-                string _sysValue = StaticSysInfo.mSysTable.Where(q => q.wType == "SYS" && q.wItemCode == "SCM_AGENTSITE_LOGIN_GROUP").Select(s => s.wValue).FirstOrDefault() ?? "";
-                string[] _allowGrp = _sysValue.Split(',');
+                //string _sysValue = StaticSysInfo.mSysTable.Where(q => q.wType == "SYS" && q.wItemCode == "SCM_AGENTSITE_LOGIN_GROUP").Select(s => s.wValue).FirstOrDefault() ?? "";
+                //string[] _allowGrp = _sysValue.Split(',');
 
                 List<GetMUser_WebApiResult> _lst = _webApiInfo.GetMUserByUsrId(
                                             new GetMUser_WebApiRt() {
@@ -3398,7 +3401,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                             },
                                             ref __errMsg
                                         );
-                GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
+                //GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
+                GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID).FirstOrDefault();
 
                 if (_usr == null) {
                     _rtnCode = "5004";  //User not found.

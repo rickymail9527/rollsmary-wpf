@@ -254,6 +254,7 @@ namespace CRM.Share.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -341,7 +342,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wDeptCd = LoginInfo.wDept;
                     UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
                     TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResultData.wDate = DateTime.Now.Date;
                     TaskSheetResultData.wStatus = 'A';
                     TaskSheetResultData.wTaskSheetStatus = "C";
                     TaskSheetResultData.wRelatedType = "eHotelRequestDtl";
@@ -364,7 +365,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wDeptCd = LoginInfo.wDept;
                     UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
                     TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResultData.wDate = DateTime.Now.Date;
                     TaskSheetResultData.wStatus = 'A';
                     TaskSheetResultData.wTaskSheetStatus = "P";
                     TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
@@ -755,6 +756,8 @@ namespace CRM.Share.ViewModel {
                         ParamIn.bType = "0";
                         return false;
                     } else {
+                        if (ParamIn.bActionType == ActionType.INSERT)
+                            ParamIn.bActionType = ActionType.UPDATE;
                         LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
@@ -791,6 +794,8 @@ namespace CRM.Share.ViewModel {
                             //if (ParamIn.bActionType == ActionType.INSERT) 
                             LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
 
+                            if (ParamIn.bActionType == ActionType.INSERT)
+                                ParamIn.bActionType = ActionType.UPDATE;
                         }
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }

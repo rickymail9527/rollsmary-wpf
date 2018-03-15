@@ -92,7 +92,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadRouteData();
+            //LoadRouteData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

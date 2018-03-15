@@ -168,9 +168,19 @@ AS
                         END;
 
             -- 【Calendar】-->【Mary】
-            SELECT @sRowID = RowID FROM #sDataSet_SetContactTran;
-            IF @sRowID IS NOT NULL AND @sRowID > 0 BEGIN
-                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTran';
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetContactTran WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_ContactTran CURSOR FOR SELECT RowID FROM #sDataSet_SetContactTran WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_ContactTran;
+                FETCH NEXT FROM c_ContactTran INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTran';
+
+                    FETCH NEXT FROM c_ContactTran INTO @sRowID;
+                END;
+                CLOSE c_ContactTran;
+                DEALLOCATE c_ContactTran;
             END;
 
             IF @sBeginTranCount = 0

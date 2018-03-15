@@ -223,7 +223,7 @@
     <Compile Include="ViewModel\TravelAgencyInvoiceDtlViewModel.cs" />
     <Compile Include="ViewModel\RoomBookingDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelBookingRequestAssignViewModel.cs" />
-    <Compile Include="ViewModel\HotelBookinglRequestDtlViewModel.cs" />
+    <Compile Include="ViewModel\HotelBookingRequestDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelBookingRequestLstViewModel.cs" />
     <Compile Include="ViewModel\BookingAirTicketDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelAllotmentDailyRecordDtlViewModel.cs" />
@@ -774,6 +774,9 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetChild_ByParentRIDRp.datasource" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetCounterRp.datasource" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetCRMLookUpRp.datasource" />
@@ -909,18 +912,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\BookingService\" />
-    <WCFMetadataStorage Include="Service References\BookingService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Resources\cs-people-icon.png" />
-    <Resource Include="Resources\datepicker-icon.png" />
-    <Resource Include="Resources\md-people-icon.png" />
-    <Resource Include="Resources\phone-button.png" />
-    <Resource Include="Resources\save-icon.png" />
-    <Resource Include="Resources\sun-logo.png" />
-    <Resource Include="Resources\sunchat_icon.png" />
-    <Resource Include="Resources\updated-icon.png" />
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingAdditionalExpensesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -990,9 +981,6 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetActivityLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAddExpDetailsByPackageIdRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAdditionalExpenseLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1000,6 +988,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAdditionalExpensesByBookingIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAdditionalExpensesByPackageIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAdditionalExpensesByRowIdRp.datasource">
@@ -1507,7 +1498,14 @@
     <None Include="Service References\BookingService\configuration.svcinfo" />
     <None Include="Service References\BookingService\configuration91.svcinfo" />
     <None Include="Service References\BookingService\BookingService.disco" />
-    <None Include="app.config" />
+    <Resource Include="Resources\cs-people-icon.png" />
+    <Resource Include="Resources\datepicker-icon.png" />
+    <Resource Include="Resources\md-people-icon.png" />
+    <Resource Include="Resources\phone-button.png" />
+    <Resource Include="Resources\save-icon.png" />
+    <Resource Include="Resources\sun-logo.png" />
+    <Resource Include="Resources\sunchat_icon.png" />
+    <Resource Include="Resources\updated-icon.png" />
     <Content Include="BookingReceipt\BookingReceiptTemplate.xlsx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -1562,6 +1560,9 @@
     <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp.datasource" />
     <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp1.datasource" />
     <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp2.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\BookingService\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -25,6 +25,10 @@ BEGIN
                     WHEN '2005' THEN N'保存失敗! 該倉庫庫存沒有此產品'
                     WHEN '2006' THEN N'保存失敗! 該單號已存在 '
                     WHEN '2007' THEN N'保存失敗! 倉庫沒有足夠貨品數量 '
+
+                    --master
+                    WHEN '3001' THEN N'该房额已被使用，不能做更新或者中止操作 '
+
                     ELSE UPPER(@pErroMsgCode) END;
     END;
     ELSE
@@ -42,6 +46,10 @@ BEGIN
                     WHEN '2005' THEN 'Save the failure! No inventory of this item in this Warehouse '
                     WHEN '2006' THEN 'Save the failure! This order number already exists'
                     WHEN '2007' THEN 'Save the failure! There is not enough quantity of goods in the Warehouse '
+
+                    --master
+                    WHEN '3001' THEN N'this record has been used, cannot be discontinued '
+
                     ELSE UPPER(@pErroMsgCode) END;
     END;
 

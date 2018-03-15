@@ -311,7 +311,7 @@
                                         <StackPanel Margin="12,0,0,5" Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}" />
                                             <editors:AutoCompleteTextBox
-                                                Width="100"
+                                                Width="210"
                                                 Height="26"
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
@@ -334,7 +334,7 @@
                                         <StackPanel Orientation="Horizontal" Margin="12,0,0,5">
                                             <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
                                             <editors:AutoCompleteTextBox
-                                                Width="100"
+                                                Width="210"
                                                 Height="26"
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
@@ -432,7 +432,7 @@
                                                                             MinWidth="30"
                                                                             IsEnabled="{Binding wIsEnableConfirmQty}"
                                                                             Style="{StaticResource TextBoxStyle_Text}"
-                                                                            Text="{Binding wItemQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                                            Text="{Binding wItemQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}, UpdateSourceTrigger=PropertyChanged}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>

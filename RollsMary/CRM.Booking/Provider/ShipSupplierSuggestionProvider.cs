@@ -11,28 +11,31 @@ using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class ShipSupplierSuggestionProvider : ISuggestionProvider {
+    public class ShipSupplierSuggestionProvider : ISuggestionProvider {
+        public IEnumerable<Option> SupplierLst { get; set; }
 
-        public ShipSupplierSuggestionProvider() {
+        public void LoadData() {
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+
             var repository = new BookingRepository();
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (rsponse.msg.Equals("OK") && rsponse.wRecordCount > 0) {
-                foreach (var item in rsponse.wLst.Where(obj => obj.wIsShip == 'Y'))
-                    travelAgencyList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-            SupplierLst = travelAgencyList;
+            var _rt = new GetTravelAgencyListRt() {
+                pStatus = 'A',
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = repository.GetTravelAgencyList(_rt);
+            if (_rp.msg == "OK" && _rp.wLst?.Length > 0)
+                _travelAgencyList.AddRange(_rp.wLst.Where(item => item.wIsShip == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            SupplierLst = _travelAgencyList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return SupplierLst;
 
-            return SupplierLst
+            return SupplierLst?
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
-
-        public IEnumerable<Option> SupplierLst { get; set; }
     }
 }

@@ -217,6 +217,7 @@ namespace RollsMary.Base.Service {
 
 
         Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentFollow_LeaderRp> GetAgentFollow_LeaderAsync(GetAgentCRMBarByKeyRt pRt);
         Task<GetAgentPerformanceRp> GetAgentPerformanceAsync(GetAgentCRMBarByKeyRt pRt);
         Task<GetAgentPerformance_RollingRp> GetAgentPerformance_RollingAsync(GetAgentCRMBarByKeyRt pRt);
 
@@ -303,5 +304,9 @@ namespace RollsMary.Base.Service {
 
         Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
         Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
+
+        Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt);
     }
 }

@@ -15,193 +15,168 @@
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
-                </ResourceDictionary.MergedDictionaries>
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typePERSONLST_Core}" />
-        <local:SearchPanelView
-            d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
-                                             Type=design:SearchPanelViewModel}"
-            DataContext="{Binding SearchPanelVM}"
-            DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
+        <convert:CRMMultiLookupConverter x:Key="CRMMultiLookupConverter" />
+        <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableConverter" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typePERSONLST_Core}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
             <uc:UcPagerView
-                x:Name="pvPerson"
+                DockPanel.Dock="Bottom"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <convert:CRMDateConverter x:Key="DateConverterKey" />
-                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                    <convert:CRMMultiLookupConverter x:Key="CRMMultiLookupConverterKey" />
-                    <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
-                </DockPanel.Resources>
-                <b:ListViewEx
-                    x:Name="lvPerson"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvPerson}"
-                    ItemsSource="{Binding PersonData}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="PersonData">
-                    <b:ListViewEx.InputBindings>
-                        <MouseBinding Command="{Binding Path=DataContext.editPerson, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" MouseAction="LeftDoubleClick" />
-                    </b:ListViewEx.InputBindings>
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.editPerson, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.removePerson, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  戶口  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wAgentCode_DisplayInPerson"
-                                CellTemplate="{StaticResource Template_AgentCodeIn_Person}"
-                                Header="{x:Static lang:Lang.txtQueryAgentCode_DisplayInPerson}" />
-                            <!--  中文名字  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wCName"
-                                DisplayMemberBinding="{Binding wCName}"
-                                Header="{x:Static lang:Lang.txtQueryCName}" />
-                            <!--  英文名字  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wEName"
-                                DisplayMemberBinding="{Binding wEName}"
-                                Header="{x:Static lang:Lang.txtQueryEName}" />
-                            <!--  性別  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wGender"
-                                DisplayMemberBinding="{Binding wGender}"
-                                Header="{x:Static lang:Lang.txtQueryGender}" />
-                            <!--  出生日期  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wBirthdate"
-                                DisplayMemberBinding="{Binding wBirthdate, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                Header="{x:Static lang:Lang.txtQueryBirthdate}" />
-                            <!--  英文名稱(拼音)  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wEnglishPinyinInDoc"
-                                DisplayMemberBinding="{Binding wEnglishPinyinInDoc}"
-                                Header="{x:Static lang:Lang.txtQueryEnglishPinyinInDoc}" />
-                            <!--  證件類型  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wIDTypeInDoc"
-                                DisplayMemberBinding="{Binding wIDTypeInDoc, Converter={StaticResource CRMMultiLookupConverterKey}, ConverterParameter='ID_TYPE'}"
-                                Header="{x:Static lang:Lang.txtQueryIDTypeInDoc}" />
-                            <!--  證件號碼  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wIDNoInDoc"
-                                DisplayMemberBinding="{Binding wIDNoInDoc}"
-                                Header="{x:Static lang:Lang.txtQueryIDNoInDoc}" />
-                            <!--  簽發地  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wIssueAtInDoc"
-                                DisplayMemberBinding="{Binding wIssueAtInDoc, Converter={StaticResource CRMMultiLookupConverterKey}, ConverterParameter='ID_ISSUE_PLACE'}"
-                                Header="{x:Static lang:Lang.txtQueryIssueAtInDoc}" />
-                            <!--  到期日  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wExpiryDateInDoc"
-                                DisplayMemberBinding="{Binding wExpiryDateInDoc}"
-                                Header="{x:Static lang:Lang.txtQueryExpiryDateInDoc}" />
-                            <!--  是否有文件  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wRefRIDInDoc"
-                                DisplayMemberBinding="{Binding wRefRIDInDoc}"
-                                Header="{x:Static lang:Lang.txtQueryRefRIDInDoc}" />
-                            <!--  狀態  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wStatus"
-                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}"
-                                Header="{x:Static lang:Lang.txtQueryStatus}" />
-                            <!--  經手人  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdByCName"
-                                DisplayMemberBinding="{Binding wUpdByCName}"
-                                Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
-                            <!--  經手日期  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
-                                Header="{x:Static lang:Lang.txtQueryUpdDt}" />
-                            <!--  原有欄位  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wNickname"
-                                DisplayMemberBinding="{Binding wNickname}"
-                                Header="{x:Static lang:Lang.wNickName}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wTelBusiness"
-                                DisplayMemberBinding="{Binding wTelBusiness}"
-                                Header="{x:Static lang:Lang.wTel}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wTelOther"
-                                DisplayMemberBinding="{Binding wTelOther}"
-                                Header="{x:Static lang:Lang.txtQueryTelOther}" />
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsClientSettingInfo}"
-                                DisplayMemberBinding="{Binding wQuantityOfTravelDoc}"
-                                Header="{x:Static lang:Lang.txtQueryQuantityOfTravelDoc}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wNationality"
-                                DisplayMemberBinding="{Binding wNationality}"
-                                Header="{x:Static lang:Lang.txtQueryNationality}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wProvince"
-                                DisplayMemberBinding="{Binding wProvince}"
-                                Header="{x:Static lang:Lang.txtQueryProvince}" />
-                            <!--<GridViewColumn
-                                b:GridViewSort.PropertyName="wAddress"
-                                DisplayMemberBinding="{Binding wAddress}"
-                                Header="{x:Static lang:Lang.wAddress}" />-->
-                            <GridViewColumn b:GridViewSort.PropertyName="wAddress" Header="{x:Static lang:Lang.wAddress}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock
-                                            Width="200"
-                                            Text="{Binding wAddress}"
-                                            TextWrapping="Wrap" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wSpeakLangCd"
-                                DisplayMemberBinding="{Binding wSpeakLangCd}"
-                                Header="{x:Static lang:Lang.wLangCd}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+            <b:ListViewEx
+                x:Name="lvPerson"
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvPerson}"
+                ItemsSource="{Binding PersonData}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single"
+                Tag="PersonData">
+                <b:ListViewEx.InputBindings>
+                    <MouseBinding Command="{Binding Path=DataContext.editPerson, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" MouseAction="LeftDoubleClick" />
+                </b:ListViewEx.InputBindings>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            Command="{Binding Path=DataContext.EditPersonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.RemovePersonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableConverter}}"
+                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  戶口  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wAgentCode_DisplayInPerson"
+                            CellTemplate="{StaticResource Template_AgentCodeIn_Person}"
+                            Header="{x:Static lang:Lang.txtQueryAgentCode_DisplayInPerson}" />
+                        <!--  中文名字  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wCName"
+                            DisplayMemberBinding="{Binding wCName}"
+                            Header="{x:Static lang:Lang.txtQueryCName}" />
+                        <!--  英文名字  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wEName"
+                            DisplayMemberBinding="{Binding wEName}"
+                            Header="{x:Static lang:Lang.txtQueryEName}" />
+                        <!--  性別  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wGender"
+                            DisplayMemberBinding="{Binding wGender}"
+                            Header="{x:Static lang:Lang.txtQueryGender}" />
+                        <!--  出生日期  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wBirthdate"
+                            DisplayMemberBinding="{Binding wBirthdate, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                            Header="{x:Static lang:Lang.txtQueryBirthdate}" />
+                        <!--  英文名稱(拼音)  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wEnglishPinyinInDoc"
+                            DisplayMemberBinding="{Binding wEnglishPinyinInDoc}"
+                            Header="{x:Static lang:Lang.txtQueryEnglishPinyinInDoc}" />
+                        <!--  證件類型  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wIDTypeInDoc"
+                            DisplayMemberBinding="{Binding wIDTypeInDoc, Converter={StaticResource CRMMultiLookupConverter}, ConverterParameter='ID_TYPE'}"
+                            Header="{x:Static lang:Lang.txtQueryIDTypeInDoc}" />
+                        <!--  證件號碼  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wIDNoInDoc"
+                            DisplayMemberBinding="{Binding wIDNoInDoc}"
+                            Header="{x:Static lang:Lang.txtQueryIDNoInDoc}" />
+                        <!--  簽發地  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wIssueAtInDoc"
+                            DisplayMemberBinding="{Binding wIssueAtInDoc, Converter={StaticResource CRMMultiLookupConverter}, ConverterParameter='ID_ISSUE_PLACE'}"
+                            Header="{x:Static lang:Lang.txtQueryIssueAtInDoc}" />
+                        <!--  到期日  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wExpiryDateInDoc"
+                            DisplayMemberBinding="{Binding wExpiryDateInDoc}"
+                            Header="{x:Static lang:Lang.txtQueryExpiryDateInDoc}" />
+                        <!--  是否有文件  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wRefRIDInDoc"
+                            DisplayMemberBinding="{Binding wRefRIDInDoc}"
+                            Header="{x:Static lang:Lang.txtQueryRefRIDInDoc}" />
+                        <!--  狀態  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wStatus"
+                            DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='COMMON_STATUS'}"
+                            Header="{x:Static lang:Lang.txtQueryStatus}" />
+                        <!--  經手人  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <!--  經手日期  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdDt"
+                            DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                            Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <!--  原有欄位  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wNickname"
+                            DisplayMemberBinding="{Binding wNickname}"
+                            Header="{x:Static lang:Lang.wNickName}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wTelBusiness"
+                            DisplayMemberBinding="{Binding wTelBusiness}"
+                            Header="{x:Static lang:Lang.wTel}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wTelOther"
+                            DisplayMemberBinding="{Binding wTelOther}"
+                            Header="{x:Static lang:Lang.txtQueryTelOther}" />
+                        <GridViewColumn
+                            b:GridViewColumnVisibilityManager.IsVisible="{Binding IsClientSettingInfo}"
+                            DisplayMemberBinding="{Binding wQuantityOfTravelDoc}"
+                            Header="{x:Static lang:Lang.txtQueryQuantityOfTravelDoc}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wNationality"
+                            DisplayMemberBinding="{Binding wNationality}"
+                            Header="{x:Static lang:Lang.txtQueryNationality}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wProvince"
+                            DisplayMemberBinding="{Binding wProvince}"
+                            Header="{x:Static lang:Lang.txtQueryProvince}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wAddress" Header="{x:Static lang:Lang.wAddress}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wAddress}"
+                                        TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wSpeakLangCd"
+                            DisplayMemberBinding="{Binding wSpeakLangCd}"
+                            Header="{x:Static lang:Lang.wLangCd}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

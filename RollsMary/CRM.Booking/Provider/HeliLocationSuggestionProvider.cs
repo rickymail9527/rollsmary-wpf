@@ -13,6 +13,10 @@ namespace CRM.Booking.Provider {
             LocationLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION");
         }
 
+        public HeliLocationSuggestionProvider(IEnumerable<Option> _supplierLst) {
+            this.LocationLst = _supplierLst;
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return LocationLst;
 

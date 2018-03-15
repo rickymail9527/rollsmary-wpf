@@ -52,7 +52,7 @@ AS
                                      INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
                                      INNER JOIN eBooking b ON b.wReqAgentCodeIn=a.wAgentCodeIn
                                      INNER JOIN eBookingRoom br ON br.wBookingRid = b.RowID
-                          WHERE      a.wAgentType = 'GAMBLERS' AND d.wCode = 'DEVELOP' AND d.wUserLineGrp = '' AND br.RowID=@pBookingRoomRowID
+                          WHERE      a.wAgentType = 'GAMBLERS' AND d.wCode = 'DEVELOP' AND d.wUserLineGrp = '' AND br.RowID=@pBookingRoomRowID AND NULLIF(f.wYearMth, '') IS NULL AND NULLIF(l.wYearMth, '') IS NULL
                     )
             SELECT  bh.RowID ,
                     bh.wBookingRid ,
@@ -96,12 +96,9 @@ AS
                     b.wReqDepartment ,
                     b.wReqUserRid ,
                     CASE WHEN ISNULL(ss.wReqByName, '') <> '' THEN ss.wReqByName
-                         WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
-                                                                     ELSE u_req.wCName
-                                                                END
-                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
-                                   ELSE u_crt.wCName
-                              END
+                         WHEN b.wReqDepartment = 'DEVELOP' THEN (CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName ELSE u_req.wCName END)
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName ELSE u_crt.wCName
+                    END
                     END AS wReqByName ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,

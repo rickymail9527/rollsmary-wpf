@@ -2300,6 +2300,7 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcAgentCodeVM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.AgentCode).Any()) {
                     _UcAgentCodeVM = new UserControls.UcAgentViewModel(__ParentFunctionCd);
                     _UcAgentCodeVM.wAgentCodeText = Get_Record(SearchControl.AgentCode).pAgentCode_Text;
+                    _UcAgentCodeVM.IncludeTerminate = "I";
                 }
                 return _UcAgentCodeVM;
             }
@@ -2334,6 +2335,7 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcAgentCodeVM2 == null && SearchPanelModel.Where(q => q.pControl == SearchControl.AgentCode2).Any()) {
                     _UcAgentCodeVM2 = new UserControls.UcAgentViewModel(__ParentFunctionCd);
                     _UcAgentCodeVM2.wAgentCodeText = Get_Record(SearchControl.AgentCode2).pAgentCode_Text;
+                    _UcAgentCodeVM2.IncludeTerminate = "I";
                 }
                 return _UcAgentCodeVM2;
             }

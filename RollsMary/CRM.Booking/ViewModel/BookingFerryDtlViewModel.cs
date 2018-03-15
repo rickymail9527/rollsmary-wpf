@@ -2,6 +2,7 @@
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -28,30 +29,32 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-
     internal class BookingFerryDtlViewModel : BookingBase {
         #region CLEANUP
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             if (_ucStrCounterAndAccountVM != null) {
-                _ucStrCounterAndAccountVM.PropertyChanged -= _ucStrCounterAndAccountVM_PropertyChanged;
-                _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged -= _ucStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
+                _ucStrCounterAndAccountVM.PropertyChanged -= UcStrCounterAndAccountVM_PropertyChanged;
+                _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged -= UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
                 _ucStrCounterAndAccountVM.Cleanup();
             }
 
             if (_ucDebitDateVM != null) {
-                _ucDebitDateVM.PropertyChanged -= _ucDebitDateVM_PropertyChanged;
+                _ucDebitDateVM.PropertyChanged -= UcDebitDateVM_PropertyChanged;
                 _ucDebitDateVM.Cleanup();
             }
+
             if (__ucAdditionalExpensesLstVM != null) {
-                __ucAdditionalExpensesLstVM.PropertyChanged -= __ucAdditionalExpensesLstVM_PropertyChanged;
+                __ucAdditionalExpensesLstVM.PropertyChanged -= UcAdditionalExpensesLstVM_PropertyChanged;
                 __ucAdditionalExpensesLstVM.Cleanup();
             }
+
             if (__ucTaskSheetLstViewModel != null) {
-                __ucTaskSheetLstViewModel.PropertyChanged -= __ucTaskSheetLstViewModel_PropertyChanged;
+                __ucTaskSheetLstViewModel.PropertyChanged -= UcTaskSheetLstViewModel_PropertyChanged;
                 __ucTaskSheetLstViewModel.Cleanup();
                 __ucTaskSheetLstViewModel = null;
             }
+
             if (__ucTravelPackageVM != null) {
                 __ucTravelPackageVM.Cleanup();
                 __ucTravelPackageVM = null;
@@ -63,13 +66,13 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (__ucBookingRelatedExpTranLstVM != null) {
-                __ucBookingRelatedExpTranLstVM.PropertyChanged -= __ucBookingRelatedExpTranLstVM_PropertyChanged;
+                __ucBookingRelatedExpTranLstVM.PropertyChanged -= UcBookingRelatedExpTranLstVM_PropertyChanged;
                 __ucBookingRelatedExpTranLstVM.Cleanup();
                 __ucBookingRelatedExpTranLstVM = null;
             }
 
             if (__ucCashTransferVM != null) {
-                __ucCashTransferVM.PropertyChanged -= __ucCashTransferVM_PropertyChanged;
+                __ucCashTransferVM.PropertyChanged -= UcCashTransferVM_PropertyChanged;
                 __ucCashTransferVM.Cleanup();
                 __ucCashTransferVM = null;
             }
@@ -84,197 +87,303 @@ namespace CRM.Booking.ViewModel {
         #region PRIVATE VARIABLES
         private bool __isInitState = true;
         private const string __errorMessageFormat = "Booking Ferry Detail {0} - {1}";
-        private GetBookingFerryResult _oldBookingFerryResultData;
+        private GetBookingFerryResult __oldBookingFerryResultData;
         private GetBookingResult __oldBookingResult;
         private IBookingRepository __repository;
         private List<GetPassengerDetailsByBookingId_BookingResult> __oldPassengerInfoListData;
-        private List<SeteVoucherResult> __oldVoucherLstData;
+        private ObservableCollection<SeteVoucherResult> __oldVoucherLstData;
         private ObservableCollection<SetAllotmentTicketResult> __oldTicketAllotmentLstData;
+        private GetTicketCollectionResult __oldTicketCollectionResultData;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __oldTicketType = string.Empty;
         private string __originalBookingStatus = string.Empty;
+        private bool __update;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
+        private UcStrCounterAndAccountViewModel _ucStrCounterAndAccountVM;
+        public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
+            get {
+                ///////Load when using control
+                if (_ucStrCounterAndAccountVM == null) {
+                    _ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
+                    _ucStrCounterAndAccountVM.PropertyChanged += UcStrCounterAndAccountVM_PropertyChanged;
+                    _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged += UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
+                }
+                return _ucStrCounterAndAccountVM;
+            }
+            set {
+                if (_ucStrCounterAndAccountVM != null)
+                    _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged -= UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
+
+                Set(() => UcStrCounterAndAccountVM, ref _ucStrCounterAndAccountVM, value);
+
+                if (_ucStrCounterAndAccountVM != null)
+                    _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged += UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
+            }
+        }
+
+        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
+        public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
+            get {
+                if (__ucTaskSheetLstViewModel == null) {
+                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel();
+                    __ucTaskSheetLstViewModel.PropertyChanged += UcTaskSheetLstViewModel_PropertyChanged;
+                }
+
+                return __ucTaskSheetLstViewModel;
+            }
+        }
+
+        private UcTravelPackageViewModel __ucTravelPackageVM;
+        public UcTravelPackageViewModel UcTravelPackageVM {
+            get {
+                if (__ucTravelPackageVM == null) {
+                    __ucTravelPackageVM = new UcTravelPackageViewModel();
+                    __ucTravelPackageVM.PropertyChanged += UcTravelPackageVM_PropertyChanged;
+                }
+                return __ucTravelPackageVM;
+            }
+            set { Set(() => UcTravelPackageVM, ref __ucTravelPackageVM, value); }
+        }
+
+        private UcAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
+        public UcAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
+            get {
+                if (__ucAdditionalExpensesLstVM == null) {
+                    __ucAdditionalExpensesLstVM = new UcAdditionalExpensesLstViewModel();
+                    __ucAdditionalExpensesLstVM.PropertyChanged += UcAdditionalExpensesLstVM_PropertyChanged;
+
+                    __ucAdditionalExpensesLstVM.wOtherExpText = Lang.wAddExp;
+
+                    if (__ucAdditionalExpensesLstVM.AddAdditonalExpensesCmd == null) {
+                        __ucAdditionalExpensesLstVM.AddAdditonalExpensesCmd = new RelayCommand(() => AdditionalDetailsCmd());
+                    }
+
+                    if (__ucAdditionalExpensesLstVM.EditAdditionalExpCmd == null) {
+                        __ucAdditionalExpensesLstVM.EditAdditionalExpCmd = new RelayCommand<object>((param) => EditAdditonalExpenseDetails(param));
+                    }
+
+                    if (__ucAdditionalExpensesLstVM.DeleteAdditionalExpCmd == null) {
+                        __ucAdditionalExpensesLstVM.DeleteAdditionalExpCmd = new RelayCommand<object>((param) => DeleteAdditonalExpenseDetails(param));
+                    }
+                }
+                return __ucAdditionalExpensesLstVM;
+            }
+            set {
+                Set(() => ucAdditionalExpensesLstVM, ref __ucAdditionalExpensesLstVM, value);
+            }
+        }
+
+        private UcBookingRelatedExpTranLstViewModel __ucBookingRelatedExpTranLstVM;
+        public UcBookingRelatedExpTranLstViewModel UcBookingRelatedExpTranVM {
+            get {
+                //Load when using control
+                if (__ucBookingRelatedExpTranLstVM == null) {
+                    __ucBookingRelatedExpTranLstVM = new UcBookingRelatedExpTranLstViewModel();
+                    __ucBookingRelatedExpTranLstVM.PropertyChanged += UcBookingRelatedExpTranLstVM_PropertyChanged;
+                }
+
+                return __ucBookingRelatedExpTranLstVM;
+            }
+        }
+
+        private UcCashTransferViewModel __ucCashTransferVM;
+        public UcCashTransferViewModel UcCashTransferVM {
+            get {
+                //Load when using control
+                if (__ucCashTransferVM == null) {
+                    __ucCashTransferVM = new UcCashTransferViewModel();
+                    __ucCashTransferVM.PropertyChanged += UcCashTransferVM_PropertyChanged;
+
+                    if (__ucCashTransferVM.AddCashTransferCmd == null) {
+                        __ucCashTransferVM.AddCashTransferCmd = new RelayCommand(() => AddCashTransfer());
+                    }
+
+                    if (__ucCashTransferVM.EditCashTransferCmd == null) {
+                        __ucCashTransferVM.EditCashTransferCmd = new RelayCommand<object>((param) => EditCashTransfer(param));
+                    }
+                }
+
+                return __ucCashTransferVM;
+            }
+        }
+
+        private UcDebitDateViewModel _ucDebitDateVM;
+        public UcDebitDateViewModel UCDebitDateVM {
+            get {
+                //Load when using control
+                if (_ucDebitDateVM == null) {
+                    _ucDebitDateVM = new UcDebitDateViewModel();
+                    _ucDebitDateVM.PropertyChanged += UcDebitDateVM_PropertyChanged;
+                }
+                return _ucDebitDateVM;
+            }
+        }
+
+        private UcDocumentLstViewModel __ucDocumentLstViewModel;
+        public UcDocumentLstViewModel UcDocumentLstViewModel {
+            get {
+                if (__ucDocumentLstViewModel == null) {
+                    __ucDocumentLstViewModel = new UcDocumentLstViewModel();
+                    __ucDocumentLstViewModel.PropertyChanged += UcDocumentLstViewModel_PropertyChanged;
+                }
+
+                return __ucDocumentLstViewModel;
+            }
+        }
+
+        private UcPassengerInfoModel _passengerInfoModelData;
+        public UcPassengerInfoModel PassengerInfoModelData {
+            get { return _passengerInfoModelData; }
+            set { Set(() => PassengerInfoModelData, ref _passengerInfoModelData, value); }
+        }
+
+        private ShipSupplierSuggestionProvider __shipSupplierSuggestionProvider;
+        public ShipSupplierSuggestionProvider ShipSupplierSuggestionProvider {
+            get { return __shipSupplierSuggestionProvider ?? (__shipSupplierSuggestionProvider = new ShipSupplierSuggestionProvider()); }
+        }
+
+        private FerryTicketCollPointSuggestionProvider __tcpSuggestionProvider;
+        public FerryTicketCollPointSuggestionProvider TCPSuggestionProvider {
+            get { return __tcpSuggestionProvider ?? (__tcpSuggestionProvider = new FerryTicketCollPointSuggestionProvider()); }
+        }
+
+        private FerryRouteSuggestionProvider __ferryRouteSuggestionProvider;
+        public FerryRouteSuggestionProvider FerryRouteSuggestionProvider {
+            get { return __ferryRouteSuggestionProvider ?? (__ferryRouteSuggestionProvider = new FerryRouteSuggestionProvider()); }
+        }
+
         private ActionBookingFerryRt __actionBookingFerryResultData;
         public ActionBookingFerryRt ActionBookingFerryResultData {
             get { return __actionBookingFerryResultData; }
-            set {
-                Set(() => ActionBookingFerryResultData, ref __actionBookingFerryResultData, value);
-            }
+            set { Set(() => ActionBookingFerryResultData, ref __actionBookingFerryResultData, value); }
         }
 
         private ActionBookingTravelPackageRt __actionBookingTravelPkgResultData;
         public ActionBookingTravelPackageRt ActionBookingTravelPkgResultData {
-            get {
-                if (__actionBookingTravelPkgResultData == null) {
-                    __actionBookingTravelPkgResultData = new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp };
-                }
-                return __actionBookingTravelPkgResultData;
-            }
-            set {
-                Set(() => ActionBookingTravelPkgResultData, ref __actionBookingTravelPkgResultData, value);
-            }
+            get { return __actionBookingTravelPkgResultData ?? (__actionBookingTravelPkgResultData = new ActionBookingTravelPackageRt { bIp = LoginInfo.wCurrentIp }); }
+            set { Set(() => ActionBookingTravelPkgResultData, ref __actionBookingTravelPkgResultData, value); }
         }
 
-        private bool __isAdditionalEnable = false;
+        private bool __isAdditionalEnable;
         public bool IsAdditionalEnable {
-            get { return this.__isAdditionalEnable; }
-            set {
-                Set(() => IsAdditionalEnable, ref __isAdditionalEnable, value);
-            }
+            get { return __isAdditionalEnable; }
+            set { Set(() => IsAdditionalEnable, ref __isAdditionalEnable, value); }
         }
 
-        private bool __isAdditionalExpCancel = false;
+        private bool __isAdditionalExpCancel;
         public bool IsAdditionalExpCancel {
-            get { return this.__isAdditionalExpCancel; }
-            set {
-                Set(() => IsAdditionalExpCancel, ref __isAdditionalExpCancel, value);
-            }
+            get { return __isAdditionalExpCancel; }
+            set { Set(() => IsAdditionalExpCancel, ref __isAdditionalExpCancel, value); }
         }
 
         private bool __isBookingCompleted;
         public bool IsBookingCompleted {
             get { return __isBookingCompleted; }
-            set {
-                Set(() => IsBookingCompleted, ref __isBookingCompleted, value);
-            }
+            set { Set(() => IsBookingCompleted, ref __isBookingCompleted, value); }
         }
 
         private bool __isBookingEnable = true;
         public bool IsBookingEnable {
-            get { return this.__isBookingEnable; }
-            set {
-                Set(() => IsBookingEnable, ref __isBookingEnable, value);
-            }
+            get { return __isBookingEnable; }
+            set { Set(() => IsBookingEnable, ref __isBookingEnable, value); }
         }
 
         private bool __isBookingRelatedEnable = true;
         public bool IsBookingRelatedEnable {
-            get { return this.__isBookingRelatedEnable; }
-            set {
-                Set(() => IsBookingRelatedEnable, ref __isBookingRelatedEnable, value);
-            }
+            get { return __isBookingRelatedEnable; }
+            set { Set(() => IsBookingRelatedEnable, ref __isBookingRelatedEnable, value); }
         }
 
         private bool __isClientEnable = true;
         public bool IsClientEnable {
-            get { return this.__isClientEnable; }
-            set {
-                Set(() => IsClientEnable, ref __isClientEnable, value);
-            }
+            get { return __isClientEnable; }
+            set { Set(() => IsClientEnable, ref __isClientEnable, value); }
         }
 
         private bool __isCurrency;
         public bool IsCurrency {
             get { return __isCurrency; }
-            set {
-                Set(() => IsCurrency, ref __isCurrency, value);
-            }
+            set { Set(() => IsCurrency, ref __isCurrency, value); }
         }
 
         private bool __isDisplayAddionalExpenseMsg;
         public bool IsDisplayAddionalExpenseMsg {
             get { return __isDisplayAddionalExpenseMsg; }
-            set {
-                Set(() => IsDisplayAddionalExpenseMsg, ref __isDisplayAddionalExpenseMsg, value);
-            }
+            set { Set(() => IsDisplayAddionalExpenseMsg, ref __isDisplayAddionalExpenseMsg, value); }
         }
 
         private bool __isNotCancelled;
         public bool IsNotCancelled {
             get { return __isNotCancelled; }
-            set {
-                Set(() => IsNotCancelled, ref __isNotCancelled, value);
-            }
+            set { Set(() => IsNotCancelled, ref __isNotCancelled, value); }
         }
 
         private bool __isPaymentInProgress;
         public bool IsPaymentInProgress {
             get { return __isPaymentInProgress; }
-            set {
-                Set(() => IsPaymentInProgress, ref __isPaymentInProgress, value);
-            }
+            set { Set(() => IsPaymentInProgress, ref __isPaymentInProgress, value); }
         }
 
         private bool __isReceiptShow;
         public bool IsReceiptShow {
-            get { return this.__isReceiptShow; }
-            set {
-                Set(() => IsReceiptShow, ref __isReceiptShow, value);
-            }
+            get { return __isReceiptShow; }
+            set { Set(() => IsReceiptShow, ref __isReceiptShow, value); }
         }
 
         private bool __isRelatedDocumentEnable = true;
         public bool IsRelatedDocumentEnable {
-            get { return this.__isRelatedDocumentEnable; }
-            set {
-                Set(() => IsRelatedDocumentEnable, ref __isRelatedDocumentEnable, value);
-            }
+            get { return __isRelatedDocumentEnable; }
+            set { Set(() => IsRelatedDocumentEnable, ref __isRelatedDocumentEnable, value); }
         }
 
         private bool __isTicketAllotmenEnable = true;
         public bool IsTicketAllotmenEnable {
-            get { return this.__isTicketAllotmenEnable; }
-            set {
-                Set(() => IsTicketAllotmenEnable, ref __isTicketAllotmenEnable, value);
-            }
+            get { return __isTicketAllotmenEnable; }
+            set { Set(() => IsTicketAllotmenEnable, ref __isTicketAllotmenEnable, value); }
         }
 
         private bool __isTicketCollectionEnable;
         public bool IsTicketCollectionEnable {
             get { return __isTicketCollectionEnable; }
-            set {
-                Set(() => IsTicketCollectionEnable, ref __isTicketCollectionEnable, value);
-            }
+            set { Set(() => IsTicketCollectionEnable, ref __isTicketCollectionEnable, value); }
         }
 
         private bool __isTicketEnable = true;
         public bool IsTicketEnable {
-            get { return this.__isTicketEnable; }
-            set {
-                Set(() => IsTicketEnable, ref __isTicketEnable, value);
-            }
+            get { return __isTicketEnable; }
+            set { Set(() => IsTicketEnable, ref __isTicketEnable, value); }
         }
 
         private bool __isucCounterEnable = true;
         public bool IsucCounterEnable {
-            get { return this.__isucCounterEnable; }
-            set {
-                Set(() => IsucCounterEnable, ref __isucCounterEnable, value);
-            }
+            get { return __isucCounterEnable; }
+            set { Set(() => IsucCounterEnable, ref __isucCounterEnable, value); }
         }
 
         private bool __isVoucherEnable = true;
         public bool IsVoucherEnable {
-            get { return this.__isVoucherEnable; }
-            set {
-                Set(() => IsVoucherEnable, ref __isVoucherEnable, value);
-            }
+            get { return __isVoucherEnable; }
+            set { Set(() => IsVoucherEnable, ref __isVoucherEnable, value); }
         }
+
         private bool __isPaymentMethod_DC = true;
         public bool IsPaymentMethod_DC {
-            get { return this.__isPaymentMethod_DC; }
-            set {
-                Set(() => IsPaymentMethod_DC, ref __isPaymentMethod_DC, value);
-            }
+            get { return __isPaymentMethod_DC; }
+            set { Set(() => IsPaymentMethod_DC, ref __isPaymentMethod_DC, value); }
         }
-        private bool __update { get; set; }
 
         private decimal __additionalFee;
         public decimal AdditionalFee {
-            get { return this.__additionalFee; }
-            set {
-                Set(() => AdditionalFee, ref __additionalFee, value);
-            }
+            get { return __additionalFee; }
+            set { Set(() => AdditionalFee, ref __additionalFee, value); }
         }
 
         private decimal __cost;
         public decimal Cost {
             get { return __cost; }
-            set {
-                Set(() => Cost, ref __cost, value);
-            }
+            set { Set(() => Cost, ref __cost, value); }
         }
 
         private decimal? __totalAmount;
@@ -291,7 +400,7 @@ namespace CRM.Booking.ViewModel {
                         case "ST-AP": //Sun Travel-Alipay
                         case "ST-BT": //Sun Travel-Bank Transfer
                         case "ST-CC": //Sun Travel-Credit Card
-                            BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
+                            BookingFerryResultData.wExpAmt = TotalAmount.GetValueOrDefault(0);
                             break;
                         default:
                             BookingFerryResultData.wExpAmt = 0;
@@ -308,7 +417,7 @@ namespace CRM.Booking.ViewModel {
 
         private decimal? __unitPrice;
         public decimal? UnitPrice {
-            get { return this.__unitPrice; }
+            get { return __unitPrice; }
             set {
                 Set(() => UnitPrice, ref __unitPrice, value);
                 if (TicketType == "CO") {
@@ -326,27 +435,23 @@ namespace CRM.Booking.ViewModel {
             get { return __bookingFerryResultData; }
             set {
                 if (__bookingFerryResultData != null)
-                    __bookingFerryResultData.PropertyChanged -= __bookingFerryResultData_PropertyChanged;
+                    __bookingFerryResultData.PropertyChanged -= BookingFerryResultData_PropertyChanged;
 
                 Set(() => BookingFerryResultData, ref __bookingFerryResultData, value);
-                __bookingFerryResultData.PropertyChanged += __bookingFerryResultData_PropertyChanged;
+                __bookingFerryResultData.PropertyChanged += BookingFerryResultData_PropertyChanged;
             }
         }
 
         private GetBookingResult __bookingResultData;
         public GetBookingResult BookingResultData {
             get { return __bookingResultData; }
-            set {
-                Set(() => BookingResultData, ref __bookingResultData, value);
-            }
+            set { Set(() => BookingResultData, ref __bookingResultData, value); }
         }
 
         private GetBookingResult __objBookingResultData;
         public GetBookingResult ObjBookingResultData {
             get { return __objBookingResultData; }
-            set {
-                Set(() => ObjBookingResultData, ref __objBookingResultData, value);
-            }
+            set { Set(() => ObjBookingResultData, ref __objBookingResultData, value); }
         }
 
         private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
@@ -356,15 +461,8 @@ namespace CRM.Booking.ViewModel {
 
         private GetFerryDetailsByPackageIdResult __getFerryDetailsByPackageIdResultData;
         public GetFerryDetailsByPackageIdResult GetFerryDetailsByPackageIdResultData {
-            get {
-                if (__getFerryDetailsByPackageIdResultData == null) {
-                    __getFerryDetailsByPackageIdResultData = new GetFerryDetailsByPackageIdResult();
-                }
-                return __getFerryDetailsByPackageIdResultData;
-            }
-            set {
-                Set(() => GetFerryDetailsByPackageIdResultData, ref __getFerryDetailsByPackageIdResultData, value);
-            }
+            get { return __getFerryDetailsByPackageIdResultData ?? (__getFerryDetailsByPackageIdResultData = new GetFerryDetailsByPackageIdResult()); }
+            set { Set(() => GetFerryDetailsByPackageIdResultData, ref __getFerryDetailsByPackageIdResultData, value); }
         }
 
         private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
@@ -375,114 +473,12 @@ namespace CRM.Booking.ViewModel {
         private GetTicketCollectionResult __ticketCollectionResultData;
         public GetTicketCollectionResult TicketCollectionResultData {
             get { return __ticketCollectionResultData; }
-            set {
-                Set(() => TicketCollectionResultData, ref __ticketCollectionResultData, value);
-            }
-        }
-
-        private GetTicketCollectionResult __ticketCollectionResultOldData { get; set; }
-
-        private ICommand __addAllotmentCmd;
-        public ICommand AddAllotmentCmd {
-            get {
-                if (__addAllotmentCmd == null) {
-                    __addAllotmentCmd = new RelayCommand(() => AddTicketAllotment());
-                }
-                return __addAllotmentCmd;
-            }
-        }
-
-        private ICommand __addPassengerInfocmd;
-        public ICommand AddPassengerInfoCmd {
-            get {
-                if (__addPassengerInfocmd == null) {
-                    __addPassengerInfocmd = new RelayCommand(() => AddPassengerInfo());
-                }
-                return __addPassengerInfocmd;
-            }
-        }
-
-        private ICommand __addVoucherCmd;
-        public ICommand AddVoucherCmd {
-            get {
-                if (__addVoucherCmd == null) {
-                    __addVoucherCmd = new RelayCommand(() => AddVoucher());
-                }
-                return __addVoucherCmd;
-            }
-        }
-
-        private ICommand __deletePassengerInfocmd;
-        public ICommand DeletePassengerInfoCmd {
-            get {
-                if (__deletePassengerInfocmd == null) {
-                    __deletePassengerInfocmd = new RelayCommand<object>((param) => DeletePassengerInfo(param));
-                }
-                return __deletePassengerInfocmd;
-            }
-        }
-
-        private ICommand __editPassengerInfocmd;
-        public ICommand EditPassengerInfoCmd {
-            get {
-                if (__editPassengerInfocmd == null) {
-                    __editPassengerInfocmd = new RelayCommand<object>((param) => EditPassengerInfo(param));
-                }
-                return __editPassengerInfocmd;
-            }
-        }
-
-        private ICommand __getTicketTypeSelectedCommand;
-        public ICommand GetTicketTypeSelectedCommand {
-            get {
-                if (__getTicketTypeSelectedCommand == null) {
-                    __getTicketTypeSelectedCommand = new RelayCommand<object>((param) => SelectValue((param as string)));
-                }
-                return __getTicketTypeSelectedCommand;
-            }
-        }
-
-        private ICommand __openRelatedCashTransferCommand;
-        public ICommand OpenRelatedCashTransferCommand {
-            get {
-                if (__openRelatedCashTransferCommand == null) {
-                    __openRelatedCashTransferCommand = new RelayCommand(() => OpenRelatedCashTransfer());
-                }
-                return __openRelatedCashTransferCommand;
-            }
-        }
-
-        private ICommand __removeTicketAllotment;
-        public ICommand removeTicketAllotment {
-            get {
-                if (__removeTicketAllotment == null)
-                    __removeTicketAllotment = new RelayCommand<object>((param) => RemoveTicketAllotment(param));
-                return __removeTicketAllotment;
-            }
-        }
-
-        private ICommand __removeVoucher;
-        public ICommand removeVoucher {
-            get {
-                if (__removeVoucher == null)
-                    __removeVoucher = new RelayCommand<object>((param) => RemoveVoucher(param));
-                return __removeVoucher;
-            }
-        }
-
-        private ICommand _copyOrder;
-        public ICommand CopyOrder {
-            get {
-                if (_copyOrder == null) {
-                    _copyOrder = new RelayCommand<object>((param) => CopyOrderData(param));
-                }
-                return _copyOrder;
-            }
+            set { Set(() => TicketCollectionResultData, ref __ticketCollectionResultData, value); }
         }
 
         private int? __quantity;
         public int? Quantity {
-            get { return this.__quantity; }
+            get { return __quantity; }
             set {
                 decimal oldQuantity = __quantity.HasValue && __quantity.Value > 0 ? __quantity.Value : 1;
                 Set(() => Quantity, ref __quantity, value);
@@ -512,75 +508,56 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<GetPassengerDetailsByBookingId_BookingResult> __getPassengerDetailsByBookingIdResult;
         public ObservableCollection<GetPassengerDetailsByBookingId_BookingResult> GetPassengerDetailsByBookingIdResult {
-            get { return this.__getPassengerDetailsByBookingIdResult; }
-            set {
-                Set(() => GetPassengerDetailsByBookingIdResult, ref __getPassengerDetailsByBookingIdResult, value);
-            }
+            get { return __getPassengerDetailsByBookingIdResult; }
+            set { Set(() => GetPassengerDetailsByBookingIdResult, ref __getPassengerDetailsByBookingIdResult, value); }
         }
 
         private ObservableCollection<Option> __giftReasonLst;
         public ObservableCollection<Option> GiftReasonLst {
-            get { return this.__giftReasonLst; }
-            set {
-                Set(() => GiftReasonLst, ref __giftReasonLst, value);
-            }
+            get { return __giftReasonLst; }
+            set { Set(() => GiftReasonLst, ref __giftReasonLst, value); }
         }
 
         private ObservableCollection<Option> __travelAgencyLst;
         public ObservableCollection<Option> TravelAgencyLst {
-            get { return this.__travelAgencyLst; }
-            set {
-                Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
-                RaisePropertyChanged("TravelAgencyLst");
-            }
+            get { return __travelAgencyLst; }
+            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
 
         private ObservableCollection<Option> _currencyLst;
         public ObservableCollection<Option> CurrencyLst {
-            get { return this._currencyLst; }
-            set {
-                Set(() => CurrencyLst, ref _currencyLst, value);
-            }
+            get { return _currencyLst; }
+            set { Set(() => CurrencyLst, ref _currencyLst, value); }
         }
 
         private ObservableCollection<Option> _paymentMethodLst;
         public ObservableCollection<Option> PaymentMethodLst {
-            get { return this._paymentMethodLst; }
-            set {
-                Set(() => PaymentMethodLst, ref _paymentMethodLst, value);
-            }
+            get { return _paymentMethodLst; }
+            set { Set(() => PaymentMethodLst, ref _paymentMethodLst, value); }
         }
 
-        private ObservableCollection<Option> _routeLst;
+        private ObservableCollection<Option> __routeLst;
         public ObservableCollection<Option> RouteLst {
-            get { return this._routeLst; }
-            set {
-                Set(() => RouteLst, ref _routeLst, value);
-            }
+            get { return __routeLst; }
+            set { Set(() => RouteLst, ref __routeLst, value); }
         }
 
         private ObservableCollection<Option> _ticketCollectionPointLst;
         public ObservableCollection<Option> TicketCollectionPointLst {
-            get { return this._ticketCollectionPointLst; }
-            set {
-                Set(() => TicketCollectionPointLst, ref _ticketCollectionPointLst, value);
-            }
+            get { return _ticketCollectionPointLst; }
+            set { Set(() => TicketCollectionPointLst, ref _ticketCollectionPointLst, value); }
         }
 
         private ObservableCollection<Option> _ticketTypeLst;
         public ObservableCollection<Option> TicketTypeLst {
-            get { return this._ticketTypeLst; }
-            set {
-                Set(() => TicketTypeLst, ref _ticketTypeLst, value);
-            }
+            get { return _ticketTypeLst; }
+            set { Set(() => TicketTypeLst, ref _ticketTypeLst, value); }
         }
 
         private ObservableCollection<Option> _travelClassLst;
         public ObservableCollection<Option> TravelClassLst {
-            get { return this._travelClassLst; }
-            set {
-                Set(() => TravelClassLst, ref _travelClassLst, value);
-            }
+            get { return _travelClassLst; }
+            set { Set(() => TravelClassLst, ref _travelClassLst, value); }
         }
 
         private ObservableCollection<SetAllotmentTicketResult> __TicketAllotmentLstData;
@@ -603,7 +580,7 @@ namespace CRM.Booking.ViewModel {
 
         private Option __selectedRoute;
         public Option SelectedRoute {
-            get { return this.__selectedRoute; }
+            get { return __selectedRoute; }
             set {
                 Set(() => SelectedRoute, ref __selectedRoute, value);
                 RouteRID = value != null && value.Key != " " ? Convert.ToInt64(value.Key) : 0;
@@ -612,7 +589,7 @@ namespace CRM.Booking.ViewModel {
 
         private Option __selectedSupplier;
         public Option SelectedSupplier {
-            get { return this.__selectedSupplier; }
+            get { return __selectedSupplier; }
             set {
                 Set(() => SelectedSupplier, ref __selectedSupplier, value);
                 if (BookingFerryResultData != null) { BookingFerryResultData.wTravelAgencyRid = value != null ? Convert.ToInt64(value.Key) : 0; }
@@ -621,9 +598,7 @@ namespace CRM.Booking.ViewModel {
 
         private Option __selectedTicCollPoint;
         public Option SelectedTicCollPoint {
-            get {
-                return __selectedTicCollPoint;
-            }
+            get { return __selectedTicCollPoint; }
             set {
                 Set(() => SelectedTicCollPoint, ref __selectedTicCollPoint, value);
                 if (TicketCollectionResultData != null) {
@@ -636,9 +611,7 @@ namespace CRM.Booking.ViewModel {
         private string __selectedCollPointAddress;
         public string SelectedCollPointAddress {
             get { return __selectedCollPointAddress; }
-            set {
-                Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value);
-            }
+            set { Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value); }
         }
 
         private string __addionalExpInProgressMsg;
@@ -681,19 +654,16 @@ namespace CRM.Booking.ViewModel {
                     case "OS": //Oversea
                         BookingFerryResultData.wExpAmt = 0;
                         break;
-
                     case "DA": //Debit in account
                     case "ST-CASH": //Sun Travel-Cash
                     case "ST-AP": //Sun Travel-Alipay
                     case "ST-BT": //Sun Travel-Bank Transfer
                     case "ST-CC": //Sun Travel-Credit Card
-                        BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
+                        BookingFerryResultData.wExpAmt = TotalAmount.GetValueOrDefault(0);
                         break;
-
                     case "GC": //Gifts from company
-                        BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
+                        BookingFerryResultData.wExpAmt = TotalAmount.GetValueOrDefault(0);
                         break;
-
                     default:
                         BookingFerryResultData.wExpAmt = 0;
                         break;
@@ -716,9 +686,7 @@ namespace CRM.Booking.ViewModel {
         private string __refNo;
         public string RefNo {
             get { return __refNo; }
-            set {
-                Set(() => RefNo, ref __refNo, value);
-            }
+            set { Set(() => RefNo, ref __refNo, value); }
         }
 
         private string __ticketType;
@@ -745,182 +713,34 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private UcAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
-        public UcAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
-            get {
-                if (__ucAdditionalExpensesLstVM == null) {
-                    __ucAdditionalExpensesLstVM = new UcAdditionalExpensesLstViewModel();
-                    __ucAdditionalExpensesLstVM.PropertyChanged += __ucAdditionalExpensesLstVM_PropertyChanged;
-
-                    __ucAdditionalExpensesLstVM.wOtherExpText = Lang.wAddExp;
-
-                    if (__ucAdditionalExpensesLstVM.AddAdditonalExpensesCmd == null) {
-                        __ucAdditionalExpensesLstVM.AddAdditonalExpensesCmd = new RelayCommand(() => AdditionalDetailsCmd());
-                    }
-
-                    if (__ucAdditionalExpensesLstVM.EditAdditionalExpCmd == null) {
-                        __ucAdditionalExpensesLstVM.EditAdditionalExpCmd = new RelayCommand<object>((param) => EditAdditonalExpenseDetails(param));
-                    }
-
-                    if (__ucAdditionalExpensesLstVM.DeleteAdditionalExpCmd == null) {
-                        __ucAdditionalExpensesLstVM.DeleteAdditionalExpCmd = new RelayCommand<object>((param) => DeleteAdditonalExpenseDetails(param));
-                    }
-                }
-                return __ucAdditionalExpensesLstVM;
-            }
-            set {
-                Set(() => ucAdditionalExpensesLstVM, ref __ucAdditionalExpensesLstVM, value);
-            }
-        }
-
-        private UcBookingRelatedExpTranLstViewModel __ucBookingRelatedExpTranLstVM;
-        public UcBookingRelatedExpTranLstViewModel UcBookingRelatedExpTranVM {
-            get {
-                //Load when using control
-                if (__ucBookingRelatedExpTranLstVM == null) {
-                    __ucBookingRelatedExpTranLstVM = new UcBookingRelatedExpTranLstViewModel();
-                    __ucBookingRelatedExpTranLstVM.PropertyChanged += __ucBookingRelatedExpTranLstVM_PropertyChanged;
-                }
-
-                return __ucBookingRelatedExpTranLstVM;
-            }
-        }
-
-        private UcCashTransferViewModel __ucCashTransferVM;
-        public UcCashTransferViewModel UcCashTransferVM {
-            get {
-                //Load when using control
-                if (__ucCashTransferVM == null) {
-                    __ucCashTransferVM = new UcCashTransferViewModel();
-                    __ucCashTransferVM.PropertyChanged += __ucCashTransferVM_PropertyChanged;
-
-                    if (__ucCashTransferVM.AddCashTransferCmd == null) {
-                        __ucCashTransferVM.AddCashTransferCmd = new RelayCommand(() => AddCashTransfer());
-                    }
-
-                    if (__ucCashTransferVM.EditCashTransferCmd == null) {
-                        __ucCashTransferVM.EditCashTransferCmd = new RelayCommand<object>((param) => EditCashTransfer(param));
-                    }
-                }
-
-                return __ucCashTransferVM;
-            }
-        }
-
-        private UcDebitDateViewModel _ucDebitDateVM;
-        public UcDebitDateViewModel UCDebitDateVM {
-            get {
-                //Load when using control
-                if (_ucDebitDateVM == null) {
-                    _ucDebitDateVM = new UcDebitDateViewModel();
-                    _ucDebitDateVM.PropertyChanged += _ucDebitDateVM_PropertyChanged;
-                }
-                return _ucDebitDateVM;
-            }
-        }
-
-        private UcDocumentLstViewModel __ucDocumentLstViewModel;
-        public UcDocumentLstViewModel UcDocumentLstViewModel {
-            get {
-                if (__ucDocumentLstViewModel == null) {
-                    __ucDocumentLstViewModel = new UcDocumentLstViewModel();
-                    __ucDocumentLstViewModel.PropertyChanged += __ucDocumentLstViewModel_PropertyChanged;
-                }
-
-                return __ucDocumentLstViewModel;
-            }
-        }
-
-        private UcPassengerInfoModel _passengerInfoModelData;
-        public UcPassengerInfoModel PassengerInfoModelData {
-            get { return _passengerInfoModelData; }
-            set {
-                Set(() => PassengerInfoModelData, ref _passengerInfoModelData, value);
-            }
-        }
-
         private string _passengerStatus;
         public string PassengerStatus {
             get { return _passengerStatus; }
-            set {
-                Set(() => PassengerStatus, ref _passengerStatus, value);
-            }
+            set { Set(() => PassengerStatus, ref _passengerStatus, value); }
         }
+
         private string _routeName;
         public string RouteName {
             get { return _routeName; }
-            set {
-                Set(() => RouteName, ref _routeName, value);
-            }
+            set { Set(() => RouteName, ref _routeName, value); }
         }
+
         private string _supplierName;
         public string SupplierName {
             get { return _supplierName; }
-            set {
-                Set(() => SupplierName, ref _supplierName, value);
-            }
+            set { Set(() => SupplierName, ref _supplierName, value); }
         }
+
         private string _ticCollPointName;
         public string TicCollPointName {
             get { return _ticCollPointName; }
-            set {
-                Set(() => TicCollPointName, ref _ticCollPointName, value);
-            }
-        }
-        private UcStrCounterAndAccountViewModel _ucStrCounterAndAccountVM;
-        public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
-            get {
-                ///////Load when using control
-                if (_ucStrCounterAndAccountVM == null) {
-                    _ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
-                    _ucStrCounterAndAccountVM.PropertyChanged += _ucStrCounterAndAccountVM_PropertyChanged;
-                    _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged += _ucStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
-                }
-                return _ucStrCounterAndAccountVM;
-            }
-            set {
-                if (_ucStrCounterAndAccountVM != null)
-                    _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged -= _ucStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
-
-                Set(() => UcStrCounterAndAccountVM, ref _ucStrCounterAndAccountVM, value);
-
-                if (_ucStrCounterAndAccountVM != null)
-                    _ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged += _ucStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
-            }
-        }
-
-        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
-        public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
-            get {
-                if (__ucTaskSheetLstViewModel == null) {
-                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel();
-                    __ucTaskSheetLstViewModel.PropertyChanged += __ucTaskSheetLstViewModel_PropertyChanged;
-                }
-
-                return __ucTaskSheetLstViewModel;
-            }
-        }
-
-        private UcTravelPackageViewModel __ucTravelPackageVM;
-        public UcTravelPackageViewModel UcTravelPackageVM {
-            get {
-                if (__ucTravelPackageVM == null) {
-                    __ucTravelPackageVM = new UcTravelPackageViewModel();
-                    __ucTravelPackageVM.PropertyChanged += __ucTravelPackageVM_PropertyChanged;
-                }
-                return __ucTravelPackageVM;
-            }
-            set {
-                Set(() => UcTravelPackageVM, ref __ucTravelPackageVM, value);
-            }
+            set { Set(() => TicCollPointName, ref _ticCollPointName, value); }
         }
 
         private Visibility __isVisAddMode;
         public Visibility IsVisAddMode {
             get { return __isVisAddMode; }
-            set {
-                Set(() => IsVisAddMode, ref __isVisAddMode, value);
-            }
+            set { Set(() => IsVisAddMode, ref __isVisAddMode, value); }
         }
 
         private Visibility __isVisPaymentMethod_DC = Visibility.Collapsed;
@@ -942,6 +762,58 @@ namespace CRM.Booking.ViewModel {
         }
         #endregion PROPERTY
 
+        #region ICOMMAND
+        private ICommand __addAllotmentCmd;
+        public ICommand AddAllotmentCmd {
+            get { return __addAllotmentCmd ?? (__addAllotmentCmd = new RelayCommand(() => AddTicketAllotment())); }
+        }
+
+        private ICommand __addPassengerInfocmd;
+        public ICommand AddPassengerInfoCmd {
+            get { return __addPassengerInfocmd ?? (__addPassengerInfocmd = new RelayCommand(() => AddPassengerInfo())); }
+        }
+
+        private ICommand __addVoucherCmd;
+        public ICommand AddVoucherCmd {
+            get { return __addVoucherCmd ?? (__addVoucherCmd = new RelayCommand(() => AddVoucher())); }
+        }
+
+        private ICommand __deletePassengerInfocmd;
+        public ICommand DeletePassengerInfoCmd {
+            get { return __deletePassengerInfocmd ?? (__deletePassengerInfocmd = new RelayCommand<object>((param) => DeletePassengerInfo(param))); }
+        }
+
+        private ICommand __editPassengerInfocmd;
+        public ICommand EditPassengerInfoCmd {
+            get { return __editPassengerInfocmd ?? (__editPassengerInfocmd = new RelayCommand<object>((param) => EditPassengerInfo(param))); }
+        }
+
+        private ICommand __getTicketTypeSelectedCommand;
+        public ICommand GetTicketTypeSelectedCommand {
+            get { return __getTicketTypeSelectedCommand ?? (__getTicketTypeSelectedCommand = new RelayCommand<object>((param) => SelectValue((param as string)))); }
+        }
+
+        private ICommand __openRelatedCashTransferCommand;
+        public ICommand OpenRelatedCashTransferCommand {
+            get { return __openRelatedCashTransferCommand ?? (__openRelatedCashTransferCommand = new RelayCommand(() => OpenRelatedCashTransfer())); }
+        }
+
+        private ICommand __removeTicketAllotment;
+        public ICommand removeTicketAllotment {
+            get { return __removeTicketAllotment ?? (__removeTicketAllotment = new RelayCommand<object>((param) => RemoveTicketAllotment(param))); }
+        }
+
+        private ICommand __removeVoucher;
+        public ICommand removeVoucher {
+            get { return __removeVoucher ?? (__removeVoucher = new RelayCommand<object>((param) => RemoveVoucher(param))); }
+        }
+
+        private ICommand _copyOrder;
+        public ICommand CopyOrder {
+            get { return _copyOrder ?? (_copyOrder = new RelayCommand<object>((param) => CopyOrderData(param))); }
+        }
+        #endregion
+
         #region CONSTRUCTOR
         public BookingFerryDtlViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
@@ -949,170 +821,81 @@ namespace CRM.Booking.ViewModel {
         #endregion CONSTRUCTOR
 
         #region OVERRIDE FUNCTIONS
-        protected override long? BookingRefRid => this.BookingFerryResultData?.wBookingRid;
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.BOOKINGFERRYDTL;
+            ModuleTitle = "BOOKINGFERRYDTL";
+            TitleName = Lang.typeBOOKINGFERRYDTL_Core;
 
-        protected override GetBookingReceiptRt GetBookingReceiptRt() {
-            return new GetBookingReceiptRt {
-                FunctionCd = this.FunctionCd,
-                CustomerName = this.UcStrCounterAndAccountVM.wOwnerName,
-                CustomerPhone = this.UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                CreateUsrName = this.BookingFerryResultData.wCreatedByCName, //經手人為建立者
-                ReceitNo = this.BookingFerryResultData.wRefNo,  //發票單號為eBooking.wRefNo
-                CurrencyType = this.BookingFerryResultData.wCurrCode,
-                PayMethod = this.PaymentMethodLst.FirstOrDefault(item => item.Key == this.PaymentMethod)?.Title?.Replace($"{this.PaymentMethod} - ", ""),
-                Bookings = new BookingRt[] {
-                    new BookingRt {
-                        BookingRid = this.BookingRefRid,
-                        BookingRefNo = this.BookingFerryResultData.wRefNo,
-                        BookingType = Lang.wFerryTicket,
-                        UnitPrice = this.UnitPrice,
-                        Quantity = this.Quantity,
-                        DebitDate = this.UCDebitDateVM.wDebitDate,
-                        Contents = new BookingFerryInfo[] {
-                            new BookingFerryInfo {
-                                TicketType = this.TicketTypeLst.FirstOrDefault(item => item.Key == this.TicketType)?.Title?.Replace($"{this.TicketType} - ", ""),
-                                Route =  this.SelectedRoute?.Title?.Split(',').Last().Trim(),
-                                TravalClass = this.TravelClassLst.FirstOrDefault(item => item.Key == this.FerryClassCd)?.Title?.Replace($"{this.FerryClassCd} - ", ""),
-                                DepartureDateTime = BookingFerryResultData.wDepartDt
-                            }
-                        }
-                    }
-                }
-            };
+            base.Set_ViewModel();
         }
 
-        public override bool Before_CloseCommand() {
-            if (!IsDirty) {
-                if ((_oldBookingFerryResultData != null) && (_oldBookingFerryResultData.wReceiptNo != BookingFerryResultData.wReceiptNo ||
-                    _oldBookingFerryResultData.wOrderNo != BookingFerryResultData.wOrderNo ||
-                    _oldBookingFerryResultData.wDepartDt != BookingFerryResultData.wDepartDt ||
-                    _oldBookingFerryResultData.wExpAmt != BookingFerryResultData.wExpAmt ||
-                    _oldBookingFerryResultData.wUseBlackCard != BookingFerryResultData.wUseBlackCard ||
-                    _oldBookingFerryResultData.wWaived != BookingFerryResultData.wWaived ||
-                    _oldBookingFerryResultData.wRemark != BookingFerryResultData.wRemark))
-                    IsDirty = true;
-            }
-            if (!IsDirty) IsDirty = IsTicketCollectionChanged();
-            if (!IsDirty) IsDirty = CompareVoucherChanges();
-            if (!IsDirty) IsDirty = IsAllotmentChanged();
+        public override void Preload() {
+            //2017-8-8 Fix新加的Role 當不點選權限時，會出現頁面可點，但Click后沒反應的現象，所以去掉true的command設定
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
 
-            return base.Before_CloseCommand();
+            this.OnLoaded();
         }
 
-        public override bool Before_SaveCommand() {
-            if (!BeforeSaveBookingResult()) {
-                return false;
-            } else if (!BeforeSaveBookingFerryResult()) {
-                return false;
-            }
-            if (!UCDebitDateVM.ValidateCancelStatus(BookingFerryResultData.wBookingStatus, Lang.wBookingFerry)) {
-                return false;
-            }
+        private async void OnLoaded() {
+            this.IsBusy = true;
 
-            ShowAddionalExpInProgressMsg(true);
+            __oldBookingResult = new GetBookingResult();
+            __oldBookingFerryResultData = new GetBookingFerryResult();
+            __oldTicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
+            __oldTicketCollectionResultData = new GetTicketCollectionResult();
+            this.VoucherLstData = new ObservableCollection<SeteVoucherResult>();
+            this.TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
+            this.ActionBookingFerryResultData = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
+            this.BookingResultData = new GetBookingResult();
+            this.BookingFerryResultData = new GetBookingFerryResult();
+            this.TicketCollectionResultData = new GetTicketCollectionResult();
+            this.RemoveVoucherLstData = new ObservableCollection<SeteVoucherResult>();
 
-            return base.Before_SaveCommand();
-        }
+            await this.LoadDropDownData();
 
-        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            IsAdditionalExpCancel = false;
-            if (pRtn != null) {
-                if (string.Equals(pFunctionCd, "BOOKINGFERRYTICKETALLOTMENT")) {
-                    AddTicketAllotmentLstData(pRtn);
-                } else if (string.Equals(pFunctionCd, "VOUCHERLST") && ((string.IsNullOrEmpty(pRtn.bFunctionCd)) || (!pRtn.bFunctionCd.ToLower().Equals("additionalexpensedtl")))) {
-                    AddVoucherLstData(pRtn);
-                }
-            }
-            if (pRtnType == PopupResultType.Cancel && string.Equals(pFunctionCd, "ADDITIONALEXPENSEDTL")) {
-                IsAdditionalExpCancel = true;
-            }
-            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
-        }
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = ParamIn.bRowID;
 
-        public async override void Preload() {
-            //Convert GetBookingFerry_MasterResult to GetBookingFerryResult, which come from worklog
-            if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
-                ParamIn.bData = Utils.CopyTo<object, GetBookingFerryResult>(ParamIn.bData);
+                bool hasError = await this.LoadData(pBookingRid);
 
-            //工作日誌、不達標【相關訂務】
-            if (ParamIn.bActionType == ActionType.UPDATE && new[] { "TaskSheetDtl", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
-                ParamIn.bData = null;
-                var result = await Task.Factory.StartNew(() => this.__repository.GetBookingFerry(new GetBookingFerryRt() {
-                    pBookingRefRid = ParamIn.bRowID,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                }));
-                if (result.msg == "OK") {
-                    if (result.wLst?.Any() == true) {
-                        ParamIn.bData = result.wLst.FirstOrDefault();
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, result.msg);
-                }
-
-                //No Record, close the detail window
-                if (ParamIn.bData == null) {
+                if (hasError) {
                     base.PopupClose();
                     return;
                 }
             }
-            // If this is null then featch value.
-            if (UcStrCounterAndAccountVM == null)
-                UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
 
             UcStrCounterAndAccountVM.IsInitState = true;
             UcStrCounterAndAccountVM.IsUpdate = false;
             __ucTravelPackageVM.IsInitState = true;
-            _oldBookingFerryResultData = new GetBookingFerryResult();
-            VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-            __ticketCollectionResultOldData = new GetTicketCollectionResult();
-            TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-            __oldTicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-
-            List<Task> _taskList = new List<Task>();
-            LoadData(_taskList);
-            Task.WaitAll(_taskList.ToArray());
-
-            //2017-8-8 Fix新加的Role 當不點選權限時，會出現頁面可點，但Click后沒反應的現象，所以去掉true的command設定
-            Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            Set_CommandEnable(CommandLst.AddCommand, false);
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            // Set_CommandEnable(CommandLst.SaveCommand, true);
-            ActionBookingFerryResultData = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
-            BookingResultData = new GetBookingResult();
-            __oldBookingResult = new GetBookingResult();
-            BookingFerryResultData = new GetBookingFerryResult();
-            TicketCollectionResultData = new GetTicketCollectionResult();
-            RemoveVoucherLstData = new ObservableCollection<SeteVoucherResult>();
             IsVisAddMode = Visibility.Collapsed;
             IsShowCopy = Visibility.Hidden;
-            if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("FerryTravelPackage")) {
+
+            if (ParamIn.bPageActionType?.ToString() == "FerryTravelPackage") {
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                     EnableFerryFieldsForTravelPkg();
-                    if (ParamIn != null && ParamIn.bData != null) {
+
+                    if (ParamIn?.bData != null) {
                         ActionBookingTravelPkgResultData = (ParamIn.bData as ActionBookingTravelPackageRt);
                         UcStrCounterAndAccountVM.IsEnable = true;
                         UCDebitDateVM.IsEnable = true;
-                        //BookingFerryResultData.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
-                        //if (BookingFerryResultData.wCurrCode == null) {
-                        //    _oldBookingFerryResultData.wCurrCode = BookingFerryResultData.wCurrCode;
-                        //}
-                        UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                        UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                         if (ActionBookingTravelPkgResultData != null) {
                             UcTravelPackageVM.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
                             BookingResultData.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
                             await LoadBookingDetailsByTravelPackage(ActionBookingTravelPkgResultData);
                         }
+
                         PaymentMethod = "TP";
-                        Quantity = 1;
-                        FerryClassCd = "";
-                        TicketType = "";
-                        RefNo = "";
+                        FerryClassCd = string.Empty;
+                        TicketType = string.Empty;
+                        RefNo = string.Empty;
                         Cost = 0;
-                        UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                        Quantity = 1;
+                        UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                         BookingFerryResultData = new GetBookingFerryResult() {
                             wQuantity = 1,
                             wCost = 0,
@@ -1126,30 +909,26 @@ namespace CRM.Booking.ViewModel {
                             wReceiptNo = "",
                             wBookingStatus = "P",
                             wCurrCode = LoginInfo.wCurrCode,
-                            wDepartDt = RollsMary.Share.Utils.Now
+                            wDepartDt = DateTime.Now
                         };
                         KeepOldValues();
                     }
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     EnableFerryFieldsForTravelPkg();
+
                     GetFerryDetailsByPackageIdResultData = (ParamIn.bData as GetFerryDetailsByPackageIdResult);
                     if (GetFerryDetailsByPackageIdResultData != null) {
                         UCDebitDateVM.Status = GetFerryDetailsByPackageIdResultData.wBookingStatus;
                         BookingResultData.wTravePkgRid = GetFerryDetailsByPackageIdResultData.wTravePkgRid;
-                        await LoadBookingDetailsByTravelPackage(GetFerryDetailsByPackageIdResultData);
 
-                        //test
-                        GetBookingFerryRp _rp = __repository.GetBookingFerry(new GetBookingFerryRt() { pBookingRefRid = GetFerryDetailsByPackageIdResultData.wBookingRid, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                        if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
-                            BookingFerryResultData = _rp.wLst.FirstOrDefault();
-                        }
+                        await LoadBookingDetailData();
+                        LoadFerryBookingDetailsByTravelPkg(GetFerryDetailsByPackageIdResultData);
 
-                        _taskList = new List<Task>();
-                        _taskList.Add(Task.Factory.StartNew(() => LoadFerryBookingDetailsByTravelPkg(GetFerryDetailsByPackageIdResultData)));
-                        _taskList.Add(Task.Factory.StartNew(() => LoadOtherDataByTravelPkg(GetFerryDetailsByPackageIdResultData)));
-                        _taskList.Add(Task.Factory.StartNew(() => LoadPersonDetails(GetFerryDetailsByPackageIdResultData.wBookingRid)));
-                        _taskList.Add(Task.Factory.StartNew(() => LoadAdditionalExpenseDetails(GetFerryDetailsByPackageIdResultData.wBookingRid)));
-                        Task.WaitAll(_taskList.ToArray());
+                        UCDebitDateVM.UcUpdatedbyVM.wUpdByCName = GetFerryDetailsByPackageIdResultData.wUpdByCName;
+                        UCDebitDateVM.UcUpdatedbyVM.wUpdDt = GetFerryDetailsByPackageIdResultData.wUpdDt;
+                        UCDebitDateVM.UcUpdatedbyVM.wCreateDate = GetFerryDetailsByPackageIdResultData.wCrtDt;
+                        UCDebitDateVM.UcUpdatedbyVM.wCreatedByCName = GetFerryDetailsByPackageIdResultData.wCreatedByCName;
+                        UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
 
                         //Related Booking & Booking Related Expenses Transaction
                         if (GetFerryDetailsByPackageIdResultData.wBookingRid > 0) {
@@ -1170,24 +949,29 @@ namespace CRM.Booking.ViewModel {
                         if (!string.IsNullOrEmpty(GetFerryDetailsByPackageIdResultData.wRefNo)) {
                             RefNo = Lang.wBookingRefNo + " " + GetFerryDetailsByPackageIdResultData.wRefNo;
                         }
+
+                        //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                        if (BookingResultData?.wDepositAmt == 0 && GetFerryDetailsByPackageIdResultData?.wBookingStatus == "P") {
+                            BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                            UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                        }
+
                         KeepOldValues();
                     }
                 }
             } else {
-                if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                if (ParamIn.bActionType == ActionType.INSERT) {
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    BookingFerryResultData.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault(); ;
-                    //if (BookingFerryResultData.wCurrCode == null) {
+                    //BookingFerryResultData.wCurrCode = SysInfo.mServiceCounter.FirstOrDefault(item => item.RowID == LoginInfo.wServiceCounterRid)?.wCurrCode;
                     BookingFerryResultData.wCurrCode = "HKD";
-                    //}
                     PaymentMethod = "DA";
                     Quantity = 1;
                     FerryClassCd = "";
                     TicketType = "";
                     RefNo = "";
                     Cost = 0;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     BookingFerryResultData = new GetBookingFerryResult() {
                         wQuantity = 1,
                         wCost = 0,
@@ -1201,38 +985,32 @@ namespace CRM.Booking.ViewModel {
                         wReceiptNo = "",
                         wBookingStatus = "P",
                         wCurrCode = LoginInfo.wCurrCode,
-                        wDepartDt = RollsMary.Share.Utils.Now
+                        wDepartDt = DateTime.Now
                     };
 
                     KeepOldValues();
                     KeepOldBookingObj();
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    //IsShowCopy = Visibility.Visible;
-                    // Get Booking Visa Object when comes from voucher
-                    //Rewrite: The Loading Part is totally rubbish & no hope
-                    long _bookingRid = (ParamIn.bData is GetBookingFerryResult) ? (ParamIn.bData as GetBookingFerryResult).wBookingRid : ParamIn.bRowID;
-                    GetBookingFerryRp _rp = __repository.GetBookingFerry(new GetBookingFerryRt() { pBookingRefRid = _bookingRid, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                    if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
-                        ParamIn.bData = BookingFerryResultData = _rp.wLst.FirstOrDefault();
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                        IsShowCopy = Visibility.Visible;
                     }
-
-                    //BookingFerryResultData = ParamIn.bData as GetBookingFerryResult;
                     RefNo = Lang.wBookingRefNo + " " + BookingFerryResultData.wRefNo;
                     UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
+                    UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
                     UCDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingFerryResultData.wUpdByCName;
                     UCDebitDateVM.UcUpdatedbyVM.wUpdDt = BookingFerryResultData.wUpdDt;
                     UCDebitDateVM.UcUpdatedbyVM.wCreateDate = BookingFerryResultData.wCrtDt;
                     UCDebitDateVM.UcUpdatedbyVM.wCreatedByCName = BookingFerryResultData.wCreatedByCName;
-                    UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
-                    LoadPersonDetails(BookingFerryResultData.wBookingRid);
-                    await GetBooking();
-                    _taskList = new List<Task>();
-                    _taskList.Add(Task.Factory.StartNew(() => GetAllotmentTicket()));
-                    _taskList.Add(Task.Factory.StartNew(() => LoadVoucher(BookingFerryResultData.wBookingRid)));
-                    _taskList.Add(Task.Factory.StartNew(() => GetTicketCollection()));
-                    _taskList.Add(Task.Factory.StartNew(() => LoadAdditionalExpenseDetails(BookingFerryResultData.wBookingRid)));
-                    Task.WaitAll(_taskList.ToArray());
+                    PaymentMethod = BookingFerryResultData.wPaymentMethod;
+                    // Update eBooking View
+                    await LoadBookingDetailData();
+
+                    //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                    if (BookingResultData?.wDepositAmt == 0 && BookingFerryResultData?.wBookingStatus == "P") {
+                        BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                        UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                    }
 
                     //Related Booking & UC TaskSheetLst & Booking Releated Expenses Transaction
                     if (BookingFerryResultData.wBookingRid > 0) {
@@ -1258,7 +1036,7 @@ namespace CRM.Booking.ViewModel {
 
                     RouteRID = BookingFerryResultData.wRouteRid;
                     if (RouteRID > 0 && RouteLst != null && RouteLst.Count > 0) {
-                        SelectedRoute = RouteLst.Where(dl => dl.Key == RouteRID.ToString()).FirstOrDefault();
+                        SelectedRoute = RouteLst.FirstOrDefault(item => item.Key == RouteRID.ToString());
                     }
 
                     /**********请不要随便修改以下代码的顺序***********/
@@ -1290,7 +1068,7 @@ namespace CRM.Booking.ViewModel {
                     }
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
 
                     RouteRID = BookingFerryResultData.wRouteRid;
                     if (RouteRID > 0 && RouteLst != null && RouteLst.Count > 0) {
@@ -1309,16 +1087,14 @@ namespace CRM.Booking.ViewModel {
                     ParamIn.bActionType = ActionType.INSERT;
                 }
             }
+
             // SMS
             __originalBookingStatus = BookingFerryResultData.wBookingStatus;
-            this.Set_ViewModel();
             __update = true;
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                (string.Equals(this.BookingStatus, "P", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(this.BookingStatus, "A", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(this.BookingStatus, "I", StringComparison.OrdinalIgnoreCase)));
-            //if (BookingFerryResultData != null)
-            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
 
             //设置InitState=true时，必须先update view，否则可能会影响到数据（例如：户主电话）
             System.Windows.Forms.Application.DoEvents();
@@ -1336,8 +1112,212 @@ namespace CRM.Booking.ViewModel {
             }
             if (PaymentMethod == "DC" && UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count > 0)
                 IsPaymentMethod_DC = false;
-            UcStrCounterAndAccountVM.IsInitState = false;
+
             base.Preload();
+            UcStrCounterAndAccountVM.IsInitState = false;
+            this.IsBusy = false;
+        }
+
+        protected override void PreCheckUpdateActionBar() {
+            if (BookingFerryResultData != null && !string.IsNullOrEmpty(BookingFerryResultData.wRefNo)) {
+                if (TicketCollectionResultData != null && TicketCollectionResultData.wIsCollected == null)
+                    IsCollected = false;
+                else
+                    IsCollected = true;
+
+                /*------- Status Management Comman Code Started ----*/
+                TypeOfBooking = BookingType.FERRY;
+                BookingStatus = BookingFerryResultData.wBookingStatus;
+                UpdateActionBarStausButtonHandler();
+                /*------- Status Management Comman Code Ended ----*/
+            }
+
+            if (BookingFerryResultData != null)
+                LockUnLockFields(BookingFerryResultData.wBookingStatus);
+            if (BookingFerryResultData != null && BookingFerryResultData.wBookingStatus != null
+                && BookingFerryResultData.wBookingStatus.ToLower().Equals("rf")) {
+                UCDebitDateVM.IsEnableCancelDebitDate = false;
+            }
+
+            base.PreCheckUpdateActionBar();
+        }
+
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                if ((__oldBookingFerryResultData != null) && (__oldBookingFerryResultData.wReceiptNo != BookingFerryResultData.wReceiptNo ||
+                    __oldBookingFerryResultData.wOrderNo != BookingFerryResultData.wOrderNo ||
+                    __oldBookingFerryResultData.wDepartDt != BookingFerryResultData.wDepartDt ||
+                    __oldBookingFerryResultData.wExpAmt != BookingFerryResultData.wExpAmt ||
+                    __oldBookingFerryResultData.wUseBlackCard != BookingFerryResultData.wUseBlackCard ||
+                    __oldBookingFerryResultData.wWaived != BookingFerryResultData.wWaived ||
+                    __oldBookingFerryResultData.wRemark != BookingFerryResultData.wRemark))
+                    IsDirty = true;
+            }
+            if (!IsDirty) IsDirty = IsTicketCollectionChanged();
+            if (!IsDirty) IsDirty = CompareVoucherChanges();
+            if (!IsDirty) IsDirty = IsAllotmentChanged();
+
+            return base.Before_CloseCommand();
+        }
+
+        public override void Run_CancelCommand() {
+            BookingFerryResultData.wBookingStatus = "CL";
+            UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
+            BookingResultData.wCancelDt = DateTime.Now.Date;
+            BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;
+            UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
+            BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
+            BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
+            UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
+            UCDebitDateVM.IsCancelDebitVisible = false;
+            UCDebitDateVM.IsCancelVisible = true;
+
+            base.Run_CancelCommand();
+        }
+
+        public override void Run_RefundCommand() {
+            BookingFerryResultData.wBookingStatus = "RF";
+            UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
+            BookingResultData.wCancelDebitDt = DateTime.Now.Date;
+            BookingResultData.wCancelDt = DateTime.Now.Date;
+            UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
+            UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
+            BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;
+            BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
+            BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
+            UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
+            UCDebitDateVM.IsCancelVisible = true;
+            UCDebitDateVM.IsCancelDebitVisible = true;
+            base.Run_RefundCommand();
+        }
+
+        public override void Run_ConfirmPaymentCommand() {
+            string tempStatus = BookingFerryResultData.wBookingStatus;
+            BookingFerryResultData.wBookingStatus = "C";
+            if (BeforeSaveBookingResult() && BeforeSaveBookingFerryResult() && UCDebitDateVM.ValidateCancelStatus(BookingFerryResultData.wBookingStatus, Lang.wBookingFerry)) {
+                //取消按金金額
+                UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
+                UCDebitDateVM.IsOtherReasonVisible = false;
+                UCDebitDateVM.IsCancelVisible = false;
+
+                base.Run_ConfirmPaymentCommand();
+            } else {
+                BookingFerryResultData.wBookingStatus = tempStatus;
+            }
+        }
+
+        public override void Run_DelCommand() {
+            try {
+                GetBookingFerryResult result = __oldBookingFerryResultData;
+                ActionBookingFerryRt _rt = new ActionBookingFerryRt();
+                ActionBookingFerryResultData = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
+                ActionBookingFerryResultData.pBookingFerryResult = new GetBookingFerryResult();
+                SetFerryBookingDetails(result);
+                SetBookingFerryActivityLogForDelete(result);
+                LoadAllotment(result);
+                this.LoadVoucherCallback(LoadVoucher(result.wBookingRid));
+                if (VoucherLstData?.Count > 0)
+                    ActionBookingFerryResultData.pEVoucherResult = VoucherLstData.ToArray();
+
+                if (TicketAllotmentLstData?.Count > 0) {
+                    ActionBookingFerryResultData.pAllotmentTicketResult = TicketAllotmentLstData.ToArray();
+                }
+                _rt = ActionBookingFerryResultData;
+                _rt.bActionType = 'D';
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
+
+                __repository.ActionBookingFerry(_rt, ActionType.DELETE);
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", ex.Message));
+            }
+
+            base.Run_CloseCommand();
+        }
+
+        public override void Run_ResetCommand() {
+            base.Run_ResetCommand();
+        }
+
+        public override void Run_TicketCollectionCommand() {
+            if (string.IsNullOrWhiteSpace(TicketCollectionResultData.wTicCollPoint)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wTicketCollectionPoint)));
+            } else {
+                TicketCollectionResultData.wIsCollected = "true";
+                TicketCollectionResultData.wCollDate = DateTime.Now;
+                TicketCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.IsOtherReasonVisible = false;
+                UCDebitDateVM.IsCancelDebitVisible = false;
+                UCDebitDateVM.IsCancelVisible = false;
+            }
+        }
+
+        public override void Run_UnqualifiedCommand() {
+            if (this.BookingFerryResultData?.wBookingRid > 0) {
+                var _result = new GetUnqualifiedResult {
+                    wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
+                    wBookingRid = this.BookingFerryResultData.wBookingRid,
+                    wBookingType = "eBooking"
+                };
+
+                ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
+                CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT, true, false);
+
+                if (_param.bRefNo == "UNQUILIFED" && _param.bRowID > 0) {
+                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.Ext2Command, false);
+                    Set_CommandEnable(CommandLst.Ext3Command, false);
+
+                    BookingFerryResultData.wBookingStatus = "UQ";
+                    UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
+                    UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
+                    UCDebitDateVM.IsOtherReasonVisible = false;
+                    UCDebitDateVM.IsCancelVisible = false;
+                }
+            }
+
+            base.Run_UnqualifiedCommand();
+        }
+
+        public override bool Before_SaveCommand() {
+            if (!BeforeSaveBookingResult()) {
+                return false;
+            } else if (!BeforeSaveBookingFerryResult()) {
+                return false;
+            }
+            if (!UCDebitDateVM.ValidateCancelStatus(BookingFerryResultData.wBookingStatus, Lang.wBookingFerry)) {
+                return false;
+            }
+
+            ShowAddionalExpInProgressMsg(true);
+
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+            SaveBookingResults();
+
+            base.Run_SaveCommand();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            IsAdditionalExpCancel = false;
+            if (pRtn != null) {
+                if (string.Equals(pFunctionCd, "BOOKINGFERRYTICKETALLOTMENT")) {
+                    AddTicketAllotmentLstData(pRtn);
+                } else if (string.Equals(pFunctionCd, "VOUCHERLST") && ((string.IsNullOrEmpty(pRtn.bFunctionCd)) || (!pRtn.bFunctionCd.ToLower().Equals("additionalexpensedtl")))) {
+                    AddVoucherLstData(pRtn);
+                }
+            }
+            if (pRtnType == PopupResultType.Cancel && string.Equals(pFunctionCd, "ADDITIONALEXPENSEDTL")) {
+                IsAdditionalExpCancel = true;
+            }
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -1360,188 +1340,43 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        public override void Run_CancelCommand() {
-            BookingFerryResultData.wBookingStatus = "CL";
-            //BookingFerryResultData.wStatusName = "Cancelled";
-            UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
-            BookingResultData.wCancelDt = RollsMary.Share.Utils.Now;
-            BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;
-            UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
-            BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
-            BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
-            UcStrCounterAndAccountVM.wDepositAmt = 0;
-            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
-            //if (BookingFerryResultData != null)
-            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
+        #region Booking Receipt
+        protected override long? BookingRefRid => this.BookingFerryResultData?.wBookingRid;
 
-            UCDebitDateVM.IsCancelDebitVisible = false;
-            UCDebitDateVM.IsCancelVisible = true;
-
-            base.Run_CancelCommand();
-        }
-
-        public override void Run_ConfirmPaymentCommand() {
-            string tempStatus = BookingFerryResultData.wBookingStatus;
-            BookingFerryResultData.wBookingStatus = "C";
-            if (BeforeSaveBookingResult() && BeforeSaveBookingFerryResult() && UCDebitDateVM.ValidateCancelStatus(BookingFerryResultData.wBookingStatus, Lang.wBookingFerry)) {
-                //取消按金金額
-                UcStrCounterAndAccountVM.wDepositAmt = 0;
-                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
-
-                //if (BookingFerryResultData != null)
-                //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
-
-                UCDebitDateVM.IsOtherReasonVisible = false;
-                UCDebitDateVM.IsCancelVisible = false;
-
-                base.Run_ConfirmPaymentCommand();
-            } else {
-                BookingFerryResultData.wBookingStatus = tempStatus;
-            }
-        }
-
-        public override void Run_DelCommand() {
-            try {
-                GetBookingFerryResult result = _oldBookingFerryResultData;
-                ActionBookingFerryRt _rt = new ActionBookingFerryRt();
-                ActionBookingFerryResultData = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
-                ActionBookingFerryResultData.pBookingFerryResult = new GetBookingFerryResult();
-                VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-                SetFerryBookingDetails(result);
-                SetBookingFerryActivityLogForDelete(result);
-                loadAllotment(result);
-                LoadVoucher(result.wBookingRid);
-                if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                    ActionBookingFerryResultData.pEVoucherResult = VoucherLstData.ToArray();
+        protected override GetBookingReceiptRt GetBookingReceiptRt() {
+            return new GetBookingReceiptRt {
+                FunctionCd = this.FunctionCd,
+                CustomerName = this.UcStrCounterAndAccountVM.wOwnerName,
+                CustomerPhone = this.UcStrCounterAndAccountVM.wOwnerAuthTelephone,
+                CreateUsrName = this.BookingFerryResultData.wCreatedByCName, //經手人為建立者
+                ReceitNo = this.BookingFerryResultData.wRefNo,  //發票單號為eBooking.wRefNo
+                CurrencyType = this.BookingFerryResultData.wCurrCode,
+                PayMethod = this.PaymentMethodLst.FirstOrDefault(item => item.Key == this.PaymentMethod)?.Title?.Replace($"{this.PaymentMethod} - ", ""),
+                Bookings = new BookingRt[] {
+                    new BookingRt {
+                        BookingRid = this.BookingRefRid,
+                        BookingRefNo = this.BookingFerryResultData.wRefNo,
+                        BookingType = Lang.wFerryTicket,
+                        UnitPrice = this.UnitPrice,
+                        Quantity = this.Quantity,
+                        DebitDate = this.UCDebitDateVM.wDebitDate,
+                        Contents = new BookingFerryInfo[] {
+                            new BookingFerryInfo {
+                                TicketType = this.TicketTypeLst.FirstOrDefault(item => item.Key == this.TicketType)?.Title?.Replace($"{this.TicketType} - ", ""),
+                                Route =  this.SelectedRoute?.Title?.Split(',').Last().Trim(),
+                                TravalClass = this.TravelClassLst.FirstOrDefault(item => item.Key == this.FerryClassCd)?.Title?.Replace($"{this.FerryClassCd} - ", ""),
+                                DepartureDateTime = BookingFerryResultData.wDepartDt
+                            }
+                        }
+                    }
                 }
-                if (TicketAllotmentLstData != null) {
-                    ActionBookingFerryResultData.pAllotmentTicketResult = TicketAllotmentLstData.ToArray();
-                }
-                _rt = ActionBookingFerryResultData;
-                _rt.bActionType = 'D';
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bNonceToken = __nonceGuid;
-                _rt.bIp = LoginInfo.wCurrentIp;
-
-                ActionBookingFerryRp _rp = __repository.ActionBookingFerry(_rt, ActionType.DELETE);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", ex.Message));
-            }
-
-            base.Run_DelCommand();
-            base.Run_CloseCommand();
+            };
         }
-
-        public override void Run_RefundCommand() {
-            BookingFerryResultData.wBookingStatus = "RF";
-            UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
-            // BookingFerryResultData.wStatusName = "Refunded";
-            BookingResultData.wCancelDebitDt = DateTime.Now.Date;
-            BookingResultData.wCancelDt = DateTime.Now.Date;
-            UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
-            UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
-            BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;
-            BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
-            BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
-            UcStrCounterAndAccountVM.wDepositAmt = 0;
-            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
-            //if (BookingFerryResultData != null)
-            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
-
-            UCDebitDateVM.IsCancelVisible = true;
-            UCDebitDateVM.IsCancelDebitVisible = true;
-            base.Run_RefundCommand();
-        }
-
-        public override void Run_ResetCommand() {
-            base.Run_ResetCommand();
-        }
-
-        public override void Run_SaveCommand() {
-            SaveBookingResults();
-
-            base.Run_SaveCommand();
-        }
-
-        public override void Run_TicketCollectionCommand() {
-            if (string.IsNullOrWhiteSpace(TicketCollectionResultData.wTicCollPoint)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wTicketCollectionPoint)));
-                return;
-            }
-            TicketCollectionResultData.wIsCollected = "true";
-            TicketCollectionResultData.wCollDate = RollsMary.Share.Utils.Now;
-            TicketCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
-
-            //if (BookingFerryResultData != null)
-            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
-            UCDebitDateVM.IsOtherReasonVisible = false;
-            UCDebitDateVM.IsCancelDebitVisible = false;
-            UCDebitDateVM.IsCancelVisible = false;
-        }
-
-        public override void Run_UnqualifiedCommand() {
-            if (this.BookingFerryResultData?.wBookingRid > 0) {
-                var _result = new GetUnqualifiedResult {
-                    wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
-                    wBookingRid = this.BookingFerryResultData.wBookingRid,
-                    wBookingType = "eBooking"
-                };
-
-                ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
-                CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT, true, false);
-
-                if (_param.bRefNo == "UNQUILIFED" && _param.bRowID > 0) {
-                    //BookingFerryResultData.wUnqualifiedRid = _param.bRowID;
-                    Set_CommandEnable(CommandLst.Ext1Command, false);
-                    Set_CommandEnable(CommandLst.Ext2Command, false);
-                    Set_CommandEnable(CommandLst.Ext3Command, false);
-
-                    BookingFerryResultData.wBookingStatus = "UQ";
-                    // BookingFerryResultData.wStatusName = "Unqualified";
-                    UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
-                    UcStrCounterAndAccountVM.wDepositAmt = 0;
-                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
-                    UCDebitDateVM.IsOtherReasonVisible = false;
-                    UCDebitDateVM.IsCancelVisible = false;
-                }
-            }
-            //if (BookingFerryResultData != null)
-            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
-            base.Run_UnqualifiedCommand();
-        }
-
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.BOOKINGFERRYDTL;
-            ModuleTitle = "BOOKINGFERRYDTL";
-            TitleName = Lang.typeBOOKINGFERRYDTL_Core;
-
-            if (BookingFerryResultData != null && !string.IsNullOrEmpty(BookingFerryResultData.wRefNo)) {
-                if (TicketCollectionResultData != null && TicketCollectionResultData.wIsCollected == null)
-                    IsCollected = false;
-                else
-                    IsCollected = true;
-
-                /*------- Status Management Comman Code Started ----*/
-                TypeOfBooking = BookingType.FERRY;
-                BookingStatus = BookingFerryResultData.wBookingStatus;
-                UpdateActionBarStausButtonHandler();
-                /*------- Status Management Comman Code Ended ----*/
-            }
-
-            if (BookingFerryResultData != null)
-                LockUnLockFields(BookingFerryResultData.wBookingStatus);
-            if (BookingFerryResultData != null && BookingFerryResultData.wBookingStatus != null
-                && BookingFerryResultData.wBookingStatus.ToLower().Equals("rf")) {
-                UCDebitDateVM.IsEnableCancelDebitDate = false;
-            }
-
-            base.Set_ViewModel();
-        }
+        #endregion
         #endregion OVERRIDE FUNCTIONS
 
-        #region EVENTS
-        private void __bookingFerryResultData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        #region PROPERTY CHANGED EVENTS
+        private void BookingFerryResultData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wDepartDt":
                     if (TicketType != null && TicketType != "CO" && TicketType != "T") {
@@ -1554,27 +1389,27 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void __ucAdditionalExpensesLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcAdditionalExpensesLstVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("ucAdditionalExpensesLstViewModel" + "_" + e.PropertyName);
         }
 
-        private void __ucBookingRelatedExpTranLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcBookingRelatedExpTranLstVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcBookingRelatedExpTranLstViewModel" + "_" + e.PropertyName);
         }
 
-        private void __ucCashTransferVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void UcCashTransferVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcCashTransferViewModel" + "_" + e.PropertyName);
         }
 
-        private void __ucDocumentLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcDocumentLstViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcDocumentLstViewModel" + "_" + e.PropertyName);
         }
 
-        private void __ucTaskSheetLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcTaskSheetLstViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcTaskSheetLstViewModel" + "_" + e.PropertyName);
         }
 
-        private void __ucTravelPackageVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcTravelPackageVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "IsUseTravelPackage":
                     if (BookingFerryResultData.wBookingStatus == null || BookingFerryResultData.wBookingStatus == "P") {
@@ -1587,22 +1422,22 @@ namespace CRM.Booking.ViewModel {
                     }
                     break;
             }
-            if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
-                UcTravelPackageVM.SelectedEventCode = UcTravelPackageVM.EventCodeLst.Where(obj => obj.Key == UcTravelPackageVM.wEventCodeRid.ToString()).FirstOrDefault();
+            if (UcTravelPackageVM.EventCodeLst?.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
+                UcTravelPackageVM.SelectedEventCode = UcTravelPackageVM.EventCodeLst.FirstOrDefault(item => item.Key == UcTravelPackageVM.wEventCodeRid.ToString());
             }
 
             RaisePropertyChanged("UcTravelPackageViewModel" + "_" + e.PropertyName);
         }
 
-        private void _ucDebitDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcDebitDateVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcTravelPackageViewModel" + "_" + e.PropertyName);
         }
 
-        private void _ucStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcStrCounterAndAccountVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
         }
 
-        private void _ucStrCounterAndAccountVM_UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
                     TaskSheetLstRt.pRelateAgentCodeIn = _ucStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
@@ -1612,6 +1447,499 @@ namespace CRM.Booking.ViewModel {
         #endregion EVENTS
 
         #region ASYNC CALLS
+        private async Task LoadDropDownData() {
+            try {
+                ObservableCollection<Option> _currencyLst = null;
+                ObservableCollection<Option> _ticketTypeLst = null;
+                ObservableCollection<Option> _travelClassLst = null;
+                ObservableCollection<Option> _paymentMethodLst = null;
+                ObservableCollection<Option> _giftReasonLst = null;
+                ObservableCollection<Option> _routeLst = null;
+                ObservableCollection<Option> _ticketCollectionPointLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _currencyLst = Utils.GetLookupList(CRMConstant.Currency),
+                        () => _ticketTypeLst = Utils.GetLookupList(CRMConstant.FerryTicketType),
+                        () => _travelClassLst = Utils.GetLookupList(CRMConstant.FerryClass),
+                        () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
+                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
+                        () => _travelAgencyLst = this.LoadTravelAgency(),
+                        () => _routeLst = this.LoadRouteData(),
+                        () => _ticketCollectionPointLst = this.LoadTicketCollectionPoint(),
+                        () => this.ShipSupplierSuggestionProvider.LoadData(),
+                        () => this.TCPSuggestionProvider.LoadData(),
+                        () => this.FerryRouteSuggestionProvider.LoadData());
+                });
+
+                CurrencyLst = _currencyLst;
+                TicketTypeLst = _ticketTypeLst;
+                TravelClassLst = _travelClassLst;
+                PaymentMethodLst = _paymentMethodLst;
+                GiftReasonLst = _giftReasonLst;
+                TravelAgencyLst = _travelAgencyLst;
+
+                RouteLst = _routeLst;
+                if (RouteRID > 0 && RouteLst?.Count > 0) {
+                    SelectedRoute = RouteLst.FirstOrDefault(item => item.Key == RouteRID.ToString());
+                }
+
+                TicketCollectionPointLst = _ticketCollectionPointLst;
+                if (!string.IsNullOrEmpty(TicketCollectionResultData?.wTicCollPoint)) {
+                    SelectedTicCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResultData.wTicCollPoint);
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingFerry, ParamIn.bActionType.ToString(), e.Message));
+            }
+        }
+
+        private ObservableCollection<Option> LoadRouteData() {
+            var _routeLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
+            var _lst = Common.GetRouteLst();
+            if (_lst?.Count > 0) {
+                _routeLst.AddRange(_lst.Where(item => item.wVehicle == "FERRY" && item.wStatus == 'A')
+                                       .Select(item => new Option {
+                                           Key = item.RowID.ToString(),
+                                           KeyID = item.RowID,
+                                           Title = $"{item.wRouteFromCode}{(item.wIsTwoWay == 'Y' ? "<->" : "->")}{item.wRouteToCode}, {item.wRouteFrom}{(item.wIsTwoWay == 'Y' ? "<->" : "->")}{item.wRouteTo}"
+                                       }));
+            }
+
+            return _routeLst;
+        }
+
+        private ObservableCollection<Option> LoadTicketCollectionPoint() {
+            var _tcpLst = new ObservableCollection<Option> { new Option { Key = " ", Title = string.Empty, wDescr = string.Empty } };
+            var _lst = Common.GetTicketCollectionPointLst();
+            if (_lst?.Count > 0) {
+                _tcpLst.AddRange(_lst.Where(item => item.wHasFerryTic == 'Y').Select(item => new Option { Key = item.wCode, Title = item.wCode + " - " + item.wName, wDescr = item.wAddress }));
+            }
+
+            return _tcpLst;
+        }
+
+        private ObservableCollection<Option> LoadTravelAgency() {
+            var _travelAgencyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
+            var _rt = new GetTravelAgencyListRt() {
+                pStatus = 'A',
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = __repository.GetTravelAgencyList(_rt);
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
+                _travelAgencyLst.AddRange(_rp.wLst.Where(item => item.wIsShip == 'Y').Select(item => new Option { Key = item.RowID.ToString(), Title = item.wCode + " - " + item.wName }));
+
+            return _travelAgencyLst;
+        }
+
+        private async Task<bool> LoadData(long pBookingRid) {
+            bool hasError = false;
+
+            if (pBookingRid > 0) {
+                try {
+                    GetBookingRp _bookingRp = null;
+                    GetBookingFerryRp _ferryRp = null;
+
+                    await Task.Factory.StartNew(() => {
+                        Parallel.Invoke(
+                            () => _bookingRp = LoadBookingData(pBookingRid),
+                            () => _ferryRp = LoadBookingFerryData(pBookingRid));
+                    });
+
+                    if (!hasError)
+                        hasError = this.LoadBookingDataCallback(_bookingRp);
+
+                    if (!hasError)
+                        hasError = this.LoadBookingFerryDataCallback(_ferryRp);
+
+                    // load eBooking、eBookingFerry失敗，不再load其他數據
+                    if (!hasError) {
+                        GetAllotmentTicketRp _allotmentTicketRp = null;
+                        GeteVoucherRp _voucherRp = null;
+                        GetTicketCollectionRp _ticketCollectionRp = null;
+                        GetAdditionalExpensesByBookingIdRp _addExpRp = null;
+                        GetPassengerDetailsByBookingIdRp _passengerRp = null;
+
+                        await Task.Factory.StartNew(() => {
+                            Parallel.Invoke(
+                                () => _allotmentTicketRp = LoadAllotmentTicket(pBookingRid),
+                                () => _voucherRp = LoadVoucher(pBookingRid),
+                                () => _ticketCollectionRp = LoadTicketCollection(pBookingRid),
+                                () => _addExpRp = LoadAdditionalExpenseDetails(pBookingRid),
+                                () => _passengerRp = LoadPersonDetails(pBookingRid));
+                        });
+
+                        this.LoadAllotmentTicketCallback(_allotmentTicketRp);
+                        this.LoadVoucherCallback(_voucherRp);
+                        this.LoadTicketCollectionCallback(_ticketCollectionRp);
+                        this.LoadAdditionalExpenseDetailsCallback(_addExpRp);
+                        this.LoadPersonDetailsCallback(_passengerRp);
+                    }
+                } catch (Exception e) {
+                    hasError = true;
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingFerry, ParamIn.bActionType.ToString(), e.Message));
+                }
+            } else {
+                hasError = true;
+                ShowMessage(DialogType.Error, string.Format(Lang.txtBookingNoError, pBookingRid));
+            }
+
+            return hasError;
+        }
+
+        private GetBookingRp LoadBookingData(long pBookingRid) {
+            var _rt = new GetBookingRt() {
+                pBookingId = pBookingRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pBookingRid <= 0 ? null : __repository.GetBooking(_rt);
+        }
+
+        private bool LoadBookingDataCallback(GetBookingRp _rp) {
+            bool hasError = true;
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        BookingResultData = _rp.wLst.First(); // eBooking Record
+                        hasError = false;
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                }
+            }
+
+            return hasError;
+        }
+
+        private GetBookingFerryRp LoadBookingFerryData(long pBookingRid) {
+            var _rt = new GetBookingFerryRt() {
+                pBookingRefRid = pBookingRid,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pBookingRid <= 0 ? null : __repository.GetBookingFerry(_rt);
+        }
+
+        private bool LoadBookingFerryDataCallback(GetBookingFerryRp _rp) {
+            bool hasError = true;
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        BookingFerryResultData = _rp.wLst.First(); // eBookingFerry Record
+                        if (!string.IsNullOrEmpty(BookingFerryResultData.wDepartDateTime))
+                            BookingFerryResultData.wDepartDt = Convert.ToDateTime(BookingFerryResultData.wDepartDateTime);
+
+                        hasError = false;
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                }
+            }
+
+            return hasError;
+        }
+
+        private GetAllotmentTicketRp LoadAllotmentTicket(long pBookingRid) {
+            var _rt = new GetAllotmentTicketRt {
+                pwBookingRid = pBookingRid,
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return pBookingRid <= 0 ? null : __repository.GetAllotmentTicket(_rt);
+
+        }
+
+        private void LoadAllotmentTicketCallback(GetAllotmentTicketRp _rp) {
+            TicketAllotmentLstData = this.ParseAllotmentTicketLst(_rp?.wLst);
+            __oldTicketAllotmentLstData = this.ParseAllotmentTicketLst(_rp?.wLst);
+        }
+
+        private GeteVoucherRp LoadVoucher(long pBookingRid) {
+            var _rt = new GeteVoucherRt() {
+                pwBookingRid = pBookingRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pBookingRid <= 0 ? null : __repository.GeteVoucher(_rt);
+        }
+
+        private void LoadVoucherCallback(GeteVoucherRp _rp) {
+            VoucherLstData = this.ParseVocherLst(_rp?.wLst);
+            __oldVoucherLstData = this.ParseVocherLst(_rp?.wLst);
+        }
+
+        private GetTicketCollectionRp LoadTicketCollection(long pBookingRid) {
+            var _rt = new GetTicketCollectionRt() {
+                pwBookingRid = pBookingRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pBookingRid <= 0 ? null : __repository.GetTicketCollection(_rt);
+        }
+
+        private void LoadTicketCollectionCallback(GetTicketCollectionRp _rp) {
+            if (_rp?.wLst?.Length > 0) {
+                TicketCollectionResultData = _rp.wLst.FirstOrDefault();
+                if (!string.IsNullOrEmpty(TicketCollectionResultData.wCollDateTime))
+                    TicketCollectionResultData.wCollDate = Convert.ToDateTime(TicketCollectionResultData.wCollDateTime);
+
+                if (!string.IsNullOrEmpty(TicketCollectionResultData.wTicCollPoint) && TicketCollectionPointLst?.Count > 0) {
+                    SelectedTicCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResultData.wTicCollPoint);
+                }
+
+                __oldTicketCollectionResultData = (GetTicketCollectionResult)RollsMary.Share.Utils.CloneObject(TicketCollectionResultData);
+            }
+        }
+
+        private GetAdditionalExpensesByBookingIdRp LoadAdditionalExpenseDetails(long pBookingRId) {
+            var _rt = new GetAdditionalExpensesByBookingIdRt {
+                pwBookingId = pBookingRId,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                pLangcd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pBookingRId <= 0 ? null : __repository.GetAdditionalExpensesByBookingId(_rt);
+        }
+
+        private async void LoadAdditionalExpenseDetailsCallback(GetAdditionalExpensesByBookingIdRp _addExpRp) {
+            if (_addExpRp?.msg == "OK" && _addExpRp.wLst.Length > 0) {
+                if (ucAdditionalExpensesLstVM.AdditionalExpensesList == null)
+                    ucAdditionalExpensesLstVM.AdditionalExpensesList = new List<AdditionalExpensesDetails>();
+
+                var tmpAddExpLst = new List<AdditionalExpensesDetails>();
+                AdditionalExpensesDetails tmpAdditionalExpenseInfo = null;
+                foreach (var item in _addExpRp.wLst) {
+                    tmpAdditionalExpenseInfo = new AdditionalExpensesDetails();
+                    tmpAdditionalExpenseInfo.RowID = item.RowID;
+                    tmpAdditionalExpenseInfo.wDebitDate = item.wDebitDate;
+                    tmpAdditionalExpenseInfo.wDebitServiceCounter = item.wDebitServiceCounter;
+                    tmpAdditionalExpenseInfo.wDebitAccount = item.wDebitAccount;
+                    tmpAdditionalExpenseInfo.wDebitClient = item.wDebitClient;
+                    tmpAdditionalExpenseInfo.PaymentMethodName = item.PaymentMethodName;
+                    tmpAdditionalExpenseInfo.wExpenseTypeName = item.wExpenseTypeName;
+                    tmpAdditionalExpenseInfo.wExpenseSubtypeName = item.wExpenseSubtypeName;
+                    tmpAdditionalExpenseInfo.wTotalAmt = item.wTotalAmt;
+                    tmpAdditionalExpenseInfo.wOrderNo = item.wOrderNo;
+                    tmpAdditionalExpenseInfo.wBookingId = item.wBookingRid;
+                    tmpAdditionalExpenseInfo.wIsUseBlackCard = item.wIsUseBlackCard;
+                    tmpAdditionalExpenseInfo.wCost = item.wCost;
+                    tmpAdditionalExpenseInfo.wCrtBy = item.wCrtBy;
+                    tmpAdditionalExpenseInfo.wCrtDt = item.wCrtDt;
+                    tmpAdditionalExpenseInfo.wCurrcode = item.wCurrcode;
+                    tmpAdditionalExpenseInfo.wExpAmt = item.wExpAmt;
+                    tmpAdditionalExpenseInfo.wExpenseSubtype = item.wExpenseSubtype;
+                    tmpAdditionalExpenseInfo.wExpenseType = item.wExpenseType;
+                    tmpAdditionalExpenseInfo.wPaymentMethod = item.wPaymentMethod;
+                    tmpAdditionalExpenseInfo.wReceiptNo = item.wReceiptNo;
+                    tmpAdditionalExpenseInfo.wBookingStatus = item.wBookingStatus;
+                    tmpAdditionalExpenseInfo.wStatusName = item.wStatusName;
+                    tmpAdditionalExpenseInfo.wUpdBy = item.wUpdBy;
+                    tmpAdditionalExpenseInfo.wUpdDt = item.wUpdDt;
+                    tmpAdditionalExpenseInfo.wRemarks = item.wRemark;
+                    tmpAdditionalExpenseInfo.wSeqNo = item.wSeqNo;
+                    tmpAdditionalExpenseInfo.wAgentCode_Display = item.wDebitAccount;
+                    tmpAdditionalExpenseInfo.wCreatedByCName = item.wCreatedByCName;
+                    tmpAdditionalExpenseInfo.wUpdByCName = item.wUpdByCName;
+                    tmpAdditionalExpenseInfo.wSpaRid = Convert.ToInt64(item.wSpaRid <= 0 ? -1 : item.wSpaRid);
+                    tmpAdditionalExpenseInfo.wRestaurantRid = Convert.ToInt64(item.wRestaurantRid <= 0 ? -1 : item.wRestaurantRid);
+                    tmpAdditionalExpenseInfo.wOtherReason = (item.wOtherReason == null ? string.Empty : item.wOtherReason);
+                    tmpAdditionalExpenseInfo.wTravelAgencyRid = Convert.ToInt64(item.wTravelAgencyRid <= 0 ? -1 : item.wTravelAgencyRid);
+                    if (item.wBookingStatus == "CL" || item.wBookingStatus == "RF") {
+                        tmpAdditionalExpenseInfo.wCancelReason = item.wCancelReasonCd;
+                        tmpAdditionalExpenseInfo.wCancelDt = item.wCancelDt == null ? DateTime.MinValue : Convert.ToDateTime(item.wCancelDt);
+                        tmpAdditionalExpenseInfo.wCancelDebitDt = item.wCancelDebitDt == null ? DateTime.MinValue : Convert.ToDateTime(item.wCancelDebitDt);
+                    }
+                    tmpAdditionalExpenseInfo.wGiftReasonCd = item.wGiftReasonCd;
+                    tmpAdditionalExpenseInfo.wRefNo = item.wRefNo;
+                    tmpAdditionalExpenseInfo.wBookingRefRid = item.wBookingRefRid;
+                    if (item.wBookingRefRid > 0) {
+                        var additionalExpenseServiceCounter = new AdditionalExpenseServiceCounter();
+                        var AdditionalExpBookingResultData = new GetBookingResult();
+                        var _rp = await Task.Factory.StartNew(() => this.LoadBookingData(item.wBookingRefRid));
+                        AdditionalExpBookingResultData = _rp.wLst?.FirstOrDefault();
+                        if (AdditionalExpBookingResultData == null)
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+
+                        if (BookingFerryResultData != null) {
+                            if (!string.IsNullOrEmpty(BookingResultData.wReqAgentCodeIn)) {
+                                var objDetails = await this.LoadAgentAuth(AdditionalExpBookingResultData.wReqAgentCodeIn);
+                                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                                    additionalExpenseServiceCounter.wAgentCode1 = objDetails.wLst[0].wAgentCode;
+                                    additionalExpenseServiceCounter.wAgentCName1 = objDetails.wLst[0].ChName;
+                                }
+                            }
+
+                            if (!string.IsNullOrEmpty(BookingResultData.wDebitAgentCodeIn)) {
+                                var objDetails = await this.LoadAgentAuth(AdditionalExpBookingResultData.wDebitAgentCodeIn);
+                                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                                    additionalExpenseServiceCounter.wAgentCode2 = objDetails.wLst[0].wAgentCode;
+                                    additionalExpenseServiceCounter.wAgentCName2 = objDetails.wLst[0].ChName;
+                                    additionalExpenseServiceCounter.wDebitAccountName = objDetails.wLst[0].wCName;
+                                }
+                            }
+
+                            if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wClientRequested)) {
+                                var objDetails = await this.LoadAgentAuth(AdditionalExpBookingResultData.wReqCustomerRid.ToString());
+                                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                                    additionalExpenseServiceCounter.wClientRequestedName = objDetails.wLst[0].wCName;
+                                }
+                            }
+
+                            if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDebitClientAccount)) {
+                                var objDetails = await this.LoadAgentAuth(AdditionalExpBookingResultData.wDebitCustomerRid.ToString());
+                                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                                    additionalExpenseServiceCounter.wDebitClientAccountName = objDetails.wLst[0].wCName;
+                                }
+                            }
+
+                            if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) {
+                                var objDetails = await Task.Factory.StartNew(() => __repository.GetMUsr_ById(new GetMUsr_ByIdRt() { pRowId = AdditionalExpBookingResultData.wReqUserRid, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                                    additionalExpenseServiceCounter.wStaffRequestedName = objDetails.wLst[0].wCName;
+                                }
+                            }
+
+                            additionalExpenseServiceCounter.wAccountRequested = AdditionalExpBookingResultData.wReqAgentCodeIn;
+                            additionalExpenseServiceCounter.wDebitStrCounter = AdditionalExpBookingResultData.wDebitCounterRid.ToString();
+
+                            additionalExpenseServiceCounter.wAssistantBooker = AdditionalExpBookingResultData.wAsstBooker;
+                            additionalExpenseServiceCounter.wAssistantBookerPhn = AdditionalExpBookingResultData.wAssBookerTel;
+
+                            additionalExpenseServiceCounter.wDebitAccount = AdditionalExpBookingResultData.wDebitAgentCodeIn;
+                            additionalExpenseServiceCounter.wClientRequested = AdditionalExpBookingResultData.wReqCustomerRid.ToString();
+                            additionalExpenseServiceCounter.wDebitClientAccount = AdditionalExpBookingResultData.wDebitCustomerRid.ToString();
+                            additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
+                            additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
+                            additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
+                            additionalExpenseServiceCounter.wDebitDate = DateTime.Now;
+                            additionalExpenseServiceCounter.wEventCodeRid = AdditionalExpBookingResultData.wEventCodeRid;
+                            additionalExpenseServiceCounter.wTravePkgRid = AdditionalExpBookingResultData.wTravePkgRid;
+                            additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
+                            additionalExpenseServiceCounter.wStaffTelephone = AdditionalExpBookingResultData.wStaffTelephone;
+                            additionalExpenseServiceCounter.wStaffFollwedRid = AdditionalExpBookingResultData.wStaffFollwedRid;
+                            additionalExpenseServiceCounter.wOwnerAuthTelephone = AdditionalExpBookingResultData.wOwnerAuthTelephone;
+                            additionalExpenseServiceCounter.wAsstBookerEmail = AdditionalExpBookingResultData.wAsstBookerEmail;
+                        }
+                        tmpAdditionalExpenseInfo.pAdditionalExpensesServiceCounter = additionalExpenseServiceCounter;
+                    }
+
+                    tmpAdditionalExpenseInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
+
+                    var _eVoucherLst = await Task.Factory.StartNew(() => this.LoadVoucher(tmpAdditionalExpenseInfo.wBookingRefRid));
+                    tmpAdditionalExpenseInfo.pVoucherList = Utils.GetVoucherLst(_eVoucherLst);
+                    tmpAddExpLst.Add(tmpAdditionalExpenseInfo);
+                }
+                if (tmpAddExpLst != null && tmpAddExpLst.Count > 0) {
+                    ucAdditionalExpensesLstVM.AdditionalExpensesList = tmpAddExpLst;
+                }
+            }
+            bool _oldIsInitState = IsInitState;
+            IsInitState = true;
+            SetAdditionalFee();
+            ShowAddionalExpInProgressMsg();
+            IsInitState = _oldIsInitState;
+        }
+
+        private GetPassengerDetailsByBookingIdRp LoadPersonDetails(long pBookingRId) {
+            var _rt = new GetPassengerDetailsByBookingIdRt() {
+                pBookingRid = pBookingRId,
+                pwType = "FERRY",
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pBookingRId <= 0 ? null : __repository.GetPassengerDetailsId(_rt);
+        }
+
+        private void LoadPersonDetailsCallback(GetPassengerDetailsByBookingIdRp _rp) {
+            var _oldIsInitState = IsInitState;
+            IsInitState = true;
+            var _setPassengerDetailsLst = new List<SetPassengerDetailsResult>();
+            if (_rp?.wLst?.Length > 0) {
+                GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_rp.wLst);
+                SetPassengerDetailsResult _setPassengerDetailsResult = null;
+                foreach (var item in _rp.wLst.Foreach(item => item.wPersonRole = SysInfo.mCRMDBLookup.FirstOrDefault(x => x.wType == "PERSON_ROLE" && x.wCode == item.wPersonRole.Trim())?.wTitle)) {
+                    _setPassengerDetailsResult = new SetPassengerDetailsResult();
+                    _setPassengerDetailsResult.RowID = item.RowID;
+                    _setPassengerDetailsResult.wBookingRid = item.wBookingRid;
+                    _setPassengerDetailsResult.wCheckInServiceBookingRid = item.wCheckInServiceBookingRid;
+                    _setPassengerDetailsResult.wAirTicketGroupBookingRid = item.wAirTicketGroupBookingRid;
+                    _setPassengerDetailsResult.wAirTicketBookingRid = item.wAirTicketBookingRid;
+                    _setPassengerDetailsResult.wClientTicketNo = item.wClientTicketNo;
+                    _setPassengerDetailsResult.wAirlineId = item.wAirlineId;
+                    _setPassengerDetailsResult.wDepartFlightNo = item.wDepartFlightNo;
+                    _setPassengerDetailsResult.wTakeOffDt = item.wTakeOffDt;
+                    _setPassengerDetailsResult.wDestination = item.wDestination;
+                    _setPassengerDetailsResult.wPrivatePlaneBookingId = item.wPrivatePlaneBookingId;
+                    _setPassengerDetailsResult.wClientBookingId = item.wClientBookingId;
+                    _setPassengerDetailsResult.wRequesterAcc = item.wRequesterAcc;
+                    _setPassengerDetailsResult.wPersonRid = item.wPersonRid;
+                    _setPassengerDetailsResult.wPersonTravelDocRid = item.wPersonTravelDocRid;
+                    _setPassengerDetailsResult.wRemark = item.wRemark;
+                    _setPassengerDetailsResult.wStatus = item.wStatus;
+                    _setPassengerDetailsResult.wCrtBy = item.wCrtBy;
+                    _setPassengerDetailsResult.wCrtDt = item.wCrtDt;
+                    _setPassengerDetailsResult.wUpdDt = item.wUpdDt;
+                    _setPassengerDetailsResult.wUpdBy = item.wUpdBy;
+                    _setPassengerDetailsResult.wType = item.wType;
+                    _setPassengerDetailsResult.wIsValidDateLessThanSixMnth = item.wIsValidDateLessThanSixMnth;
+                    _setPassengerDetailsResult.wIsWaiting = 'N';
+                    _setPassengerDetailsResult.wOtherReason = item.wOtherReason == null ? string.Empty : item.wOtherReason;
+                    _setPassengerDetailsResult.wRefRid = item.wRefRid;
+                    _setPassengerDetailsResult.wPassengerSeqNo = item.wPassengerSeqNo;
+                    _setPassengerDetailsResult.wPassengerBookingStatus = item.wPassengerBookingStatus;
+                    _setPassengerDetailsResult.wRouteRid = -1;
+                    _setPassengerDetailsResult.wOrderNo = string.Empty;
+                    _setPassengerDetailsLst.Add(_setPassengerDetailsResult);
+                }
+
+                ActionBookingFerryResultData.pPassengerDetailsResult = _setPassengerDetailsLst.ToArray();
+                __oldPassengerInfoListData = GetPassengerDetailsByBookingIdResult.Select(x => {
+                    var item = new GetPassengerDetailsByBookingId_BookingResult();
+                    RollsMary.Share.Utils.CopyClassProperties(x, ref item);
+                    return item;
+                }).ToList();
+            }
+            IsInitState = _oldIsInitState;
+        }
+
+        private Task<GetAgentAuthList_ByAgentCodeInForPassengerRp> LoadAgentAuth(string pAgentCodeIn) {
+            var _rt = new GetAgentAuthList_ByAgentCodeInForPassengerRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pwType = "",
+                pwStatus = 'A',
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return Task.Factory.StartNew(() => __repository.GetAgentAuthList_ByAgentCodeInForPassenger(_rt));
+        }
+
+        private async void LoadAgentData(string pAgentCodeIn, UcPassengerInfoModel pToReturn) {
+            IsBusy = true;
+            try {
+                var objDetails = await __repository.GetAgentAuthList_ByAgentCodeInForPassengerAsync(new BookingService.GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = pAgentCodeIn, pwType = "", pwStatus = 'A', bIp = LoginInfo.wCurrentIp });
+                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                    pToReturn.ReqAgentCodeIn = Convert.ToInt64(objDetails.wLst[0].wAgentCodeIn);
+                    pToReturn.ReqAgentCode = objDetails.wLst[0].wAgentCode;
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
         private async void RemoveTicketAllotment(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "ALLOTMENTOFFERRYRECORDLST");
@@ -1632,16 +1960,9 @@ namespace CRM.Booking.ViewModel {
                     _rt.bNonceToken = __nonceGuid;
                     _rt.bIp = LoginInfo.wCurrentIp;
 
-                    ActionBookingFerryRp _rp = __repository.ActionBookingFerry(_rt, ParamIn.bActionType);
-                    if (_rp.msg.Equals("OK")) {
-                        GetAllotmentTicketRp _allotmentTicketLst = await __repository.GetAllotmentTicketAsync(new GetAllotmentTicketRt() { pwBookingRid = BookingFerryResultData.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                        if (_allotmentTicketLst.wRecordCount > 0) {
-                            LoadAllotmentTicketLst(_allotmentTicketLst.wLst.ToList());
-                            __oldTicketAllotmentLstData = TicketAllotmentLstData;
-                        } else {
-                            TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-                            __oldTicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-                        }
+                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ParamIn.bActionType));
+                    if (_rp.msg == "OK") {
+                        this.LoadAllotmentTicketCallback(await Task.Factory.StartNew(() => this.LoadAllotmentTicket(BookingFerryResultData.wBookingRid)));
                     } else {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                     }
@@ -1651,274 +1972,19 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async void GetAllotmentTicket() {
-            IsBusy = true;
-            try {
-                GetAllotmentTicketRp _allotmentTicketLst = await __repository.GetAllotmentTicketAsync(new GetAllotmentTicketRt() { pwBookingRid = BookingFerryResultData.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                if (_allotmentTicketLst.wRecordCount > 0) {
-                    LoadAllotmentTicketLst(_allotmentTicketLst.wLst.ToList());
-                    __oldTicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>(TicketAllotmentLstData);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private async void LoadAdditionalExpenseDetails(long pBookingRId) {
-            if (pBookingRId > 0) {
-                IsBusy = true;
-                try {
-                    AdditionalExpensesDetails tmpAdditionalExpenseInfo;
-                    GetAdditionalExpensesByBookingIdRp _additionalExpenseList = await __repository.GetAdditionalExpensesByBookingIdAsync(new GetAdditionalExpensesByBookingIdRt() { pwBookingId = pBookingRId, bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = 999, pLangcd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                    if (_additionalExpenseList.msg.Equals("OK") && _additionalExpenseList.wRecordCount > 0) {
-                        List<AdditionalExpensesDetails> tmpAdditionalExpenseLst = new List<AdditionalExpensesDetails>();
-                        if (ucAdditionalExpensesLstVM.AdditionalExpensesList == null) {
-                            ucAdditionalExpensesLstVM.AdditionalExpensesList = new List<AdditionalExpensesDetails>();
-                        }
-                        foreach (GetAdditionalExpensesByBookingIdResult result in _additionalExpenseList.wLst) {
-                            tmpAdditionalExpenseInfo = new AdditionalExpensesDetails();
-                            tmpAdditionalExpenseInfo.RowID = result.RowID;
-                            tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
-                            tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
-                            tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
-                            tmpAdditionalExpenseInfo.wDebitClient = result.wDebitClient;
-                            tmpAdditionalExpenseInfo.PaymentMethodName = result.PaymentMethodName;
-                            tmpAdditionalExpenseInfo.wExpenseTypeName = result.wExpenseTypeName;
-                            tmpAdditionalExpenseInfo.wExpenseSubtypeName = result.wExpenseSubtypeName;
-                            //tmpAdditionalExpenseInfo.wStatusName = result.wStatusName;
-                            tmpAdditionalExpenseInfo.wTotalAmt = result.wTotalAmt;
-                            tmpAdditionalExpenseInfo.wOrderNo = result.wOrderNo;
-                            tmpAdditionalExpenseInfo.wBookingId = result.wBookingRid;
-                            tmpAdditionalExpenseInfo.wIsUseBlackCard = result.wIsUseBlackCard;
-                            tmpAdditionalExpenseInfo.wCost = result.wCost;
-                            tmpAdditionalExpenseInfo.wCrtBy = result.wCrtBy;
-                            tmpAdditionalExpenseInfo.wCrtDt = result.wCrtDt;
-                            tmpAdditionalExpenseInfo.wCurrcode = result.wCurrcode;
-                            tmpAdditionalExpenseInfo.wExpAmt = result.wExpAmt;
-                            tmpAdditionalExpenseInfo.wExpenseSubtype = result.wExpenseSubtype;
-                            tmpAdditionalExpenseInfo.wExpenseType = result.wExpenseType;
-                            tmpAdditionalExpenseInfo.wPaymentMethod = result.wPaymentMethod;
-                            tmpAdditionalExpenseInfo.wReceiptNo = result.wReceiptNo;
-                            tmpAdditionalExpenseInfo.wBookingStatus = result.wBookingStatus;
-                            tmpAdditionalExpenseInfo.wStatusName = result.wStatusName;
-                            tmpAdditionalExpenseInfo.wUpdBy = result.wUpdBy;
-                            tmpAdditionalExpenseInfo.wUpdDt = result.wUpdDt;
-                            tmpAdditionalExpenseInfo.wRemarks = result.wRemark;
-                            tmpAdditionalExpenseInfo.wSeqNo = result.wSeqNo;
-                            tmpAdditionalExpenseInfo.wAgentCode_Display = result.wDebitAccount;
-                            tmpAdditionalExpenseInfo.wCreatedByCName = result.wCreatedByCName;
-                            tmpAdditionalExpenseInfo.wUpdByCName = result.wUpdByCName;
-                            tmpAdditionalExpenseInfo.wSpaRid = Convert.ToInt64(result.wSpaRid <= 0 ? -1 : result.wSpaRid);
-                            tmpAdditionalExpenseInfo.wRestaurantRid = Convert.ToInt64(result.wRestaurantRid <= 0 ? -1 : result.wRestaurantRid);
-                            tmpAdditionalExpenseInfo.wOtherReason = (result.wOtherReason == null ? string.Empty : result.wOtherReason);
-                            tmpAdditionalExpenseInfo.wTravelAgencyRid = Convert.ToInt64(result.wTravelAgencyRid <= 0 ? -1 : result.wTravelAgencyRid);
-                            if (result.wBookingStatus == "CL" || result.wBookingStatus == "RF") {
-                                tmpAdditionalExpenseInfo.wCancelReason = result.wCancelReasonCd;
-                                tmpAdditionalExpenseInfo.wCancelDt = result.wCancelDt == null ? DateTime.MinValue : Convert.ToDateTime(result.wCancelDt);
-                                tmpAdditionalExpenseInfo.wCancelDebitDt = result.wCancelDebitDt == null ? DateTime.MinValue : Convert.ToDateTime(result.wCancelDebitDt);
-                            }
-                            tmpAdditionalExpenseInfo.wRefNo = result.wRefNo;
-                            tmpAdditionalExpenseInfo.wBookingRefRid = result.wBookingRefRid;
-                            if (result.wBookingRefRid > 0) {
-                                AdditionalExpenseServiceCounter additionalExpenseServiceCounter = new AdditionalExpenseServiceCounter();
-                                GetBookingResult AdditionalExpBookingResultData = new GetBookingResult();
-                                GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = result.wBookingRefRid, bIp = LoginInfo.wCurrentIp });
-                                if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
-                                    AdditionalExpBookingResultData = _rp.wLst.FirstOrDefault();
-                                } else {
-                                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                                }
-
-                                if (BookingFerryResultData != null) {
-                                    if (!string.IsNullOrEmpty(BookingResultData.wReqAgentCodeIn)) {
-                                        var objDetails = await __repository.GetAgentAuthList_ByAgentCodeInForPassengerAsync(new BookingService.GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AdditionalExpBookingResultData.wReqAgentCodeIn, pwType = "", pwStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                                            additionalExpenseServiceCounter.wAgentCode1 = objDetails.wLst[0].wAgentCode;
-                                            additionalExpenseServiceCounter.wAgentCName1 = objDetails.wLst[0].ChName;
-                                        }
-                                    }
-
-                                    if (!string.IsNullOrEmpty(BookingResultData.wDebitAgentCodeIn)) {
-                                        var objDetails = await __repository.GetAgentAuthList_ByAgentCodeInForPassengerAsync(new BookingService.GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AdditionalExpBookingResultData.wDebitAgentCodeIn, pwType = "", pwStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                                            additionalExpenseServiceCounter.wAgentCode2 = objDetails.wLst[0].wAgentCode;
-                                            additionalExpenseServiceCounter.wAgentCName2 = objDetails.wLst[0].ChName;
-                                            additionalExpenseServiceCounter.wDebitAccountName = objDetails.wLst[0].wCName;
-                                        }
-                                    }
-
-                                    if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wClientRequested)) {
-                                        var objDetails = await __repository.GetAgentAuthList_ByAgentCodeInForPassengerAsync(new BookingService.GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AdditionalExpBookingResultData.wReqCustomerRid.ToString(), pwType = "", pwStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                                            additionalExpenseServiceCounter.wClientRequestedName = objDetails.wLst[0].wCName;
-                                        }
-                                    }
-
-                                    if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDebitClientAccount)) {
-                                        var objDetails = await __repository.GetAgentAuthList_ByAgentCodeInForPassengerAsync(new BookingService.GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AdditionalExpBookingResultData.wDebitCustomerRid.ToString(), pwType = "", pwStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                                            additionalExpenseServiceCounter.wDebitClientAccountName = objDetails.wLst[0].wCName;
-                                        }
-                                    }
-
-                                    if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) {
-                                        var objDetails = await __repository.GetMUsr_ByIdAsync(new BookingService.GetMUsr_ByIdRt() { pRowId = AdditionalExpBookingResultData.wReqUserRid, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                                            additionalExpenseServiceCounter.wStaffRequestedName = objDetails.wLst[0].wCName;
-                                        }
-                                    }
-
-                                    additionalExpenseServiceCounter.wAccountRequested = AdditionalExpBookingResultData.wReqAgentCodeIn;
-                                    additionalExpenseServiceCounter.wDebitStrCounter = AdditionalExpBookingResultData.wDebitCounterRid.ToString();
-
-                                    additionalExpenseServiceCounter.wAssistantBooker = AdditionalExpBookingResultData.wAsstBooker;
-                                    additionalExpenseServiceCounter.wAssistantBookerPhn = AdditionalExpBookingResultData.wAssBookerTel;
-
-                                    additionalExpenseServiceCounter.wDebitAccount = AdditionalExpBookingResultData.wDebitAgentCodeIn;
-                                    additionalExpenseServiceCounter.wClientRequested = AdditionalExpBookingResultData.wReqCustomerRid.ToString();
-                                    additionalExpenseServiceCounter.wDebitClientAccount = AdditionalExpBookingResultData.wDebitCustomerRid.ToString();
-                                    additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
-                                    additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
-                                    additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
-                                    additionalExpenseServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
-                                    additionalExpenseServiceCounter.wEventCodeRid = AdditionalExpBookingResultData.wEventCodeRid;
-                                    additionalExpenseServiceCounter.wTravePkgRid = AdditionalExpBookingResultData.wTravePkgRid;
-                                    additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
-                                    additionalExpenseServiceCounter.wStaffTelephone = AdditionalExpBookingResultData.wStaffTelephone;
-                                    additionalExpenseServiceCounter.wStaffFollwedRid = AdditionalExpBookingResultData.wStaffFollwedRid;
-                                    additionalExpenseServiceCounter.wOwnerAuthTelephone = AdditionalExpBookingResultData.wOwnerAuthTelephone;
-                                    additionalExpenseServiceCounter.wAsstBookerEmail = AdditionalExpBookingResultData.wAsstBookerEmail;
-                                }
-                                tmpAdditionalExpenseInfo.pAdditionalExpensesServiceCounter = additionalExpenseServiceCounter;
-                            }
-
-                            tmpAdditionalExpenseInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
-
-                            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = tmpAdditionalExpenseInfo.wBookingRefRid });
-                            tmpAdditionalExpenseInfo.pVoucherList = Utils.GetVoucherLst(_eVoucherLst);
-                            tmpAdditionalExpenseLst.Add(tmpAdditionalExpenseInfo);
-                        }
-                        if (tmpAdditionalExpenseLst != null && tmpAdditionalExpenseLst.Count > 0) {
-                            ucAdditionalExpensesLstVM.AdditionalExpensesList = tmpAdditionalExpenseLst;
-                        }
-                    }
-                    IsInitState = true;
-                    SetAdditionalFee();
-                    ShowAddionalExpInProgressMsg();
-                } catch (Exception ex) {
-                    ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-                } finally {
-                    IsBusy = false;
-                    IsInitState = false;
-                }
-            }
-        }
-
-        private async void LoadAgentData(string pAgentCodeIn, UcPassengerInfoModel pToReturn) {
-            IsBusy = true;
-            try {
-                var objDetails = await __repository.GetAgentAuthList_ByAgentCodeInForPassengerAsync(new BookingService.GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = pAgentCodeIn, pwType = "", pwStatus = 'A', bIp = LoginInfo.wCurrentIp });
-                if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                    pToReturn.ReqAgentCodeIn = Convert.ToInt64(objDetails.wLst[0].wAgentCodeIn);
-                    pToReturn.ReqAgentCode = objDetails.wLst[0].wAgentCode;
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private async void LoadPersonDetails(long pBookingRId) {
-            if (pBookingRId > 0) {
-                IsBusy = true;
-                try {
-                    var _clientList = await __repository.GetPassengerDetailsIdAsync(new BookingService.GetPassengerDetailsByBookingIdRt() { pBookingRid = pBookingRId, pwType = "FERRY", pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                    List<SetPassengerDetailsResult> _setPassengerDetailsLst = new List<SetPassengerDetailsResult>();
-                    IsInitState = true;
-                    if (_clientList.msg.Equals("OK") && _clientList.wRecordCount > 0) {
-                        if (_clientList.wLst.Count() > 0) {
-                            GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientList.wLst);
-                            foreach (GetPassengerDetailsByBookingId_BookingResult result in GetPassengerDetailsByBookingIdResult) {
-                                result.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == result.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
-                                SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
-                                _setPassengerDetailsResult.RowID = result.RowID;
-                                _setPassengerDetailsResult.wBookingRid = result.wBookingRid;
-                                _setPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
-                                _setPassengerDetailsResult.wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid;
-                                _setPassengerDetailsResult.wAirTicketBookingRid = result.wAirTicketBookingRid;
-                                _setPassengerDetailsResult.wClientTicketNo = result.wClientTicketNo;
-                                _setPassengerDetailsResult.wAirlineId = result.wAirlineId;
-                                _setPassengerDetailsResult.wDepartFlightNo = result.wDepartFlightNo;
-                                _setPassengerDetailsResult.wTakeOffDt = result.wTakeOffDt;
-                                _setPassengerDetailsResult.wDestination = result.wDestination;
-                                _setPassengerDetailsResult.wPrivatePlaneBookingId = result.wPrivatePlaneBookingId;
-                                _setPassengerDetailsResult.wClientBookingId = result.wClientBookingId;
-                                _setPassengerDetailsResult.wRequesterAcc = result.wRequesterAcc;
-                                _setPassengerDetailsResult.wPersonRid = result.wPersonRid;
-                                _setPassengerDetailsResult.wPersonTravelDocRid = result.wPersonTravelDocRid;
-                                _setPassengerDetailsResult.wRemark = result.wRemark;
-                                _setPassengerDetailsResult.wStatus = result.wStatus;
-                                _setPassengerDetailsResult.wCrtBy = result.wCrtBy;
-                                _setPassengerDetailsResult.wCrtDt = result.wCrtDt;
-                                _setPassengerDetailsResult.wUpdDt = result.wUpdDt;
-                                _setPassengerDetailsResult.wUpdBy = result.wUpdBy;
-                                _setPassengerDetailsResult.wType = result.wType;
-                                _setPassengerDetailsResult.wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth;
-                                _setPassengerDetailsResult.wIsWaiting = 'N';
-                                _setPassengerDetailsResult.wOtherReason = result.wOtherReason == null ? string.Empty : result.wOtherReason;
-                                _setPassengerDetailsResult.wRefRid = result.wRefRid;
-                                _setPassengerDetailsResult.wPassengerSeqNo = result.wPassengerSeqNo;
-                                _setPassengerDetailsResult.wPassengerBookingStatus = result.wPassengerBookingStatus;
-                                _setPassengerDetailsResult.wRouteRid = -1;
-                                _setPassengerDetailsResult.wOrderNo = string.Empty;
-                                _setPassengerDetailsLst.Add(_setPassengerDetailsResult);
-                            }
-                            ActionBookingFerryResultData.pPassengerDetailsResult = _setPassengerDetailsLst.ToArray();
-                            __oldPassengerInfoListData = GetPassengerDetailsByBookingIdResult.Select(x => {
-                                var item = new GetPassengerDetailsByBookingId_BookingResult();
-                                RollsMary.Share.Utils.CopyClassProperties(x, ref item);
-                                return item;
-                            }).ToList();
-                        }
-                    }
-                } catch (Exception ex) {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-                } finally {
-                    IsBusy = false;
-                    IsInitState = false;
-                }
-            }
-        }
-
-        private void LoadTicketCollectionPoint() {
-            ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " ", wDescr = string.Empty } };
-            var wLst = Common.GetTicketCollectionPointLst();
-            if (wLst.Count > 0) {
-                foreach (var result in wLst.Where(result => result.wHasFerryTic == 'Y'))
-                    ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
-
-                TicketCollectionPointLst = ticketCollectionPointList;
-                if (TicketCollectionResultData != null && !string.IsNullOrEmpty(TicketCollectionResultData.wTicCollPoint)) {
-                    SelectedTicCollPoint = TicketCollectionPointLst.Where(dl => dl.Key == TicketCollectionResultData.wTicCollPoint).FirstOrDefault();
-                }
-            }
-        }
-
         private async void SaveBookingResults() {
-            IsBusy = true;
             try {
-                if (BookingResultData == null)
+                if (BookingResultData == null || BookingFerryResultData == null || this.IsBusy)
                     return;
-                if (BookingFerryResultData.wBookingStatus == null) {
+
+                this.IsBusy = true;
+                if (string.IsNullOrWhiteSpace(BookingFerryResultData.wBookingStatus))
                     BookingFerryResultData.wBookingStatus = "P";
-                }
+
                 //获取扣數櫃台的貨幣
                 BookingFerryResultData.wCurrCode = this.GetDebitCounterCurrrCode(BookingResultData.wDebitCounterRid);
-                ActionBookingFerryRt actionBooking = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
-                actionBooking.pBookingResult = new BookingService.SetBookingResult() {
+                var actionBooking = new ActionBookingFerryRt { bIp = LoginInfo.wCurrentIp };
+                actionBooking.pBookingResult = new SetBookingResult() {
                     RowID = BookingResultData.RowID,
                     wBookingType = BookingResultData.wBookingType,
                     wRefNo = BookingResultData.wRefNo,
@@ -1952,12 +2018,13 @@ namespace CRM.Booking.ViewModel {
                     wGiftReasonCd = BookingResultData.wGiftReasonCd ?? "",
                     wBookingStatus = BookingFerryResultData.wBookingStatus
                 };
-                if (BookingFerryResultData.wBookingStatus == "RF" || BookingFerryResultData.wBookingStatus == "UQ" || BookingFerryResultData.wBookingStatus == "CL") {
-                    actionBooking.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
+
+                if (new[] { "CL", "UQ", "RF" }.Contains(BookingFerryResultData.wBookingStatus)) {
+                    actionBooking.pBookingResult.wCancelBy = base.UpdateUserRid.GetValueOrDefault(0);
                     actionBooking.pBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;
-                    if (BookingFerryResultData.wBookingStatus == "RF" || BookingFerryResultData.wBookingStatus == "CL") {
+                    if (new[] { "CL", "RF" }.Contains(BookingFerryResultData.wBookingStatus))
                         actionBooking.pBookingResult.wCancelReasonCd = UCDebitDateVM.wCancelReason;
-                    }
+
                     actionBooking.pBookingResult.wCancelDebitDt = UCDebitDateVM.wCancelDebitDate;
                     actionBooking.pBookingResult.wCancelDt = UCDebitDateVM.wCancelDate;
                 }
@@ -1965,66 +2032,59 @@ namespace CRM.Booking.ViewModel {
                 actionBooking.pBookingFerryResult = GetUpdatedBookingFerryResultData();
                 actionBooking.pTicketCollectionResult = GetUpdatedTicketCollectionResultData(BookingResultData.RowID);
 
-                if (TicketAllotmentLstData?.Any() == true) {
-                    if (new string[] { "rf", "cl", "uq" }.Contains(actionBooking.pBookingFerryResult.wBookingStatus?.ToLower())) {
-                        foreach (var item in TicketAllotmentLstData)
-                            item.wTicketStatus = "N";
-                    }
+                if (TicketAllotmentLstData?.Count > 0) {
+                    if (new[] { "rf", "cl", "uq" }.Contains(actionBooking.pBookingFerryResult.wBookingStatus?.ToLower()))
+                        TicketAllotmentLstData.Foreach(item => item.wTicketStatus = "N");
+
                     //此处要更新经手人，否则会出现没有经手人的问题
-                    actionBooking.pAllotmentTicketResult = TicketAllotmentLstData.Select(item => {
+                    actionBooking.pAllotmentTicketResult = TicketAllotmentLstData.Foreach(item => {
                         item.wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
                         item.wUpdDt = RollsMary.Share.Utils.Now;
-                        return item;
                     }).ToArray();
                 }
 
                 if (ActionBookingFerryResultData != null) {
-                    if (ActionBookingFerryResultData.pPassengerDetailsResult != null && ActionBookingFerryResultData.pPassengerDetailsResult.Count() > 0) {
-                        foreach (SetPassengerDetailsResult _rec in ActionBookingFerryResultData.pPassengerDetailsResult) {
-                            if (_rec.wStatus == "A") {
-                                if (actionBooking.pBookingFerryResult.wBookingStatus == "UQ" || actionBooking.pBookingFerryResult.wBookingStatus == "RF" || actionBooking.pBookingFerryResult.wBookingStatus == "CL") {
-                                    _rec.wPassengerBookingStatus = "CL";
-                                } else {
-                                    _rec.wPassengerBookingStatus = actionBooking.pBookingFerryResult.wBookingStatus;
-                                }
-                            }
+                    if (ActionBookingFerryResultData.pSetPassengerTravelDocResult?.Length > 0)
+                        actionBooking.pSetPassengerTravelDocResult = ActionBookingFerryResultData.pSetPassengerTravelDocResult;
+                    if (ActionBookingFerryResultData.pPassengerDetailsResult?.Length > 0) {
+                        foreach (var item in ActionBookingFerryResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                            item.wPassengerBookingStatus = new[] { "CL", "UQ", "RF" }.Contains(actionBooking.pBookingFerryResult.wBookingStatus) ? "CL" : actionBooking.pBookingFerryResult.wBookingStatus;
                         }
                         actionBooking.pPassengerDetailsResult = ActionBookingFerryResultData.pPassengerDetailsResult;
                     }
-                    if (ActionBookingFerryResultData.pSetPassengerTravelDocResult != null && ActionBookingFerryResultData.pSetPassengerTravelDocResult.Count() > 0)
-                        actionBooking.pSetPassengerTravelDocResult = ActionBookingFerryResultData.pSetPassengerTravelDocResult;
                 }
 
-                if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0) {
-                    foreach (var _rec in RemoveVoucherLstData) {
-                        VoucherLstData.Add(_rec);
+                if (RemoveVoucherLstData?.Count > 0)
+                    VoucherLstData.AddRange(RemoveVoucherLstData);
+
+                if (new[] { "CL", "UQ", "RF" }.Contains(actionBooking.pBookingFerryResult.wBookingStatus)) {
+                    if (VoucherLstData?.Count > 0) {
+                        VoucherLstData.Foreach(item => item.wStatus = "T");
                     }
                 }
-                if (actionBooking.pBookingFerryResult.wBookingStatus.Equals("CL") || actionBooking.pBookingFerryResult.wBookingStatus.Equals("RF") || actionBooking.pBookingFerryResult.wBookingStatus.Equals("UQ")) {
-                    if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                        VoucherLstData.Select(c => { c.wStatus = "T"; return c; }).ToList();
-                    }
-                }
+
                 if (VoucherLstData != null)
                     actionBooking.pEVoucherResult = VoucherLstData.ToArray();
 
                 //datime 转string 转到WCF 解决时区
-                actionBooking.pBookingResult.wCancelDate = actionBooking.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME) ?? null;
-                actionBooking.pBookingResult.wDepositDebitDate = actionBooking.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
-                actionBooking.pBookingResult.wCancelDebitDate = actionBooking.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
-                actionBooking.pBookingResult.wDebitDate = actionBooking.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
+                actionBooking.pBookingResult.wCancelDate = actionBooking.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                actionBooking.pBookingResult.wDepositDebitDate = actionBooking.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                actionBooking.pBookingResult.wCancelDebitDate = actionBooking.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                actionBooking.pBookingResult.wDebitDate = actionBooking.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                actionBooking.pBookingResult.wExpDateTime = actionBooking.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                actionBooking.pBookingFerryResult.wDepartDateTime = actionBooking.pBookingFerryResult.wDepartDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                actionBooking.pTicketCollectionResult.wCollDateTime = actionBooking.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
 
                 //Additional Expenses
                 actionBooking.pAdditionalExpenses = GetUpdatedAdditionalExpensesList();
-                ActionBookingFerryRt _rt = new ActionBookingFerryRt();
-                _rt = actionBooking;
-                _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
+                var _rt = actionBooking;
+                _rt.bActionType = ParamIn.bActionType.ToString()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetDefualtValue(_rt);
-                ActionBookingFerryRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ParamIn.bActionType));
+                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ParamIn.bActionType));
 
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -2036,40 +2096,19 @@ namespace CRM.Booking.ViewModel {
                         BookingResultData.RowID = _rp.wBookingId;
                         BookingFerryResultData.wBookingRid = _rp.wBookingId;
                         TicketCollectionResultData.wBookingRid = _rp.wBookingId;
-                        GetBookingRp _rp1 = await Task.Factory.StartNew(() => __repository.GetBooking(new GetBookingRt() { pBookingId = BookingFerryResultData.wBookingRid, bIp = LoginInfo.wCurrentIp }));
-                        if (_rp1.msg.Equals("OK") && _rp1.wRecordCount > 0) {
-                            BookingResultData = _rp1.wLst.FirstOrDefault();
+
+                        await this.LoadData(_rp.wBookingId);
+                        if (BookingResultData != null) {
                             RefNo = Lang.wBookingRefNo + " " + BookingResultData.wRefNo;
                             // Tempoary to Show
-                            if (ParamIn.bActionType == ActionType.INSERT) {
+                            if (ParamIn.bActionType == ActionType.INSERT)
                                 BookingFerryResultData.wRefNo = BookingResultData.wRefNo;
-                            }
+
                             await LoadBookingDetailData();
                             PaymentMethod = actionBooking.pBookingFerryResult.wPaymentMethod;
                         }
 
-                        if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0)
-                            RemoveVoucherLstData.Clear();
-                        LoadVoucher(BookingFerryResultData.wBookingRid);
-                        LoadAdditionalExpenseDetails(BookingFerryResultData.wBookingRid);
-                        LoadPersonDetails(BookingFerryResultData.wBookingRid);
-
-                        GetAllotmentTicketRp _allotmentTicketLst = await Task.Factory.StartNew(() => __repository.GetAllotmentTicket(new GetAllotmentTicketRt() { pwBookingRid = BookingFerryResultData.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
-                        IsInitState = true;
-                        if (_allotmentTicketLst.wRecordCount > 0) {
-                            LoadAllotmentTicketLst(_allotmentTicketLst.wLst.ToList());
-                            __oldTicketAllotmentLstData = TicketAllotmentLstData;
-                        } else {
-                            TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-                            __oldTicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-                        }
-
-                        GetTicketCollectionRp _ticketCollection = await Task.Factory.StartNew(() => __repository.GetTicketCollection(new GetTicketCollectionRt() { pwBookingRid = BookingFerryResultData.wBookingRid, bIp = LoginInfo.wCurrentIp }));
-                        IsInitState = true;
-                        if (_ticketCollection.wRecordCount > 0) {
-                            TicketCollectionResultData = _ticketCollection.wLst.FirstOrDefault();
-                            __ticketCollectionResultOldData = (GetTicketCollectionResult)RollsMary.Share.Utils.CloneObject(TicketCollectionResultData);
-                        }
+                        RemoveVoucherLstData?.Clear();
 
                         IsVisAddMode = Visibility.Visible;
                         TaskSheetLstRt.pRelatedRid = _rp.wBookingId;
@@ -2090,6 +2129,7 @@ namespace CRM.Booking.ViewModel {
 
                         KeepOldValues();
                         Set_ViewModel();
+                        PreCheckUpdateActionBar();
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
                         if (ParamIn.bActionType == ActionType.INSERT) {
@@ -2306,7 +2346,7 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
-            if (_oldBookingFerryResultData.wPaymentMethod == PaymentMethod &&
+            if (__oldBookingFerryResultData.wPaymentMethod == PaymentMethod &&
                 UcStrCounterAndAccountVM != null &&
                 BookingResultData.RowID > 0 &&
                 BookingResultData?.wDebitAgentCodeIn == UcStrCounterAndAccountVM.wDebitAccount &&
@@ -2330,10 +2370,9 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void AdditionalDetailsCmd() {
+        private async void AdditionalDetailsCmd() {
             if (BookingResultData.RowID <= 0) {
                 ShowMessage(DialogType.Information, Lang.msg_saveFerryBookingFirst);
-                return;
             } else {
                 ModelBase _param = new ModelBase() { bData = Utils.SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountVM, UCDebitDateVM, UcTravelPackageVM.wEventCodeRid), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 _param.bPageActionType = "AdditionalExpenseDetails";
@@ -2341,7 +2380,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Ferry";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
 
-                LoadAdditionalExpenseDetails(BookingFerryResultData.wBookingRid);
+                this.LoadAdditionalExpenseDetailsCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseDetails(BookingFerryResultData.wBookingRid)));
             }
         }
 
@@ -2462,58 +2501,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private bool BeforeSaveBookingFerryResult() {
-            string tempStatus = BookingFerryResultData?.wBookingStatus ?? "P";
-            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
-                if (string.IsNullOrEmpty(BookingFerryResultData.wOrderNo)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wOrderNoOrConfirmationNo)));
-                    return false;
-                } else if (string.IsNullOrEmpty(TicketType) || TicketType.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTicketTypeError));
-                    return false;
-                } else if ((string.IsNullOrEmpty(FerryClassCd) || FerryClassCd.Trim() == "")) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTravalClassError));
-                    return false;
-                } else if (RouteRID <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.wRoute));
-                    return false;
-                } else if (string.IsNullOrEmpty(BookingFerryResultData.wOrderNo)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wOrderNoOrConfirmationNo)));
-                    return false;
-                } else if (string.IsNullOrEmpty(TicketType) || TicketType.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTicketTypeError));
-                    return false;
-                } else if ((string.IsNullOrEmpty(FerryClassCd) || FerryClassCd.Trim() == "")) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTravalClassError));
-                    return false;
-                } else if (string.IsNullOrEmpty(PaymentMethod) || PaymentMethod.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
-                    return false;
-                } else if (BookingFerryResultData.wDepartDt == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wFerryDateAndFerryTime)));
-                    return false;
-                } else if (string.IsNullOrEmpty(BookingFerryResultData.wCurrCode) || BookingFerryResultData.wCurrCode.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wCurrency)));
-                    return false;
-                } else if (RouteRID.Equals(0)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wRoute)));
-                    return false;
-                } else if (BookingFerryResultData.wExpAmt < 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wExpAmount)));
-                    return false;
-                } else if (TotalAmount == null || TotalAmount < 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wTotalAmount)));
-                    return false;
-                }
-            }
-            if (!string.IsNullOrEmpty(TicketType) && TicketType.Trim() == "CT" && Cost < 0 && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wUnitPrice + Lang.wCannotLessThan + Lang.wRebatePrice)));
-                return false;
-            }
-            // Check for availability of of existing Account Clients
-            return true;
-        }
-
         private bool BeforeSaveBookingResult() {
             if (!ValidateAutoComplete()) return false;
             SetBookingDetailObject();
@@ -2576,6 +2563,59 @@ namespace CRM.Booking.ViewModel {
             }
             return true;
         }
+
+        private bool BeforeSaveBookingFerryResult() {
+            string tempStatus = BookingFerryResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
+                if (string.IsNullOrEmpty(BookingFerryResultData.wOrderNo)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wOrderNoOrConfirmationNo)));
+                    return false;
+                } else if (string.IsNullOrEmpty(TicketType) || TicketType.Trim() == "") {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTicketTypeError));
+                    return false;
+                } else if ((string.IsNullOrEmpty(FerryClassCd) || FerryClassCd.Trim() == "")) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTravalClassError));
+                    return false;
+                } else if (RouteRID <= 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.wRoute));
+                    return false;
+                } else if (string.IsNullOrEmpty(BookingFerryResultData.wOrderNo)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wOrderNoOrConfirmationNo)));
+                    return false;
+                } else if (string.IsNullOrEmpty(TicketType) || TicketType.Trim() == "") {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTicketTypeError));
+                    return false;
+                } else if ((string.IsNullOrEmpty(FerryClassCd) || FerryClassCd.Trim() == "")) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTravalClassError));
+                    return false;
+                } else if (string.IsNullOrEmpty(PaymentMethod) || PaymentMethod.Trim() == "") {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
+                    return false;
+                } else if (BookingFerryResultData.wDepartDt == null) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wFerryDateAndFerryTime)));
+                    return false;
+                } else if (string.IsNullOrEmpty(BookingFerryResultData.wCurrCode) || BookingFerryResultData.wCurrCode.Trim() == "") {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wCurrency)));
+                    return false;
+                } else if (RouteRID.Equals(0)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wRoute)));
+                    return false;
+                } else if (BookingFerryResultData.wExpAmt < 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wExpAmount)));
+                    return false;
+                } else if (TotalAmount == null || TotalAmount < 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wTotalAmount)));
+                    return false;
+                }
+            }
+            if (!string.IsNullOrEmpty(TicketType) && TicketType.Trim() == "CT" && Cost < 0 && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wUnitPrice + Lang.wCannotLessThan + Lang.wRebatePrice)));
+                return false;
+            }
+            // Check for availability of of existing Account Clients
+            return true;
+        }
+
         private bool ValidateAutoComplete() {
             //要求同事
             if (UcStrCounterAndAccountVM.SelectedStaffReq == null) {
@@ -2757,7 +2797,7 @@ namespace CRM.Booking.ViewModel {
                 _setPassengerDetailsResult.wClientTicketNo = "";
                 _setPassengerDetailsResult.wAirlineId = "";
                 _setPassengerDetailsResult.wDepartFlightNo = "";
-                _setPassengerDetailsResult.wTakeOffDt = RollsMary.Share.Utils.Now;
+                _setPassengerDetailsResult.wTakeOffDt = DateTime.Now;
                 _setPassengerDetailsResult.wDestination = "";
                 _setPassengerDetailsResult.wPrivatePlaneBookingId = 0;
                 _setPassengerDetailsResult.wClientBookingId = 0;
@@ -2868,8 +2908,8 @@ namespace CRM.Booking.ViewModel {
                 wAsstBooker = BookingResultData.wAsstBooker,
                 wAssBookerTel = BookingResultData.wAssBookerTel,
                 wApprovalAgentCodeIn = BookingResultData.wApprovalAgentCodeIn,
-                wDebitDt = RollsMary.Share.Utils.Now,
-                wExpDt = RollsMary.Share.Utils.Now,
+                wDebitDt = DateTime.Now.Date,
+                wExpDt = DateTime.Now,
                 wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
                 wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid,
@@ -2887,7 +2927,7 @@ namespace CRM.Booking.ViewModel {
                 wTicketType = TicketType,
                 wPaymentMethod = PaymentMethod,
                 wRouteRid = RouteRID,
-                wDepartDt = RollsMary.Share.Utils.Now,
+                wDepartDt = DateTime.Now,
                 wCurrCode = BookingFerryResultData.wCurrCode,
                 wExpAmt = BookingFerryResultData.wExpAmt,
                 wQuantity = Quantity.HasValue ? Quantity.Value : 0,
@@ -2977,7 +3017,7 @@ namespace CRM.Booking.ViewModel {
             return _ucPassengerInfoModel;
         }
 
-        private void EditAdditonalExpenseDetails(object pRecord) {
+        private async void EditAdditonalExpenseDetails(object pRecord) {
             AdditionalExpensesDetails result = pRecord as AdditionalExpensesDetails;
 
             ModelBase _param = new ModelBase() { bData = new GetAdditionalExpenseResult(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
@@ -2985,7 +3025,8 @@ namespace CRM.Booking.ViewModel {
             _param.bRowID = result.wBookingRefRid;
             _param.bMsg = "Ferry";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.UPDATE, true, false);
-            LoadAdditionalExpenseDetails(BookingFerryResultData.wBookingRid);
+            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseDetails(BookingFerryResultData.wBookingRid));
+            this.LoadAdditionalExpenseDetailsCallback(_rp);
         }
 
         private async void EditCashTransfer(object pRecord) {
@@ -3026,44 +3067,7 @@ namespace CRM.Booking.ViewModel {
 
             BookingFerryResultData.wCurrCode = "HKD";
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
-        }
-
-        private async Task GetBooking() {
-            IsBusy = true;
-            try {
-                GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = BookingFerryResultData.wBookingRid, bIp = LoginInfo.wCurrentIp }); ;
-                if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
-                    BookingResultData = _rp.wLst.FirstOrDefault();
-
-                    PaymentMethod = BookingFerryResultData.wPaymentMethod;
-                    await LoadBookingDetailData();
-                } else {
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void GetTicketCollection() {
-            IsBusy = true;
-            try {
-                GetTicketCollectionRp _ticketCollection = __repository.GetTicketCollection(new GetTicketCollectionRt() { pwBookingRid = BookingFerryResultData.wBookingRid, bIp = LoginInfo.wCurrentIp });
-                if (_ticketCollection.wRecordCount > 0) {
-                    TicketCollectionResultData = _ticketCollection.wLst.FirstOrDefault();
-                    if (!string.IsNullOrEmpty(TicketCollectionResultData.wTicCollPoint) && TicketCollectionPointLst != null && TicketCollectionPointLst.Count > 0) {
-                        SelectedTicCollPoint = TicketCollectionPointLst.Where(dl => dl.Key == TicketCollectionResultData.wTicCollPoint).FirstOrDefault();
-                    }
-                    __ticketCollectionResultOldData = (GetTicketCollectionResult)RollsMary.Share.Utils.CloneObject(TicketCollectionResultData);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private void GetTicketCollectionCopy(ActionBookingFerryRt actionBooking) {
@@ -3124,6 +3128,8 @@ namespace CRM.Booking.ViewModel {
                             objAdditionalExpensesResult.wSetBookingResult.wCancelDt = result.wCancelDt;
                             objAdditionalExpensesResult.wSetBookingResult.wCancelReasonCd = result.wCancelReason;
                         }
+
+                        objAdditionalExpensesResult.wSetBookingResult.wGiftReasonCd = result.wGiftReasonCd;
                     }
 
                     List<SeteVoucherResult> setVoucherList = new List<SeteVoucherResult>();
@@ -3162,7 +3168,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingFerryResult GetUpdatedBookingFerryResultData() {
-            GetBookingFerryResult result = new GetBookingFerryResult {
+            return new GetBookingFerryResult {
                 RowID = BookingFerryResultData.RowID,
                 wBookingRid = BookingFerryResultData.wBookingRid,
                 wClassCd = FerryClassCd,
@@ -3191,30 +3197,23 @@ namespace CRM.Booking.ViewModel {
                 wWaived = BookingFerryResultData.wWaived != 'Y' ? 'N' : 'Y',
                 wTravelAgencyRid = BookingFerryResultData.wTravelAgencyRid
             };
-
-            return result;
         }
 
-        private SetTicketCollectionResult GetUpdatedTicketCollectionResultData(Int64 pBookingRid) {
+        private SetTicketCollectionResult GetUpdatedTicketCollectionResultData(long pBookingRid) {
             //无论是否取票，都可以保存取票信息
             //if (TicketCollectionResultData.wIsCollected != null && TicketCollectionResultData.wIsCollected == "true")
-            if (TicketCollectionResultData != null) {
-                SetTicketCollectionResult result = new SetTicketCollectionResult {
-                    RowID = TicketCollectionResultData.RowID,
-                    wBookingRid = pBookingRid,
-                    wTicCollPoint = TicketCollectionResultData.wTicCollPoint,
-                    wIsCollected = TicketCollectionResultData.wIsCollected,
-                    wCollDate = TicketCollectionResultData.wCollDate,
-                    wCollRemark = TicketCollectionResultData.wCollRemark,
-                    wSeqNo = TicketCollectionResultData.wSeqNo,
-                    wCrtBy = TicketCollectionResultData.wIsCollected == "true" ? base.UpdateUserRid ?? 0 : 0,
-                    wUpdBy = TicketCollectionResultData.wIsCollected == "true" ? base.UpdateUserRid ?? 0 : 0,
-                    wUpdDt = RollsMary.Share.Utils.Now,
-                };
-
-                return result;
-            }
-            return null;
+            return TicketCollectionResultData == null ? null : new SetTicketCollectionResult {
+                RowID = TicketCollectionResultData.RowID,
+                wBookingRid = pBookingRid,
+                wTicCollPoint = TicketCollectionResultData.wTicCollPoint,
+                wIsCollected = TicketCollectionResultData.wIsCollected,
+                wCollDate = TicketCollectionResultData.wCollDate,
+                wCollRemark = TicketCollectionResultData.wCollRemark,
+                wSeqNo = TicketCollectionResultData.wSeqNo,
+                wCrtBy = TicketCollectionResultData.wIsCollected == "true" ? base.UpdateUserRid ?? 0 : 0,
+                wUpdBy = TicketCollectionResultData.wIsCollected == "true" ? base.UpdateUserRid ?? 0 : 0,
+                wUpdDt = RollsMary.Share.Utils.Now,
+            };
         }
 
         private bool IsAllotmentChanged() {
@@ -3240,54 +3239,54 @@ namespace CRM.Booking.ViewModel {
 
         private bool IsBookingFerryChanged() {
             // Check Booking Data
-            if (_oldBookingFerryResultData.wClassCd != FerryClassCd) {
+            if (__oldBookingFerryResultData.wClassCd != FerryClassCd) {
                 return true;
-            } else if (_oldBookingFerryResultData.wCurrCode != BookingFerryResultData.wCurrCode) {
+            } else if (__oldBookingFerryResultData.wCurrCode != BookingFerryResultData.wCurrCode) {
                 return true;
-            } else if (_oldBookingFerryResultData.wDepartDt != BookingFerryResultData.wDepartDt) {
+            } else if (__oldBookingFerryResultData.wDepartDt != BookingFerryResultData.wDepartDt) {
                 return true;
-            } else if (_oldBookingFerryResultData.wExpAmt != BookingFerryResultData.wExpAmt) {
+            } else if (__oldBookingFerryResultData.wExpAmt != BookingFerryResultData.wExpAmt) {
                 return true;
-            } else if (_oldBookingFerryResultData.wOrderNo != BookingFerryResultData.wOrderNo) {
+            } else if (__oldBookingFerryResultData.wOrderNo != BookingFerryResultData.wOrderNo) {
                 return true;
-            } else if (_oldBookingFerryResultData.wPaymentMethod != PaymentMethod) {
+            } else if (__oldBookingFerryResultData.wPaymentMethod != PaymentMethod) {
                 return true;
-            } else if (_oldBookingFerryResultData.wQuantity != Quantity.GetValueOrDefault(0)) {
+            } else if (__oldBookingFerryResultData.wQuantity != Quantity.GetValueOrDefault(0)) {
                 return true;
-            } else if (_oldBookingFerryResultData.wReceiptNo != BookingFerryResultData.wReceiptNo) {
+            } else if (__oldBookingFerryResultData.wReceiptNo != BookingFerryResultData.wReceiptNo) {
                 return true;
-            } else if (_oldBookingFerryResultData.wRemark != BookingFerryResultData.wRemark) {
+            } else if (__oldBookingFerryResultData.wRemark != BookingFerryResultData.wRemark) {
                 return true;
-            } else if (_oldBookingFerryResultData.wRouteRid != RouteRID) {
+            } else if (__oldBookingFerryResultData.wRouteRid != RouteRID) {
                 return true;
-            } else if (_oldBookingFerryResultData.wSeqNo != BookingFerryResultData.wSeqNo) {
+            } else if (__oldBookingFerryResultData.wSeqNo != BookingFerryResultData.wSeqNo) {
                 return true;
-            } else if (_oldBookingFerryResultData.wBookingStatus != BookingFerryResultData.wBookingStatus) {
+            } else if (__oldBookingFerryResultData.wBookingStatus != BookingFerryResultData.wBookingStatus) {
                 return true;
-            } else if (_oldBookingFerryResultData.wTicketType != TicketType) {
+            } else if (__oldBookingFerryResultData.wTicketType != TicketType) {
                 return true;
-            } else if (_oldBookingFerryResultData.wTotalAmt != TotalAmount.GetValueOrDefault(0)) {
+            } else if (__oldBookingFerryResultData.wTotalAmt != TotalAmount.GetValueOrDefault(0)) {
                 return true;
-            } else if (_oldBookingFerryResultData.wUnitAmt != UnitPrice.GetValueOrDefault(0)) {
+            } else if (__oldBookingFerryResultData.wUnitAmt != UnitPrice.GetValueOrDefault(0)) {
                 return true;
-            } else if (_oldBookingFerryResultData.wCost != Cost) {
+            } else if (__oldBookingFerryResultData.wCost != Cost) {
                 return true;
-            } else if (_oldBookingFerryResultData.wUseBlackCard != BookingFerryResultData.wUseBlackCard) {
+            } else if (__oldBookingFerryResultData.wUseBlackCard != BookingFerryResultData.wUseBlackCard) {
                 return true;
-            } else if (_oldBookingFerryResultData.wWaived != BookingFerryResultData.wWaived) {
+            } else if (__oldBookingFerryResultData.wWaived != BookingFerryResultData.wWaived) {
                 return true;
             }
             return false;
         }
 
         private bool IsTicketCollectionChanged() {
-            if ((__ticketCollectionResultOldData == null || __ticketCollectionResultOldData == default(GetTicketCollectionResult)) && TicketCollectionResultData == null)
+            if ((__oldTicketCollectionResultData == null || __oldTicketCollectionResultData == default(GetTicketCollectionResult)) && TicketCollectionResultData == null)
                 return false;
-            else if ((__ticketCollectionResultOldData != null && __ticketCollectionResultOldData.wCollRemark != TicketCollectionResultData.wCollRemark) || (__ticketCollectionResultOldData == null && !string.IsNullOrWhiteSpace(TicketCollectionResultData.wCollRemark)))
+            else if ((__oldTicketCollectionResultData != null && __oldTicketCollectionResultData.wCollRemark != TicketCollectionResultData.wCollRemark) || (__oldTicketCollectionResultData == null && !string.IsNullOrWhiteSpace(TicketCollectionResultData.wCollRemark)))
                 return true;
-            else if ((__ticketCollectionResultOldData != null && __ticketCollectionResultOldData.wIsCollected != TicketCollectionResultData.wIsCollected) || (__ticketCollectionResultOldData == null && !string.IsNullOrWhiteSpace(TicketCollectionResultData.wIsCollected)))
+            else if ((__oldTicketCollectionResultData != null && __oldTicketCollectionResultData.wIsCollected != TicketCollectionResultData.wIsCollected) || (__oldTicketCollectionResultData == null && !string.IsNullOrWhiteSpace(TicketCollectionResultData.wIsCollected)))
                 return true;
-            else if ((__ticketCollectionResultOldData != null && __ticketCollectionResultOldData.wTicCollPoint != TicketCollectionResultData.wTicCollPoint) || (__ticketCollectionResultOldData == null && !string.IsNullOrWhiteSpace(TicketCollectionResultData.wTicCollPoint)))
+            else if ((__oldTicketCollectionResultData != null && __oldTicketCollectionResultData.wTicCollPoint != TicketCollectionResultData.wTicCollPoint) || (__oldTicketCollectionResultData == null && !string.IsNullOrWhiteSpace(TicketCollectionResultData.wTicCollPoint)))
                 return true;
             return false;
         }
@@ -3299,72 +3298,41 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void KeepOldValues() {
-            _oldBookingFerryResultData = (GetBookingFerryResult)RollsMary.Share.Utils.CloneObject(BookingFerryResultData);
-            _oldBookingFerryResultData.wClassCd = FerryClassCd;
-            _oldBookingFerryResultData.wCurrCode = BookingFerryResultData.wCurrCode;
-            _oldBookingFerryResultData.wExpAmt = BookingFerryResultData.wExpAmt;
-            _oldBookingFerryResultData.wOrderNo = BookingFerryResultData.wOrderNo;
-            _oldBookingFerryResultData.wPaymentMethod = PaymentMethod;
-            _oldBookingFerryResultData.wQuantity = Quantity.GetValueOrDefault(0);
-            _oldBookingFerryResultData.wReceiptNo = BookingFerryResultData.wReceiptNo;
-            _oldBookingFerryResultData.wRemark = BookingFerryResultData.wRemark;
-            _oldBookingFerryResultData.wRouteRid = RouteRID;
-            _oldBookingFerryResultData.wSeqNo = BookingFerryResultData.wSeqNo;
-            _oldBookingFerryResultData.wBookingStatus = BookingFerryResultData.wBookingStatus;
-            _oldBookingFerryResultData.wTicketType = TicketType;
-            _oldBookingFerryResultData.wTotalAmt = TotalAmount.GetValueOrDefault(0);
-            _oldBookingFerryResultData.wUnitAmt = UnitPrice.GetValueOrDefault(0);
-            _oldBookingFerryResultData.wCost = Cost;
-            _oldBookingFerryResultData.wUseBlackCard = BookingFerryResultData.wUseBlackCard;
-            _oldBookingFerryResultData.wWaived = BookingFerryResultData.wWaived;
+            __oldBookingFerryResultData = (GetBookingFerryResult)RollsMary.Share.Utils.CloneObject(BookingFerryResultData);
+            __oldBookingFerryResultData.wClassCd = FerryClassCd;
+            __oldBookingFerryResultData.wCurrCode = BookingFerryResultData.wCurrCode;
+            __oldBookingFerryResultData.wExpAmt = BookingFerryResultData.wExpAmt;
+            __oldBookingFerryResultData.wOrderNo = BookingFerryResultData.wOrderNo;
+            __oldBookingFerryResultData.wPaymentMethod = PaymentMethod;
+            __oldBookingFerryResultData.wQuantity = Quantity.GetValueOrDefault(0);
+            __oldBookingFerryResultData.wReceiptNo = BookingFerryResultData.wReceiptNo;
+            __oldBookingFerryResultData.wRemark = BookingFerryResultData.wRemark;
+            __oldBookingFerryResultData.wRouteRid = RouteRID;
+            __oldBookingFerryResultData.wSeqNo = BookingFerryResultData.wSeqNo;
+            __oldBookingFerryResultData.wBookingStatus = BookingFerryResultData.wBookingStatus;
+            __oldBookingFerryResultData.wTicketType = TicketType;
+            __oldBookingFerryResultData.wTotalAmt = TotalAmount.GetValueOrDefault(0);
+            __oldBookingFerryResultData.wUnitAmt = UnitPrice.GetValueOrDefault(0);
+            __oldBookingFerryResultData.wCost = Cost;
+            __oldBookingFerryResultData.wUseBlackCard = BookingFerryResultData.wUseBlackCard;
+            __oldBookingFerryResultData.wWaived = BookingFerryResultData.wWaived;
         }
 
-        private void loadAllotment(GetBookingFerryResult pResult) {
-            GetAllotmentTicketRp _allotmentTicketLst = __repository.GetAllotmentTicket(new GetAllotmentTicketRt() { pwBookingRid = pResult.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (_allotmentTicketLst.wRecordCount > 0) {
+        private void LoadAllotment(GetBookingFerryResult pResult) {
+            var _rp = __repository.GetAllotmentTicket(new GetAllotmentTicketRt() { pwBookingRid = pResult.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+            if (_rp.wRecordCount > 0) {
                 TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
                 SetAllotmentTicketResult _rt;
-                if (_allotmentTicketLst.wLst.ToList() != null && _allotmentTicketLst.wLst.ToList().Count > 0) {
-                    foreach (GetAllotmentTicketResult item in _allotmentTicketLst.wLst.ToList()) {
+                if (_rp?.wLst?.Length > 0) {
+                    foreach (var item in _rp.wLst) {
                         _rt = new SetAllotmentTicketResult();
                         _rt.RowID = item.RowID;
                         _rt.wBookingRid = item.wBookingRid;
                         _rt.wTicketStatus = "N";
                         _rt.wUpdDt = item.wUpdDt;
-                        //_rt.wUpdBy = (long)LoginInfo.wUserRid;
                         _rt.wUpdBy = base.UpdateUserRid ?? 0;
                         TicketAllotmentLstData.Add(_rt);
                     }
-                }
-            }
-        }
-
-        private void LoadAllotmentTicketLst(List<GetAllotmentTicketResult> pResult) {
-            TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
-            SetAllotmentTicketResult rt;
-            if (pResult != null && pResult.Count > 0) {
-                foreach (GetAllotmentTicketResult item in pResult) {
-                    rt = new SetAllotmentTicketResult();
-                    rt.RowID = item.RowID;
-                    rt.wBookingRid = item.wBookingRid;
-                    rt.wTicketNo = item.wTicketNo;
-                    rt.wCounterRid = item.wCounterRid;
-                    rt.wSvCtrName = item.wSvCtrCode;
-                    rt.wExpiryDate = item.wExpiryDate;
-                    rt.wTicketType = item.TicketTypeCode;
-                    rt.wRouteRid = item.wRouteRid;
-                    rt.wTicketTypeName = item.wTicketType;
-                    rt.wRoute = item.wRoute;
-                    rt.wBookingClassCdName = item.wFerryClass;
-                    rt.wBookingClassCd = item.wBookingClassCd;
-                    rt.wAmount = item.wAmount;
-                    rt.wTicketStatus = item.wTicketStatus;
-                    rt.wCrtDt = item.wCrtDt;
-                    rt.wCrtBy = item.wCrtBy;
-                    rt.wUpdBy = item.wUpdBy;
-                    rt.wUpdDt = item.wUpdDt;
-
-                    TicketAllotmentLstData.Add(rt);
                 }
             }
         }
@@ -3385,7 +3353,8 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
-                UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                //UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                UCDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                 UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
                 UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
                 UCDebitDateVM.wCancelReason = BookingResultData.wCancelReasonCd;
@@ -3432,41 +3401,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async Task LoadBookingDetailsByTravelPackage(GetFerryDetailsByPackageIdResult pTravelPackage) {
-            IsBusy = true;
-            try {
-                GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = pTravelPackage.wBookingRid, bIp = LoginInfo.wCurrentIp });
-                if (!_rp.msg.Equals("OK") || _rp.wRecordCount <= 0) {
-                    return;
-                }
-                BookingResultData = _rp.wLst.FirstOrDefault();
-                await LoadBookingDetailData();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadData(List<Task> pTaskList) {
-            IsBusy = true;
-            try {
-                CurrencyLst = Helper.Utils.GetLookupList(CRMConstant.Currency);
-                TicketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType);
-                TravelClassLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass);
-                PaymentMethodLst = Helper.Utils.GetLookupList(CRMConstant.PaymentType);
-                GiftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason);
-
-                pTaskList.Add(Task.Factory.StartNew(() => LoadRouteData()));
-                pTaskList.Add(Task.Factory.StartNew(() => LoadTicketCollectionPoint()));
-                pTaskList.Add(Task.Factory.StartNew(() => LoadTravelAgency()));
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
         private void LoadFerryBookingDetailsByTravelPkg(GetFerryDetailsByPackageIdResult pTravelPackage) {
             if (pTravelPackage != null) {
                 BookingFerryResultData.wDepartDt = pTravelPackage.wDepartDt;
@@ -3480,23 +3414,21 @@ namespace CRM.Booking.ViewModel {
                 BookingFerryResultData.wUseBlackCard = pTravelPackage.wUseBlackCard;
                 PaymentMethod = pTravelPackage.wPaymentMethod;
                 BookingFerryResultData.wRouteRid = RouteRID = pTravelPackage.wRouteRid;
-                if (RouteRID > 0 && RouteLst != null && RouteLst.Count > 0) {
-                    SelectedRoute = RouteLst.Where(dl => dl.Key == RouteRID.ToString()).FirstOrDefault();
-                }
+                if (RouteRID > 0 && RouteLst?.Count > 0)
+                    SelectedRoute = RouteLst.FirstOrDefault(item => item.Key == RouteRID.ToString());
+
                 TicketType = pTravelPackage.wTicketType;
                 FerryClassCd = pTravelPackage.wClassCd;
                 BookingFerryResultData.wRoute = pTravelPackage.wRoute;
                 BookingFerryResultData.wRouteRid = pTravelPackage.wRouteRid;
                 BookingFerryResultData.wDebitDt = pTravelPackage.wDebitDt;
                 BookingFerryResultData.wCurrCode = pTravelPackage.wCurrCode;
-                //BookingFerryResultData.wCurrency = pTravelPackage.wCurrency;
                 BookingFerryResultData.wExpAmt = pTravelPackage.wExpAmt;
                 Quantity = pTravelPackage.wQuantity;
 
                 BookingFerryResultData.wRemark = pTravelPackage.wRemark;
                 BookingFerryResultData.wOrderNo = pTravelPackage.wOrderNo;
                 BookingFerryResultData.wReceiptNo = pTravelPackage.wReceiptNo;
-                // BookingFerryResultData.wStatusName = pTravelPackage.wStatusName;
                 BookingFerryResultData.wBookingStatus = pTravelPackage.wBookingStatus;
                 UnitPrice = pTravelPackage.wUnitAmt;
                 TotalAmount = pTravelPackage.wTotalAmt;
@@ -3504,118 +3436,54 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadOtherDataByTravelPkg(GetFerryDetailsByPackageIdResult pTravelPackage) {
-            IsBusy = true;
-            try {
-                if (pTravelPackage != null) {
-                    UCDebitDateVM.UcUpdatedbyVM.wUpdByCName = pTravelPackage.wUpdByCName;
-                    UCDebitDateVM.UcUpdatedbyVM.wUpdDt = pTravelPackage.wUpdDt;
-                    UCDebitDateVM.UcUpdatedbyVM.wCreateDate = pTravelPackage.wCrtDt;
-                    UCDebitDateVM.UcUpdatedbyVM.wCreatedByCName = pTravelPackage.wCreatedByCName;
+        private ObservableCollection<SetAllotmentTicketResult> ParseAllotmentTicketLst(IEnumerable<GetAllotmentTicketResult> pLst) {
+            var _lst = pLst?.Select(item => new SetAllotmentTicketResult {
+                RowID = item.RowID,
+                wBookingRid = item.wBookingRid,
+                wTicketNo = item.wTicketNo,
+                wCounterRid = item.wCounterRid,
+                wSvCtrName = item.wSvCtrCode,
+                wExpiryDate = item.wExpiryDate,
+                wTicketType = item.TicketTypeCode,
+                wRouteRid = item.wRouteRid,
+                wTicketTypeName = item.wTicketType,
+                wRoute = item.wRoute,
+                wBookingClassCdName = item.wFerryClass,
+                wBookingClassCd = item.wBookingClassCd,
+                wAmount = item.wAmount,
+                wTicketStatus = item.wTicketStatus,
+                wCrtDt = item.wCrtDt,
+                wCrtBy = item.wCrtBy,
+                wUpdBy = item.wUpdBy,
+                wUpdDt = item.wUpdDt,
+            });
 
-                    UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
-
-                    GetAllotmentTicketRp _allotmentTicketLst = __repository.GetAllotmentTicket(new GetAllotmentTicketRt() { pwBookingRid = pTravelPackage.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                    if (_allotmentTicketLst.wRecordCount > 0) {
-                        LoadAllotmentTicketLst(_allotmentTicketLst.wLst.ToList());
-                    }
-
-                    LoadVoucher(pTravelPackage.wBookingRid);
-
-                    GetTicketCollectionRp _ticketCollection = __repository.GetTicketCollection(new GetTicketCollectionRt() { pwBookingRid = pTravelPackage.wBookingRid, bIp = LoginInfo.wCurrentIp });
-                    if (_ticketCollection.wRecordCount > 0) {
-                        TicketCollectionResultData = _ticketCollection.wLst.FirstOrDefault();
-                        __ticketCollectionResultOldData = (GetTicketCollectionResult)RollsMary.Share.Utils.CloneObject(TicketCollectionResultData);
-                    }
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
+            return pLst?.Any() == true ? new ObservableCollection<SetAllotmentTicketResult>(_lst) : new ObservableCollection<SetAllotmentTicketResult>();
         }
 
-        private void LoadRouteData() {
-            ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            //var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
-            var _u = Common.GetRouteLst();
-            routeList.Add(new Option { Title = string.Empty, Key = " " });
-            //if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-            if (_u != null) {
-                //foreach (var result in _u.wLst)
-                foreach (var result in _u.Where(x => x.wVehicle == "FERRY" && x.wStatus == 'A').ToList()) {
-                    if (result.wIsTwoWay == 'Y')
-                        routeList.Add(new Option { Title = result.wRouteFromCode + "<->" + result.wRouteToCode + ", " + result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString() });
-                    else
-                        routeList.Add(new Option { Title = result.wRouteFromCode + "->" + result.wRouteToCode + ", " + result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString() });
-                }
-                RouteLst = routeList;
-                if (RouteRID > 0 && RouteLst != null && RouteLst.Count > 0) {
-                    SelectedRoute = RouteLst.Where(dl => dl.Key == RouteRID.ToString()).FirstOrDefault();
-                }
-            }
-        }
+        private ObservableCollection<SeteVoucherResult> ParseVocherLst(IEnumerable<GeteVoucherResult> pLst) {
+            var _lst = pLst?.Select(item => new SeteVoucherResult {
+                RowID = item.RowID,
+                wBookingRid = item.wBookingRid,
+                wVoucherRid = item.wVoucherRid,
+                wVoucherNo = item.wVoucherNo.ToString(),
+                wVoucherType = item.wVoucherType,
+                wAmount = item.wAmount,
+                wServiceCounterName = item.wServiceCounterName,
+                wServiceCounterRid = item.wServiceCounterRid,
+                wLineGrp = string.IsNullOrWhiteSpace(item.wLineGrp) ? string.Empty : item.wLineGrp,
+                wCurrCode = item.wCurrCode,
+                wRemark = item.wRemark,
+                wTicketType = item.wVoucherType,
+                wSeqNo = item.wSeqNo,
+                wStatus = item.wStatus,
+                wCrtDt = item.wCrtDt,
+                wCrtBy = item.wCrtBy,
+                wUpdBy = item.wUpdBy,
+                wUpdDt = item.wUpdDt
+            });
 
-        private void LoadTravelAgency() {
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                foreach (GetTravelAgencyList_BookingResult result in _u.wLst.Where(obj => obj.wIsShip == 'Y'))
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-            TravelAgencyLst = travelAgencyList;
-        }
-
-        private void LoadVocherLst(List<GeteVoucherResult> pResult) {
-            VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-            SeteVoucherResult rt;
-            if (pResult != null && pResult.Count > 0) {
-                foreach (GeteVoucherResult item in pResult) {
-                    rt = new SeteVoucherResult();
-                    rt.RowID = item.RowID;
-                    rt.wBookingRid = item.wBookingRid;
-                    rt.wVoucherRid = item.wVoucherRid;
-                    rt.wVoucherNo = item.wVoucherNo.ToString();
-                    rt.wVoucherType = item.wVoucherType;
-                    rt.wAmount = item.wAmount;
-                    rt.wServiceCounterName = item.wServiceCounterName;
-                    rt.wServiceCounterRid = item.wServiceCounterRid;
-                    rt.wLineGrp = string.IsNullOrWhiteSpace(item.wLineGrp) ? string.Empty : item.wLineGrp;//item.wLineGrp;
-                    rt.wCurrCode = item.wCurrCode;
-                    rt.wRemark = item.wRemark;
-                    rt.wTicketType = item.wVoucherType;
-                    rt.wSeqNo = item.wSeqNo;
-                    rt.wStatus = item.wStatus;
-                    rt.wCrtDt = item.wCrtDt;
-                    rt.wCrtBy = item.wCrtBy;
-                    rt.wUpdBy = item.wUpdBy;
-                    rt.wUpdDt = item.wUpdDt;
-
-                    VoucherLstData.Add(rt);
-                }
-            }
-        }
-
-        private void LoadVoucher(long pBookingRid) {
-            IsBusy = true;
-            try {
-                GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-                if (_eVoucherLst.wRecordCount > 0) {
-                    LoadVocherLst(_eVoucherLst.wLst.ToList());
-                } else {
-                    VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-                }
-                __oldVoucherLstData = VoucherLstData.Select(x => {
-                    var item = new SeteVoucherResult();
-                    RollsMary.Share.Utils.CopyClassProperties(x, ref item);
-                    return item;
-                }).ToList();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format(__errorMessageFormat, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
+            return pLst?.Any() == true ? new ObservableCollection<SeteVoucherResult>(_lst) : new ObservableCollection<SeteVoucherResult>();
         }
 
         private void LockUnLockFields(string pStatus) {
@@ -3777,7 +3645,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails pRecord) {
+        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails pRecord) {
             AdditionalExpensesDetails result = pRecord;
             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             ActionBookingAdditionalExpensesRt _rt = new ActionBookingAdditionalExpensesRt();
@@ -3800,7 +3668,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }
 
-            LoadAdditionalExpenseDetails(BookingResultData.RowID);
+            this.LoadAdditionalExpenseDetailsCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseDetails(BookingResultData.RowID)));
+
             SetAdditionalFee();
         }
 
@@ -3966,8 +3835,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -4020,10 +3889,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void ShowAddionalExpInProgressMsg(bool pDisplayMsg = false) {
-            if (BookingFerryResultData.wBookingStatus == "C" && ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
+            if (ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
                 List<AdditionalExpensesDetails> _additionalExpensesList = ucAdditionalExpensesLstVM.AdditionalExpensesList.ToList().FindAll(x => x.wBookingStatus == "P");
                 if (_additionalExpensesList != null && _additionalExpensesList.Count > 0) {
-                    if (pDisplayMsg)
+                    if (pDisplayMsg && BookingFerryResultData.wBookingStatus == "C")
                         ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count));
                     else
                         AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count);

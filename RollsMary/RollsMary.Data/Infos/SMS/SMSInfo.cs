@@ -340,6 +340,7 @@ namespace RollsMary.Data.Infos.SMS {
                         string _ELTWebSite = "www.jyvip666.com";
                         string _SCMWebSite = "www.scm888.com";
                         string _SCDNWebSite = "www.scdn888.com";
+                        string _SCPPWebSite = "www.scpp888.com";
 
                         string _IS_SMS_IOU_V2 = _dc.GetSysTable_ByItemCode_SMS("IS_SMS_IOU_V2").Select(s => s.wValue).FirstOrDefault() ?? "N";
                         string _upLvCustWrittenLang = "";
@@ -389,6 +390,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
                                 _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scm888.com";
                                 _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
+                                _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
                                 break;
                         }
 
@@ -725,6 +727,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -789,6 +796,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -837,6 +849,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wWebsite = _SCDNWebSite;
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
+                                        break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
                                         break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
@@ -911,6 +928,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -956,6 +978,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -997,6 +1024,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -1029,6 +1061,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _telbCust.wTelbRolling = pRt.pRolling;
                                 _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
                                 _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                                if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
+                                    _telbCust.wShowRollingAmt = true;
+                                } else {
+                                    _telbCust.wShowRollingAmt = false;
+                                }
                                 //_cust.wTelbCreditAvaliable = ObjectContext.spqGetTelbCustCredit(_data.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
                                 _smsDataObj = _telbCust;
                                 break;
@@ -1072,6 +1109,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
                                         break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
+                                        break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
                                         _telbCust.wSMSTitle_CName = "SCM電投專家";
@@ -1106,6 +1148,12 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
                                 _SMSTelBStart.wTableCheckOutAmt = pRt.wTableCheckOutAmt;
                                 _SMSTelBStart.wWinLossAmt = pRt.wWinLossAmt;
+                                _SMSTelBStart.wTelbRolling = _rollTran.wRolling ?? 0;
+                                if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
+                                    _SMSTelBStart.wShowRollingAmt = true;
+                                } else {
+                                    _SMSTelBStart.wShowRollingAmt = false;
+                                }
                                 _smsDataObj = _SMSTelBStart;
                                 break;
                             #endregion
@@ -1140,6 +1188,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telbCust.wWebsite = _SCDNWebSite;
                                         _telbCust.wSMSTitle_CName = "SCDN";
                                         _telbCust.wSMSTitle_EName = "SCDN";
+                                        break;
+                                    case "SCPP":
+                                        _telbCust.wWebsite = _SCPPWebSite;
+                                        _telbCust.wSMSTitle_CName = "SCPP";
+                                        _telbCust.wSMSTitle_EName = "SCPP";
                                         break;
                                     default:
                                         _telbCust.wWebsite = _SCMWebSite;
@@ -1572,9 +1625,15 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 var _agentExtupdate = _dc.GetAgentExtUpdate_byAgentCodeIn(pRt.pAgentCodeIn).FirstOrDefault();
+                                GetUsr_ByRowIDResult _user = null;
+
+                                if (pRt.pUpdBy != null && pRt.pUpdBy != 0) {
+                                    _user = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                }
+
                                 //_agentDtl = 
-                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = _agentExtupdate.wUsrID;
-                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : _agentExtupdate.wUsrCName;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = (_user == null) ? _agentExtupdate.wUsrID : _user.wUsrId;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : (_user == null) ? _agentExtupdate.wUsrCName : _user.wCName;
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByUsrId = string.Empty;
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByCName = string.Empty;
                                 //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
@@ -1649,6 +1708,13 @@ namespace RollsMary.Data.Infos.SMS {
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_OPEN:
                                 #region SMS_CUSTWINLOSS_OPEN || SMS_CUSTWINLOSS_EXIT
+                                if (string.IsNullOrEmpty(pRt.pCageCName)) {
+                                    List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
+                                    if (_cageByCompNoDataLst.Count() > 0) {
+                                        pRt.pCageCName = _cageByCompNoDataLst.FirstOrDefault().wCName;
+                                        pRt.pCageEName = _cageByCompNoDataLst.FirstOrDefault().wEName;
+                                    }
+                                }
                                 _CustWinLossLst = _dc.GetSMSCustWinLoss(pRt.pRowID).ToList();
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
                                 _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
@@ -1747,8 +1813,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_dataHeader.wIsGrpFirst == "Y" && IsMDDeptOnly == true)
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_FIRST);
 
-                                //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I') //#11697
-                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
+                                //OP#16735 SunPeople越南峴港內部訊息優化
+                                if (pRt.pLocation == "vietnam" && (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM"))
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION_TEL.ToString());
+                                else
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
 
                                 if (pRt.pLocation != "macau")
                                     ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");
@@ -1760,16 +1829,17 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
                                 _dataHeader.wSMSAgentFollowList = _agentFollowLst;
-                                _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
+                                _agentAuthLst = _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
                                 _dataHeader.wSMSAgentAuthLst = _agentAuthLst;
 
                                 _smsDataObj = _dataHeader;
 
-                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _dataHeader.wUsrID : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName);
+                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? ("[" + _dataHeader.wUsrID + "](user://" + _dataHeader.wUsrID + ")") : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName + "(user://{" + _dataHeader.wUsrID + "})");
                                 _globalModel.wGlobalAuthBy = "";
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP://場面玩家行程SMS(R#43084,OP#15883)
+                                #region SMS_CUSTWINLOSS_GAMBLERS_TRIP
                                 _CustWinLossLst = _dc.GetSMSCustWinLoss(pRt.pRowID).ToList();
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
                                 _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
@@ -1870,7 +1940,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _dataHeader.wUsrID : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName);
                                 _globalModel.wGlobalAuthBy = "";
                                 break;
-
+                            #endregion
                             case SMSTemplateType.SMS_ROLLING_CASH:
                                 #region SMS_ROLLING_CASH
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH.ToString()) {
@@ -1948,6 +2018,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX:
                             case SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX:
                                 #region SMS_MONTH_END_SETTLE_COMPLEX||SMS_MONTH_END_SETTLE_CANCEL_COMPLEX
+                                bool _hasH_PaidRewards = false;
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "Settle";
@@ -1966,9 +2037,54 @@ namespace RollsMary.Data.Infos.SMS {
                                 _commStr = "";
 
                                 foreach (var item in _ComplexCommSummaryByGuid.OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
-                                    _commStr += "||" + item.wCurrCode + "," + item.wComm + "," + item.wLocationCName + "," + item.wLocation;
-
+                                    if (item.wTranType == "H_Paid")
+                                        _commStr += "||" + item.wCurrCode + "," + item.wComm + "," + item.wLocationCName + "," + item.wLocation;
+                                    else if (item.wTranType == "H_Paid_Rewards")
+                                        _hasH_PaidRewards = true;
                                 }
+
+                                _SettleTranComplex.wWrittenLang = _agent.wWrittenLang;
+                                _SettleTranComplex.wCageCName = pRt.pCageCName;
+                                _SettleTranComplex.wCageEName = pRt.pCageEName;
+                                _SettleTranComplex.wCommStr = _commStr;
+                                _SettleTranComplex.wChipBalanceStr = _dc.GetSMSChipBalance(_SettleTranComplex.wAgentCodeIn).FirstOrDefault().wChipBalance;
+                                _smsDataObj = _SettleTranComplex;
+
+                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SettleTranComplex.wPaidByUsrId : (_SettleTranComplex.wPaidByUsrId + " " + _SettleTranComplex.wPaidByCName);
+                                _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SettleTranComplex.wAuthByUsrId : (_SettleTranComplex.wAuthByUsrId + " " + _SettleTranComplex.wAuthByCName);
+
+                                if (_hasH_PaidRewards) {
+                                    SetTransferSMSRt _tmpRt = pRt;
+                                    _tmpRt.pSMSType = pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX ? SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS : SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS;
+                                    _rtnSMSList = SetTransferSMS(_tmpRt, ref pMsg);
+                                }
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS:
+                            case SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS:
+                                #region SMS_MONTH_END_SETTLE_REWARDS||SMS_MONTH_END_SETTLE_CANCEL_REWARDS
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "Settle";
+                                _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS ? TemplateType.SMS_MONTH_END_SETTLE_REWARDS : TemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS;
+                                _smsTemplateType = pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS ? SMSTemplateType.SMS_MONTH_END_SETTLE_REWARDS : SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS;
+                                _smsRecipientType = RecipientType.AGENT;
+                                // pRt.pSMSSettleTranModel.wWrittenLang = _agent.wWrittenLang;
+                                //_smsDataObj = pRt.pSMSSettleTranModel;
+
+                                if (pRt.pSMSType == SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_REWARDS)
+                                    _SettleTranComplex = _dc.GetSMSSettleTranByGuid(pRt.pGuid).Where(s => s.wStatus == 'X').Select(s => s.CastWithPropertyNames<SMSSettleTranComplexModel>()).FirstOrDefault();
+                                else
+                                    _SettleTranComplex = _dc.GetSMSSettleTranByGuid(pRt.pGuid).Select(s => s.CastWithPropertyNames<SMSSettleTranComplexModel>()).FirstOrDefault();
+
+                                _ComplexCommSummaryByGuid = _dc.GetComplexCommSummaryByGuid(pRt.pGuid).ToList();
+                                _commStr = "";
+
+                                foreach (var item in _ComplexCommSummaryByGuid.OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                                    if (item.wTranType == "H_Paid_Rewards")
+                                        _commStr += "||" + item.wCurrCode + "," + item.wComm + "," + item.wLocationCName + "," + item.wLocation;
+                                }
+
                                 _SettleTranComplex.wWrittenLang = _agent.wWrittenLang;
                                 _SettleTranComplex.wCageCName = pRt.pCageCName;
                                 _SettleTranComplex.wCageEName = pRt.pCageEName;
@@ -5472,6 +5588,45 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsDataObj = _smsHeliChangeDataSet;
                                 }
                                 break;
+                            case SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE:
+                                List<GetSMSInventoryPurchaseResult> _smsPurchaseDataList = GetSMSInventoryPurchase(new GetSMSInventoryPurchaseRt() {
+                                    pPurchaseRid = pRt.pRowID,
+                                    pGuid = pRt.pGuid,
+                                    pLangCd = pRt.bLang
+                                });
+                                if (_smsPurchaseDataList != null) {
+                                    GetSMSInventoryPurchaseResult _smsPurchaseData = _smsPurchaseDataList.FirstOrDefault();
+                                    string _smsContextInfo = "";
+                                    // Get Lookup
+                                    _agent = _dc.GetAgent_ByKey(_smsPurchaseData.wAgentCodeIn).FirstOrDefault();
+                                    _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                    foreach (var item in _smsPurchaseDataList) {
+                                        if (item.wQty > 0) {
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.wExpensesType, item.wExpensesType, "\r\n");
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.wProductCategory, item.wCategoryName, "\r\n");
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.wProductDetail, item.wItemName, "\r\n");
+                                            _smsContextInfo += string.Format("{0} : {1}{2}", Lang.txtQueryQuantity, item.wQty, "\r\n");
+                                            _smsContextInfo += string.Format("{0}HKD ： {1}{2}", Lang.wAmount, item.wTotal, "\r\n");
+                                            _smsContextInfo += "\r\n";
+                                        }
+                                    }
+                                    _smsPurchaseData.wContent = _smsContextInfo;
+                                    string _tmpTel = string.Empty;
+                                    if (string.IsNullOrEmpty(_smsPurchaseData.wFollowByTel)) {
+                                        _tmpTel = _smsPurchaseData.wTelNo;
+                                    } else {
+                                        _tmpTel = _smsPurchaseData.wFollowByTel + "," + _smsPurchaseData.wTelNo;
+                                    }
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _tmpTel });
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_INVENTORY_PURCHASE;
+                                    _smsEbolaKey = "SMS";
+                                    _smsTemplateType = pRt.pSMSType;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = _smsPurchaseData;
+
+                                }
+                                break;
                         }
 
                         // May be SP return null 
@@ -6060,6 +6215,18 @@ namespace RollsMary.Data.Infos.SMS {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetUsrSMSTel_ByUserResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+        private List<GetSMSInventoryPurchaseResult> GetSMSInventoryPurchase(GetSMSInventoryPurchaseRt pRt) {
+            List<GetSMSInventoryPurchaseResult> _result = new List<GetSMSInventoryPurchaseResult>();
+            try {
+                using (CRMSMSDataContext _dc = new CRMSMSDataContext(crmDbConnectionString)) {
+                    _result = _dc.GetSMSInventoryPurchase(pRt.pPurchaseRid, pRt.pGuid, pRt.pLangCd).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSHeliChange", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

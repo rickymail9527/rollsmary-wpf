@@ -11,6 +11,7 @@
         <DockPanel.Resources>
             <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
             <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+            <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
         </DockPanel.Resources>
         <TextBlock
             x:Name="tbInfo"
@@ -44,7 +45,7 @@
                     <TextBox
                         IsEnabled="{Binding IsEnableShowDateTime}"
                         Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding wExpenseDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                        Text="{Binding wExpenseDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
                 </StackPanel>
                 <StackPanel
                     Margin="0,0,0,5"

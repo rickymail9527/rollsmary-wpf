@@ -1483,7 +1483,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.LoadData(false);
                 UcStrCounterAndAccountVM.IsDebitAgentEnabled = false;
                 UCDebitDateVM.wDebitDate = DateTime.Now.Date;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 IsEnableDeptArrDateTime = true;
                 ServiceLangNameText = "";
                 StatusText = GetStatusTextFromCode("P");
@@ -1516,7 +1516,7 @@ namespace CRM.Booking.ViewModel {
                 IsReceiptShow = true;
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                 IsEnableTotal = IsEnableCurrency = IsEnableConfirmQty = IsEnableOrderNo = IsEnableRemark = true;
                 PaymentMethod = "DA";
                 //ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
@@ -1543,7 +1543,7 @@ namespace CRM.Booking.ViewModel {
                     IsReceiptShow = true;
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     IsEnableTotal = IsEnableCurrency = IsEnableConfirmQty = IsEnableOrderNo = IsEnableRemark = true;
                     PaymentMethod = "DA";
                     //ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
@@ -1556,7 +1556,9 @@ namespace CRM.Booking.ViewModel {
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //// Plane Booking
                     //暂时隐藏
-                    //IsShowCopy = Visibility.Visible;
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                        IsShowCopy = Visibility.Visible;
+                    }
                     if ((ParamIn.bMsg == null || ParamIn.bMsg.ToLower() != "voucher") && ParamIn.bData is GetBookingPrivatePlaneLstResult) {
                         BookingPrivatePlaneResultData = (ParamIn.bData as GetBookingPrivatePlaneLstResult);
                         GetDocumentByRefTableRt.pRefRID = BookingPrivatePlaneResultData.wBookingRid;
@@ -1584,13 +1586,20 @@ namespace CRM.Booking.ViewModel {
                     await UcCashTransferVM.LoadData();
                     IsChangeOrder = BookingPrivatePlaneResultData.wChangeOrderCount > 0 ? true : false;
                     await LoadBookingPrivatePlaneData();
+
+                    //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                    if (BookingResultData?.wDepositAmt == 0 && BookingPrivatePlaneResultData?.wBookingStatus == "P") {
+                        BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                        UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                    }
+
                 } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
                     IsEnable = true;
                     IsEnableFlightDetail = true;
                     IsReceiptShow = true;
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
                     IsEnableTotal = IsEnableCurrency = IsEnableConfirmQty = IsEnableOrderNo = IsEnableRemark = true;
                     ActionBookingPrivatePlaneRt tempActionBookingPrivatePlaneResultDataCopy = (ParamIn.bData as ActionBookingPrivatePlaneRt);
                     if (tempActionBookingPrivatePlaneResultDataCopy != null) {
@@ -2107,10 +2116,17 @@ namespace CRM.Booking.ViewModel {
 
 
                 //datime 转string 转到WCF 解决时区
-                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME) ?? null;
-                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
-                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
-                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
+                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                if (_rt.pSetPrivatePlaneRouteDtlResult != null) {
+                    foreach (var item in _rt.pSetPrivatePlaneRouteDtlResult) {
+                        item.DepartureDateTime = item.wTakeOffDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);//DepartureDateTime
+                        item.ArrivalDateTime = item.wArrivalDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);//DepartureDateTime
+                    }
+                }
 
                 ActionBookingPrivatePlaneRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingPrivatePlane(_rt, ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -2580,8 +2596,8 @@ namespace CRM.Booking.ViewModel {
             _routeModel.DepartureAirport = new Option();
             _routeModel.City = new Option();
             _routeModel.PrivatePlaneRoute.wIsReturn = 'N';
-            _routeModel.DepartureDateTime = RollsMary.Share.Utils.Now;
-            _routeModel.ArrivalDateTime = RollsMary.Share.Utils.Now;
+            _routeModel.DepartureDateTime = DateTime.Now;
+            _routeModel.ArrivalDateTime = DateTime.Now;
             _privatePlaneRouteList.Add(_routeModel);
             PrivatePlaneRouteList = new ObservableCollection<PrivatePlaneRouteModel>(_privatePlaneRouteList);
         }
@@ -2598,10 +2614,12 @@ namespace CRM.Booking.ViewModel {
                 _routeModel.City = CityList.Where(x => x.Key == item.wCityCd).FirstOrDefault(); ;
                 _routeModel.PrivatePlaneRoute.wIsReturn = item.wIsReturn;
                 if (item.wTakeOffDt > DateTime.MinValue) {
-                    _routeModel.DepartureDateTime = item.wTakeOffDt;
+                    //_routeModel.DepartureDateTime = item.wTakeOffDt;
+                    _routeModel.DepartureDateTime = string.IsNullOrEmpty(item.DepartureDateTime) ? item.wTakeOffDt : Convert.ToDateTime(item.DepartureDateTime);
                 }
                 if (item.wArrivalDt > DateTime.MinValue) {
-                    _routeModel.ArrivalDateTime = item.wArrivalDt;
+                    //_routeModel.ArrivalDateTime = item.wArrivalDt;
+                    _routeModel.ArrivalDateTime = string.IsNullOrEmpty(item.ArrivalDateTime) ? item.wArrivalDt : Convert.ToDateTime(item.ArrivalDateTime);
                 }
                 _privatePlaneRouteList.Add(_routeModel);
                 PrivatePlaneRouteList = new ObservableCollection<PrivatePlaneRouteModel>(_privatePlaneRouteList);
@@ -2658,7 +2676,8 @@ namespace CRM.Booking.ViewModel {
                 _routeModel.PrivatePlaneRoute = new GetPrivatePlaneRouteDtlLstResult();
                 _routeModel.PrivatePlaneRoute = item;
                 if (item.wArrivalDt > DateTime.MinValue) {
-                    _routeModel.ArrivalDateTime = item.wArrivalDt;
+                    //_routeModel.ArrivalDateTime = item.wArrivalDt;
+                    _routeModel.ArrivalDateTime = string.IsNullOrEmpty(item.ArrivalDateTime) ? item.wArrivalDt : Convert.ToDateTime(item.ArrivalDateTime);
                 }
                 _routeModel.PrivatePlaneRoute.wDepartureAirportRid = item.wDepartureAirportRid;
                 _routeModel.PrivatePlaneRoute.wArrivalAirportRid = item.wArrivalAirportRid;
@@ -2669,7 +2688,8 @@ namespace CRM.Booking.ViewModel {
                 _routeModel.City = CityList.Where(x => x.Key == _routeModel.PrivatePlaneRoute.wCityCd).FirstOrDefault();
 
                 if (item.wTakeOffDt > DateTime.MinValue) {
-                    _routeModel.DepartureDateTime = item.wTakeOffDt;
+                    //_routeModel.DepartureDateTime = item.wTakeOffDt;
+                    _routeModel.DepartureDateTime = string.IsNullOrEmpty(item.DepartureDateTime) ? item.wTakeOffDt : Convert.ToDateTime(item.DepartureDateTime);
                 }
                 _routeModel.IsVisibleDeleteBtn = PrivatePlaneRouteList.Count > 1;
 
@@ -2950,7 +2970,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private AdditionalExpenseServiceCounter GetAdditionalExpenseServiceCounterDetails(long wBookingRefRid) {
@@ -3166,6 +3186,7 @@ namespace CRM.Booking.ViewModel {
                             tmpAdditionalExpenseInfo.wCancelDebitDt = result.wCancelDebitDt == null ? DateTime.MinValue : Convert.ToDateTime(result.wCancelDebitDt);
                         }
 
+                        tmpAdditionalExpenseInfo.wGiftReasonCd = result.wGiftReasonCd;
                         tmpAdditionalExpenseInfo.wRefNo = result.wRefNo;
                         tmpAdditionalExpenseInfo.wBookingRefRid = result.wBookingRefRid;
                         if (result.wBookingRefRid > 0) {
@@ -3362,7 +3383,8 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.ComboText = BookingResultData.wAsstBooker;
                 UcStrCounterAndAccountVM.wAssistantBookerPhn = BookingResultData.wAssBookerTel;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
-                UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                //UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                UCDebitDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                 UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
                 UCDebitDateVM.Status = BookingPrivatePlaneResultData.wBookingStatus;
                 UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
@@ -3879,7 +3901,7 @@ namespace CRM.Booking.ViewModel {
                 }
                 ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.REFUNDED;
                 UCDebitDateVM.Status = PrivatePlaneBookingStatus;
-                UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wCancelDate = DateTime.Now.Date;
                 UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
@@ -3958,6 +3980,8 @@ namespace CRM.Booking.ViewModel {
                             objAdditionalExpensesResult.wSetBookingResult.wCancelReasonCd = string.IsNullOrWhiteSpace(result.wCancelReason) ? string.Empty : result.wCancelReason;
                             objAdditionalExpensesResult.wSetBookingResult.wOtherReason = (string.IsNullOrWhiteSpace(result.wOtherReason) ? string.Empty : result.wOtherReason);
                         }
+
+                        objAdditionalExpensesResult.wSetBookingResult.wGiftReasonCd = result.wGiftReasonCd;
                     }
                     List<SeteVoucherResult> setVoucherList = new List<SeteVoucherResult>();
                     if (result.pVoucherList != null) {
@@ -4116,7 +4140,7 @@ namespace CRM.Booking.ViewModel {
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
                     wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -4198,7 +4222,7 @@ namespace CRM.Booking.ViewModel {
             if (UCDebitDateVM.wCancelDate != null)
                 ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCancelDt = UCDebitDateVM.wCancelDate.GetValueOrDefault();
             else
-                ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCancelDt = RollsMary.Share.Utils.Now;
+                ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCancelDt = DateTime.Now.Date;
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wServiceLang = ServiceLangNameText;
         }
 
@@ -4480,7 +4504,7 @@ namespace CRM.Booking.ViewModel {
                     //ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wRequesterAcc = 0;
                     if (string.IsNullOrEmpty(ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wStatus))
                         ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wStatus = "";
-                    ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wTakeOffDt = RollsMary.Share.Utils.Now;
+                    ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wTakeOffDt = DateTime.Now;
                     ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wIsValidDateLessThanSixMnth = 'N';
                     ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wRouteRid = -1;
                     ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult[i].wIsWaiting = 'N';
@@ -4514,10 +4538,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void ShowAddionalExpInProgressMsg(bool pDisplayMsg = false) {
-            if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "C" && ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
+            if (ucAdditionalExpensesLstVM != null && ucAdditionalExpensesLstVM.AdditionalExpensesList != null && ucAdditionalExpensesLstVM.AdditionalExpensesList.Count > 0) {
                 List<AdditionalExpensesDetails> _additionalExpensesList = ucAdditionalExpensesLstVM.AdditionalExpensesList.ToList().FindAll(x => x.wBookingStatus == "P");
                 if (_additionalExpensesList != null && _additionalExpensesList.Count > 0) {
-                    if (pDisplayMsg)
+                    if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "C" && pDisplayMsg)
                         ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count));
                     else
                         AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count);

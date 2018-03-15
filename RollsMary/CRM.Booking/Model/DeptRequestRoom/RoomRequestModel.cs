@@ -269,7 +269,7 @@ namespace CRM.Booking.Model {
                 if (__deptFollowedCd != value) {
                     this.SetValue(ref __deptFollowedCd, value);
 
-                    this.StaffFollowedProvider = new DeptRequestRoomOptionProvider(Common.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }));
+                    this.StaffFollowedProvider = new DeptRequestRoomOptionProvider(Common.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }).OrderBy(item => item.Title));
                     this.StaffFollowed = null;
                     this.__oldStaffFollowed = null;
                 }

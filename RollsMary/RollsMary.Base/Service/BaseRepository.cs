@@ -1467,6 +1467,20 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public async Task<GetAgentFollow_LeaderRp> GetAgentFollow_LeaderAsync(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentFollow_LeaderRp _rtn = new GetAgentFollow_LeaderRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentFollow_LeaderAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<GetAgentType_tagsRp> GetAgentType_tagsAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentType_tagsRp _rtn = new GetAgentType_tagsRp();
             using (var _client = CreateClient()) {
@@ -2206,6 +2220,42 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetFollowTeamMember_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_MeetingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_DinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt) {
+            GetAgentPointExp_V2Rp _rtn = new GetAgentPointExp_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentPointExp_V2Async(rt);
                 } catch (Exception ex) {
                     throw ex;
                 }

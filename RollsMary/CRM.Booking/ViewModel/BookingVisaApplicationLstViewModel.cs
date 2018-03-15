@@ -142,7 +142,7 @@ namespace CRM.Booking.ViewModel {
 
         private ICommand __removeBookingVisa;
         public ICommand RemoveBookingVisa {
-            get {return  __removeBookingVisa ?? (__removeBookingVisa = new RelayCommand<object>((param) => DeleteBookingVisa(param))); }
+            get { return __removeBookingVisa ?? (__removeBookingVisa = new RelayCommand<object>((param) => DeleteBookingVisa(param))); }
         }
 
         private ICommand __sendSMS;
@@ -271,9 +271,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -363,9 +364,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void EditData(object pRecord) {
-            GetBookingVisaLstResult _rec = pRecord as GetBookingVisaLstResult;
-            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = (pRecord as GetBookingVisaLstResult).wBookingRid };
+            GetBookingVisaLstResult result = pRecord as GetBookingVisaLstResult;
+            ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = result.wBookingRid };
             CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, _param.bActionType);
+
             this.IsBusy = true;
             await LoadData();
             this.IsBusy = false;
@@ -446,7 +448,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingVisaLstRp LoadData(int pageNum, int pageSize) {
-            var request = new GetBookingVisaRt() {
+            var request = new GetBookingVisaLstRt() {
                 pRefNo = __refNoKey,
                 pFromDebitDt = __fromDebitDtKey,
                 pToDebitDt = __toDebitDtKey,
@@ -463,14 +465,14 @@ namespace CRM.Booking.ViewModel {
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 pBookingRid = 0,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetBookingVisaLstResult(request);
+            return __repository.GetBookingVisaLst(request);
         }
         private GetBookingVisaLstResult[] LoadDataCallback(GetBookingVisaLstRp rp) {
             GetBookingVisaLstResult[] list = null;

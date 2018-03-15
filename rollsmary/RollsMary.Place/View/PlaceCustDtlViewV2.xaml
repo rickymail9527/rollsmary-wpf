@@ -104,6 +104,7 @@
                             <RowDefinition Height="100"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>                            
                             <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
 
                         <Grid.ColumnDefinitions>
@@ -387,7 +388,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+                            <TextBox Text="{Binding Path=CustWinLossData.wIpadWinLoss, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="3">
@@ -419,7 +420,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRemark_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                            <TextBox Text="{Binding Path=CustWinLossData.wIpadRemark, Mode=TwoWay}" BorderBrush="LightGray" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
                                      Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap" IsEnabled="False"/>
                         </StackPanel>
 
@@ -505,7 +506,16 @@
                             <TextBox Text="{Binding Path=CustWinLossData.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
                                      BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap"/>
                         </StackPanel>
-                        
+
+                        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="6"  Grid.ColumnSpan="2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtSMSRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding Path=CustWinLossData.wSMSRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                     BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap"/>
+                        </StackPanel>
+
                     </Grid>
                     
                     <!--Membership-->

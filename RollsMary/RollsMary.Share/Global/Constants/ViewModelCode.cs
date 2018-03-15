@@ -267,6 +267,8 @@
         public const string UCDATESHIFT = "UCDATESHIFT";
         public const string UCAGENTFOLLOW = "UCAGENTFOLLOW";
         public const string POPUPUPLOADFILE = "POPUPUPLOADFILE";
+        public const string BOOKINGPOPUPUPLOADFILE = "BOOKINGPOPUPUPLOADFILE";
+        public const string CONTACTPOPUPUPLOADFILE = "CONTACTPOPUPUPLOADFILE";
         public const string POPUPCRMUPLOADFILE = "POPUPCRMUPLOADFILE";
         public const string UCINTRANGE = "UCINTRANGE";
         public const string UCPHOTO = "UCPHOTO";
@@ -678,9 +680,37 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        //會計什項
+        public const string MISCLST = "MISCLST";
+        public const string MISCDTL = "MISCDTL";
+
+        //會計各館薪金
+        public const string COMPSALARYLST = "COMPSALARYLST";
+        public const string COMPSALARYDTL = "COMPSALARYDTL";
+
+        //薪金調整表
+        public const string INCOMELST = "INCOMELST";
+        public const string INCOMEDTL = "INCOMEDTL";
+
+        //業績分紅
+        public const string INCOMEDIVIDENDLST = "INCOMEDIVIDENDLST";
+        public const string INCOMEDIVIDENDDTL = "INCOMEDIVIDENDDTL";
+
+        //股東分紅比例設定表 
+        public const string BONUSRATESETLST = "BONUSRATESETLST";
+        public const string BONUSRATESETDTL = "BONUSRATESETDTL";
+
+        //支援各館分配表
+        public const string ACCOUNTINGSUPPORTCOMPLST = "ACCOUNTINGSUPPORTCOMPLST";
+        public const string ACCOUNTINGSUPPORTCOMPDTL = "ACCOUNTINGSUPPORTCOMPDTL";
+
         //目標轉碼數
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";
         public const string TARGETROLLINGDTL = "TARGETROLLINGDTL";
+
+        //各項費用管理
+        public const string EXPLST = "EXPLST";
+        public const string EXPDTL = "EXPDTL";
 
         //CRM DASHBOARD
         public const string CRMDASH_AGENTACHIEVE = "CRMDASH_AGENTACHIEVE";
@@ -798,6 +828,9 @@
         public const string LEADINGSERVICELST = "LEADINGSERVICELST";
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
+
+        public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
+        public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
 
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
@@ -1059,5 +1092,9 @@
         //事件管理功能
         public const string CRMEVENTDTL = "CRMEVENTDTL";
         public const string CRMEVENTLST = "CRMEVENTLST";
+
+        //MD Role Target Setting
+        public const string ROLETARGETLST = "ROLETARGETLST";
+        public const string ROLETARGETDTL = "ROLETARGETDTL";
     }
 }

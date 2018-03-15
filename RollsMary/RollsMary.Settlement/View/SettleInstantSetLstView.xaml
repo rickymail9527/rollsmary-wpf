@@ -30,6 +30,8 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl10" />
             <uc:UcBusyCtrl x:Key="BusyCtrl11" />
             <uc:UcBusyCtrl x:Key="BusyCtrl12" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl13" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl14" />
             <Style x:Key="RightAlignStyle" TargetType="TextBlock">
                 <Setter Property="TextAlignment" Value="Right" />
             </Style>
@@ -420,6 +422,83 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>-->
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </AdornerDecorator>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5,5,0,10" >
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5,5,0,0"  >
+                            <TextBlock Grid.Column="0" x:Name="txtCambodia_Sys" Text="{x:Static lang:Lang.global_txtCompanySetCambodia}" FontSize="16" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5,5,0,0" >
+                            <AdornerDecorator>
+                                <b:ListViewEx x:Name="lvCambodiaSetLst" ItemsSource="{Binding SettleInstantSetCambodia_Sys}"
+                              SelectionMode="Single" Height="200"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy13}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl13}">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wLineGrpLst}" Header="{x:Static lang:Lang.txtLineGrp}" Width="0">
+                                                <!--<GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wLineGrpLst}" MinWidth="80" IsReadOnly="True">
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>-->
+                                            </GridViewColumn>
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding wSpecialLineName}" Header="{x:Static lang:Lang.txtBettingMethod}">
+                                                <!--<GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wSpecialLineName}" MinWidth="120" IsReadOnly="True">
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>-->
+                                            </GridViewColumn>
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding wSpecialLine}" Header="{x:Static lang:Lang.wChipCode}">
+                                                <!--<GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wSpecialLine}" MinWidth="80" IsReadOnly="True">
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>-->
+                                            </GridViewColumn>
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding wShowSeqNo}" Header="{x:Static lang:Lang.wCurrCode}">
+                                                <!--<GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wShowSeqNo}" MinWidth="80" IsReadOnly="True">
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>-->
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCommRate_C}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wCommRate,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" >
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCommRate_MI}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wCommRate_MI,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" >
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>                                           
                                         </GridView>
                                     </b:ListViewEx.View>
                                 </b:ListViewEx>
@@ -866,6 +945,71 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>-->
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </AdornerDecorator>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="5,5,0,0" >
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5,5,0,0" >
+                            <TextBlock Grid.Column="0" x:Name="txtCambodia_I" Text="{x:Static lang:Lang.global_txtIndividualAgentSetCambodia}" FontSize="16" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5,5,0,0" >
+                            <AdornerDecorator>
+                                <b:ListViewEx x:Name="lvCambodiaAgentSetLst" ItemsSource="{Binding SettleInstantSetCambodia_I}"
+                              SelectionMode="Single" Height="200"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy14}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl14}">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wLineGrpLst}" Header="{x:Static lang:Lang.txtLineGrp}" Width="0">                                                
+                                            </GridViewColumn>
+
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtIndividualAgentSetting}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Border Padding="3" >
+                                                            <TextBlock Text="{Binding wCompCName}" Style="{StaticResource TextStyle_Path}">
+                                                                <TextBlock.InputBindings>
+                                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.Base_PopPageCommand , RelativeSource={RelativeSource AncestorType=ListView}}" >
+                                                                        <MouseBinding.CommandParameter>
+                                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                <Binding Source="AgentSummary" />
+                                                                                <Binding Path="wLvlAgentCodeIn"/>
+                                                                            </MultiBinding>
+                                                                        </MouseBinding.CommandParameter>
+                                                                    </MouseBinding>
+                                                                </TextBlock.InputBindings>
+                                                            </TextBlock>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>                                               
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wSpecialLineName}" Header="{x:Static lang:Lang.txtBettingMethod}"/>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wSpecialLine}" Header="{x:Static lang:Lang.wChipCode}"/>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wShowSeqNo}" Header="{x:Static lang:Lang.wCurrCode}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCommRate_C}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wCommRate,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="80">
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCommRate_MI}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBox PreviewTextInput="NumberValidationTextBox" Text="{Binding wCommRate_MI,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="80">
+
+                                                        </TextBox>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
                                         </GridView>
                                     </b:ListViewEx.View>
                                 </b:ListViewEx>
