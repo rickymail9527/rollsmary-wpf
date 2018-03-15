@@ -106,7 +106,7 @@ namespace RollsMary.Data.Infos.Report {
 
                         _ws.Cells["J" + _rowNumStr].Value = item.wCurrCode;
                         _ws.Cells["K" + _rowNumStr].Value = (item.wRollingKey == null) ? "" : ((decimal)item.wRollingKey / 10000).ToString(ConstantString.STR_AMT_FORMAT_TWO);
-                        _ws.Cells["L" + _rowNumStr].Value = (item.wCustWinLoss == null) ? "" : ((decimal)item.wCustWinLoss / 10000).ToString(ConstantString.STR_AMT_FORMAT_TWO);
+                        _ws.Cells["L" + _rowNumStr].Value = (item.wCustWinLoss == null) ? 0 : ((decimal)item.wCustWinLoss / 10000);
 
                         _ws.Cells["M" + _rowNumStr].Value = item.wFollowBy;
 
