@@ -26152,4 +26152,7 @@
   <data name="SMS_WELCOME_LVL4TO9" xml:space="preserve">
     <value>新開戶代理及股東下線(4-9層)</value>
   </data>
+  <data name="action_NOTSENDSMS_type" xml:space="preserve">
+    <value>不發送SMS(不活躍戶口)</value>
+  </data>
 </root>

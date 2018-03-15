@@ -592,6 +592,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不發送SMS(不活躍戶口).
+        /// </summary>
+        public static string action_NOTSENDSMS_type {
+            get {
+                return ResourceManager.GetString("action_NOTSENDSMS_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD駐場接觸.
         /// </summary>
         public static string action_ONSITECONTACT_type {
