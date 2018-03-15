@@ -15883,6 +15883,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 分紅業績獎賞股數.
+        /// </summary>
+        public static string txtAchievementDividends {
+            get {
+                return ResourceManager.GetString("txtAchievementDividends", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 業績.
         /// </summary>
         public static string txtAchievements {

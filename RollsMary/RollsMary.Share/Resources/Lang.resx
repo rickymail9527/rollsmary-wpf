@@ -26302,4 +26302,7 @@
   <data name="txtAccountingShareholderProfitAndLossRemark3" xml:space="preserve">
     <value>***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比小於100%者, 就要先用分紅數扣減左利息數後得出之數再作倍數% 計算***</value>
   </data>
+  <data name="txtAchievementDividends" xml:space="preserve">
+    <value>分紅業績獎賞股數</value>
+  </data>
 </root>

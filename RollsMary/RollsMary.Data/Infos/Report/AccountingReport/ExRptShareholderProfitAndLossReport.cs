@@ -288,11 +288,26 @@ namespace RollsMary.Data.Infos.Report {
 
                     }
 
-                    
+                    _currentRow ++;
+                    CellStyle _tmpStyle_Summary = new CellStyle();
+                    _tmpStyle_Summary.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _tmpStyle_Summary.VerticalAlignment = VerticalAlignmentStyle.Center;
+                    _tmpStyle_Summary.WrapText = true;
+                    _tmpStyle_Summary.Font.Weight = ExcelFont.BoldWeight;
 
+                    //分紅業績獎賞股數
+                    CellRange _mergedRange_Summary = _ws.Cells.GetSubrangeAbsolute(_currentRow - 1, 1, _currentRow - 1, 2);
+                    _mergedRange_Summary.Merged = true;
+                    _mergedRange_Summary.Value = Lang.txtAchievementDividends;
+                    _mergedRange_Summary.Style = _tmpStyle_Summary;
+                                        
+                    _ws.Cells["D" + _currentRow].Value = _lst.Where(q => q.wRptSection == "DTL" || q.wRptSection == "DTL_EXTRA").Sum(s => s.wAgentShareMultiple * s.wExtraBonusRate);
+                    _ws.Cells["D" + _currentRow].Style.NumberFormat = "#,##0.00";
+
+                    // Remarks (1, 2 and 3)
                     CellStyle _tmpStyle_Remark = new CellStyle();
                     _tmpStyle_Remark.HorizontalAlignment = HorizontalAlignmentStyle.Left;
-                    _tmpStyle_Remark.VerticalAlignment = VerticalAlignmentStyle.Center;
+                    _tmpStyle_Remark.VerticalAlignment = VerticalAlignmentStyle.Center;                   
 
                     _currentRow += 3;
                     _ws.Cells["A" + _currentRow].Value = Lang.txtAccountingShareholderProfitAndLossRemark1;
