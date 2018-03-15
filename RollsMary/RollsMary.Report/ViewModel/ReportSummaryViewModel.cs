@@ -1152,11 +1152,11 @@ namespace RollsMary.Report.ViewModel {
                                         string[] _reportShowCurrCodeFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
                                         string[] _reportShowFilter = new string[4] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
                                         string[] _reportNotShowAllLocationFilter = new string[1] { "RACCOUNTRATEDIFFREPORT" };
-										string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
+                                        string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
                                         bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAdvFilter = _reportShowFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAllLocFilter = !_reportNotShowAllLocationFilter.Contains(pFunctionCd);
-										bool _isLocationSelectedAll = _reportLocationSelectedAll.Contains(pFunctionCd);
+                                        bool _isLocationSelectedAll = _reportLocationSelectedAll.Contains(pFunctionCd);
                                         if (UcCompanyVM == null) {
 
                                             if (pFunctionCd == "RCOMPWINLOSSROLLINGRPT") {
@@ -1186,9 +1186,9 @@ namespace RollsMary.Report.ViewModel {
                                                     IsShowPlayType = _showUcCompanyAdvFilter,
                                                     IsShowDoubleIdentity = _showUcCompanyAdvFilter
                                                 };
-												if (_isLocationSelectedAll) {
-                                               		UcCompanyVM.wLocation = "";
-                                            	}
+                                                if (_isLocationSelectedAll) {
+                                                    UcCompanyVM.wLocation = "";
+                                                }
                                             }
                                         }
                                         IsShowUC_COMP = true;
@@ -1363,6 +1363,9 @@ namespace RollsMary.Report.ViewModel {
                                             UcDepartmentVM = new UcDepartmentViewModel();
                                             if (pFunctionCd == "RMDBUSINESSRPT") {
                                                 UcDepartmentVM.IsShowDepartment = false;
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            } else if (pFunctionCd == "AGENTMDCONTACTNOTERPT") {
                                                 UcDepartmentVM.IsShowTeamMember = false;
                                                 UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
                                             }
@@ -1729,7 +1732,11 @@ namespace RollsMary.Report.ViewModel {
                             break;
                         case ParamType.UC_DEPT:
                             if (UcDepartmentVM != null) {
-                                _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+                                if (__crtFunCd == "AGENTMDCONTACTNOTERPT") {
+                                    _value = string.Format(_item.wParamName, UcDepartmentVM.wDepartmentRid, UcDepartmentVM.wTeamRid);
+                                } else
+                                    _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+
                             }
                             break;
                         case ParamType.UC_QUE:

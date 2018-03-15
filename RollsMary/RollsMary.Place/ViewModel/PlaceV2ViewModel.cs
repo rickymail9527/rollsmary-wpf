@@ -713,7 +713,7 @@ namespace RollsMary.Place.ViewModel {
 
             Set_CommandEnable(CommandLst.SMSCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
-
+            RegisterMessage();
             base.Preload();
         }
 
