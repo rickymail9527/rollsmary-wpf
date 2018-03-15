@@ -288,7 +288,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void OnImportCommand() {
-            IsBusy = true;
+
 
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
