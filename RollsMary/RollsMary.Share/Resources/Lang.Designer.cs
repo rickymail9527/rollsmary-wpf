@@ -16477,6 +16477,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼與戶口編號不符合.
+        /// </summary>
+        public static string txtAgentCodeInNotMatch {
+            get {
+                return ResourceManager.GetString("txtAgentCodeInNotMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口號碼.
         /// </summary>
         public static string txtAgentCodeInTitle {
@@ -16635,6 +16644,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentGetReg {
             get {
                 return ResourceManager.GetString("txtAgentGetReg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 原跟進身份不符合資料庫.
+        /// </summary>
+        public static string txtAgentIdentifyNotMatch {
+            get {
+                return ResourceManager.GetString("txtAgentIdentifyNotMatch", resourceCulture);
             }
         }
         
@@ -21006,6 +21024,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 清除過濾器.
+        /// </summary>
+        public static string txtClearFilter {
+            get {
+                return ResourceManager.GetString("txtClearFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人取匙備註.
         /// </summary>
         public static string txtClientCollectKeyRemark {
@@ -25333,6 +25360,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDueDate {
             get {
                 return ResourceManager.GetString("txtDueDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼重覆.
+        /// </summary>
+        public static string txtDuplicateAgentCodeIn {
+            get {
+                return ResourceManager.GetString("txtDuplicateAgentCodeIn", resourceCulture);
             }
         }
         
@@ -34357,6 +34393,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先修正資料後重新上載.
+        /// </summary>
+        public static string txtMsgPleaseUploadAgain {
+            get {
+                return ResourceManager.GetString("txtMsgPleaseUploadAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原跟進經手人必須要MD代理跟進人.
         /// </summary>
         public static string txtMsgUpdateUsrInMDUsrLst {
@@ -35397,6 +35442,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotUsed {
             get {
                 return ResourceManager.GetString("txtNotUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不可上載.
+        /// </summary>
+        public static string txtNotValidImport {
+            get {
+                return ResourceManager.GetString("txtNotValidImport", resourceCulture);
             }
         }
         
@@ -49454,6 +49508,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 可上載.
+        /// </summary>
+        public static string txtValidImport {
+            get {
+                return ResourceManager.GetString("txtValidImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 只有有效記錄.
         /// </summary>
         public static string txtValidRecordOnly {
@@ -51565,6 +51628,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENTSUMMARYMAIN_Core {
             get {
                 return ResourceManager.GetString("typeAGENTSUMMARYMAIN_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口身份批量詳細.
+        /// </summary>
+        public static string typeAGENTSYSIDENTIFYDTL_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTSYSIDENTIFYDTL_Core", resourceCulture);
             }
         }
         

@@ -342,6 +342,7 @@
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_AgentAuthResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgent_ByKeyResult.cs" />
     <Compile Include="Extend\Agent\GetCRMAgentSMSPreferenceResult.cs" />
     <Compile Include="Extend\Agent\GetCustomerMemberClubResult.cs" />

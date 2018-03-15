@@ -7,9 +7,10 @@ SP:
  [spa].[SetAgentIdentity] 
  [spq].[GetAgentIdentityLst]
 ==============================================================================================
-
-
-
+OP#16725:[市場部系統] 戶口身份批量管理
+SP:spa.ProcessAgentTypeImport
+   spq.GetAgentTypeImportList
+   spq.GetAgentTypeImportDtl
 
 
 

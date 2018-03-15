@@ -13,6 +13,7 @@
     xmlns:inputToolkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -25,7 +26,7 @@
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeMDAGENTFOLLOWMOVEMENTDTL_Core}" />
+            Text="{x:Static lang:Lang.typeAGENTSYSIDENTIFYDTL_Core}" />
 
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
@@ -38,6 +39,9 @@
                 <StackPanel Visibility="{Binding VisSearchPanelVM}">
                     <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
                 </StackPanel>
+
+                <Button Command="{Binding ClearFilterCommand}" Content="{x:Static lang:Lang.txtClearFilter}" Padding="5" Margin="0,5,0,0" MinWidth="80" VerticalAlignment="Top"/>
+                
                 <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0" Visibility="{Binding VisFunctionKey}">
                     <StackPanel Margin="10">
                         <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
@@ -56,6 +60,7 @@
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                 ItemsSource="{Binding GetAgentTypeImportDtlPagePvList}"
+                base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <!--<i:Interaction.Triggers>
@@ -82,7 +87,68 @@
                             DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                             Header="{x:Static lang:Lang.wUpdDt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUsrCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
-                      
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding wIsValid}" Value="Y">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtValidImport}"/>
+                                                        <Setter Property="Foreground" Value="#119148"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding wIsValid}" Value="N">
+                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtNotValidImport}"/>
+                                                        <Setter Property="Foreground" Value="#a50b22"/>
+                                                    </DataTrigger>
+                                                    
+                                                </Style.Triggers>
+                                                
+                                            </Style>
+                                            
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtDuplicateAgentCodeIn}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+
+                                    <CheckBox IsChecked="{Binding wIsUnique , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentCodeInNotMatch}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+
+                                    <CheckBox IsChecked="{Binding wIsMatchAgentCode_Old , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentIdentifyNotMatch}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+
+                                    <CheckBox IsChecked="{Binding wIsMatchDBRecord , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+
+
+
+
+
+
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

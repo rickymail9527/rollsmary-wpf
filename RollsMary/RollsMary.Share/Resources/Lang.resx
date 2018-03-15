@@ -26323,4 +26323,29 @@
   <data name="txtAgentType_New" xml:space="preserve">
     <value>戶口新身份</value>
   </data>
+  <data name="txtValidImport" xml:space="preserve">
+    <value>可上載</value>
+  </data>
+  <data name="txtNotValidImport" xml:space="preserve">
+    <value>不可上載</value>
+  </data>
+  <data name="txtDuplicateAgentCodeIn" xml:space="preserve">
+    <value>戶口號碼重覆</value>
+  </data>
+  <data name="txtAgentCodeInNotMatch" xml:space="preserve">
+    <value>戶口號碼與戶口編號不符合</value>
+  </data>
+  <data name="txtAgentIdentifyNotMatch" xml:space="preserve">
+    <value>原跟進身份不符合資料庫</value>
+  </data>
+<data name="txtMsgPleaseUploadAgain" xml:space="preserve">
+    <value>請先修正資料後重新上載</value>
+  </data>
+  <data name="typeAGENTSYSIDENTIFYDTL_Core" xml:space="preserve">
+    <value>戶口身份批量詳細</value>
+  </data>
+  <data name="txtClearFilter" xml:space="preserve">
+    <value>清除過濾器</value>
+  </data>
+  
 </root>

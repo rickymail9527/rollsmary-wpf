@@ -42864,6 +42864,18 @@ namespace RollsMary.Agent.AgentService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsMatchAgentCode_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsMatchDBRecordField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsUniqueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsValidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42972,6 +42984,58 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
                     this.wCNameField = value;
                     this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsMatchAgentCode_Old {
+            get {
+                return this.wIsMatchAgentCode_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsMatchAgentCode_OldField, value) != true)) {
+                    this.wIsMatchAgentCode_OldField = value;
+                    this.RaisePropertyChanged("wIsMatchAgentCode_Old");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsMatchDBRecord {
+            get {
+                return this.wIsMatchDBRecordField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsMatchDBRecordField, value) != true)) {
+                    this.wIsMatchDBRecordField = value;
+                    this.RaisePropertyChanged("wIsMatchDBRecord");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsUnique {
+            get {
+                return this.wIsUniqueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsUniqueField, value) != true)) {
+                    this.wIsUniqueField = value;
+                    this.RaisePropertyChanged("wIsUnique");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsValid {
+            get {
+                return this.wIsValidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsValidField, value) != true)) {
+                    this.wIsValidField = value;
+                    this.RaisePropertyChanged("wIsValid");
                 }
             }
         }

@@ -5,6 +5,7 @@ using RollsMary.Agent.Service;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -29,6 +30,10 @@ namespace RollsMary.Agent.ViewModel {
                 _UcPagerVM.Cleanup();
             }
 
+            if (_spvm != null) {
+                _spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
+                _spvm.Cleanup();
+            }
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentSysIdentifyLstViewModel>(TypeKey);
@@ -65,6 +70,18 @@ namespace RollsMary.Agent.ViewModel {
                 return _ExportSampleCommand;
             }
         }
+
+        private ICommand _ClearFilterCommand;
+
+        public ICommand ClearFilterCommand {
+            get {
+                if (_ClearFilterCommand == null) {
+                    _ClearFilterCommand = new RelayCommand(OnClearFilter);
+                }
+                return _ClearFilterCommand;
+            }
+        }
+
 
         #endregion
 
@@ -167,15 +184,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        //private ObservableCollection<GetAgentTypeImportDtlResult> _GetAgentTypeImportDtlLst_Filter;
-        //public ObservableCollection<GetAgentTypeImportDtlResult> GetAgentTypeImportDtlLst_Filter {
-        //    get {
-        //        return _GetAgentTypeImportDtlLst_Filter;
-        //    }
-        //    set {
-        //        Set(() => GetAgentTypeImportDtlLst_Filter, ref _GetAgentTypeImportDtlLst_Filter, value);
-        //    }
-        //}
+
 
         private DataList<GetAgentTypeImportDtlResult> _GetAgentTypeImportDtlPageList;
         public DataList<GetAgentTypeImportDtlResult> GetAgentTypeImportDtlPageList {
@@ -220,6 +229,9 @@ namespace RollsMary.Agent.ViewModel {
             get { return _VisFunctionKey; }
             set { Set(() => VisFunctionKey, ref _VisFunctionKey, value); }
         }
+
+        private string _HideColumns = "";
+        public string HideColumns { get { return _HideColumns; } set { Set(() => HideColumns, ref _HideColumns, value); } }
         #endregion "getters and setters"
 
 
@@ -246,11 +258,14 @@ namespace RollsMary.Agent.ViewModel {
                     this.Set_CommandEnable(CommandLst.SaveCommand, false);
                     VisFunctionKey = Visibility.Collapsed;
 
-                    LoadGetAgentTypeImportDtl();
-                } else {
-                    this.Set_CommandEnable(CommandLst.SaveCommand, true);
+                    HideColumns = "8,9,10,11";
 
-                }
+
+                    LoadGetAgentTypeImportDtl();
+                }// else {
+                 //  this.Set_CommandEnable(CommandLst.SaveCommand, true);
+
+                //}
 
             }
 
@@ -273,12 +288,15 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void OnImportCommand() {
+            IsBusy = true;
+
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
             DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
             if (result == DialogResult.OK) {
                 string file = openFileDialog1.FileName;
                 try {
+                    IsBusy = true;
                     string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
                     OleDbConnection conn = new OleDbConnection(strConn);
                     conn.Open();
@@ -298,7 +316,7 @@ namespace RollsMary.Agent.ViewModel {
                         data.wAgentType_Org = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(x => x.Title == (string)myReader["戶口原身份"].ToString()).Select(x => x.Key).FirstOrDefault();
                         data.wAgentType_New = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(x => x.Title == (string)myReader["戶口新身份"].ToString()).Select(x => x.Key).FirstOrDefault();
                         data.wUpdBy = LoginInfo.wUserRid ?? 0;
-
+                        data.wUpdDt = DateTime.Now;
 
                         ImportLst.Add(data);
                         _ExcelRow++;
@@ -306,12 +324,12 @@ namespace RollsMary.Agent.ViewModel {
 
                     conn.Close();
 
-                    // GetMDAgentFollowMovementDtl_ImportAsync(ImportLst);
-
                     Import(ImportLst);
 
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
             }
         }
@@ -320,16 +338,11 @@ namespace RollsMary.Agent.ViewModel {
             List<ProcessAgentTypeImportResult> _ProcessAgentTypeImportLst = new List<ProcessAgentTypeImportResult>();
             List<GetAgentTypeImportDtlResult> _dtlRst = new List<GetAgentTypeImportDtlResult>();
             try {
-                ProcessAgentTypeImportRt _rt = new ProcessAgentTypeImportRt() { pData = pList.ToArray(), pTryRun = "N", bMainCompNo = LoginInfo.wCompNo };
+                ProcessAgentTypeImportRt _rt = new ProcessAgentTypeImportRt() { pData = pList.ToArray(), pTryRun = "Y", bMainCompNo = LoginInfo.wCompNo };
                 ProcessAgentTypeImportRp _rp = await _repository.ProcessAgentTypeImportAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         _ProcessAgentTypeImportLst = _rp.wLst.ToList();
-
-                        if (_ProcessAgentTypeImportLst.Where(x => x.wIsUnique == "N" || x.wIsMatchAgentCode_Old == "N" || x.wIsMatchDBRecord == "N").Any()) {
-
-
-                        }
 
                         foreach (var item in _rp.wLst) {
                             _dtlRst.Add(new GetAgentTypeImportDtlResult() {
@@ -341,13 +354,19 @@ namespace RollsMary.Agent.ViewModel {
                                 wCName = item.wCName,
                                 wUpdBy = item.wUpdBy ?? 0,
                                 wUpdDt = item.wUpdDt ?? DateTime.Now,
-                                // wUsrCName = item.w
+                                wIsMatchAgentCode_Old = item.wIsMatchAgentCode_Old == "Y" ? "N" : "Y",
+                                wIsMatchDBRecord = item.wIsMatchDBRecord == "Y" ? "N" : "Y",
+                                wIsUnique = item.wIsUnique == "Y" ? "N" : "Y",
+                                wIsValid = item.wIsValid,
+                                wUsrCName = LoginInfo.wCName
+
+
 
                             });
                         }
 
                         this.GetAgentTypeImportDtlLst_ALL = new DataList<GetAgentTypeImportDtlResult>(_dtlRst);
-                        // this.GetAgentTypeImportDtlLst_Filter = new ObservableCollection<GetAgentTypeImportDtlResult>(_dtlRst);
+
                         this.GetAgentTypeImportDtlPageList = new DataList<GetAgentTypeImportDtlResult>(_dtlRst);
 
                         ResetIndexOfPageList(true);
@@ -367,6 +386,49 @@ namespace RollsMary.Agent.ViewModel {
             }
 
 
+        }
+
+        public override void Run_SaveCommand() {
+
+
+            SaveAgentTypeImport();
+            base.Run_SaveCommand();
+        }
+
+        private async void SaveAgentTypeImport() {
+
+            if (GetAgentTypeImportDtlLst_ALL == null || GetAgentTypeImportDtlLst_ALL.Count <= 0) {
+                return;
+            }
+
+            if (GetAgentTypeImportDtlLst_ALL.Where(x => x.wIsValid == "N").Any()) {
+
+                ShowMessage(DialogType.Error, Lang.txtMsgPleaseUploadAgain);
+                return;
+            }
+
+            try {
+
+                List<AgentIdentifyUpdateModel> _List = new List<AgentIdentifyUpdateModel>();
+                GetAgentTypeImportDtlLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<AgentIdentifyUpdateModel>()));
+
+                ProcessAgentTypeImportRt _rt = new ProcessAgentTypeImportRt() { pData = _List.ToArray(), pTryRun = "N", bMainCompNo = LoginInfo.wCompNo };
+                ProcessAgentTypeImportRp _rp = await _repository.ProcessAgentTypeImportAsync(_rt);
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Confirm, Lang.Msg_SaveSuccess);
+                    this.Set_CommandEnable(CommandLst.SaveCommand, false);
+                    VisFunctionKey = Visibility.Collapsed;
+                    HideColumns = "8,9,10,11";
+                    if (_rp.wLst.Count() > 0)
+                        curBatchNo = _rp.wLst.FirstOrDefault().wBatchNo;
+                    LoadGetAgentTypeImportDtl();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            }
         }
 
 
@@ -403,6 +465,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private async void LoadGetAgentTypeImportDtl() {
             try {
+                IsBusy = true;
                 GetAgentTypeImportDtlRt _rt = new GetAgentTypeImportDtlRt() { pBatchNo = curBatchNo, bPageSize = 999999, bPageNum = 1 };
                 GetAgentTypeImportDtlRp _rp = await _repository.GetAgentTypeImportDtlAsync(_rt);
                 if (_rp.msg == "OK") {
@@ -429,6 +492,8 @@ namespace RollsMary.Agent.ViewModel {
 
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            } finally {
+                IsBusy = false;
             }
 
         }
@@ -436,26 +501,35 @@ namespace RollsMary.Agent.ViewModel {
 
         private void FilterPageList() {
 
-            string _wAgentCodeIn = "";
-            string _AgentType = "";
+            try {
+                string _wAgentCodeIn = "";
+                string _AgentType = "";
 
-            if (_spvm.UcList1VM.SelectedItem != null && _spvm.UcList1VM.SelectedItem.Key != "")
-                _AgentType = _spvm.UcList1VM.SelectedItem.Key;
+                if (_spvm.UcList1VM.SelectedItem != null && _spvm.UcList1VM.SelectedItem.Key != "")
+                    _AgentType = _spvm.UcList1VM.SelectedItem.Key;
 
-            _wAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn == null ? "" : _spvm.UcAgentCodeVM.wAgentCodeIn;
+                _wAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn == null ? "" : _spvm.UcAgentCodeVM.wAgentCodeIn;
 
-            if (this.GetAgentTypeImportDtlLst_ALL != null || GetAgentTypeImportDtlLst_ALL.Count > 0) {
-                var _filterLst = this.GetAgentTypeImportDtlLst_ALL.Where(x => (x.wAgentCodeIn == _wAgentCodeIn || _wAgentCodeIn == "")
-                                                                                        && (x.wAgentType_New == _AgentType || _AgentType == "")
-                                                                                        );
-                GetAgentTypeImportDtlPageList = new DataList<GetAgentTypeImportDtlResult>(_filterLst);
+                if (this.GetAgentTypeImportDtlLst_ALL != null || GetAgentTypeImportDtlLst_ALL.Count > 0) {
+                    var _filterLst = this.GetAgentTypeImportDtlLst_ALL.Where(x => (x.wAgentCodeIn == _wAgentCodeIn || _wAgentCodeIn == "")
+                                                                                            && (x.wAgentType_New == _AgentType || _AgentType == "")
+                                                                                            );
+                    GetAgentTypeImportDtlPageList = new DataList<GetAgentTypeImportDtlResult>(_filterLst);
 
-                ResetIndexOfPageList(true);
-                LoadPagerFilterAndSetPageNum(true);
+                    ResetIndexOfPageList(true);
+                    LoadPagerFilterAndSetPageNum(true);
+                }
+            } catch (Exception ex) {
+
             }
         }
 
+        private void OnClearFilter() {
+            _spvm.UcAgentCodeVM.wAgentCodeIn = null;
+            _spvm.UcList1VM.SelectedItem = Share.Global.OptionLst.AgentGamblersOptLst.OptionsAll.FirstOrDefault();
 
+            FilterPageList();
+        }
 
         private void OnExcelReport() {
             string strExtend = string.Empty;
