@@ -1,4 +1,5 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
@@ -12,14 +13,11 @@
         <Setter Property="Height" Value="12" />
         <Setter Property="Width" Value="12" />
         <Setter Property="Margin" Value="3" />
-
+        
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                    <Image
-                        x:Name="img"
-                        Width="12"
-                        Source="/RollsMary.Share;Component/Resources/images/icoCollapse.png" />
+                    <Image x:Name="img" Source="/RollsMary.Share;Component/Resources/images/icoCollapse.png" Width="12" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="False">
                             <Setter TargetName="img" Property="Source" Value="/RollsMary.Share;Component/Resources/images/icoExpand.png" />
@@ -37,11 +35,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                     <Border x:Name="border" Background="Transparent">
-                        <Image
-                            x:Name="img"
-                            Width="20"
-                            Height="20"
-                            Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-white.png" />
+                        <Image x:Name="img" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-white.png" Width="20" Height="20" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -49,8 +43,8 @@
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="img" Property="Source" Value="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-up-arrow-white.png" />
-                            <Setter Property="Width" Value="20" />
-                            <Setter Property="Height" Value="20" />
+                            <Setter Property="Width" Value="20"/>
+                            <Setter Property="Height" Value="20"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -65,11 +59,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                     <Border x:Name="border" Background="Transparent">
-                        <Image
-                            x:Name="img"
-                            Width="20"
-                            Height="20"
-                            Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png" />
+                        <Image  x:Name="img" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png" Width="20" Height="20" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -77,8 +67,8 @@
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="img" Property="Source" Value="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-up-arrow-blue.png" />
-                            <Setter Property="Width" Value="20" />
-                            <Setter Property="Height" Value="20" />
+                            <Setter Property="Width" Value="20"/>
+                            <Setter Property="Height" Value="20"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

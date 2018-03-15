@@ -14,22 +14,6 @@ namespace CRM.Share.Service {
 
         #endregion Route
 
-        #region Person
-
-        Task<GetPerson_ShareRp> GetPersonAsync(GetPerson_ShareRt GetPersonRt);
-
-        GetPerson_ShareRp GetPerson(GetPerson_ShareRt GetPersonRt);
-
-        Task<GetPersonAuth_ShareRp> GetPeronAuthAsync(GetPerson_ShareRt getPersonRt);
-
-        GetPersonAuth_ShareRp GetPeronAuth(GetPerson_ShareRt getPersonRt);
-
-        Task<GetPersonList_ShareRp> GetPersonListAsync();
-
-        GetPersonList_ShareRp GetPersonList();
-
-        #endregion Person
-
         #region PersonTravelDoc
 
         Task<GetPersonTravelDoc_ShareRp> GetPersonTravelDocAsync(GetPersonTravelDoc_ShareRt GetPersonTravelDocRt);

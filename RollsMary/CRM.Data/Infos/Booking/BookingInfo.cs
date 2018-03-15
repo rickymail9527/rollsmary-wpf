@@ -374,6 +374,22 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
+        public List<GetAdditionalExpensesByPackageIdResult> GetAdditionalExpensesByPackageId(GetAdditionalExpensesByPackageIdRt pRt, ref string pMsg) {
+            List<GetAdditionalExpensesByPackageIdResult> _rtnList = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAdditionalExpensesByPackageId(pRt.pPackageId, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAdditionalExpensesByPackageId", e);
+                throw new Exception(e.Message);
+            }
+        }
+
         public List<GetAdditionalExpenseResult> GetAdditionalExpense(GetAdditionalExpenseRt pRt, ref string pMsg) {
             List<GetAdditionalExpenseResult> _rtnList = null;
             try {
@@ -2758,22 +2774,6 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetAddExpDetailsByPackageIdResult> GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt, ref string pMsg) {
-            List<GetAddExpDetailsByPackageIdResult> _rtnList = null;
-            try {
-                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAddExpDetailsByPackageId(pRt.pwAddExpStatus, pRt.pwTravelPackageId, pRt.pwTravelPackageStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAddExpDetailsByPackageId", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public List<GetShowTicketBookingDetailsByPkgIdResult> GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt, ref string pMsg) {
             List<GetShowTicketBookingDetailsByPkgIdResult> _rtnList = null;
             try {
@@ -3138,7 +3138,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.pwLangCd, pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
+                    _rtnList = _dc.GetBookingVisa(pRt.pBookingStatus, pRt.bLangCd, pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pTravelPackageStatus).ToList();
                 }
                 foreach (var item in _rtnList) {
                     item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
@@ -3152,7 +3152,7 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetBookingVisaLstResult> GetBookingVisaLst(GetBookingVisaRt pRt, ref string pMsg) {
+        public List<GetBookingVisaLstResult> GetBookingVisaLst(GetBookingVisaLstRt pRt, ref string pMsg) {
             List<GetBookingVisaLstResult> _rtnList = null;
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
@@ -3178,8 +3178,8 @@ namespace CRM.Data.Infos.Booking {
                     }
 
                     _rtnList = _dc.GetBookingVisaLst(pRt.pRefNo, pRt.pFromDebitDt, pRt.pToDebitDt, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode, pRt.pDebitAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pTravelAgencyRid,
-                                                     pRt.pApplyDt, pRt.pPlaceOfIssue, pRt.pPaymentMethod, _ticketCollectionCdXML, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum,
-                                                     pRt.pBookingRid, pRt.pwTravelPackageRid, pRt.pwTravelPackageStatus).ToList();
+                                                     pRt.pApplyDt, pRt.pPlaceOfIssue, pRt.pPaymentMethod, _ticketCollectionCdXML, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum,
+                                                     pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pTravelPackageStatus).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -5461,7 +5461,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetPerson_Booking(pRt.pwAgentCodeIn, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd, pRt.pwIsCompanyAgentCode, pRt.pwAgentCode).ToList();
+                    list = dc.GetPerson_Booking(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return list;
@@ -5472,12 +5472,12 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetPersonAuth_BookingResult> GetPersonAuth(GetPersonRt pRt, ref string msg) {
+        public List<GetPersonAuth_BookingResult> GetPersonAuth(GetPersonAuthRt pRt, ref string msg) {
             List<GetPersonAuth_BookingResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetPersonAuth_Booking(pRt.pwAgentCodeIn, pRt.pwAgentCode, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    list = dc.GetPersonAuth_Booking(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                     msg = "OK";
                 }
             } catch (Exception e) {

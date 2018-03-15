@@ -680,9 +680,37 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        //會計什項
+        public const string MISCLST = "MISCLST";
+        public const string MISCDTL = "MISCDTL";
+
+        //會計各館薪金
+        public const string COMPSALARYLST = "COMPSALARYLST";
+        public const string COMPSALARYDTL = "COMPSALARYDTL";
+
+        //薪金調整表
+        public const string INCOMELST = "INCOMELST";
+        public const string INCOMEDTL = "INCOMEDTL";
+
+        //業績分紅
+        public const string INCOMEDIVIDENDLST = "INCOMEDIVIDENDLST";
+        public const string INCOMEDIVIDENDDTL = "INCOMEDIVIDENDDTL";
+
+        //股東分紅比例設定表 
+        public const string BONUSRATESETLST = "BONUSRATESETLST";
+        public const string BONUSRATESETDTL = "BONUSRATESETDTL";
+
+        //支援各館分配表
+        public const string ACCOUNTINGSUPPORTCOMPLST = "ACCOUNTINGSUPPORTCOMPLST";
+        public const string ACCOUNTINGSUPPORTCOMPDTL = "ACCOUNTINGSUPPORTCOMPDTL";
+
         //目標轉碼數
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";
         public const string TARGETROLLINGDTL = "TARGETROLLINGDTL";
+
+        //各項費用管理
+        public const string EXPLST = "EXPLST";
+        public const string EXPDTL = "EXPDTL";
 
         //CRM DASHBOARD
         public const string CRMDASH_AGENTACHIEVE = "CRMDASH_AGENTACHIEVE";

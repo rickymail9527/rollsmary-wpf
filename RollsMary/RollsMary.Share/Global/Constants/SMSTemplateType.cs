@@ -213,6 +213,9 @@
         public const string SMS_CRM_TOURGUIDEBOOKING_REFUND = "SMS_CRM_TOURGUIDEBOOKING_REFUND";
         public const string SMS_CRM_TOURGUIDEBOOKING_REMINDER = "SMS_CRM_TOURGUIDEBOOKING_REMINDER";
 
+        //庫存
+        public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_TEL = "SMS_PLACE_POTENTIAL_FOREIGN_TEL";

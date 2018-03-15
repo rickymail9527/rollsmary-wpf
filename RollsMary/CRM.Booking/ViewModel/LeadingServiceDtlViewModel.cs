@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -286,7 +287,10 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __regionLst;
         public ObservableCollection<Option> RegionLst {
             get { return this.__regionLst; }
-            set { Set(() => RegionLst, ref __regionLst, value); }
+            set {
+                Set(() => RegionLst, ref __regionLst, value);
+                this.RegionSuggestionProvider = new RegionSuggestionProvider(value);
+            }
         }
 
         private ObservableCollection<Option> __supplierLst;
@@ -318,7 +322,10 @@ namespace CRM.Booking.ViewModel {
                 }
             }
         }
-
+        private LeadingServiceSupplierSuggestionProvider __supplierSuggestionProvider;
+        public LeadingServiceSupplierSuggestionProvider SupplierSuggestionProvider {
+            get { return __supplierSuggestionProvider ?? (__supplierSuggestionProvider = new LeadingServiceSupplierSuggestionProvider()); }
+        }
         private Option __selectedSupplier;
         public Option SelectedSupplier {
             get { return __selectedSupplier; }
@@ -547,6 +554,11 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => UcTravelPackageVM, ref __ucTravelPackageVM, value); }
         }
 
+        private RegionSuggestionProvider __regionSuggestionProvider;
+        public RegionSuggestionProvider RegionSuggestionProvider {
+            get { return __regionSuggestionProvider; }
+            private set { Set(() => RegionSuggestionProvider, ref __regionSuggestionProvider, value); }
+        }
         private Visibility __IsVisAddMode;
         public Visibility IsVisAddMode {
             get { return __IsVisAddMode; }
@@ -683,25 +695,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "LeadingServiceTravelPackage") {
-                    var data = ParamIn.bData as GetBookingLeadingResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingLeadingResultData = (ParamIn.bData as GetBookingLeadingResult);
-                        ParamIn.bRowID = BookingLeadingResultData.wBookingRid;
-                        UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
-                    }
-
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -943,15 +940,12 @@ namespace CRM.Booking.ViewModel {
         public override void Run_ResetCommand() {
             base.Run_ResetCommand();
         }
-
         public override void Run_SaveCommand() {
-            IsBusy = true;
             try {
-                SaveBookingResults();
+                if (!this.IsBusy)
+                    SaveBookingResults();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Leading Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
             base.Run_SaveCommand();
         }
@@ -1390,10 +1384,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void SaveBookingResults() {
-            this.IsBusy = true;
             //获取扣數櫃台的
             BookingLeadingResultData.wCurrCode = this.GetDebitCounterCurrrCode(BookingResultData.wDebitCounterRid);
             try {
+                this.IsBusy = true;
                 if (BookingResultData == null)
                     return;
                 if (string.IsNullOrEmpty(BookingLeadingResultData.wBookingStatus)) {
@@ -1490,37 +1484,35 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
                     IsInitState = true;
+
                     if (_rp.wBookingRid > 0) {//For Insert case need to update the bookingid values, while updating it is not required
                         BookingResultData.RowID = _rp.wBookingRid;
                         BookingLeadingResultData.wBookingRid = _rp.wBookingRid;
                         BookingLeadingResultData.RowID = _rp.wBookingLeadingRid;
                         GetDocumentByRefTableRt.pRefRID = _rp.wBookingRid;
                         GetDocumentByRefTableRt.pRefTable = "eBooking";
+
                         #region Booking Related Expenses Transaction
                         UcBookingRelatedExpTranVM.BookingRid = _rp.wBookingRid;
                         UcBookingRelatedExpTranVM.LangCd = LoginInfo.wUsrSysLang;
                         UcBookingRelatedExpTranVM.Status = 'A';
                         UcBookingRelatedExpTranVM.LoadData();
                         #endregion Booking Related Expenses Transaction
+
                         UcCashTransferVM.BookingRid = _rp.wBookingRid;
                         await UcCashTransferVM.LoadData();
                         StatusName = StatusLst.Find(x => x.Key == BookingLeadingResultData.wBookingStatus).Title;
 
-                        try {
-                            var _bookingDetails = await Task.Factory.StartNew(() => this.LoadBookingData(BookingLeadingResultData.wBookingRid));
-                            if (_bookingDetails.msg.Equals("OK") && _bookingDetails.wRecordCount > 0) {
-                                BookingResultData = _bookingDetails.wLst.FirstOrDefault();
-                                BookingLeadingResultData.wRefNo = BookingResultData.wRefNo;
-                                UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
-                                await LoadBookingDetailData();
-                                PaymentMethod = actionBooking.pBookingLeadingResult.wPaymentMethod;
-                            }
-                        } catch (Exception ex) {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), ex.Message));
+                        var _bookingDetails = await Task.Factory.StartNew(() => this.LoadBookingData(BookingLeadingResultData.wBookingRid));
+                        if (_bookingDetails.msg.Equals("OK") && _bookingDetails.wRecordCount > 0) {
+                            BookingResultData = _bookingDetails.wLst.FirstOrDefault();
+                            BookingLeadingResultData.wRefNo = BookingResultData.wRefNo;
+                            UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
                         }
 
                         RemoveVoucherLstData.Clear();
                         __oldLeadingResult = (GetBookingLeadingResult)RollsMary.Share.Utils.CloneObject(BookingLeadingResultData);
+
                         var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingLeadingResultData.wBookingRid));
                         this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
                         this.LoadVoucherDataCallback(LoadVoucherData(BookingLeadingResultData.wBookingRid));
@@ -2204,7 +2196,8 @@ namespace CRM.Booking.ViewModel {
                         () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY"),
                         () => _statusLst = Helper.Utils.GetLookupList("LEADING_SERVICE_STATUS", true, false).ToList(),
                         () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _supplierLst = LoadSupplier()
+                        () => _supplierLst = LoadSupplier(),
+                        () => this.SupplierSuggestionProvider.LoadData()
                         );
                 });
 

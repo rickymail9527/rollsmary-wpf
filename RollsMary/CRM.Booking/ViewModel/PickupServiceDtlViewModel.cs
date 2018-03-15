@@ -886,27 +886,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
-                long? pTravelPkgRid = null;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "PickupServiceTravelPackage") {
-                    var data = ParamIn.bData as GetBookingPickUpResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                        pTravelPkgRid = data.wTravePkgRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingPickUpResultData = (ParamIn.bData as GetBookingPickUpResult);
-                        ParamIn.bRowID = BookingPickUpResultData.wBookingRid;
-                        UCDebitDateVM.Status = BookingPickUpResultData.wBookingStatus;
-                    }
-
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid, pTravelPkgRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -1358,7 +1341,7 @@ namespace CRM.Booking.ViewModel {
         #endregion EVENTS
 
         #region ASYNC CALLS
-        private async Task<bool> LoadData(long pBookingRid, long? pTravelPkgRid) {
+        private async Task<bool> LoadData(long pBookingRid) {
             bool hasError = false;
             if (pBookingRid > 0) {
                 try {
@@ -1740,7 +1723,7 @@ namespace CRM.Booking.ViewModel {
                 actionBooking.pBookingPickUpResult = LoadBookingPickUpResult();
                 // set Voucher Lst Data
 
-                if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0) {
+                if (RemoveVoucherLstData?.Count > 0) {
                     foreach (var _rec in RemoveVoucherLstData) {
                         VoucherLstData.Add(_rec);
                     }
@@ -2737,7 +2720,7 @@ namespace CRM.Booking.ViewModel {
                          () => _pickUpLst = CRMPickupDropOffLst.Options,
                          () => _airportLst = LoadAirport(),
                          () => _supplierLst = LoadSupplier(),
-                        () => this.SupplierSuggestionProvider.LoadData());
+                         () => this.SupplierSuggestionProvider.LoadData());
                 });
 
                 PaymentMethodLst = _paymentMethodLst;

@@ -2348,7 +2348,7 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-
+    
     <!--  CRM Button  -->
     <Style
         x:Key="ButtonStyle_CRM_ListView_Phone"
@@ -2783,10 +2783,7 @@
                 <DataTemplate>
                     <TextBlock>
                         <TextBlock.Inlines>
-                            <Image
-                                Width="15"
-                                Height="15"
-                                Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
+                            <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
                             <Run
                                 FontWeight="Bold"
                                 Foreground="White"
@@ -2834,10 +2831,7 @@
                 <DataTemplate>
                     <TextBlock>
                         <TextBlock.Inlines>
-                            <Image
-                                Width="15"
-                                Height="15"
-                                Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
+                            <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
                             <Run
                                 FontWeight="Bold"
                                 Foreground="White"

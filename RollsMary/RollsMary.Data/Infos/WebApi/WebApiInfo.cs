@@ -1478,7 +1478,7 @@ namespace RollsMary.Data.Infos.WebApi {
 
                         if (_rtn_MthEndInfo.Count() > 0)
                             _isMthEndExist = "Y";
-                        using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString_rpt)) {
+                        using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString_api)) {
                             //Get Data from eSettleTran_TryRun
                             _rtn = _dc_rpt.GetAgentSummary_AmountByCage(_agent.wAgentCodeIn, pRt.pYearMth.Substring(0, 4), pRt.pYearMth.Substring(4, 2), "", _isMthEndExist, "", "", pRt.pShowPlaceInfo).ToList();
                         }
@@ -3442,7 +3442,7 @@ namespace RollsMary.Data.Infos.WebApi {
         private List<GetAgentCard_V2Result> GetAgentCard_V2(long? RowId = 0, string pAgentCodeIn = "", string pCardNo = "", string pType = "", string pStatus = "") {
             List<GetAgentCard_V2Result> _rtn = new List<GetAgentCard_V2Result>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _rtn = _dc.GetAgentCard_V2(RowId, pAgentCodeIn, pCardNo, pType, pStatus).ToList();
                 }
             } catch (Exception _ex) {
@@ -8560,7 +8560,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetAgentContactCountResult> GetAgentContactCount(string pAgentCodeIn, string pLang) {
             List<GetAgentContactCountResult> _rtnList = new List<GetAgentContactCountResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _rtnList = _dc.GetAgentContactCount(pAgentCodeIn, pLang).ToList();
                 }
             } catch (Exception _ex) {
@@ -8574,7 +8574,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetAgentContactDtlResult> GetAgentContactDtl(string pAgentCodeIn, int pRecordCnt, string pLang) {
             List<GetAgentContactDtlResult> _rtnList = new List<GetAgentContactDtlResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _rtnList = _dc.GetAgentContactDtl(pAgentCodeIn, pRecordCnt, pLang).ToList();
                 }
             } catch (Exception _ex) {
@@ -8619,7 +8619,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<GetMthEndCurrListResult> GetMthEndCurrList(GetMthEndCurrListRt pRt, ref string pMsg) {
             List<GetMthEndCurrListResult> _rtnList = new List<GetMthEndCurrListResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _rtnList = _dc.GetMthEndCurrList(pRt.pYearMth).ToList();
                 }
                 pMsg = "OK";
@@ -8841,8 +8841,8 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(ex.Message);
             }
         }
-		
-		 public List<GetCompPerformanceInfoResult> GetCompPerformanceInfo(string pYearMth) {
+
+        public List<GetCompPerformanceInfoResult> GetCompPerformanceInfo(string pYearMth) {
             List<GetCompPerformanceInfoResult> _rtnLst = new List<GetCompPerformanceInfoResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
@@ -8855,7 +8855,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-		public List<GetCompPerformanceInfoOverviewResult> GetCompPerformanceInfoOverview(string pYearMth) {
+        public List<GetCompPerformanceInfoOverviewResult> GetCompPerformanceInfoOverview(string pYearMth) {
             List<GetCompPerformanceInfoOverviewResult> _rtnLst = new List<GetCompPerformanceInfoOverviewResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {

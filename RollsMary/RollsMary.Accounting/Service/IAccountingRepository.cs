@@ -38,6 +38,26 @@ namespace RollsMary.Accounting.Service {
         Task<GetCompExpShare_ByRowIDRp> GetCompExpShare_ByRowIDAsync(GetByRowIdRt pRt);
         Task<GetCompExpGrpRp> GetCompExpGrp();
         Task<OnlyMsgRp> SetCompExpShare(System.Collections.Generic.List<GetCompExpShare_ByRowIDResult> pGlCoaData, char? pActionType);
+        GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt);
+        Task<GetAccountingMiscItemRp> GetAccountingMiscItemAsync(GetAccountingMiscItemRt pRt);
+        Task<GetAccountingMiscLstRp> GetAccountingMiscLstAsync(GetAccountingMiscLstRt pRt);
+        Task<GetAccountingMiscLstByGrpRp> GetAccountingMiscLstByGrpAsync(GetAccountingMiscLstByGrpRt pRt);
+        GetAccountingMiscLstByGrpRp GetAccountingMiscLstByGrp(GetAccountingMiscLstByGrpRt pRt);
+        GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt);
+        GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt);
+        Task<GetAccountingMiscRp> GetAccountingMiscAsync(GetAccountingMiscRt pRt);
+        SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt pRt);
+        GetAccountingIncomeItemRp GetAccountingIncomeItem(GetAccountingIncomeItemRt pRt);
+        Task<GetAccountingIncomeItemRp> GetAccountingIncomeItemAsync(GetAccountingIncomeItemRt pRt);
+        Task<GetAccountingIncomeLstRp> GetAccountingIncomeLstAsync(GetAccountingIncomeLstRt pRt);
+        GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt);
+        GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt);
+        Task<GetAccountingIncomeRp> GetAccountingIncomeAsync(GetAccountingIncomeRt pRt);
+        SetAccountingIncomeRp SetAccountingIncome(SetAccountingIncomeRt pRt);
+        Task<GetAccountingConditionLstRp> GetAccountingConditionLstAsync(GetAccountingConditionLstRt pRt);
+        GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt);
+        SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt pRt);
+        Task<GetAccountingAgentShareRp> GetAccountingAgentShareAsync(GetAccountingAgentShareRt pRt);
     }
 }
 

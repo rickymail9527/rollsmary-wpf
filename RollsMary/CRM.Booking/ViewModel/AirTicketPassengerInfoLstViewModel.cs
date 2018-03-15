@@ -262,7 +262,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetAirTicketPassengerLstResult>(pListView as ListView, _rp);
+                    ExportToExcel.ExportFromListView<GetAirTicketPassengerLstResult>(pListView as ListView, list);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, e.Message));
             } finally {
@@ -736,10 +736,10 @@ namespace CRM.Booking.ViewModel {
                     var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
                     list = rp.wLst;
                     list.Foreach(x => {
-                        x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wDepartAirportCityCd).Title;
-                        x.wArrivalAirportAndCity = x.wArrivalAirport + _cityLst.FirstOrDefault(item => item.Key == x.wArrivalAirportCityCd).Title;
-                        x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wFirstDepartAirportCityCd).Title;
-                        x.wLastAirportAndCity = x.wLastAirport + _cityLst.FirstOrDefault(item => item.Key == x.wLastCityCd).Title;
+                        x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wDepartAirportCityCd)?.Title;
+                        x.wArrivalAirportAndCity = x.wArrivalAirport + _cityLst.FirstOrDefault(item => item.Key == x.wArrivalAirportCityCd)?.Title;
+                        x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wFirstDepartAirportCityCd)?.Title;
+                        x.wLastAirportAndCity = x.wLastAirport + _cityLst.FirstOrDefault(item => item.Key == x.wLastCityCd)?.Title;
                         x.wRefNoAndSeqNo = x.wRefNo + "-" + x.wSeqNo.Value.ToString("D3");
                     });
 

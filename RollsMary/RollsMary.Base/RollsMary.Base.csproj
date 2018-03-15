@@ -329,6 +329,7 @@
     <Compile Include="SystemClass\ListBoxDropBehavior.cs" />
     <Compile Include="SystemClass\IgnoreMouseWheelBehavior.cs" />
     <Compile Include="SystemClass\GridViewSort.cs" />
+    <Compile Include="SystemClass\TextBoxExAccounting.cs" />
     <Compile Include="SystemClass\TextBoxEx.cs" />
     <Compile Include="SystemClass\ListBoxEx.cs" />
     <Compile Include="SystemClass\ListViewEx.cs" />
@@ -1807,7 +1808,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService15.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
     <None Include="Service References\BaseService\BaseService16.xsd">
       <SubType>Designer</SubType>
     </None>

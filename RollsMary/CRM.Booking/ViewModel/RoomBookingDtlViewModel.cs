@@ -1333,18 +1333,22 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_ConfirmPaymentCommand() {
-            string tempStatus = Status;
-            Status = "C";
-            RoomBookingDetailsResultData.wBookingStatus = Status;
-            if (!BeforeRoomBookingDetail() || !BeforeBookingRuslt()) {
-                Status = tempStatus;
+            if (this.RoomBookingDetailsResultData?.RowID > 0) {
+                string tempStatus = Status;
+                Status = "C";
                 RoomBookingDetailsResultData.wBookingStatus = Status;
-                return;
+                if (!BeforeRoomBookingDetail() || !BeforeBookingRuslt()) {
+                    Status = tempStatus;
+                    RoomBookingDetailsResultData.wBookingStatus = Status;
+                    return;
+                } else {
+                    __IsCheckAvailability = true;
+                    UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcDebitDateVM.IsOtherReasonVisible = false;
+                    UcDebitDateVM.IsCancelVisible = false;
+                }
             } else {
-                __IsCheckAvailability = true;
-                UcStrCounterAndAccountVM.wDepositAmt = 0;
-                UcDebitDateVM.IsOtherReasonVisible = false;
-                UcDebitDateVM.IsCancelVisible = false;
+                ShowMessage(DialogType.Caution, Lang.Msg_SaveBookingValidationMessage);
             }
         }
 
@@ -1838,16 +1842,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetRoomExpensesByRoomBookingIdRp LoadAdditionalExpenseData(long pBookingRid) {
+        private GetRoomExpensesByRoomBookingIdRp LoadAdditionalExpenseData(long pBookingRoomRid) {
             var _rt = new GetRoomExpensesByRoomBookingIdRt() {
-                pwBookingId = pBookingRid,
+                pwBookingId = pBookingRoomRid,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pBookingRid <= 0 ? null : __repository.GetRoomExpensesByRoomBookingId(_rt);
+            return pBookingRoomRid <= 0 ? null : __repository.GetRoomExpensesByRoomBookingId(_rt);
         }
 
         private async void LoadAdditionalExpenseDataCallback(GetRoomExpensesByRoomBookingIdRp _rp) {
@@ -1968,9 +1972,9 @@ namespace CRM.Booking.ViewModel {
             return additionalExpenseServiceCounter;
         }
 
-        private GetPassengerDetailsByBookingIdRp LoadPassengerData(long pBookingRid) {
+        private GetPassengerDetailsByBookingIdRp LoadPassengerData(long pBookingRoomRid) {
             var _rt = new GetPassengerDetailsByBookingIdRt() {
-                pBookingRid = pBookingRid,
+                pBookingRid = pBookingRoomRid,
                 pwType = BookingType.HOTEL.ToString(),
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
@@ -1978,13 +1982,13 @@ namespace CRM.Booking.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pBookingRid <= 0 ? null : __repository.GetPassengerDetailsId(_rt);
+            return pBookingRoomRid <= 0 ? null : __repository.GetPassengerDetailsId(_rt);
         }
 
         private async void LoadPassengerDataCallback(GetPassengerDetailsByBookingIdRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 _rp.wLst.Foreach(item => item.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE").FirstOrDefault(x => x.wCode == item.wPersonRole.Trim())?.wTitle);
-                PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_rp.wLst.Where(item => item.wRequesterAcc.ToString() == UcStrCounterAndAccountVM.wAccountRequested));
+                PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_rp.wLst);
             } else {
                 PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>();
             }

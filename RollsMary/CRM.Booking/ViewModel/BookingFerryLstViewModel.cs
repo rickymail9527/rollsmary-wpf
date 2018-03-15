@@ -507,8 +507,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void EditData(object pRecord) {
-            GetBookingFerryLstResult _rec = pRecord as GetBookingFerryLstResult;
-            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGFERRYLST, bRowID = _rec.wBookingRid };
+            GetBookingFerryLstResult result = pRecord as GetBookingFerryLstResult;
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGFERRYLST };
             CreatePopup(typeof(BookingFerryDtlView), "", _param, true, _param.bActionType);
 
             this.IsBusy = true;

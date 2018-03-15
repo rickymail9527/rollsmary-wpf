@@ -6,11 +6,13 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:editors="http://wpfcontrols.com/"
     xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:provider="clr-namespace:CRM.Share.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
@@ -21,7 +23,7 @@
         </DataTemplate>
     </local:BaseCore.Resources>
 
-    <StackPanel>
+    <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
         <TextBlock
             Padding="0,5"
             FontWeight="Bold"

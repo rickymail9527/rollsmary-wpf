@@ -3403,6 +3403,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                         );
                 //GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
                 GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID).FirstOrDefault();
+
                 if (_usr == null) {
                     _rtnCode = "5004";  //User not found.
                 } else {

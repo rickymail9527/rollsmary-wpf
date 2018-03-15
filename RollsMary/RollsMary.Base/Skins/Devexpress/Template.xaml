@@ -261,7 +261,7 @@
                 </Setter>
                 <Setter Property="Cursor" Value="Hand" />
             </Trigger>
-        </Style.Triggers>
+        </Style.Triggers>        
 
     </Style>
 
@@ -308,7 +308,7 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background">
+                <Setter Property="Background" >
                     <Setter.Value>
                         <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_rating_bg_hover.png" />
                     </Setter.Value>
@@ -479,10 +479,7 @@
 
     <DataTemplate x:Key="Template_ChartPieText_V2">
         <StackPanel Margin="0,0,0,5">
-            <StackPanel
-                Margin="0"
-                HorizontalAlignment="Left"
-                Orientation="Horizontal">
+            <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Left">
                 <Ellipse
                     Canvas.Left="0"
                     Canvas.Top="0"
@@ -492,15 +489,13 @@
                         <SolidColorBrush Color="{Binding Path=Color}" />
                     </Ellipse.Fill>
                 </Ellipse>
-                <Label Padding="0">
-                    <TextBlock
-                        Width="80"
-                        HorizontalAlignment="Left"
-                        FontSize="12"
-                        Text="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointName'}"
-                        TextWrapping="Wrap" />
-
-
+                <Label
+                    Padding="0"
+                    >
+                    <TextBlock Text="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointName'}"
+                               TextWrapping="Wrap" Width="80" FontSize="12" HorizontalAlignment="Left"></TextBlock>
+                               
+                   
 
                 </Label>
                 <StackPanel Margin="0" Orientation="Vertical">
@@ -513,11 +508,11 @@
                         Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointSecondName'}"
                         FontSize="12" />
                 </StackPanel>
-
+                
             </StackPanel>
-
-            <!--  2  -->
-            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            
+            <!--2-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                 <Label
                     Padding="0"
                     Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wSubDesc'}"
@@ -525,13 +520,12 @@
 
 
             </StackPanel>
-
-            <!--  3  -->
+            
+            <!--3-->
             <Label
                 Padding="0"
-                HorizontalAlignment="Left"
                 Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wLastDesc'}"
-                FontSize="12" />
+                FontSize="12" HorizontalAlignment="Left"/>
 
         </StackPanel>
     </DataTemplate>

@@ -29,5 +29,8 @@
                 RaisePropertyChanged("wTotalCost");
             }
         }
+
+        public string wHandleStatusName { get; set; }
+
     }
 }

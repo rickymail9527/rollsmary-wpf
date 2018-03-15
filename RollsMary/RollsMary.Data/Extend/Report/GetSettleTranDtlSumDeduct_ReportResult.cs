@@ -284,6 +284,5 @@ namespace RollsMary.Data.DataContext.ReportContext {
             }
             set {; }
         }
-
     }
 }

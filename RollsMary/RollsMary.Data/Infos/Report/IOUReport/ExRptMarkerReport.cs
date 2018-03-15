@@ -126,6 +126,7 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtKorea", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtKorea", Lang.txtKorea, "rMarkerReport"));
                 AddLangDict("txtFreezeAmt", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFreezeAmt", Lang.txtRptFreezeAmt, "rMarkerReport"));
                 AddLangDict("txtFreezeOutstanding", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFreezeOutstanding", Lang.txtFreezeOutstanding, "rMarkerReport"));
+                AddLangDict("txtUse10KBased", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUse10KBased", "", "rMarkerReport"));
 
                 List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
                                                                                                                 q.wType == "TT_LOCATION" ||
@@ -208,6 +209,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["A5"].Value = langDict["txtAccount"] + ":";
                 _tempWS.Cells["I5"].Value = langDict["txtLineGrp"] + ":";
                 _tempWS.Cells["A6"].Value = langDict["txtCompany"] + ":";
+                _tempWS.Cells["L4"].Value = langDict["txtUse10KBased"];
 
                 //_tempWS.Cells["A1"].Value = (pLangCode == "en-GB" ? __compGroupEName : __compGroupName) + " " + langDict["txtTitle"];
                 _tempWS.Cells["A1"].Value = (_lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").Select(s => s.wTitle).FirstOrDefault() ?? __compGroupName) + " " + langDict["txtTitle"];
@@ -247,6 +249,9 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["M" + _headerRowStr].Value = langDict["txtRemark"];
                 _tempWS.Cells["N" + _headerRowStr].Value = langDict["txtIOUSource"];
                 _tempWS.Cells["O" + _headerRowStr].Value = langDict["txtUpdBy"];
+
+
+
 
                 foreach (KeyValuePair<string, List<GetRptMarkerResult>> _itemLst in _dict) {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);

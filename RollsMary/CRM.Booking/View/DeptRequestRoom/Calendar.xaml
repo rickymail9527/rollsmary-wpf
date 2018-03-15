@@ -18,11 +18,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CalendarDayButton}">
                     <Border
-                        Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
                         Padding="8"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         Background="{TemplateBinding Background}"
+                        Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
                         CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
@@ -69,11 +69,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CalendarButton}">
                     <Border
-                        Height="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}"
                         Padding="10"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         Background="{TemplateBinding Background}"
+                        Height="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}"
                         CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
@@ -111,8 +111,8 @@
                                 Padding="0,6"
                                 Background="#FFE5E5E5"
                                 FontWeight="Bold"
-                                Text="{Binding StringFormat={}{0}, ConverterCulture=zh-CN}"
-                                TextAlignment="Center" />
+                                TextAlignment="Center"
+                                Text="{Binding StringFormat={}{0}, ConverterCulture=zh-CN}" />
                         </DataTemplate>
                     </ControlTemplate.Resources>
                     <Border
@@ -148,22 +148,22 @@
                                 <Button
                                     x:Name="PART_PreviousButton"
                                     DockPanel.Dock="Left"
-                                    FocusVisualStyle="{x:Null}"
-                                    Focusable="False">
+                                    Focusable="False"
+                                    FocusVisualStyle="{x:Null}">
                                     <Path Data="M0,6 L10,0 10,12 Z" Fill="LightGray" />
                                 </Button>
                                 <Button
                                     x:Name="PART_NextButton"
                                     DockPanel.Dock="Right"
-                                    FocusVisualStyle="{x:Null}"
-                                    Focusable="False">
+                                    Focusable="False"
+                                    FocusVisualStyle="{x:Null}">
                                     <Path Data="M0,0 V12 L10,6 Z" Fill="LightGray" />
                                 </Button>
                                 <Button
                                     x:Name="PART_HeaderButton"
-                                    FocusVisualStyle="{x:Null}"
+                                    FontWeight="Bold"
                                     Focusable="False"
-                                    FontWeight="Bold" />
+                                    FocusVisualStyle="{x:Null}" />
                             </DockPanel>
                             <!--  PART_MonthView  -->
                             <Grid x:Name="PART_MonthView" Grid.Row="1">
@@ -239,13 +239,13 @@
                 <ControlTemplate TargetType="{x:Type Calendar}">
                     <CalendarItem
                         x:Name="PART_CalendarItem"
-                        util:CalendarUtils.IsPreviewMouseWheelEnabled="False"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         FontFamily="{TemplateBinding FontFamily}"
                         FontSize="{TemplateBinding FontSize}"
-                        Style="{TemplateBinding CalendarItemStyle}" />
+                        Style="{TemplateBinding CalendarItemStyle}"
+                        util:CalendarUtils.IsPreviewMouseWheelEnabled="False" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -264,9 +264,9 @@
                         <ControlTemplate TargetType="{x:Type TextBox}">
                             <ScrollViewer
                                 x:Name="PART_ContentHost"
+                                Focusable="False"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Focusable="False">
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
                                 <ScrollViewer.Template>
                                     <ControlTemplate TargetType="{x:Type ScrollViewer}">
                                         <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -282,7 +282,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ToggleButton}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -300,17 +300,17 @@
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="CalendarStyle" Value="{StaticResource DatePickerCalendarStyle}" />
         <Setter Property="util:CalendarUtils.AutoSetCursorPosition" Value="True" />
-        <Setter Property="util:CalendarUtils.StringFormat" Value="yyyy-MM-dd" />
+        <Setter Property="util:CalendarUtils.StringFormat" Value="yyyy-MM-dd"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DatePicker}">
                     <Border
                         x:Name="PART_Root"
+                        CornerRadius="3"
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="3">
+                        BorderThickness="{TemplateBinding BorderThickness}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -350,10 +350,10 @@
                                 x:Name="PART_Popup"
                                 Grid.ColumnSpan="2"
                                 AllowsTransparency="True"
-                                IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsDropDownOpen}"
+                                StaysOpen="False"
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_Root}"
-                                StaysOpen="False" />
+                                IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsDropDownOpen}" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
