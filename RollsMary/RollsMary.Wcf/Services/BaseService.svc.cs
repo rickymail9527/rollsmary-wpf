@@ -2761,8 +2761,9 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
+
         public GetIOUDialRp GetIOUDial(GetByRowIdRt_Base pRt) {
+            GetIOUDialRp _rp = new GetIOUDialRp();
             string _msg = string.Empty;
             try {
                 BaseInfo _info = new BaseInfo();
@@ -2797,6 +2798,7 @@ namespace RollsMary.Wcf.Services {
             int? _ErrCode = 0;
             try {
                 BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SetIOUDial(pRt, ref _ErrCode, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
@@ -2855,8 +2857,8 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-		
-		public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
+
+        public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
             GetRollComboRp _rp = new GetRollComboRp();
             string _msg = String.Empty;
 

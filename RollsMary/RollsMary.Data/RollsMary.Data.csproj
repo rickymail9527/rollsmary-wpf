@@ -1500,30 +1500,6 @@
     <Compile Include="ReportTemplate\ActiveReport\RptRollingPrintCard.designer.cs">
       <DependentUpon>RptRollingPrintCard.cs</DependentUpon>
     </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.Designer.cs">
-      <DependentUpon>AtRptSettleTranInstantV3.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.designer.cs">
-      <DependentUpon>AtRptSettleTranInstantV3_CommSub.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.designer.cs">
-      <DependentUpon>AtRptSettleTranInstantV3_DrinkSub.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.designer.cs">
-      <DependentUpon>AtRptSettleTranInstantV3_PointSub.cs</DependentUpon>
-    </Compile>
     <Compile Include="RequestModels\Accounting\GetAccountingAgentShareRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingConditionRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
@@ -1681,7 +1657,10 @@
     <Compile Include="RequestModels\Base\GetMDTeamAnalysisRt.cs" />
     <Compile Include="RequestModels\Base\GetMDTeamContactRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_BaseRt.cs" />
+    <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_V2Rt.cs" />
+    <Compile Include="RequestModels\Base\GetRollComboRt.cs" />
     <Compile Include="RequestModels\Base\GetTeamMemberList_MDDRt.cs" />
+    <Compile Include="RequestModels\Base\PrintoutAlignTypes.cs" />
     <Compile Include="RequestModels\Base\SetCalendarInfoRt.cs" />
     <Compile Include="RequestModels\Base\GetCalendarInfoRt.cs" />
     <Compile Include="RequestModels\Base\GetCalendarInfoListRt.cs" />
@@ -2097,6 +2076,8 @@
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
+    <Compile Include="RequestModels\SMS\GetSMSInventoryPurchaseRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLstRt.cs" />
