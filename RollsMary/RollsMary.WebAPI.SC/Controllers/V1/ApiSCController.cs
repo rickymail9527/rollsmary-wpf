@@ -140,7 +140,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _isValid = false;
                     } else if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER")
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETTRANSFERCENTRE")
-                        && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETIVR")) {
+                        && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETIVR")
+                        && !(_rp.sys_source == "SUNTRIP" && _rp.sys_function == "SYNC_EXPENSE")
+                        ) {
                         _rtn.wMsgNo = 20000004;
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Parameter: sys_source and sys_function not match";
@@ -1919,6 +1921,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rp.wMsgNo = 1000;
                 _rp.wSuccess = false;
                 _rp.wMsg = "ERR_REQUIRED_ATTR_MISSING";
+            } else if (Request.RequestUri.ToString().Contains("/SyncExpense/") && pRt.operation == OPERATION.INSERT) {
+                _rp.wMsgNo = 1001;
+                _rp.wSuccess = false;
+                _rp.wMsg = "UNAUTHORIZED_INSERT";
             } else {
                 try {
                     using (SCDataContext _dc = new SCDataContext(__cs)) {
