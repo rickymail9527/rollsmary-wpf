@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Share.Models {
 
@@ -18,13 +19,15 @@ namespace RollsMary.Share.Models {
         public List<SUN_SetTransferCentre_Data> SUN_SetTransferCentre_Data { get; set; }
         public List<SUN_SetIVR_Data> SUN_SetIVR_Data { get; set; }
         public List<SUN_APPIVR_Data> SUN_APPIVR_Data { get; set; }
+        public List<SunTrip_SyncExpense_Data> SunTrip_SyncExpense_Data { get; set; }
 
 
         public SetRequest() {
             TG_SetExpTransfer_Data = new List<TG_SetExpTransfer>();
             SUN_SetTransferCentre_Data = new List<SUN_SetTransferCentre_Data>();
-            SUN_SetIVR_Data = new List<Models.SUN_SetIVR_Data>();
-            SUN_APPIVR_Data = new List<Models.SUN_APPIVR_Data>();
+            SUN_SetIVR_Data = new List<SUN_SetIVR_Data>();
+            SUN_APPIVR_Data = new List<SUN_APPIVR_Data>();
+            SunTrip_SyncExpense_Data = new List<SunTrip_SyncExpense_Data>();
         }
     }
     public class TG_SetExpTransfer {
@@ -79,6 +82,42 @@ namespace RollsMary.Share.Models {
         public string license_key { get; set; }
         public string sys_source { get; set; }
         public long wRequestID { get; set; }
+    }
+
+    public class SunTrip_SyncExpense_Data {
+        public string operation { get; set; }
+
+        public long refundAcsRowId { get; set; }
+
+        public long acsRowId { get; set; }
+
+        public string dataSource { get; set; }
+
+        public int compNo { get; set; }
+
+        public string agentCodeIn { get; set; }
+
+        public string customerName { get; set; }
+
+        public DateTime debitDate { get; set; }
+
+        public DateTime expenseDatetime { get; set; }
+
+        public string type { get; set; }
+
+        public int unit { get; set; }
+
+        public Decimal unitPrice { get; set; }
+
+        public string referenceNo { get; set; }
+
+        public Decimal debitAmount { get; set; }
+
+        public Decimal expenseAmount { get; set; }
+
+        public string remark { get; set; }
+
+        public string expCategory { get; set; }
     }
 
 }
