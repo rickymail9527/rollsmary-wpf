@@ -30765,6 +30765,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 各線轉碼(萬).
+        /// </summary>
+        public static string txtLineGrpRolling10K {
+            get {
+                return ResourceManager.GetString("txtLineGrpRolling10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 層數.
         /// </summary>
         public static string txtLineLevel {
@@ -59368,6 +59377,24 @@ namespace RollsMary.Share.Resources {
         public static string typeRLA30DFIRMARKRACCRPT_Report {
             get {
                 return ResourceManager.GetString("typeRLA30DFIRMARKRACCRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 各線轉碼報表.
+        /// </summary>
+        public static string typeRLINEGRPROLLINGREPORT_Core {
+            get {
+                return ResourceManager.GetString("typeRLINEGRPROLLINGREPORT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 各線轉碼報表.
+        /// </summary>
+        public static string typeRLINEGRPROLLINGREPORT_Report {
+            get {
+                return ResourceManager.GetString("typeRLINEGRPROLLINGREPORT_Report", resourceCulture);
             }
         }
         

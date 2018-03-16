@@ -59,23 +59,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (_lst != null && _itemLst != null && _lst.Count() > 0 && _itemLst.Count() > 0) {
                     string _type = "";
-                    /*
-                    IsVisWinLoss = Visibility.Visible;
-                    IsVisTips = Visibility.Visible;
-                    IsVisTipsDistribute = Visibility.Visible;
-                    IsVisExpCard = Visibility.Visible;
-                    IsVisOther = Visibility.Visible;
-
-                    if (__curLocationGrp == "philip02") {
-                        IsVisCard = Visibility.Collapsed;
-                        IsVisWinLossDividends = Visibility.Collapsed;
-                        IsVisWynnPointComm = Visibility.Collapsed;
-                    } else {
-                        IsVisCard = Visibility.Visible;
-                        IsVisWynnPointComm = Visibility.Visible;
-                        IsVisWinLossDividends = Visibility.Visible;
-                    }*/
-
+            
                     #region 上下數
                     _type = "WINLOSS";
                     _currentHeaderBackColor = Color.Yellow;

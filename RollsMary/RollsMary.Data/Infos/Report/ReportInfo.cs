@@ -2177,5 +2177,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptAccountingLineGrpRollingResult> GetRptAccountingLineGrpRolling(string pYearMth) {
+            try {
+                List<GetRptAccountingLineGrpRollingResult> _return = new List<GetRptAccountingLineGrpRollingResult>();
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAccountingLineGrpRolling(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

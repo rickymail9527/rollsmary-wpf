@@ -343,6 +343,7 @@
     <Content Include="ExcelTemplate\RptAccountingSharedItem.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingCompSalary.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingShareholderProfitAndLoss.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingLineGrpRolling.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

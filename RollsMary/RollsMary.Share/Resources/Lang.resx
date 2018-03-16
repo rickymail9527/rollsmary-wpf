@@ -26305,4 +26305,13 @@
   <data name="txtAchievementDividends" xml:space="preserve">
     <value>分紅業績獎賞股數</value>
   </data>
+  <data name="txtLineGrpRolling10K" xml:space="preserve">
+    <value>各線轉碼(萬)</value>
+  </data>
+  <data name="typeRLINEGRPROLLINGREPORT_Core" xml:space="preserve">
+    <value>各線轉碼報表</value>
+  </data>
+  <data name="typeRLINEGRPROLLINGREPORT_Report" xml:space="preserve">
+    <value>各線轉碼報表</value>
+  </data>
 </root>

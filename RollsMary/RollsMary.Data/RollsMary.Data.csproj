@@ -595,6 +595,7 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptCompSalaryReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeDividendReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptLineGrpRollingReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptShareholderProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSharedItem.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptGAccountRateDiff.cs" />
@@ -602,8 +603,8 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSupportComp.cs" />
-    <Compile Include="Infos\Report\AgentReport\ExRoveCODReport.cs" />
-    <Compile Include="Infos\Report\AgentReport\ExRoveReport.cs" />
+    <Compile Include="Infos\Report\BFReport\AgentReport\ExRoveCODReport.cs" />
+    <Compile Include="Infos\Report\BFReport\AgentReport\ExRoveReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRollingCardPrintOutReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccAppFormReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccQueFormReport.cs" />

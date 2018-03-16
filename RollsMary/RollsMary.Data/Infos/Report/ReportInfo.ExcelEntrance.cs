@@ -1089,6 +1089,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);                    
                     break;
 
+                //各線轉碼報表
+                case "RLINEGRPROLLINGREPORT":
+                    _rpt = new ExRptLineGrpRollingReport(__valCollect);
+                    break;
+
                 #endregion Accounting Report
 
                 #region GrpReport_Operate
