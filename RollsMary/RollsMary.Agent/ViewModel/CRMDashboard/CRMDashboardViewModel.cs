@@ -100,6 +100,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             Call_GroupMarkerInfoCommand = new RelayCommand(Call_GroupMarkerInfo);
             AddNewIOUCommand = new RelayCommand(OnAddNewIOUCommand);
             SettleTranCommand = new RelayCommand(OnSettleTranCommand);
+            SettleTran_V3Command = new RelayCommand(OnSettleTran_V3Command);
             StoreCTransferToCommand = new RelayCommand(OnStoreCTransferToCommand);
             CreateLIMOBookingCommand = new RelayCommand(OnCreateLIMOBookingCommand);
             AddNewExpCommand = new RelayCommand(OnAddNewExpCommand);
@@ -130,6 +131,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public RelayCommand Call_GroupMarkerInfoCommand { get; private set; }
         public RelayCommand AddNewIOUCommand { get; private set; }
         public RelayCommand SettleTranCommand { get; private set; }
+        public RelayCommand SettleTran_V3Command { get; private set; }
         public RelayCommand StoreCTransferToCommand { get; private set; }
         public RelayCommand CreateLIMOBookingCommand { get; private set; }
         public RelayCommand AddNewExpCommand { get; private set; }
@@ -898,7 +900,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                             __CRMDashboardAgentCreditViewModel = new CRMDashboardAgentCreditViewModel(__repository) { TypeKey = TypeKey };
                         }
                         CRMDashboardAgentCreditViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-                        CRMDashboardAgentCreditViewModel.Load_AgentSummary_CreditInfo_V2(AgentSummaryData.wAgentCodeIn, AgentSummaryData.wCreditExpiryDate, AgentSummaryData.wCommCondition);
+                        CRMDashboardAgentCreditViewModel.Load_AgentSummary_CreditInfo_V3(AgentSummaryData.wAgentCodeIn, AgentSummaryData.wCreditExpiryDate, AgentSummaryData.wCommCondition);
                         //CRMDashboardAgentCreditViewModel.LoadAgentPaymentSolution(AgentSummaryData.wAgentCodeIn);
                         //CRMDashboardAgentCreditViewModel.Load_AgentSummary_ALLIOUTrace(AgentSummaryData.wAgentCodeIn);
                         //CRMDashboardAgentCreditViewModel.LoadAgentCreditControl(AgentSummaryData.wAgentCodeIn);
@@ -1116,6 +1118,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantView", ViewModelCode.SETTLEINSTANT, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bData = UcTopDateVM.wYearMth }, ActionType.EDIT);
             }
         }
+
+        private void OnSettleTran_V3Command() {
+            CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3View", ViewModelCode.SETTLEINSTANT, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bData = UcTopDateVM.wYearMth }, ActionType.EDIT);
+        }
+
         private void OnStoreCTransferToCommand() {
             CreatePopup(
                 typeof(Agent.View.Popup.PopupStoreCTransferToView), "",

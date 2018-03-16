@@ -15282,6 +15282,9 @@
   <data name="typeSETTLETRANINSTANTLST_Core" xml:space="preserve">
     <value>即出佣金紀錄</value>
   </data>
+  <data name="typeSETTLEINSTANTMANAGEMENT_Core" xml:space="preserve">
+    <value>即出佣金管理</value>
+  </data>
   <data name="typeSETTLETRANLST_Core" xml:space="preserve">
     <value>出糧管理</value>
   </data>
@@ -25987,6 +25990,61 @@
   <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
     <value>新增批額使用狀況 - 已用</value>
   </data>
+
+  <data name="txtDisplayCurrency" xml:space="preserve">
+    <value>顯示貨幣</value>
+  </data>
+  <data name="txtNeedCalling" xml:space="preserve">
+    <value>需致電</value>
+  </data>
+  <data name="txtCalled" xml:space="preserve">
+    <value>已電</value>
+  </data>
+  <data name="txtNotCalled" xml:space="preserve">
+    <value>未電</value>
+  </data>
+  <data name="OriginalBorrowAmount" xml:space="preserve">
+    <value>原借款(萬)</value>
+  </data>
+  <data name="OriginalCurrCode" xml:space="preserve">
+    <value>原貨幣(萬)</value>
+  </data>
+  <data name="OriginalOutstanding" xml:space="preserve">
+    <value>原倘欠(萬)</value>
+  </data>
+  <data name="wtxtDiscount" xml:space="preserve">
+    <value>折</value>
+  </data>
+  <data name="txtRateCalculator" xml:space="preserve">
+     <value>匯率計算機</value>
+   </data>
+  <data name="txtMarkerCalculator" xml:space="preserve">
+     <value>借貸計算機</value>
+   </data>
+  <data name="txtOrgCurr" xml:space="preserve">
+     <value>原貨幣</value>
+   </data>
+  <data name="txtExchangeCurr" xml:space="preserve">
+     <value>兌換後貨幣</value>
+   </data>
+  <data name="txtFundOut" xml:space="preserve">
+     <value>提取金額</value>
+   </data>
+  <data name="txtChangeToNewMarker" xml:space="preserve">
+     <value>轉入新增借貸</value>
+   </data>
+  <data name="txtMsgNotCallingErr" xml:space="preserve">
+     <value>未有已電</value>
+   </data>
+  <data name="txtReset" xml:space="preserve">
+     <value>重設</value>
+   </data>
+  <data name="txtCompRateCurrCode" xml:space="preserve">
+     <value>公司匯率貨幣</value>
+   </data>
+  <data name="txtcurrRate" xml:space="preserve">
+     <value>即時匯率</value>
+   </data>
   <data name="typeMISCDTL_Core" xml:space="preserve">
     <value>會計什項記錄</value>
   </data>
@@ -26337,5 +26395,83 @@
   </data>
   <data name="txtValidMDContactNotes" xml:space="preserve">
     <value>預約成立</value>
+  </data>
+  <data name="txtInstantCardTypeBFEXP" xml:space="preserve">
+    <value>久前消費即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeBPLAY" xml:space="preserve">
+    <value>B數即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeEASYBET" xml:space="preserve">
+    <value>好E投即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeEXP" xml:space="preserve">
+  <value>消費即出咭</value>
+  </data>
+  <data name="txtInstantCard" xml:space="preserve">
+    <value>即出咭</value>
+  </data>
+  <data name="typeSETTLEINSTANTCARDSETLST_Core" xml:space="preserve">
+    <value>即出咭管理</value>
+  </data>
+  <data name="txtCash_CommRate" xml:space="preserve">
+    <value>現金佣金率</value>
+  </data>
+  <data name="txtCash_PointRate" xml:space="preserve">
+    <value>現金積分率</value>
+  </data>
+  <data name="txtCapital_CommRate" xml:space="preserve">
+    <value>股本佣金率</value>
+  </data>
+  <data name="txtCapital_PointRate" xml:space="preserve">
+    <value>股本積分率</value>
+  </data>
+  <data name="txtIOUPointRate" xml:space="preserve">
+    <value>IOU積分率</value>
+  </data>
+  <data name="txtCompIOUCommRate" xml:space="preserve">
+    <value>公司IOU佣金率</value>
+  </data>
+  <data name="txtCompIOUPointRate" xml:space="preserve">
+    <value>公司IOU積分率</value>
+  </data>
+  <data name="txtInterestCommRate" xml:space="preserve">
+    <value>月息佣金率</value>
+  </data>
+  <data name="txtInterestPointRate" xml:space="preserve">
+    <value>月息積分率</value>
+  </data>
+  <data name="txtHavePoint" xml:space="preserve">
+    <value>有積分</value>
+  </data>
+  <data name="txtPermanentMonSettle" xml:space="preserve">
+    <value>永久即出月結佣</value>
+  </data>
+  <data name="txtRefSetting" xml:space="preserve">
+    <value>參考設定</value>
+  </data>
+  <data name="msgErrMustInputAgentIfDownLvSelected" xml:space="preserve">
+    <value>連下線必需入地區、公司、戶口</value>
+  </data>
+  <data name="msgErrMustInputAgentIfGroupIndividualSelected" xml:space="preserve">
+    <value>選集團 + 個人，必需入戶口</value>
+  </data>
+  <data name="txtEasyBetInstantCardAgent" xml:space="preserve">
+   <value>好E投即出咭戶口</value>
+ </data>
+  <data name="txtHavePoint" xml:space="preserve">
+   <value>有積分</value>
+ </data>
+  <data name="txtRolling_S_10K" xml:space="preserve">
+    <value>股本轉碼(萬)</value>
+  </data>
+  <data name="txtRolling_I_10K" xml:space="preserve">
+    <value>IOU轉碼(萬)</value>
+  </data>
+  <data name="txtRolling_CI_10K" xml:space="preserve">
+    <value>公司IOU轉碼(萬)</value>
+  </data>
+  <data name="typeSETTLEINSTANT_V3_Core" xml:space="preserve">
+    <value>即出佣金V3</value>
   </data>
 </root>

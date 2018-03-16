@@ -67,7 +67,11 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<BFTranTransferDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSettleListViewModel>();
                 SimpleIoc.Default.Register<GroupMarkerSettleLstViewModel>();
-
+                SimpleIoc.Default.Register<SettleInstantCardSetLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
+                SimpleIoc.Default.Register<SettleInstantLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
+                SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
 
@@ -111,6 +115,11 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<BFTranTransferDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSettleListViewModel>();
                 SimpleIoc.Default.Register<GroupMarkerSettleLstViewModel>();
+                SimpleIoc.Default.Register<SettleInstantCardSetLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
+                SimpleIoc.Default.Register<SettleInstantLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
+                SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
             }
 
         }
@@ -375,7 +384,40 @@ namespace RollsMary.Settlement.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupAddSettleInstantCommViewModel PopupAddSettleInstantComm(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupAddSettleInstantCommViewModel>(pKey);
+            Popup.PopupAddSettleInstantCommViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupAddSettleInstantCommViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
+        public static SettleInstantCardSetLstViewModel SettleInstantCardSetLst(string pKey) {
+            string _key = Func.Get_RealKey<SettleInstantCardSetLstViewModel>(pKey);
+            SettleInstantCardSetLstViewModel _vm = ServiceLocator.Current.GetInstance<SettleInstantCardSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopCustomerLstViewModel PopCustomerLst(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopCustomerLstViewModel>(pKey);
+            Popup.PopCustomerLstViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopCustomerLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SettleInstantLstViewModel SettleInstantLst(string pKey) {
+            string _key = Func.Get_RealKey<SettleInstantLstViewModel>(pKey);
+            SettleInstantLstViewModel _vm = ServiceLocator.Current.GetInstance<SettleInstantLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SettleInstantV3ViewModel SettleInstantV3(string pKey) {
+            string _key = Func.Get_RealKey<SettleInstantV3ViewModel>(pKey);
+            SettleInstantV3ViewModel _vm = ServiceLocator.Current.GetInstance<SettleInstantV3ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -420,6 +462,11 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Unregister<SettleItemDrinkSetLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSettleListViewModel>();
             SimpleIoc.Default.Unregister<GroupMarkerSettleLstViewModel>();
+            SimpleIoc.Default.Unregister<SettleInstantCardSetLstViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopCustomerLstViewModel>();
+            SimpleIoc.Default.Unregister<SettleInstantLstViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupAddSettleInstantCommViewModel>();
+            SimpleIoc.Default.Unregister<SettleInstantV3ViewModel>();
         }
     }
 }

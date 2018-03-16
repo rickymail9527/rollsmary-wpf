@@ -1985,6 +1985,34 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        //Month Rate Rtn CurrCode 
+
+        private string __ChipRtnCurrCode;
+        public string ChipRtnCurrCode {
+            get { return __ChipRtnCurrCode; }
+            set {
+                Set(() => ChipRtnCurrCode, ref __ChipRtnCurrCode, value);
+                RaisePropertyChanged("ChipRtnRateList");
+            }
+        }
+        public List<Option> ChipRtnCurrCodeList {
+            get {
+
+                List<Option> _rtn = new List<Option>();
+
+                if (Repayment_Full_Data != null) {
+                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
+                        _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
+                    }
+                    if (_rtn.Count > 0) {
+                        ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                    }
+                }
+
+                return _rtn;
+            }
+        }
+
         private decimal? __ChipRtnRate;
         public decimal? ChipRtnRate {
             get { return __ChipRtnRate; }
@@ -2001,7 +2029,7 @@ namespace RollsMary.Store.ViewModel {
                 List<Option> _rtn = new List<Option>();
 
                 if (Repayment_Full_Data != null) {
-                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wFxRate).GroupBy(g => g.wFxRate)) {
+                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wFxRate).GroupBy(g => g.wFxRate)) {
                         _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
                     }
                     if (_rtn.Count > 0) {
@@ -3367,73 +3395,75 @@ namespace RollsMary.Store.ViewModel {
                                     _tmpDtlCount++;
                                 }
 
+                                //轉用韓人/澳人要封左呢段
+                                //呢段作用為...舊月RATE 單只對應HKD 如果其他貨幣回M 單..要先作轉換
                                 //用其他貨幣回月RATE M 單
-                                if (ChipRtnRateType == "M" && UcAmountVM.wCurrCode != "HKD" && UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode && FinancialTranType != "CHIPI") {
+                                //if (ChipRtnRateType == "M" && UcAmountVM.wCurrCode != "HKD" && UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode && FinancialTranType != "CHIPI") {
 
-                                    pTM.wWithStore = 'Y';
-                                    pTM.wDiffCurrRtnMRate = 'Y';
-                                    if (new string[] { "australia", "korea" }.Contains(LoginInfo.wLocation)) {
-                                        pTM.wHardCodeFlow1 = 'Y';
-                                    }
+                                //    pTM.wWithStore = 'Y';
+                                //    pTM.wDiffCurrRtnMRate = 'Y';
+                                //    if (new string[] { "australia", "korea" }.Contains(LoginInfo.wLocation)) {
+                                //        pTM.wHardCodeFlow1 = 'Y';
+                                //    }
 
-                                    //改匯率
-                                    foreach (var item in pTM.TransferDtl) {
-                                        item.wFxRate = item.wFxRateToHKD;
-                                    }
+                                //    //改匯率
+                                //    foreach (var item in pTM.TransferDtl) {
+                                //        item.wFxRate = item.wFxRateToHKD;
+                                //    }
 
-                                    decimal _RepaymentAmt = Math.Ceiling(UcAmountVM.wAmountHKD + UcAmountVM.wAmountHKD_Win);
+                                //    decimal _RepaymentAmt = Math.Ceiling(UcAmountVM.wAmountHKD + UcAmountVM.wAmountHKD_Win);
 
-                                    pTM.TransferDtl.Add(new TransferModelDtl() {
-                                        TranID = 1,
-                                        DtlID = _tmpDtlCount,
-                                        wTranSeq = _tmpDtlCount,
-                                        wTransferTranType = TransferTranType.TO,
-                                        wTransferType = TransferType.CHIP,
-                                        RowID = 0,
-                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                        wType = "B",
-                                        wCompNo = _Fm_CompNo,
-                                        wCageCodeIn = _Fm_CageCodeIn,
-                                        wCounter = _Fm_Counter,
-                                        wAmount = _RepaymentAmt,
-                                        wCurrCode = "HKD",
-                                        wFxRate = 1,
-                                        wFxRateToHKD = 1,
-                                        wRefNo = "",
-                                        wRemark = _Final_Remark,
-                                        wSysRemark = wSysRemark_Org,
-                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
-                                    });
+                                //    pTM.TransferDtl.Add(new TransferModelDtl() {
+                                //        TranID = 1,
+                                //        DtlID = _tmpDtlCount,
+                                //        wTranSeq = _tmpDtlCount,
+                                //        wTransferTranType = TransferTranType.TO,
+                                //        wTransferType = TransferType.CHIP,
+                                //        RowID = 0,
+                                //        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                                //        wType = "B",
+                                //        wCompNo = _Fm_CompNo,
+                                //        wCageCodeIn = _Fm_CageCodeIn,
+                                //        wCounter = _Fm_Counter,
+                                //        wAmount = _RepaymentAmt,
+                                //        wCurrCode = "HKD",
+                                //        wFxRate = 1,　
+                                //        wFxRateToHKD = 1,
+                                //        wRefNo = "",
+                                //        wRemark = _Final_Remark,
+                                //        wSysRemark = wSysRemark_Org,
+                                //        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
+                                //    });
 
-                                    _tmpDtlCount++;
+                                //    _tmpDtlCount++;
 
-                                    //對應SP寫死 
-                                    _SpecialTran = 3;
+                                //    //對應SP寫死 
+                                //    _SpecialTran = 3;
 
-                                    pTM.TransferDtl.Add(new TransferModelDtl() {
-                                        TranID = _SpecialTran,
-                                        DtlID = _tmpDtlCount,
-                                        wTranSeq = _tmpDtlCount,
-                                        wTransferTranType = TransferTranType.FROM,
-                                        wTransferType = TransferType.CHIP,
-                                        RowID = 0,
-                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                        wType = "B",
-                                        wCompNo = _Fm_CompNo,
-                                        wCageCodeIn = _Fm_CageCodeIn,
-                                        wCounter = _Fm_Counter,
-                                        wAmount = _RepaymentAmt,
-                                        wCurrCode = "HKD",
-                                        wFxRate = 1 / _To_FxRate,
-                                        wFxRateToHKD = 1,
-                                        wRefNo = "",
-                                        wRemark = _Final_Remark,
-                                        wSysRemark = wSysRemark_Org,
-                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
-                                    });
+                                //    pTM.TransferDtl.Add(new TransferModelDtl() {
+                                //        TranID = _SpecialTran,
+                                //        DtlID = _tmpDtlCount,
+                                //        wTranSeq = _tmpDtlCount,
+                                //        wTransferTranType = TransferTranType.FROM,
+                                //        wTransferType = TransferType.CHIP,
+                                //        RowID = 0,
+                                //        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                                //        wType = "B",
+                                //        wCompNo = _Fm_CompNo,
+                                //        wCageCodeIn = _Fm_CageCodeIn,
+                                //        wCounter = _Fm_Counter,
+                                //        wAmount = _RepaymentAmt,
+                                //        wCurrCode = "HKD",
+                                //        wFxRate = 1 / _To_FxRate,
+                                //        wFxRateToHKD = 1,
+                                //        wRefNo = "",
+                                //        wRemark = _Final_Remark,
+                                //        wSysRemark = wSysRemark_Org,
+                                //        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
+                                //    });
 
-                                    _tmpDtlCount++;
-                                }
+                                //    _tmpDtlCount++;
+                                //}
 
                                 foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wInputIOURtnAmt > 0 || q.wInputPenaltyRtnAmt > 0)) {
 
@@ -4478,6 +4508,7 @@ namespace RollsMary.Store.ViewModel {
                     }
 
                     RaisePropertyChanged("Vis_ChipRtnRateType");
+                    RaisePropertyChanged("ChipRtnCurrCodeList");
                     RaisePropertyChanged("ChipRtnRateList");
 
                 } else {
@@ -4564,7 +4595,7 @@ namespace RollsMary.Store.ViewModel {
                 if (ChipRtnRateType == "D") {
                     Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First()).ToList());
                 } else {
-                    Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First() && q.wFxRate == ChipRtnRate).ToList());
+                    Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wFxRate == ChipRtnRate).ToList());
                 }
             }
         }
@@ -5399,17 +5430,38 @@ namespace RollsMary.Store.ViewModel {
         private void Reset_ExchangeRate() {
             UcAmountVM_To.IsMonthRate = false;
             if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null) {
+
+                //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
+                //    wExchangeFxRate = 1;
+                //    UcAmountVM_To.IsMonthRate = true;
+                //    UcAmountVM_To.wFxRate = 0;
+                //} else if (UcAmountVM.wCurrCode == "HKD") {
+                //    wExchangeFxRate = 1 / ChipRtnRate;
+                //    UcAmountVM_To.wFxRate = ChipRtnRate ?? 0;
+                //} else {
+                //    //其他貨幣回月RATE 單..先日RATE 轉HKD 再 月RATE 轉其貨幣
+                //    wExchangeFxRate = UcAmountVM.wFxRate * (1 / ChipRtnRate);
+                //    UcAmountVM_To.wFxRate = ChipRtnRate ?? 0;
+                //}
+
+                //如果相同貨幣回月RATE
                 if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
                     wExchangeFxRate = 1;
-                    UcAmountVM_To.IsMonthRate = true;
+                    //UcAmountVM_To.IsMonthRate = true;
                     UcAmountVM_To.wFxRate = 0;
-                } else if (UcAmountVM.wCurrCode == "HKD") {
+                } else if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
+                    //如果月RATE SOURCE CURRCODE = 提取貨幣
                     wExchangeFxRate = 1 / ChipRtnRate;
-                    UcAmountVM_To.wFxRate = ChipRtnRate ?? 0;
+
+                    decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == "HKD").FirstOrDefault().wFxRate ?? 0;
+                    UcAmountVM_To.wFxRate = (ChipRtnRate * _fxratetoHKD) ?? 0;
                 } else {
-                    //其他貨幣回月RATE 單..先日RATE 轉HKD 再 月RATE 轉其貨幣
-                    wExchangeFxRate = UcAmountVM.wFxRate * (1 / ChipRtnRate);
-                    UcAmountVM_To.wFxRate = ChipRtnRate ?? 0;
+                    //其他貨幣回月RATE 單..先日RATE 轉SOURCE CURRCODE 再 月RATE 轉其貨幣
+                    decimal _dayRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == ChipRtnCurrCode).FirstOrDefault().wFxRate ?? 0;
+                    wExchangeFxRate = _dayRate * (1 / ChipRtnRate);
+
+                    decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == ChipRtnCurrCode && q.wToCurrCode == "HKD").FirstOrDefault().wFxRate ?? 0;
+                    UcAmountVM_To.wFxRate = (ChipRtnRate * _fxratetoHKD) ?? 0;
                 }
 
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Any()) {

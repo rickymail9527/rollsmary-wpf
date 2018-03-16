@@ -1288,7 +1288,8 @@ namespace RollsMary.Share.Global.Constants {
         FIRST_SET_PWD,
         RESET_PWD,
         CHECKING_PWD,
-        CALL_AGENT
+        CALL_AGENT,
+        CALL_AGENT_IOU
     }
 
     public enum IVRProcessType {

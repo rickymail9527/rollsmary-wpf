@@ -1090,8 +1090,9 @@
                             <StackPanel Visibility="{Binding Vis_UcAgentVM_Repayment, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <uc:UcAgentView DockPanel.Dock="Top" DataContext="{Binding UcAgentVM_Repayment}" />
                             </StackPanel>
-                            <b:ListBoxEx DockPanel.Dock="Left" SelectedValue="{Binding ChipRtnRateType}" ItemsSource="{x:Static opt:RateTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" Margin="10,0" Visibility="{Binding Vis_ChipRtnRateType,Converter={StaticResource BoolToVisibilityConverter}}"/>
-                            <ComboBox DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ChipRtnRate}" ItemsSource="{Binding ChipRtnRateList}" Visibility="{Binding Vis_ChipRtnRate,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                <b:ListBoxEx Margin="10,0" DockPanel.Dock="Left" SelectedValue="{Binding ChipRtnRateType}" ItemsSource="{x:Static opt:RateTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key"  Visibility="{Binding Vis_ChipRtnRateType,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                <ComboBox Margin="10,0" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ChipRtnCurrCode}" ItemsSource="{Binding ChipRtnCurrCodeList}" Visibility="{Binding Vis_ChipRtnRate,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                <ComboBox Margin="10,0" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ChipRtnRate}" ItemsSource="{Binding ChipRtnRateList}" Visibility="{Binding Vis_ChipRtnRate,Converter={StaticResource BoolToVisibilityConverter}}"/>
                         </StackPanel>
                         <b:ListBoxEx DockPanel.Dock="Left" SelectedValue="{Binding ChipRtnMType}" ItemsSource="{x:Static opt:ChipRtnMTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key"/>
                     </StackPanel>

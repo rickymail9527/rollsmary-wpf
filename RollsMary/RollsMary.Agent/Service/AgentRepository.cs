@@ -2878,5 +2878,43 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public async Task<GetIOUTran_ByGuidRp> GetIOUTran_ByGuidAsync(GetIOUTran_ByGuidRt pRt) {
+            GetIOUTran_ByGuidRp _rp = new GetIOUTran_ByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetIOUTran_ByGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
+            GetAgentSummaryCredit_UpLvl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_V3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentSummaryCredit_UpLvl_V3Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetIOUContractNoRp> GetIOUContractNoAsync(GetIOUContractNoRt pRt) {
+            GetIOUContractNoRp _rp = new GetIOUContractNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetIOUContractNoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
     }
 }

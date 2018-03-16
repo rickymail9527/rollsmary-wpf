@@ -15,6 +15,7 @@
         public const string POPUPNAMECARD = "POPUPNAMECARD";
 
         public const string IVR = "IVR";
+        public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
@@ -178,6 +179,7 @@
 
         public const string SETTLEINSTANT = "SETTLEINSTANT";
         public const string SETTLEINSTANTV2 = "SETTLEINSTANTV2";
+        public const string SETTLEINSTANT_V3 = "SETTLEINSTANT_V3";
 
         public const string POPUPREMARK = "POPUPREMARK";
         public const string POPUPCUSTOMERREMARK = "POPUPCUSTOMERREMARK";
@@ -520,6 +522,8 @@
         public const string ROLLINGMONTHLYADJUSTLST = "ROLLINGMONTHLYADJUSTLST";
 
         public const string SETTLEINSTANTSETLST = "SETTLEINSTANTSETLST";
+        public const string SETTLEINSTANTMANAGEMENT = "SETTLEINSTANTMANAGEMENT";
+        public const string SETTLEINSTANTADD = "SETTLEINSTANTADD";
 
         public const string SETTLETRANLST = "SETTLETRANLST";
         public const string SETTLETRANINSTANTLST = "SETTLETRANINSTANTLST";
@@ -542,6 +546,8 @@
         public const string BONUSPOINTSAPPROVE = "BONUSPOINTSAPPROVE";
         public const string CAPITALTRANG_SETTLE = "CAPITALTRANG_SETTLE";
 
+        public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
+        public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
