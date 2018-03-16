@@ -563,6 +563,13 @@
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT}" />
                 <Button
+                    Width="90"
+                    Margin="2,0,0,0"
+                    Command="{Binding SettleTran_V3Command}"
+                    Content="{x:Static lang:Lang.typeSETTLEINSTANT_V3_Core}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT_V3}" />
+                <Button
                     Width="107"
                     Margin="2,0,27,0"
                     Command="{Binding StoreCTransferToCommand}"

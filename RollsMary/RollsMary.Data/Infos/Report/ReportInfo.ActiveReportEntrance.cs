@@ -142,6 +142,10 @@ namespace RollsMary.Data.Infos {
                     //ExportAtRptSettleTranInstant();
                     _rpt = new AtRptSettleTranInstantV2Report(__valCollect);
                     break;
+                case "rSettleTranInstantV3": // 即出碼佣糧單  V3
+                    //ExportAtRptSettleTranInstant();
+                    _rpt = new AtRptSettleTranInstantV3Report(__valCollect);
+                    break;
 
                 //上下數報表                             --ok
                 case "RCUSTWINLOSSRPT":

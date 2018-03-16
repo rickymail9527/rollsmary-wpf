@@ -2427,5 +2427,201 @@ namespace RollsMary.Data.Infos.Settlement {
                 throw new Exception(_ex.Message);
             }
         }
+
+        #region 即出V3
+        public List<GetSettleInstantCommSetLstResult> GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt, ref string pMsg) {
+            List<GetSettleInstantCommSetLstResult> _rtnList = new List<GetSettleInstantCommSetLstResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSettleInstantCommSetLst(pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pIncludeDownLine, pRt.pType, pRt.pSettleType, pRt.pCurrCode, pRt.pChipCode, pRt.pPlayType).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstantCommSetLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public void SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                _dc.CommandTimeout = 15;
+
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSettleInstantCommSetLstResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetSettleInstantCommSet(pXML, pRt.bMainCompNo, string.Empty, ref pErrCode, ref pMsg);
+
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("SetSettleInstantCommSet", ex);
+                }
+            }
+        }
+
+        public void SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt, ref int? pErrCode, ref string pMsg) {
+            using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                _dc.CommandTimeout = 15;
+
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSettleInstantCommSetLstResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetSettleInstantCommSetProcess(pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg);
+
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("SetSettleInstantCommSetProcess", ex);
+                }
+            }
+        }
+
+        public List<GetSettleInstantCardSetLstResult> GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt, ref string pMsg) {
+            List<GetSettleInstantCardSetLstResult> _rtnList = new List<GetSettleInstantCardSetLstResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSettleInstantCardSetLst(string.Empty, pRt.pType).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIOUTran_Remain", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public void SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                _dc.CommandTimeout = 15;
+
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSettleInstantCardSetLstResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetSettleInstantCardSet(pXML, pRt.bMainCompNo, string.Empty, ref pErrCode, ref pMsg);
+
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("SetSettleInstantCardSet", ex);
+                }
+            }
+        }
+
+        public void SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt, ref int? pErrCode, ref string pMsg) {
+            using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                _dc.CommandTimeout = 15;
+
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSettleInstantCardSetLstResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetSettleInstantCardSetProcess(pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg);
+
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("SetSettleInstantCardSetProcess", ex);
+                }
+            }
+        }
+
+        public List<GetSettleInstantRollingV3Result> GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt, ref string pMsg) {
+            List<GetSettleInstantRollingV3Result> _rtn = new List<GetSettleInstantRollingV3Result>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetSettleInstantRollingV3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pUpdBy, pRt.pLocationGrp, pRt.pSettleType).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstantRollingV3", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetSettleInstantCardSetLst_ByAgentResult> GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt, ref string pMsg) {
+            List<GetSettleInstantCardSetLst_ByAgentResult> _rtn = new List<GetSettleInstantCardSetLst_ByAgentResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstantRollingV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SetSettleInstantV3Result> SetSettleInstantV3(SetSettleInstantV3Rt pRt, ref string pMsg) {
+            List<SetSettleInstantV3Result> _rtn = new List<SetSettleInstantV3Result>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    // XML1
+                    List<eCurrLst> _tempLst = new List<eCurrLst>();
+                    XElement _XML = null;
+                    string _XMLStr;
+                    if (pRt.pCurrLst != null) {
+                        _tempLst.AddRange(pRt.pCurrLst.ToList());
+                        _XML = null;
+                        _XMLStr = AcsUtils.ToXML<eCurrLst>(_tempLst, "ArrayOfSettlementCurrList", "SettlementCurrList").InnerXml;
+                    } else {
+                        _XMLStr = "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>";
+                    }
+                    _XML = XElement.Parse(_XMLStr);
+                    // XML2
+                    string _XMLRateStr;
+                    XElement _XMLRate = null;
+                    List<eCommRateLstV3> _tempRateLst = new List<eCommRateLstV3>();
+                    if (pRt.pCommLst != null) {
+                        _tempRateLst.AddRange(pRt.pCommLst.ToList());
+                        _XMLRateStr = AcsUtils.ToXML<eCommRateLstV3>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
+                    } else {
+                        _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
+                    }
+                    _XMLRate = XElement.Parse(_XMLRateStr);
+
+
+                    _rtn = _dc.SetSettleInstantV3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pShowType,
+                        pRt.pCreateRec, pRt.pMode, pRt.pSettleTranNo, pRt.pUpdBy, pRt.pDeductExpOpt, pRt.pInstantCardCodeIn, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
+                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _XML, _XMLRate, pRt.pGuid).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSettleInstantV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetChip_ByCompNoResult> GetChip_ByCompNo(GetChip_ByCompNoRt pRt, ref string pMsg) {
+            List<GetChip_ByCompNoResult> _rtnList = new List<GetChip_ByCompNoResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetChip_ByCompNo(pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetChip_ByCompNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+        #endregion
     }
 }

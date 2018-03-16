@@ -212,6 +212,7 @@ namespace RollsMary.Base.ViewModel {
                             _recNode.Attributes.Append(_attribute);
                         }
                     }
+
                     _rootNode.AppendChild(_recNode);
                 }
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);

@@ -2631,6 +2631,21 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRollComboResult> GetRollCombo(GetRollComboRt pRt, ref string pMsg) {
+            List<GetRollComboResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetRollCombo(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

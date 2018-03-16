@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -19,11 +20,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private bool __UpdateCageLock = false;
+        private IBaseRepository __repository;
 
         //Constructor
         public UcCompanyViewModel() {
             wCageCodeIn = Share.Global.LoginInfo.wCageCodeIn;
             wLocation = Share.Global.LoginInfo.wLocation;
+            __repository = new BaseRepository();
         }
 
 
@@ -614,6 +617,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 List<ChipModel> _chipModelLst = new List<ChipModel>();
                 List<RollComboModel> _tmpLst = new List<RollComboModel>();
                 __chipCodeResult = new List<Option>();
+
                 if (IsShowDropDownComp) {
                     if (Share.Global.SysInfo.IsAllSelectRollModeComp(wCompNo)) {
                         //IsShowChipCode = true;
@@ -678,7 +682,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //    VisChipType = Visibility.Collapsed;
                 //    _ChipTypeResult = null;
                 //}
-
                 return _ChipTypeResult;
             }
             set {
@@ -708,7 +711,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //    VisPlayType = Visibility.Collapsed;
                 //    _PlayTypeResult = null;
                 //}
-
                 return _PlayTypeResult;
             }
             set {

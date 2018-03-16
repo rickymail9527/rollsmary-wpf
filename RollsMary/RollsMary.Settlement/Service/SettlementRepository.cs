@@ -1583,5 +1583,132 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetSettleInstantCardSetLstRp> GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt) {
+            GetSettleInstantCardSetLstRp _rtn = new GetSettleInstantCardSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantCardSetLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCardSetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCardSetProcessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetSettleInstantCommSetLstRp> GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt) {
+            GetSettleInstantCommSetLstRp _rtn = new GetSettleInstantCommSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantCommSetLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCommSetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCommSetProcessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetSettleInstantCardSetLst_ByAgentRp> GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt) {
+            var _rtn = new GetSettleInstantCardSetLst_ByAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantCardSetLst_ByAgentAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetSettleInstantRollingV3Rp> GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt) {
+            var _rtn = new GetSettleInstantRollingV3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantRollingV3Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt) {
+            var _rtn = new SetSettleInstantV3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantV3Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt) {
+            GetChip_ByCompNoRp _rtnList = new GetChip_ByCompNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetChip_ByCompNoAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
     }
 }

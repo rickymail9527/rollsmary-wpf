@@ -548,6 +548,7 @@
     <Compile Include="ResponseModels\Base\GetHtmlRp.cs" />
     <Compile Include="ResponseModels\Base\GetNameCardLstRp.cs" />
     <Compile Include="ResponseModels\Base\GetNameCardRp.cs" />
+    <Compile Include="ResponseModels\Base\GetRollComboRp.cs" />
     <Compile Include="ResponseModels\Base\GetTeamList_BaseRp.cs" />
     <Compile Include="ResponseModels\Base\GetTeamMemberList_Base.cs" />
     <Compile Include="ResponseModels\Base\GetTeamMemberList_MDDRp.cs" />
@@ -1215,6 +1216,7 @@
     <Compile Include="ResponseModels\Settlement\GetCalcChipTranInterestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetChipTranForInterestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetChipTranInterestRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetChip_ByCompNoRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetChip_ByLocationRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetComplexCommSummaryRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetCustomerByAgentCodeInRp.cs" />
@@ -1230,12 +1232,17 @@
     <Compile Include="ResponseModels\Settlement\GetServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetOutstandingBFPointListByAgent_SettlementRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantCardSetLstRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantCardSetLst_ByAgentRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantCommSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantPointExpenseRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantPrintOutV2Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingDtlRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV2Rp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleItemDrinkSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranByGuidRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantInfoRp.cs" />

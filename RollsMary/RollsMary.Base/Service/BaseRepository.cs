@@ -2267,11 +2267,8 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetIOUDialRp> GetIOUDialAsync(GetByRowIdRt_Base pRt) {
-            GetIOUDialRp _rtn = new GetIOUDialRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetIOUDialAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -2333,6 +2330,18 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetAgentPointExp_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+		
+		public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
+            GetRollComboRp _rtn = new GetRollComboRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRollCombo(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

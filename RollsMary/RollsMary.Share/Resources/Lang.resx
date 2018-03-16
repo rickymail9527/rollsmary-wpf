@@ -15282,6 +15282,9 @@
   <data name="typeSETTLETRANINSTANTLST_Core" xml:space="preserve">
     <value>即出佣金紀錄</value>
   </data>
+  <data name="typeSETTLEINSTANTMANAGEMENT_Core" xml:space="preserve">
+    <value>即出佣金管理</value>
+  </data>
   <data name="typeSETTLETRANLST_Core" xml:space="preserve">
     <value>出糧管理</value>
   </data>
@@ -25994,7 +25997,6 @@
   <data name="txtNeedCalling" xml:space="preserve">
     <value>需致電</value>
   </data>
-  <data name="txtCalled" xml:space="preserve">
     <value>已電</value>
   </data>
   <data name="txtNotCalled" xml:space="preserve">
@@ -26022,36 +26024,24 @@
      <value>原貨幣</value>
    </data>
    <data name="txtExchangeCurr" xml:space="preserve">
-     <value>兌換後貨幣</value>
    </data>
-   <data name="txtFundOut" xml:space="preserve">
-     <value>提取金額</value>
    </data>
-  <data name="txtChangeToNewMarker" xml:space="preserve">
-     <value>轉入新增借貸</value>
    </data>
   <data name="txtMsgNotCallingErr" xml:space="preserve">
      <value>未有已電</value>
    </data>
-  <data name="txtReset" xml:space="preserve">
-     <value>重設</value>
    </data>
   <data name="txtCompRateCurrCode" xml:space="preserve">
      <value>公司匯率貨幣</value>
    </data>
-  <data name="txtcurrRate" xml:space="preserve">
-     <value>即時匯率</value>
    </data>
   <data name="typeMISCDTL_Core" xml:space="preserve">
     <value>會計什項記錄</value>
   </data>
-  <data name="typeMISCLST_Core" xml:space="preserve">
-    <value>會計什項管理</value>
   </data>
   <data name="msg_DataChanged_IsDiscard" xml:space="preserve">
     <value>資料已更改, 是否放棄</value>
   </data>
-  <data name="txtUser" xml:space="preserve">
     <value>用戶</value>
   </data>
   <data name="typeROLETARGETLST_Core" xml:space="preserve">
@@ -26070,9 +26060,7 @@
     <value>有效預約率</value>
   </data>
   <data name="txtRTCASH_ROLLING_RATIO" xml:space="preserve">
-    <value>現金轉碼</value>
   </data>
-  <data name="txtRTCNY_ROLLING_RATIO" xml:space="preserve">
     <value>人民幣轉碼</value>
   </data>
   <data name="txtRTCREDIT_ROLLING_RATIO" xml:space="preserve">
@@ -26094,16 +26082,11 @@
     <value>海外廳轉碼</value>
   </data>
   <data name="txtRTRETENTION_RATIO" xml:space="preserve">
-    <value>回頭率</value>
   </data>
-  <data name="txtCopyLastMth" xml:space="preserve">
-    <value>複製上月</value>
   </data>
   <data name="typeCRMBAR_SPECIAL_RIGHT_Core" xml:space="preserve">
     <value>查看特殊權限戶口</value>
   </data>
-  <data name="txtTeamMemberCompare" xml:space="preserve">
-    <value>組員比較</value>
   </data>
   <data name="typeTEAMMEMBERBYUSRDTL_Core" xml:space="preserve">
     <value>員工組別管理</value>
@@ -26111,17 +26094,13 @@
   <data name="typeTEAMMEMBERBYUSRLST_Core" xml:space="preserve">
     <value>員工組別管理</value>
   </data>
-  <data name="txtInTeam" xml:space="preserve">
-    <value>所在組別</value>
   </data>
   <data name="txtChangingHeliOrder" xml:space="preserve">
     <value>改票中，請先保存。</value>
   </data>
-  <data name="txtExportSample" xml:space="preserve">
     <value>匯出樣板</value>
   </data>
   <data name="type_CounterChipCode_USDA" xml:space="preserve">
-    <value>美金A</value>
   </data>
   <data name="type_CounterChipCode_USDB" xml:space="preserve">
     <value>美金B</value>
@@ -26147,7 +26126,6 @@
   <data name="txtAgentCagegoryTypeSpecAppMAcc" xml:space="preserve">
     <value>特批現金M戶口</value>
   </data>
-  <data name="txtVoiceCall" xml:space="preserve">
     <value>語音投注</value>
   </data>
   <data name="txtLeader" xml:space="preserve">
@@ -26166,9 +26144,7 @@
     <value>月息&amp;即出積分調配報表</value>
   </data>
   <data name="txtInstantTransfer" xml:space="preserve">
-    <value>即出調配</value>
   </data>
-  <data name="txtMthInterestTrasnsfer" xml:space="preserve">
     <value>月息調配</value>
   </data>
   <data name="txtAmountToHKD" xml:space="preserve">
@@ -26178,10 +26154,7 @@
     <value>折算HKD總額</value>
   </data>
   <data name="global_txtIsIncludeRewards" xml:space="preserve">
-    <value>禮遇金</value>
   </data>
-  <data name="txtRewardsAgent01" xml:space="preserve">
-    <value>禮遇戶口</value>
   </data>
   <data name="txtHotelCheckInNotMatchDayOfStay" xml:space="preserve">
     <value>保存失敗，入住記錄與入住天數不匹配。</value>
@@ -26201,14 +26174,12 @@
   <data name="wHandleRemark" xml:space="preserve">
     <value>處理備註</value>
   </data>
-  <data name="wHandleStatus" xml:space="preserve">
     <value>處理狀況</value>
   </data>
   <data name="wRewardsCutOff10K" xml:space="preserve">
     <value>禮遇金(萬)</value>
   </data>
   <data name="SMS_CRM_INVENTORY_PURCHASE" xml:space="preserve">
-    <value>購物消費</value>
   </data>
   <data name="wAdviceRefNo" xml:space="preserve">
     <value>編號</value>
@@ -26219,8 +26190,6 @@
   <data name="txtAdviceRefNo" xml:space="preserve">
     <value>意見需求編號</value>
   </data>
-  <data name="txtApproveManager" xml:space="preserve">
-    <value>批准經理</value>
   </data>
   <data name="txtApproverDt" xml:space="preserve">
     <value>經理交報告日期</value>
@@ -26249,17 +26218,9 @@
   <data name="typeINCOMELST_Core" xml:space="preserve">
     <value>薪金調整管理</value>
   </data>
-  <data name="txtTeaTimeInfo" xml:space="preserve">
-    <value>茶資</value>
   </data>
-  <data name="txtCardAmount" xml:space="preserve">
-    <value>刷卡數</value>
   </data>
-  <data name="txtDividendsAmount" xml:space="preserve">
-    <value>業績分紅</value>
   </data>
-  <data name="txtExpenseCardAmount" xml:space="preserve">
-    <value>咭消費數</value>
   </data>
   <data name="txtTeaTimeInfoRatio" xml:space="preserve">
     <value>茶資份數</value>
@@ -26303,13 +26264,8 @@
   <data name="wExpiryYearMth" xml:space="preserve">
     <value>到期月份</value>
   </data>
-  <data name="txtBonusRate" xml:space="preserve">
-    <value>分紅比例</value>
   </data>
-  <data name="txtBonusRateRolling" xml:space="preserve">
-    <value>轉碼倍數</value>
   </data>
-  <data name="txtBonusRollingMulti" xml:space="preserve">
     <value>倍</value>
   </data>
   <data name="txtEqualOrAbove" xml:space="preserve">
@@ -26319,7 +26275,6 @@
     <value>等於或細於</value>
   </data>
   <data name="txtPercentageSign" xml:space="preserve">
-    <value>%</value>
   </data>
   <data name="txtBonusRateInPercent" xml:space="preserve">
     <value>分紅比例%</value>
@@ -26363,20 +26318,16 @@
   <data name="typeEXPLST_Core" xml:space="preserve">
     <value>各項費用管理</value>
   </data>
-  <data name="txtExpenseByComm" xml:space="preserve">
     <value>包佣數</value>
   </data>
   <data name="typeAGENTMDCONTACTNOTERPT_Report" xml:space="preserve">
     <value>原跟進入場拍卡/行動碼記錄報表</value>
   </data>
   <data name="txtCapitalAmtLargerThan" xml:space="preserve">
-    <value>本金大於(萬)</value>
   </data>
   <data name="typeRMAXROLLINGKETRPT_Report" xml:space="preserve">
     <value>最高本金開場報表</value>
   </data>
-  <data name="action_SAVETRAVEL_type" xml:space="preserve">
-    <value>判定身份</value>
   </data>
   <data name="txtLastUpdateUsr" xml:space="preserve">
     <value>最後修改人</value>
@@ -26392,5 +26343,83 @@
   </data>
   <data name="txtValidMDContactNotes" xml:space="preserve">
     <value>預約成立</value>
+  </data>
+  <data name="txtInstantCardTypeBFEXP" xml:space="preserve">
+    <value>久前消費即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeBPLAY" xml:space="preserve">
+    <value>B數即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeEASYBET" xml:space="preserve">
+    <value>好E投即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeEXP" xml:space="preserve">
+  <value>消費即出咭</value>
+  </data>
+  <data name="txtInstantCard" xml:space="preserve">
+    <value>即出咭</value>
+  </data>
+  <data name="typeSETTLEINSTANTCARDSETLST_Core" xml:space="preserve">
+    <value>即出咭管理</value>
+  </data>
+  <data name="txtCash_CommRate" xml:space="preserve">
+    <value>現金佣金率</value>
+  </data>
+  <data name="txtCash_PointRate" xml:space="preserve">
+    <value>現金積分率</value>
+  </data>
+  <data name="txtCapital_CommRate" xml:space="preserve">
+    <value>股本佣金率</value>
+  </data>
+  <data name="txtCapital_PointRate" xml:space="preserve">
+    <value>股本積分率</value>
+  </data>
+  <data name="txtIOUPointRate" xml:space="preserve">
+    <value>IOU積分率</value>
+  </data>
+  <data name="txtCompIOUCommRate" xml:space="preserve">
+    <value>公司IOU佣金率</value>
+  </data>
+  <data name="txtCompIOUPointRate" xml:space="preserve">
+    <value>公司IOU積分率</value>
+  </data>
+  <data name="txtInterestCommRate" xml:space="preserve">
+    <value>月息佣金率</value>
+  </data>
+  <data name="txtInterestPointRate" xml:space="preserve">
+    <value>月息積分率</value>
+  </data>
+  <data name="txtHavePoint" xml:space="preserve">
+    <value>有積分</value>
+  </data>
+  <data name="txtPermanentMonSettle" xml:space="preserve">
+    <value>永久即出月結佣</value>
+  </data>
+  <data name="txtRefSetting" xml:space="preserve">
+    <value>參考設定</value>
+  </data>
+  <data name="msgErrMustInputAgentIfDownLvSelected" xml:space="preserve">
+    <value>連下線必需入地區、公司、戶口</value>
+  </data>
+  <data name="msgErrMustInputAgentIfGroupIndividualSelected" xml:space="preserve">
+    <value>選集團 + 個人，必需入戶口</value>
+  </data>
+  <data name="txtEasyBetInstantCardAgent" xml:space="preserve">
+   <value>好E投即出咭戶口</value>
+ </data>
+  <data name="txtHavePoint" xml:space="preserve">
+   <value>有積分</value>
+ </data>
+  <data name="txtRolling_S_10K" xml:space="preserve">
+    <value>股本轉碼(萬)</value>
+  </data>
+  <data name="txtRolling_I_10K" xml:space="preserve">
+    <value>IOU轉碼(萬)</value>
+  </data>
+  <data name="txtRolling_CI_10K" xml:space="preserve">
+    <value>公司IOU轉碼(萬)</value>
+  </data>
+  <data name="typeSETTLEINSTANT_V3_Core" xml:space="preserve">
+    <value>即出佣金V3</value>
   </data>
 </root>
