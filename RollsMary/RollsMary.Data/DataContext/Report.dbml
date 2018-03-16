@@ -9653,70 +9653,6 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptRollingShare" Method="GetRptRollingShare">
-    <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <ElementType Name="GetRptRollingShareResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMacauShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wManilaShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wShareType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wMacauDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wExtDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMacauMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wExtMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wImportMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMacauMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wMacauMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMacauLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wExtLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wImportLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMacauLstMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wMacauLstMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMacauLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wExtLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wImportLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMacauLstTwoMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wMacauLstTwoMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMacauLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wExtLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wImportLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMacauLstYearMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wMacauLstYearMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wManilaDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wManilaMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wManilaMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wManilaMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wManilaLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wManilaLstMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wManilaLstMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wManilaLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wManilaLstTwoMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wManilaLstTwoMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wManilaLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wManilaLstYearMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wManilaLstYearMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wGroupDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGroupMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGroupMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wGroupMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGroupLstMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wGroupLstMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGroupLstTwoMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wGroupLstTwoMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGroupLstYearMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wGroupLstYearMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wDefCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptPlaceDtlChange" Method="GetRptPlaceDtlChange">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -11313,6 +11249,77 @@
       <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wCustType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wPlayTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptRollingShare" Method="GetRptRollingShare">
+    <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <ElementType Name="GetRptRollingShareResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMacauShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wManilaShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wShareType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wMacauDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wExtDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMacauMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wExtMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wImportMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMacauMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wMacauMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMacauLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wExtLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wImportLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMacauLstMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wMacauLstMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMacauLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wExtLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wImportLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMacauLstTwoMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wMacauLstTwoMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMacauLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wExtLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wImportLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMacauLstYearMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wMacauLstYearMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wManilaDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wManilaMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wManilaMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wManilaMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wManilaLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wManilaLstMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wManilaLstMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wManilaLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wManilaLstTwoMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wManilaLstTwoMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wManilaLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wManilaLstYearMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wManilaLstYearMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupDailyRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGroupMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGroupMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wGroupMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupLstMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGroupLstMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wGroupLstMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupLstTwoMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGroupLstTwoMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wGroupLstTwoMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupLstYearMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGroupLstYearMthMultiple" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wGroupLstYearMthRanking" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOrgDividendsRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wDividendsRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wExtraBonusRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wRealDividendsRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wDividendsAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDividends" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wIOUPenality" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDefCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
