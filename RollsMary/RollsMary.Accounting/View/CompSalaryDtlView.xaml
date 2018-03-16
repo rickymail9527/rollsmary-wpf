@@ -32,7 +32,7 @@
                                     <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                         <!--Company title-->
                                         <Border  BorderThickness="1">
-                                            <TextBlock Width="300" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            <TextBlock Width="300" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.wLocation}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                         </Border>
 
                                         <!--固定Actions(Auto Create) title-->
@@ -118,7 +118,7 @@
                                     <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                         <!--Company title-->
                                         <Border  BorderThickness="1">
-                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.wLocation}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                         </Border>
 
                                         <!--固定Actions(Auto Create) title-->
@@ -203,7 +203,7 @@
                                     <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                         <!--Company title-->
                                         <Border  BorderThickness="1">
-                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.wLocation}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                         </Border>
 
                                         <!--固定Actions(Auto Create) title-->
@@ -285,7 +285,7 @@
                                     <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                         <!--Company title-->
                                         <Border  BorderThickness="1">
-                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.wLocation}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                         </Border>
 
                                         <!--固定Actions(Auto Create) title-->

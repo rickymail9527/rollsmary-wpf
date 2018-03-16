@@ -29,10 +29,7 @@ namespace RollsMary.Accounting.ViewModel {
                 _UcPagerVM.Cleanup();
             }
 
-            if (_UcPagerVM_Group != null) {
-                _UcPagerVM_Group.PropertyChanged -= _UcPagerVM_Group_PropertyChanged;
-                _UcPagerVM_Group.Cleanup();
-            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CompSalaryLstViewModel>(TypeKey);
@@ -41,6 +38,7 @@ namespace RollsMary.Accounting.ViewModel {
         #region properties
 
         private IAccountingRepository __repository = new AccountingRepository();
+        private string __curGrp = "STAFF_SALARY";
 
         #endregion
 
@@ -76,11 +74,15 @@ namespace RollsMary.Accounting.ViewModel {
 
         public override void Run_SearchCommand() {
             UcPagerVM.PageNum = 1;
-            UcPagerVM_Group.PageNum = 1;
             LoadData();
-            LoadData_Group();
             base.Run_SearchCommand();
         }
+
+        public override void Run_ExportCommand() {
+            OnExportData();
+            base.Run_ExportCommand();
+        }
+
 
         public override void Run_ResetCommand() {
             if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
@@ -131,6 +133,13 @@ namespace RollsMary.Accounting.ViewModel {
         private void CreatePageMiscDtl(ModelBase pParam) {
             CreatePage(typeof(CompSalaryDtlView).Module.Name, typeof(CompSalaryDtlView).FullName, "COMPSALARYDTL", pParam, pParam.bActionType);
         }
+
+        private void OnExportData() {
+            string strExtend = string.Format("pReport=RCOMPSALARYREPORT&pLocationGrp={0}&pGroup={1}&pYearMth={2}",
+            _spvm.UcList1VM.SelectedValue, __curGrp, _spvm.UcDateVM.wYearMth, "A");
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             ActionType _actionType = (ActionType)Enum.Parse(typeof(ActionType), pActionType);
@@ -209,16 +218,7 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-        private UcPagerViewModel _UcPagerVM_Group;
-        public UcPagerViewModel UcPagerVM_Group {
-            get {
-                if (_UcPagerVM_Group == null) {
-                    _UcPagerVM_Group = new UcPagerViewModel();
-                    _UcPagerVM_Group.PropertyChanged += _UcPagerVM_Group_PropertyChanged;
-                }
-                return _UcPagerVM_Group;
-            }
-        }
+
 
 
         private ObservableCollection<GetAccountingMiscLstResult> _MiscLst;
@@ -231,15 +231,7 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-        private ObservableCollection<GetAccountingMiscLstByGrpResult> _MiscLstByGrp;
-        public ObservableCollection<GetAccountingMiscLstByGrpResult> MiscLstByGrp {
-            get {
-                return _MiscLstByGrp;
-            }
-            set {
-                Set(() => MiscLstByGrp, ref _MiscLstByGrp, value);
-            }
-        }
+
 
         private ObservableCollection<GetAccountingMiscItemResult> _MiscItemLst;
         public ObservableCollection<GetAccountingMiscItemResult> MiscItemLst {
@@ -273,35 +265,19 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-        private ICommand _EditCommand_Group;
-        public ICommand EditCommand_Group {
-            get {
-                if (_EditCommand_Group == null) {
-                    _EditCommand_Group = new RelayCommand<GetAccountingMiscLstByGrpResult>(OnEditData_Group);
-                }
-                return _EditCommand_Group;
-            }
-        }
 
-        private ICommand _AddCommand;
-        public ICommand AddCommand {
-            get {
-                if (_AddCommand == null) {
-                    _AddCommand = new RelayCommand(() => OnAddData());
-                }
-                return _AddCommand;
-            }
-        }
 
-        private ICommand _AddCommand_Group;
-        public ICommand AddCommand_Group {
-            get {
-                if (_AddCommand_Group == null) {
-                    _AddCommand_Group = new RelayCommand(() => OnAddData_Group());
-                }
-                return _AddCommand_Group;
-            }
-        }
+        //private ICommand _AddCommand;
+        //public ICommand AddCommand {
+        //    get {
+        //        if (_AddCommand == null) {
+        //            _AddCommand = new RelayCommand(() => OnAddData());
+        //        }
+        //        return _AddCommand;
+        //    }
+        //}
+
+
 
 
         private ICommand _delGrid;
@@ -314,15 +290,7 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-        private ICommand _delGrid_Group;
-        public ICommand delGrid_Group {
-            get {
-                if (_delGrid_Group == null) {
-                    _delGrid_Group = new RelayCommand<object>((param) => DelData_Group(param));
-                }
-                return _delGrid_Group;
-            }
-        }
+
 
         #endregion icommand
 
@@ -368,44 +336,6 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-        private async void LoadData_Group() {
-            IsBusy = true;
-            try {
-                GetAccountingMiscLstByGrpRt _rt = new GetAccountingMiscLstByGrpRt {
-                    pYearMth = _spvm.UcDateVM.wYearMth,
-                    pGroup = "STAFF_SALARY",
-                    pStatus = 'A',
-                    pPageNum = _UcPagerVM_Group.PageNum,
-                    pPageSize = _UcPagerVM_Group.PageSize
-                };
-
-                GetAccountingMiscLstByGrpRp _u = await __repository.GetAccountingMiscLstByGrpAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        MiscLstByGrp = new ObservableCollection<GetAccountingMiscLstByGrpResult>(_u.wLst);
-                        _UcPagerVM_Group.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
-                    }
-                    else {
-                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord + " - " + Lang.CompanyGroup);
-                        if (MiscLstByGrp != null) {
-                            MiscLstByGrp.Clear();
-                        }
-                        _UcPagerVM_Group.RecordCount = 0;
-                    }
-                }
-                else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                    if (MiscLstByGrp != null) {
-                        MiscLstByGrp.Clear();
-                    }
-                    _UcPagerVM_Group.RecordCount = 0;
-                }
-
-            }
-            finally {
-                IsBusy = false;
-            }
-        }
         private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
@@ -416,63 +346,37 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
-        private void _UcPagerVM_Group_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    LoadData_Group();
-                    break;
-            }
-        }
 
         private void OnEditData(GetAccountingMiscLstResult obj) {
             Check_ActionCodeProcess(ActionType.EDIT.ToString(), new ModelBase { bData = obj, bType = "LOCATION" });
         }
 
-        private void OnEditData_Group(GetAccountingMiscLstByGrpResult obj) {
-            Check_ActionCodeProcess(ActionType.EDIT.ToString(), new ModelBase { bData = obj, bType = "GROUP" });
-        }
 
-        private void OnAddData() {
-            if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
-                return;
-            }
-            else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
-                return;
-            }
-            GetAccountingMiscLstRp _rp = __repository.GetAccountingMiscLst(new GetAccountingMiscLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pGroup = "STAFF_SALARY", pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
-            if (_rp != null && _rp.wLst.Count() > 0) {
-                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
-                return;
-            }
-            Check_ActionCodeProcess(ActionType.INSERT.ToString(), new ModelBase { bType = "LOCATION" });
-        }
 
-        private void OnAddData_Group() {
-            if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
-                return;
-            }
-            GetAccountingMiscLstByGrpRp _rp = __repository.GetAccountingMiscLstByGrp(new GetAccountingMiscLstByGrpRt() { pYearMth = _spvm.UcDateVM.wYearMth, pGroup = "STAFF_SALARY", pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
-            if (_rp != null && _rp.wLst.Count() > 0) {
-                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
-                return;
-            }
-            Check_ActionCodeProcess(ActionType.INSERT.ToString(), new ModelBase { bType = "GROUP" });
-        }
+        //private void OnAddData() {
+        //    if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
+        //        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
+        //        return;
+        //    }
+        //    else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
+        //        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
+        //        return;
+        //    }
+        //    GetAccountingMiscLstRp _rp = __repository.GetAccountingMiscLst(new GetAccountingMiscLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pGroup = "STAFF_SALARY", pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+        //    if (_rp != null && _rp.wLst.Count() > 0) {
+        //        ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+        //        return;
+        //    }
+        //    Check_ActionCodeProcess(ActionType.INSERT.ToString(), new ModelBase { bType = "LOCATION" });
+        //}
+
+
         private void DelData(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord, bActionType = ActionType.DELETE, bType = "LOCATION" });
             }
         }
-        private void DelData_Group(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord, bActionType = ActionType.DELETE, bType = "GROUP" });
-            }
-        }
+
 
         private void LoadLocation() {
             IsBusy = true;
@@ -543,10 +447,6 @@ namespace RollsMary.Accounting.ViewModel {
                         if (_type == "LOCATION") {
                             LoadData();
                         }
-                        else {
-                            LoadData_Group();
-                        }
-
                     }
                     else {
                         ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
@@ -555,6 +455,59 @@ namespace RollsMary.Accounting.ViewModel {
                 //LoadData();
             }
         }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GetExcelExportRp _grp = new GetExcelExportRp();
+
+                string _taskKey = Variable.Get_IncrementTaskKey("Report");
+                bool _isNoData = false;
+                try {
+                    GenAccessTokenRp _rp = await __repository.GenAccessToken(pParam);
+                    if (_rp == null) return;
+                    if (_rp.msg == ConstantString.STR_OK) {
+                        this.IsBusy = true;
+                        SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
+
+                        _grp = await __repository.GetExcelExport(_rp.bToken);
+                        if (_grp.msg == "OK") {
+                            if (_grp.pData == null || _grp.pData.Length == 0) {
+                                _isNoData = true;
+                                throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
+                            }
+                            Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                        }
+                        else {
+                            _isNoData = true;
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                        }
+                    }
+                    else {
+                        //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                    }
+                }
+                catch (Share.Helper.CustomException _ce) {
+                    _isNoData = true;
+                    ShowMessage(_ce.dialogType, _ce.Message);
+                }
+                catch (Exception ex) {
+                    _isNoData = true;
+                    throw ex;
+                }
+                finally {
+                    this.IsBusy = false;
+                    bool _isShowMsg = (_isNoData) ? false : true;
+                    bool _isRemoveProgress = (_isNoData) ? true : false;
+                    SetTaskInProgress(false, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.EXPORT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
+
+                }
+            }
+            finally {
+                IsBusy = false;
+            }
+        }
+
         #endregion
     }
 }

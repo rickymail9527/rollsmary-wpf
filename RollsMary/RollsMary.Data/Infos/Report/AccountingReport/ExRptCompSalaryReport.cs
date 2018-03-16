@@ -38,29 +38,26 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo _info = new ReportInfo();
 
 
-                //List<GetAccountingMiscItemResult> _itemLst = _info.GetRptAccountingMiscItem(pLocationGrp, pGroup, pYearMth, 'A');
+
                 List<GetAccountingMiscResult> _lst = _info.GetRptAccountingMisc(pLocationGrp, pGroup, pYearMth, 'A');
-                List<GetRptAccountingCompSalaryRollingAHKDResult> _rollingLst = _info.GetRptAccountingCompSalaryRollingAHKD(pYearMth, pLocationGrp);
+
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 _ws.Cells["A1"].Value = Lang.typeCOMPSALARYLST_Report;
-                _ws.Cells["A2"].Value += " "+pYearMth;
-                _ws.Cells["A3"].Value += " "+_info.GetRptFnLocationGrpCName(pLocationGrp);
+                _ws.Cells["A2"].Value += " " + pYearMth;
+                _ws.Cells["A3"].Value += " " + _info.GetRptFnLocationGrpCName(pLocationGrp);
                 _ws.Cells["C2"].Value += " " + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 _ws.Cells["C3"].Value += " " + __compMainName;
 
-                int _startCurrentRow = 5;
+                int _startCurrentRow = 4;
                 int _startCurrentCol = 0;
+                int _maxCurrentCol = 0;
 
                 Color _currentHeaderBackColor = Color.Transparent;
-                string _currentHeaderName = "";
-                string _currentHeaderName2 = "";
+                _currentHeaderBackColor = Color.DarkGray;
 
-
-                decimal _totalRollingAHKD = _rollingLst.Where(x => _lst.Select(l => l.wCompNo).Distinct().Contains(x.wCompNo)).Sum(x => x.wRollingAPlayHKD) ?? 0;
-                decimal _totalDevWage = _rollingLst.Select(x => x.wTotalDevWage).FirstOrDefault() ?? 0;
                 //  decimal _currentRowTotal = 0;
 
                 if (_lst != null && _lst.Count() > 0) {
@@ -68,11 +65,13 @@ namespace RollsMary.Data.Infos.Report {
                     int _currentCol = _startCurrentCol;
                     if (pLocationGrp == "mac01") {
                         #region 會計各館薪金表 澳門
+                        //_ws.Clear();
+                        List<GetRptAccountingCompSalaryRollingAHKDResult> _rollingLst = _info.GetRptAccountingCompSalaryRollingAHKD(pYearMth, pLocationGrp);
+                        decimal _totalRollingAHKD = _rollingLst.Where(x => _lst.Select(l => l.wCompNo).Distinct().Contains(x.wCompNo)).Sum(x => x.wRollingAPlayHKD) ?? 0;
+                        decimal _totalDevWage = _rollingLst.Select(x => x.wTotalDevWage).FirstOrDefault() ?? 0;
 
 
-                       
-
-                        _currentHeaderBackColor = Color.DarkGray;
+                        //_currentHeaderBackColor = Color.DarkGray;
                         List<GetAccountingMiscResult> _compSalaryLst = _lst.OrderBy(x => x.wSortSeq).ToList();
 
                         var _compSalaryGrpLst = _lst.ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wAmt, x.wSortSeq })
@@ -105,7 +104,7 @@ namespace RollsMary.Data.Infos.Report {
 
                         _currentRow++;
 
-                        foreach (var _hdrTitle in _compSalaryGrpLst.Where(x=> x.wCompNo == 1051 || x.wCompNo == 1052 || x.wCompNo == 1053).OrderBy(s => s.wSortSeq)) {
+                        foreach (var _hdrTitle in _compSalaryGrpLst.Where(x => x.wCompNo == 1051 || x.wCompNo == 1052 || x.wCompNo == 1053).OrderBy(s => s.wSortSeq)) {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
 
@@ -114,14 +113,14 @@ namespace RollsMary.Data.Infos.Report {
                             var compRollingVal = _rollingLst.Where(x => x.wCompNo == _hdrTitle.wCompNo).Select(x => x.wRollingAPlayHKD).FirstOrDefault() ?? 0;
 
 
-                          
+
                             _ws.Cells[_currentRow, _currentCol + 3].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol + 2].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
 
                             _currentRow++;
                         }
 
-                        foreach (var _hdrTitle in _compSalaryGrpLst.Where(x => x.wCompNo < 1000 ).OrderBy(s => s.wSortSeq)) {
+                        foreach (var _hdrTitle in _compSalaryGrpLst.Where(x => x.wCompNo < 1000).OrderBy(s => s.wSortSeq)) {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
 
@@ -161,7 +160,339 @@ namespace RollsMary.Data.Infos.Report {
 
                         #endregion
                     }
+                    else if (pLocationGrp == "philip02") {
 
+                        List<GetAccountingMiscItemResult> _itemLst = _info.GetRptAccountingMiscItem(pLocationGrp, pGroup, pYearMth, 'A');
+
+                        _ws.Clear();
+                        _ws.Cells["A1"].Value = Lang.typeCOMPSALARYLST_Report;
+                        _ws.Cells["A1"].Style.Font.Size = 22 * 20;
+                        _ws.Cells["A1"].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells["A1"].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _ws.Cells["A2"].Value += "周期: " + pYearMth;
+                        _ws.Cells["A3"].Value += "地區: " + _info.GetRptFnLocationGrpCName(pLocationGrp);
+                        _ws.Cells["D2"].Value += "列印日期: " + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["D3"].Value += "列印地點: " + __compMainName;
+
+                        CellRange _mergedTitle = _ws.Cells.GetSubrange("A1","F1");
+                        _mergedTitle.Merged = true;
+
+                        CellRange _mergedPeriod = _ws.Cells.GetSubrange("A2", "B2");
+                        _mergedPeriod.Merged = true;
+
+                        CellRange _mergedLocation = _ws.Cells.GetSubrange("A3", "B3");
+                        _mergedLocation.Merged = true;
+
+                        CellRange _mergedPrintDate = _ws.Cells.GetSubrange("D2", "E2");
+                        _mergedPrintDate.Merged = true;
+
+                        CellRange _mergedPrintLocation = _ws.Cells.GetSubrange("D3", "E3");
+                        _mergedPrintLocation.Merged = true;
+
+                        //PHP Title
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.wLocation;
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _currentCol++;
+                        foreach (var _hdrTitle in _itemLst.Where(x => x.wType == "SALARY_PHP").OrderBy(x => x.wSeqNo)) {
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wItemCName;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+                        }
+                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        if (_currentCol > _maxCurrentCol) {
+                            _maxCurrentCol = _currentCol;
+                        }
+                        _currentCol = _startCurrentCol;
+
+                        _currentRow++;
+                        //PHP Data
+                        foreach (var _compName in _lst.Where(x => x.wAccountingMiscItemType == "SALARY_PHP" && x.wCurrCode == "PHP").GroupBy(x => new {
+                            x.wCompNo,
+                            x.wCompName,
+                            x.wSortSeq
+                        }).Select(x => new {
+                            x.Key.wCompName,
+                            x.Key.wCompNo,
+                            x.Key.wSortSeq,
+                            _sumAmt = x.Sum(s => s.wAmt)
+                        }).OrderBy(x => x.wSortSeq).ToList()) {
+
+                            _ws.Cells[_currentRow, _currentCol].Value = _compName.wCompName;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                           // _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+
+                            var _valLst = _lst.Where(x => x.wAccountingMiscItemType == "SALARY_PHP" && x.wCurrCode == "PHP" && x.wCompNo == _compName.wCompNo).
+                                Join(_itemLst.Where(x => x.wType == "SALARY_PHP"), a => a.wAccountingMiscItemRid, b => b.RowID, (a, b) => new {
+                                    a.wCompNo,
+                                    a.wCompName,
+                                    a.wAmt,
+                                    a.wSortSeq,
+                                    _itemSeqNo = b.wSeqNo
+                                }).Where(x => x.wCompNo == _compName.wCompNo).
+                                OrderBy(x => x._itemSeqNo).ToList();
+                            foreach (var _val in _valLst) {
+                                _ws.Cells[_currentRow, _currentCol].Value = _val.wAmt;
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                                _currentCol++;
+                            }
+                            _ws.Cells[_currentRow, _currentCol].Value = _compName._sumAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol = _startCurrentCol;
+                           
+                            _currentRow++;
+                        }
+                        //PHP Col Data total
+                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                       // _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol++;
+                        foreach (var _val in _lst.Where(x => x.wAccountingMiscItemType == "SALARY_PHP" && x.wCurrCode == "PHP").
+                            Join(_itemLst.Where(x => x.wType == "SALARY_PHP"), a => a.wAccountingMiscItemRid, b => b.RowID, (a, b) => new {
+                                a.wAccountingMiscItemCd,
+                                a.wAmt,
+                                _itemSeqNo = b.wSeqNo
+                            }).GroupBy(x => new {
+                                x.wAccountingMiscItemCd,
+                                x._itemSeqNo
+                            }).Select(x => new {
+                                x.Key.wAccountingMiscItemCd,
+                                _sumAmt = x.Sum(s => s.wAmt),
+                                x.Key._itemSeqNo
+                            }).OrderBy(x => x._itemSeqNo).ToList()) {
+                            _ws.Cells[_currentRow, _currentCol].Value = _val._sumAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+                        }
+                        _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wAccountingMiscItemType == "SALARY_PHP" && x.wCurrCode == "PHP").Sum(x => x.wAmt);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol = _startCurrentCol;
+                        _currentRow++;
+                        _currentRow++;
+
+
+
+                        //HKD Title
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.wLocation;
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol++;
+                        foreach (var _hdrTitle in _itemLst.Where(x => x.wType == "SALARY_HKD").OrderBy(x => x.wSeqNo)) {
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wItemCName;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+                        }
+                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        if (_currentCol > _maxCurrentCol) {
+                            _maxCurrentCol = _currentCol;
+                        }
+                        _currentCol = _startCurrentCol;
+                        _currentRow++;
+                        //HKD Data
+                        foreach (var _compName in _lst.Where(x => x.wAccountingMiscItemType == "SALARY_HKD" && x.wCurrCode == "HKD").GroupBy(x => new {
+                            x.wCompNo,
+                            x.wCompName,
+                            x.wSortSeq
+                        }).Select(x => new {
+                            x.Key.wCompName,
+                            x.Key.wCompNo,
+                            x.Key.wSortSeq,
+                            _sumAmt = x.Sum(s => s.wAmt)
+                        }).OrderBy(x => x.wSortSeq).ToList()) {
+
+                            _ws.Cells[_currentRow, _currentCol].Value = _compName.wCompName;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            //_ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+
+                            var _valLst = _lst.Where(x => x.wAccountingMiscItemType == "SALARY_HKD" && x.wCurrCode == "HKD" && x.wCompNo == _compName.wCompNo).
+                                Join(_itemLst.Where(x => x.wType == "SALARY_HKD"), a => a.wAccountingMiscItemRid, b => b.RowID, (a, b) => new {
+                                    a.wCompNo,
+                                    a.wCompName,
+                                    a.wAmt,
+                                    a.wSortSeq,
+                                    _itemSeqNo = b.wSeqNo
+                                }).Where(x => x.wCompNo == _compName.wCompNo).
+                                OrderBy(x => x._itemSeqNo).ToList();
+                            foreach (var _val in _valLst) {
+                                _ws.Cells[_currentRow, _currentCol].Value = _val.wAmt;
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                                _currentCol++;
+                            }
+                            _ws.Cells[_currentRow, _currentCol].Value = _compName._sumAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol = _startCurrentCol;
+                            _currentRow++;
+                        }
+                        //HKD Col Data total
+                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                       // _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol++;
+                        foreach (var _val in _lst.Where(x => x.wAccountingMiscItemType == "SALARY_HKD" && x.wCurrCode == "HKD").
+                            Join(_itemLst.Where(x => x.wType == "SALARY_HKD"), a => a.wAccountingMiscItemRid, b => b.RowID, (a, b) => new {
+                                a.wAccountingMiscItemCd,
+                                a.wAmt,
+                                _itemSeqNo = b.wSeqNo
+                            }).GroupBy(x => new {
+                                x.wAccountingMiscItemCd,
+                                x._itemSeqNo
+                            }).Select(x => new {
+                                x.Key.wAccountingMiscItemCd,
+                                _sumAmt = x.Sum(s => s.wAmt),
+                                x.Key._itemSeqNo
+                            }).OrderBy(x => x._itemSeqNo).ToList()) {
+                            _ws.Cells[_currentRow, _currentCol].Value = _val._sumAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+                        }
+                        _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wAccountingMiscItemType == "SALARY_HKD" && x.wCurrCode == "HKD").Sum(x => x.wAmt);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol = _startCurrentCol;
+                        _currentRow++;
+                        _currentRow++;
+
+                        //CNY Title
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.wLocation;
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol++;
+                        foreach (var _hdrTitle in _itemLst.Where(x => x.wType == "SALARY_CNY").OrderBy(x => x.wSeqNo)) {
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wItemCName;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+                        }
+                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        if (_currentCol > _maxCurrentCol) {
+                            _maxCurrentCol = _currentCol;
+                        }
+                        _currentCol = _startCurrentCol;
+                       
+                        _currentRow++;
+                        //CNY Data
+                        foreach (var _compName in _lst.Where(x => x.wAccountingMiscItemType == "SALARY_CNY" && x.wCurrCode == "CNY").GroupBy(x => new {
+                            x.wCompNo,
+                            x.wCompName,
+                            x.wSortSeq
+                        }).Select(x => new {
+                            x.Key.wCompName,
+                            x.Key.wCompNo,
+                            x.Key.wSortSeq,
+                            _sumAmt = x.Sum(s => s.wAmt)
+                        }).OrderBy(x => x.wSortSeq).ToList()) {
+
+                            _ws.Cells[_currentRow, _currentCol].Value = _compName.wCompName;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            //_ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+
+                            var _valLst = _lst.Where(x => x.wAccountingMiscItemType == "SALARY_CNY" && x.wCurrCode == "CNY" && x.wCompNo == _compName.wCompNo).
+                                Join(_itemLst.Where(x => x.wType == "SALARY_CNY"), a => a.wAccountingMiscItemRid, b => b.RowID, (a, b) => new {
+                                    a.wCompNo,
+                                    a.wCompName,
+                                    a.wAmt,
+                                    a.wSortSeq,
+                                    _itemSeqNo = b.wSeqNo
+                                }).Where(x => x.wCompNo == _compName.wCompNo).
+                                OrderBy(x => x._itemSeqNo).ToList();
+                            foreach (var _val in _valLst) {
+                                _ws.Cells[_currentRow, _currentCol].Value = _val.wAmt;
+                                _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                                _currentCol++;
+                               
+                            }
+                            _ws.Cells[_currentRow, _currentCol].Value = _compName._sumAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol = _startCurrentCol;
+                            
+                            _currentRow++;
+                        }
+                        //CNY Col Data total
+                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        //_ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol++;
+                        foreach (var _val in _lst.Where(x => x.wAccountingMiscItemType == "SALARY_CNY" && x.wCurrCode == "CNY").
+                            Join(_itemLst.Where(x => x.wType == "SALARY_CNY"), a => a.wAccountingMiscItemRid, b => b.RowID, (a, b) => new {
+                                a.wAccountingMiscItemCd,
+                                a.wAmt,
+                                _itemSeqNo = b.wSeqNo
+                            }).GroupBy(x => new {
+                                x.wAccountingMiscItemCd,
+                                x._itemSeqNo
+                            }).Select(x => new {
+                                x.Key.wAccountingMiscItemCd,
+                                _sumAmt = x.Sum(s => s.wAmt),
+                                x.Key._itemSeqNo
+                            }).OrderBy(x => x._itemSeqNo).ToList()) {
+                            _ws.Cells[_currentRow, _currentCol].Value = _val._sumAmt;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _currentCol++;
+                        }
+                        _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wAccountingMiscItemType == "SALARY_CNY" && x.wCurrCode == "CNY").Sum(x => x.wAmt);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _currentCol = _startCurrentCol;
+                        _currentRow++;
+                        _currentRow++;
+                        
+
+                        //auto fit size
+                        for (int i = 0; i < _maxCurrentCol; i++) {
+                            _ws.Columns[i].AutoFit();
+                        }
+                    }
 
                 }
                 else {
