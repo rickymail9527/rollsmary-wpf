@@ -2,7 +2,6 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentFollowViewModel : ViewModelBase {
@@ -148,7 +147,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wUsrCName = AgentFollowLst[AgentIndex].wDeptCode_CRM + " | " + AgentFollowLst[AgentIndex].wUsrCName;
                 wPhone = AgentFollowLst[AgentIndex].wPhone;
                 wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
-                //跟Design 2018-02-27 23:19  wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
+                //跟Design 2018-02-27 23:19  
+                wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
 
                 if (__AgentFollowLeaderList != null) {
                     var _leader = __AgentFollowLeaderList.Find(x => x.wTeamRid == AgentFollowLst[AgentIndex].wTeamRid);
