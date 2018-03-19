@@ -1,0 +1,259 @@
+{
+	"variables": [],
+	"info": {
+		"name": "SUN People - MD",
+		"_postman_id": "554d437d-28df-913a-754a-7d6d04a66e24",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GetVersion",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/V1/GetVersion",
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1 GetAgentFollowList",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/GetAgentFollowList",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"userId\" : \"01080057\"\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 CheckAccessRightByUser",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/CheckAccessRightByUser",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n   \"userId\":\"Nick.Chow\",\r\n   \"checkList\":[  \r\n      {  \r\n         \"agentCodeIn\":\"1000010180\"\r\n      },\r\n      {  \r\n         \"agentCodeIn\":\"1000010181\"\r\n      }\r\n   ]\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 GetAgentMDInfo",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/GetAgentMDInfo",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n   \"agentList\":[  \r\n      {  \r\n         \"agentCodeIn\":\"4000029818\"\r\n      }\r\n   ],\r\n   \"endDatetime\":\"2018-12-06 15:39:29\",\r\n   \"startDatetime\":\"2016-11-04 15:39:29\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 SetTrip",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/SetTrip",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t \"tripRowid\": 0,\r\n\t \"agentCodeIn\": \"1000010180\",\r\n\t \"startDatetime\": \"2017-08-06 00:00:00\",\r\n\t \"endDatetime\": \"2017-08-07 12:00:00\",\r\n\t \"title\": \"YOYOYEAH\",\r\n\t \"type\": \"GAMING\",\r\n\t \"location\": \"macau\",\r\n\t \"requestUserId\": \"01080015\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.5 SetTripEvent",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/SetTripEvent",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"eventRowid\": 0,\r\n\t\"agentCodeIn\": \"4000029818\",\r\n\t\"wholeDay\": \"N\",\r\n\t\"startDatetime\": \"2017-11-15 14:00:00\",\r\n\t\"endDatetime\": \"2017-11-15 16:30:00\",\r\n\t\"title\": \"[行] 飛機航班 : 澳門航空 - NX1234\",\r\n\t\"remark\": \"[行]\r\n飛機航班 : 澳門航空 - NX1234\r\n地點 : 馬尼拉國際機場 - T1 > 澳門國際機場 - T1\r\n航班時間 : 2017-11-15 14:00 - 2017-11-15 16:30\r\n客人 : 陳大文, 黃小文\",\r\n\t\"location\": \"manila airport\",\r\n\t\"reminder\": \"Y\",\r\n\t\"reminderDatetime\": \"2017-11-15 10:30:00\",\r\n\t\"tripRowid\": 99000000010082,\r\n\t\"requestUserId\": \"01080015\",\r\n\t\"category\": \"TRAVEL\",\r\n\t\"status\":\"A\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 EditActivity",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/V1/EditActivity",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t \"activityRowid\": 99000000010007,\r\n\t \"reminder\": \"N\",\r\n\t \"reminderDatetime\": \"2017-11-30 00:00:00\",\r\n\t \"tripRowid\": 0,\r\n\t \"requestUserId\": \"01080015\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.8 GetAgentActivityByDate",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/GetAgentActivityByDate",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"agentList\":[  \r\n      {  \r\n         \"agentCodeIn\":\"4000029818\"\r\n      },\r\n      {\r\n         \"agentCodeIn\":\"1000010180\"\r\n      }\r\n   ],\r\n   \"fmDate\":\"2017-12-01\",\r\n   \"toDate\":\"2017-12-30\"\r\n\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.9 SetCustomEvent",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/V1/SetCustomEvent",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"activityRowid\": 99000000010024,\r\n\t\"agentCodeIn\": \"4000029818\",\r\n\t\"wholeDay\": \"N\",\r\n\t\"startDatetime\": \"2017-11-15 14:00:00\",\r\n\t\"endDatetime\": \"2017-11-15 16:30:00\",\r\n\t\"title\": \"[行] 飛機航班 : 澳門航空 - NX4331\",\r\n\t\"remark\": \"[行]\r\n飛機航班 : 澳門航空 - NX1234\r\n地點 : 馬尼拉國際機場 - T1 > 澳門國際機場 - T1\r\n航班時間 : 2017-11-15 14:00 - 2017-11-15 16:30\r\n客人 : 陳大文, 黃小文\",\r\n\t\"location\": \"manila airport\",\r\n\t\"reminder\": \"Y\",\r\n\t\"reminderDatetime\": \"2017-11-15 10:30:00\",\r\n\t\"tripRowid\": 99000000010082,\r\n\t\"requestUserRid\": 1000002230,\r\n\t\"category\": \"TRAVEL\",\r\n\t\"status\":\"T\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "2.1 GetCurActiveRollTran",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/v1/GetCurActiveRollTran",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n   \"agentCodeIn\":\"1000049272\"\r\n}\r\n"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "2.2 GetMDContactNoteOptionList",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/v1/GetMDContactNoteOptionList",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"description": ""
+					}
+				],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "2.3 GetMDContactNotesByRowID",
+			"request": {
+				"url": "http://10.201.80.11:8911/ApiSUNMD/v1/GetMDContactNotesByRowID\n",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n   \"rollTranNo\": \"10000000064522\",\r\n   \"rowID\": null\r\n}\r\n"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "2.4 SetProcessMDContactNotes",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/v1/SetProcessMDContactNotes\n",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n   \"wMDContactNote\": {\r\n        \"RowID\": 0,\r\n        \"wRollTranNo\": \"10000000010112\",\r\n        \"wContactRemark\": \"123\",\r\n        \"wOnSiteContactBy\": 70000000010000,\r\n        \"wFollowBy\": 0,\r\n        \"wUpdBy\": 70000000010000,\r\n        \"wOnSiteRemark\": \"Test New\"\r\n   },\r\n   \"wMDContactNoteDtl\": \r\n   \t[\r\n            {\r\n                \"wCategory\": \"MD_SERCOUNTER\",\r\n                \"wOption\": \"PRESENT_GIFT\",\r\n                \"wValue\": \"Y\"\r\n            }\r\n    ]\r\n}\r\n"
+				},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}

@@ -1,9 +1,40 @@
-﻿using RollsMary.Share.Helper;
+﻿using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Linq;
+using RollsMary.Share.Global.OptionLst;
 
 namespace RollsMary.WebAPI.SUN.Models {
+
+
+
+    public class GetAgentSummaryRt
+    {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string pAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "yearmth")]
+        public string pYearMth { get; set; }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     // 1.1   Get Agent(戶口信息)
     public class AgentInfoLst : WsMsg {
         public List<AgentInfo> data { get; set; }

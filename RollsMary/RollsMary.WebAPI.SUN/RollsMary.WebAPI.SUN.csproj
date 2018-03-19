@@ -65,12 +65,14 @@
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IdentityModel" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -102,6 +104,80 @@
       <LastGenOutput>SUNMD.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\SUNCRM.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNCRM.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="DataContext\SUN.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUN.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Service References\ReportService\ReportService.wsdl" />
+    <None Include="Service References\ReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetCompNameList_ByCompNoListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetParamListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetReportAccountingOptLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetReportGrpListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetReportListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.OPDB_GetReportOperateCompOptLst_REPORTRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -112,13 +188,30 @@
   <ItemGroup>
     <Content Include="Global.asax" />
     <Content Include="Project_Readme.html" />
+    <None Include="Service References\ReportService\ReportService.disco" />
+    <None Include="Service References\ReportService\configuration91.svcinfo" />
+    <None Include="Service References\ReportService\configuration.svcinfo" />
+    <None Include="Service References\ReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V1\ApiSUNController.cs" />
-    <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
     <Compile Include="Controllers\V1\ApiSUNCRMController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
+    <Compile Include="DataContext\SUN.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUN.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNCRM.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNCRM.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNMD.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -130,11 +223,67 @@
     <Compile Include="Models\ApiSUN.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
+    <Compile Include="Models\RequestModels\BaseListRt.cs" />
+    <Compile Include="Models\RequestModels\GetAgentQRCodeRt.cs" />
+    <Compile Include="Models\RequestModels\GetAgentRelationRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentActiveRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentBFSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCarBalRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCardBalRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCommissionRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCreditRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentExpenseDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInfoByTypeRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInHouseSummaryByCageRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInHouseSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInterestCalcRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentLevelInfoRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerDetailByTypeRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentPointDtlByMthRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentPointRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentRollingByMonthRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentRollingRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentRollingRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentSavingDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentSummaryDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentWinLossRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentMarkerInHKDRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentMDDataRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentMDWinLossRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentNetPointInHKDRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentSMSByPhoneNoBySequenceRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentSummaryInHKDRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetCHIPIDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetCodeDictRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetCompCommDrinkDtlByAgentRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetFreezeDepositDtlRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetFreezeMarkerDtlRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetFreezePenaltySummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetPenaltySummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetSubAgentLevelInfoRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_ReportMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_ShareRollingRankRt.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\ReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\AcsUtils.cs" />
+    <Compile Include="Service\ReportRepository.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-CB86-46BA-857C-91ACF70A273B}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
       <Name>AcsFabric.Data</Name>
@@ -148,7 +297,11 @@
       <Name>RollsMary.Share</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="DataContext\SUNCRM.dbml.layout">
+      <DependentUpon>SUNCRM.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
   </ItemGroup>
@@ -156,6 +309,17 @@
     <None Include="DataContext\SUNMD.dbml.layout">
       <DependentUpon>SUNMD.dbml</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUN.dbml.layout">
+      <DependentUpon>SUN.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ReportService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

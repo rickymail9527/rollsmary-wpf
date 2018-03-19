@@ -1,0 +1,1007 @@
+{
+	"variables": [],
+	"info": {
+		"name": "SUN_CRM",
+		"_postman_id": "423eebba-2d11-0b3b-48ca-bffc828b354f",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.0 GetUsr",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetUsr?wActionCode=ny23&wADAccount=AAAA",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apisuncrm",
+						"V1",
+						"GetUsr"
+					],
+					"query": [
+						{
+							"key": "wActionCode",
+							"value": "ny23",
+							"equals": true,
+							"description": ""
+						},
+						{
+							"key": "wADAccount",
+							"value": "AAAA",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.1 GetAgentcodein",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentcodein?token&user_id&agent_query_key=AA1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apisuncrm",
+						"V1",
+						"GetAgentcodein"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_query_key",
+							"value": "AA1",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 GetAgentProfile",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentProfile?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apisuncrm",
+						"V1",
+						"GetAgentProfile"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 GetAgentImage",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentImage?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apisuncrm",
+						"V1",
+						"GetAgentImage"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetAgentPerformance",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentPerformance?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentPerformance"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.5 GetAgentCredit",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCredit?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentCredit"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 GetAgentCheckin",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCheckin?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentCheckin"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.7 GetAgentGamingProducts",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentGamingProducts?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentGamingProducts"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.8 GetAgentExpenses",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentExpenses?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentExpenses"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.9 GetAgentLastActivity",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentLastActivity?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentLastActivity"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.10 GetAgentCheckinActivities",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCheckinActivities?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentCheckinActivities"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.11 GetAgentFavoriteVIPHotel",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentFavoriteVIPHotel?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentFavoriteVIPHotel"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.12 GetAgentSchedule",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentSchedule?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentSchedule"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.13 GetAgentTreeView",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentTreeView?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentTreeView"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.14 GetAgentComment",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentComment?token&user_id&agent_codein=1000010180&type=A",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentComment"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						},
+						{
+							"key": "type",
+							"value": "A",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.15 GetAgentMeetUp",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentMeetUp?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentMeetUp"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.16 GetAgentPreferenceAndInterest",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentPreferenceAndInterest?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentPreferenceAndInterest"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.17 GetAgentShoppingRecord",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentShoppingRecord?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentShoppingRecord"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.18 GetAgentPreferenceAndInterestV2",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentPreferenceAndInterestV2?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentPreferenceAndInterestV2"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.19 GetAgentScheduleByDate",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentScheduleByDate?token&user_id&agent_codein=1000010180&from_date=2018-03-13&to_date=2018-03-14",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apisuncrm",
+						"V1",
+						"GetAgentScheduleByDate"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						},
+						{
+							"key": "from_date",
+							"value": "2018-03-13",
+							"equals": true,
+							"description": ""
+						},
+						{
+							"key": "to_date",
+							"value": "2018-03-14",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.20 GetIsAgentFollow",
+			"request": {
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetIsAgentFollow?token&user_id&wADAccount&wAgentCodeIn=1000010180",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apisuncrm",
+						"V1",
+						"GetIsAgentFollow"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "wADAccount",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "wAgentCodeIn",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.21 GetAgentCreditHistory",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCreditHistory?token&user_id&agent_codein=1000010180",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentCreditHistory"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "agent_codein",
+							"value": "1000010180",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.23 GetAgentListForSMS",
+			"request": {
+				"url": {
+					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentListForSMS?token&user_id&searchKeyword=BB",
+					"host": [
+						"{{maryUrl}}"
+					],
+					"path": [
+						"apisuncrm",
+						"V1",
+						"GetAgentListForSMS"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "user_id",
+							"value": "",
+							"equals": false,
+							"description": ""
+						},
+						{
+							"key": "searchKeyword",
+							"value": "BB",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}
