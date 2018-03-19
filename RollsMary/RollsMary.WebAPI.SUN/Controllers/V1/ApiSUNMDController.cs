@@ -1123,6 +1123,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        #region 
+
+        [HttpPost]
+        public JsonResult<GetManagementMonitorListRp> GetManagementMonitorList(GetManagementMonitorListRt pRt) {
+            GetManagementMonitorListRp _rp = new GetManagementMonitorListRp();
+
+            try {
+                List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
+                }
+
+                if (_result != null) {
+                    _rp.wResult = new List<GetManagementMonitorListResultModel>();
+                    _result.ForEach(e => _rp.wResult.Add(e.CastWithPropertyNames<GetManagementMonitorListResultModel>()));
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        #endregion
+
 
     }
 
