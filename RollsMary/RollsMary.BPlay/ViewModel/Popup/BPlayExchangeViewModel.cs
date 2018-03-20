@@ -232,7 +232,7 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                         //} 
                         else {
                             if (_result.wTransferType == TransferType.CHIP.ToString()) {
-                                if (_result.wIsInternal == "N" && (_result.wType != "B" || (_result.wType == "B" && chipBAmt != 0)))
+                                if (_result.wIsInternal == "N" && (_result.wType != "B" || (_result.wType == "B" /*&& chipBAmt != 0*/)))
                                     smsModelList.Add(_smsModel);
                             } else {
                                 if (_result.wType != "H")
