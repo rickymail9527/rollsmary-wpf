@@ -26314,4 +26314,10 @@
   <data name="typeRLINEGRPROLLINGREPORT_Report" xml:space="preserve">
     <value>各線轉碼報表</value>
   </data>
+  <data name="txtAccountingPeriod" xml:space="preserve">
+    <value>會計周期</value>
+  </data>
+<data name="txtPeriod" xml:space="preserve">
+    <value>周期</value>
+  </data>
 </root>
