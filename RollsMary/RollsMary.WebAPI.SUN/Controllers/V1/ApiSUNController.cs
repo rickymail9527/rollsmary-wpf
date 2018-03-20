@@ -559,10 +559,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224 
                     // List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
-                    if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
-                        _lineGrp = _agent.wLineGrp;
-                    }
+                    //if (!string.IsNullOrEmpty(_rp.agent_codein)) {
+                    //    GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                    //    _lineGrp = _agent.wLineGrp;
+                    //}
                     GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
                         pAgentCodeIn = _rp.agent_codein,
                         pLineGrp = _lineGrp,
@@ -572,7 +572,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     if (_resultLst != null && _resultLst.Count() > 0) {
                         _list = (from o in _resultLst
-                                 where o.wCurrCode == "HKD" || o.wCurrCode == "CNY" || o.wCurrCode == "PHP" || o.wCurrCode == "AUD" || o.wCurrCode == "KRW"
+                                     //where o.wCurrCode == "HKD" || o.wCurrCode == "CNY" || o.wCurrCode == "PHP" || o.wCurrCode == "AUD" || o.wCurrCode == "KRW"
                                  group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wCurrCode } into g
                                  select new AgentPoint {
                                      currency_code_TT = "TT_CURRENCY",
@@ -618,7 +618,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             switch (type) {
                 case "NETPOINT":
                     _sharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare).Value;
+                    _nonSharePoints = list.Where(r => r.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).Value;
                     break;
                 case "POINT":
                     _sharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_Share).Value;
