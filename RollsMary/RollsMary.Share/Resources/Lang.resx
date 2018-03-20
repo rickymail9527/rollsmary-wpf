@@ -26305,9 +26305,6 @@
   <data name="txtAchievementDividends" xml:space="preserve">
     <value>分紅業績獎賞股數</value>
   </data>
-  <data name="txtLineGrpRolling10K" xml:space="preserve">
-    <value>各線轉碼(萬)</value>
-  </data>
   <data name="typeRLINEGRPROLLINGREPORT_Core" xml:space="preserve">
     <value>各線轉碼報表</value>
   </data>
@@ -26317,7 +26314,10 @@
   <data name="txtAccountingPeriod" xml:space="preserve">
     <value>會計周期</value>
   </data>
-<data name="txtPeriod" xml:space="preserve">
+  <data name="txtPeriod" xml:space="preserve">
     <value>周期</value>
+  </data>
+  <data name="txtGrpShareholder" xml:space="preserve">
+    <value>集團股東線</value>
   </data>
 </root>

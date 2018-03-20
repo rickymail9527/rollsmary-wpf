@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -28047,6 +28047,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 集團股東線.
+        /// </summary>
+        public static string txtGrpShareholder {
+            get {
+                return ResourceManager.GetString("txtGrpShareholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 枱面.
         /// </summary>
         public static string txtGrpWinLoss {
@@ -30770,15 +30779,6 @@ namespace RollsMary.Share.Resources {
         public static string txtLineGrp_Ext {
             get {
                 return ResourceManager.GetString("txtLineGrp_Ext", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 各線轉碼(萬).
-        /// </summary>
-        public static string txtLineGrpRolling10K {
-            get {
-                return ResourceManager.GetString("txtLineGrpRolling10K", resourceCulture);
             }
         }
         

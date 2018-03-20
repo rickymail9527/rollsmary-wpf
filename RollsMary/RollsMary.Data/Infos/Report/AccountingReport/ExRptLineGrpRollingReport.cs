@@ -28,7 +28,12 @@ namespace RollsMary.Data.Infos.Report {
             string pGroup = "";
             string pYearMth = "";
 
+
+
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+
+            // Test
+           // pYearMth = "201410";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingLineGrpRolling.xlsx";
 
@@ -55,30 +60,23 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["J2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 _ws.Cells["J3"].Value = __compMainName;
 
-                int _startCurrentRow = 5;
+                int _startCurrentRow = 4;
                 int _startCurrentCol = 0;
 
                 Color _currentHeaderBackColor = Color.Transparent;
-                string _currentHeaderName = "";
-                decimal _currentRowTotal = 0;
 
-                if (_lst != null && _compLst != null && _lst.Count() > 0 && _compLst.Count() > 0) {
+                if (_lst != null && _compLst != null && _lst.Count() > 0 && _compLst.Count() > 0 && !string.IsNullOrEmpty(pYearMth)) {
                     string _type = "";
 
 
                     #region 各線轉碼
-                    _type = "LINEGRP";
-                    _currentHeaderBackColor = Color.Yellow;
-                    _currentHeaderName = Lang.txtWinLoss;
-                    List<GetRptAccountingLineGrpRollingResult> _lineGrpLst = _lst.Where(x => x.wRptSection == _type).OrderBy(x => x.wLineGrp).ToList();
 
-                    //各線轉碼
+                    _currentHeaderBackColor = Color.Yellow;
+
+
                     int _currentRow = _startCurrentRow;
                     int _currentCol = _startCurrentCol;
-                    int _count = 0;
-
-
-
+                    int _lastCoumn = 0;
 
                     _currentCol = _startCurrentCol;
 
@@ -88,23 +86,23 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    _ws.Cells[_currentRow, _currentCol].Value = Lang.txtLineGrpRolling10K;
+                    _ws.Cells[_currentRow, _currentCol].Value = pYearMth.Substring(0, 4) + Lang.wYear + pYearMth.Substring(4, 2) + Lang.wMonth;
 
                     _currentCol++;
-                    _count = _currentCol;
+                    _lastCoumn = _currentCol;
 
                     // 各線轉碼 Title
                     var _grpColLst = _compLst.ToList().GroupBy(x => new { x.wCompNo, x.wCName, x.wSortSeq })
                         .Select(cl => new {
                             wCompNo = cl.First().wCompNo,
                             wCompName = cl.First().wCName,
-                            wSortKey = cl.First().wLocation == "macau" ? 1 : ((cl.First().wLocation == "philippines" || cl.First().wLocation == "manila") ? 2 : (cl.First().wLocation == "australia" ? 3:99) ),
+                            wSortKey = cl.First().wLocation == "macau" ? 1 : ((cl.First().wLocation == "philippines" || cl.First().wLocation == "manila") ? 2 : (cl.First().wLocation == "australia" ? 3 : 99)),
                             wSortSeq = cl.First().wSortSeq,
-                            wColumnNo = _count++
+                            wColumnNo = _lastCoumn++
                         }).ToList();
 
 
-                    foreach (var _hdrTitle in _grpColLst.OrderBy(x=>x.wSortKey).ThenBy(s => s.wSortSeq)) {
+                    foreach (var _hdrTitle in _grpColLst.OrderBy(x => x.wSortKey).ThenBy(s => s.wSortSeq)) {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -115,23 +113,31 @@ namespace RollsMary.Data.Infos.Report {
                         _currentCol++;
                     }
 
+                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
+                    _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _ws.Cells[_currentRow, _currentCol].Value = Lang.wTotal;
+
+
                     //各線轉碼 Data
 
-                    // 各線轉碼 Grp Data
-                    _lst.Where(x => x.wRptSection == _type).OrderBy(x => x.wLineGrp).ToList();
-                    var _grpRowLst = _lst.Where(x => x.wRptSection == _type).ToList().GroupBy(x => new { x.wLineGrp })
-                        .Select(cl => new {
-                            wLineGrp = cl.First().wLineGrp
-                        }).ToList();
+                    // 轉碼數 (萬) Total
 
-                    foreach (var _row in _grpRowLst) {
-                        _currentCol = _startCurrentCol;
+                    _type = "ALL_ROLLING";
+
+                    if (_lst.Where(x => x.wRptSection == _type && x.wLineGrp == "").Any()) {
                         _currentRow++;
+                        List<GetRptAccountingLineGrpRollingResult> _allRollingLst = _lst.Where(x => x.wRptSection == _type && x.wLineGrp == "").ToList();
+                        GetRptAccountingLineGrpRollingResult _row = _lst.Where(x => x.wRptSection == _type && x.wLineGrp == "").FirstOrDefault();
+                        _currentCol = _startCurrentCol;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _currentCol].Value = _row.wLineGrp;
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.wRolling_10K;
 
                         // Loop All Company List
                         foreach (var _col in _grpColLst.ToList().OrderBy(s => s.wColumnNo)) {
@@ -141,14 +147,178 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0";
-                            if (_lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
-                                _ws.Cells[_currentRow, _col.wColumnNo].Value = _lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
+                            if (_allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = _allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
                             } else {
                                 _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
                             }
                         }
+                        // Row Total
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+
+                        if (_allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp).Any()) {
+                            _ws.Cells[_currentRow, _lastCoumn].Value = _allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp).Sum(s => s.wRolling);
+                        } else {
+                            _ws.Cells[_currentRow, _lastCoumn].Value = 0;
+                        }
+
                         _currentRow++;
                     }
+
+                    // 各線轉碼 Grp Data
+
+                    _type = "LINEGRP";
+                    List<GetRptAccountingLineGrpRollingResult> _lineGrpLst = _lst.Where(x => x.wRptSection == _type).OrderBy(x => x.wLineGrp).ToList();
+
+                    foreach (var _row in _lst.Where(x => x.wRptSection == "LINEGRP_NAME").OrderBy(s => s.wRemark).ThenBy(x => x.wLineGrp).ToList()) {
+                        _currentCol = _startCurrentCol;
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Value = _row.wLineGrp;
+
+                        if (string.IsNullOrEmpty(_row.wRemark)) {
+                            // Loop All Company List
+                            foreach (var _col in _grpColLst.ToList().OrderBy(s => s.wColumnNo)) {
+
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0";
+                                if (_lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = _lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
+                                } else {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                                }
+                            }
+                            // Row Total
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                            if (_lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp).Any()) {
+                                _ws.Cells[_currentRow, _lastCoumn].Value = _lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp).Sum(s => s.wRolling);
+                            } else {
+                                _ws.Cells[_currentRow, _lastCoumn].Value = 0;
+                            }
+
+                        } else {
+                            _currentCol++;
+                            CellStyle _tmpStyle = new CellStyle();
+                            _tmpStyle.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            _tmpStyle.VerticalAlignment = VerticalAlignmentStyle.Center;
+                            _tmpStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightGray, Color.LightGray);
+                            _tmpStyle.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _tmpStyle.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _tmpStyle.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _tmpStyle.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _tmpStyle.WrapText = true;
+
+                            CellRange _mergedRange = _ws.Cells.GetSubrangeAbsolute(_currentRow, _currentCol, _currentRow, _lastCoumn - 1);
+                            _mergedRange.Merged = true;
+                            _mergedRange.Value = _row.wRemark;
+                            _mergedRange.Style = _tmpStyle;
+
+                            // Row Total
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                            _ws.Cells[_currentRow, _lastCoumn].Value = _row.wRolling;
+                        }
+
+
+                        _currentRow++;
+                    }
+
+                    // Off Line Counter
+                    _type = "OFFLINE_COUNTER";
+                    List<GetRptAccountingLineGrpRollingResult> _offLineCounterLst = _lst.Where(x => x.wRptSection == _type).OrderBy(x => x.wLineGrp).ToList();
+
+                    foreach (var _row in _lst.Where(x => x.wRptSection == "OFFLINE_COUNTER").OrderBy(x => x.wCompNo).ToList()) {
+                        _currentCol = _startCurrentCol;
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Value = _row.wLineGrp;
+
+                        _currentCol++;
+
+                        CellStyle _tmpStyle = new CellStyle();
+                        _tmpStyle.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _tmpStyle.VerticalAlignment = VerticalAlignmentStyle.Center;
+                        _tmpStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightGray, Color.LightGray);
+                        _tmpStyle.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _tmpStyle.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _tmpStyle.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _tmpStyle.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _tmpStyle.WrapText = true;
+
+                        CellRange _mergedRange = _ws.Cells.GetSubrangeAbsolute(_currentRow, _currentCol, _currentRow, _lastCoumn - 1);
+                        _mergedRange.Merged = true;
+                        _mergedRange.Value = _row.wRemark;
+                        _mergedRange.Style = _tmpStyle;
+
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                        _ws.Cells[_currentRow, _lastCoumn].Value = _row.wRolling;
+
+
+                        _currentRow++;
+                    }
+
+
+                    // 集團股東線
+                    _type = "GRPSHAREHOLDER";
+                    if (_lst.Where(x => x.wRptSection == _type && x.wLineGrp == "").Any()) {
+
+                        GetRptAccountingLineGrpRollingResult _row = _lst.Where(x => x.wRptSection == _type && x.wLineGrp == "").FirstOrDefault();
+                        List<GetRptAccountingLineGrpRollingResult> _grpShareholderLst = _lst.Where(x => x.wRptSection == _type && x.wLineGrp == "").ToList();
+                        _currentCol = _startCurrentCol;
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtGrpShareholder;
+
+                        // Loop All Company List
+                        foreach (var _col in _grpColLst.ToList().OrderBy(s => s.wColumnNo)) {
+
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0";
+                            if (_grpShareholderLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = _grpShareholderLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
+                            } else {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                            }
+                        }
+
+                        // Row Total
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                        _ws.Cells[_currentRow, _lastCoumn].Value = _grpShareholderLst.Sum(s => s.wRolling);
+
+                        _currentRow++;
+                    }
+
 
                     #endregion
 
