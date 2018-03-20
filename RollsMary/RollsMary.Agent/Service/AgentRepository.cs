@@ -1,10 +1,9 @@
 ﻿using RollsMary.Agent.AgentService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.ServiceModel;
-using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 
 
@@ -13,21 +12,9 @@ namespace RollsMary.Agent.Service {
     public class AgentRepository : IAgentRepository {
 
         private AgentServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
-
-            // Add by Jacky to fix security timestamp
-            CustomBinding _CustomBinding = new CustomBinding(_certBaseBinding);
-
-            SymmetricSecurityBindingElement security = _CustomBinding.Elements.Find<SymmetricSecurityBindingElement>();
-            TimeSpan _clockSkew = TimeSpan.FromMinutes(30);
-            security.LocalClientSettings.MaxClockSkew = _clockSkew;
-            security.LocalServiceSettings.MaxClockSkew = _clockSkew;
-            //------------------------------
-
-            AgentServiceClient _client = new AgentServiceClient(_CustomBinding, ConnectionSet.AgentEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<AgentService.IAgentService>.Configure(_client);
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            AgentServiceClient _client = new AgentServiceClient(_certBaseBinding, ConnectionSet.AgentEndpointAddress);
+            Share.Utils.ConfigureCustomBinding<IAgentService>(_client);
             return _client;
         }
 

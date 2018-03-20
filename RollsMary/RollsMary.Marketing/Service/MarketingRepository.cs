@@ -1,18 +1,16 @@
 ﻿using RollsMary.Marketing.MarketingService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.Service {
     public class MarketingRepository : IMarketingRepository {
 
         private MarketingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MarketingServiceClient _client = new MarketingServiceClient(_certBaseBinding, ConnectionSet.MarketingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MarketingService.IMarketingService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IMarketingService>(_client);
             return _client;
         }
 

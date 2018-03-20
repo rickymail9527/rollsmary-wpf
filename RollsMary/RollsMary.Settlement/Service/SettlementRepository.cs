@@ -1,20 +1,18 @@
 ﻿using RollsMary.Settlement.SettlementService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Settlement.Service {
     public class SettlementRepository : ISettlementRepository {
 
         private SettlementServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             SettlementServiceClient _client = new SettlementServiceClient(_certBaseBinding, ConnectionSet.SettlementEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<SettlementService.ISettlementService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ISettlementService>(_client);
             return _client;
         }
 

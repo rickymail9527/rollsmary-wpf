@@ -1,20 +1,18 @@
 ﻿using RollsMary.Master.MasterService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Master.Service {
     public class MasterRepository : IMasterRepository {
         private MasterServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MasterServiceClient _client = new MasterServiceClient(_certBaseBinding, ConnectionSet.MasterEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MasterService.IMasterService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IMasterService>(_client);
             return _client;
         }
 

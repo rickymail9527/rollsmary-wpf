@@ -1,4 +1,5 @@
 ﻿using RollsMary.Core.CoreService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
@@ -15,11 +16,9 @@ namespace RollsMary.Core.Service {
         }
 
         private CoreServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             CoreServiceClient _client = new CoreServiceClient(_certBaseBinding, ConnectionSet.CoreEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<CoreService.ICoreService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ICoreService>(_client);
             return _client;
         }
 

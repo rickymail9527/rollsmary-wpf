@@ -188,6 +188,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.Web", "RollsMary.Web\RollsMary.Web\RollsMary.Web.csproj", "{0B66C6AB-4F14-44AB-8DD1-AF7E5CDEADFE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.TeleBet", "RollsMary.TeleBet\RollsMary.TeleBet.csproj", "{6191C6E0-8A00-4C37-AC4B-5062FDE50A65}"
+	ProjectSection(ProjectDependencies) = postProject
+		{E39A806B-0999-47FF-9CB4-56D13B10A0E5} = {E39A806B-0999-47FF-9CB4-56D13B10A0E5}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.UO", "RollsMary.WebAPI.UO\RollsMary.WebAPI.UO.csproj", "{F6FA0690-F82B-4FF0-98E4-C95CD4717915}"
 EndProject

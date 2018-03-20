@@ -1,18 +1,15 @@
-﻿using RollsMary.Share.Global;
+﻿using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 using RollsMary.SMS.SMSOperateDbService;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.SMS.Service {
     public class SMSOperateDbRepository : ISMSOperateDbRepository {
         private SMSOperateDbServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
-            SMSOperateDbServiceClient _client = new SMSOperateDbServiceClient(_certBaseBinding,
-                ConnectionSet.SMSOperateDbEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<SMSOperateDbService.ISMSOperateDbService>.Configure(_client);
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            SMSOperateDbServiceClient _client = new SMSOperateDbServiceClient(_certBaseBinding, ConnectionSet.SMSOperateDbEndpointAddress);
+            Share.Utils.ConfigureCustomBinding<ISMSOperateDbService>(_client);
             return _client;
         }
 
@@ -21,7 +18,7 @@ namespace RollsMary.SMS.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTransferSMS(pRt, pIsResend, pIsSMSPreview);
-                } catch (Exception e) {  
+                } catch (Exception e) {
                     throw;
                 }
             }

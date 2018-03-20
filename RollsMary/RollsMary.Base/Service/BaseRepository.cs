@@ -3,7 +3,6 @@ using RollsMary.Share.Global;
 using System;
 using System.Data.Linq;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Base.Service {
@@ -11,11 +10,9 @@ namespace RollsMary.Base.Service {
     public class BaseRepository : IBaseRepository {
 
         private BaseServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             BaseServiceClient _client = new BaseServiceClient(_certBaseBinding, ConnectionSet.BaseEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<BaseService.IBaseService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IBaseService>(_client);
             return _client;
         }
 

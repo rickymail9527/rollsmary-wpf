@@ -1,17 +1,15 @@
 ﻿using RollsMary.Report.ReportService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Report.Service {
     public class ReportRepository : IReportRepository {
         private ReportServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             ReportServiceClient _client = new ReportServiceClient(_certBaseBinding, ConnectionSet.ReportEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<ReportService.IReportService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IReportService>(_client);
             return _client;
         }
 
