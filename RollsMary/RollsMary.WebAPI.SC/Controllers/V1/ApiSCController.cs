@@ -1,13 +1,13 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using RollsMary.Data.DataContext.CRMWebApiContext;
-using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Helpers;
-using RollsMary.Data.Infos.IVR;
-using RollsMary.Data.Infos.SMS;
-using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.RequestModels.SMS;
-using RollsMary.Data.RequestModels.WebApi;
+//using RollsMary.Data.DataContext.CRMWebApiContext;
+//using RollsMary.Data.DataContext.WebApiContext;
+//using RollsMary.Data.Helpers;
+//using RollsMary.Data.Infos.IVR;
+//using RollsMary.Data.Infos.SMS;
+//using RollsMary.Data.Infos.WebApi;
+//using RollsMary.Data.RequestModels.SMS;
+//using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
@@ -23,12 +23,17 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Xml.Linq;
-
+using RollsMary.WebAPI.SC.Service;
+using RollsMary.WebAPI.SC.DataContext;
+using RollsMary.Data.Infos.IVR;
+using RollsMary.Data.Infos.SMS;
+using RollsMary.WebAPI.SC.Models.RequestModel;
+using RollsMary.WebAPI.SC.DataContext.RequestModel;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
     public class ApiSCController : ApiController {
-        WebApiInfo _webApiInfo = new WebApiInfo();
+        Service.WebApiInfo _webApiInfo = new Service.WebApiInfo();
         SMSInfo _smsInfo = new SMSInfo();
         IVRInfo _IVRInfo = new IVRInfo();
 
@@ -193,7 +198,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             return _rtn;
                         } else {
 
-                            SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                            Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
                                 pTelNo = "+" + _rp.dial_code + "-" + _rp.tel,
                                 pAgentCodeIn = _rp.agentcodein,
                                 pResult = _resultLst.FirstOrDefault().wOneTimePassword,
@@ -779,7 +784,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                     _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
                                     _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
-                                    Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                    Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
                                     _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
                                     _rtn.wMsgNo = __errNo ?? 0;
@@ -861,12 +866,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         /// <param name="pData"></param>
         /// <returns></returns>
         [HttpPost]
-        public SC_SetResetOTP SetResetOTP(string pData) {
+        public SC_SetResetOTP SetResetOTP(string pData)
+        {
             {
                 SC_SetResetOTP _rtn = new SC_SetResetOTP();
 
                 bool _isValid = true;
-                try {
+                try
+                {
                     SetResetOTP _rp = JsonConvert.DeserializeObject<SetResetOTP>(pData);
 
                     string _test = "";
@@ -874,18 +881,24 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _test = GetHash("SCtest-success-m123456-dewDJmiafqb7VeSxOKtE1L3r2tMy6FA55UVMofxl6G5rBrL8mlahUf");
 
                     //checking parameters
-                    if (_rp != null) {
-                        if (String.IsNullOrEmpty(_rp.license_key)) {
+                    if (_rp != null)
+                    {
+                        if (String.IsNullOrEmpty(_rp.license_key))
+                        {
                             _rtn.wMsgNo = 20000001;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: license_key; ";
                             _isValid = false;
-                        } else if (string.IsNullOrEmpty(_rp.sys_source)) {
+                        }
+                        else if (string.IsNullOrEmpty(_rp.sys_source))
+                        {
                             _rtn.wMsgNo = 20000002;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: sys_source ";
                             _isValid = false;
-                        } else if (string.IsNullOrEmpty(_rp.wRequestID.ToString())) {
+                        }
+                        else if (string.IsNullOrEmpty(_rp.wRequestID.ToString()))
+                        {
                             _rtn.wMsgNo = 20000007;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: wRequestID ";
@@ -893,20 +906,26 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
                     }
 
-                    if (_isValid) {
+                    if (_isValid)
+                    {
 
                         List<SC_SetResetOTPResult> _resultLst = _webApiInfo.SC_SetResetOTP(_rp.license_key, _rp.sys_source, _rp.wRequestID, ref __errNo, ref __errMsg);
 
-                        if (__errNo != 0) {
+                        if (__errNo != 0)
+                        {
                             _rtn.wMsgNo = __errNo ?? 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += __errMsg;
                             _isValid = false;
                             return _rtn;
-                        } else {
-                            if (_resultLst.Count > 0) {
+                        }
+                        else
+                        {
+                            if (_resultLst.Count > 0)
+                            {
                                 SC_SetResetOTPResult _rec = _resultLst.FirstOrDefault();
-                                SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                                Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt()
+                                {
                                     pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
                                     pAgentCodeIn = _rec.wAgentCodeIn,
                                     pResult = _resultLst.FirstOrDefault().wOneTimePassword,
@@ -920,7 +939,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                                 _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
                                 _rtn.wMsg = _smsResultMsg == "OK" ? "Success" : _smsResultMsg;
-                            } else {
+                            }
+                            else
+                            {
                                 _rtn.wMsgNo = 20000012;
                                 _rtn.wSuccess = false;
                                 _rtn.wMsg = "Unexpected Error: No record return";
@@ -928,7 +949,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
                     }
-                } catch (Exception ex) {
+                }
+                catch (Exception ex)
+                {
                     _rtn.ThrowException(ex);
                 }
                 return _rtn;
@@ -938,32 +961,42 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 1.4 Get The Request ID  Remain Time (in Seconds)
         [HttpPost]
-        public SC_GetRequestIDRemainTime GetRequestIDRemainTime(SC_GetRequestIDRemainTimeRt _rp) {
+        public SC_GetRequestIDRemainTime GetRequestIDRemainTime(SC_GetRequestIDRemainTimeRt _rp)
+        {
             SC_GetRequestIDRemainTime _rtn = new SC_GetRequestIDRemainTime();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp != null) {
-                    if (_rp.RequestId == null) {
+                if (_rp != null)
+                {
+                    if (_rp.RequestId == null)
+                    {
                         _rtn.wMsgNo = 4;
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: Request ID;";
                         _isValid = false;
                     }
-                } else if (_rp == null) {
+                }
+                else if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
+                if (_isValid)
+                {
                     SC_GetRequestIDRemainTimeResult _resultLst = _webApiInfo.SC_GetRequestIDRemainTime(_rp, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
+                    if (_resultLst != null)
+                    {
                         _rtn.RemainTime = _resultLst.wRemainTime ?? 0;
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.RemainTime = 0;
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
@@ -971,7 +1004,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -979,22 +1014,29 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.1 Get Service Counter (CRM) 服務櫃台
         [HttpPost]
-        public SC_GetServiceCounterRtn GetServiceCounter(SC_GetServiceCounterRt _rp) {
+        public SC_GetServiceCounterRtn GetServiceCounter(SC_GetServiceCounterRt _rp)
+        {
             SC_GetServiceCounterRtn _rtn = new SC_GetServiceCounterRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    List<SC_GetServiceCounterResult> _resultLst = _webApiInfo.SC_GetServiceCounter(_rp, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetServiceCounterResult rc in _resultLst) {
-                            _rtn.data.Add(new SC_GetServiceCounter_Data() {
+                if (_isValid)
+                {
+                    List<DataContext.SC_GetServiceCounterResult> _resultLst = _webApiInfo.SC_GetServiceCounter(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetServiceCounterResult rc in _resultLst)
+                        {
+                            _rtn.data.Add(new SC_GetServiceCounter_Data()
+                            {
                                 wServiceCounterRid = rc.RowID,
                                 wName = rc.wName,
                                 wSeqNo = rc.wSeqNo
@@ -1003,14 +1045,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1018,22 +1064,29 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.2 Get RollsMary Department
         [HttpPost]
-        public SC_GetDepartmentRtn GetDepartment(SC_GetDepartmentRt _rp) {
+        public SC_GetDepartmentRtn GetDepartment(SC_GetDepartmentRt _rp)
+        {
             SC_GetDepartmentRtn _rtn = new SC_GetDepartmentRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    List<SC_GetDepartmentResult> _resultLst = _webApiInfo.SC_GetDepartment(_rp, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetDepartmentResult rc in _resultLst) {
-                            _rtn.data.Add(new SC_GetDepartment_Data() {
+                if (_isValid)
+                {
+                    List<DataContext.SC_GetDepartmentResult> _resultLst = _webApiInfo.SC_GetDepartment(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetDepartmentResult rc in _resultLst)
+                        {
+                            _rtn.data.Add(new SC_GetDepartment_Data()
+                            {
                                 wCode = rc.wCode,
                                 wName = rc.wName,
                                 wSeqNo = rc.wSeqNo
@@ -1042,14 +1095,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1057,22 +1114,29 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.3 Get RollsMary User List
         [HttpPost]
-        public SC_GetUserListRtn GetUserList(SC_GetUserListRt _rp) {
+        public SC_GetUserListRtn GetUserList(SC_GetUserListRt _rp)
+        {
             SC_GetUserListRtn _rtn = new SC_GetUserListRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    List<SC_GetUserListResult> _resultLst = _webApiInfo.SC_GetUserList(_rp, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetUserListResult rc in _resultLst) {
-                            _rtn.data.Add(new SC_GetUserList_Data() {
+                if (_isValid)
+                {
+                    List<DataContext.SC_GetUserListResult> _resultLst = _webApiInfo.SC_GetUserList(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetUserListResult rc in _resultLst)
+                        {
+                            _rtn.data.Add(new SC_GetUserList_Data()
+                            {
                                 wUsrRid = rc.RowID,
                                 wName = rc.wName,
                                 wADAccount = rc.wADAccount,
@@ -1082,14 +1146,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1097,37 +1165,46 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.4 Get Advice and Requirement Type
         [HttpPost]
-        public SC_GetAdviceTypeRtn GetAdviceType(SC_GetAdviceTypeRt _rp) {
+        public SC_GetAdviceTypeRtn GetAdviceType(SC_GetAdviceTypeRt _rp)
+        {
             SC_GetAdviceTypeRtn _rtn = new SC_GetAdviceTypeRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
+                if (_isValid)
+                {
                     List<SC_LookUpByTypeModel> _typeLst = new List<SC_LookUpByTypeModel>();
 
                     _typeLst.Add(new SC_LookUpByTypeModel() { wType = "ADVICE_TYPE" });
                     _typeLst.Add(new SC_LookUpByTypeModel() { wType = "ADVICE_SUB_TYPE" });
 
-                    SC_GetLookUpByTypeListRt _rt = new SC_GetLookUpByTypeListRt() {
+                    SC_GetLookUpByTypeListRt _rt = new SC_GetLookUpByTypeListRt()
+                    {
                         Type_Data = _typeLst,
                         wLangCd = _rp.wLangCd
                     };
 
-                    List<SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetLookUpByTypeListResult rc in _resultLst.Where(q => q.wParentCode == "")) {
+                    List<DataContext.SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetLookUpByTypeListResult rc in _resultLst.Where(q => q.wParentCode == ""))
+                        {
                             List<SC_AdviceSubTypeList_Data> _subType = new List<SC_AdviceSubTypeList_Data>();
-                            foreach (SC_GetLookUpByTypeListResult _sub in _resultLst.Where(q => q.wParentCode == rc.wCode)) {
+                            foreach (DataContext.SC_GetLookUpByTypeListResult _sub in _resultLst.Where(q => q.wParentCode == rc.wCode))
+                            {
                                 _subType.Add(new SC_AdviceSubTypeList_Data() { wSubTypeCode = _sub.wCode, wSubTypeName = _sub.wTitle });
                             }
 
-                            _rtn.Type_data.Add(new SC_AdviceTypeList_Data() {
+                            _rtn.Type_data.Add(new SC_AdviceTypeList_Data()
+                            {
                                 wTypeCode = rc.wCode,
                                 wTypeName = rc.wTitle,
                                 SubType_data = _subType
@@ -1136,14 +1213,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1151,28 +1232,36 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.5 Get Task Sheet Type List (CRM)
         [HttpPost]
-        public SC_GetTaskSheetTypeRtn GetTaskSheetType(SC_GetTaskSheetTypeRt _rp) {
+        public SC_GetTaskSheetTypeRtn GetTaskSheetType(SC_GetTaskSheetTypeRt _rp)
+        {
             SC_GetTaskSheetTypeRtn _rtn = new SC_GetTaskSheetTypeRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
+                if (_isValid)
+                {
 
-                    List<SC_GetTaskSheetTypeListResult> _resultLst = _webApiInfo.SC_GetTaskSheetTypeList(_rp, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetTaskSheetTypeListResult rc in _resultLst.Where(q => q.wParentCode == "")) {
+                    List<DataContext.SC_GetTaskSheetTypeListResult> _resultLst = _webApiInfo.SC_GetTaskSheetTypeList(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetTaskSheetTypeListResult rc in _resultLst.Where(q => q.wParentCode == ""))
+                        {
                             List<SC_TaskSheetSubTypeList_Data> _subType = new List<SC_TaskSheetSubTypeList_Data>();
-                            foreach (SC_GetTaskSheetTypeListResult _sub in _resultLst.Where(q => q.wParentCode == rc.wCode)) {
+                            foreach (DataContext.SC_GetTaskSheetTypeListResult _sub in _resultLst.Where(q => q.wParentCode == rc.wCode))
+                            {
                                 _subType.Add(new SC_TaskSheetSubTypeList_Data() { wSubTypeCode = _sub.wCode, wSubTypeName = _sub.wTitle });
                             }
 
-                            _rtn.Type_data.Add(new SC_TaskSheetTypeList_Data() {
+                            _rtn.Type_data.Add(new SC_TaskSheetTypeList_Data()
+                            {
                                 wTypeCode = rc.wCode,
                                 wTypeName = rc.wTitle,
                                 wDepartmentCode = rc.wDepartmentCode,
@@ -1183,14 +1272,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1198,22 +1291,29 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.6 Get RollsMary Company List
         [HttpPost]
-        public SC_GetCompanyListRtn GetCompanyList(SC_GetCompanyListRt _rp) {
+        public SC_GetCompanyListRtn GetCompanyList(SC_GetCompanyListRt _rp)
+        {
             SC_GetCompanyListRtn _rtn = new SC_GetCompanyListRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    List<SC_GetCompanyListResult> _resultLst = _webApiInfo.SC_GetCompanyList(_rp, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetCompanyListResult rc in _resultLst) {
-                            _rtn.data.Add(new SC_GetCompanyList_Data() {
+                if (_isValid)
+                {
+                    List<DataContext.SC_GetCompanyListResult> _resultLst = _webApiInfo.SC_GetCompanyList(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetCompanyListResult rc in _resultLst)
+                        {
+                            _rtn.data.Add(new SC_GetCompanyList_Data()
+                            {
                                 wCompNo = rc.wCompNo,
                                 wName = rc.wName,
                                 wSortSeq = rc.wSortSeq
@@ -1222,14 +1322,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1237,32 +1341,40 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.7 Get Complaint Type and Channel (CRM)
         [HttpPost]
-        public SC_GetComplaintTypeAndChannelRtn GetComplaintTypeAndChannel(SC_GetComplaintTypeAndChannelRt _rp) {
+        public SC_GetComplaintTypeAndChannelRtn GetComplaintTypeAndChannel(SC_GetComplaintTypeAndChannelRt _rp)
+        {
             SC_GetComplaintTypeAndChannelRtn _rtn = new SC_GetComplaintTypeAndChannelRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
+                if (_isValid)
+                {
                     List<SC_LookUpByTypeModel> _typeLst = new List<SC_LookUpByTypeModel>();
 
                     _typeLst.Add(new SC_LookUpByTypeModel() { wType = "COMPLAINT_FROM" });
                     _typeLst.Add(new SC_LookUpByTypeModel() { wType = "COMPLAINT_CATEGORY" });
 
-                    SC_GetLookUpByTypeListRt _rt = new SC_GetLookUpByTypeListRt() {
+                    SC_GetLookUpByTypeListRt _rt = new SC_GetLookUpByTypeListRt()
+                    {
                         Type_Data = _typeLst,
                         wLangCd = _rp.wLangCd
                     };
 
-                    List<SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
-                    if (_resultLst != null) {
-                        foreach (SC_GetLookUpByTypeListResult rc in _resultLst.OrderBy(s => s.wType).ThenBy(y => y.wCode)) {
-                            _rtn.data.Add(new SC_GetComplaintTypeAndChannel_Data() {
+                    List<DataContext.SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
+                    if (_resultLst != null)
+                    {
+                        foreach (DataContext.SC_GetLookUpByTypeListResult rc in _resultLst.OrderBy(s => s.wType).ThenBy(y => y.wCode))
+                        {
+                            _rtn.data.Add(new SC_GetComplaintTypeAndChannel_Data()
+                            {
                                 wType = rc.wType,
                                 wCode = rc.wCode,
                                 wName = rc.wTitle
@@ -1271,14 +1383,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1287,29 +1403,35 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
         [HttpPost]
-        public GetGrpAdviceAndReqRtn GetGrpAdviceAndReq(SC_GetAdviceAndReqRt _rp) {
+        public GetGrpAdviceAndReqRtn GetGrpAdviceAndReq(SC_GetAdviceAndReqRt _rp)
+        {
             GetGrpAdviceAndReqRtn _rtn = new GetGrpAdviceAndReqRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    var Task1 = new Task<List<SC_GetAdviceAndReqResult>>(() => _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg));
-                    var Task2 = new Task<List<SC_GetTaskSheetByRelatedRidResult>>(() => _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg));
+                if (_isValid)
+                {
+                    var Task1 = new Task<List<DataContext.SC_GetAdviceAndReqResult>>(() => _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg));
+                    var Task2 = new Task<List<DataContext.SC_GetTaskSheetByRelatedRidResult>>(() => _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg));
                     Task1.Start();
                     Task2.Start();
                     Task.WaitAll(Task1, Task2);
-                    List<SC_GetAdviceAndReqResult> _hdrLst = Task1.Result;
-                    List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = Task2.Result;
+                    List<DataContext.SC_GetAdviceAndReqResult> _hdrLst = Task1.Result;
+                    List<DataContext.SC_GetTaskSheetByRelatedRidResult> _dtlLst = Task2.Result;
 
-                    if (_hdrLst != null) {
-                        SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
-                        _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
+                    if (_hdrLst != null)
+                    {
+                        DataContext.SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
+                        _rtn.Advice_Req_Data.Add(new AdviceReqList_Data()
+                        {
                             RowID = hdr.RowID,
                             wAim = hdr.wAim,
                             wDate = hdr.wDate,
@@ -1324,9 +1446,12 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         });
 
 
-                        if (_dtlLst != null && _dtlLst.Count > 0) {
-                            foreach (SC_GetTaskSheetByRelatedRidResult _rc in _dtlLst) {
-                                _rtn.TaskSheet_Data.Add(new TaskSheetList_Data() {
+                        if (_dtlLst != null && _dtlLst.Count > 0)
+                        {
+                            foreach (DataContext.SC_GetTaskSheetByRelatedRidResult _rc in _dtlLst)
+                            {
+                                _rtn.TaskSheet_Data.Add(new TaskSheetList_Data()
+                                {
                                     RowID = _rc.RowID,
                                     wCounterRid = _rc.wCounterRid,
                                     wDeptCd = _rc.wDeptCd,
@@ -1346,14 +1471,18 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
@@ -1361,29 +1490,35 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
         [HttpPost]
-        public GetComplaintAndFollowRtn GetComplaintAndFollow(SC_GetComplaintRt _rp) {
+        public GetComplaintAndFollowRtn GetComplaintAndFollow(SC_GetComplaintRt _rp)
+        {
             GetComplaintAndFollowRtn _rtn = new GetComplaintAndFollowRtn();
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (_rp == null) {
+                if (_rp == null)
+                {
                     _rtn.wMsgNo = 2;
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
-                if (_isValid) {
-                    var Task1 = new Task<List<SC_GetComplaintResult>>(() => _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg));
-                    var Task2 = new Task<List<SC_GetComplaintFollowByComplaintRidResult>>(() => _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg));
+                if (_isValid)
+                {
+                    var Task1 = new Task<List<DataContext.SC_GetComplaintResult>>(() => _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg));
+                    var Task2 = new Task<List<DataContext.SC_GetComplaintFollowByComplaintRidResult>>(() => _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg));
                     Task1.Start();
                     Task2.Start();
                     Task.WaitAll(Task1, Task2);
-                    List<SC_GetComplaintResult> _hdrLst = Task1.Result;
-                    List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = Task2.Result;
+                    List<DataContext.SC_GetComplaintResult> _hdrLst = Task1.Result;
+                    List<DataContext.SC_GetComplaintFollowByComplaintRidResult> _dtlLst = Task2.Result;
 
-                    if (_hdrLst != null) {
-                        SC_GetComplaintResult hdr = _hdrLst.FirstOrDefault();
-                        _rtn.Complaint_Data.Add(new ComplaintList_Data() {
+                    if (_hdrLst != null)
+                    {
+                        DataContext.SC_GetComplaintResult hdr = _hdrLst.FirstOrDefault();
+                        _rtn.Complaint_Data.Add(new ComplaintList_Data()
+                        {
                             RowID = hdr.RowID,
                             wTranDt = hdr.wTranDt,
                             wAgentCodeIn = hdr.wAgentCodeIn,
@@ -1408,9 +1543,12 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         });
 
 
-                        if (_dtlLst != null && _dtlLst.Count > 0) {
-                            foreach (SC_GetComplaintFollowByComplaintRidResult _rc in _dtlLst) {
-                                _rtn.Follow_Data.Add(new FollowList_Data() {
+                        if (_dtlLst != null && _dtlLst.Count > 0)
+                        {
+                            foreach (DataContext.SC_GetComplaintFollowByComplaintRidResult _rc in _dtlLst)
+                            {
+                                _rtn.Follow_Data.Add(new FollowList_Data()
+                                {
                                     RowID = _rc.RowID,
                                     wTranDt = _rc.wTranDt,
                                     wFollowBy = _rc.wFollowBy,
@@ -1426,64 +1564,85 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsgNo = __errNo ?? 0;
                         _rtn.wMsg = __errMsg;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wSuccess = false;
                         _rtn.wMsgNo = 998;
                         _rtn.wMsg += "No Record";
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
         }
+
+
         /// <summary>
         /// 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
         /// </summary>
         /// <param name="pData"></param>
         /// <returns></returns>
         [HttpPost]
-        public SC_SetGrpAdviceAndReqRtn SetGrpAdviceAndReq(SC_SetGrpAdviceAndReqRt _rt) {
+        public SC_SetGrpAdviceAndReqRtn SetGrpAdviceAndReq(SC_SetGrpAdviceAndReqRt _rt)
+        {
             {
                 SC_SetGrpAdviceAndReqRtn _rtn = new SC_SetGrpAdviceAndReqRtn();
                 string[] _status = new string[] { "CANCEL", "CLOSE", "INPROGRESS", "OPEN", "REJECT" };
                 string[] _isYesNo = new string[] { "Y", "N" };
                 string[] _tasksheetStatus = new string[] { "C", "CL", "P" };
                 bool _isValid = true;
-                try {
+                try
+                {
                     //checking parameters
-                    if (_rt != null) {
-                        if (_rt.Advice_Req_Data != null && _rt.Advice_Req_Data.Count > 1) {
+                    if (_rt != null)
+                    {
+                        if (_rt.Advice_Req_Data != null && _rt.Advice_Req_Data.Count > 1)
+                        {
                             _rtn.wMsgNo = 302;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Not allow more than one row for Advice_Req_Data";
                             _isValid = false;
-                        } else if (_rt.Advice_Req_Data != null && !_isYesNo.Contains(_rt.Advice_Req_Data.FirstOrDefault().wIsHighPriority)) {
+                        }
+                        else if (_rt.Advice_Req_Data != null && !_isYesNo.Contains(_rt.Advice_Req_Data.FirstOrDefault().wIsHighPriority))
+                        {
                             _rtn.wMsgNo = 314;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Invalid Y/N" + " - wIsHighPriority";
                             _isValid = false;
-                        } else if (_rt.Advice_Req_Data != null && !_status.Contains(_rt.Advice_Req_Data.FirstOrDefault().wAdviceStatus)) {
+                        }
+                        else if (_rt.Advice_Req_Data != null && !_status.Contains(_rt.Advice_Req_Data.FirstOrDefault().wAdviceStatus))
+                        {
                             _rtn.wMsgNo = 311;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Invalid Advice Status Code";
                             _isValid = false;
-                        } else if (_rt.Advice_Req_Data == null) {
+                        }
+                        else if (_rt.Advice_Req_Data == null)
+                        {
                             _rtn.wMsgNo = 310;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Missing Advice_Req_Data";
                             _isValid = false;
                         }
-                        if (_rt.TaskSheet_Data != null) {
-                            foreach (SC_TaskSheetModel rc in _rt.TaskSheet_Data) {
-                                if (!_tasksheetStatus.Contains(rc.wTaskSheetStatus)) {
+                        if (_rt.TaskSheet_Data != null)
+                        {
+                            foreach (SC_TaskSheetModel rc in _rt.TaskSheet_Data)
+                            {
+                                if (!_tasksheetStatus.Contains(rc.wTaskSheetStatus))
+                                {
                                     _rtn.wMsgNo = 313;
                                     _rtn.wSuccess = false;
                                     _rtn.wMsg += "CRM - Invalid Task Sheet Status Code";
                                     _isValid = false;
                                     break;
-                                } else if (!_isYesNo.Contains(rc.wIsInhouse)) {
+                                }
+                                else if (!_isYesNo.Contains(rc.wIsInhouse))
+                                {
                                     _rtn.wMsgNo = 314;
                                     _rtn.wSuccess = false;
                                     _rtn.wMsg += "Invalid Y/N" + " - wIsInhouse";
@@ -1492,20 +1651,27 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             }
                         }
                     }
-                    if (_isValid) {
+                    if (_isValid)
+                    {
 
-                        List<SC_SetGrpAdviceAndReqResult> _resultLst = _webApiInfo.SC_SetGrpAdviceAndReq(_rt, ref __errNo, ref __errMsg);
+                        List<DataContext.SC_SetGrpAdviceAndReqResult> _resultLst = _webApiInfo.SC_SetGrpAdviceAndReq(_rt, ref __errNo, ref __errMsg);
 
-                        if (__errNo != 0) {
+                        if (__errNo != 0)
+                        {
                             _rtn.wMsgNo = __errNo ?? 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += __errMsg;
                             _isValid = false;
                             return _rtn;
-                        } else {
-                            if (_resultLst.Count > 0) {
-                                foreach (SC_SetGrpAdviceAndReqResult _rc in _resultLst) {
-                                    _rtn.data.Add(new SC_SetGrpAdviceReq_Data {
+                        }
+                        else
+                        {
+                            if (_resultLst.Count > 0)
+                            {
+                                foreach (DataContext.SC_SetGrpAdviceAndReqResult _rc in _resultLst)
+                                {
+                                    _rtn.data.Add(new SC_SetGrpAdviceReq_Data
+                                    {
                                         wDataSetName = _rc.wDataSetName,
                                         wRefRowID = (long)_rc.wRefRowID,
                                         wResponseType = _rc.wResponseType
@@ -1514,7 +1680,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 _rtn.wMsgNo = 0;
                                 _rtn.wSuccess = true;
                                 _rtn.wMsg = "Success";
-                            } else {
+                            }
+                            else
+                            {
                                 _rtn.wMsgNo = 20000012;
                                 _rtn.wSuccess = false;
                                 _rtn.wMsg = "Unexpected Error: No record return";
@@ -1522,7 +1690,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
                     }
-                } catch (Exception ex) {
+                }
+                catch (Exception ex)
+                {
                     _rtn.ThrowException(ex);
                 }
                 return _rtn;
@@ -1536,49 +1706,67 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         /// <param name="pData"></param>
         /// <returns></returns>
         [HttpPost]
-        public SC_SetComplaintAndFollowRtn SetComplaintAndFollow(SC_SetComplaintAndFollowRt _rt) {
+        public SC_SetComplaintAndFollowRtn SetComplaintAndFollow(SC_SetComplaintAndFollowRt _rt)
+        {
             {
                 SC_SetComplaintAndFollowRtn _rtn = new SC_SetComplaintAndFollowRtn();
                 string[] _status = new string[] { "CANCEL", "RESOLVED", "PROGRESS", "UNTREATED" };
                 string[] _commonStatus = new string[] { "A", "T" };
                 bool _isValid = true;
-                try {
+                try
+                {
                     //checking parameters
-                    if (_rt != null) {
-                        if (_rt.Complaint_Data != null && _rt.Complaint_Data.Count > 1) {
+                    if (_rt != null)
+                    {
+                        if (_rt.Complaint_Data != null && _rt.Complaint_Data.Count > 1)
+                        {
                             _rtn.wMsgNo = 302;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Not allow more than one row for Complaint_Data";
                             _isValid = false;
-                        } else if (_rt.Complaint_Data != null && !_status.Contains(_rt.Complaint_Data.FirstOrDefault().wComplaintStatus)) {
+                        }
+                        else if (_rt.Complaint_Data != null && !_status.Contains(_rt.Complaint_Data.FirstOrDefault().wComplaintStatus))
+                        {
                             _rtn.wMsgNo = 312;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Invalid Complaint Status Code";
                             _isValid = false;
-                        } else if (_rt.Complaint_Data == null) {
+                        }
+                        else if (_rt.Complaint_Data == null)
+                        {
                             _rtn.wMsgNo = 309;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Missing Complaint_Data";
                             _isValid = false;
-                        } else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wReceivedDeptCd) && _rt.Complaint_Data.FirstOrDefault().wReceivedBy > 0) {
+                        }
+                        else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wReceivedDeptCd) && _rt.Complaint_Data.FirstOrDefault().wReceivedBy > 0)
+                        {
                             _rtn.wMsgNo = 323;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Missing Received Department Code for Received Staff";
                             _isValid = false;
-                        } else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wComplainDeptCd) && _rt.Complaint_Data.FirstOrDefault().wComplainBy > 0) {
+                        }
+                        else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wComplainDeptCd) && _rt.Complaint_Data.FirstOrDefault().wComplainBy > 0)
+                        {
                             _rtn.wMsgNo = 324;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Missing Complaint Department Code for Complaint Staff";
                             _isValid = false;
-                        } else if (_rt.Follow_Data != null) {
-                            foreach (SC_ComplaintFollowModel rc in _rt.Follow_Data) {
-                                if (!_commonStatus.Contains(rc.wStatus)) {
+                        }
+                        else if (_rt.Follow_Data != null)
+                        {
+                            foreach (SC_ComplaintFollowModel rc in _rt.Follow_Data)
+                            {
+                                if (!_commonStatus.Contains(rc.wStatus))
+                                {
                                     _rtn.wMsgNo = 315;
                                     _rtn.wSuccess = false;
                                     _rtn.wMsg += "Invalid A/T" + " - wStatus";
                                     _isValid = false;
                                     break;
-                                } else if (string.IsNullOrEmpty(rc.wFollowDeptCd) && rc.wFollowBy > 0) {
+                                }
+                                else if (string.IsNullOrEmpty(rc.wFollowDeptCd) && rc.wFollowBy > 0)
+                                {
                                     _rtn.wMsgNo = 325;
                                     _rtn.wSuccess = false;
                                     _rtn.wMsg += "CRM - Missing Follow up Department Code for Follow Staff";
@@ -1589,20 +1777,27 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
                     }
 
-                    if (_isValid) {
+                    if (_isValid)
+                    {
 
-                        List<SC_SetComplaintAndFollowResult> _resultLst = _webApiInfo.SC_SetComplaintAndFollow(_rt, ref __errNo, ref __errMsg);
+                        List<DataContext.SC_SetComplaintAndFollowResult> _resultLst = _webApiInfo.SC_SetComplaintAndFollow(_rt, ref __errNo, ref __errMsg);
 
-                        if (__errNo != 0) {
+                        if (__errNo != 0)
+                        {
                             _rtn.wMsgNo = __errNo ?? 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += __errMsg;
                             _isValid = false;
                             return _rtn;
-                        } else {
-                            if (_resultLst.Count > 0) {
-                                foreach (SC_SetComplaintAndFollowResult _rc in _resultLst) {
-                                    _rtn.data.Add(new SC_SetComplaintAndFollow_Data {
+                        }
+                        else
+                        {
+                            if (_resultLst.Count > 0)
+                            {
+                                foreach (DataContext.SC_SetComplaintAndFollowResult _rc in _resultLst)
+                                {
+                                    _rtn.data.Add(new SC_SetComplaintAndFollow_Data
+                                    {
                                         wDataSetName = _rc.wDataSetName,
                                         wRefRowID = (long)_rc.wRefRowID,
                                         wResponseType = _rc.wResponseType
@@ -1611,7 +1806,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 _rtn.wMsgNo = 0;
                                 _rtn.wSuccess = true;
                                 _rtn.wMsg = "Success";
-                            } else {
+                            }
+                            else
+                            {
                                 _rtn.wMsgNo = 20000012;
                                 _rtn.wSuccess = false;
                                 _rtn.wMsg = "Unexpected Error: No record return";
@@ -1619,7 +1816,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
                     }
-                } catch (Exception ex) {
+                }
+                catch (Exception ex)
+                {
                     _rtn.ThrowException(ex);
                 }
                 return _rtn;
@@ -1691,12 +1890,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         //}
 
         /// <summary>
-        /// 1.5 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+        /// 3.3 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
         /// </summary>
         /// <param name="pData"></param>
         /// <returns></returns>
         [HttpPost]
-        public SC_SetResetAgentLockRtn SetResetAgentLock(string pData) {
+        public SC_SetResetAgentLockRtn SetResetAgentLock(string pData)
+        {
             {
 
                 bool _isValid = true;
@@ -1704,27 +1904,34 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 SC_SetResetAgentLockRt _rt = JsonConvert.DeserializeObject<SC_SetResetAgentLockRt>(pData);
 
                 SC_SetResetAgentLockRtn _rtn = new SC_SetResetAgentLockRtn();
-                try {
+                try
+                {
                     //checking parameters
-                    if (_rt != null) {
-                        if (string.IsNullOrEmpty(_rt.agent_codein)) {
+                    if (_rt != null)
+                    {
+                        if (string.IsNullOrEmpty(_rt.agent_codein))
+                        {
                             _rtn.wMsgNo = 301;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: agent_codein";
                             _isValid = false;
                         }
                     }
-                    if (_isValid) {
+                    if (_isValid)
+                    {
 
                         SC_SetResetAgentLockResult _resultLst = _webApiInfo.SC_SetResetAgentLock(_rt.agent_codein, _rt.agent_codein_auth, ref __errNo, ref __errMsg);
 
-                        if (__errNo != 0) {
+                        if (__errNo != 0)
+                        {
                             _rtn.wMsgNo = __errNo ?? 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += __errMsg;
                             _isValid = false;
                             return _rtn;
-                        } else {
+                        }
+                        else
+                        {
 
                             _rtn.wMsgNo = 0;
                             _rtn.wSuccess = true;
@@ -1733,7 +1940,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
                     }
-                } catch (Exception ex) {
+                }
+                catch (Exception ex)
+                {
                     _rtn.ThrowException(ex);
                 }
                 return _rtn;

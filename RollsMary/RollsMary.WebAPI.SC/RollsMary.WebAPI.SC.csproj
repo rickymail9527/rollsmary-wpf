@@ -101,12 +101,47 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V1\ApiSCController.cs" />
     <Compile Include="Controllers\V2\APISCController.cs" />
+    <Compile Include="DataContext\ApiSC.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ApiSC.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\CRMApiSC.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CRMApiSC.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RequestModel\OP_GetSysTable_ByItemCodeRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetAdviceAndReqRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetAdviceTypeRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetCompanyListRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetComplaintFollowByComplaintRidRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetComplaintRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetComplaintTypeAndChannelRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetDepartmentRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetLookUpByTypeListRt.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\ApiSCModels.cs" />
+    <Compile Include="Models\RequestModel\BaseListRt.cs" />
+    <Compile Include="Models\RequestModel\GetSysTable_ByItemCodeRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetComapnyListRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetRequestIDRemainTimeRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetServiceCounterRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetTaskSheetByRelatedRidRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetTaskSheetTypeRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetUserListRt.cs" />
+    <Compile Include="Models\RequestModel\SC_SetComplaintAndFollowRt.cs" />
+    <Compile Include="Models\RequestModel\SC_SetGrpAdviceAndReqRt.cs" />
+    <Compile Include="Models\RequestModel\SC_SetResetAgentLockRt.cs" />
+    <Compile Include="Models\RequestModel\SUN_SetTransferCentreRt.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\AcsUtils.cs" />
+    <Compile Include="Service\WebApiInfo.cs" />
+    <Compile Include="Service\WebApiInfo_SC.cs" />
+    <Compile Include="Service\WebApiInfo_SUNCRM.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -129,7 +164,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
       <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
@@ -139,6 +174,31 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="NLog.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DataContext\ApiSC.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>ApiSC.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\ApiSC.dbml.layout">
+      <DependentUpon>ApiSC.dbml</DependentUpon>
+    </None>
+    <Content Include="DataContext\CRMApiSC.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>CRMApiSC.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\CRMApiSC.dbml.layout">
+      <DependentUpon>CRMApiSC.dbml</DependentUpon>
+    </None>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
