@@ -865,10 +865,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
                     // List<SUN_GetAgentNetPointInHKDResult> _resultLst = _webApiInfo.SUN_GetAgentNetPointInHKD(_rp, ref __errMsg);
-                    if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
-                        _lineGrp = _agent.wLineGrp;
-                    }
+                    //if (!string.IsNullOrEmpty(_rp.agent_codein)) {
+                    //    GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                    //    _lineGrp = _agent.wLineGrp;
+                    //}
                     GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
                         pAgentCodeIn = _rp.agent_codein,
                         pLineGrp = _lineGrp,
@@ -886,7 +886,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
                         List<AgentNetPointInHKD> _result = (from o in _resultLst
                                                             group o by new { o.wType, o.wAgentCodeIn, o.wCurrCode } into g
-                                                            where g.Key.wType == "SHARE_POINT_REMAIN"
+                                                            where g.Key.wType == "SHARE_POINT_REMAIN" || g.Key.wType == "NON_SHARE_REMAIN"
                                                             select new AgentNetPointInHKD() {
                                                                 agent_codein = g.Key.wAgentCodeIn,
                                                                 currency_code = "HKD",
