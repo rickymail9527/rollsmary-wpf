@@ -591,7 +591,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             try {
                 GetAgentExpensesRp _rtn = await __repository.GetAgentExpensesAsync(_rt);
-                if (_rtn.wData != null) {
+                if (_rtn.wData != null && _rtn.wData.Count() > 0) {
                     UcCRMBarAgentExpensesViewModel.wAvgExpAmtHKD
                         = (_rtn.wData.FirstOrDefault().wAvgExpAmtHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_TWO);
                     UcCRMBarAgentExpensesViewModel.wSuggestRefuneAmtHKD

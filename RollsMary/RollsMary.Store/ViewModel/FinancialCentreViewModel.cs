@@ -2029,7 +2029,7 @@ namespace RollsMary.Store.ViewModel {
                 List<Option> _rtn = new List<Option>();
 
                 if (Repayment_Full_Data != null) {
-                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wFxRate).GroupBy(g => g.wFxRate)) {
+                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
                         _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
                     }
                     if (_rtn.Count > 0) {
@@ -4595,7 +4595,7 @@ namespace RollsMary.Store.ViewModel {
                 if (ChipRtnRateType == "D") {
                     Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First()).ToList());
                 } else {
-                    Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wFxRate == ChipRtnRate).ToList());
+                    Repayment_Data = new ObservableCollection<GetIOUOutstandingByAgentResult>(Repayment_Full_Data.Where(q => q.wMType == ChipRtnMType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wSourceFxRate == ChipRtnRate).ToList());
                 }
             }
         }
@@ -5453,25 +5453,25 @@ namespace RollsMary.Store.ViewModel {
                     //如果月RATE SOURCE CURRCODE = 提取貨幣
                     wExchangeFxRate = 1 / ChipRtnRate;
 
-                    decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == "HKD").FirstOrDefault().wFxRate ?? 0;
+                    decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 0;
                     UcAmountVM_To.wFxRate = (ChipRtnRate * _fxratetoHKD) ?? 0;
                 } else {
                     //其他貨幣回月RATE 單..先日RATE 轉SOURCE CURRCODE 再 月RATE 轉其貨幣
-                    decimal _dayRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == ChipRtnCurrCode).FirstOrDefault().wFxRate ?? 0;
+                    decimal _dayRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == ChipRtnCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
                     wExchangeFxRate = _dayRate * (1 / ChipRtnRate);
 
-                    decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == ChipRtnCurrCode && q.wToCurrCode == "HKD").FirstOrDefault().wFxRate ?? 0;
+                    decimal _fxratetoHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == ChipRtnCurrCode && q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 0;
                     UcAmountVM_To.wFxRate = (ChipRtnRate * _fxratetoHKD) ?? 0;
                 }
 
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Any()) {
-                    wPen_ExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).FirstOrDefault().wFxRate;
+                    wPen_ExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Select(s => s.wFxRate).FirstOrDefault();
                 } else {
                     wPen_ExchangeFxRate = 1;
                 }
 
             } else if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Any()) {
-                wExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).FirstOrDefault().wFxRate;
+                wExchangeFxRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == wCurrCode_forOS).Select(s => s.wFxRate).FirstOrDefault();
                 UcAmountVM_To.wFxRate = 0;
             } else if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissingFxRate_All);
