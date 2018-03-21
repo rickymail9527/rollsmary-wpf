@@ -1727,6 +1727,11 @@ namespace RollsMary.Marker.ViewModel {
                         });
                     }
 
+                    decimal _MthRateToHKD = 1;
+                    if (UcAmountVM.IsMonthRate) {
+                        _MthRateToHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wSourceCurrCode && q.wToCurrCode == "HKD").Select(x => x.wFxRate).FirstOrDefault() ?? 1;
+                    }
+
                     //Gen FROM Record
                     pTM.TransferDtl.Add(new TransferModelDtl() {
                         TranID = _TranID,
@@ -1743,6 +1748,7 @@ namespace RollsMary.Marker.ViewModel {
                         wAmount = item.wAmount,
                         wCurrCode = UcAmountVM.wCurrCode,
                         wFxRate = UcAmountVM.wFxRate,
+                        wFxRateToHKD = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate * _MthRateToHKD : UcAmountVM.wFxRate,
                         wRefNo = wRefNo,
                         wRemark = wRemark,
 
