@@ -1780,7 +1780,8 @@ namespace RollsMary.Marker.ViewModel {
                             wBetLocation = wBetLocation,
                             wFxRateHKD = UcAmountVM.wFxRate,
                             wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
-                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1
+                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1,
+                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID
 
                         },
 
@@ -3542,7 +3543,7 @@ namespace RollsMary.Marker.ViewModel {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
 
-                            _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+                            _finalAmount = _TtlIOUAmount - IOUSplitLst_IOUSource.Sum(s => s.wAmount);
 
                             if (IOUSplitLst_IOUSource.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wIOUSource == _wIOUSource).Count() > 0) {
                                 IOUSplitModel _tmpIOUSplitLst = IOUSplitLst_IOUSource.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wIOUSource == _wIOUSource).FirstOrDefault();
@@ -3656,7 +3657,7 @@ namespace RollsMary.Marker.ViewModel {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
 
-                            _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+                            _finalAmount = _TtlIOUAmount - IOUSplitLst_IOUSource.Sum(s => s.wAmount);
 
                             IOUSplitLst_IOUSource.Add(new IOUSplitModel() {
                                 wAgentCodeIn = _wCreditAgentCodeIn,
@@ -3720,6 +3721,7 @@ namespace RollsMary.Marker.ViewModel {
                     _IOUAmt = subitem.wAmount - IOUSplitLst_SubIOUSource.Where(q => q.RowID == _subrowid).Sum(s => s.wAmount);
                     if (_IOUAmt > 0) {
                         IOUSplitModel _insertitem = new IOUSplitModel() {
+                            RowID = _subrowid,
                             wRefRID = _rowid,
                             wAgentCodeIn = subitem.wAgentCodeIn,
                             wAgentCode_Display = subitem.wAgentCode_Display,
