@@ -52,13 +52,19 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 _ws.Cells["A1"].Value = Lang.typeINCOMEDIVIDENDLST_Report;
-                _ws.Cells["B2"].Value = pYearMth;
-                _ws.Cells["B3"].Value = _info.GetRptFnLocationGrpCName(pLocationGrp);
-                _ws.Cells["J2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                _ws.Cells["J3"].Value = __compMainName;
+                _ws.Cells["A1"].Style.Font.Size = 22 * 20;
+                _ws.Cells["A2"].Value = Lang.txtPeriod + " :" + pYearMth;
+                _ws.Cells["A2"].Style.Font.Size = 12 * 20;
+                _ws.Cells["A3"].Value = Lang.txtArea + " :" + _info.GetRptFnLocationGrpCName(pLocationGrp);
+                _ws.Cells["A3"].Style.Font.Size = 12 * 20;
+                _ws.Cells["H2"].Value = Lang.txtPrintDate + " :" + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["H2"].Style.Font.Size = 12 * 20;
+                _ws.Cells["H3"].Value = Lang.txtRptPrintLocation + " :" + __compMainName;
+                _ws.Cells["H3"].Style.Font.Size = 12 * 20;
 
                 int _startCurrentRow = 4;
                 int _startCurrentCol = 0;
+                int _maxCurrentCol = 0;
 
                 Color _currentHeaderBackColor = Color.FromArgb(191, 191, 191);
                 string _currentHeaderName = "";
@@ -87,7 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                     _currentCol = _startCurrentCol;
 
                     #region 轉碼數(太陽城)
-                    _ws.Cells[_currentRow, _currentCol].Value = "轉碼數(太陽城)";
+                    _ws.Cells[_currentRow, _currentCol].Value = Lang.wRolling + "(" + Lang.txtSuncity + ")";
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
 
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
@@ -106,16 +112,19 @@ namespace RollsMary.Data.Infos.Report {
                         _currentCol++;
                     }
 
-                    _ws.Cells[_currentRow, _currentCol].Value = "集團";
+                    _ws.Cells[_currentRow, _currentCol].Value = Lang.CompanyGroup;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
 
                     _currentRow++;
+
+                    //get max col length
+                    _maxCurrentCol = _currentCol;
                     //data
                     for (int i = 0; i < 13; i++) {
                         _currentCol = _startCurrentCol;
-                        _ws.Cells[_currentRow, _currentCol].Value = _reportDate.AddYears(-1).AddMonths(i).Year.ToString().Substring(2, 2) + "年" + _reportDate.AddYears(-1).AddMonths(i).Month.ToString() + "月份";
+                        _ws.Cells[_currentRow, _currentCol].Value = _reportDate.AddYears(-1).AddMonths(i).Year.ToString().Substring(2, 2) + Lang.global_txtYear + _reportDate.AddYears(-1).AddMonths(i).Month.ToString() + Lang.wMontly;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _currentCol++;
@@ -152,7 +161,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _currentCol++;
                     }
-                    _ws.Cells[_currentRow, _currentCol].Value = "集團";
+                    _ws.Cells[_currentRow, _currentCol].Value = Lang.CompanyGroup;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -161,7 +170,7 @@ namespace RollsMary.Data.Infos.Report {
                     _currentRow++;
 
                     //data
-                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.Month.ToString() + "月~" + _reportDate.AddMonths(-1).Month.ToString() + "月平均轉碼";
+                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.Month.ToString() + Lang.wMonth+"~" + _reportDate.AddMonths(-1).Month.ToString() +  "月平均轉碼";
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currentCol++;
@@ -196,14 +205,14 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _currentCol++;
                     }
-                    _ws.Cells[_currentRow, _currentCol].Value = "集團";
+                    _ws.Cells[_currentRow, _currentCol].Value = Lang.CompanyGroup;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currentRow++;
                     _currentCol = _startCurrentCol;
 
-                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.AddMonths(-1).Year.ToString().Substring(2, 2) + "年" + _reportDate.AddMonths(-1).Month.ToString() + "月份";
+                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.AddMonths(-1).Year.ToString().Substring(2, 2) + Lang.global_txtYear + _reportDate.AddMonths(-1).Month.ToString() + Lang.wMontly;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currentCol++;
@@ -244,7 +253,7 @@ namespace RollsMary.Data.Infos.Report {
                     _currentCol = _startCurrentCol;
 
                     //data current month
-                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.Year.ToString().Substring(2, 2) + "年" + _reportDate.Month.ToString() + "月份";
+                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.Year.ToString().Substring(2, 2) + Lang.global_txtYear + _reportDate.Month.ToString() + Lang.wMontly;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currentCol++;
@@ -287,44 +296,12 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region 業績
 
-                    //_ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    ////_ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
-                    //_ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    //_ws.Cells[_currentRow, _currentCol].Value = _reportDate.Year.ToString().Substring(2,2)+ "年" + _reportDate.Month.ToString()+ "月份各館業績"; //18年1月份各館業績
-                    //_currentCol++;
-
-                    //foreach (var _hdrTitle in _dividendsGrpLst.OrderBy(s => s.wSortSeq)) {
-                    //    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    //   // _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
-                    //    _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    //    _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wCompName;
-
-                    //    _currentCol++;
-                    //}
-
-                    //// Data  
-                    //_currentRow++;
-                    //foreach (var _row in _itemLst.Where(q => q.wType == _type).ToList().OrderBy(s => s.wSeqNo)) {
-                    //    _currentCol = _startCurrentCol;
-                    //    _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    //    _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    //    if (_row.wItemCd== "ROLLING_PER_TABLE_INDEX") {
-                    //        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(216, 228, 188), Color.FromArgb(216, 228, 188));
-                    //    }
-                    //    _ws.Cells[_currentRow, _currentCol].Value = _row.wItemCName;
-                    //    _currentCol++;
-                    //    foreach (var _col in _dividendsLst.Where(q => q.wAccountingIncomeItemRid == _row.RowID).ToList().OrderBy(s => s.wSortSeq).ToList()) {
-                    //        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    //        _ws.Cells[_currentRow, _currentCol].Value = _col.wAmt;
-                    //        _currentCol++;
-                    //    }
-                    //    _currentRow++;
-                    //}
+                   
 
                     //title
                     _currentCol = _startCurrentCol;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.Year.ToString().Substring(2, 2) + "年" + _reportDate.Month.ToString() + "月份各館業績"; //18年1月份各館業績
+                    _ws.Cells[_currentRow, _currentCol].Value = _reportDate.Year.ToString().Substring(2, 2) + Lang.global_txtYear + _reportDate.Month.ToString() + "月份各館業績"; //18年1月份各館業績
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currentCol++;
@@ -335,7 +312,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _currentCol++;
                     }
-                    _ws.Cells[_currentRow, _currentCol].Value = "集團";
+                    _ws.Cells[_currentRow, _currentCol].Value = Lang.CompanyGroup;
                     _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                     _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -748,6 +725,17 @@ namespace RollsMary.Data.Infos.Report {
 
                     #endregion
                     #endregion
+
+                    //set columns format
+                    _ws.Columns[0].Width = 29 * 256;
+                    _ws.Columns[0].Style.Font.Size = 12 * 20;
+                    _ws.Columns[0].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    for (int i = 1; i <= _maxCurrentCol; i++) {
+                        _ws.Columns[i].Width = 15 * 256;
+                        _ws.Columns[i].Style.Font.Size = 12 * 20;
+                        _ws.Columns[i].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    }
+                    
 
                 }
                 else {

@@ -46,10 +46,16 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 _ws.Cells["A1"].Value = Lang.typeCOMPSALARYLST_Report;
-                _ws.Cells["A2"].Value += " " + pYearMth;
-                _ws.Cells["A3"].Value += " " + _info.GetRptFnLocationGrpCName(pLocationGrp);
-                _ws.Cells["C2"].Value += " " + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                _ws.Cells["C3"].Value += " " + __compMainName;
+                _ws.Cells["A1"].Style.Font.Size = 22 * 20;
+                _ws.Cells["A2"].Value = Lang.txtPeriod + " :" + pYearMth;
+                _ws.Cells["A2"].Style.Font.Size = 12 * 20;
+                _ws.Cells["A3"].Value = Lang.txtArea + " :" + _info.GetRptFnLocationGrpCName(pLocationGrp);
+                _ws.Cells["A3"].Style.Font.Size = 12 * 20;
+                _ws.Cells["C2"].Value = Lang.txtPrintDate + " :" + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["C2"].Style.Font.Size = 12 * 20;
+                _ws.Cells["C3"].Value = Lang.txtRptPrintLocation + " :" + __compMainName;
+                _ws.Cells["C3"].Style.Font.Size = 12 * 20;
+            
 
                 int _startCurrentRow = 4;
                 int _startCurrentCol = 0;
@@ -88,7 +94,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                        _ws.Cells[_currentRow, _currentCol].Value = "地點";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.wLocation;
 
                         _ws.Cells[_currentRow, _currentCol + 1].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol + 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
@@ -158,6 +164,14 @@ namespace RollsMary.Data.Infos.Report {
                             _currentRow++;
                         }
 
+                        for (int i = 0; i < 4; i++) {
+                           
+                            _ws.Columns[i].Style.Font.Size = 12 * 20;
+                           
+                        }
+
+                        _ws.Cells["A1"].Style.Font.Size = 22 * 20;
+
                         #endregion
                     }
                     else if (pLocationGrp == "philip02") {
@@ -170,9 +184,13 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A1"].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells["A1"].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells["A2"].Value = Lang.txtPeriod + " :" + pYearMth;
+                        _ws.Cells["A2"].Style.Font.Size = 12 * 20;
                         _ws.Cells["A3"].Value = Lang.txtArea + " :" + _info.GetRptFnLocationGrpCName(pLocationGrp);
+                        _ws.Cells["A3"].Style.Font.Size = 12 * 20;
                         _ws.Cells["D2"].Value = Lang.txtPrintDate + " :" + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["D2"].Style.Font.Size = 12 * 20;
                         _ws.Cells["D3"].Value = Lang.txtRptPrintLocation + " :" + __compMainName;
+                        _ws.Cells["D3"].Style.Font.Size = 12 * 20;
 
                         CellRange _mergedTitle = _ws.Cells.GetSubrange("A1", "F1");
                         _mergedTitle.Merged = true;
@@ -204,7 +222,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _currentCol++;
                         }
-                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtTotalNum;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -257,7 +275,7 @@ namespace RollsMary.Data.Infos.Report {
                             _currentRow++;
                         }
                         //PHP Col Data total
-                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtTotalNum;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         // _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -305,7 +323,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _currentCol++;
                         }
-                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtTotalNum;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -356,7 +374,7 @@ namespace RollsMary.Data.Infos.Report {
                             _currentRow++;
                         }
                         //HKD Col Data total
-                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtTotalNum;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         // _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -402,7 +420,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                             _currentCol++;
                         }
-                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtTotalNum;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -456,7 +474,7 @@ namespace RollsMary.Data.Infos.Report {
                             _currentRow++;
                         }
                         //CNY Col Data total
-                        _ws.Cells[_currentRow, _currentCol].Value = "總數";
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.txtTotalNum;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         //_ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _currentHeaderBackColor, _currentHeaderBackColor);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -488,10 +506,17 @@ namespace RollsMary.Data.Infos.Report {
                         _currentRow++;
 
 
-                        //auto fit size
-                        for (int i = 0; i < _maxCurrentCol; i++) {
+                        //col format
+                        _ws.Columns[0].Width = 32 * 256;
+                        _ws.Columns[0].Style.Font.Size = 12 * 20;
+
+                        for (int i = 1; i <= _maxCurrentCol; i++) {
                             _ws.Columns[i].AutoFit();
+                           _ws.Columns[i].Width = 28 * 256;
+                            _ws.Columns[i].Style.Font.Size = 12 * 20;
                         }
+
+                      
                         #endregion
 
                     }

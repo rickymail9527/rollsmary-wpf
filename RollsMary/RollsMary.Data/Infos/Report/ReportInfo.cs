@@ -2186,20 +2186,6 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem(string pYearMth, string pLocationGrp) {
-            try {
-                List<GetRptAccountingSharedItemResult> _return = null;
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptAccountingSharedItem(pYearMth, pLocationGrp).ToList();
-                }
-                return _return;
-            }
-            catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public List<GetAccountingIncomeResult> GetRptAccountingIncome(string pLocationGrp, string pGroup, string pYearMth, char pStatus) {
             try {
                 List<GetAccountingIncomeResult> _return = null;

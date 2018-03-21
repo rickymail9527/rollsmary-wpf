@@ -11375,16 +11375,6 @@
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptAccountingSharedItem" Method="GetRptAccountingSharedItem">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetRptAccountingSharedItemResult">
-      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wItemCd" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wType" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAccountingMisc" Method="GetAccountingMisc">
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
