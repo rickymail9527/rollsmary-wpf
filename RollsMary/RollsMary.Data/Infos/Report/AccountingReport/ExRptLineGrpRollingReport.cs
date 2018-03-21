@@ -33,7 +33,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             // Test
-           // pYearMth = "201410";
+            // pYearMth = "201410";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingLineGrpRolling.xlsx";
 
@@ -64,7 +64,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _startCurrentCol = 0;
 
                 Color _currentHeaderBackColor = Color.Transparent;
-
+                string _stringFormat = "#,##0_ ;[Red]-#,##0";
                 if (_lst != null && _compLst != null && _lst.Count() > 0 && _compLst.Count() > 0 && !string.IsNullOrEmpty(pYearMth)) {
                     string _type = "";
 
@@ -146,7 +146,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0";
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0_ ;[Red]-#,##0";
                             if (_allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
                                 _ws.Cells[_currentRow, _col.wColumnNo].Value = _allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
                             } else {
@@ -158,7 +158,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
 
                         if (_allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp).Any()) {
                             _ws.Cells[_currentRow, _lastCoumn].Value = _allRollingLst.Where(q => q.wLineGrp == _row.wLineGrp).Sum(s => s.wRolling);
@@ -190,7 +190,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                                 _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                                 _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0";
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFormat;
                                 if (_lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
                                     _ws.Cells[_currentRow, _col.wColumnNo].Value = _lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
                                 } else {
@@ -202,7 +202,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                             if (_lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp).Any()) {
                                 _ws.Cells[_currentRow, _lastCoumn].Value = _lineGrpLst.Where(q => q.wLineGrp == _row.wLineGrp).Sum(s => s.wRolling);
                             } else {
@@ -231,7 +231,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                             _ws.Cells[_currentRow, _lastCoumn].Value = _row.wRolling;
                         }
 
@@ -272,7 +272,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                         _ws.Cells[_currentRow, _lastCoumn].Value = _row.wRolling;
 
 
@@ -300,7 +300,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = "#,##0";
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFormat;
                             if (_grpShareholderLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Any()) {
                                 _ws.Cells[_currentRow, _col.wColumnNo].Value = _grpShareholderLst.Where(q => q.wLineGrp == _row.wLineGrp && q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
                             } else {
@@ -313,12 +313,73 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = "#,##0";
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                         _ws.Cells[_currentRow, _lastCoumn].Value = _grpShareholderLst.Sum(s => s.wRolling);
 
                         _currentRow++;
                     }
 
+
+                    // 補人仔轉碼
+
+                    string[] _sectionList = { "ROLLING_CNY", "COMM_CURR_DIFF", "COMM_BONUS_CURR_DIFF" };
+                    _currentRow++;
+
+                    foreach (string _currentType in _sectionList) {
+                        if (_lst.Where(x => x.wRptSection == _currentType).Any()) {
+
+                            if (_currentType == "COMM_CURR_DIFF")
+                                _currentRow++;
+
+                            List<GetRptAccountingLineGrpRollingResult> _list = _lst.Where(x => x.wRptSection == _currentType).ToList();
+                            GetRptAccountingLineGrpRollingResult _row = _lst.Where(x => x.wRptSection == _currentType).FirstOrDefault();
+                            _currentCol = _startCurrentCol;
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Value = _row.wRemark;
+
+                            // Loop All Company List
+                            foreach (var _col in _grpColLst.ToList().OrderBy(s => s.wColumnNo)) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFormat;
+                                if (_list.Where(q => q.wCompNo == _col.wCompNo).Any()) {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = _list.Where(q => q.wCompNo == _col.wCompNo).Select(s => s.wRolling).FirstOrDefault();
+                                } else {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                                }
+                            }
+                            // Row Total
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
+
+                            if (_list.Any()) {
+                                _ws.Cells[_currentRow, _lastCoumn].Value = _list.Sum(s => s.wRolling);
+                            } else {
+                                _ws.Cells[_currentRow, _lastCoumn].Value = 0;
+                            }
+                            _currentRow++;
+                        }
+                    }
+
+                    if (_lst.Where(x => x.wRptSection == "COMM_CURR_DIFF" || x.wRptSection == "COMM_BONUS_CURR_DIFF").Any()) {
+                        // Row Total
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
+                        _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "COMM_CURR_DIFF" || x.wRptSection == "COMM_BONUS_CURR_DIFF").Sum(s => s.wRolling);
+
+                        _currentRow++;
+                    }
 
                     #endregion
 
