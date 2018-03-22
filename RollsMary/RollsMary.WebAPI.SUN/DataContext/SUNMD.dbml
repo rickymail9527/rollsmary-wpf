@@ -516,4 +516,12 @@
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNMD_GetManagementCategory" Method="SUNMD_GetManagementCategory">
+    <ElementType Name="SUNMD_GetManagementCategoryResult">
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

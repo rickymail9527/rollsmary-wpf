@@ -1154,6 +1154,35 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        [HttpPost]
+        public JsonResult<GetManagementCategoryRp> GetManagementCategory() {
+            GetManagementCategoryRp _rp = new GetManagementCategoryRp();
+
+            try {
+                List<SUNMD_GetManagementCategoryResult> _result = new List<SUNMD_GetManagementCategoryResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.SUNMD_GetManagementCategory().ToList();
+                }
+
+                if (_result != null) {
+                    _rp.wResult = new List<GetManagementCategoryResultModel>();
+                    _result.ForEach(e => _rp.wResult.Add(e.CastWithPropertyNames<GetManagementCategoryResultModel>()));
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
         #endregion
 
 

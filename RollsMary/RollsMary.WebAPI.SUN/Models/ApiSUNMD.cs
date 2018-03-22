@@ -612,6 +612,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "result")]
         public List<GetManagementMonitorListResultModel> wResult { get; set; }
     }
+
+    public class GetManagementCategoryRp : SUNMDApiResponseBase {
+
+        [JsonProperty(PropertyName = "result")]
+        public List<GetManagementCategoryResultModel> wResult { get; set; }
+    }
     #endregion
 
     #region Data Models
@@ -1622,6 +1628,18 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wReferRid { get; set; }
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
+    }
+
+    public class GetManagementCategoryResultModel {
+        [JsonProperty(PropertyName = "category")]
+        public string wCategory { get; set; }
+        [JsonProperty(PropertyName = "subCategory")]
+        public string wSubCategory { get; set; }
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+        [JsonProperty(PropertyName = "subCategoryName")]
+        public string wSubCategoryName { get; set; }
+
     }
 
     #endregion
