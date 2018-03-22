@@ -1,4 +1,9 @@
 ﻿==============================================================================================
+OP#17312, [市場部系統] 約會／飯局計算 修改, David, 22/03/2018
+SP:
+[spq].[GetMD_AgentDataAnalysis_V2_Manage_Dinner]
+[spq].[GetMD_AgentDataAnalysis_V2_Manage_Meeting]
+==============================================================================================
 OP#17287, API : SUNMD API 加 GetManagementMonitorList, GetManagementCategory 及對應的SP修正, David, 19/03/2018
 SP: 
 spq.GetManagementMonitorListV3
