@@ -154057,6 +154057,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wRemark;
 		
+		private string _wRollType;
+		
 		public GetRptAccountingLineGrpRollingResult()
 		{
 		}
@@ -154169,6 +154171,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wRemark != value))
 				{
 					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollType", DbType="VarChar(3)")]
+		public string wRollType
+		{
+			get
+			{
+				return this._wRollType;
+			}
+			set
+			{
+				if ((this._wRollType != value))
+				{
+					this._wRollType = value;
 				}
 			}
 		}

@@ -33,7 +33,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             // Test
-            // pYearMth = "201410";
+            pYearMth = "201410";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingLineGrpRolling.xlsx";
 
@@ -368,7 +368,7 @@ namespace RollsMary.Data.Infos.Report {
                             _currentRow++;
                         }
                     }
-
+                    // Sub-Total
                     if (_lst.Where(x => x.wRptSection == "COMM_CURR_DIFF" || x.wRptSection == "COMM_BONUS_CURR_DIFF").Any()) {
                         // Row Total
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -379,6 +379,257 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "COMM_CURR_DIFF" || x.wRptSection == "COMM_BONUS_CURR_DIFF").Sum(s => s.wRolling);
 
                         _currentRow++;
+                    }
+
+                    //海外點, 本地客轉碼
+
+                    _currentRow++;
+                    _type = "OVERSEA_TITLE_AUST";
+                    if (_lst.Where(x => x.wRptSection == _type).Any()) {
+                        _currentCol = _startCurrentCol;
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
+                        _ws.Cells[_currentRow, _currentCol].Value = "";
+
+                        _currentCol++;
+                        _lastCoumn = _currentCol;
+
+                        // 澳洲 Title                        
+                        var _austgrpColLst = _lst.Where(x => x.wRptSection == _type).ToList().GroupBy(x => new { x.wCurrCode, x.wIsLocalCapital, x.wRemark, x.wLineGrp })
+                            .Select(cl => new {
+                                wCurrCode = cl.First().wCurrCode,
+                                wIsLocalCapital = cl.First().wIsLocalCapital,
+                                wTitle = cl.First().wRemark,
+                                wSortSeq = cl.First().wLineGrp,
+                                wColumnNo = _lastCoumn++
+                            }).ToList();
+
+
+                        foreach (var _hdrTitle in _austgrpColLst.OrderBy(x => x.wSortSeq)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
+                            _currentCol++;
+                        }
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wRptSection == "OVERSEA_AUST_TO_HKD").Select(s => s.wRemark).FirstOrDefault();
+
+                        // Data
+
+                        // Loop Column List
+                        _currentRow++;
+                        _currentCol = _startCurrentCol;
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Value = Lang.wRolling_10K;
+
+                        foreach (var _col in _austgrpColLst.OrderBy(x => x.wColumnNo)) {
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFormat;
+                            if (_lst.Where(q => q.wRptSection == "OVERSEA" && q.wLineGrp == "australia" && q.wCurrCode == _col.wCurrCode && q.wIsLocalCapital == _col.wIsLocalCapital).Any()) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = _lst.Where(q => q.wRptSection == "OVERSEA" && q.wLineGrp == "australia" && q.wCurrCode == _col.wCurrCode && q.wIsLocalCapital == _col.wIsLocalCapital).Select(s => s.wRolling).FirstOrDefault();
+                            } else {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                            }
+                        }
+                        // Row Total
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
+                        _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "OVERSEA_AUST_TO_HKD").Select(s => s.wRolling).FirstOrDefault();
+                        _currentRow++;
+                    }
+
+                    _currentRow++;
+                    _type = "OVERSEA_TITLE_KOR_WALKERHILL";
+                    if (_lst.Where(x => x.wRptSection == _type).Any()) {
+                        _currentCol = _startCurrentCol;
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                        _ws.Cells[_currentRow, _currentCol].Value = "";
+
+                        _currentCol++;
+                        _lastCoumn = _currentCol;
+
+                        // Title                        
+                        var _korWalkerHillgrpColLst = _lst.Where(x => x.wRptSection == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCurrCode, x.wIsLocalCapital, x.wRemark, x.wLineGrp })
+                            .Select(cl => new {
+                                wCompNo = cl.First().wCompNo,
+                                wCurrCode = cl.First().wCurrCode,
+                                wIsLocalCapital = cl.First().wIsLocalCapital,
+                                wTitle = cl.First().wRemark,
+                                wSortSeq = cl.First().wLineGrp,
+                                wColumnNo = _lastCoumn++
+                            }).ToList();
+
+
+                        foreach (var _hdrTitle in _korWalkerHillgrpColLst.OrderBy(x => x.wSortSeq)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
+                            _currentCol++;
+                        }
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_WALKERHILL_TO_HKD" && x.wRollType == "A").Select(s => s.wRemark).FirstOrDefault();
+
+                        // Data
+
+                        // Loop Column List
+                        _currentRow++;
+                        string[] _rolltypeLst = { "A", "B" };
+                        foreach (string _rollType in _rolltypeLst) {
+                            _currentCol = _startCurrentCol;
+
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+
+                            _ws.Cells[_currentRow, _currentCol].Value = _rollType == "A" ? Lang.txtRollingAPlay_10K : Lang.txtRollingBPlay_10K;
+
+                            foreach (var _col in _korWalkerHillgrpColLst.OrderBy(x => x.wColumnNo)) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFormat;
+                                if (_lst.Where(q => q.wRptSection == "OVERSEA" && q.wCompNo == _col.wCompNo && q.wCurrCode == _col.wCurrCode && q.wIsLocalCapital == _col.wIsLocalCapital && q.wRollType == _rollType).Any()) {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = _lst.Where(q => q.wRptSection == "OVERSEA" && q.wCompNo == _col.wCompNo && q.wCurrCode == _col.wCurrCode && q.wIsLocalCapital == _col.wIsLocalCapital && q.wRollType == _rollType).Select(s => s.wRolling).FirstOrDefault();
+                                } else {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                                }
+                            }
+                            // Row Total
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
+                            _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_WALKERHILL_TO_HKD" && x.wRollType == _rollType).Select(s => s.wRolling).FirstOrDefault();
+                            _currentRow++;
+                        }
+
+                    }
+
+                    _currentRow++;
+                    _type = "OVERSEA_TITLE_KOR_INCHEON";
+                    if (_lst.Where(x => x.wRptSection == _type).Any()) {
+                        _currentCol = _startCurrentCol;
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                        _ws.Cells[_currentRow, _currentCol].Value = "";
+
+                        _currentCol++;
+                        _lastCoumn = _currentCol;
+
+                        // Title                        
+                        var _korIncheongrpColLst = _lst.Where(x => x.wRptSection == _type).ToList().GroupBy(x => new { x.wCompNo, x.wCurrCode, x.wIsLocalCapital, x.wRemark, x.wLineGrp })
+                            .Select(cl => new {
+                                wCompNo = cl.First().wCompNo,
+                                wCurrCode = cl.First().wCurrCode,
+                                wIsLocalCapital = cl.First().wIsLocalCapital,
+                                wTitle = cl.First().wRemark,
+                                wSortSeq = cl.First().wLineGrp,
+                                wColumnNo = _lastCoumn++
+                            }).ToList();
+
+
+                        foreach (var _hdrTitle in _korIncheongrpColLst.OrderBy(x => x.wSortSeq)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
+                            _currentCol++;
+                        }
+
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                        _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                        _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_INCHEON_TO_HKD" && x.wRollType == "A").Select(s => s.wRemark).FirstOrDefault();
+
+                        // Data
+
+                        // Loop Column List
+                        _currentRow++;
+                        string[] _rolltypeLst = { "A", "B" };
+                        foreach (string _rollType in _rolltypeLst) {
+                            _currentCol = _startCurrentCol;
+
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+
+                            _ws.Cells[_currentRow, _currentCol].Value = _rollType == "A" ? Lang.txtRollingAPlay_10K : Lang.txtRollingBPlay_10K;
+
+                            foreach (var _col in _korIncheongrpColLst.OrderBy(x => x.wColumnNo)) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFormat;
+                                if (_lst.Where(q => q.wRptSection == "OVERSEA" && q.wCompNo == _col.wCompNo && q.wCurrCode == _col.wCurrCode && q.wIsLocalCapital == _col.wIsLocalCapital && q.wRollType == _rollType).Any()) {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = _lst.Where(q => q.wRptSection == "OVERSEA" && q.wCompNo == _col.wCompNo && q.wCurrCode == _col.wCurrCode && q.wIsLocalCapital == _col.wIsLocalCapital && q.wRollType == _rollType).Select(s => s.wRolling).FirstOrDefault();
+                                } else {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                                }
+                            }
+                            // Row Total
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
+                            _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_INCHEON_TO_HKD" && x.wRollType == _rollType).Select(s => s.wRolling).FirstOrDefault();
+                            _currentRow++;
+                        }
+
                     }
 
                     #endregion
