@@ -2844,6 +2844,23 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetVersionResult> GetVersion(GetVersionRt pRt, ref string pMsg) {
+            List<GetVersionResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetVersion(pRt.pType, pRt.pVersion).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {
             var paramterBuilder = new StringBuilder();

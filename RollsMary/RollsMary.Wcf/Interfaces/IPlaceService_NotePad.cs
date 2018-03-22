@@ -274,5 +274,10 @@ namespace RollsMary.Wcf.Services {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckNetwork")]
         string CheckNetwork();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVersion")]
+        GetVersionRp GetVersion(RollsMary.Data.RequestModels.Place.GetVersionRt pRt);
     }
 }

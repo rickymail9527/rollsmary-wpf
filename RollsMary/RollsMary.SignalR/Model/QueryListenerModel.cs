@@ -270,6 +270,9 @@ namespace RollsMary.SignalR.Model {
                                             if (_model.wType.ToUpper() == "ROLLSMARY") {
                                                 _context.Clients.Group(_compNo.ToString()).pushRollsMaryVersion(_model.wVersion, _model.wForceUpdate);
                                             }
+                                            if (_model.wType.ToUpper() == "PITPAD") {
+                                                _context.Clients.Group(_compNo.ToString()).pushPitPadVersion(_model.wVersion, _model.wForceUpdate);
+                                            }
                                         }
                                     }
                                 } else if (__queryName == QueryName.CurrencyPeriod) {
