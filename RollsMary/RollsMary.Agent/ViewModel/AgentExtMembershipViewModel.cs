@@ -350,43 +350,21 @@ namespace RollsMary.Agent.ViewModel {
 
             UcNationVM.StartAddressList = new AddressList();
             UcNationVM.VisDetail = Visibility.Collapsed;
+            Set_CommandEnable(CommandLst.SaveCommand, _paramIn_AgentCodeIn == null ? false : true);
+            if (_paramIn_AgentCodeIn != null) {
+                LoadAgentExt();
+                LoadMethodLst();
+                LoadAgent();
+                LoadAgentLangLst();
+                LoadCountryLst();
+                LoadUsrSMSTel_ByUser();
+            }
 
-            LoadAgentExt();
-            LoadMethodLst();
-            LoadAgent();
-            LoadAgentLangLst();
-            LoadCountryLst();
-            LoadUsrSMSTel_ByUser();
 
             base.Preload();
         }
 
 
-        public void LoadMethodLst() {
-            GetAgentContactMethodLstByAgentRt _rt = new GetAgentContactMethodLstByAgentRt() {
-                pAgentCodeIn = _paramIn_AgentCodeIn,
-                pLangCd = LoginInfo.wUsrSysLang,
-                pPageSize = 999,
-                pPageNum = 1
-            };
-            GetAgentContactMethodLstByAgentRp _rp = __repository.GetAgentContactMethodLstByAgent(_rt);
-
-            if (_rp != null) {
-                if (_rp.msg == "OK") {
-                    if (_rp.wRecordCount > 0) {
-                        AgentContactMethodList = new DataList<GetAgentContactMethodLstByAgentResult>(_rp.wLst);
-                        foreach (var item in AgentContactMethodList) {
-                            item.IsShowEditBtn = true;
-                            item.IsShowSaveBtn = false;
-                        }
-                    } else {
-                        AgentContactMethodList = new DataList<GetAgentContactMethodLstByAgentResult>();
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
-            }
-        }
 
         public override void Run_SaveCommand() {
             SaveData();
@@ -502,13 +480,42 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void LoadMethodLst() {
+            GetAgentContactMethodLstByAgentRt _rt = new GetAgentContactMethodLstByAgentRt() {
+                pAgentCodeIn = _paramIn_AgentCodeIn,
+                pLangCd = LoginInfo.wUsrSysLang,
+                pPageSize = 999,
+                pPageNum = 1
+            };
+            GetAgentContactMethodLstByAgentRp _rp = __repository.GetAgentContactMethodLstByAgent(_rt);
+
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        AgentContactMethodList = new DataList<GetAgentContactMethodLstByAgentResult>(_rp.wLst);
+                        foreach (var item in AgentContactMethodList) {
+                            item.IsShowEditBtn = true;
+                            item.IsShowSaveBtn = false;
+                        }
+                    } else {
+                        AgentContactMethodList = new DataList<GetAgentContactMethodLstByAgentResult>();
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            }
+        }
+
+
         private async void LoadUsrSMSTel_ByUser() {
             GetUsrSMSTel_ByUserRp _rp = await __repository.GetUsrSMSTel_ByUserAsync(new GetUsrSMSRt() {
                 pAgentCodeIn = _paramIn_AgentCodeIn
             });
 
             if (_rp.msg == "OK") {
-                OrgUsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+                if (_rp.wLst != null) {
+                    OrgUsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+                }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
