@@ -24,8 +24,8 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
 
-            string pLocationGrp = "";
-            string pGroup = "";
+           // string pLocationGrp = "";
+            //string pGroup = "";
             string pYearMth = "";
 
 
@@ -33,7 +33,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             // Test
-            pYearMth = "201410";
+            //pYearMth = "201410";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingLineGrpRolling.xlsx";
 
