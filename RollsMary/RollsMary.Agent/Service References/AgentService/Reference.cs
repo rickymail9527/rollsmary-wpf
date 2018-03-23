@@ -4765,6 +4765,9 @@ namespace RollsMary.Agent.AgentService {
         private string pPlayMethodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pShowSubLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -4825,6 +4828,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pPlayMethodField, value) != true)) {
                     this.pPlayMethodField = value;
                     this.RaisePropertyChanged("pPlayMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pShowSubLevel {
+            get {
+                return this.pShowSubLevelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pShowSubLevelField, value) != true)) {
+                    this.pShowSubLevelField = value;
+                    this.RaisePropertyChanged("pShowSubLevel");
                 }
             }
         }

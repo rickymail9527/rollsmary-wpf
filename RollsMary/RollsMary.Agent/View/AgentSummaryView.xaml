@@ -5332,10 +5332,24 @@
                             <StackPanel Orientation="Horizontal">
                                 <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
                                 <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                                <StackPanel Margin="30,0,0,0" Orientation="Horizontal">
+                                    <RadioButton
+                                        Margin="10,0,0,0"
+                                        Content="{x:Static lang:Lang.global_txtStanda}"
+                                        Foreground="Red"
+                                        GroupName="ShowSubAgentLevel"
+                                        IsChecked="{Binding wRbStanda, Mode=TwoWay}" />
+                                    <RadioButton
+                                        Margin="10,0,0,0"
+                                        Content="{x:Static lang:Lang.global_txtWithUnderAgent}"
+                                        Foreground="Red"
+                                        GroupName="ShowSubAgentLevel"
+                                        IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
+                                </StackPanel>
                                 <Button
                                     x:Name="btnSearch"
                                     MinWidth="24"
-                                    Margin="5,0,0,0"
+                                    Margin="10,0,0,0"
                                     Padding="2"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"

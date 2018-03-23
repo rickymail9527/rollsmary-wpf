@@ -585,13 +585,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetMthEndCurrListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummary_RollingMonthLst")]
-		public ISingleResult<GetAgentSummary_RollingMonthLstResult> GetAgentSummary_RollingMonthLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pCompNo, pCageCodeIn, pLocationGrp);
-			return ((ISingleResult<GetAgentSummary_RollingMonthLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCheckActionAuthority")]
 		public ISingleResult<GetCheckActionAuthorityResult> GetCheckActionAuthority([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pCardActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pUserDefActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pUpd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAuth)
 		{
@@ -1067,6 +1060,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
 			return ((ISingleResult<GetAgentPointAndCommByYearMthResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummary_RollingMonthLst")]
+		public ISingleResult<GetAgentSummary_RollingMonthLstResult> GetAgentSummary_RollingMonthLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pCompNo, pCageCodeIn, pLocationGrp, pShowSubLevel);
+			return ((ISingleResult<GetAgentSummary_RollingMonthLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -20987,32 +20987,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wFxRateDivideDaily != value))
 				{
 					this._wFxRateDivideDaily = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentSummary_RollingMonthLstResult
-	{
-		
-		private string _wMonth;
-		
-		public GetAgentSummary_RollingMonthLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
-		public string wMonth
-		{
-			get
-			{
-				return this._wMonth;
-			}
-			set
-			{
-				if ((this._wMonth != value))
-				{
-					this._wMonth = value;
 				}
 			}
 		}
@@ -46653,6 +46627,32 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wPaidComm != value))
 				{
 					this._wPaidComm = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummary_RollingMonthLstResult
+	{
+		
+		private string _wMonth;
+		
+		public GetAgentSummary_RollingMonthLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
+		public string wMonth
+		{
+			get
+			{
+				return this._wMonth;
+			}
+			set
+			{
+				if ((this._wMonth != value))
+				{
+					this._wMonth = value;
 				}
 			}
 		}

@@ -26155,4 +26155,7 @@
   <data name="action_NOTSENDSMS_type" xml:space="preserve">
     <value>不發送SMS(不活躍戶口)</value>
   </data>
+  <data name="global_txtWithUnderAgent" xml:space="preserve">
+    <value>包括下線</value>
+  </data>
 </root>

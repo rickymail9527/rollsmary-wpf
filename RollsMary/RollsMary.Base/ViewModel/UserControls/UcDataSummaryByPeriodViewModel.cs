@@ -54,6 +54,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool _wRbStanda = false;
+        public bool wRbStanda {
+            get { return _wRbStanda; }
+            set {
+                Set(() => wRbStanda, ref _wRbStanda, value);
+            }
+        }
+
+        private bool _wRbNameShow = true;
+        public bool wRbNameShow {
+            get { return _wRbNameShow; }
+            set {
+                Set(() => wRbNameShow, ref _wRbNameShow, value);
+            }
+        }
+
         private string _AgentCodeIn = "";
         public string AgentCodeIn {
             get { return _AgentCodeIn; }
@@ -240,7 +256,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pYear = _UcDateVM.wYear,
                     pCompNo = 0,//CompNo, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
                     pCageCodeIn = __UcCompanyVM.wCageCodeIn,//wCageCodeIn, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
-                    pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+                    pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+                    pShowSubLevel = wRbNameShow ? "Y" : "N"
                 });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {

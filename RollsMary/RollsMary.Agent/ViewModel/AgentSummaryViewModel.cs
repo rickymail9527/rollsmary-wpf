@@ -476,6 +476,22 @@ namespace RollsMary.Agent.ViewModel {
         private bool __VisSwitchPageBtn = false;
         public bool VisSwitchPageBtn { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_SHOW_CRM_DASHBOARD" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && !base.IsPopup; } }
 
+        private bool _wRbStanda = true;
+        public bool wRbStanda {
+            get { return _wRbStanda; }
+            set {
+                Set(() => wRbStanda, ref _wRbStanda, value);
+            }
+        }
+
+        private bool _wRbNameShow = false;
+        public bool wRbNameShow {
+            get { return _wRbNameShow; }
+            set {
+                Set(() => wRbNameShow, ref _wRbNameShow, value);
+            }
+        }
+
         //private string __CRM_RightBarHtml;
 
         //public string CRM_RightBarHtml {
@@ -2603,7 +2619,9 @@ namespace RollsMary.Agent.ViewModel {
                     pCompNo = __UcCompanyVM.wCompNo,
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,
                     pYearMth = __UcDateVM.wYearMth,
-                    pPlayMethod = PlayMethod
+                    pPlayMethod = PlayMethod,
+                    pShowSubLevel = wRbStanda ? "N" : "Y"
+
                 });
 
                 AgentSummary_RollingAmtDataList = new ObservableCollection<GetAgentSummary_RollingAmtResult>(_agentRollingAmtListRp.wLst);

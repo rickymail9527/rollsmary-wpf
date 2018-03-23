@@ -10429,6 +10429,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括下線.
+        /// </summary>
+        public static string global_txtWithUnderAgent {
+            get {
+                return ResourceManager.GetString("global_txtWithUnderAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 年.
         /// </summary>
         public static string global_txtYear {
