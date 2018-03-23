@@ -24,7 +24,7 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
 
-           // string pLocationGrp = "";
+            // string pLocationGrp = "";
             //string pGroup = "";
             string pYearMth = "";
 
@@ -33,7 +33,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             // Test
-            //pYearMth = "201410";
+           // pYearMth = "201410";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingLineGrpRolling.xlsx";
 
@@ -65,18 +65,15 @@ namespace RollsMary.Data.Infos.Report {
 
                 Color _currentHeaderBackColor = Color.Transparent;
                 string _stringFormat = "#,##0_ ;[Red]-#,##0";
+                string _stringFxRateFormat = "#,##0.0#####";
                 if (_lst != null && _compLst != null && _lst.Count() > 0 && _compLst.Count() > 0 && !string.IsNullOrEmpty(pYearMth)) {
                     string _type = "";
-
-
-                    #region 各線轉碼
-
                     _currentHeaderBackColor = Color.Yellow;
-
 
                     int _currentRow = _startCurrentRow;
                     int _currentCol = _startCurrentCol;
                     int _lastCoumn = 0;
+                    int _lastCol_part2 = 0;
 
                     _currentCol = _startCurrentCol;
 
@@ -91,6 +88,7 @@ namespace RollsMary.Data.Infos.Report {
                     _currentCol++;
                     _lastCoumn = _currentCol;
 
+                    #region 各線轉碼
                     // 各線轉碼 Title
                     var _grpColLst = _compLst.ToList().GroupBy(x => new { x.wCompNo, x.wCName, x.wSortSeq })
                         .Select(cl => new {
@@ -318,8 +316,9 @@ namespace RollsMary.Data.Infos.Report {
 
                         _currentRow++;
                     }
+                    #endregion
 
-
+                    #region 補人仔轉碼
                     // 補人仔轉碼
 
                     string[] _sectionList = { "ROLLING_CNY", "COMM_CURR_DIFF", "COMM_BONUS_CURR_DIFF" };
@@ -380,7 +379,9 @@ namespace RollsMary.Data.Infos.Report {
 
                         _currentRow++;
                     }
+                    #endregion
 
+                    #region 海外點, 本地客轉碼
                     //海外點, 本地客轉碼
 
                     _currentRow++;
@@ -416,6 +417,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
                             _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                             _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
                             _currentCol++;
                         }
@@ -427,6 +429,30 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wRptSection == "OVERSEA_AUST_TO_HKD").Select(s => s.wRemark).FirstOrDefault();
+
+                        _currentCol += 2;
+
+                        _lastCol_part2 = _currentCol;
+                        // Currency Title                        
+                        var _austFxRategrpColLst = _lst.Where(x => x.wRptSection == "OVERSEA_AUST_FXRATE").ToList().GroupBy(x => new { x.wCurrCode, x.wRemark })
+                            .Select(cl => new {
+                                wCurrCode = cl.First().wCurrCode,
+                                wTitle = cl.First().wRemark,
+                                wColumnNo = _lastCol_part2++
+                            }).ToList();
+
+
+                        foreach (var _hdrTitle in _austFxRategrpColLst.OrderBy(x => x.wCurrCode)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightBlue, Color.LightBlue);
+                            _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
+                            _currentCol++;
+                        }
 
                         // Data
 
@@ -459,6 +485,21 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                         _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "OVERSEA_AUST_TO_HKD").Select(s => s.wRolling).FirstOrDefault();
+
+
+                        foreach (var _col in _austFxRategrpColLst.OrderBy(x => x.wColumnNo)) {
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFxRateFormat;
+                            if (_lst.Where(q => q.wRptSection == "OVERSEA_AUST_FXRATE" && q.wCurrCode == _col.wCurrCode).Any()) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = _lst.Where(q => q.wRptSection == "OVERSEA_AUST_FXRATE" && q.wCurrCode == _col.wCurrCode).Select(s => s.wRolling).FirstOrDefault();
+                            } else {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                            }
+                        }
+
                         _currentRow++;
                     }
 
@@ -472,6 +513,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                        _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                         _ws.Cells[_currentRow, _currentCol].Value = "";
 
                         _currentCol++;
@@ -495,6 +537,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                            _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                             _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                             _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
                             _currentCol++;
@@ -505,8 +548,34 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                        _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_WALKERHILL_TO_HKD" && x.wRollType == "A").Select(s => s.wRemark).FirstOrDefault();
+
+                        _currentCol += 2;
+
+                        _lastCol_part2 = _currentCol;
+                        // Currency Title                        
+                        var _korWalkerHillFxRategrpColLst = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_WALKERHILL_FXRATE").ToList().GroupBy(x => new { x.wCurrCode, x.wRemark })
+                            .Select(cl => new {
+                                wCurrCode = cl.First().wCurrCode,
+                                wTitle = cl.First().wRemark,
+                                wColumnNo = _lastCol_part2++
+                            }).ToList();
+
+
+                        foreach (var _hdrTitle in _korWalkerHillFxRategrpColLst.OrderBy(x => x.wCurrCode)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightPink, Color.LightPink);
+                            _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
+                            _currentCol++;
+                        }
+
 
                         // Data
 
@@ -542,8 +611,25 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                             _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_WALKERHILL_TO_HKD" && x.wRollType == _rollType).Select(s => s.wRolling).FirstOrDefault();
+
+                            // Currency Data
+                            foreach (var _col in _korWalkerHillFxRategrpColLst.OrderBy(x => x.wColumnNo)) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFxRateFormat;
+                                if (_lst.Where(q => q.wRptSection == "OVERSEA_KOR_WALKERHILL_FXRATE" && q.wCurrCode == _col.wCurrCode).Any()) {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = _lst.Where(q => q.wRptSection == "OVERSEA_KOR_WALKERHILL_FXRATE" && q.wCurrCode == _col.wCurrCode).Select(s => s.wRolling).FirstOrDefault();
+                                } else {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                                }
+                            }
+
                             _currentRow++;
                         }
+
+
 
                     }
 
@@ -557,6 +643,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                        _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                         _ws.Cells[_currentRow, _currentCol].Value = "";
 
                         _currentCol++;
@@ -580,6 +667,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                            _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                             _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                             _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
                             _currentCol++;
@@ -590,8 +678,35 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                         _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                        _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells[_currentRow, _currentCol].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_INCHEON_TO_HKD" && x.wRollType == "A").Select(s => s.wRemark).FirstOrDefault();
+
+
+                        _currentCol += 2;
+
+                        _lastCol_part2 = _currentCol;
+                        // Currency Title                        
+                        var _korIncheonFxRategrpColLst = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_INCHEON_FXRATE").ToList().GroupBy(x => new { x.wCurrCode, x.wRemark })
+                            .Select(cl => new {
+                                wCurrCode = cl.First().wCurrCode,
+                                wTitle = cl.First().wRemark,
+                                wColumnNo = _lastCol_part2++
+                            }).ToList();
+
+
+                        foreach (var _hdrTitle in _korIncheonFxRategrpColLst.OrderBy(x => x.wCurrCode)) {
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                            _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.LightYellow, Color.LightYellow);
+                            _ws.Cells[_currentRow, _currentCol].Style.WrapText = true;
+                            _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells[_currentRow, _currentCol].Value = _hdrTitle.wTitle;
+                            _currentCol++;
+                        }
+
 
                         // Data
 
@@ -627,14 +742,28 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_currentRow, _lastCoumn].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                             _ws.Cells[_currentRow, _lastCoumn].Style.NumberFormat = _stringFormat;
                             _ws.Cells[_currentRow, _lastCoumn].Value = _lst.Where(x => x.wRptSection == "OVERSEA_KOR_INCHEON_TO_HKD" && x.wRollType == _rollType).Select(s => s.wRolling).FirstOrDefault();
+
+
+                            // Currency Data
+                            foreach (var _col in _korIncheonFxRategrpColLst.OrderBy(x => x.wColumnNo)) {
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                                _ws.Cells[_currentRow, _col.wColumnNo].Style.NumberFormat = _stringFxRateFormat;
+                                if (_lst.Where(q => q.wRptSection == "OVERSEA_KOR_INCHEON_FXRATE" && q.wCurrCode == _col.wCurrCode).Any()) {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = _lst.Where(q => q.wRptSection == "OVERSEA_KOR_INCHEON_FXRATE" && q.wCurrCode == _col.wCurrCode).Select(s => s.wRolling).FirstOrDefault();
+                                } else {
+                                    _ws.Cells[_currentRow, _col.wColumnNo].Value = 0;
+                                }
+                            }
+
                             _currentRow++;
                         }
 
                     }
 
                     #endregion
-
-
 
 
                 } else {
