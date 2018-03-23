@@ -28524,6 +28524,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括小數.
+        /// </summary>
+        public static string txtIncludeDecimal {
+            get {
+                return ResourceManager.GetString("txtIncludeDecimal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括外團設定.
         /// </summary>
         public static string txtIncludeOutLineGrp {

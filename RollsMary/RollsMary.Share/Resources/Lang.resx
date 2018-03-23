@@ -26056,4 +26056,7 @@
   <data name="txtEngMarker" xml:space="preserve">
     <value>Marker</value>
   </data>
+  <data name="txtIncludeDecimal" xml:space="preserve">
+    <value>包括小數</value>
+  </data>
 </root>
