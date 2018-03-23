@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
 	public partial class ReportDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -153440,6 +153440,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 	public partial class GetRptVIPInOutTimeResult
 	{
 		
+		private System.Nullable<long> _RowID;
+		
 		private string _wAgentCodeIn;
 		
 		private string _wYearMth;
@@ -153480,8 +153482,26 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wFollowBy;
 		
+		private string _wFollowByEName;
+		
 		public GetRptVIPInOutTimeResult()
 		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
@@ -153800,6 +153820,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wFollowBy != value))
 				{
 					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByEName", DbType="NVarChar(1000)")]
+		public string wFollowByEName
+		{
+			get
+			{
+				return this._wFollowByEName;
+			}
+			set
+			{
+				if ((this._wFollowByEName != value))
+				{
+					this._wFollowByEName = value;
 				}
 			}
 		}
