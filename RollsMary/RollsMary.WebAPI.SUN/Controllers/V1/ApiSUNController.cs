@@ -557,36 +557,41 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
+                    List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
+
+                    #region OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224 
                     // List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
                     //if (!string.IsNullOrEmpty(_rp.agent_codein)) {
                     //    GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
                     //    _lineGrp = _agent.wLineGrp;
                     //}
-                    GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
-                        pAgentCodeIn = _rp.agent_codein,
-                        pLineGrp = _lineGrp,
-                        pYearMth = _rp.yearmth
-                    };
-                    List<GetAgentPointExp_V2Result> _resultLst = _webApiInfo.GetAgentPointExp_V2(_rt, ref __errMsg);
+                    //GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
+                    //    pAgentCodeIn = _rp.agent_codein,
+                    //    pLineGrp = _lineGrp,
+                    //    pYearMth = _rp.yearmth
+                    //};
+                    //List<GetAgentPointExp_V2Result> _resultLst = _webApiInfo.GetAgentPointExp_V2(_rt, ref __errMsg);
 
-                    if (_resultLst != null && _resultLst.Count() > 0) {
-                        _list = (from o in _resultLst
-                                     //where o.wCurrCode == "HKD" || o.wCurrCode == "CNY" || o.wCurrCode == "PHP" || o.wCurrCode == "AUD" || o.wCurrCode == "KRW"
-                                 group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wCurrCode } into g
-                                 select new AgentPoint {
-                                     currency_code_TT = "TT_CURRENCY",
-                                     currency_code = g.Key.wCurrCode,
-                                     share_netpoint = CalculatePointsByType("NETPOINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     share_point = CalculatePointsByType("POINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_netpoint = CalculatePointsByType("NETPOINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_point = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList())
-                                 }).ToList();
-                    }
+                    //if (_resultLst != null && _resultLst.Count() > 0) {
+                    //    _list = (from o in _resultLst
+                    //                 //where o.wCurrCode == "HKD" || o.wCurrCode == "CNY" || o.wCurrCode == "PHP" || o.wCurrCode == "AUD" || o.wCurrCode == "KRW"
+                    //             group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wCurrCode } into g
+                    //             select new AgentPoint {
+                    //                 currency_code_TT = "TT_CURRENCY",
+                    //                 currency_code = g.Key.wCurrCode,
+                    //                 share_netpoint = CalculatePointsByType("NETPOINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 share_point = CalculatePointsByType("POINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_netpoint = CalculatePointsByType("NETPOINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_point = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList())
+                    //             }).ToList();
+                    //} 
+                    #endregion
+
                     if (__errMsg != "OK") {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += __errMsg;
@@ -596,6 +601,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
+                    }
+
+                    foreach (SUN_GetAgentPointResult _m in _resultLst) {
+                        _list.Add(new AgentPoint() {
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            share_netpoint = _m.wShareNetPoint ?? 0,
+                            share_point = _m.wSharePoint ?? 0,
+                            share_current_exp = _m.wShareCurrentExp ?? 0,
+                            share_bfexp = _m.wShareBFExp ?? 0,
+                            nonshare_netpoint = _m.wNonShareNetPoint ?? 0,
+                            nonshare_point = _m.wNonSharePoint ?? 0,
+                            nonshare_current_exp = _m.wNonShareCurrentExp ?? 0,
+                            nonshare_bfexp = _m.wNonShareBFExp ?? 0
+                        });
                     }
 
                     _rtn.data = _list;
@@ -610,35 +630,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private decimal CalculatePointsByType(string type, bool isShare, List<GetAgentPointExp_V2Result> list) {
-            decimal _totalPoints = 0;
-            decimal _sharePoints = 0;
-            decimal _nonSharePoints = 0;
+        #region OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323  [branch: Live-BugFix]
+        //private decimal CalculatePointsByType(string type, bool isShare, List<GetAgentPointExp_V2Result> list) {
+        //    decimal _totalPoints = 0;
+        //    decimal _sharePoints = 0;
+        //    decimal _nonSharePoints = 0;
 
-            switch (type) {
-                case "NETPOINT":
-                    _sharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).Value;
-                    break;
-                case "POINT":
-                    _sharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_NonShare).Value;
-                    break;
-                case "CURRENTEXP":
-                    _sharePoints = list.Where(r => r.wType == "CUR_EXP" || r.wType == "NEGPOINT_EXP" || r.wType == "BPOINT_EXP").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "CUR_EXP" || r.wType == "NEGPOINT_EXP" || r.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare).Value;
-                    break;
-                case "BFEXP":
-                    _sharePoints = list.Where(r => r.wType == "BF_EXP" || r.wType == "BF_EXP_CARD").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "BF_EXP" || r.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare).Value;
-                    break;
-                default:
-                    break;
-            }
-            _totalPoints = isShare ? _sharePoints : _nonSharePoints;
-            return _totalPoints;
-        }
+        //    switch (type) {
+        //        case "NETPOINT":
+        //            _sharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).Value;
+        //            _nonSharePoints = list.Where(r => r.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).Value;
+        //            break;
+        //        case "POINT":
+        //            _sharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_Share).Value;
+        //            _nonSharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_NonShare).Value;
+        //            break;
+        //        case "CURRENTEXP":
+        //            _sharePoints = list.Where(r => r.wType == "CUR_EXP" || r.wType == "NEGPOINT_EXP" || r.wType == "BPOINT_EXP").Sum(s => s.wAmount_Share).Value;
+        //            _nonSharePoints = list.Where(r => r.wType == "CUR_EXP" || r.wType == "NEGPOINT_EXP" || r.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare).Value;
+        //            break;
+        //        case "BFEXP":
+        //            _sharePoints = list.Where(r => r.wType == "BF_EXP" || r.wType == "BF_EXP_CARD").Sum(s => s.wAmount_Share).Value;
+        //            _nonSharePoints = list.Where(r => r.wType == "BF_EXP" || r.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare).Value;
+        //            break;
+        //        default:
+        //            break;
+        //    }
+        //    _totalPoints = isShare ? _sharePoints : _nonSharePoints;
+        //    return _totalPoints;
+        //}
 
+        #endregion
 
         // 1.11 Get Deposit Detail 凍結存款明細
         [HttpPost]

@@ -4,3 +4,7 @@
 [apiGet].[SUN_GetAgentBFSummary]
 [apiGet].[UO_GetAgentPoint]
 
+--OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323  [branch: Live-BugFix]
+[apiGet].[UO_GetAgentPoint]
+apiGet.UO_GetAgentPointDtlByMth
+[apiGet].[SUN_GetAgentPoint]
