@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.WebApiContext" ContextNamespace="RollsMary.Data.DataContext.WebApiContext" Class="WebApiDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString2" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetForeignTourDtl" Method="SetForeignTourDtl">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -10361,44 +10361,6 @@
       <Column Name="wPlatform" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.WriteCustTelebetLog" Method="WriteCustTelebetLog">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pRequestStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pRollingStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pExtNo" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCallBackStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTelSMS" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pInProgress" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pActivationDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="sTelbCreditAvaliable" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="sTelbCreditType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="sTelbCashType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="sTelbNotifyAgent" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="sTelbBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="sRemark" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="sIsAddCapital" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pRtnCode" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="spq.GetRptMDWinLossInfo" Method="GetRptMDWinLossInfo">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
@@ -12232,5 +12194,44 @@
     <ElementType Name="SUN_SetBindingSunAppTelResult">
       <Column Name="" Member="Column1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="spa.WriteCustTelebetLog" Method="WriteCustTelebetLog">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRequestStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pRollingStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pExtNo" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCallBackStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTelSMS" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pInProgress" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pActivationDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="sTelbCreditAvaliable" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="sTelbCreditType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sTelbCashType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sTelbNotifyAgent" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sTelbBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="sRemark" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="sIsAddCapital" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="sIsVoiceCall" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pRtnCode" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

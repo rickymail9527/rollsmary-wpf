@@ -141,6 +141,7 @@ namespace RollsMary.Web.Api_For_SunCity {
         Int64 __rid = -1;
         string __filterStr = string.Empty;
         string __platform = string.Empty;
+        string __isVoiceCall = string.Empty;
 
         protected void Page_Load(object sender, EventArgs e) {
             DateTime __startCallDate = DateTime.Now;
@@ -286,6 +287,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                     if (__valCollect["isTelbPremiumAcc"] is string) __isTelbPremiumAcc = __valCollect["isTelbPremiumAcc"].ToString();
                     if (__valCollect["upLvlCustomerRid"] is string) Int64.TryParse(__valCollect["upLvlCustomerRid"].ToString(), out __upLvlCustomerRid);
                     if (__valCollect["Platform"] is string) __platform = __valCollect["Platform"].ToString();
+
+                    if (__valCollect["isVoiceCall"] is string) __isVoiceCall = __valCollect["isVoiceCall"].ToString();
 
                     //InitSysInfo.Instance.Init();
 
@@ -1185,6 +1188,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                             , pTelbNotifyAgent = ""
                                                             , pRemark = ""
                                                             , pIsAddCapital = ""
+                                                            , pIsVoiceCall = __isVoiceCall
                                                         },
                                                         ref __returnRid,
                                                         ref __errMsg);
