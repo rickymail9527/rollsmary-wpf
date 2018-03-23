@@ -1093,6 +1093,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private async void SaveAgentData() {
+            AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
+
             var _rtn = await __repository.SetAgent(
                     new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                     new List<GetUsrSMSTel_ByUserResult>(),
