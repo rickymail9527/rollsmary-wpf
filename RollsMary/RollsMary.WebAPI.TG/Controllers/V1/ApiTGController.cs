@@ -3,13 +3,17 @@ using System.Collections.Generic;
 using System.Web.Http;
 using RollsMary.WebAPI.TG.Models;
 
-using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.RequestModels.WebApi;
+//using RollsMary.Data.Infos.WebApi;
+//using RollsMary.Data.DataContext.WebApiContext;
+//using RollsMary.Data.RequestModels.WebApi;
 using Newtonsoft.Json;
 using System.Linq;
 using System.Xml.Linq;
 using AcsFabric.Data.Helper;
+
+using RollsMary.WebAPI.TG.Service;
+using RollsMary.WebAPI.TG.Models;
+using RollsMary.WebAPI.TG.DataContext;
 
 namespace RollsMary.WebAPITG.Controllers.V1 {
 
@@ -61,7 +65,7 @@ namespace RollsMary.WebAPITG.Controllers.V1 {
                                 //  AgentId = _m.wAgentCodeIn,
                                 // Currency = _m.wCurrCode,
                                 Status= _m.wStatus,
-                                Amount = _m.wAmount ?? 0,
+                                Amount = _m.wAmount,
                                 RemainTime = _m.wRemainTime ?? 0                                
                             });
                         }

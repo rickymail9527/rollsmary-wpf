@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="BNUDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetAgentCardApplication" Method="GetAgentCardApplication">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pHolderName" Type="System.String" DbType="NVarChar(40)" />
@@ -261,5 +261,14 @@
       <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLogCode" Type="System.String" DbType="NVarChar(120)" />
+    <Parameter Name="pLogInfo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

@@ -152,7 +152,7 @@
 			"name": "1.1 SetRequestID",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetResetOTP/?pData={\"license_key\":\"9cca66dc-7539-40b0-b2e2-e980c5402a5e\",  \"sys_source\":\"TG\", \"wRequestID\":\"123456\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/V1/SetRequestID/?pData={\"license_key\":\"9cca66dc-7539-40b0-b2e2-e980c5402a5e\",  \"sys_source\":\"TG\",\"sys_function\":\"aaa\",\"agentcodein\":\"123456\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -161,13 +161,13 @@
 						"RollsMary.WebAPI.SC",
 						"apiSC",
 						"V1",
-						"SetResetOTP",
+						"SetRequestID",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"license_key\":\"9cca66dc-7539-40b0-b2e2-e980c5402a5e\",  \"sys_source\":\"TG\", \"wRequestID\":\"123456\"}",
+							"value": "{\"license_key\":\"9cca66dc-7539-40b0-b2e2-e980c5402a5e\",  \"sys_source\":\"TG\",\"sys_function\":\"aaa\",\"agentcodein\":\"123456\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -270,32 +270,19 @@
 		{
 			"name": "2.1 GetServiceCounter",
 			"request": {
-				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetRequestIDRemainTime/?pData={\"RequestId\":\"123\"}",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"path": [
-						"RollsMary.WebAPI.SC",
-						"apiSC",
-						"v1",
-						"GetRequestIDRemainTime",
-						""
-					],
-					"query": [
-						{
-							"key": "pData",
-							"value": "{\"RequestId\":\"123\"}",
-							"equals": true,
-							"description": ""
-						}
-					],
-					"variable": []
-				},
+				"url": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetServiceCounter/",
 				"method": "POST",
-				"header": [],
-				"body": {},
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"wName\": 0\r\n}"
+				},
 				"description": ""
 			},
 			"response": []
@@ -303,32 +290,13 @@
 		{
 			"name": "2.2 GetDepartment",
 			"request": {
-				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetRequestIDRemainTime/?pData={\"RequestId\":\"123\"}",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"path": [
-						"RollsMary.WebAPI.SC",
-						"apiSC",
-						"v1",
-						"GetRequestIDRemainTime",
-						""
-					],
-					"query": [
-						{
-							"key": "pData",
-							"value": "{\"RequestId\":\"123\"}",
-							"equals": true,
-							"description": ""
-						}
-					],
-					"variable": []
-				},
+				"url": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetDepartment/",
 				"method": "POST",
 				"header": [],
-				"body": {},
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"wCode\": 123\r\n    \"wLangCd\": \"123\"\r\n}"
+				},
 				"description": ""
 			},
 			"response": []
@@ -384,32 +352,19 @@
 		{
 			"name": "2.4 GetAdviceType",
 			"request": {
-				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetRequestIDRemainTime/?pData={\"RequestId\":\"123\"}",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"path": [
-						"RollsMary.WebAPI.SC",
-						"apiSC",
-						"v1",
-						"GetRequestIDRemainTime",
-						""
-					],
-					"query": [
-						{
-							"key": "pData",
-							"value": "{\"RequestId\":\"123\"}",
-							"equals": true,
-							"description": ""
-						}
-					],
-					"variable": []
-				},
+				"url": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetAdviceType/",
 				"method": "POST",
-				"header": [],
-				"body": {},
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"data\": {\r\n    \t\"wUsrRid\": 123\r\n    },\r\n    \"wMsgNo\": \"123\"\r\n}"
+				},
 				"description": ""
 			},
 			"response": []
@@ -527,32 +482,19 @@
 		{
 			"name": "2.8 GetGrpAdviceAndReq",
 			"request": {
-				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetRequestIDRemainTime/?pData={\"RequestId\":\"123\"}",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"path": [
-						"RollsMary.WebAPI.SC",
-						"apiSC",
-						"v1",
-						"GetRequestIDRemainTime",
-						""
-					],
-					"query": [
-						{
-							"key": "pData",
-							"value": "{\"RequestId\":\"123\"}",
-							"equals": true,
-							"description": ""
-						}
-					],
-					"variable": []
-				},
+				"url": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetGrpAdviceAndReq/",
 				"method": "POST",
-				"header": [],
-				"body": {},
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \r\n    \"RowID\": \"99000000010001\"\r\n}"
+				},
 				"description": ""
 			},
 			"response": []
@@ -560,32 +502,19 @@
 		{
 			"name": "2.9 GetComplaintAndFollow",
 			"request": {
-				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetRequestIDRemainTime/?pData={\"RequestId\":\"123\"}",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"path": [
-						"RollsMary.WebAPI.SC",
-						"apiSC",
-						"v1",
-						"GetRequestIDRemainTime",
-						""
-					],
-					"query": [
-						{
-							"key": "pData",
-							"value": "{\"RequestId\":\"123\"}",
-							"equals": true,
-							"description": ""
-						}
-					],
-					"variable": []
-				},
+				"url": "http://localhost/RollsMary.WebAPI.SC/apiSC/v1/GetComplaintAndFollow/",
 				"method": "POST",
-				"header": [],
-				"body": {},
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \r\n    \"RowID\": \"99000000010001\"\r\n}"
+				},
 				"description": ""
 			},
 			"response": []

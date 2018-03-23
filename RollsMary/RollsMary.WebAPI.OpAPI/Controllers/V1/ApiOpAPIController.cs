@@ -1,5 +1,5 @@
-﻿using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.RequestModels.WebApi;
+﻿//using RollsMary.Data.Infos.WebApi;
+//using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.WebApi.OpAPIPage.Model;
 using RollsMary.WebAPI.OpAPI.Models;
 using System;
@@ -7,10 +7,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Web.Http;
+using RollsMary.WebAPI.OpAPI.Service;
 
 namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
     public class ApiOpAPIController : ApiController {
-        WebApiInfo _webApiInfo = new WebApiInfo();
+        ApiDBWebApiInfo _webApiInfo = new ApiDBWebApiInfo();
         private string __errMsg = string.Empty;
         private string __dtFormat = "yyyy-MM-dd HH:mm:ss";
         private string __dFormat = "yyyy-MM-dd";
@@ -59,6 +60,8 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             }
             return _photo;
         }
+
+
         // 1.1 GetOpsCustBlackListInfo
         [HttpPost]
         public OPAPI_GetOpsCustBlackListInfo GetOpsCustBlackListInfo(OPAPI_GetOpsCustBlackListInfoRt _rt) {
@@ -67,7 +70,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             var _rtnCustList = new List<OPAPI_GetOpsCustBlackList>();
             var _rtnPhotoList = new List<OPAPI_GetOpsCustPhoto>();
             var _rtnBetTranList = new List<OPAPI_GetOpsBetTran>();
-            List<Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel> _custBetRtList = new List<Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel>();
+            List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel> _custBetRtList = new List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel>();
             bool _isValid = true;
             try {
                 //checking parametersOPAPI_GetOpsCustBlackListInfo
@@ -86,8 +89,8 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    Data.WS_OPDB.GetCustBlackListRt _custRt = new Data.WS_OPDB.GetCustBlackListRt() { pAgentCodeIn = _rt.AgentCodeIn, pAgentCode = _rt.AgentCode, pCust = _rt.CustName };
-                    Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt _betRt = new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt() { };
+                    WS_OPDB.GetCustBlackListRt _custRt = new WS_OPDB.GetCustBlackListRt() { pAgentCodeIn = _rt.AgentCodeIn, pAgentCode = _rt.AgentCode, pCust = _rt.CustName };
+                    WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt _betRt = new WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt() { };
 
                     var _custPhotoList = _webApiInfo.OPAPI_GetCustBlackList(_custRt, ref __errMsg);
                     if (_custPhotoList == null || _custPhotoList.Count() == 0) {
@@ -99,7 +102,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                         foreach (var _custPhoto in _custPhotoList) {
                             if (_custPhoto != null && _custPhoto.wCustLst != null && _custPhoto.wCustLst.Count() != 0) {
                                 _custPhoto.wCustLst.ToList().ForEach(s => _rtnCustList.Add(new OPAPI_GetOpsCustBlackList() { AgentCodeIn = s.AgentCodeIn, AgentDisplay = s.AgentDisplay, CustCName = s.CustCName, CustomerID = s.CustomerID, IsFromParam = s.IsFromParam, NickName = s.NickName }));
-                                _custPhoto.wCustLst.ToList().ForEach(s => _custBetRtList.Add(new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel() { wAgentCodeIn = s.AgentCodeIn, wCustomerRID = s.CustomerID, IsFromParam = s.IsFromParam }));
+                                _custPhoto.wCustLst.ToList().ForEach(s => _custBetRtList.Add(new WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel() { wAgentCodeIn = s.AgentCodeIn, wCustomerRID = s.CustomerID, IsFromParam = s.IsFromParam }));
                             }
 
                             if (_custPhoto != null && _custPhoto.wPhotoLst != null && _custPhoto.wPhotoLst.Count() != 0) {
@@ -109,7 +112,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
                         if (_custBetRtList != null && _custBetRtList.Count() > 0) {
                             string _msg = string.Empty;
-                            Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt _betTranRt = new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt();
+                            WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt _betTranRt = new WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt();
                             _betTranRt.pLst = _custBetRtList.ToArray();
                             var _betTranResultLst = _webApiInfo.OPAPI_GetOpsCustBlackList_BetTran(_betTranRt, ref _msg);
                             if (_betTranResultLst != null && _betTranResultLst.Count() > 0) {

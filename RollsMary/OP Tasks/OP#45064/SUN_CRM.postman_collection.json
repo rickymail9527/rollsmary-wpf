@@ -181,11 +181,13 @@
 			"name": "1.4 GetAgentPerformance",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentPerformance?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentPerformance?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentPerformance"
@@ -223,11 +225,13 @@
 			"name": "1.5 GetAgentCredit",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCredit?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentCredit?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentCredit"
@@ -265,11 +269,13 @@
 			"name": "1.6 GetAgentCheckin",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCheckin?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentCheckin?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentCheckin"
@@ -307,11 +313,13 @@
 			"name": "1.7 GetAgentGamingProducts",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentGamingProducts?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentGamingProducts?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentGamingProducts"
@@ -349,11 +357,13 @@
 			"name": "1.8 GetAgentExpenses",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentExpenses?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentExpenses?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentExpenses"
@@ -391,11 +401,13 @@
 			"name": "1.9 GetAgentLastActivity",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentLastActivity?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentLastActivity?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentLastActivity"
@@ -433,11 +445,13 @@
 			"name": "1.10 GetAgentCheckinActivities",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCheckinActivities?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentCheckinActivities?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentCheckinActivities"
@@ -475,11 +489,13 @@
 			"name": "1.11 GetAgentFavoriteVIPHotel",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentFavoriteVIPHotel?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentFavoriteVIPHotel?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentFavoriteVIPHotel"
@@ -517,11 +533,13 @@
 			"name": "1.12 GetAgentSchedule",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentSchedule?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentSchedule?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentSchedule"
@@ -559,11 +577,13 @@
 			"name": "1.13 GetAgentTreeView",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentTreeView?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentTreeView?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentTreeView"
@@ -601,11 +621,13 @@
 			"name": "1.14 GetAgentComment",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentComment?token&user_id&agent_codein=1000010180&type=A",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentComment?token&user_id&agent_codein=1000010180&type=A",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentComment"
@@ -649,11 +671,13 @@
 			"name": "1.15 GetAgentMeetUp",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentMeetUp?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentMeetUp?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentMeetUp"
@@ -691,11 +715,13 @@
 			"name": "1.16 GetAgentPreferenceAndInterest",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentPreferenceAndInterest?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentPreferenceAndInterest?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentPreferenceAndInterest"
@@ -733,11 +759,13 @@
 			"name": "1.17 GetAgentShoppingRecord",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentShoppingRecord?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentShoppingRecord?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentShoppingRecord"
@@ -775,11 +803,13 @@
 			"name": "1.18 GetAgentPreferenceAndInterestV2",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentPreferenceAndInterestV2?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentPreferenceAndInterestV2?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentPreferenceAndInterestV2"
@@ -923,11 +953,13 @@
 			"name": "1.21 GetAgentCreditHistory",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentCreditHistory?token&user_id&agent_codein=1000010180",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentCreditHistory?token&user_id&agent_codein=1000010180",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentCreditHistory"
@@ -965,11 +997,13 @@
 			"name": "1.23 GetAgentListForSMS",
 			"request": {
 				"url": {
-					"raw": "{{maryUrl}}/apisuncrm/V1/GetAgentListForSMS?token&user_id&searchKeyword=BB",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/GetAgentListForSMS?token&user_id=1&agent_query_key=BB",
+					"protocol": "http",
 					"host": [
-						"{{maryUrl}}"
+						"localhost"
 					],
 					"path": [
+						"RollsMary.WebAPI.SUN",
 						"apisuncrm",
 						"V1",
 						"GetAgentListForSMS"
@@ -983,12 +1017,12 @@
 						},
 						{
 							"key": "user_id",
-							"value": "",
-							"equals": false,
+							"value": "1",
+							"equals": true,
 							"description": ""
 						},
 						{
-							"key": "searchKeyword",
+							"key": "agent_query_key",
 							"value": "BB",
 							"equals": true,
 							"description": ""

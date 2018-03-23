@@ -60,14 +60,20 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="RollsMary.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RollsMary.Data\bin\Debug\RollsMary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System" />
-    <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web" />
@@ -75,7 +81,6 @@
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Configuration" />
-    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <Private>True</Private>
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -141,7 +146,6 @@
     <Compile Include="Service\AcsUtils.cs" />
     <Compile Include="Service\WebApiInfo.cs" />
     <Compile Include="Service\WebApiInfo_SC.cs" />
-    <Compile Include="Service\WebApiInfo_SUNCRM.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -163,10 +167,6 @@
     <Content Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
-      <Name>RollsMary.Data</Name>
-    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>

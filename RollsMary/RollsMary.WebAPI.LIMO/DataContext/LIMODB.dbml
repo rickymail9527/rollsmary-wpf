@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="LIMODBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+  <Function Name="apiSet.LIMO_SetExpTran" Method="LIMO_SetExpTran">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLIMORefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pInvoiceDatetime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pCurrency" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pExpDesc" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountActual_LIMO" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(400)" />
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pExtUpdBy" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pAuthorizerName" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="LIMO_SetExpTranResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetAgentInfo" Method="LIMO_GetAgentInfo">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="LIMO_GetAgentInfoResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerProfile" Method="LIMO_GetCustomerProfile">
+    <Parameter Name="pFromDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="LIMO_GetCustomerProfileResult">
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="StopExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerProfile_Tel" Method="LIMO_GetCustomerProfile_Tel">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="LIMO_GetCustomerProfile_TelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn" Method="LIMO_GetCustomerProfileByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="LIMO_GetCustomerProfileByAgentCodeInResult">
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="StopExp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerDailyRolling" Method="LIMO_GetCustomerDailyRolling">
+    <Parameter Name="pAgentId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="LIMO_GetCustomerDailyRollingResult">
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="Period" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="RollHeadCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="HKDRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetPointCommInfo" Method="LIMO_GetPointCommInfo">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="LIMO_GetPointCommInfoResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetMthEndInfo" Method="SetMthEndInfo">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pTranType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIsSummary" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCreateRec" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pTryRunMode" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pGlobalPointFxRate" Type="System.Decimal" DbType="Decimal(12,6)" />
+    <Parameter Name="pFxRate_ForeignToHKD" Type="System.Decimal" DbType="Decimal(12,6)" />
+    <Parameter Name="pCurrFxRateLst" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="SetMthEndInfoResult">
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDnAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDnAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDnAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDnAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCodeLocal" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wFxRateCurrToLocal" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateDivideCurrToLocal" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wC_RollOrg" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wC_Roll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wC_Comm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wC_Drink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wS_RollOrg" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wS_Roll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wS_Comm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wS_Drink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wI_RollOrg" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wI_Roll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wI_Comm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wI_Drink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCI_RollOrg" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCI_Roll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCI_Comm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCI_Drink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMI_RollOrg" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMI_Roll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMI_Comm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMI_Drink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFDrink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFExpDeduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyDeduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotDrink" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotExp_Org" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotExp_CardOrg" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotExp_Card" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotExpFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCurTotDrinkRemain_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurTotDrinkRemain_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDrinkRemain" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDrinkToNextMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDrinkToCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExpRemain" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCommission" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCommissionCutoff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDrinkToCashRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wGlobalPoint_InHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGlobalPointUse_InHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGlobalPointUse_InForeignCurr" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGlobalPointFxRateToLocal" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateCurrToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateDivideCurrToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCommissionCutoffHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCustType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.LIMO_SetExpTran_Update" Method="LIMO_SetExpTran_Update">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLIMORefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pXml" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="LIMO_SetExpTran_UpdateResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wErrMsg" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.LIMO_SetProcessLimoOrder" Method="LIMO_SetProcessLimoOrder">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXMLDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.LIMO_GetLimoOrderMaxUpdDt" Method="LIMO_GetLimoOrderMaxUpdDt">
+    <Parameter Name="pMaxUpdDt" Type="System.DateTime" DbType="DateTime" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLogCode" Type="System.String" DbType="NVarChar(120)" />
+    <Parameter Name="pLogInfo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>

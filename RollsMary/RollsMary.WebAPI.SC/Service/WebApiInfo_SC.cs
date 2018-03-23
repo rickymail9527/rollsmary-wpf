@@ -934,20 +934,7 @@ namespace RollsMary.WebAPI.SC.Service
             return _rtn;
         }
 
-        //public List<SC_GetCallerInfoResult> SC_GetCallerInfo(SC_GetCallerInfoRt pRt, ref int? pCode, ref string pMsg) {
-        //    List<SC_GetCallerInfoResult> _rtn = new List<SC_GetCallerInfoResult>();
-        //    try {
-        //        using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
-        //            _rtn = _dc.SC_GetCallerInfo(pRt.dial_code, pRt.Tel).ToList();
-        //            pMsg = "OK";
-        //        }
-        //    } catch (Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("SC_GetCallerInfo", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //    return _rtn;
-        //}
+      
 
         public SC_SetResetAgentLockResult SC_SetResetAgentLock(string pAgentCodeIn, string pAgentCodeIn_Auth, ref int? pErrCode, ref string pMsg)
         {

@@ -141,7 +141,7 @@
 		{
 			"name": "1.8 GetAgentActivityByDate",
 			"request": {
-				"url": "http://10.201.80.11:8911/ApiSUNMD/V1/GetAgentActivityByDate",
+				"url": "http://localhost/ApiSUNMD/V1/GetAgentActivityByDate",
 				"method": "POST",
 				"header": [
 					{

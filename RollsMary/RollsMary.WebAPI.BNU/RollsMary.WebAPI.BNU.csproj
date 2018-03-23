@@ -108,10 +108,7 @@
     <Compile Include="Models\RequestModel\SetAgentCard_BNURt.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\AcsUtils.cs" />
-    <Compile Include="Service\Class1.cs" />
     <Compile Include="Service\WebApiInfo.cs" />
-    <Compile Include="Service\WebApiInfo_SC.cs" />
-    <Compile Include="Service\WebApiInfo_SUNCRM.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -140,10 +137,6 @@
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
       <Name>AcsFabric.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
-      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

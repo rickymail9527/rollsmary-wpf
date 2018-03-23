@@ -1,8 +1,9 @@
-﻿using RollsMary.Data.DataContext.StaticSysContext;
+﻿//using RollsMary.Data.DataContext.StaticSysContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SC.DataContext;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -159,7 +160,7 @@ namespace RollsMary.WebAPI.SC.Service
                 pParam = pParam ?? string.Empty;
                 string _exInfo = GetExceptionMsg(ex);
                 string _info = pType + "\r\n" + _exInfo + "\r\n" + pParam;
-                using (StaticSysDataContext _db = new StaticSysDataContext())
+                using (ApiSCDataContext _db = new ApiSCDataContext())
                 {
                     _db.WriteErrorLog(bMainCompNo ?? -1, pCompNo ?? -1, pSrc ?? string.Empty, _info, ref _return, ref _msg);
                 }
@@ -200,7 +201,7 @@ namespace RollsMary.WebAPI.SC.Service
             int? _return = -1;
             try
             {
-                using (StaticSysDataContext _db = new StaticSysDataContext())
+                using (ApiSCDataContext _db = new ApiSCDataContext())
                 {
                     _db.WriteErrorLog(bMainCompNo, pCompNo, pSrc, pType + "\r\n" + pLogInfo + "\r\n" + pParam, ref _return, ref _msg);
                 }

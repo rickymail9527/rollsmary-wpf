@@ -54,10 +54,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\NLog.dll</HintPath>
     </Reference>
-    <Reference Include="RollsMary.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\RollsMary.Data\bin\Debug\RollsMary.Data.dll</HintPath>
-    </Reference>
     <Reference Include="RollsMary.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\RollsMary.Share\bin\Debug\RollsMary.Share.dll</HintPath>
@@ -111,8 +107,11 @@
     </Compile>
     <Compile Include="Models\ApiSunTrip.cs" />
     <Compile Include="Models\ApiTGModels.cs" />
+    <Compile Include="Models\ApiTGRtModels.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\AcsUtils.cs" />
+    <Compile Include="Service\WebApiInfo.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>

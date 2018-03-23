@@ -1,6 +1,6 @@
 ﻿//using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.RequestModels.WebApi;
+//using RollsMary.Data.Infos.WebApi;
+//using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.WebAPI.BNU.Models;
 using System;
@@ -13,7 +13,7 @@ using RollsMary.WebAPI.BNU.DataContext;
 
 namespace RollsMary.WebAPI.BNU.Controllers.V1 {
     public class BNUController : ApiController {
-        Service.WebApiInfo __webApiInfo = new Service.WebApiInfo();
+        Service.BNUWebApiInfo __webApiInfo = new Service.BNUWebApiInfo();
         string __licenseKey = "7052D879-E848-4FFF-A6D5-1A705A9C2324";
         [HttpPost]
         public string GetVersion() {

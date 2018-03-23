@@ -116,7 +116,7 @@
 			"name": "1.5 GetAgentSavingDetail",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentCardBal/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSavingDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -125,13 +125,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentCardBal",
+						"GetAgentSavingDetail",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -155,7 +155,7 @@
 			"name": "1.6 GetAgentExpenseDetail",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentCardBal/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentExpenseDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -164,13 +164,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentCardBal",
+						"GetAgentExpenseDetail",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -194,7 +194,7 @@
 			"name": "1.7 GetAgentPointDtlByMth",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentCardBal/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentPointDtlByMth/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\", \"points_type\": \"1\" , \"yearmth\":\"201711\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -203,13 +203,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentCardBal",
+						"GetAgentPointDtlByMth",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\", \"points_type\": \"1\" , \"yearmth\":\"201711\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -272,7 +272,7 @@
 			"name": "1.9 GetAgentBFExpenseSummary",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFExpenseSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -281,7 +281,7 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentBFExpenseSummary",
 						""
 					],
 					"query": [
@@ -311,7 +311,7 @@
 			"name": "1.10 GetAgentPoint",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentPoint/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -320,7 +320,7 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentPoint",
 						""
 					],
 					"query": [
@@ -350,7 +350,7 @@
 			"name": "1.11 GetFreezeDepositDtl",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetFreezeDepositDtl/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -359,13 +359,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetFreezeDepositDtl",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -389,7 +389,7 @@
 			"name": "1.12 GetAgentCommission",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentCommission/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -398,13 +398,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentCommission",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -428,7 +428,7 @@
 			"name": "1.13 GetAgentSummaryInHKD",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummaryInHKD/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -437,13 +437,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentSummaryInHKD",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -467,7 +467,7 @@
 			"name": "1.14 GetAgentMarkerInHKD",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMarkerInHKD/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -476,13 +476,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentMarkerInHKD",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -506,7 +506,7 @@
 			"name": "1.15 GetAgentNetPointInHKD",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentNetPointInHKD/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -515,13 +515,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentNetPointInHKD",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -545,7 +545,7 @@
 			"name": "1.16 GetChipiDtl",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetChipiDtl/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"201405\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -554,13 +554,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetChipiDtl",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"201405\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -584,7 +584,7 @@
 			"name": "1.17 GetShareRollingRank",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetShareRollingRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201404\",\"recordNo\":\"10\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -593,13 +593,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetShareRollingRank",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201404\",\"recordNo\":\"10\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -623,7 +623,7 @@
 			"name": "1.18 GetAgentRollingRank",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentRollingRank/?pData={\"period\":\"201405\",\"agent_codein\":\"1000010180\",\"recordNo\":\"5\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -632,13 +632,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentBFPointSummary",
+						"GetAgentRollingRank",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"period\":\"201405\",\"agent_codein\":\"1000010180\",\"recordNo\":\"5\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -662,7 +662,7 @@
 			"name": "1.19 GetAgentActiveRank",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentActiveRank/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentActiveRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -677,7 +677,7 @@
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -701,7 +701,7 @@
 			"name": "1.20 GetAgentWinlossRank",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentActiveRank/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentWinlossRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"show_type\":\"WIN\",\"recordNo\":\"10\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -710,13 +710,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentActiveRank",
+						"GetAgentWinlossRank",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"show_type\":\"WIN\",\"recordNo\":\"10\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -740,7 +740,7 @@
 			"name": "1.21 GetAgentMarkerRank",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentActiveRank/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMarkerRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -749,13 +749,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentActiveRank",
+						"GetAgentMarkerRank",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -857,7 +857,7 @@
 			"name": "1.24 GetAgentInHouseSummaryByCage",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummary/?pData={\"agent_codein\":\"1000010180\",\"date\":\"2016-02-29\",\"company_no\":\"40\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummaryByCage/?pData={\"agent_codein\":\"1000010180\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -866,13 +866,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentInHouseSummary",
+						"GetAgentInHouseSummaryByCage",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"date\":\"2016-02-29\",\"company_no\":\"40\"}",
+							"value": "{\"agent_codein\":\"1000010180\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -896,7 +896,7 @@
 			"name": "1.25 GetAgentMarkerDetailByType",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummary/?pData={\"agent_codein\":\"1000010180\",\"date\":\"2016-02-29\",\"company_no\":\"40\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMarkerDetailByType/?pData={\"agent_codein\":\"1000010180\",\"show_type\":\"marker\",\"currency_code\":\"HKD\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -905,13 +905,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentInHouseSummary",
+						"GetAgentMarkerDetailByType",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"date\":\"2016-02-29\",\"company_no\":\"40\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"show_type\":\"marker\",\"currency_code\":\"HKD\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -974,7 +974,7 @@
 			"name": "1.27 GetPenaltyDetail",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInterestCalc/?pData={\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetPenaltyDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -983,13 +983,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentInterestCalc",
+						"GetPenaltyDetail",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1013,7 +1013,7 @@
 			"name": "1.28 GetFreezeMarkerDtl",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInterestCalc/?pData={\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetFreezeMarkerDtl/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_subsidiary\":\"Y\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1022,13 +1022,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentInterestCalc",
+						"GetFreezeMarkerDtl",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_subsidiary\":\"Y\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1052,7 +1052,7 @@
 			"name": "1.29 GetFreezePenaltyDetail",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInterestCalc/?pData={\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetFreezePenaltyDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1061,13 +1061,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentInterestCalc",
+						"GetFreezePenaltyDetail",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+							"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1091,7 +1091,7 @@
 			"name": "1.30 GetReportMarker",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInterestCalc/?pData={\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetReportMarker/?pData={\"agent_codein\":\"1000010180\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1100,13 +1100,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetAgentInterestCalc",
+						"GetReportMarker",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+							"value": "{\"agent_codein\":\"1000010180\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1208,7 +1208,7 @@
 			"name": "1.33 GetSubAgentInfo",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentLatest/?pData={\"agent_codein\":\"853\",\"currency_code\":\"66663300\",\"show_type\":\"1\",\"agent_name\":\"1\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentInfo/?pData={\"agent_codein\":\"853\",\"yearmth\":\"201701\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1217,13 +1217,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetSubAgentLatest",
+						"GetSubAgentInfo",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"853\",\"currency_code\":\"66663300\",\"show_type\":\"1\",\"agent_name\":\"1\"}",
+							"value": "{\"agent_codein\":\"853\",\"yearmth\":\"201701\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1247,7 +1247,7 @@
 			"name": "1.34 GetSubAgentCredit",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentLatest/?pData={\"agent_codein\":\"853\",\"currency_code\":\"66663300\",\"show_type\":\"1\",\"agent_name\":\"1\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentCredit/?pData={\"agent_codein\":\"1000031235\",\"currency_code\":\"\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1256,13 +1256,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetSubAgentLatest",
+						"GetSubAgentCredit",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"853\",\"currency_code\":\"66663300\",\"show_type\":\"1\",\"agent_name\":\"1\"}",
+							"value": "{\"agent_codein\":\"1000031235\",\"currency_code\":\"\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1325,7 +1325,7 @@
 			"name": "1.35 GetSubAgentLevelInfo",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentRollingByMonths/?pData={\"agent_codein\":\"1000031235\",\"show_months\":\"1\",\"currency_code\":\"HKD\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentLevelInfo/?pData={\"agent_codein\":\"1000031235\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1334,13 +1334,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetSubAgentRollingByMonths",
+						"GetSubAgentLevelInfo",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"1000031235\",\"show_months\":\"1\",\"currency_code\":\"HKD\"}",
+							"value": "{\"agent_codein\":\"1000031235\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1420,7 +1420,7 @@
 			"name": "1.38 GetCodeDict",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentMarker/?pData={\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetCodeDict/?pData={\"key\":\"2200025843\",\"lang\":\"HKD\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1429,13 +1429,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetSubAgentMarker",
+						"GetCodeDict",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+							"value": "{\"key\":\"2200025843\",\"lang\":\"HKD\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1459,7 +1459,7 @@
 			"name": "1.39 GetAgentMDWinLossV2",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentMarker/?pData={\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMDWinLossV2/?pData={\"agent_codein\":\"2200025843\",\"showsublevel\":\"HKD\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1468,13 +1468,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetSubAgentMarker",
+						"GetAgentMDWinLossV2",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+							"value": "{\"agent_codein\":\"2200025843\",\"showsublevel\":\"HKD\"}",
 							"equals": true,
 							"description": ""
 						}
@@ -1498,7 +1498,7 @@
 			"name": "1.40 GetAgentMDData",
 			"request": {
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentMarker/?pData={\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMDData/?pData={\"agent_codein\":\"2200025843\"}",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1507,13 +1507,13 @@
 						"RollsMary.WebAPI.SUN",
 						"apiSUN",
 						"v1",
-						"GetSubAgentMarker",
+						"GetAgentMDData",
 						""
 					],
 					"query": [
 						{
 							"key": "pData",
-							"value": "{\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+							"value": "{\"agent_codein\":\"2200025843\"}",
 							"equals": true,
 							"description": ""
 						}

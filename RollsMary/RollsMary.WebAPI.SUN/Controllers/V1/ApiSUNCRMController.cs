@@ -34,6 +34,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
         private string __logStringFormat = "Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_codein: {4}";
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public SUNCRMDataContext _dc = new SUNCRMDataContext(__cs);
+        public SUNCRMDataContext _dc1 = new SUNCRMDataContext(__cs);
+        public SUNCRMDataContext _dc2 = new SUNCRMDataContext(__cs);
+        public SUNCRMDataContext _dc3 = new SUNCRMDataContext(__cs);
 
 
         [HttpPost]
@@ -1924,9 +1927,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
         public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> SUNCRM_GetAgentPreferenceAndInterestV2_Master()
         {
             List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> result = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext())
+            using (SUNCRMDataContext _dc1 = new SUNCRMDataContext())
             {
-                result = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                result = _dc1.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
             }
             return result;
         }
@@ -1934,9 +1937,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
         public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> SUNCRM_GetAgentPreferenceAndInterestV2_Details(string pAgentCodeIn)
         {
             List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> result = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext())
+            using (SUNCRMDataContext _dc2 = new SUNCRMDataContext())
             {
-                result = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn).ToList();
+                result = _dc2.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn).ToList();
             }
             return result;
         }
@@ -1965,9 +1968,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
 
                 if (_isValid)
                 {
-
-                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Master = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>>(() => SUNCRM_GetAgentPreferenceAndInterestV2_Master());
-                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Details = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>>(() => SUNCRM_GetAgentPreferenceAndInterestV2_Details(agent_codein));
+                     var task_SUNCRM_GetAgentPreferenceAndInterestV2_Master = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>>(() => SUNCRM_GetAgentPreferenceAndInterestV2_Master());
+                     var task_SUNCRM_GetAgentPreferenceAndInterestV2_Details = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>>(() => SUNCRM_GetAgentPreferenceAndInterestV2_Details(agent_codein));
 
                     task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Start();
                     task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Start();
