@@ -884,14 +884,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     GetMthEndCurrListRt _getMthEndCurrListRt = new GetMthEndCurrListRt() { pYearMth = _rp.yearmth };
                     List<GetMthEndCurrListResult> _getMthEndCurrList = _webApiInfo.GetMthEndCurrList(_getMthEndCurrListRt, ref __errMsg);
                     if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
-                        _list = (from o in _resultLst
-                                 group o by new { o.wType, o.wAgentCodeIn, o.wCurrCode, o.wAmount_NonShare, o.wAmount_Share } into g
-                                 where g.Key.wType == "SHARE_POINT_REMAIN"
-                                 select new AgentNetPointInHKD() {
-                                     agent_codein = g.Key.wAgentCodeIn,
-                                     currency_code = g.Key.wCurrCode,
-                                     net_point = Math.Round((g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode), 4)
-                                 }).ToList();
+                        List<AgentNetPointInHKD> _result = (from o in _resultLst
+                                                            group o by new { o.wType, o.wAgentCodeIn, o.wCurrCode } into g
+                                                            where g.Key.wType == "SHARE_POINT_REMAIN"
+                                                            select new AgentNetPointInHKD() {
+                                                                agent_codein = g.Key.wAgentCodeIn,
+                                                                currency_code = "HKD",
+                                                                net_point = (g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
+                                                            }).ToList();
+                        if (_result != null && _result.Count() > 0) {
+                            _list = (from o in _result
+                                     group o by o.agent_codein into g
+                                     select new AgentNetPointInHKD() {
+                                         agent_codein = g.Key,
+                                         currency_code = "HKD",
+                                         net_point = Math.Round(g.Sum(s => s.net_point), 4)
+                                     }).ToList();
+
+                        }
                     }
 
                     //foreach (GetAgentPointExp_V2Result _m in _resultLst) {
