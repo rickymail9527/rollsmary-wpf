@@ -2786,6 +2786,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
 			return ((ISingleResult<GetRptAccountingLineGrpRollingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccountingLineGrpRollingByRatio")]
+		public ISingleResult<GetRptAccountingLineGrpRollingByRatioResult> GetRptAccountingLineGrpRollingByRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
+			return ((ISingleResult<GetRptAccountingLineGrpRollingByRatioResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -154187,6 +154194,122 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wRollType != value))
 				{
 					this._wRollType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAccountingLineGrpRollingByRatioResult
+	{
+		
+		private int _wCompNo;
+		
+		private string _wCompName;
+		
+		private System.Nullable<decimal> _wRollingAPlayCNYRatio;
+		
+		private System.Nullable<decimal> _wRollingBPlayCNYRatio;
+		
+		private System.Nullable<decimal> _wRollingCNYRatio;
+		
+		private int _wSortSeq;
+		
+		public GetRptAccountingLineGrpRollingByRatioResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCompName
+		{
+			get
+			{
+				return this._wCompName;
+			}
+			set
+			{
+				if ((this._wCompName != value))
+				{
+					this._wCompName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAPlayCNYRatio", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> wRollingAPlayCNYRatio
+		{
+			get
+			{
+				return this._wRollingAPlayCNYRatio;
+			}
+			set
+			{
+				if ((this._wRollingAPlayCNYRatio != value))
+				{
+					this._wRollingAPlayCNYRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingBPlayCNYRatio", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> wRollingBPlayCNYRatio
+		{
+			get
+			{
+				return this._wRollingBPlayCNYRatio;
+			}
+			set
+			{
+				if ((this._wRollingBPlayCNYRatio != value))
+				{
+					this._wRollingBPlayCNYRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingCNYRatio", DbType="Decimal(38,6)")]
+		public System.Nullable<decimal> wRollingCNYRatio
+		{
+			get
+			{
+				return this._wRollingCNYRatio;
+			}
+			set
+			{
+				if ((this._wRollingCNYRatio != value))
+				{
+					this._wRollingCNYRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSortSeq", DbType="Int NOT NULL")]
+		public int wSortSeq
+		{
+			get
+			{
+				return this._wSortSeq;
+			}
+			set
+			{
+				if ((this._wSortSeq != value))
+				{
+					this._wSortSeq = value;
 				}
 			}
 		}
