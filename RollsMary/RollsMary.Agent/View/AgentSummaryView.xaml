@@ -5336,13 +5336,11 @@
                                     <RadioButton
                                         Margin="10,0,0,0"
                                         Content="{x:Static lang:Lang.global_txtStanda}"
-                                        Foreground="Red"
                                         GroupName="ShowSubAgentLevel"
                                         IsChecked="{Binding wRbStanda, Mode=TwoWay}" />
                                     <RadioButton
                                         Margin="10,0,0,0"
                                         Content="{x:Static lang:Lang.global_txtWithUnderAgent}"
-                                        Foreground="Red"
                                         GroupName="ShowSubAgentLevel"
                                         IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
                                 </StackPanel>
