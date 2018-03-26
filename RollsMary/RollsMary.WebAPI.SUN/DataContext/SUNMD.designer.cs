@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
     #endregion
 		
 		public SUNMDDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString2"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
