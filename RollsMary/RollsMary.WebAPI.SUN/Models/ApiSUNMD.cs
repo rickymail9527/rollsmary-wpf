@@ -210,15 +210,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "compNo")]
         public int wCompNo { get; set; }
 
-        [JsonProperty(PropertyName = "contactTypeName")]
+        [JsonProperty(PropertyName = "title")]
 
         public string wContactTypeName { get; set; }
 
-        [JsonProperty(PropertyName = "refNo")]
-        public string wRefNo { get; set; }
-
         [JsonProperty(PropertyName = "location")]
         public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "category")]
+        public List<SetAgentDatingCategoryCd> wCategory { get; set; }
 
         [JsonProperty(PropertyName = "categoryCd")]
         public string wCategoryCd { get; set; }
@@ -238,23 +238,17 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "dateTo")]
         public DateTime? wDateTo { get; set; }
 
-        [JsonProperty(PropertyName = "content")]
-        public string wContent { get; set; }
-
         [JsonProperty(PropertyName = "contactStatus")]
         public string wContactStatus { get; set; }
 
         [JsonProperty(PropertyName = "contactStatusCName")]
         public string wContactStatusName { get; set; }
 
-        [JsonProperty(PropertyName = "cancelRemark")]
+        [JsonProperty(PropertyName = "remark")]
         public string wCancelRemark { get; set; }
 
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
-
-        [JsonProperty(PropertyName = "crtBy")]
-        public long wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "crtDt")]
         public DateTime? wCrtDt { get; set; }
@@ -290,12 +284,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? wApproverDt { get; set; }
     }
 
+    public class SetAgentDatingCategoryCd {
+
+        [JsonProperty(PropertyName = "categoryCd")]
+        public string wCategoryCd { get; set; }
+    }
+
     public class SetAgentDatingParticipantRt {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
-
-        [JsonProperty(PropertyName = "datingRid")]
-        public long wContactTranRid { get; set; }
 
         [JsonProperty(PropertyName = "status")]
         public char wStatus { get; set; }
@@ -305,32 +302,17 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "participated")]
         public char wParticipated { get; set; }
-
-        [JsonProperty(PropertyName = "crtBy")]
-        public long wCrtBy { get; set; }
-
-        [JsonProperty(PropertyName = "updBy")]
-        public long wUpdBy { get; set; }
     }
 
     public class SetAgentDatingUsrRt {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
 
-        [JsonProperty(PropertyName = "datingRid")]
-        public long wContactTranRid { get; set; }
-
         [JsonProperty(PropertyName = "status")]
         public char wStatus { get; set; }
 
         [JsonProperty(PropertyName = "usrRid")]
         public long wUsrRid { get; set; }
-
-        [JsonProperty(PropertyName = "crtBy")]
-        public long wCrtBy { get; set; }
-
-        [JsonProperty(PropertyName = "updBy")]
-        public long wUpdBy { get; set; }
     }
 
     public class SetAgentDatingTaskSheetRt {
@@ -376,12 +358,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "taskSheetStatus")]
         public string wTaskSheetStatus { get; set; }
 
-        [JsonProperty(PropertyName = "crtBy")]
-        public long wCrtBy { get; set; }
-
-        [JsonProperty(PropertyName = "updBy")]
-        public long wUpdBy { get; set; }
-
         [JsonProperty(PropertyName = "followupBy")]
         public long wFollowUpBy { get; set; }
 
@@ -395,9 +371,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
 
-        [JsonProperty(PropertyName = "taskSheetRid")]
-        public long wTaskSheetRid { get; set; }
-
         [JsonProperty(PropertyName = "status")]
         public char wStatus { get; set; }
 
@@ -406,12 +379,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "remark")]
         public string wRemark { get; set; }
-
-        [JsonProperty(PropertyName = "crtBy")]
-        public long wCrtBy { get; set; }
-
-        [JsonProperty(PropertyName = "updBy")]
-        public long wUpdBy { get; set; }
     }
 
     public class SetCustomEventRt {
@@ -1196,7 +1163,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "compCName")]
         public string wCompName { get; set; }
 
-        [JsonProperty(PropertyName = "contactTypeName")]
+        [JsonProperty(PropertyName = "title")]
         public string wContactTypeName { get; set; }
 
         [JsonProperty(PropertyName = "refNo")]
@@ -1205,11 +1172,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "location")]
         public string wLocation { get; set; }
 
-        [JsonProperty(PropertyName = "categoryCd")]
-        public string wCategoryCd { get; set; }
-
-        [JsonProperty(PropertyName = "categoryName")]
-        public string wCategoryName { get; set; }
+        [JsonProperty(PropertyName = "category")]
+        public List<AgentDatingCategoryModel> wCategory { get; set; }
 
         [JsonProperty(PropertyName = "deptCd")]
         public string wDeptCd { get; set; }
@@ -1271,16 +1235,13 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "dateTo")]
         public DateTime? wDateTo { get; set; }
 
-        [JsonProperty(PropertyName = "content")]
-        public string wContent { get; set; }
-
         [JsonProperty(PropertyName = "contactStatus")]
         public string wContactStatus { get; set; }
 
         [JsonProperty(PropertyName = "contactStatusCName")]
         public string wContactStatusName { get; set; }
 
-        [JsonProperty(PropertyName = "cancelRemark")]
+        [JsonProperty(PropertyName = "remark")]
         public string wCancelRemark { get; set; }
 
         [JsonProperty(PropertyName = "status")]
@@ -1290,7 +1251,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "crtByCName")]
-        public long wCrtByCName { get; set; }
+        public string wCrtByName { get; set; }
 
         [JsonProperty(PropertyName = "crtDt")]
         public DateTime? wCrtDt { get; set; }
@@ -1299,7 +1260,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wUpdBy { get; set; }
 
         [JsonProperty(PropertyName = "updByCName")]
-        public long wUpdByCName { get; set; }
+        public string wUpdByName { get; set; }
 
         [JsonProperty(PropertyName = "updDt")]
         public DateTime? wUpdDt { get; set; }
@@ -1323,6 +1284,14 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<AgentDatingTaskSheetModel> wTaskSheetLst { get; set; }
     }
 
+    public class AgentDatingCategoryModel {
+        [JsonProperty(PropertyName = "categoryCd")]
+        public string wCategoryCd { get; set; }
+
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+    }
+
     public class SetAgentDatingResultModel {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
@@ -1341,9 +1310,6 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class AgentDatingParticipantModel {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
-
-        [JsonProperty(PropertyName = "datingRid")]
-        public long wContactTranRid { get; set; }
 
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
@@ -1379,9 +1345,6 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class AgentDatingUsrModel {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
-
-        [JsonProperty(PropertyName = "datingRid")]
-        public long wContactTranRid { get; set; }
 
         [JsonProperty(PropertyName = "usrRid")]
         public long wUsrRid { get; set; }
@@ -1503,9 +1466,6 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class AgentDatingTaskSheetUsrModel {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
-
-        [JsonProperty(PropertyName = "taskSheetRid")]
-        public long wTaskSheetRid { get; set; }
 
         [JsonProperty(PropertyName = "usrRid")]
         public long wUsrRid { get; set; }

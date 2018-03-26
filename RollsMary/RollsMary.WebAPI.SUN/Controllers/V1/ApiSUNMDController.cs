@@ -617,6 +617,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _p_result = _dc.SUNMD_GetAgentDatingParticipantLst(pRt.pRowID, "zh-TW").ToList();
                         _u_result = _dc.SUNMD_GetAgentDatingUsrLst(pRt.pRowID, "zh-TW").ToList();
 
+                        if (!string.IsNullOrEmpty(_result.wCategoryCd)) {
+                            string[] arrCategoryCd = _result.wCategoryCd.Split(',');
+                            string[] arrCategoryName = _result.wCategoryName.Split(',');
+                            _rp.wResult.wCategory = new List<Models.AgentDatingCategoryModel>();
+
+                            for (int i = 0; i < arrCategoryCd.Length; i++) {
+                                _rp.wResult.wCategory.Add(new Models.AgentDatingCategoryModel() { wCategoryCd = arrCategoryCd[i], wCategoryName = arrCategoryName[i] });
+                            }
+                        }
+
                         if (_ts_result.Any()) {
                             _rp.wResult.wTaskSheetLst = new List<AgentDatingTaskSheetModel>();
                             _ts_result.ForEach(e => _rp.wResult.wTaskSheetLst.Add(e.CastWithPropertyNames<AgentDatingTaskSheetModel>()));
@@ -701,6 +711,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             List<SetAgentDatingRt> _wHeaderLst = new List<SetAgentDatingRt>();
             _wHeaderLst.Add(pRt.wDatingHeader);
+
+            foreach (var _t in _wHeaderLst) {
+                if (_t.wCategory?.Count > 0) {
+                    string _categoryLst = string.Empty;
+
+                    for (int i = 0; i < _t.wCategory.Count; i++) {
+                        if (i == _t.wCategory.Count - 1) {
+                            _categoryLst += _t.wCategory[i].wCategoryCd;
+                        } else {
+                            _categoryLst += _t.wCategory[i].wCategoryCd + ",";
+                        }
+                    }
+                    _t.wCategoryCd = _categoryLst;
+                    _t.wCategory = null;
+                }
+
+            }
 
             List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();
             _wParticipantLst.AddRange(pRt.wDatingParticipantLst);
