@@ -1,4 +1,27 @@
 ﻿==============================================================================================
+OP#17568 [市場部系統] 不能顯示NICKNAME Carey, 27/03/2018
+spq.GetTeamList_Base
+
+OP#15334 [市場部系統]客戶背景資料報告 Carey, 27/03/2018
+Table:
+dbo.eAgentMD
+dbo.eAgentMDInfo
+dbo.eAgentMDCompInfo
+dbo.eAgentMDOtherInfo
+dbo.eAgentMDTel
+SP:
+spa.SetEAgentMD
+spa.SetEAgentMDInfo
+spa.SetEAgentMDCompInfo
+spa.SetEAgentMDOtherInfo
+spa.SetEAgentMDTel
+spa.SetProcessEAgentMD
+spq.GetAgentMDTel
+spq.GetEAgentMDCompInfo
+spq.GetEAgentMDInfo
+spq.GetEAgentMDLst
+spq.GetEAgentMDOtherInfo
+==============================================================================================
 OP#17351, [市場部系統] 5個KPI 要加入到 部門組別管理/組員列表, David, 27/03/2018
 SP: 
 spq.GetMDTeamList_MDD_V2
