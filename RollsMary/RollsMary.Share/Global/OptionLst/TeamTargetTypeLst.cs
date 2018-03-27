@@ -158,6 +158,46 @@ namespace RollsMary.Share.Global.OptionLst {
             //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Max), wDescr = TeamTargetTypeUnit.Person.ToString() });
             #endregion
 
+            #region 戶口流失率
+
+            __lst.Add(new Option() { Key = "KPI_AGENTLOSS_RATIO_T1", Title = "KPI" + Lang.txtAgentLossRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AGENTLOSS_RATIO_T2", Title = "KPI" + Lang.txtAgentLossRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AGENTLOSS_RATIO_T3", Title = "KPI" + Lang.txtAgentLossRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 約見/飯局 /不達標 完成度
+
+            __lst.Add(new Option() { Key = "KPI_DINMEETINCOMP_RATIO_T1", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_DINMEETINCOMP_RATIO_T2", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_DINMEETINCOMP_RATIO_T3", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 戶口批額使用率
+
+            __lst.Add(new Option() { Key = "KPI_CREDITUSAGE_RATIO_T1", Title = "KPI" + Lang.txtCreditUsageRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_CREDITUSAGE_RATIO_T2", Title = "KPI" + Lang.txtCreditUsageRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_CREDITUSAGE_RATIO_T3", Title = "KPI" + Lang.txtCreditUsageRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 戶口自助訂務比例
+
+            __lst.Add(new Option() { Key = "KPI_NONFOLLOWBKING_RATIO_T1", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_NONFOLLOWBKING_RATIO_T2", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_NONFOLLOWBKING_RATIO_T3", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 開工戶口資料完成度
+
+            __lst.Add(new Option() { Key = "KPI_ACTAGINFOCOMP_RATIO_T1", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_ACTAGINFOCOMP_RATIO_T2", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_ACTAGINFOCOMP_RATIO_T3", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
             #endregion
 
             #region KPI

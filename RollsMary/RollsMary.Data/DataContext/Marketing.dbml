@@ -866,29 +866,6 @@
       <Column Name="wGroupOtherAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDTeamList_MDD_V2" Method="GetMDTeamList_MDD_V2">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetMDTeamList_MDD_V2Result">
-      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingOverSea" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRetentionRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wActiveAppointingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMD_AgentDataAnalysis_V2_Manage_TeamGroup" Method="GetMD_AgentDataAnalysis_V2_Manage_TeamGroup">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -1005,30 +982,6 @@
       <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetMDTeamMemberList_MDD_V2" Method="GetMDTeamMemberList_MDD_V2">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetMDTeamMemberList_MDD_V2Result">
-      <Column Name="wUsrRiD" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wKPITotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIOnDuty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIInPlace" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIBookingAgentRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIArea" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIProduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIBonus" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIKPINewMarkerAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wActiveAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetMD_AgentDataAnalysis_V2_TeamCompare" Method="GetMD_AgentDataAnalysis_V2_TeamCompare">
@@ -1287,6 +1240,61 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+  <Function Name="spq.GetMDTeamList_MDD_V2" Method="GetMDTeamList_MDD_V2">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetMDTeamList_MDD_V2Result">
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingOverSea" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRetentionRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveAppointingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDinnerMeetingInCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAgentLossRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditUsageRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wNonFollowBookingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDTeamMemberList_MDD_V2" Method="GetMDTeamMemberList_MDD_V2">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMDTeamMemberList_MDD_V2Result">
+      <Column Name="wUsrRiD" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wKPITotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIOnDuty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIInPlace" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIBookingAgentRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIArea" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIProduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIBonus" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIKPINewMarkerAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wActiveAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDinnerMeetingInCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAgentLossRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditUsageRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wNonFollowBookingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

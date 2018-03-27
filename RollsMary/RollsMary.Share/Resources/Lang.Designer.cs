@@ -15991,6 +15991,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開工戶口資料完成度.
+        /// </summary>
+        public static string txtActiveAgentInfoCompleteRatio {
+            get {
+                return ResourceManager.GetString("txtActiveAgentInfoCompleteRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 活躍週期 : .
         /// </summary>
         public static string txtActiveDay {
@@ -17076,6 +17085,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentList_WorkingStatusInactive {
             get {
                 return ResourceManager.GetString("txtAgentList_WorkingStatusInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口流失率.
+        /// </summary>
+        public static string txtAgentLossRatio {
+            get {
+                return ResourceManager.GetString("txtAgentLossRatio", resourceCulture);
             }
         }
         
@@ -22628,6 +22646,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口批額使用率.
+        /// </summary>
+        public static string txtCreditUsageRatio {
+            get {
+                return ResourceManager.GetString("txtCreditUsageRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現碼還M.
         /// </summary>
         public static string txtCRM {
@@ -25074,6 +25101,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDinner {
             get {
                 return ResourceManager.GetString("txtDinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 約見/飯局 /不達標 完成度.
+        /// </summary>
+        public static string txtDinnerMeetingInCompleteRatio {
+            get {
+                return ResourceManager.GetString("txtDinnerMeetingInCompleteRatio", resourceCulture);
             }
         }
         
@@ -35341,6 +35377,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口自助訂務比例.
+        /// </summary>
+        public static string txtNonFollowBookingRatio {
+            get {
+                return ResourceManager.GetString("txtNonFollowBookingRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未通報戶口.
         /// </summary>
         public static string txtNonNotice {
@@ -42966,6 +43011,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開工戶口資料完成度.
+        /// </summary>
+        public static string txtRTACTAGINFOCOMP_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTACTAGINFOCOMP_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口流失率.
+        /// </summary>
+        public static string txtRTAGENTLOSS_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTAGENTLOSS_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有效預約率.
         /// </summary>
         public static string txtRTBOOKING_AGENT_RATIO {
@@ -42998,6 +43061,24 @@ namespace RollsMary.Share.Resources {
         public static string txtRTCREDIT_ROLLING_RATIO {
             get {
                 return ResourceManager.GetString("txtRTCREDIT_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口批額使用率.
+        /// </summary>
+        public static string txtRTCREDITUSAGE_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTCREDITUSAGE_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 約見/飯局 /不達標 完成度.
+        /// </summary>
+        public static string txtRTDINMEETINCOMP_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTDINMEETINCOMP_RATIO", resourceCulture);
             }
         }
         
@@ -43070,6 +43151,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRtnInfo {
             get {
                 return ResourceManager.GetString("txtRtnInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口自助訂務比例.
+        /// </summary>
+        public static string txtRTNONFOLLOWBKING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTNONFOLLOWBKING_RATIO", resourceCulture);
             }
         }
         
