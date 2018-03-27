@@ -7,7 +7,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels;
-using RollsMary.Wcf.ResponseModels.Markerting;
 using RollsMary.Wcf.ResponseModels.Marketing;
 using System;
 using System.Linq;

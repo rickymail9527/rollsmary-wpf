@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace RollsMary.Wcf.ResponseModels.Markerting {
+namespace RollsMary.Wcf.ResponseModels.Marketing {
 
     [DataContract]
     public class GetAgentLangRp : BaseListRp {

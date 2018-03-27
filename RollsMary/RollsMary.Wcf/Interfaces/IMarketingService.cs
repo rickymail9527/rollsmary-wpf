@@ -1,10 +1,7 @@
-﻿//using RollsMary.Data.RequestModels.Marketing;
-using RollsMary.Data.RequestModels;
+﻿using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marketing;
 using RollsMary.Wcf.Behaviors;
-using RollsMary.Wcf.ResponseModels.Markerting;
 using RollsMary.Wcf.ResponseModels.Marketing;
-//using RollsMary.Wcf.ResponseModels.Marketing;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
