@@ -16,7 +16,7 @@ namespace CRM.Booking.Provider {
         }
 
         public async void LoadData() {
-            AirportLst = await Task.Factory.StartNew(() => CRM.Share.Global.OptionLst.AirportLst.GetAirportLst("A"));
+            AirportLst = await Task.Factory.StartNew(() => CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: false));
         }
 
         public AirportSuggestionProvider(IEnumerable<Option> airportLst) {

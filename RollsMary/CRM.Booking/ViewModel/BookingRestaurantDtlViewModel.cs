@@ -606,8 +606,9 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
 
-            if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wTravelAgencyRid.ToString() != null && TravelAgencyLst?.Count > 0) {
-                SelectedSupplier = TravelAgencyLst.FirstOrDefault(dl => dl.Key == ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wTravelAgencyRid.ToString());
+            if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wTravelAgencyRid.ToString() != null) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetRestaurantTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(dl => dl.Key == ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wTravelAgencyRid.ToString());
             }
             if (__allRestaurantLst?.Count > 0 && GetRestaurantSettingByNameResultData?.RowID > 0) {
                 SelectedRestaurant = __allRestaurantLst.FirstOrDefault(obj => obj.Key == GetRestaurantSettingByNameResultData.RowID.ToString());
@@ -1520,21 +1521,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var result in _rp.wLst.Where(item => item.wIsRestaurant == 'Y'))
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-
-            return travelAgencyList;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetRestaurantTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadRestaurantList() {

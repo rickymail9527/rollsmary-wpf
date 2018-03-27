@@ -1644,18 +1644,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var _travelAgencyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                _travelAgencyLst.AddRange(_rp.wLst.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _travelAgencyLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadCurrency() {

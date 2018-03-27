@@ -344,19 +344,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            var _supplierLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetTravelAgencyList(_rt);
-
-            _supplierLst.AddRange(_rp?.wLst?.Where(obj => obj.wIsCheckIn == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _supplierLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private ObservableCollection<Option> LoadVIPRoom() {

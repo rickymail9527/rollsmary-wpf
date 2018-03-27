@@ -38,7 +38,7 @@ namespace CRM.Share.Global.OptionLst {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetFerryRouteLst(string pStatus) {
+        public static ObservableCollection<Option> GetFerryRouteLst(bool isIncludeTerminate = false) {
             if (__routeLst?.Any() != true) {
                 var _rp = GetRouteLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -49,20 +49,22 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _roueLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
+            GetRoute_ShareResult[] _lst = null;
+
             if (__routeLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _roueLst.AddRange(__routeLst.Where(item => item.wStatus == 'A' && item.wVehicle == "FERRY").OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
-                        .Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
+                if (!isIncludeTerminate) {
+                    _lst = __routeLst.Where(item => item.wStatus == 'A' && item.wVehicle == "FERRY")?.ToArray();
                 } else {
-                    _roueLst.AddRange(__routeLst.Where(item => item.wVehicle == "FERRY").OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
-                       .Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
+                    _lst = __routeLst.Where(item => item.wVehicle == "FERRY")?.ToArray();
                 }
+                _roueLst.AddRange(_lst?.OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
+                        .Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
             }
             return _roueLst;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHeliRouteLst(string pStatus) {
+        public static ObservableCollection<Option> GetHeliRouteLst(bool isIncludeTerminate = false) {
             if (__routeLst?.Any() != true) {
                 var _rp = GetRouteLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -73,14 +75,17 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _roueLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
+            GetRoute_ShareResult[] _lst = null;
+
             if (__routeLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _roueLst.AddRange(__routeLst.Where(item => item.wStatus == 'A' && item.wVehicle.ToLower() == "heli").OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
-                        .Select(item => new Option { Title = item.wRouteFromCode + "->" + item.wRouteToCode + ", " + item.wRouteFrom + "->" + item.wRouteTo, Key = item.RowID.ToString() }));
+                if (!isIncludeTerminate) {
+                    _lst = __routeLst.Where(item => item.wStatus == 'A' && item.wVehicle.ToLower() == "heli")?.ToArray();
                 } else {
-                    _roueLst.AddRange(__routeLst.Where(item => item.wVehicle.ToLower() == "heli").OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
-                       .Select(item => new Option { Title = item.wRouteFromCode + "->" + item.wRouteToCode + ", " + item.wRouteFrom + "->" + item.wRouteTo, Key = item.RowID.ToString() }));
+                    _lst = __routeLst.Where(item => item.wVehicle.ToLower() == "heli")?.ToArray();
                 }
+
+                _roueLst.AddRange(_lst?.OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
+                        .Select(item => new Option { Title = item.wRouteFromCode + "->" + item.wRouteToCode + ", " + item.wRouteFrom + "->" + item.wRouteTo, Key = item.RowID.ToString() }));
             }
             return _roueLst;
         }

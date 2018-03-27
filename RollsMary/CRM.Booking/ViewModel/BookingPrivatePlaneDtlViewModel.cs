@@ -1165,8 +1165,10 @@ namespace CRM.Booking.ViewModel {
                 SupplierType = SupplierTypeLst.FirstOrDefault(item => item.Key == SelectedSupplierTypeCd);
             }
 
-            if (ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wTravelAgencyRid > 0)
-                SelectedTravelSupplier = TravelAgencyLst.FirstOrDefault(item => item.Key == ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wTravelAgencyRid.ToString());
+            if (ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wTravelAgencyRid > 0) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(isIncludeTerminate: true);
+                SelectedTravelSupplier = _supplierLst.FirstOrDefault(item => item.Key == ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wTravelAgencyRid.ToString());
+            }
 
             if (ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wHotelRid > 0)
                 SelectedHotelSupplier = HotelList.FirstOrDefault(item => item.Key == ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wHotelRid.ToString());
@@ -1738,21 +1740,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var _travelAgencyLst = new ObservableCollection<Option>();
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            _travelAgencyLst.AddRange(_rp?.wLst?.Where(item => item.wIsPrivatePlane == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _travelAgencyLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadAirportList() {
-            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst("A");
+            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {
@@ -2673,7 +2665,7 @@ namespace CRM.Booking.ViewModel {
                 _routeModel.PrivatePlaneRoute.wArrivalAirportRid = item.wArrivalAirportRid;
                 _routeModel.PrivatePlaneRoute.wCityCd = item.wCityCd;
 
-                var _result = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst("All");
+                var _result = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: true);
                 _routeModel.DepartureAirport = _result?.Where(x => x.Key == _routeModel.PrivatePlaneRoute.wDepartureAirportRid.ToString()).FirstOrDefault();
                 _routeModel.ArrivalAirport = _result?.Where(x => x.Key == _routeModel.PrivatePlaneRoute.wArrivalAirportRid.ToString()).FirstOrDefault();
                 _routeModel.City = CityLst.Where(x => x.Key == _routeModel.PrivatePlaneRoute.wCityCd).FirstOrDefault();

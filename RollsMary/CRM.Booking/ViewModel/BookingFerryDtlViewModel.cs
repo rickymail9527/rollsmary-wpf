@@ -983,17 +983,19 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
 
-            if (TravelAgencyLst?.Count > 0 && BookingFerryResult.wTravelAgencyRid > 0)
-                SelectedSupplier = TravelAgencyLst.FirstOrDefault(obj => obj.Key == BookingFerryResult.wTravelAgencyRid.ToString());
+            if (BookingFerryResult.wTravelAgencyRid > 0) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(obj => obj.Key == BookingFerryResult.wTravelAgencyRid.ToString());
+            }
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
                 IsPaymentMethod_DC = false;
 
             //即使被T掉的数据也能显示出来
-            SelectedRoute = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst("ALL")?.FirstOrDefault(item => item.Key == BookingFerryResult?.wRouteRid.ToString());
+            SelectedRoute = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(isIncludeTerminate: true)?.FirstOrDefault(item => item.Key == BookingFerryResult?.wRouteRid.ToString());
 
             if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
-                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst("All");
+                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(isIncludeTerminate: true);
                 SelectedTicCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
             }
 
@@ -1409,25 +1411,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRouteData() {
-            return CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst("A");
+            return CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst("A");
+            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var _travelAgencyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                _travelAgencyLst.AddRange(_rp.wLst.Where(item => item.wIsShip == 'Y').Select(item => new Option { Key = item.RowID.ToString(), Title = item.wCode + " - " + item.wName }));
-
-            return _travelAgencyLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicTravelAgencyLst(isIncludeTerminate: false);
         }
         #endregion
 

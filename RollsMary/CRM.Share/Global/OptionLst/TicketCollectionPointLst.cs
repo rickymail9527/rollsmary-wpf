@@ -21,26 +21,24 @@ namespace CRM.Share.Global.OptionLst {
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static GetTicketCollectionPoint_ShareRp GetTicketCollectionPointLst() {
             if (__ticketCollectionPointRp == null) {
-                try {
-                    var _rt = new GetTicketCollectionPoint_ShareRt() {
-                        pStatus = ' ',
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        pwCode = string.Empty,
-                        pName = string.Empty,
-                        bPageNum = 1,
-                        bPageSize = int.MaxValue,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    var _shareRepository = new ShareRepository();
-                    __ticketCollectionPointRp = _shareRepository.GetTicketCollectionPoint(_rt);
-                } catch { }
+                var _rt = new GetTicketCollectionPoint_ShareRt() {
+                    pStatus = ' ',
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    pwCode = string.Empty,
+                    pName = string.Empty,
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _shareRepository = new ShareRepository();
+                __ticketCollectionPointRp = _shareRepository.GetTicketCollectionPoint(_rt);
             }
 
             return __ticketCollectionPointRp;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetAirTicketCollectionPointLst(string pStatus) {
+        public static ObservableCollection<Option> GetAirTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -51,19 +49,23 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _ticketCollectionPointLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
+            GetTicketCollectionPointResult[] _lst = null;
+
             if (__ticketCollectionPointLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasAirTic == 'Y' && item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                if (!isIncludeTerminate) {
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasAirTic == 'Y' && item.wStatus == 'A')?.ToArray();
                 } else {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasAirTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasAirTic == 'Y')?.ToArray();
                 }
+
+                _ticketCollectionPointLst.AddRange(_lst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
             }
 
             return _ticketCollectionPointLst;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetVisaTicketCollectionPointLst(string pStatus) {
+        public static ObservableCollection<Option> GetVisaTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -74,19 +76,23 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _ticketCollectionPointLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
+            GetTicketCollectionPointResult[] _lst = null;
+
             if (__ticketCollectionPointLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasVisa == 'Y' && item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                if (!isIncludeTerminate) {
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasVisa == 'Y' && item.wStatus == 'A')?.ToArray();
                 } else {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasVisa == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasVisa == 'Y')?.ToArray();
                 }
+
+                _ticketCollectionPointLst.AddRange(_lst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
             }
 
             return _ticketCollectionPointLst;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetCheckInTicketCollectionPointLst(string pStatus) {
+        public static ObservableCollection<Option> GetCheckInTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -97,19 +103,23 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _ticketCollectionPointLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
+            GetTicketCollectionPointResult[] _lst = null;
+
             if (__ticketCollectionPointLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasCheckInService == 'Y' && item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                if (!isIncludeTerminate) {
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasCheckInService == 'Y' && item.wStatus == 'A')?.ToArray();
                 } else {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasCheckInService == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasCheckInService == 'Y')?.ToArray();
                 }
+                _ticketCollectionPointLst.AddRange(_lst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+
             }
 
             return _ticketCollectionPointLst;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetFerryTicketCollectionPointLst(string pStatus) {
+        public static ObservableCollection<Option> GetFerryTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -120,19 +130,23 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _ticketCollectionPointLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
+            GetTicketCollectionPointResult[] _lst = null;
+
             if (__ticketCollectionPointLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasFerryTic == 'Y' && item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                if (!isIncludeTerminate) {
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasFerryTic == 'Y' && item.wStatus == 'A')?.ToArray();
                 } else {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasFerryTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasFerryTic == 'Y')?.ToArray();
                 }
+                _ticketCollectionPointLst.AddRange(_lst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+
             }
 
             return _ticketCollectionPointLst;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetShowTicTicketCollectionPointLst(string pStatus) {
+        public static ObservableCollection<Option> GetShowTicTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
@@ -143,12 +157,16 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _ticketCollectionPointLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
+            GetTicketCollectionPointResult[] _lst = null;
+
             if (__ticketCollectionPointLst?.Any() == true) {
-                if (pStatus == "A") {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasShowTic == 'Y' && item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                if (!isIncludeTerminate) {
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasShowTic == 'Y' && item.wStatus == 'A')?.ToArray();
                 } else {
-                    _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Where(item => item.wHasShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+                    _lst = __ticketCollectionPointLst.Where(item => item.wHasShowTic == 'Y')?.ToArray();
                 }
+
+                _ticketCollectionPointLst.AddRange(_lst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
             }
 
             return _ticketCollectionPointLst;

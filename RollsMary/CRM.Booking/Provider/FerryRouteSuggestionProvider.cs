@@ -11,7 +11,7 @@ namespace CRM.Booking.Provider {
         public IEnumerable<Option> RouteLst { get; set; }
 
         public void LoadData() {
-            RouteLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst("A");
+            RouteLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(isIncludeTerminate: false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

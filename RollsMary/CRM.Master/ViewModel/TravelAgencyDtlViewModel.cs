@@ -1,6 +1,5 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -368,7 +367,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = _repository.SetTravelAgency(rt, ParamIn.bActionType);
                 if (_rp?.msg == "OK") {
                     //有更新就要清空之前的数据 重新Load
-                    Common.ClearTravelAgencyList();
+                    CRM.Share.Global.OptionLst.TravelAgencyList.ClearTravelAgencyList();
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     Run_CloseCommand();
                 } else {

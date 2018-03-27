@@ -163,8 +163,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TicketCollectionCdLst, ref __ticketCollectionCdLst, value); }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
@@ -582,7 +582,7 @@ namespace CRM.Booking.ViewModel {
                 DataList<Option> _paymentMethodLst = null;
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _ticketCollectionCdLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 ObservableCollection<Option> _statusLst = null;
 
                 await Task.Factory.StartNew(() => {
@@ -689,15 +689,8 @@ namespace CRM.Booking.ViewModel {
             return _ticketCollectionCdLst;
         }
 
-        private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst.Where(item => item.wIsAirTic == 'Y'))
-                    _travelAgencyLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetAirTicTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private async Task LoadData() {

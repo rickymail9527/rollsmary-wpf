@@ -9,7 +9,7 @@ namespace CRM.Booking.Provider {
     public class HeliRouteSuggestionProvider : ISuggestionProvider {
 
         public HeliRouteSuggestionProvider() {
-            RouteLst = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst("A");
+            RouteLst = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(isIncludeTerminate: false);
         }
 
         public HeliRouteSuggestionProvider(IEnumerable<Option> _routeList) {

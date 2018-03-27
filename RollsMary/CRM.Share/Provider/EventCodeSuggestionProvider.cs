@@ -9,7 +9,7 @@ namespace CRM.Share.Provider {
 
     public class EventCodeSuggestionProvider : ISuggestionProvider {
         public void LoadData() {
-            EventCodeLst = CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLst("A");
+            EventCodeLst = CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLst(isIncludeTerminate: false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

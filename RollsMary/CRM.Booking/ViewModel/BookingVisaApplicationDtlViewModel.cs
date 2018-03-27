@@ -1108,8 +1108,13 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsInitState = false;
 
             if (!string.IsNullOrEmpty(VisaCollectionResultData?.wTicCollPoint)) {
-                var _collPoinLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst("A");
+                var _collPoinLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(isIncludeTerminate: true);
                 SelectedCollPoint = _collPoinLst.FirstOrDefault(item => item.Key == VisaCollectionResultData.wTicCollPoint);
+            }
+
+            if (BookingVisaResultData?.wTravelAgencyRid.ToString() != null) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.Where(dl => dl.Key == BookingVisaResultData.wTravelAgencyRid.ToString()).FirstOrDefault();
             }
 
             base.Preload();
@@ -1753,7 +1758,7 @@ namespace CRM.Booking.ViewModel {
             await UcCashTransferVM.LoadData();
         }
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst("A");
+            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> SaveBookingResults() {
@@ -2556,14 +2561,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            var rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (rp.msg == "OK" && rp.wLst?.Length > 0) {
-                foreach (var result in rp.wLst)
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-
-            return travelAgencyList;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private void LoadVisaBookingDetailData(GetBookingVisaResult pGeteBookingVisaResult) {

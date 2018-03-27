@@ -1397,7 +1397,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRoute() {
-            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst("A");
+            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {
@@ -1511,7 +1511,7 @@ namespace CRM.Booking.ViewModel {
 
                 //即使被T掉的数据也能显示出来
 
-                SelectedRoute = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst("All")?.FirstOrDefault(route => route.Key == BookingHeliResultData?.wRouteRid.ToString());
+                SelectedRoute = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(isIncludeTerminate: true)?.FirstOrDefault(route => route.Key == BookingHeliResultData?.wRouteRid.ToString());
 
                 UnitPrice = BookingHeliResultData.wUnitAmt;
                 Quantity = BookingHeliResultData.wQuantity;

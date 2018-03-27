@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
@@ -427,12 +426,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var _result = Common.GetTravelAgencyList();
-
-            var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _list.AddRange(_result?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _list;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private async Task LoadData() {

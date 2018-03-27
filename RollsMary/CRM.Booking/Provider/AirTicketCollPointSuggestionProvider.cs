@@ -12,7 +12,7 @@ namespace CRM.Booking.Provider {
         private IEnumerable<Option> __ticketCollectionPointLst;
 
         public void LoadData() {
-            __ticketCollectionPointLst = TicketCollectionPointLst.GetAirTicketCollectionPointLst("A");
+            __ticketCollectionPointLst = TicketCollectionPointLst.GetAirTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

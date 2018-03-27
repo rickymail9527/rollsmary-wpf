@@ -820,6 +820,11 @@ namespace CRM.Booking.ViewModel {
             __originalBookingStatus = BookingTourResultData.wBookingStatus;
             __oldDepositAmt = BookingResultData?.wDepositAmt;
 
+            if (!string.IsNullOrEmpty(BookingTourResultData.wTravelAgencyRid.ToString())) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingTourResultData.wTravelAgencyRid.ToString());
+            }
+
             base.Preload();
             UcStrCounterAndAccountVM.IsInitState = false;
             this.IsDirty = false;
@@ -1201,19 +1206,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            var _travelAgencyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                _travelAgencyLst.AddRange(_rp.wLst.Where(item => item.wIsTourGuide == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _travelAgencyLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {

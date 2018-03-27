@@ -1530,8 +1530,9 @@ namespace CRM.Booking.ViewModel {
             if (TravelPackageTypeLst?.Count > 0 && BookingTravelPackageResultData.wTravelPkgTypeRid > 0) {
                 SelectedTravelPackageType = TravelPackageTypeLst.FirstOrDefault(obj => obj.Key == BookingTravelPackageResultData.wTravelPkgTypeRid.ToString());
             }
-            if (TravelAgencyLst?.Count > 0 && BookingTravelPackageResultData.wTravelAgencyRid > 0) {
-                SelectedSupplier = TravelAgencyLst.FirstOrDefault(obj => obj.Key == BookingTravelPackageResultData.wTravelAgencyRid.ToString());
+            if (BookingTravelPackageResultData?.wTravelAgencyRid > 0) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTravePacTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(obj => obj.Key == BookingTravelPackageResultData.wTravelAgencyRid.ToString());
             }
             UcStrCounterAndAccountVM.IsInitState = false;
             __originalBookingStatus = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus;
@@ -3332,13 +3333,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
         private ObservableCollection<Option> LoadTravelAgency() {
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "-1" } };
-            var rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (rp.msg == "OK" && rp.wLst?.Length > 0) {
-                foreach (var result in rp.wLst.Where(obj => obj.wIsTravelPac == 'Y'))
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-            return travelAgencyList;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravePacTravelAgencyLst(isIncludeTerminate: false);
         }
         private void LoadTravelPackageDetailData() {
             if (BookingTravelPackageResultData != null) {

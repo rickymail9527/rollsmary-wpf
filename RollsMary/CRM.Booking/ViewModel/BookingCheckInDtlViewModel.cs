@@ -947,15 +947,19 @@ namespace CRM.Booking.ViewModel {
             if (PaymentMethod == "DC" && UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count > 0)
                 IsPaymentMethod_DC = false;
 
-            var _result = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst("All");
+            var _result = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: true);
             SelectedDestination = _result?.FirstOrDefault(dl => dl.Key == CheckInServiceResultData?.wDestination);
             SelectedDepartAirport = _result?.FirstOrDefault(dl => dl.Key == CheckInServiceResultData?.wDepartAirport);
 
             if (!string.IsNullOrWhiteSpace(TicketCollectionResultData?.wTicCollPoint)) {
-                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst("All");
+                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst(isIncludeTerminate: true);
                 SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResultData.wTicCollPoint);
             }
 
+            if (CheckInServiceResultData?.wSupplier.ToString() != null) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.Where(dl => dl.Key == CheckInServiceResultData.wSupplier.ToString()).FirstOrDefault();
+            }
 
             base.Preload();
             UcStrCounterAndAccountVM.IsInitState = false;
@@ -1345,26 +1349,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            var _supplierLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0)
-                _supplierLst.AddRange(_rp.wLst.Where(obj => obj.wIsCheckIn == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _supplierLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadAirport() {
-            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst("A");
+            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst("A");
+            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {
@@ -2263,9 +2256,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wArrivalTimeToG15nG16 = pBookingCheckInServiceResult.wArrivalTimeToG15nG16;
                 PassangerPhoneNo = pBookingCheckInServiceResult.wPassengerPhoneTel;
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wSupplier = pBookingCheckInServiceResult.wSupplier;
-                if (pBookingCheckInServiceResult.wSupplier.ToString() != null && SupplierLst != null && SupplierLst.Count > 0) {
-                    SelectedSupplier = SupplierLst.Where(dl => dl.Key == pBookingCheckInServiceResult.wSupplier.ToString()).FirstOrDefault();
-                }
+
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wNoOfBaggage = pBookingCheckInServiceResult.wNoOfBaggage;
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCost = pBookingCheckInServiceResult.wCost;
 

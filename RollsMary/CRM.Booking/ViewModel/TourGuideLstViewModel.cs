@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -132,8 +131,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
@@ -313,7 +312,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _departmentLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 DataList<Option> _regionLst = null;
                 DataList<Option> _paymentMethodLst = null;
                 ObservableCollection<Option> _statusLst = null;
@@ -357,12 +356,8 @@ namespace CRM.Booking.ViewModel {
             return _serviceCounterLst;
         }
 
-        private DataList<Option> LoadTravelAgency() {
-            var _list = Common.GetTravelAgencyList();
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            _travelAgencyLst.AddRange(_list.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private async Task LoadData() {

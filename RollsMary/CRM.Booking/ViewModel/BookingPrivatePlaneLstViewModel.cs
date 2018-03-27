@@ -309,8 +309,6 @@ namespace CRM.Booking.ViewModel {
                 AirportLst = _airportLst;
                 SupplierLst = _supplierLst;
 
-                LoadSupplier();
-
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
@@ -346,26 +344,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            var _supplierLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            var _supplierLst = new ObservableCollection<Option>();
+            _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(isIncludeTerminate: false);
 
-            var _taRt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _taRp = __repository.GetTravelAgencyList(_taRt);
-            _supplierLst.AddRange(_taRp?.wLst?.Where(item => item.wIsPrivatePlane == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            var _hRt = new GetHotelRt() {
-                pStatus = 'A',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _hRp = __repository.GetHotel(_hRt);
+            var _hRp = CRM.Booking.Helper.OptionLst.HotelLst.Get();
             _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _supplierLst;

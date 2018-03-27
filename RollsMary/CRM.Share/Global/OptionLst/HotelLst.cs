@@ -29,12 +29,15 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _hotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            GetHotel_ShareResult[] _lst = null;
+
             if (__hotelList?.Any() == true) {
                 if (wRegionCode != "ALL") {
-                    _hotelList.AddRange(__hotelList.Where(item => item.wRegionCode == wRegionCode).Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
+                    _lst = __hotelList.Where(item => item.wRegionCode == wRegionCode)?.ToArray();
                 } else {
-                    _hotelList.AddRange(__hotelList.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
+                    _lst = __hotelList;
                 }
+                _hotelList.AddRange(__hotelList?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
             }
             return _hotelList;
         }

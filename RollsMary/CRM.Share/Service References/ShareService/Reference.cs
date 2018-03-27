@@ -18398,6 +18398,12 @@ namespace CRM.Share.ShareService {
         private char wIsAirTicField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCheckInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsHelicopterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHotelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18407,10 +18413,25 @@ namespace CRM.Share.ShareService {
         private char wIsPickupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsPrivatePlaneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsRestaurantField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsShipField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsShowTicField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTourGuideField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsTravelPacField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsVisaField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
@@ -18503,6 +18524,32 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsCheckIn {
+            get {
+                return this.wIsCheckInField;
+            }
+            set {
+                if ((this.wIsCheckInField.Equals(value) != true)) {
+                    this.wIsCheckInField = value;
+                    this.RaisePropertyChanged("wIsCheckIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsHelicopter {
+            get {
+                return this.wIsHelicopterField;
+            }
+            set {
+                if ((this.wIsHelicopterField.Equals(value) != true)) {
+                    this.wIsHelicopterField = value;
+                    this.RaisePropertyChanged("wIsHelicopter");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsHotel {
             get {
                 return this.wIsHotelField;
@@ -18542,6 +18589,45 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsPrivatePlane {
+            get {
+                return this.wIsPrivatePlaneField;
+            }
+            set {
+                if ((this.wIsPrivatePlaneField.Equals(value) != true)) {
+                    this.wIsPrivatePlaneField = value;
+                    this.RaisePropertyChanged("wIsPrivatePlane");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsRestaurant {
+            get {
+                return this.wIsRestaurantField;
+            }
+            set {
+                if ((this.wIsRestaurantField.Equals(value) != true)) {
+                    this.wIsRestaurantField = value;
+                    this.RaisePropertyChanged("wIsRestaurant");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsShip {
+            get {
+                return this.wIsShipField;
+            }
+            set {
+                if ((this.wIsShipField.Equals(value) != true)) {
+                    this.wIsShipField = value;
+                    this.RaisePropertyChanged("wIsShip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsShowTic {
             get {
                 return this.wIsShowTicField;
@@ -18563,6 +18649,32 @@ namespace CRM.Share.ShareService {
                 if ((this.wIsTourGuideField.Equals(value) != true)) {
                     this.wIsTourGuideField = value;
                     this.RaisePropertyChanged("wIsTourGuide");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsTravelPac {
+            get {
+                return this.wIsTravelPacField;
+            }
+            set {
+                if ((this.wIsTravelPacField.Equals(value) != true)) {
+                    this.wIsTravelPacField = value;
+                    this.RaisePropertyChanged("wIsTravelPac");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsVisa {
+            get {
+                return this.wIsVisaField;
+            }
+            set {
+                if ((this.wIsVisaField.Equals(value) != true)) {
+                    this.wIsVisaField = value;
+                    this.RaisePropertyChanged("wIsVisa");
                 }
             }
         }

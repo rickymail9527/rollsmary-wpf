@@ -13,7 +13,7 @@ namespace CRM.Booking.Provider {
 
         private static IEnumerable<Option> __ticketCollectionPointLst;
         public async void LoadData() {
-            __ticketCollectionPointLst = await Task.Factory.StartNew(() => TicketCollectionPointLst.GetVisaTicketCollectionPointLst("A"));
+            __ticketCollectionPointLst = await Task.Factory.StartNew(() => TicketCollectionPointLst.GetVisaTicketCollectionPointLst(isIncludeTerminate: false));
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

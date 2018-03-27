@@ -1074,14 +1074,16 @@ namespace CRM.Booking.ViewModel {
                 /*------- Status Management Comman Code Ended ----*/
             }
 
-            if (TravelAgencyLst?.Count > 0 && ActionBookingShowTicketResultData?.pBookingShowTicketResult?.wTravelAgencyRid > 0)
-                SelectedSupplier = TravelAgencyLst.FirstOrDefault(x => x.Key == ActionBookingShowTicketResultData.pBookingShowTicketResult.wTravelAgencyRid.ToString());
+            if (ActionBookingShowTicketResultData?.pBookingShowTicketResult?.wTravelAgencyRid > 0) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == ActionBookingShowTicketResultData.pBookingShowTicketResult.wTravelAgencyRid.ToString());
+            }
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
                 IsPaymentMethod_DC = false;
 
             if (!string.IsNullOrEmpty(TicketCollectionResultData?.wTicCollPoint)) {
-                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicTicketCollectionPointLst("All");
+                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicTicketCollectionPointLst(isIncludeTerminate: true);
                 SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResultData.wTicCollPoint);
             }
 
@@ -1555,25 +1557,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var _travelAgencyLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
-
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetTravelAgencyList(_rt);
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                _travelAgencyLst.AddRange(_rp.wLst.Where(item => item.wIsShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _travelAgencyLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicTicketCollectionPointLst("A");
+            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {

@@ -1241,7 +1241,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadEvenCodeAllList() {
-            EventCodeAllList = CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLstResult("ALL");
+            EventCodeAllList = CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLstResult(isIncludeTerminate: true);
         }
 
         #endregion Function

@@ -959,8 +959,9 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
 
-            if (TravelAgencyLst?.Count > 0 && ActionBookingAirTicketResultData?.pBookingAirTicketResult?.wTravelAgencyRid > 0) {
-                SelectedSupplier = TravelAgencyLst.FirstOrDefault(item => item.Key == ActionBookingAirTicketResultData.pBookingAirTicketResult.wTravelAgencyRid.ToString());
+            if (ActionBookingAirTicketResultData?.pBookingAirTicketResult?.wTravelAgencyRid > 0) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetAirTicTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == ActionBookingAirTicketResultData.pBookingAirTicketResult.wTravelAgencyRid.ToString());
             }
 
             if (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus?.ToUpper() == "RF") {
@@ -969,8 +970,10 @@ namespace CRM.Booking.ViewModel {
             if (PaymentMethod == "DC" && UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count > 0)
                 IsPaymentMethod_DC = false;
 
-            var _result = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst("ALL");
+            var _result = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst(isIncludeTerminate: true);
             SelectedCollPoint = _result?.FirstOrDefault(item => item.Key == TicketCollectionResultData?.wTicCollPoint);
+
+
 
             base.Preload();
             UcStrCounterAndAccountVM.IsInitState = false;
@@ -1850,14 +1853,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
-            var rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (rp.msg == "OK" && rp.wLst?.Length > 0) {
-                foreach (var result in rp.wLst.Where(item => item.wIsAirTic == 'Y'))
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-
-            return travelAgencyList;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetAirTicTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private List<GetAirportListForBookingResult> LoadAirport() {
@@ -1871,7 +1867,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
 
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst("A");
+            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> SaveBookingResults() {
@@ -3125,7 +3121,7 @@ namespace CRM.Booking.ViewModel {
                     _item.RowID = route.RowID;
                     _item.SelectedAirline = __airLineList.FirstOrDefault(q => q.Key == route.wAirline);
 
-                    var _result = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst("All");
+                    var _result = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: true);
                     _item.SelectedDepartureAirport = _result?.FirstOrDefault(x => x.Key == route.wDepartureAirportRid.ToString());
                     _item.SelectedArrivalAirport = _result?.FirstOrDefault(x => x.Key == route.wArrivalAirportRid.ToString());
                     _item.IsEnableReturnBtn = route.wLine > 1 ? true : false;
