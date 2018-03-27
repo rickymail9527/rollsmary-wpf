@@ -1932,6 +1932,7 @@
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
     <Compile Include="RequestModels\Marker\SetIOUTranRoveRefNoRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetCRMContactTranLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoleTargetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />

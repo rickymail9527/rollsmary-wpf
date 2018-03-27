@@ -59167,6 +59167,12 @@ namespace RollsMary.Base.BaseService {
         private long wDeptRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wManagerCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wManagerUsrRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -59220,6 +59226,32 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wDeptRIDField.Equals(value) != true)) {
                     this.wDeptRIDField = value;
                     this.RaisePropertyChanged("wDeptRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wManagerCName {
+            get {
+                return this.wManagerCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wManagerCNameField, value) != true)) {
+                    this.wManagerCNameField = value;
+                    this.RaisePropertyChanged("wManagerCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wManagerUsrRid {
+            get {
+                return this.wManagerUsrRidField;
+            }
+            set {
+                if ((this.wManagerUsrRidField.Equals(value) != true)) {
+                    this.wManagerUsrRidField = value;
+                    this.RaisePropertyChanged("wManagerUsrRid");
                 }
             }
         }
