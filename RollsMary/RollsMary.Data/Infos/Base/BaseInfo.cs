@@ -2631,6 +2631,21 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetUsrSMSTel_ByAgentCodeInResult> GetUsrSMSTel_ByAgentCodeIn(GetUsrSMSRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_ByAgentCodeInResult> _rtnList = new List<GetUsrSMSTel_ByAgentCodeInResult>();
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetUsrSMSTel_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUsrSMSTel_ByAgentCodeInResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 
 }

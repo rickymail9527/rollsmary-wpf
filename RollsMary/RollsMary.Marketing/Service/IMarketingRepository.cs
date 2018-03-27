@@ -79,6 +79,26 @@ namespace RollsMary.Marketing.Service {
         Task<GetRoleTargetLst_ByHeaderRp> GetRoleTargetLst_ByHeaderAsync(GetRoleTargetRt pRt);
         Task<GetRoleTargetDtlRp> GetRoleTargetDtlAsync(GetRoleTargetRt pRt);
         Task<SetRoleTargetSetRp> SetRoleTargetSetAsync(SetRoleTargetSetRt pRt);
+        Task<GetAgentLangRp> GetAgentLangAsync();
+        Task<GetAgentTypeIdentityLstRp> GetAgentTypeIdentityLstAsync(GetAgentTypeIdentityLstRt pRt);
+
+        Task<GetUsr_ByRowIDRp> GetUsr_ByRowId(long RowID);
+
+        Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null);
+
+
+        Task<GetEAgentMDLstRp> GetEAgentMDLstAsync(GetEAgentMDLstRt pRt);
+
+        Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(long? RowID, string agentCode = null);
+
+        Task<GetEAgentMDCompInfoRp> GetEAgentMDCompInfoAsync(long RowID);
+
+        Task<GetEAgentMDOtherInfoRp> GetEAgentMDOtherInfoAsync(long RowID);
+
+        Task<GetAgentMDTelRp> GetAgentMDTelAsync(GetAgentMDTelRt pRt);
+
+        Task<SetProcessEAgentMDRp> SetProcessEAgentMDAsync(SetProcessEAgentMDRt pRt);
+
 
 
 

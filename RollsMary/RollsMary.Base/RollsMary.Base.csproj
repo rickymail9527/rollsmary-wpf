@@ -504,6 +504,7 @@
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTeamMemberListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcTelInputListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcDateViewModel.cs" />
@@ -984,6 +985,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcTeamMemberListView.xaml.cs">
       <DependentUpon>UcTeamMemberListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTelInputListView.xaml.cs">
+      <DependentUpon>UcTelInputListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcTelView.xaml.cs">
       <DependentUpon>UcTelView.xaml</DependentUpon>
@@ -1663,6 +1667,10 @@
     <Page Include="View\UserControls\UcTeamMemberListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcTelInputListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcTelView.xaml">
       <Generator>MSBuild:Compile</Generator>

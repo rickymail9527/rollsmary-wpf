@@ -32,6 +32,10 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
                 SimpleIoc.Default.Register<RoleTargetLstViewModel>();
                 SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
+
+
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -49,6 +53,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
                 SimpleIoc.Default.Register<RoleTargetLstViewModel>();
                 SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
             }
 
         }
@@ -131,6 +137,24 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+
+        public static MDAgentInfoViewModel MDAgentInfoView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentInfoViewModel>(pKey);
+            MDAgentInfoViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static MDAgentInfoDtlViewModel MDAgentInfoDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentInfoDtlViewModel>(pKey);
+            MDAgentInfoDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentInfoDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+
+
         public static MDAgentFollowPreviewViewModel MDAgentFollowPreviewView(string pKey) {
             string _key = Func.Get_RealKey<MDAgentFollowPreviewViewModel>(pKey);
             MDAgentFollowPreviewViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowPreviewViewModel>(_key);
@@ -180,6 +204,8 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<TeamAnalysisViewModel>();
             SimpleIoc.Default.Unregister<RoleTargetLstViewModel>();
             SimpleIoc.Default.Unregister<RoleTargetDtlViewModel>();
+            SimpleIoc.Default.Unregister<MDAgentInfoViewModel>();
+            SimpleIoc.Default.Unregister<MDAgentInfoDtlViewModel>();
         }
     }
 }

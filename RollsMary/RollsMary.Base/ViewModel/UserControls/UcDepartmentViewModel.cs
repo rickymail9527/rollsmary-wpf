@@ -47,6 +47,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool __isShowDepartmentLabel = true;
+        public bool IsShowDepartmentLabel {
+            get { return __isShowDepartmentLabel; }
+            set {
+                Set(() => IsShowDepartmentLabel, ref __isShowDepartmentLabel, value);
+
+            }
+        }
+
         private bool __isShowTeam = true;
         public bool IsShowTeam {
             get { return __isShowTeam; }
@@ -55,11 +64,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool __isShowTeamLabel = true;
+        public bool IsShowTeamLabel {
+            get { return __isShowTeamLabel; }
+            set {
+                Set(() => IsShowTeamLabel, ref __isShowTeamLabel, value);
+            }
+        }
+
         private bool __isShowTeamMember = true;
         public bool IsShowTeamMember {
             get { return __isShowTeamMember; }
             set {
                 Set(() => IsShowTeamMember, ref __isShowTeamMember, value);
+            }
+        }
+
+        private bool __isShowTeamMemberLabel = true;
+        public bool IsShowTeamMemberLabel {
+            get { return __isShowTeamMemberLabel; }
+            set {
+                Set(() => IsShowTeamMemberLabel, ref __isShowTeamMemberLabel, value);
             }
         }
 
