@@ -1337,7 +1337,21 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
-
+        public List<GetEAgentLastRecordResult> GetEAgentLastRecord(GetAgentByKeyRt pRt, ref string pMsg) {
+            List<GetEAgentLastRecordResult> _rtn = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetEAgentLastRecord(pRt.AgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
 

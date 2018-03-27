@@ -99,7 +99,7 @@ namespace RollsMary.Marketing.Service {
 
         Task<SetProcessEAgentMDRp> SetProcessEAgentMDAsync(SetProcessEAgentMDRt pRt);
 
-
+        Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(string agentCode = null);
 
 
     }

@@ -421,7 +421,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessEAgentMD")]
         SetProcessEAgentMDRp SetProcessEAgentMD(SetProcessEAgentMDRt pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentLastRecord")]
+        GetEAgentLastRecordRp GetEAgentLastRecord(GetAgentByKeyRt pRt);
 
     }
 }

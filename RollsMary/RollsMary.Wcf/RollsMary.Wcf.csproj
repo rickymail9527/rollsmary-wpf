@@ -892,6 +892,7 @@
     <Compile Include="ResponseModels\Marketing\GetAgentTypeIdentityLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgent_ByKeyRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDCompInfoRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentLastRecordRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDOtherInfoRp.cs" />
