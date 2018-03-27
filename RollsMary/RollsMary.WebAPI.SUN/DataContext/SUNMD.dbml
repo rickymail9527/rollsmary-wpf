@@ -502,6 +502,9 @@
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wReferRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUNMD_GetManagementCategory" Method="SUNMD_GetManagementCategory">

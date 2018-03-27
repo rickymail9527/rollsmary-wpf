@@ -1588,6 +1588,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wReferRid { get; set; }
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
+        [JsonProperty(PropertyName = "updDatetime")]
+        public DateTime? wUpdDt { get; set; }
+        [JsonProperty(PropertyName = "updUsrId")]
+        public string wUpdBy { get; set; }
+        [JsonProperty(PropertyName = "userCName")]
+        public string wUpdByCName { get; set; }
     }
 
     public class GetManagementCategoryResultModel {

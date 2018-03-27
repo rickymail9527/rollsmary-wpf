@@ -573,18 +573,21 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadParticipantData() {
             try {
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
-                        GetContactTranParticipantLstRt _rt = new GetContactTranParticipantLstRt() {
-                            pContactTranRid = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            pStatus = 'A',
-                            bPageSize = 99999,
-                            bPageNum = 1,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        GetContactTranParticipantLstRp _u = await _repository.GetContactTranParticipantLstAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
+
+                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+                    //if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
+
+                    GetContactTranParticipantLstRt _rt = new GetContactTranParticipantLstRt() {
+                        pContactTranRid = ContactTranResultData == null ? ParamIn.bRowID : ContactTranResultData.RowID,
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pStatus = 'A',
+                        bPageSize = 99999,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    GetContactTranParticipantLstRp _u = await _repository.GetContactTranParticipantLstAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
 
                                 GetContactTranParticipantLstResult[] _lst = _u.wLst;
                                 ParticipantLstResultData = new ObservableCollection<GetContactTranParticipantLstResult>(_lst);
@@ -596,7 +599,7 @@ namespace CRM.Marketing.ViewModel {
                         } else {
                             //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                         }
-                    }
+                    //}
                 }
 
             } catch (Exception ex) {
@@ -609,18 +612,20 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadUsrData() {
             try {
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
-                        GetContactTranUsrLstRt _rt = new GetContactTranUsrLstRt() {
-                            pContactTranRid = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            pStatus = 'A',
-                            bPageSize = 99999,
-                            bPageNum = 1,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        GetContactTranUsrLstRp _u = await _repository.GetContactTranUsrLstAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
+
+                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+                    //if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
+                    GetContactTranUsrLstRt _rt = new GetContactTranUsrLstRt() {
+                        pContactTranRid = ContactTranResultData == null ? ParamIn.bRowID : ContactTranResultData.RowID,
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pStatus = 'A',
+                        bPageSize = 99999,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    GetContactTranUsrLstRp _u = await _repository.GetContactTranUsrLstAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
 
                                 GetContactTranUsrLstResult[] _lst = _u.wLst;
                                 UsrLstResultData = new ObservableCollection<GetContactTranUsrLstResult>(_lst);
@@ -633,7 +638,7 @@ namespace CRM.Marketing.ViewModel {
                             ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                         }
                     }
-                }
+                //}
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -645,18 +650,19 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadDocumentData() {
             try {
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
-                        MarketingService.GetDocumentByRefTableRt _rt = new MarketingService.GetDocumentByRefTableRt() {
-                            pRefRID = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
-                            pRefTable = "eContactTran",
-                            pType = "",
-                            bPageSize = 99999,
-                            bPageNum = 1,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        MarketingService.GetDocumentByRefTableRp _u = await _repository.GetDocumentByRefTableAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
+                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+                    //if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
+                    MarketingService.GetDocumentByRefTableRt _rt = new MarketingService.GetDocumentByRefTableRt() {
+                        pRefRID = ContactTranResultData == null ? ParamIn.bRowID : ContactTranResultData.RowID,
+                        pRefTable = "eContactTran",
+                        pType = "",
+                        bPageSize = 99999,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    MarketingService.GetDocumentByRefTableRp _u = await _repository.GetDocumentByRefTableAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
 
                                 MarketingService.GetDocumentByRefTable_MarketingResult[] _lst = _u.pLst;
                                 DocumentLstResultData = new ObservableCollection<MarketingService.GetDocumentByRefTable_MarketingResult>(_lst);
@@ -668,7 +674,7 @@ namespace CRM.Marketing.ViewModel {
                         } else {
                             //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                         }
-                    }
+                    //}
                 }
 
             } catch (Exception ex) {

@@ -413,6 +413,9 @@
     <None Include="Service References\AccountingService\AccountingService111.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AccountingService\AccountingService112.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AccountingService\AccountingService2.xsd">
       <SubType>Designer</SubType>
     </None>
