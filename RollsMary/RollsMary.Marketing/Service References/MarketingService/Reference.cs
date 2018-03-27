@@ -11302,7 +11302,19 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wActiveAgentInfoCompleteRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wActiveAppointingRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAgentLossRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCreditUsageRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDinnerMeetingInCompleteRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGroupIDField;
@@ -11318,6 +11330,9 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wNonFollowBookingRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRetentionRatioField;
@@ -11354,6 +11369,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wActiveAgentInfoCompleteRatio {
+            get {
+                return this.wActiveAgentInfoCompleteRatioField;
+            }
+            set {
+                if ((this.wActiveAgentInfoCompleteRatioField.Equals(value) != true)) {
+                    this.wActiveAgentInfoCompleteRatioField = value;
+                    this.RaisePropertyChanged("wActiveAgentInfoCompleteRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wActiveAppointingRatio {
             get {
                 return this.wActiveAppointingRatioField;
@@ -11362,6 +11390,45 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wActiveAppointingRatioField.Equals(value) != true)) {
                     this.wActiveAppointingRatioField = value;
                     this.RaisePropertyChanged("wActiveAppointingRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAgentLossRatio {
+            get {
+                return this.wAgentLossRatioField;
+            }
+            set {
+                if ((this.wAgentLossRatioField.Equals(value) != true)) {
+                    this.wAgentLossRatioField = value;
+                    this.RaisePropertyChanged("wAgentLossRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCreditUsageRatio {
+            get {
+                return this.wCreditUsageRatioField;
+            }
+            set {
+                if ((this.wCreditUsageRatioField.Equals(value) != true)) {
+                    this.wCreditUsageRatioField = value;
+                    this.RaisePropertyChanged("wCreditUsageRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDinnerMeetingInCompleteRatio {
+            get {
+                return this.wDinnerMeetingInCompleteRatioField;
+            }
+            set {
+                if ((this.wDinnerMeetingInCompleteRatioField.Equals(value) != true)) {
+                    this.wDinnerMeetingInCompleteRatioField = value;
+                    this.RaisePropertyChanged("wDinnerMeetingInCompleteRatio");
                 }
             }
         }
@@ -11427,6 +11494,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wNonFollowBookingRatio {
+            get {
+                return this.wNonFollowBookingRatioField;
+            }
+            set {
+                if ((this.wNonFollowBookingRatioField.Equals(value) != true)) {
+                    this.wNonFollowBookingRatioField = value;
+                    this.RaisePropertyChanged("wNonFollowBookingRatio");
                 }
             }
         }
@@ -12145,6 +12225,18 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<int> wActiveAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wActiveAgentInfoCompleteRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAgentLossRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCreditUsageRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDinnerMeetingInCompleteRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsCheckedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12178,6 +12270,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<decimal> wKPITotalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wNonFollowBookingRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12208,6 +12303,58 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wActiveAgentCntField.Equals(value) != true)) {
                     this.wActiveAgentCntField = value;
                     this.RaisePropertyChanged("wActiveAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wActiveAgentInfoCompleteRatio {
+            get {
+                return this.wActiveAgentInfoCompleteRatioField;
+            }
+            set {
+                if ((this.wActiveAgentInfoCompleteRatioField.Equals(value) != true)) {
+                    this.wActiveAgentInfoCompleteRatioField = value;
+                    this.RaisePropertyChanged("wActiveAgentInfoCompleteRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAgentLossRatio {
+            get {
+                return this.wAgentLossRatioField;
+            }
+            set {
+                if ((this.wAgentLossRatioField.Equals(value) != true)) {
+                    this.wAgentLossRatioField = value;
+                    this.RaisePropertyChanged("wAgentLossRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCreditUsageRatio {
+            get {
+                return this.wCreditUsageRatioField;
+            }
+            set {
+                if ((this.wCreditUsageRatioField.Equals(value) != true)) {
+                    this.wCreditUsageRatioField = value;
+                    this.RaisePropertyChanged("wCreditUsageRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDinnerMeetingInCompleteRatio {
+            get {
+                return this.wDinnerMeetingInCompleteRatioField;
+            }
+            set {
+                if ((this.wDinnerMeetingInCompleteRatioField.Equals(value) != true)) {
+                    this.wDinnerMeetingInCompleteRatioField = value;
+                    this.RaisePropertyChanged("wDinnerMeetingInCompleteRatio");
                 }
             }
         }
@@ -12351,6 +12498,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wKPITotalField.Equals(value) != true)) {
                     this.wKPITotalField = value;
                     this.RaisePropertyChanged("wKPITotal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wNonFollowBookingRatio {
+            get {
+                return this.wNonFollowBookingRatioField;
+            }
+            set {
+                if ((this.wNonFollowBookingRatioField.Equals(value) != true)) {
+                    this.wNonFollowBookingRatioField = value;
+                    this.RaisePropertyChanged("wNonFollowBookingRatio");
                 }
             }
         }
