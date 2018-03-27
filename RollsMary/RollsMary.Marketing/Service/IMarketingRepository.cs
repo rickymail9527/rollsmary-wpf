@@ -80,7 +80,7 @@ namespace RollsMary.Marketing.Service {
         Task<GetRoleTargetDtlRp> GetRoleTargetDtlAsync(GetRoleTargetRt pRt);
         Task<SetRoleTargetSetRp> SetRoleTargetSetAsync(SetRoleTargetSetRt pRt);
 
-
+        Task<GetCRMContactTranLstRp> GetCRMContactTranLstAsync(GetCRMContactTranLstRt pRt);
 
     }
 }

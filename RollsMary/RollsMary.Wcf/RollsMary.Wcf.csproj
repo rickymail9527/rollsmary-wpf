@@ -884,6 +884,7 @@
     <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCRMContactTranLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRoleTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRoleTargetLst_ByHeaderRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />

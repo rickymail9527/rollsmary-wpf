@@ -1112,5 +1112,24 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetCRMContactTranLstRp GetCRMContactTranLst(GetCRMContactTranLstRt pRt) {
+            GetCRMContactTranLstRp _rp = new GetCRMContactTranLstRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetCRMContactTranLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+
+
     }
 }

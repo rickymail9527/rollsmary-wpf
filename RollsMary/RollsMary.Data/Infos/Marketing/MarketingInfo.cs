@@ -1142,5 +1142,21 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetCRMContactTranLstResult> GetCRMContactTranLst(GetCRMContactTranLstRt pRt, ref string pMsg) {
+            List<GetCRMContactTranLstResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetCRMContactTranLst(pRt.pAgentCodeIn, pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCRMContactTranLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }
