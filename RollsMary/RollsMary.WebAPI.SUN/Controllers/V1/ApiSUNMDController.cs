@@ -618,8 +618,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _u_result = _dc.SUNMD_GetAgentDatingUsrLst(pRt.pRowID, "zh-TW").ToList();
 
                         if (!string.IsNullOrEmpty(_result.wCategoryCd)) {
-                            string[] arrCategoryCd = _result.wCategoryCd.Split(',');
-                            string[] arrCategoryName = _result.wCategoryName.Split(',');
+                            string[] arrCategoryCd = _result.wCategoryCd.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            string[] arrCategoryName = _result.wCategoryName.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                             _rp.wResult.wCategory = new List<Models.AgentDatingCategoryModel>();
 
                             for (int i = 0; i < arrCategoryCd.Length; i++) {
