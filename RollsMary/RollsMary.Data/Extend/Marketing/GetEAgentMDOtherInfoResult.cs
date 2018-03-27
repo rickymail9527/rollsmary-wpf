@@ -32,8 +32,10 @@ namespace RollsMary.Data.DataContext.MarketingContext {
         public string wFromMonth {
 
             get {
-                if (_wFromMonth == null && wStartDateTime != null)
-                    _wFromMonth = wStartDateTime.Value.Month.ToString();
+                if (_wFromMonth == null && wStartDateTime != null) {
+                    string _mth = wStartDateTime.Value.Month.ToString();
+                    _wFromMonth = _mth.Length == 1 ? "0" + _mth : _mth;
+                }
                 return _wFromMonth;
             }
             set {
@@ -62,8 +64,11 @@ namespace RollsMary.Data.DataContext.MarketingContext {
         public string wToMonth {
 
             get {
-                if (_wToMonth == null && wEndDateTime != null)
-                    _wToMonth = wEndDateTime.Value.Year.ToString();
+                if (_wToMonth == null && wEndDateTime != null) {
+                    string _mth = wEndDateTime.Value.Month.ToString();
+
+                    _wToMonth = _mth.Length == 1 ? "0" + _mth : _mth;
+                }
                 return _wToMonth;
             }
             set {

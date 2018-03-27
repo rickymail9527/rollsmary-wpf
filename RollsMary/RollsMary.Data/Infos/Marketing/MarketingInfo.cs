@@ -1146,7 +1146,7 @@ namespace RollsMary.Data.Infos.Marketing {
         public List<GetAgentLangResult> GetAgentLang(ref string pMsg) {
             List<GetAgentLangResult> _rtn = new List<GetAgentLangResult>();
             try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _rtn = _dc.GetAgentLang().ToList();
                 }
                 pMsg = "OK";
