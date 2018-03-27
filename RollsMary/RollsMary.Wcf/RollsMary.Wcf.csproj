@@ -73,6 +73,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="QRCoder, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Data.Linq" />
@@ -678,6 +682,7 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeviceIdentityMappingRp.cs" />

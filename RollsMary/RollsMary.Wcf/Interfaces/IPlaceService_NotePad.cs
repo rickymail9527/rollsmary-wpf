@@ -279,5 +279,10 @@ namespace RollsMary.Wcf.Services {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetVersion")]
         GetVersionRp GetVersion(RollsMary.Data.RequestModels.Place.GetVersionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentQRCode")]
+        GetAgentQRCodeRp GetAgentQRCode(string wAgentCode, string wCName, string wMemberCardNo);
     }
 }

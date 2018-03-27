@@ -8,6 +8,8 @@ using RollsMary.Data.Infos.Place;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.Core;
 using RollsMary.Data.RequestModels.Place;
+using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.ResponseModels.Base;
@@ -16,6 +18,7 @@ using RollsMary.Wcf.ResponseModels.Place;
 using System;
 using System.Collections.Generic;
 using System.Data.Linq;
+using System.Drawing;
 using System.Linq;
 using System.ServiceModel;
 
@@ -1092,6 +1095,39 @@ namespace RollsMary.Wcf.Services {
             }
 
             return _rp;
+        }
+
+        public GetAgentQRCodeRp GetAgentQRCode(string wAgentCode, string wCName, string wMemberCardNo) {
+            GetAgentQRCodeRp _rtn = new GetAgentQRCodeRp();
+            string msg = string.Empty;
+            try {
+                if(wAgentCode == null) {
+                    wAgentCode = "";
+                }
+                if (wCName == null) {
+                    wCName = "";
+                }
+                if (wMemberCardNo == null) {
+                    wMemberCardNo = "";
+                }
+                var _str = wAgentCode + "|" + string.Empty + "|" + wCName + "|" + string.Empty + "|" + wMemberCardNo;
+                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+                ImageConverter converter = new ImageConverter();
+                byte[] bytes = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+                if(bytes != null && bytes.Length > 0) {
+                    _rtn.msg = "OK";
+                    _rtn.QRCode = bytes;
+                } else {
+                    _rtn.msg = "ERROR";
+                }
+            } catch (Exception) {
+                _rtn.msg = "ERROR";
+            }
+
+            return _rtn;
         }
 
     }
