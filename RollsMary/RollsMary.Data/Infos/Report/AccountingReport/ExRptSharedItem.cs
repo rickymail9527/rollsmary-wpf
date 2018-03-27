@@ -471,6 +471,8 @@ namespace RollsMary.Data.Infos.Report {
                         _currentCol++;
                         var tempRow = _currentRow;
                         _ws.Cells[_currentRow, _currentCol].Value = lstPHP.ColName;
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217,217,217), Color.FromArgb(217, 217, 217));
+
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -583,6 +585,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.FromArgb(217, 217, 217));
                         tempRow++;
                         _ws.Cells[tempRow, _currentCol].Value = lstHKD.Amt;
                         _ws.Cells[tempRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -665,6 +668,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_currentRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
                         _ws.Cells[_currentRow, _currentCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells[_currentRow, _currentCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_currentRow, _currentCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.FromArgb(217, 217, 217));
                         tempRow++;
                         _ws.Cells[tempRow, _currentCol].Value = lstCNY.Amt;
                         _ws.Cells[tempRow, _currentCol].Style.Font.Weight = ExcelFont.BoldWeight;
