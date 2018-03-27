@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="TGDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="apiSet.SunTrip_SetExpTran" Method="SunTrip_SetExpTran">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUnit" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountActual_CRM" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pExpGroup" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SunTrip_SetExpTranResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNTrip_GetPointBalance" Method="SUNTrip_GetPointBalance">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNTrip_GetPointBalanceResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentPointExp_V2" Method="GetAgentPointExp_V2">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="GetAgentPointExp_V2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

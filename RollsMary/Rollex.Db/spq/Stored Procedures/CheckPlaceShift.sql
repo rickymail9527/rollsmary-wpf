@@ -1,0 +1,21 @@
+﻿CREATE PROCEDURE [spq].[CheckPlaceShift](
+    @pCompNo		int,
+	@pIsCheck BIT = 0 OUTPUT -- 1/0,  1 = Place shift OK,  0 =  Error，不能截更
+)
+AS
+BEGIN
+     SET NOCOUNT ON; 
+	 DECLARE @sEndDateTime DATETIME2(7);
+
+	 --上一次截更時間
+	 SELECT TOP 1 @sEndDateTime = wEndDateTime 
+		FROM [dbo].[ePlaceShift]
+		WHERE wCompNo = @pCompNo
+	    ORDER BY wEndDateTime DESC;
+
+	--要大於20小時才能截一次更
+	 IF(@sEndDateTime IS NULL OR (DATEDIFF(HOUR,@sEndDateTime,GETDATE()) > 20))
+	     SET  @pIsCheck = 1;
+
+	 RETURN @pIsCheck;
+END
