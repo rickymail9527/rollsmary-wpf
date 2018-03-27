@@ -298,7 +298,7 @@
                         HorizontalAlignment="Left"
                         AcceptsReturn="True"
                         Style="{StaticResource TextBoxMultiple}"
-                        Text="{Binding ContactTranResultData.wCancelRemark, Mode=TwoWay}"
+                        Text="{Binding ContactTranResultData.wRemark, Mode=TwoWay}"
                         TextWrapping="Wrap"
                         VerticalScrollBarVisibility="Visible" />
                 </StackPanel>

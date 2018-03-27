@@ -332,9 +332,6 @@ namespace CRM.Marketing.MarketingService {
         private System.DateTime wAssistantDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCancelRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCategoryCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -390,6 +387,9 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRegionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -500,19 +500,6 @@ namespace CRM.Marketing.MarketingService {
                 if ((this.wAssistantDtField.Equals(value) != true)) {
                     this.wAssistantDtField = value;
                     this.RaisePropertyChanged("wAssistantDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCancelRemark {
-            get {
-                return this.wCancelRemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCancelRemarkField, value) != true)) {
-                    this.wCancelRemarkField = value;
-                    this.RaisePropertyChanged("wCancelRemark");
                 }
             }
         }
@@ -760,6 +747,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wRegionField, value) != true)) {
                     this.wRegionField = value;
                     this.RaisePropertyChanged("wRegion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }

@@ -245,7 +245,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wContactStatusName { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
-        public string wCancelRemark { get; set; }
+        public string wRemark { get; set; }
 
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
@@ -1242,7 +1242,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wContactStatusName { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
-        public string wCancelRemark { get; set; }
+        public string wRemark { get; set; }
 
         [JsonProperty(PropertyName = "status")]
         public char wStatus { get; set; }

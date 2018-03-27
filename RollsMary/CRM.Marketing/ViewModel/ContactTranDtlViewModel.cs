@@ -712,7 +712,7 @@ namespace CRM.Marketing.ViewModel {
                     wExpAmountCurrCode = LoginInfo.wCurrCode,
                     wExpAmount = 0,
                     wContactStatus = "PENDING",
-                    wCancelRemark = "",
+                    wRemark = "",
                     wIsFullDay = 'N',
                     wStatus = 'A'
                 };
@@ -1114,8 +1114,8 @@ namespace CRM.Marketing.ViewModel {
             if (ContactTranResultData.wStatus == default(char)) {
                 ContactTranResultData.wStatus = 'A';
             }
-            if (string.IsNullOrEmpty(ContactTranResultData.wCancelRemark)) {
-                ContactTranResultData.wCancelRemark = "";
+            if (string.IsNullOrEmpty(ContactTranResultData.wRemark)) {
+                ContactTranResultData.wRemark = "";
             }
             if (ContactTranResultData.wDateFrom == null) {
                 ContactTranResultData.wDateFrom = new DateTime(1900, 1, 1);
