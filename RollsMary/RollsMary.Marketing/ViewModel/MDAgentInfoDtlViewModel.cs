@@ -1467,7 +1467,7 @@ namespace RollsMary.Marketing.ViewModel {
                     this.curRefNo = _Lst.wRefNo;
                     this.curAuth = _Lst.wAuthBy;
                     this.UcAgentVM.wAgentCodeIn = _Lst.wAgentCodeIn;
-                    UcDepartmentVM.SelectedTeam =
+                    //UcDepartmentVM.SelectedTeam =
 
                     //   UcTeamMemberVM.SelectedTeamMember =   UcTeamMemberVM.AllTeamMemberResult.Where(x => x.wUsrId == _Lst.wUsrId).FirstOrDefault(); 
 
