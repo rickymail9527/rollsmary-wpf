@@ -906,5 +906,17 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
+
+        public async Task<GetCRMContactTranLstRp> GetCRMContactTranLstAsync(GetCRMContactTranLstRt pRt) {
+            GetCRMContactTranLstRp _rp = new GetCRMContactTranLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCRMContactTranLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

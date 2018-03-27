@@ -25823,7 +25823,7 @@
     <value>累積約見/需求/投訴 - 突破記錄</value>
   </data>
   <data name="txtMDChartGroupType_ContactTypeCnt_ENTRY" xml:space="preserve">
-    <value>本月接觸類型 - 入場接觸</value>
+    <value>本月接觸類型 - 有效入場接觸</value>
   </data>
   <data name="txtMDChartGroupType_ContactTypeCnt_DIGITAL" xml:space="preserve">
     <value>本月接觸類型 - 數碼通訊</value>
@@ -26473,5 +26473,44 @@
   </data>
   <data name="typeSETTLEINSTANT_V3_Core" xml:space="preserve">
     <value>即出佣金V3</value>
+  </data>
+  <data name="txtDinnerMeetingInCompleteRatio" xml:space="preserve">
+    <value>約見/飯局 /不達標 完成度</value>
+  </data>
+  <data name="txtAgentLossRatio" xml:space="preserve">
+    <value>戶口流失率</value>
+  </data>
+  <data name="txtCreditUsageRatio" xml:space="preserve">
+    <value>戶口批額使用率</value>
+  </data>
+  <data name="txtNonFollowBookingRatio" xml:space="preserve">
+    <value>戶口自助訂務比例</value>
+  </data>
+  <data name="txtActiveAgentInfoCompleteRatio" xml:space="preserve">
+    <value>開工戶口資料完成度</value>
+  </data>
+  <data name="txtRTAGENTLOSS_RATIO" xml:space="preserve">
+    <value>戶口流失率</value>
+  </data>
+  <data name="txtRTDINMEETINCOMP_RATIO" xml:space="preserve">
+    <value>約見/飯局 /不達標 完成度</value>
+  </data>
+  <data name="txtRTCREDITUSAGE_RATIO" xml:space="preserve">
+    <value>戶口批額使用率</value>
+  </data>
+  <data name="txtRTNONFOLLOWBKING_RATIO" xml:space="preserve">
+    <value>戶口自助訂務比例</value>
+  </data>
+  <data name="txtRTACTAGINFOCOMP_RATIO" xml:space="preserve">
+    <value>開工戶口資料完成度</value>
+  </data>
+  <data name="txtDating" xml:space="preserve">
+    <value>約會</value>
+  </data>
+  <data name="txtValidEntryContact" xml:space="preserve">
+    <value>有效入場接觸</value>
+  </data>
+  <data name="txtInvalidEntryContact" xml:space="preserve">
+    <value>無效入場接觸</value>
   </data>
 </root>

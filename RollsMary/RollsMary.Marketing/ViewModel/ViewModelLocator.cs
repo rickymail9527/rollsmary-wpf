@@ -32,6 +32,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
                 SimpleIoc.Default.Register<RoleTargetLstViewModel>();
                 SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+                SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -49,6 +50,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
                 SimpleIoc.Default.Register<RoleTargetLstViewModel>();
                 SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+                SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
             }
 
         }
@@ -159,6 +161,13 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static CRMContactTranLstViewModel CRMContactTranLstView(string pKey) {
+            string _key = Func.Get_RealKey<CRMContactTranLstViewModel>(pKey);
+            CRMContactTranLstViewModel _vm = ServiceLocator.Current.GetInstance<CRMContactTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -180,6 +189,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<TeamAnalysisViewModel>();
             SimpleIoc.Default.Unregister<RoleTargetLstViewModel>();
             SimpleIoc.Default.Unregister<RoleTargetDtlViewModel>();
+            SimpleIoc.Default.Unregister<CRMContactTranLstViewModel>();
         }
     }
 }

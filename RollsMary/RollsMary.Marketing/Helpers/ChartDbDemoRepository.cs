@@ -1135,7 +1135,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
                 wGroupCode = "ContactTypeAgentCnt_ENTRY",
-                wGroupName = "入場接觸",
+                wGroupName = "有效入場接觸",
                 wGroupPercent = (decimal)0.27,
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -1143,18 +1143,18 @@ namespace RollsMary.Marketing.Data {
                 wGroupOtherAmtHKD = 0,
                 wOrder = 1
             });
-            _lst.Add(new GetMD_AgentDataAnalysisResult() {
-                wTabType = "Contact",
-                wGroupType = "ContactTypeAgentCnt",
-                wGroupCode = "ContactTypeAgentCnt_DIGITAL",
-                wGroupName = "數碼通訊",
-                wGroupPercent = (decimal)0.6,
-                wGroupAgentCnt = 3,
-                wGroupOtherCnt = 0,
-                wGroupAmtHKD = 0,
-                wGroupOtherAmtHKD = 0,
-                wOrder = 1
-            });
+            //_lst.Add(new GetMD_AgentDataAnalysisResult() {
+            //    wTabType = "Contact",
+            //    wGroupType = "ContactTypeAgentCnt",
+            //    wGroupCode = "ContactTypeAgentCnt_DIGITAL",
+            //    wGroupName = "數碼通訊",
+            //    wGroupPercent = (decimal)0.6,
+            //    wGroupAgentCnt = 3,
+            //    wGroupOtherCnt = 0,
+            //    wGroupAmtHKD = 0,
+            //    wGroupOtherAmtHKD = 0,
+            //    wOrder = 1
+            //});
 
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
@@ -1169,18 +1169,18 @@ namespace RollsMary.Marketing.Data {
                 wOrder = 1
             });
 
-            _lst.Add(new GetMD_AgentDataAnalysisResult() {
-                wTabType = "Contact",
-                wGroupType = "ContactTypeAgentCnt",
-                wGroupCode = "ContactTypeAgentCnt_PHONE",
-                wGroupName = "致電",
-                wGroupPercent = (decimal)0.23,
-                wGroupAgentCnt = 7,
-                wGroupOtherCnt = 0,
-                wGroupAmtHKD = 0,
-                wGroupOtherAmtHKD = 0,
-                wOrder = 1
-            });
+            //_lst.Add(new GetMD_AgentDataAnalysisResult() {
+            //    wTabType = "Contact",
+            //    wGroupType = "ContactTypeAgentCnt",
+            //    wGroupCode = "ContactTypeAgentCnt_PHONE",
+            //    wGroupName = "致電",
+            //    wGroupPercent = (decimal)0.23,
+            //    wGroupAgentCnt = 7,
+            //    wGroupOtherCnt = 0,
+            //    wGroupAmtHKD = 0,
+            //    wGroupOtherAmtHKD = 0,
+            //    wOrder = 1
+            //});
 
 
             _lst.Add(new GetMD_AgentDataAnalysisResult() {

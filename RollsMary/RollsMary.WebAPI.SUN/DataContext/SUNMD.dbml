@@ -484,6 +484,14 @@
       <Column Name="wDepartmentCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNMD_GetManagementCategory" Method="SUNMD_GetManagementCategory">
+    <ElementType Name="SUNMD_GetManagementCategoryResult">
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetManagementMonitorListV3" Method="GetManagementMonitorListV3">
     <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
@@ -502,14 +510,9 @@
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wReferRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUNMD_GetManagementCategory" Method="SUNMD_GetManagementCategory">
-    <ElementType Name="SUNMD_GetManagementCategoryResult">
-      <Column Name="wCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiSet.SUNMD_SetAgentDatingProcess" Method="SUNMD_SetAgentDatingProcess">

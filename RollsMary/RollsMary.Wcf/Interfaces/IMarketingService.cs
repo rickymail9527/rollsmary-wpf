@@ -372,5 +372,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRoleTargetSet")]
         SetRoleTargetSetRp SetRoleTargetSet(SetRoleTargetSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMContactTranLst")]
+        GetCRMContactTranLstRp GetCRMContactTranLst(GetCRMContactTranLstRt pRt);
     }
 }

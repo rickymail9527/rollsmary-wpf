@@ -2,6 +2,7 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -516,7 +517,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void OnContactCommand(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
             // CreatePopup(typeof(PopupAgentContactListView), "", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true);
-            CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+            // CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+            // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+            CreatePopup_ContactTranLstView(AgentResult.wAgentCodeIn);
         }
 
         public void SetViewSize(bool pIsShowChart) {
@@ -696,5 +699,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
             }
         }
+
+        // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+        private void CreatePopup_ContactTranLstView(string agentCodeIn) {
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.CRMContactTranLstView", "MEMBERCARD_RTN", new ModelBase() { bAgentCodeIn = agentCodeIn }, true, ActionType.EDIT, true, false);
+
+        }
+
     }
 }

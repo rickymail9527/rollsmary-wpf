@@ -166,6 +166,7 @@
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
+    <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
     <Compile Include="View\RoleTargetDtlView.xaml.cs">
@@ -238,6 +239,9 @@
     </Compile>
     <Compile Include="View\MDAgentFollowMovementView.xaml.cs">
       <DependentUpon>MDAgentFollowMovementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CRMContactTranLstView.xaml.cs">
+      <DependentUpon>CRMContactTranLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TripLstView.xaml.cs">
       <DependentUpon>TripLstView.xaml</DependentUpon>
@@ -370,6 +374,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCalendarInfoList_ByTripRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCRMContactTranLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
@@ -623,6 +630,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MDAgentFollowMovementView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CRMContactTranLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
