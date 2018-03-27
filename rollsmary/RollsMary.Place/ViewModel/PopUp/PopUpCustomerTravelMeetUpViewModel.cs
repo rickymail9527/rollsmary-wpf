@@ -1239,6 +1239,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            int _ValidMTime = 60;
+            string _ValidMTimeStr = SysInfo.GetLoginInfoSysParam("VALID_MDCONTACT_TIME", "");
+            if (!string.IsNullOrEmpty(_ValidMTimeStr)) {
+                Int32.TryParse(_ValidMTimeStr, out _ValidMTime);
+            }
+
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
                 if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y"
                     && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
@@ -1253,7 +1259,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                         if (IsVaildSaveContact()) {
                             SaveMDContact(
-                                ((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > 30))
+                                ((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime))
                                 || SelectedMDType == "A") ? 'N' : 'Y');
 
 

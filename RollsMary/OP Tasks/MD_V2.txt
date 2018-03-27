@@ -3,6 +3,9 @@ OP#17287, API : SUNMD API 加 GetManagementMonitorList, GetManagementCategory �
 SP: 
 spq.GetManagementMonitorListV3
 ==============================================================================================
+OP#17356 [場面管理] 有效接觸時間改為一小時內
+spq.spa.SetCounterRollingCheckOut
+
 OP#17568 [市場部系統] 不能顯示NICKNAME Carey, 27/03/2018
 spq.GetTeamList_Base
 
