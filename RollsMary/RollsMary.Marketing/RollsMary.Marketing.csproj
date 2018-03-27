@@ -132,10 +132,6 @@
     <Compile Include="Helpers\ChartDbDemoRepository.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
     <Compile Include="Model\BarChartModel.cs" />
-    <Compile Include="Model\Extend\GetAgentMDTelResult.cs" />
-    <Compile Include="Model\Extend\GetEAgentMDCompInfoResult.cs" />
-    <Compile Include="Model\Extend\GetEAgentMDInfoResult.cs" />
-    <Compile Include="Model\Extend\GetEAgentMDOtherInfoResult.cs" />
     <Compile Include="Model\Extend\GetRoleTargetDtlResult.cs" />
     <Compile Include="Model\MDPopupModel.cs" />
     <Compile Include="Model\CalendarSelectedMessage.cs" />
@@ -350,6 +346,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
@@ -661,10 +660,6 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
-      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

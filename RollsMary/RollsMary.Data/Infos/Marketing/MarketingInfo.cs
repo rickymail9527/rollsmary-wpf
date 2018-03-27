@@ -1217,8 +1217,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetEAgentMDLst(pRt.pRefNo, pRt.pCName, pRt.pAgentCode, pRt.pTeamName, pRt.pFollowName,
-                            pRt.pAgentType, pRt.pMarketLevelType, pRt.pNationality, pRt.pSex, pRt.pIsMDAgent).ToList();
+                    _rtn = _dc.GetEAgentMDLst(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pTeamRid, pRt.pUsrRid).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
@@ -1292,6 +1291,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
 
         public SetProcessEAgentMDResult SetProcessEAgentMD(SetProcessEAgentMDRt pRt, ref int? pErrCode, ref string pMsg) {
             try {

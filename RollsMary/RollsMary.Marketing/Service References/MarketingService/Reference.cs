@@ -19148,6 +19148,15 @@ namespace RollsMary.Marketing.MarketingService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wAgentLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -19197,6 +19206,9 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPrivateTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wSexField;
@@ -19257,6 +19269,45 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Old {
+            get {
+                return this.wAgentCode_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_OldField, value) != true)) {
+                    this.wAgentCode_OldField = value;
+                    this.RaisePropertyChanged("wAgentCode_Old");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wAgentLevel {
+            get {
+                return this.wAgentLevelField;
+            }
+            set {
+                if ((this.wAgentLevelField.Equals(value) != true)) {
+                    this.wAgentLevelField = value;
+                    this.RaisePropertyChanged("wAgentLevel");
                 }
             }
         }
@@ -19483,6 +19534,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wSex {
             get {
                 return this.wSexField;
@@ -19620,6 +19684,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -19653,7 +19720,13 @@ namespace RollsMary.Marketing.MarketingService {
         private string wCharacterField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCityCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCityCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCountyCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCountyCodeField;
@@ -19677,10 +19750,16 @@ namespace RollsMary.Marketing.MarketingService {
         private string wLang1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLangNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNationalityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNationalityNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNickNameField;
@@ -19690,6 +19769,9 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPostCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProvinceCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProvinceCodeField;
@@ -19719,6 +19801,19 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
             }
         }
         
@@ -19866,6 +19961,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCityCName {
+            get {
+                return this.wCityCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCityCNameField, value) != true)) {
+                    this.wCityCNameField = value;
+                    this.RaisePropertyChanged("wCityCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCityCode {
             get {
                 return this.wCityCodeField;
@@ -19874,6 +19982,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCityCodeField, value) != true)) {
                     this.wCityCodeField = value;
                     this.RaisePropertyChanged("wCityCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCountyCName {
+            get {
+                return this.wCountyCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCountyCNameField, value) != true)) {
+                    this.wCountyCNameField = value;
+                    this.RaisePropertyChanged("wCountyCName");
                 }
             }
         }
@@ -19970,6 +20091,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLangName {
+            get {
+                return this.wLangNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLangNameField, value) != true)) {
+                    this.wLangNameField = value;
+                    this.RaisePropertyChanged("wLangName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLine {
             get {
                 return this.wLineField;
@@ -19991,6 +20125,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wNationalityField, value) != true)) {
                     this.wNationalityField = value;
                     this.RaisePropertyChanged("wNationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNationalityName {
+            get {
+                return this.wNationalityNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNationalityNameField, value) != true)) {
+                    this.wNationalityNameField = value;
+                    this.RaisePropertyChanged("wNationalityName");
                 }
             }
         }
@@ -20030,6 +20177,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wPostCodeField, value) != true)) {
                     this.wPostCodeField = value;
                     this.RaisePropertyChanged("wPostCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProvinceCName {
+            get {
+                return this.wProvinceCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProvinceCNameField, value) != true)) {
+                    this.wProvinceCNameField = value;
+                    this.RaisePropertyChanged("wProvinceCName");
                 }
             }
         }
@@ -20146,6 +20306,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20156,6 +20319,9 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBusinessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCityCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCityCodeField;
@@ -20174,6 +20340,9 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCountyCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCountyCodeField;
@@ -20200,10 +20369,16 @@ namespace RollsMary.Marketing.MarketingService {
         private string wNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNationalityNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPositionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPostCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProvinceCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProvinceCodeField;
@@ -20224,6 +20399,19 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
             }
         }
         
@@ -20275,6 +20463,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wBusinessField, value) != true)) {
                     this.wBusinessField = value;
                     this.RaisePropertyChanged("wBusiness");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCityCName {
+            get {
+                return this.wCityCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCityCNameField, value) != true)) {
+                    this.wCityCNameField = value;
+                    this.RaisePropertyChanged("wCityCName");
                 }
             }
         }
@@ -20353,6 +20554,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCompTypeField, value) != true)) {
                     this.wCompTypeField = value;
                     this.RaisePropertyChanged("wCompType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCountyCName {
+            get {
+                return this.wCountyCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCountyCNameField, value) != true)) {
+                    this.wCountyCNameField = value;
+                    this.RaisePropertyChanged("wCountyCName");
                 }
             }
         }
@@ -20462,6 +20676,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNationalityName {
+            get {
+                return this.wNationalityNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNationalityNameField, value) != true)) {
+                    this.wNationalityNameField = value;
+                    this.RaisePropertyChanged("wNationalityName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wPosition {
             get {
                 return this.wPositionField;
@@ -20483,6 +20710,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wPostCodeField, value) != true)) {
                     this.wPostCodeField = value;
                     this.RaisePropertyChanged("wPostCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProvinceCName {
+            get {
+                return this.wProvinceCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProvinceCNameField, value) != true)) {
+                    this.wProvinceCNameField = value;
+                    this.RaisePropertyChanged("wProvinceCName");
                 }
             }
         }
@@ -20560,6 +20800,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20572,13 +20815,16 @@ namespace RollsMary.Marketing.MarketingService {
         private decimal wCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCreditDateField;
+        private System.Nullable<System.DateTime> wCreditDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreditItemField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
@@ -20590,10 +20836,19 @@ namespace RollsMary.Marketing.MarketingService {
         private string wDetailValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wEndDateTimeField;
+        private System.Nullable<System.DateTime> wEndDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wFollowByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFromMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFromYearField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOperateAvgAmtField;
@@ -20617,7 +20872,13 @@ namespace RollsMary.Marketing.MarketingService {
         private int wSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wStartDateTimeField;
+        private System.Nullable<System.DateTime> wStartDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToYearField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -20626,6 +20887,19 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
             }
         }
         
@@ -20682,7 +20956,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCreditDate {
+        public System.Nullable<System.DateTime> wCreditDate {
             get {
                 return this.wCreditDateField;
             }
@@ -20716,6 +20990,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCreditItemField, value) != true)) {
                     this.wCreditItemField = value;
                     this.RaisePropertyChanged("wCreditItem");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCName {
+            get {
+                return this.wCurrCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCNameField, value) != true)) {
+                    this.wCurrCNameField = value;
+                    this.RaisePropertyChanged("wCurrCName");
                 }
             }
         }
@@ -20760,7 +21047,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wEndDateTime {
+        public System.Nullable<System.DateTime> wEndDateTime {
             get {
                 return this.wEndDateTimeField;
             }
@@ -20781,6 +21068,45 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wFollowByField.Equals(value) != true)) {
                     this.wFollowByField = value;
                     this.RaisePropertyChanged("wFollowBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowByName {
+            get {
+                return this.wFollowByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowByNameField, value) != true)) {
+                    this.wFollowByNameField = value;
+                    this.RaisePropertyChanged("wFollowByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFromMonth {
+            get {
+                return this.wFromMonthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFromMonthField, value) != true)) {
+                    this.wFromMonthField = value;
+                    this.RaisePropertyChanged("wFromMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFromYear {
+            get {
+                return this.wFromYearField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFromYearField, value) != true)) {
+                    this.wFromYearField = value;
+                    this.RaisePropertyChanged("wFromYear");
                 }
             }
         }
@@ -20877,7 +21203,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wStartDateTime {
+        public System.Nullable<System.DateTime> wStartDateTime {
             get {
                 return this.wStartDateTimeField;
             }
@@ -20885,6 +21211,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wStartDateTimeField.Equals(value) != true)) {
                     this.wStartDateTimeField = value;
                     this.RaisePropertyChanged("wStartDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToMonth {
+            get {
+                return this.wToMonthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToMonthField, value) != true)) {
+                    this.wToMonthField = value;
+                    this.RaisePropertyChanged("wToMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToYear {
+            get {
+                return this.wToYearField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToYearField, value) != true)) {
+                    this.wToYearField = value;
+                    this.RaisePropertyChanged("wToYear");
                 }
             }
         }
@@ -20908,6 +21260,9 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
@@ -20940,6 +21295,19 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
             }
         }
         
@@ -23665,102 +24033,24 @@ namespace RollsMary.Marketing.MarketingService {
     public partial class GetEAgentMDLstRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pFollowNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pIsMDAgentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pMarketLevelTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pNationalityField;
+        private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSexField;
+        private long pTeamRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTeamNameField;
+        private long pUsrRidField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCode {
+        public string pAgentCodeIn {
             get {
-                return this.pAgentCodeField;
+                return this.pAgentCodeInField;
             }
             set {
-                this.pAgentCodeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentType {
-            get {
-                return this.pAgentTypeField;
-            }
-            set {
-                this.pAgentTypeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCName {
-            get {
-                return this.pCNameField;
-            }
-            set {
-                this.pCNameField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pFollowName {
-            get {
-                return this.pFollowNameField;
-            }
-            set {
-                this.pFollowNameField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pIsMDAgent {
-            get {
-                return this.pIsMDAgentField;
-            }
-            set {
-                this.pIsMDAgentField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pMarketLevelType {
-            get {
-                return this.pMarketLevelTypeField;
-            }
-            set {
-                this.pMarketLevelTypeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pNationality {
-            get {
-                return this.pNationalityField;
-            }
-            set {
-                this.pNationalityField = value;
+                this.pAgentCodeInField = value;
             }
         }
         
@@ -23775,22 +24065,22 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSex {
+        public long pTeamRid {
             get {
-                return this.pSexField;
+                return this.pTeamRidField;
             }
             set {
-                this.pSexField = value;
+                this.pTeamRidField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTeamName {
+        public long pUsrRid {
             get {
-                return this.pTeamNameField;
+                return this.pUsrRidField;
             }
             set {
-                this.pTeamNameField = value;
+                this.pUsrRidField = value;
             }
         }
     }

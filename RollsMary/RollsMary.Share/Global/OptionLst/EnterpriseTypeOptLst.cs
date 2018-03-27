@@ -10,12 +10,12 @@ namespace RollsMary.Share.Global.OptionLst {
         static EnterpriseTypeOptLst() {
 
             _lst.Add(new Option() { Key = "", Title = Lang.txtPleaseChoose });
-            _lst.Add(new Option() { Key = "EMAIL", Title = Lang.txtSole });
-            _lst.Add(new Option() { Key = "SMS", Title = Lang.txtPartnership });
-            _lst.Add(new Option() { Key = "WECHAT", Title = Lang.txtUnlimitedCompany });
-            _lst.Add(new Option() { Key = "WECHAT", Title = Lang.txtLimitedCompany });
-            _lst.Add(new Option() { Key = "WECHAT", Title = Lang.txtJointliabilityCompany });
-            _lst.Add(new Option() { Key = "WECHAT", Title = Lang.txtStockLimitedCompany });
+            _lst.Add(new Option() { Key = "SOLE", Title = Lang.txtSole });
+            _lst.Add(new Option() { Key = "PARTHER", Title = Lang.txtPartnership });
+            _lst.Add(new Option() { Key = "UNLIMITED", Title = Lang.txtUnlimitedCompany });
+            _lst.Add(new Option() { Key = "LIMITED", Title = Lang.txtLimitedCompany });
+            _lst.Add(new Option() { Key = "JOINT", Title = Lang.txtJointliabilityCompany });
+            _lst.Add(new Option() { Key = "STOCK", Title = Lang.txtStockLimitedCompany });
 
 
         }

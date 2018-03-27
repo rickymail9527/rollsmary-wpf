@@ -7,30 +7,15 @@ namespace RollsMary.Data.RequestModels.Marketing {
         public string pRefNo { get; set; }
 
         [DataMember]
-        public string pCName { get; set; }
+        public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pAgentCode { get; set; }
+        public long pTeamRid { get; set; }
 
         [DataMember]
-        public string pTeamName { get; set; }
+        public long pUsrRid { get; set; }
 
-        [DataMember]
-        public string pFollowName { get; set; }
 
-        [DataMember]
-        public string pAgentType { get; set; }
-
-        [DataMember]
-        public string pMarketLevelType { get; set; }
-
-        [DataMember]
-        public string pNationality { get; set; }
-
-        [DataMember]
-        public string pSex { get; set; }
-        [DataMember]
-        public string pIsMDAgent { get; set; }
     }
 }
 

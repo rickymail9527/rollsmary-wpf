@@ -5,7 +5,7 @@ using System;
 namespace RollsMary.Share.Models {
     public class eAgentMDModel {
         public long RowID { get; set; }
-        public long wRefNo { get; set; }
+        public string wRefNo { get; set; }
         public string wAgentCodeIn { get; set; }
         public long wDeptRid { get; set; }
         public long wTeamRid { get; set; }

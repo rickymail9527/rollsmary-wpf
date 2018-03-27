@@ -383,6 +383,10 @@
     <Compile Include="Extend\Foreign\GetForeignTranDtlRollResult.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtlV2Result.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtl_ByRefNoResult.cs" />
+    <Compile Include="Extend\Marketing\GetAgentMDTelResult.cs" />
+    <Compile Include="Extend\Marketing\GetEAgentMDCompInfoResult.cs" />
+    <Compile Include="Extend\Marketing\GetEAgentMDInfoResult.cs" />
+    <Compile Include="Extend\Marketing\GetEAgentMDOtherInfoResult.cs" />
     <Compile Include="Extend\Marketing\GetRoleTargetDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
@@ -729,6 +733,7 @@
     <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfo.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />

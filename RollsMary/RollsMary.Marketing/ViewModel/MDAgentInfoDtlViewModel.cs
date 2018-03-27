@@ -68,12 +68,28 @@ namespace RollsMary.Marketing.ViewModel {
         public List<Share.Models.Option> MDCompLst {
             get {
 
-
-
                 return _MDCompLst;
             }
             set { Set(() => MDCompLst, ref _MDCompLst, value); }
         }
+
+        private string _Recomm;
+        public string Recomm {
+            get {
+
+                return _Recomm;
+            }
+            set { Set(() => Recomm, ref _Recomm, value); }
+        }
+        private long _RecommID;
+        public long RecommID {
+            get {
+
+                return _RecommID;
+            }
+            set { Set(() => RecommID, ref _RecommID, value); }
+        }
+
 
         #region MD跟進人
         private UcDepartmentViewModel _UcDepartmentVM;
@@ -250,6 +266,282 @@ namespace RollsMary.Marketing.ViewModel {
                 Set(() => Apply6, ref _Apply6, value);
             }
         }
+        private GetEAgentMDOtherInfoResult _Apply1Rst;
+
+        public GetEAgentMDOtherInfoResult Apply1Rst {
+            get {
+                if (_Apply1Rst == null) {
+                    _Apply1Rst = new GetEAgentMDOtherInfoResult() {
+
+                        RecordState = "I",
+                        wSeq = 1,
+                        RowID = 0,
+                        wCategory = "APPLY",
+                        wStartDateTime = DateTime.Now,
+                        wEndDateTime = DateTime.Now,
+                        wFromYear = DateTime.Now.Year.ToString(),
+                        wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wToYear = DateTime.Now.Year.ToString(),
+                        wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wCreditDate = DateTime.Now,
+                        wCreditItem = "",
+                        wDetailRemark = "",
+                        wCurrCode = "",
+                        wCreditAmt = 0,
+                        wRefRID = 0,
+                        wOperateTopAmt = 0,
+                        wOperateAvgAmt = 0,
+                        wDetailValue = "",
+                        wCreditDay = 0,
+                        wAgentCode = "",
+                        wFollowBy = 0,
+                        wOutstandingAmt = 0,
+                        wRollingYearAmt = 0,
+                        wOtherComp = ""
+
+                    };
+
+                }
+                return _Apply1Rst;
+            }
+            set {
+
+                Set(() => Apply1Rst, ref _Apply1Rst, value);
+
+
+            }
+        }
+
+        private GetEAgentMDOtherInfoResult _Apply2Rst;
+
+        public GetEAgentMDOtherInfoResult Apply2Rst {
+            get {
+                if (_Apply2Rst == null) {
+                    _Apply2Rst = new GetEAgentMDOtherInfoResult() {
+
+                        RecordState = "I",
+                        wSeq = 2,
+                        RowID = 0,
+                        wCategory = "APPLY",
+                        wStartDateTime = DateTime.Now,
+                        wEndDateTime = DateTime.Now,
+                        wFromYear = DateTime.Now.Year.ToString(),
+                        wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wToYear = DateTime.Now.Year.ToString(),
+                        wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wCreditDate = DateTime.Now,
+                        wCreditItem = "",
+                        wDetailRemark = "",
+                        wCurrCode = "",
+                        wCreditAmt = 0,
+                        wRefRID = 0,
+                        wOperateTopAmt = 0,
+                        wOperateAvgAmt = 0,
+                        wDetailValue = "",
+                        wCreditDay = 0,
+                        wAgentCode = "",
+                        wFollowBy = 0,
+                        wOutstandingAmt = 0,
+                        wRollingYearAmt = 0,
+                        wOtherComp = ""
+
+                    };
+
+                }
+                return _Apply2Rst;
+            }
+            set {
+
+                Set(() => Apply2Rst, ref _Apply2Rst, value);
+
+
+            }
+        }
+
+        private GetEAgentMDOtherInfoResult _Apply3Rst;
+
+        public GetEAgentMDOtherInfoResult Apply3Rst {
+            get {
+                if (_Apply3Rst == null) {
+                    _Apply3Rst = new GetEAgentMDOtherInfoResult() {
+
+                        RecordState = "I",
+                        wSeq = 3,
+                        RowID = 0,
+                        wCategory = "APPLY",
+                        wStartDateTime = DateTime.Now,
+                        wEndDateTime = DateTime.Now,
+                        wFromYear = DateTime.Now.Year.ToString(),
+                        wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wToYear = DateTime.Now.Year.ToString(),
+                        wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wCreditDate = DateTime.Now,
+                        wCreditItem = "",
+                        wDetailRemark = "",
+                        wCurrCode = "",
+                        wCreditAmt = 0,
+                        wRefRID = 0,
+                        wOperateTopAmt = 0,
+                        wOperateAvgAmt = 0,
+                        wDetailValue = "",
+                        wCreditDay = 0,
+                        wAgentCode = "",
+                        wFollowBy = 0,
+                        wOutstandingAmt = 0,
+                        wRollingYearAmt = 0,
+                        wOtherComp = ""
+
+                    };
+
+                }
+                return _Apply3Rst;
+            }
+            set {
+
+                Set(() => Apply3Rst, ref _Apply3Rst, value);
+
+
+            }
+        }
+
+        private GetEAgentMDOtherInfoResult _Apply4Rst;
+
+        public GetEAgentMDOtherInfoResult Apply4Rst {
+            get {
+                if (_Apply4Rst == null) {
+                    _Apply4Rst = new GetEAgentMDOtherInfoResult() {
+
+                        RecordState = "I",
+                        wSeq = 4,
+                        RowID = 0,
+                        wCategory = "APPLY",
+                        wStartDateTime = DateTime.Now,
+                        wEndDateTime = DateTime.Now,
+                        wFromYear = DateTime.Now.Year.ToString(),
+                        wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wToYear = DateTime.Now.Year.ToString(),
+                        wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wCreditDate = DateTime.Now,
+                        wCreditItem = "",
+                        wDetailRemark = "",
+                        wCurrCode = "",
+                        wCreditAmt = 0,
+                        wRefRID = 0,
+                        wOperateTopAmt = 0,
+                        wOperateAvgAmt = 0,
+                        wDetailValue = "",
+                        wCreditDay = 0,
+                        wAgentCode = "",
+                        wFollowBy = 0,
+                        wOutstandingAmt = 0,
+                        wRollingYearAmt = 0,
+                        wOtherComp = ""
+
+                    };
+
+                }
+                return _Apply4Rst;
+            }
+            set {
+
+                Set(() => Apply4Rst, ref _Apply4Rst, value);
+
+
+            }
+        }
+
+        private GetEAgentMDOtherInfoResult _Apply5Rst;
+
+        public GetEAgentMDOtherInfoResult Apply5Rst {
+            get {
+                if (_Apply5Rst == null) {
+                    _Apply5Rst = new GetEAgentMDOtherInfoResult() {
+
+                        RecordState = "I",
+                        wSeq = 5,
+                        RowID = 0,
+                        wCategory = "APPLY",
+                        wStartDateTime = DateTime.Now,
+                        wEndDateTime = DateTime.Now,
+                        wFromYear = DateTime.Now.Year.ToString(),
+                        wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wToYear = DateTime.Now.Year.ToString(),
+                        wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wCreditDate = DateTime.Now,
+                        wCreditItem = "",
+                        wDetailRemark = "",
+                        wCurrCode = "",
+                        wCreditAmt = 0,
+                        wRefRID = 0,
+                        wOperateTopAmt = 0,
+                        wOperateAvgAmt = 0,
+                        wDetailValue = "",
+                        wCreditDay = 0,
+                        wAgentCode = "",
+                        wFollowBy = 0,
+                        wOutstandingAmt = 0,
+                        wRollingYearAmt = 0,
+                        wOtherComp = ""
+
+                    };
+
+                }
+                return _Apply5Rst;
+            }
+            set {
+
+                Set(() => Apply5Rst, ref _Apply5Rst, value);
+
+
+            }
+        }
+
+        private GetEAgentMDOtherInfoResult _Apply6Rst;
+
+        public GetEAgentMDOtherInfoResult Apply6Rst {
+            get {
+                if (_Apply6Rst == null) {
+                    _Apply6Rst = new GetEAgentMDOtherInfoResult() {
+
+                        RecordState = "I",
+                        wSeq = 6,
+                        RowID = 0,
+                        wCategory = "APPLY",
+                        wStartDateTime = DateTime.Now,
+                        wEndDateTime = DateTime.Now,
+                        wFromYear = DateTime.Now.Year.ToString(),
+                        wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wToYear = DateTime.Now.Year.ToString(),
+                        wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
+                        wCreditDate = DateTime.Now,
+                        wCreditItem = "",
+                        wDetailRemark = "",
+                        wCurrCode = "",
+                        wCreditAmt = 0,
+                        wRefRID = 0,
+                        wOperateTopAmt = 0,
+                        wOperateAvgAmt = 0,
+                        wDetailValue = "",
+                        wCreditDay = 0,
+                        wAgentCode = "",
+                        wFollowBy = 0,
+                        wOutstandingAmt = 0,
+                        wRollingYearAmt = 0,
+                        wOtherComp = ""
+
+                    };
+
+                }
+                return _Apply6Rst;
+            }
+            set {
+
+                Set(() => Apply6Rst, ref _Apply6Rst, value);
+
+
+            }
+        }
+
         #endregion
 
         #region 第二部分: 申請人資料
@@ -660,7 +952,8 @@ namespace RollsMary.Marketing.ViewModel {
                         wRefRID = 0,
                         wStreetCode = "",
                         wWorkInfo = "",
-                        RecordState = "N"
+                        RecordState = "N",
+
 
                     };
                 return _GetEAgentMDCompInfoRst;
@@ -944,8 +1237,8 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private long _curRefNo = 0;
-        public long curRefNo {
+        private string _curRefNo = "";
+        public string curRefNo {
             get { return _curRefNo; }
             set {
                 Set(() => curRefNo, ref _curRefNo, value);
@@ -959,6 +1252,15 @@ namespace RollsMary.Marketing.ViewModel {
                 Set(() => IsApprove, ref _IsApprove, value);
             }
         }
+
+        private Visibility _ShowApprove = Visibility.Collapsed;
+        public Visibility ShowApprove {
+            get { return _ShowApprove; }
+            set {
+                Set(() => ShowApprove, ref _ShowApprove, value);
+            }
+        }
+
 
         private long _curAuth = 0;
         public long curAuth {
@@ -1100,6 +1402,20 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _ApproveCommand;
+
+        public ICommand ApproveCommand {
+            get {
+                if (_ApproveCommand == null) {
+                    _ApproveCommand = new RelayCommand(() => this.OnApproveCommand(), () => true);
+
+                }
+                return _ApproveCommand;
+            }
+        }
+
+
+
 
 
         //public ICommand __AddOperateExp;
@@ -1144,12 +1460,24 @@ namespace RollsMary.Marketing.ViewModel {
             if (ParamIn != null) {
 
                 if (ParamIn.bActionType == ActionType.UPDATE) {
+                    ShowApprove = Visibility.Visible;
                     //LoadEAgentMDInfo(ParamIn.bRowID, "");
-                    this.curRefID = ParamIn.bRowID;
-                    this.UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    GetEAgentMDLstResult _Lst = (GetEAgentMDLstResult)ParamIn.bData;
+                    this.curRefID = _Lst.RowID;
+                    this.curRefNo = _Lst.wRefNo;
+                    this.curAuth = _Lst.wAuthBy;
+                    this.UcAgentVM.wAgentCodeIn = _Lst.wAgentCodeIn;
+                    UcDepartmentVM.SelectedTeam =
+
+                    //   UcTeamMemberVM.SelectedTeamMember =   UcTeamMemberVM.AllTeamMemberResult.Where(x => x.wUsrId == _Lst.wUsrId).FirstOrDefault(); 
+
+
+                    UcFollowDateVM.wDate = _Lst.wFollowDt;
+                    GetUsrByRowId(UcTeamMemberVM.wTeamMemberRid);
+                    //FollowUsrId = _Lst.wUsrId;
                     LoadEAgentMDCompInfo(ParamIn.bRowID);
                     LoadEAgentMDOtherInfo(ParamIn.bRowID);
-                    LoadGetAgentMDTel(ParamIn.bRowID, "URGENT");
+                    LoadGetAgentMDTel(ParamIn.bRowID, "");
 
 
                 }
@@ -1170,6 +1498,8 @@ namespace RollsMary.Marketing.ViewModel {
 
                     UcTeamMemberVM.SelectedTeam = UcDepartmentVM.SelectedTeam;
                     UcTeamMemberVM.wTeamRid = UcDepartmentVM.SelectedTeam.RowID;
+                    Recomm = UcDepartmentVM.SelectedTeam.wManagerCName;
+                    RecommID = UcDepartmentVM.SelectedTeam.wManagerUsrRid ?? 0;
                     break;
                 case "SelectedTeamMember":
                     //UcTeamMemberVM.SelectedTeamMember = UcTeamMemberVM.SelectedTeamMember.;
@@ -1440,7 +1770,8 @@ namespace RollsMary.Marketing.ViewModel {
             UcDepartmentVM.IsShowTeamLabel = false;
             UcDepartmentVM.IsShowTeamMemberLabel = false;
 
-            foreach (var item in UcDepartmentVM.TeamMemberResult) {
+
+            foreach (var item in UcDepartmentVM.AllTeamMemberResult.Where(x => x.wDept == "DEVELOP").Select(i => new { i.wUsrRID, i.wCName }).Distinct()) {
                 TeamFollowStaff.Add(new Option {
                     KeyID = item.wUsrRID ?? 0,
                     Title = item.wCName
@@ -1623,18 +1954,36 @@ namespace RollsMary.Marketing.ViewModel {
                             //GetEAgentMDOtherInfoLst = _rp.wLst.ToList();
                             GetEAgentMDOtherInfoLst_Operate =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "OPERATE"));
+                            RaisePropertyChanged("GetEAgentMDOtherInfoLst_Operate");
                             GetEAgentMDOtherInfoLst_OtherRolling =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "OTHERROLLING"));
+                            RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
                             GetEAgentMDOtherInfoLst_OtherCasino =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "OTHERCASINO"));
+                            RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherCasino");
                             GetEAgentMDOtherInfoLst_CasinoCredit =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "CASINOCREDIT"));
+                            RaisePropertyChanged("GetEAgentMDOtherInfoLst_CasinoCredit");
                             GetEAgentMDOtherInfoLst_MeetHistory =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "MEETHISTORY"));
+                            RaisePropertyChanged("GetEAgentMDOtherInfoLst_MeetHistory");
                             GetEAgentMDOtherInfoLst_Desc =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "DESC"));
+                            RaisePropertyChanged("GetEAgentMDOtherInfoLst_Desc");
 
+                            Apply1Rst = _rp.wLst.Where(x => x.wCategory == "APPLY" && x.wSeq == 1).FirstOrDefault();
+                            Apply2Rst = _rp.wLst.Where(x => x.wCategory == "APPLY" && x.wSeq == 2).FirstOrDefault();
+                            Apply3Rst = _rp.wLst.Where(x => x.wCategory == "APPLY" && x.wSeq == 3).FirstOrDefault();
+                            Apply4Rst = _rp.wLst.Where(x => x.wCategory == "APPLY" && x.wSeq == 4).FirstOrDefault();
+                            Apply5Rst = _rp.wLst.Where(x => x.wCategory == "APPLY" && x.wSeq == 5).FirstOrDefault();
+                            Apply6Rst = _rp.wLst.Where(x => x.wCategory == "APPLY" && x.wSeq == 6).FirstOrDefault();
 
+                            Apply1 = Apply1Rst.wDetailValue;
+                            Apply2 = Apply2Rst.wDetailValue;
+                            Apply3 = Apply3Rst.wDetailValue;
+                            Apply4 = Apply4Rst.wDetailValue;
+                            Apply5 = Apply5Rst.wDetailValue;
+                            Apply6 = Apply6Rst.wDetailValue;
 
                         }
                     }
@@ -1655,6 +2004,11 @@ namespace RollsMary.Marketing.ViewModel {
                     if (_rp != null) {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
 
+                            GetAgentMDTel_Urgent = _rp.wLst.Where(x => x.wType == "URGENT").FirstOrDefault();
+                            GetAgentMDTel_Comp = _rp.wLst.Where(x => x.wType == "COMP").FirstOrDefault();
+
+                            GetAgentMDTel_Urgent.wDialCode = GetAgentMDTel_Urgent.wCountryCode + "," + GetAgentMDTel_Urgent.wDialCode;
+                            GetAgentMDTel_Comp.wDialCode = GetAgentMDTel_Comp.wCountryCode + "," + GetAgentMDTel_Comp.wDialCode;
 
                         }
                     }
@@ -1916,8 +2270,6 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
 
 
-
-
             }
         }
 
@@ -2007,15 +2359,146 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
+        private void OnApproveCommand() {
+
+
+            Check_ActionCodeProcess("APPROVE", new ModelBase() {
+
+            }, ViewModelCode.MDAGENTINFODTL);
+
+
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == "MDAGENTINFODTL" && pActionType == "APPROVE") {
+                IsApprove = true;
+                Run_SaveCommand();
+
+            }
+
+        }
+
+
 
         public override bool Before_SaveCommand() {
 
             GetEAgentMDOtherInfoLst.Clear();
             GetAgentMDTelLst.Clear();
 
+            if (UcDepartmentVM.SelectedTeam.RowID == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtTeam);
+                return false;
+            }
+
+            if (UcTeamMemberVM.SelectedTeamMember.RowID == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtTeamMember);
+                return false;
+            }
+
+
+            if (UcFollowDateVM.wDate == null) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtFollowDate);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtAgentCode);
+                return false;
+            }
+            if (string.IsNullOrEmpty(Apply1)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.wCurrCName_AgentSummary + "1");
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wDialCode)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtDial);
+                return false;
+
+            }
+
+            if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wTel)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtTel);
+                return false;
+
+            }
+
+            if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wRelation)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtRelation);
+                return false;
+
+            }
+
+            if (string.IsNullOrEmpty(CustCharaLst.SelectItemStr)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCharacter);
+                return false;
+
+            }
+
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wWorkInfo)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtWorkingStatus);
+                return false;
+
+            }
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wPosition)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.wPost);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompName)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCompany + Lang.txtQueryDisplayName);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompScale)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtScale);
+                return false;
+            }
+            if (string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCompRegisterNation);
+                return false;
+            }
+            int a = 0;
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wEstablishment) || !int.TryParse(GetEAgentMDCompInfoRst.wEstablishment, out a)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtEstablishment);
+                return false;
+            }
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusiness)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtBusinessOperations);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompAsset)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtFinancialStatus);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wAgentExperience)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtIntermediaryGamingYears);
+                return false;
+            }
+
+            if (GetEAgentMDOtherInfoLst_MeetHistory.Count() == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtMeetCustomerHistory);
+                return false;
+            }
+
+            if (GetEAgentMDOtherInfoLst_Desc.Count() == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtPart7_RecommendDesc);
+                return false;
+            }
+
+            if (!int.TryParse(GetEAgentMDCompInfoRst.wEstablishment, out a)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtEstablishment);
+                return false;
+            }
+
+
+
+
             string _character = "";
             foreach (var item in CustCharaLst.ItemList.Where(x => x.IsSelected == true)) {
-                _character = _character == "" ? item.Key : "," + item.Key;
+                string _strchar = _character == "" ? item.Key : "," + item.Key;
+                _character = _character + _strchar;
             }
             GetEAgentMDInfoRst.wCharacter = _character;
 
@@ -2038,6 +2521,14 @@ namespace RollsMary.Marketing.ViewModel {
                 GetAgentMDTel_Comp.RecordState = "U";
             }
 
+            string[] _urgentDial = GetAgentMDTel_Urgent.wDialCode.Split(',');
+            GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
+            GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
+
+            string[] _CompDial = GetAgentMDTel_Comp.wDialCode.Split(',');
+            GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
+            GetAgentMDTel_Comp.wDialCode = _CompDial[1];
+
             GetAgentMDTelLst.Add(GetAgentMDTel_Urgent);
             GetAgentMDTelLst.Add(GetAgentMDTel_Comp);
 
@@ -2045,6 +2536,33 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void GetUpdateOtherList() {
+
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                Apply1Rst.RecordState = "U";
+                Apply2Rst.RecordState = "U";
+                Apply3Rst.RecordState = "U";
+                Apply4Rst.RecordState = "U";
+                Apply5Rst.RecordState = "U";
+                Apply6Rst.RecordState = "U";
+
+            }
+
+            Apply1Rst.wDetailValue = Apply1;
+            Apply2Rst.wDetailValue = Apply2;
+            Apply3Rst.wDetailValue = Apply3;
+            Apply4Rst.wDetailValue = Apply4;
+            Apply5Rst.wDetailValue = Apply5;
+            Apply6Rst.wDetailValue = Apply6;
+
+            this.GetEAgentMDOtherInfoLst.Add(Apply1Rst);
+            this.GetEAgentMDOtherInfoLst.Add(Apply2Rst);
+            this.GetEAgentMDOtherInfoLst.Add(Apply3Rst);
+            this.GetEAgentMDOtherInfoLst.Add(Apply4Rst);
+            this.GetEAgentMDOtherInfoLst.Add(Apply5Rst);
+            this.GetEAgentMDOtherInfoLst.Add(Apply6Rst);
+
+
+
             if (GetEAgentMDOtherInfoLst_Operate.Count() > 0) {
                 foreach (var item in GetEAgentMDOtherInfoLst_Operate.Where(x => x.RecordState != "N")) {
                     this.GetEAgentMDOtherInfoLst.Add(item);
@@ -2076,7 +2594,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
             if (GetEAgentMDOtherInfoLst_Desc.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_MeetHistory.Where(x => x.RecordState != "N")) {
+                foreach (var item in GetEAgentMDOtherInfoLst_Desc.Where(x => x.RecordState != "N")) {
                     this.GetEAgentMDOtherInfoLst_Desc.Add(item);
                 }
             }
@@ -2117,7 +2635,7 @@ namespace RollsMary.Marketing.ViewModel {
                     wAgentCodeIn = this.UcAgentVM.wAgentCodeIn,
                     wDeptRid = UcTeamMemberVM.SelectedTeam.wDeptRID,
                     wTeamRid = UcTeamMemberVM.SelectedTeam.RowID,
-                    wFollowBy = UcTeamMemberVM.SelectedTeamMember.RowID ?? 0,
+                    wFollowBy = UcTeamMemberVM.SelectedTeamMember.wUsrRID ?? 0,
                     wCurDateTime = DateTime.Now,
                     wAuthBy = _auth,
                     wAuthDt = DateTime.Now,

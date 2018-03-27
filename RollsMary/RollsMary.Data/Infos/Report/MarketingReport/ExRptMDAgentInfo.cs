@@ -1,0 +1,401 @@
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper.Converters;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Data.Linq;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace RollsMary.Data.Infos.Report {
+    public class ExRptMDAgentInfo : BaseExcelReport, IExcelReport {
+
+
+        public ExRptMDAgentInfo(NameValueCollection valCollect) {
+            __valCollect = valCollect;
+            InitParam();
+        }
+
+        private MemoryStream getPhoto(long pRefID, string pCatgory, string pType, int? pPageSize, int? pPageNum) {
+            ReportInfo _info = new ReportInfo();
+            List<byte[]> wByteFileLst;
+            byte[] wBytePhoto;
+            List<GetDocumentByCategoryTypeResult> LstDCTR = _info.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum);
+
+            wByteFileLst = new System.Collections.Generic.List<byte[]>();
+            if (LstDCTR.Count() > 0) {
+                foreach (GetDocumentByCategoryTypeResult wResult in LstDCTR) {
+                    Binary bin = wResult.wFileData;
+                    wByteFileLst.Add(bin.ToArray());
+                }
+
+                wBytePhoto = wByteFileLst[0];
+
+                return new MemoryStream(wBytePhoto);
+            }
+
+            return null;
+        }
+        public byte[] ExportExcelReport() {
+
+            string pRefNo = "";
+
+            if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
+
+
+
+
+            string _templatePath = __currDirectory + "ExcelTemplate\\ExRptMDINFO_TEMPLATE.xlsx"; // Server.MapPath("~/ExcelTemplate/RptIOUPenaltyPreview.xlsx");
+            __excel = ExcelFile.Load(_templatePath);
+            ReportInfo _info = new ReportInfo();
+
+            try {
+
+                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", "", "", "", "", "", "", "", "").ToList());
+                Task.WaitAll(_TaskMDLst);
+                GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
+
+                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, "").ToList());
+                var _Task_MDCompInfo = Task.Run(() => _info.GetEAgentMDCompInfo(GetEAgentMDLstRst.RowID).ToList());
+                var _Task_MDOtherInfo = Task.Run(() => _info.GetEAgentMDOtherInfo(GetEAgentMDLstRst.RowID).ToList());
+                var _Task_MDTel = Task.Run(() => _info.GetAgentMDTel(GetEAgentMDLstRst.RowID, "").ToList());
+                var _Task_MDTeamList = Task.Run(() => _info.GetTeamList_Base(GetEAgentMDLstRst.wTeamName, GetEAgentMDLstRst.wDeptRid, "", "", "A").ToList());
+                var _Task_CallingLst = Task.Run(() => _info.GetUsrSMSTel_ByAgentCodeIn(GetEAgentMDLstRst.wAgentCodeIn).ToList());
+                Task.WaitAll(_Task_MDInfo, _Task_MDCompInfo, _Task_MDOtherInfo, _Task_MDTel, _Task_MDTeamList, _Task_CallingLst);
+
+                GetEAgentMDInfoResult GetEAgentMDInfoRst = _Task_MDInfo.Result.FirstOrDefault();
+                GetEAgentMDCompInfoResult GetEAgentMDCompInfoRst = _Task_MDCompInfo.Result.FirstOrDefault();
+                List<GetEAgentMDOtherInfoResult> GetEAgentMDOtherInfoLst = _Task_MDOtherInfo.Result;
+                List<GetAgentMDTelResult> GetAgentMDTel = _Task_MDTel.Result;
+                GetTeamList_BaseResult GetTeamList_Base = _Task_MDTeamList.Result.FirstOrDefault();
+                List<GetUsrSMSTel_ByAgentCodeInResult> CallingLst = _Task_CallingLst.Result;
+
+                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
+
+                int _excelSheet = 0;
+
+                ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
+                _excelSheet++;
+                //MD跟進人
+                _ws.Cells["F3"].Value = Lang.txtSupervisor + ":" + GetTeamList_Base.wManagerCName;
+                _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;
+                _ws.Cells["C6"].Value = GetEAgentMDLstRst.wTeamName;
+                _ws.Cells["C7"].Value = GetEAgentMDLstRst.wFollowDt.ToString("yyyy/MM/dd");
+                _ws.Cells["G5"].Value = GetEAgentMDLstRst.wFollowBy;
+                _ws.Cells["G6"].Value = GetEAgentMDLstRst.wTitle;
+                _ws.Cells["G7"].Value = GetEAgentMDLstRst.wPrivateTel;
+
+                //申請目的
+                string apply1 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 1 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
+                string apply2 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 2 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
+                string apply3 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 3 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
+                string apply4 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 4 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
+                string apply5 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 5 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
+                string apply6 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 6 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
+                if (apply1 != "")
+                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).FirstOrDefault().Title;
+                if (apply2 != "")
+                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).FirstOrDefault().Title;
+                if (apply3 != "")
+                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).FirstOrDefault().Title;
+                if (apply4 != "")
+                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).FirstOrDefault().Title;
+                if (apply5 != "")
+                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).FirstOrDefault().Title;
+                if (apply6 != "")
+                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).FirstOrDefault().Title;
+
+                //申請人資料
+                string wAccountType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
+                string wAgentType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
+                _ws.Cells["C15"].Value = GetEAgentMDLstRst.wAgentCode_Display;
+                _ws.Cells["C16"].Value = GetEAgentMDLstRst.wCName;
+                _ws.Cells["C17"].Value = wAccountType;
+                _ws.Cells["G15"].Value = wAgentType;
+                _ws.Cells["G16"].Value = GetEAgentMDInfoRst.wFeature;
+
+                string wSex = (string)(new OptionConverter().Convert(GetEAgentMDInfoRst.wSex, new SexOptLst().GetType(), SexOptLst.Options, null));
+                _ws.Cells["C19"].Value = GetEAgentMDInfoRst.wCName;
+                _ws.Cells["C20"].Value = GetEAgentMDInfoRst.wNickName;
+                _ws.Cells["C21"].Value = wSex;
+                _ws.Cells["C22"].Value = GetEAgentMDInfoRst.wBirthDate.Value.ToString("yyyy/MM/dd");
+                _ws.Cells["C23"].Value = GetEAgentMDInfoRst.wNationalityName;
+                _ws.Cells["C24"].Value = GetEAgentMDInfoRst.wIDNo;
+                _ws.Cells["C25"].Value = GetEAgentMDInfoRst.wPassptExpiry.Value.ToString("yyyy/MM/dd");
+                _ws.Cells["C26"].Value = GetEAgentMDInfoRst.wLangName;
+
+                string Contact = "";
+                foreach (var item in CallingLst) {
+                    string _tel = "";
+                    _tel = item.wDialCode + "-" + item.wTel;
+                    if (Contact == "") _tel = Environment.NewLine + _tel;
+                    Contact = Contact + _tel;
+                }
+
+                _ws.Cells["C27"].Value = Contact;
+
+                _ws.Cells["C28"].Value = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wDialCode).FirstOrDefault() + "-" +
+                                        GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wTel).FirstOrDefault();
+                _ws.Cells["D29"].Value = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
+
+                string eContact = "";
+
+                eContact = Lang.txtEmail + ": " + GetEAgentMDInfoRst.wEmail;
+                eContact = eContact + ", " + Lang.txtSMS + ": " + GetEAgentMDInfoRst.wSMS_Remark;
+                eContact = eContact + ", " + "QQ" + ": " + GetEAgentMDInfoRst.wQQ;
+                eContact = eContact + ", " + Lang.wWeChat + ": " + GetEAgentMDInfoRst.wWeChat;
+                eContact = eContact + ", " + "WhatsApp" + ": " + GetEAgentMDInfoRst.wWhatsapp;
+                eContact = eContact + ", " + "Line" + ": " + GetEAgentMDInfoRst.wLine;
+
+                _ws.Cells["C30"].Value = eContact;
+
+                _ws.Cells["D31"].Value = GetEAgentMDInfoRst.wNationalityName;
+
+                string _address = "";
+                _address = GetEAgentMDInfoRst.wProvinceCName;
+                if (_address != "" && !string.IsNullOrEmpty(GetEAgentMDInfoRst.wCityCName))
+                    _address = _address + "/" + GetEAgentMDInfoRst.wCityCName;
+                if (_address != "" && !string.IsNullOrEmpty(GetEAgentMDInfoRst.wCountyCName))
+                    _address = _address + "/" + GetEAgentMDInfoRst.wCountyCName;
+
+                _ws.Cells["D32"].Value = _address;
+                _ws.Cells["D33"].Value = GetEAgentMDInfoRst.wAddress;
+                _ws.Cells["D34"].Value = GetEAgentMDInfoRst.wPostCode;
+                _ws.Cells["D36"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
+                _ws.Cells["F36"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
+
+                string _Character = "";
+                foreach (var item in GetEAgentMDInfoRst.wCharacter.Split(',')) {
+                    string cha = "";
+                    cha = CustCharOptLst.Options.Where(x => x.Key == item).FirstOrDefault().Title;
+                    if (_Character == "") cha = ", " + cha;
+
+                    _Character = _Character + cha;
+
+                }
+
+                _ws.Cells["C37"].Value = _Character;
+
+                if (wPhoto != null)
+                    _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
+                    new AnchorCell(_ws.Columns["G"], _ws.Rows[21], 100000, 50000), 270, 229,
+                    ExcelPictureFormat.Jpeg);
+
+                //公司資訊
+                _ws.Cells["C40"].Value = EmployStatusOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wWorkInfo.ToString()).FirstOrDefault().Title;
+                _ws.Cells["C41"].Value = GetEAgentMDCompInfoRst.wCompName;
+                _ws.Cells["C42"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wIsListed.ToString()).FirstOrDefault().Title;
+                _ws.Cells["E42"].Value = GetEAgentMDCompInfoRst.wListedNo;
+                _ws.Cells["C43"].Value = ScaleOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompScale.ToString()).FirstOrDefault().Title;
+                _ws.Cells["C44"].Value = EnterpriseTypeOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompType.ToString()).FirstOrDefault().Title;
+                _ws.Cells["C45"].Value = BusinessOperationsOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wBusiness.ToString()).FirstOrDefault().Title;
+                _ws.Cells["C46"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wHasAssetCert.ToString()).FirstOrDefault().Title;
+                _ws.Cells["G40"].Value = GetEAgentMDCompInfoRst.wPosition;
+                _ws.Cells["G41"].Value = GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wDialCode).FirstOrDefault() + "-" +
+                                        GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wTel).FirstOrDefault();
+                _ws.Cells["G42"].Value = GetEAgentMDCompInfoRst.wNationalityName;
+                _ws.Cells["G43"].Value = GetEAgentMDCompInfoRst.wEstablishment;
+                _ws.Cells["G44"].Value = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
+                _ws.Cells["C45"].Value = TurnoverOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompAsset.ToString()).FirstOrDefault().Title;
+
+                _ws.Cells["D47"].Value = GetEAgentMDCompInfoRst.wNationalityName;
+
+                _address = GetEAgentMDCompInfoRst.wProvinceCName;
+                if (_address != "" && !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCityCName))
+                    _address = _address + "/" + GetEAgentMDCompInfoRst.wCityCName;
+                if (_address != "" && !string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCountyCName))
+                    _address = _address + "/" + GetEAgentMDCompInfoRst.wCountyCName;
+
+                _ws.Cells["D48"].Value = _address;
+                _ws.Cells["D49"].Value = GetEAgentMDCompInfoRst.wStreetCode;
+                _ws.Cells["D50"].Value = GetEAgentMDCompInfoRst.wHouse;
+                _ws.Cells["D51"].Value = GetEAgentMDCompInfoRst.wBuilding;
+                _ws.Cells["D52"].Value = GetEAgentMDCompInfoRst.wBlock;
+                _ws.Cells["G52"].Value = GetEAgentMDCompInfoRst.wFloor;
+                _ws.Cells["D53"].Value = GetEAgentMDCompInfoRst.wPostCode;
+
+
+
+                int _startRow = 58;
+                string _TimeYearMth = Lang.wTime + Environment.NewLine + "(" + Lang.txtYYMM + " - " + Lang.txtYYMM + ")";
+                string _agentCol = Lang.txtAccName + " & " + Lang.txtAgentCode;
+                List<GetRptLookUpResult> _MDCompLst = _info.GetRptLookUpList("", "COUNTRY", "", "");
+                //過往博彩經驗歷史
+                //營運經驗
+                _ws.Cells["H56"].Value = IntermediaryGamingYearsOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAgentExperience).FirstOrDefault().Title;
+
+                _ws.Cells["B" + _startRow].Value = _TimeYearMth;
+                _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
+                _ws.Cells["F" + _startRow].Value = _agentCol;
+                _ws.Cells["F" + _startRow].Value = Lang.txtHighestOperate + Environment.NewLine + Lang.global_txtAmount10k;
+                _ws.Cells["H" + _startRow].Value = Lang.txtAvgOperate + Environment.NewLine + Lang.global_txtAmount10k;
+                _ws.Cells["I" + _startRow].Value = Lang.wCurrency;
+
+
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "OPERATAE").OrderBy(x => x.wSeq)) {
+
+                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
+                    _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
+                    _ws.Cells["F" + _startRow].Value = item.wAgentCode;
+                    _ws.Cells["G" + _startRow].Value = Format10k(item.wOperateTopAmt);
+                    _ws.Cells["H" + _startRow].Value = Format10k(item.wOperateAvgAmt);
+                    _ws.Cells["I" + _startRow].Value = item.wCurrCName;
+
+
+                    _startRow++;
+                }
+
+                //其他廳轉碼
+
+                _ws.Cells["B" + _startRow].Value = _TimeYearMth;
+                _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
+                _ws.Cells["F" + _startRow].Value = Lang.txtYearRollingM;
+                _ws.Cells["G" + _startRow].Value = Lang.wCurrency;
+                _startRow++;
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "OTHERROLLING").OrderBy(x => x.wSeq)) {
+
+                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
+                    _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
+                    _ws.Cells["F" + _startRow].Value = item.wAgentCode;
+                    _ws.Cells["G" + _startRow].Value = Format10k(item.wRollingYearAmt);
+                    _ws.Cells["I" + _startRow].Value = item.wCurrCName;
+
+                    _startRow++;
+                }
+                //其他賭廳有合作
+                _ws.Cells["B" + _startRow].Value = Lang.txtOtherCageCooperate;
+                _startRow++;
+
+                _ws.Cells["B" + _startRow].Value = _TimeYearMth;
+                _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
+                _ws.Cells["G" + _startRow].Value = Lang.txtCooperateContent;
+                _startRow++;
+
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "OTHERCASINO").OrderBy(x => x.wSeq)) {
+
+                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
+                    _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
+                    _ws.Cells["G" + _startRow].Value = item.wDetailRemark;
+
+                    _startRow++;
+                }
+                //賭廳有借貸額
+                _ws.Cells["B" + _startRow].Value = Lang.txtOtherCageCooperate;
+                _startRow++;
+
+                _ws.Cells["B" + _startRow].Value = _TimeYearMth;
+                _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
+                _ws.Cells["F" + _startRow].Value = Lang.txtMarkerAmount10K;
+                _ws.Cells["G" + _startRow].Value = Lang.txtMarkerAmount10K;
+                _ws.Cells["H" + _startRow].Value = Lang.txtOverPeriodDayCount;
+                _ws.Cells["I" + _startRow].Value = Lang.wCurrency;
+                _startRow++;
+
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "CASINOCREDIT").OrderBy(x => x.wSeq)) {
+
+                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
+                    _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
+                    _ws.Cells["F" + _startRow].Value = Format10k(item.wCreditAmt);
+                    _ws.Cells["G" + _startRow].Value = Format10k(item.wOutstandingAmt);
+                    _ws.Cells["H" + _startRow].Value = item.wCreditDay;
+                    _ws.Cells["I" + _startRow].Value = item.wCurrCName;
+
+                    _startRow++;
+                }
+
+                //見客接觸歷史
+                _startRow++;
+                _ws.Cells["B" + _startRow].Value = Lang.txtPart6_MeetCustomerHistory;
+                _startRow++;
+                _ws.Cells["B" + _startRow].Value = Lang.txtMeetCustomerHistory;
+                _startRow++;
+
+
+                _ws.Cells["B" + _startRow].Value = Lang.txtMeetUpDate + Environment.NewLine + Lang.txtYYMMdd;
+                _ws.Cells["C" + _startRow].Value = Lang.wContactLocation;
+                _ws.Cells["D" + _startRow].Value = Lang.txtApprovedSubject;
+                _ws.Cells["E" + _startRow].Value = Lang.txtCreditLimited;
+                _ws.Cells["F" + _startRow].Value = Lang.wCreditDate + Environment.NewLine + Lang.txtYYMMdd;
+                _ws.Cells["G" + _startRow].Value = Lang.txtConverContent;
+                _ws.Cells["I" + _startRow].Value = Lang.wStaffFollowed;
+                _startRow++;
+
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "MEETHISTORY").OrderBy(x => x.wSeq)) {
+
+                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM/dd");
+                    _ws.Cells["C" + _startRow].Value = item.wDetailValue;
+                    _ws.Cells["D" + _startRow].Value = item.wCreditItem;
+                    _ws.Cells["E" + _startRow].Value = Format10k(item.wCreditAmt);
+                    _ws.Cells["F" + _startRow].Value = item.wCreditDate.Value.ToString("yyyy/MM/dd");
+                    _ws.Cells["G" + _startRow].Value = item.wFollowByName;
+
+                    _startRow++;
+                }
+
+                //推薦詳述
+                _startRow++;
+                _ws.Cells["B" + _startRow].Value = Lang.txtPart7_RecommendDesc;
+                FormatHeader(_ws, _startRow);
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "DESC").OrderBy(x => x.wSeq)) {
+
+                    _ws.Cells["B" + _startRow].Value = item.wDetailRemark;
+
+
+                    _startRow++;
+                }
+
+
+                return ExportExcelStream(__excel);
+
+            } catch (Exception ex) {
+                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+            }
+
+            return __streamArr;
+
+        }
+
+        private string Format10k(decimal pValue) {
+            string _rtn = "";
+            if (pValue != 0) {
+
+                _rtn = (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            }
+
+            return _rtn;
+
+        }
+
+        private void FormatHeader(ExcelWorksheet ws, int _row) {
+
+
+            //內容
+            CellStyle _dtlStyle = new CellStyle {
+                HorizontalAlignment = HorizontalAlignmentStyle.Left
+            };
+            _dtlStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 360,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.White
+
+
+            };
+
+            ws.Cells.GetSubrangeAbsolute(_row, 1, _row, 8).Merged = true;
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(112, 48, 160), Color.Empty);
+            ws.Cells["B" + (_row + 1)].Style = _dtlStyle;
+
+
+
+        }
+    }
+}
+

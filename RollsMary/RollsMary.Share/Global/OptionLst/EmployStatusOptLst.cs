@@ -10,10 +10,10 @@ namespace RollsMary.Share.Global.OptionLst {
         static EmployStatusOptLst() {
 
             _lst.Add(new Option() { Key = "", Title = Lang.txtPleaseChoose });
-            _lst.Add(new Option() { Key = "EMAIL", Title = Lang.txtSelfEmployed });
-            _lst.Add(new Option() { Key = "SMS", Title = Lang.txtFullTime });
-            _lst.Add(new Option() { Key = "WECHAT", Title = Lang.txtPartTime });
-            _lst.Add(new Option() { Key = "WECHAT", Title = Lang.txtUnemployed });
+            _lst.Add(new Option() { Key = "SELF", Title = Lang.txtSelfEmployed });
+            _lst.Add(new Option() { Key = "FULL", Title = Lang.txtFullTime });
+            _lst.Add(new Option() { Key = "PART", Title = Lang.txtPartTime });
+            _lst.Add(new Option() { Key = "UNEMPLOY", Title = Lang.txtUnemployed });
 
 
         }

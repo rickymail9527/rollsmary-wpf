@@ -39,14 +39,17 @@
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" DockPanel.Dock="Top" MaxWidth="1520">
             <StackPanel>
                 <DockPanel DockPanel.Dock="Top">
-                    <TextBlock Text="{x:Static lang:Lang.txtMustInput}" Style="{StaticResource LabelStyle}"  HorizontalAlignment="Left" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtMustInput}" Style="{StaticResource LabelStyle}"  HorizontalAlignment="Left" />
+                        <Button Command="{Binding ApproveCommand}" Content="{x:Static lang:Lang.txtApproveData}" Margin="10,0,0,0" Visibility="{Binding ShowApprove}" />
+                    </StackPanel>
                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                         <TextBlock
                     Style="{StaticResource LabelStyle}"
                     Text="{x:Static lang:Lang.txtSupervisor}"  />
                         <TextBlock
                     Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.txtSupervisor}"  />
+                    Text="{Binding Recomm}"  />
                     </StackPanel>
                 </DockPanel>
 
@@ -591,7 +594,7 @@
                                     <TextBox
                                        
                                         Style="{StaticResource TextBoxStyle}" 
-                                        Text="{Binding GetEAgentMDInfoRst.wFeature}"
+                                        Text="{Binding GetEAgentMDInfoRst.wFeature, Mode=TwoWay}"
                                         />
 
                                 </Border>
@@ -876,7 +879,7 @@
                                         </Button>
                                         <uc:UcTelInputListView DataContext="{Binding UcUrgentTelInputVM}" />-->
                                         <ComboBox SelectedValue="{Binding GetAgentMDTel_Urgent.wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
-                                        <TextBox Text="{Binding GetAgentMDTel_Urgent.wTel}" Style="{StaticResource TextBoxStyle_Text}" />
+                                        <TextBox Text="{Binding GetAgentMDTel_Urgent.wTel}" Style="{StaticResource TextBoxStyle_Text}" Margin="5,0,5,0"/>
                                         <ComboBox SelectedValue="{Binding GetAgentMDTel_Urgent.wRelation}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{Binding Path=DataContext.RelationLst,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
                                         
                                         
@@ -1431,7 +1434,7 @@
                                     <ComboBox
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding HasProofAssetsLst}"
-                                    SelectedValue="{Binding GetEAgentMDCompInfoRst.wHasAssetCert}"
+                                    SelectedValue="{Binding GetEAgentMDCompInfoRst.wBussiness}"
                                     SelectedValuePath="Key" />
 
                                 </Border>
@@ -1603,7 +1606,7 @@
                                         <ComboBox SelectedValue="{Binding GetAgentMDTel_Comp.wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" 
                                                   ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
 
-                                        <TextBox Text="{Binding GetAgentMDTel_Comp.wTel}" Style="{StaticResource TextBoxStyle_Text}" MinWidth="150"/>
+                                        <TextBox Text="{Binding GetAgentMDTel_Comp.wTel}" Style="{StaticResource TextBoxStyle_Text}" MinWidth="150" Margin="5,0,0,0"/>
                                     
                                     </StackPanel>
                                 </Border>
@@ -2251,7 +2254,7 @@
                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedOtherCasino, Mode=TwoWay}"
-                                        SelectionMode="Single">
+                                        SelectionMode="Single" >
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2845,26 +2848,17 @@
                                                         <StackPanel>
                                                             <TextBlock Text="{x:Static lang:Lang.wCurDateTime}"  HorizontalAlignment="Center"/>
                                                             <StackPanel Orientation="Horizontal">
-                                                                <TextBlock Text="(" FontSize="10"/>
-                                                                <TextBlock Text="{x:Static lang:Lang.txtYYMM}" FontSize="10"/>
-                                                                <TextBlock Text="-" FontSize="10"/>
-                                                                <TextBlock Text="{x:Static lang:Lang.txtYYMM}" FontSize="10"/>
-                                                                <TextBlock Text=")" FontSize="10"/>
+                                                                <TextBlock Text="{x:Static lang:Lang.txtYYMMdd}" FontSize="10"/>
                                                             </StackPanel>
                                                         </StackPanel>
                                                     </GridViewColumn.Header>
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" Width="300">
-                                                                <ComboBox MinWidth="80" SelectedValue="{Binding wFromYear}" ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" DisplayMemberPath="Title" SelectedValuePath="Key"
-                                                                       />
-                                                                <ComboBox MinWidth="40" SelectedValue="{Binding wFromMonth}" ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" DisplayMemberPath="Title" SelectedValuePath="Key" 
-                                                                        Margin="10,0,0,0" />
-                                                                <TextBlock Text="-" Margin="5,0,5,0"/>
-                                                                <ComboBox MinWidth="80" SelectedValue="{Binding wToYear}" ItemsSource="{Binding DataContext.YearLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" DisplayMemberPath="Title" SelectedValuePath="Key"
-                                                                        />
-                                                                <ComboBox MinWidth="40" SelectedValue="{Binding wToMonth}" ItemsSource="{Binding DataContext.MonthLstResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" DisplayMemberPath="Title" SelectedValuePath="Key" 
-                                                                         Margin="10,0,0,0" />
+                                                            <StackPanel Orientation="Horizontal" Width="150">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <DatePicker SelectedDate="{Binding wStartDateTime}" Style="{StaticResource DatePickerStyle}" />
+
+                                                                </StackPanel>
 
 
 
@@ -2881,7 +2875,7 @@
 
                                                             <TextBox
                                                                 Style="{StaticResource TextBoxStyle}"
-                                                                Text="{Binding wDetailRemark}"
+                                                                Text="{Binding wDetailValue}"
                                                                 />
 
 
@@ -2931,7 +2925,7 @@
                                                     </GridViewColumn.Header>
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal">
+                                                            <StackPanel Orientation="Horizontal" Width="150">
                                                                 <DatePicker SelectedDate="{Binding wCreditDate}" Style="{StaticResource DatePickerStyle}" />
 
                                                             </StackPanel>
@@ -2939,12 +2933,12 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
-                                                <!--批額額度-->
+                                                <!--txtConverContent-->
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtConverContent}">
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox
+                                                            <TextBox MinWidth="300"
                                                                 Style="{StaticResource TextBoxStyle}"
                                                                 Text="{Binding wDetailRemark}"
                                                                 />
@@ -2958,7 +2952,7 @@
                                                         <DataTemplate>
                                                             <ComboBox
                                                             DisplayMemberPath="Title"
-                                                            ItemsSource="{Binding TeamFollowStaff}"
+                                                            ItemsSource="{Binding DataContext.TeamFollowStaff, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                             SelectedValue="{Binding wFollowBy}"
                                                             SelectedValuePath="KeyID" />
                                                         </DataTemplate>

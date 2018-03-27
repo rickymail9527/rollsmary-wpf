@@ -26814,6 +26814,8 @@
   <data name="txtRelative" xml:space="preserve">
     <value>親戚</value>
   </data>
-  
+  <data name="action_APPROVE_type" xml:space="preserve">
+    <value>批准資料</value>
+  </data>
 
 </root>

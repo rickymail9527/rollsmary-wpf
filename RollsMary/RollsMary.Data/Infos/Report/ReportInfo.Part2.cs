@@ -1485,5 +1485,97 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pRefNo, string pCName, string pAgentCode, string pTeamName, string pFollowName, string pAgentType, string pMarketLevelType, string pNationality, string pSex, string pIsMDAgent) {
+            List<GetEAgentMDLstResult> _rtnList = new List<GetEAgentMDLstResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pCName, pAgentCode, pTeamName, pFollowName, pAgentType, pMarketLevelType, pNationality, pSex, pIsMDAgent).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetEAgentMDLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetEAgentMDCompInfoResult> GetEAgentMDCompInfo(long pRefRID) {
+            List<GetEAgentMDCompInfoResult> _rtnList = new List<GetEAgentMDCompInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetEAgentMDCompInfo(pRefRID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetEAgentMDCompInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetEAgentMDInfoResult> GetEAgentMDInfo(long pRefRID, string pAgentCodeIn) {
+            List<GetEAgentMDInfoResult> _rtnList = new List<GetEAgentMDInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetEAgentMDInfo(pRefRID, pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetEAgentMDInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetEAgentMDOtherInfoResult> GetEAgentMDOtherInfo(long pRefRID) {
+            List<GetEAgentMDOtherInfoResult> _rtnList = new List<GetEAgentMDOtherInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetEAgentMDOtherInfo(pRefRID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetEAgentMDOtherInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentMDTelResult> GetAgentMDTel(long pRefRID, string pType) {
+            List<GetAgentMDTelResult> _rtnList = new List<GetAgentMDTelResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentMDTel(pRefRID, pType).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentMDTel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetTeamList_BaseResult> GetTeamList_Base(string pTeamName, long pDeptRID, string pDeptCode,
+            string pLineGrp, string pStatus) {
+            List<GetTeamList_BaseResult> _rtnList = new List<GetTeamList_BaseResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetTeamList_Base(pTeamName, pDeptRID, pDeptCode, pLineGrp, pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetTeamList_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetUsrSMSTel_ByAgentCodeInResult> GetUsrSMSTel_ByAgentCodeIn(string pAgentCodeIn) {
+            List<GetUsrSMSTel_ByAgentCodeInResult> _rtnList = new List<GetUsrSMSTel_ByAgentCodeInResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetUsrSMSTel_ByAgentCodeIn(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetUsrSMSTel_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

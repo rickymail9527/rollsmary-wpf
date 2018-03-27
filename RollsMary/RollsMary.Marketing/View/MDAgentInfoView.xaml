@@ -23,29 +23,43 @@
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeMDAGENTINFO_Core}" />
-        <StackPanel DockPanel.Dock="Bottom">
+        <!--<StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvMDAgentFollow"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
+        </StackPanel>-->
         <AdornerDecorator>
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            </StackPanel>
+            
             <b:ListViewEx
                 x:Name="lvMDAgentFollow"
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                b:GridViewSort.DataDetails="MDAgentFollow_LST|GetMDAgentFollowLst"
                 b:GridViewSort.DataSort="True"
                 b:GridViewSort.PagerObj="{Binding ElementName=pvMDAgentFollow}"
-                ItemsSource="{Binding MDAgentFollowMovementList}"
+                ItemsSource="{Binding GetEAgentMDLstList}"
+                SelectedItem="{Binding SelectedGetEAgentMDLstList}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
                 <b:ListViewEx.View>
                     <GridView>
-                  
-                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtNumber}" />
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                        Command="{Binding Path=DataContext.EditGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtNumber}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wAccountId}" CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wBirthDate}" Header="{x:Static lang:Lang.global_txtBirthDay}" />
@@ -62,7 +76,10 @@
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>
+           </DockPanel>
+
         </AdornerDecorator>
+        
     </DockPanel>
 </local:BaseCore>
 

@@ -97,6 +97,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批准資料.
+        /// </summary>
+        public static string action_APPROVE_type {
+            get {
+                return ResourceManager.GetString("action_APPROVE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string action_APPROVEDATA_type {
