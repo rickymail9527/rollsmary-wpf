@@ -758,7 +758,8 @@ namespace RollsMary.Marketing.ViewModel {
                 pUsrRid = UsrRID,
                 pYearMonth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                 pLineGrp = LoginInfo.wLineGrp,
-                pRole = Role
+                pRole = Role,
+                pTeamRID = TeamRID
             };
 
 
@@ -819,7 +820,8 @@ namespace RollsMary.Marketing.ViewModel {
                 pUsrRid = UsrRID,
                 pYearMonth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                 pLineGrp = LoginInfo.wLineGrp,
-                pRole = Role
+                pRole = Role,
+                pTeamRID = TeamRID
             };
 
 
