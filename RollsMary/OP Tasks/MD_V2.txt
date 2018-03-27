@@ -1,4 +1,8 @@
 ﻿==============================================================================================
+OP#17287, API : SUNMD API 加 GetManagementMonitorList, GetManagementCategory 及對應的SP修正, David, 22/03/2018
+SP: 
+spq.GetManagementMonitorListV3
+==============================================================================================
 OP#17568 [市場部系統] 不能顯示NICKNAME Carey, 27/03/2018
 spq.GetTeamList_Base
 
