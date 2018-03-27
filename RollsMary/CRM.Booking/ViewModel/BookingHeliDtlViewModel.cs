@@ -2515,11 +2515,14 @@ namespace CRM.Booking.ViewModel {
             if (!this.IsInitState)
                 ShowMessage(DialogType.Caution, Lang.msgUpdatePriceCostOnSettingPageFirst);
 
-            __getPriceCostAndHandlingFeeResult = null;
-            UnitPrice = 0;
-            Cost = 0;
-            if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null) {
-                ActionBookingHelicopterResultData.pBookingHeliResult.wHandlingFee = 0;
+            //已完成和已退款的单 不需要更新成本和单价
+            if (BookingHeliResultData?.wBookingStatus != "C" && BookingHeliResultData?.wBookingStatus != "RF") {
+                __getPriceCostAndHandlingFeeResult = null;
+                UnitPrice = 0;
+                Cost = 0;
+                if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null) {
+                    ActionBookingHelicopterResultData.pBookingHeliResult.wHandlingFee = 0;
+                }
             }
         }
 

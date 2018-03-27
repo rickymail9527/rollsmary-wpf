@@ -49,6 +49,7 @@ namespace CRM.Share.ViewModel {
         private IShareRepository __repository;
         private GetTaskSheetResult __oldTaskSheetResult;
         private GetTaskSheetTypeLst_ShareResult[] __taskSheetTypeLst;
+        private bool __isFirstLoad = true;
         #endregion
 
         #region PROPERTY
@@ -207,6 +208,8 @@ namespace CRM.Share.ViewModel {
                 Set(() => SelectedType, ref __selectedType, value);
                 if (TaskSheetResult != null)
                     TaskSheetResult.wTaskType = value?.Key ?? string.Empty;
+                if (!__isFirstLoad)
+                    SelectedSubType = null;
             }
         }
 
@@ -579,6 +582,7 @@ namespace CRM.Share.ViewModel {
                 base.PopupClose();
             } finally {
                 this.IsBusy = false;
+                __isFirstLoad = false;
             }
         }
 
@@ -814,7 +818,7 @@ namespace CRM.Share.ViewModel {
             if (this.__taskSheetTypeLst?.Length > 0) {
                 string __departmentCd = TaskSheetResult?.wDeptCd ?? LoginInfo.wDept;
 
-                var _list = this.__taskSheetTypeLst.Where(item => item.wDepartmentCode == __departmentCd && item.wStatus == 'A');
+                var _list = this.__taskSheetTypeLst.Where(item => item.wDepartmentCode == __departmentCd && (item.wParentCode == "" || item.wParentCode == null) && item.wStatus == 'A');
                 var _taskTypeList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
                 _taskTypeList.AddRange(_list.Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }));
 
