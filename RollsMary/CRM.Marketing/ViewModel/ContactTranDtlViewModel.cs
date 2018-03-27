@@ -575,7 +575,7 @@ namespace CRM.Marketing.ViewModel {
                             pContactTranRid = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
                             bLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
-                            bPageSize = 99999,
+                            bPageSize = int.MaxValue,
                             bPageNum = 1,
                             bIp = LoginInfo.wCurrentIp
                         };
@@ -611,7 +611,7 @@ namespace CRM.Marketing.ViewModel {
                             pContactTranRid = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
                             bLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
-                            bPageSize = 99999,
+                            bPageSize = int.MaxValue,
                             bPageNum = 1,
                             bIp = LoginInfo.wCurrentIp
                         };
@@ -647,7 +647,7 @@ namespace CRM.Marketing.ViewModel {
                             pRefRID = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
                             pRefTable = "eContactTran",
                             pType = "",
-                            bPageSize = 99999,
+                            bPageSize = int.MaxValue,
                             bPageNum = 1,
                             bIp = LoginInfo.wCurrentIp
                         };

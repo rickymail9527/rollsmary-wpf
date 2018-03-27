@@ -697,7 +697,7 @@
     <Content Include="ExcelTemplate\AdviceRpt.xlsx" />
     <Content Include="ExcelTemplate\ComplaintRpt.xlsx" />
     <Content Include="ExcelTemplate\TaskSheetRpt.xlsx" />
-    <Content Include="ExcelTemplate\GiftSheetRpt.xlsx" />
+    <Content Include="ExcelTemplate\GiftRpt.xlsx" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
   <ItemGroup>

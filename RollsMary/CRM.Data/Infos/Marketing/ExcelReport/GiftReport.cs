@@ -16,7 +16,7 @@ namespace CRM.Data.Infos.Marketing {
         }
 
         public byte[] Export(GetRptGiftResult[] list, ref string msg) {
-            string templateXlsx = "GiftSheetRpt.xlsx";
+            string templateXlsx = "GiftRpt.xlsx";
             string tempPath = Path.Combine(currDirectory, "ExcelTemplate", templateXlsx);
             var excel = ExcelFile.Load(tempPath);
             if (excel == null)

@@ -41,7 +41,7 @@ namespace CRM.Marketing.ViewModel {
             get {
                 if (__UcPagerVM == null) {
                     __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageSize = 999;
+                    __UcPagerVM.PageSize = 100;
                     __UcPagerVM.PageNum = 1;
                     __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
