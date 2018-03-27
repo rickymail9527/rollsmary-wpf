@@ -1622,44 +1622,55 @@
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding InPlaceNoContactAgentCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding ValidInPlaceContactCnt}" />
                                     <TextBlock
                                         Width="50"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtPlaceInUnContactAgentCnt}"
+                                        Text="{x:Static lang:Lang.txtValidEntryContact}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding NoContactAgentCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding InvalidInPlaceContactCnt}" />
                                     <TextBlock
                                         Width="50"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtUnContactAgentCnt}"
+                                        Text="{x:Static lang:Lang.txtInvalidEntryContact}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalAdviceOpenCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalDinnerCnt}" />
                                     <TextBlock
-                                        Width="50"
+                                        Width="40"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtCRMUnHanderDemandCnt}"
+                                        Text="{x:Static lang:Lang.txtDinner}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalComplaintOpenCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalDatingCnt}" />
                                     <TextBlock
-                                        Width="50"
+                                        Width="40"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtCRMUnHanderComplaintCnt}"
+                                        Text="{x:Static lang:Lang.txtDating}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="2,5,2,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top">
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalEntertainCnt}" />
+                                    <TextBlock
+                                        Width="40"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
+                                        Text="{x:Static lang:Lang.txtEntertain}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                             </StackPanel>

@@ -2332,6 +2332,11 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         PlayerGroupFlowAgentCnt,
 
+        ValidInPlaceContactCnt,
+        InvalidInPlaceContactCnt,
+        TotalDinnerCnt,
+        TotalDatingCnt,
+        TotalEntertainCnt,
     }
 
     /// <summary>

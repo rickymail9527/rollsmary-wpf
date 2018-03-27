@@ -25820,7 +25820,7 @@
     <value>累積約見/需求/投訴 - 突破記錄</value>
   </data>
   <data name="txtMDChartGroupType_ContactTypeCnt_ENTRY" xml:space="preserve">
-    <value>本月接觸類型 - 入場接觸</value>
+    <value>本月接觸類型 - 有效入場接觸</value>
   </data>
   <data name="txtMDChartGroupType_ContactTypeCnt_DIGITAL" xml:space="preserve">
     <value>本月接觸類型 - 數碼通訊</value>
@@ -26422,5 +26422,14 @@
   </data>
   <data name="txtRTACTAGINFOCOMP_RATIO" xml:space="preserve">
     <value>開工戶口資料完成度</value>
+  </data>
+  <data name="txtDating" xml:space="preserve">
+    <value>約會</value>
+  </data>
+  <data name="txtValidEntryContact" xml:space="preserve">
+    <value>有效入場接觸</value>
+  </data>
+  <data name="txtInvalidEntryContact" xml:space="preserve">
+    <value>無效入場接觸</value>
   </data>
 </root>

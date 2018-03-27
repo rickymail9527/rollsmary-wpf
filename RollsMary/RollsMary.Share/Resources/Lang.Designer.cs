@@ -24447,6 +24447,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 約會.
+        /// </summary>
+        public static string txtDating {
+            get {
+                return ResourceManager.GetString("txtDating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口列表 - 批額戶口連續三個月不達5倍約見.
         /// </summary>
         public static string txtDatingCredit3MthsLt5 {
@@ -29373,6 +29382,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 無效入場接觸.
+        /// </summary>
+        public static string txtInvalidEntryContact {
+            get {
+                return ResourceManager.GetString("txtInvalidEntryContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯率數字(乘/除).
         /// </summary>
         public static string txtInvalidFxRate {
@@ -31938,7 +31956,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 本月接觸類型 - 入場接觸.
+        ///   Looks up a localized string similar to 本月接觸類型 - 有效入場接觸.
         /// </summary>
         public static string txtMDChartGroupType_ContactTypeCnt_ENTRY {
             get {
@@ -49825,6 +49843,15 @@ namespace RollsMary.Share.Resources {
         public static string txtValid {
             get {
                 return ResourceManager.GetString("txtValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 有效入場接觸.
+        /// </summary>
+        public static string txtValidEntryContact {
+            get {
+                return ResourceManager.GetString("txtValidEntryContact", resourceCulture);
             }
         }
         
