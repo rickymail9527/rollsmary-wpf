@@ -360,13 +360,17 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
         public override void Run_ExportCommand() {
+            if (SelectedGetEAgentMDLstList == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoPlsChoose + Lang.wCurrCName_AgentSummary);
+                return;
+            }
             ExcelReport();
             base.Run_ExportCommand();
         }
 
         private void ExcelReport() {
             String strExtend = string.Format("pReport={0}&pRefNo={1}",
-                                             "MDAGENTINFO", "1000010180-1");
+                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }

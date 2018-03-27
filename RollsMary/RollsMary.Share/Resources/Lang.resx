@@ -26817,5 +26817,13 @@
   <data name="action_APPROVE_type" xml:space="preserve">
     <value>批准資料</value>
   </data>
+  <data name="txtNotApprove" xml:space="preserve">
+    <value>未批核</value>
+  </data>
+  <data name="txtIsApprove" xml:space="preserve">
+    <value>已批核</value>
+  </data>
+  
+
 
 </root>

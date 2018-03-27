@@ -58,7 +58,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
 
-                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", "", "", "", "", "", "", "", "").ToList());
+                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0).ToList());
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
@@ -84,11 +84,12 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
                 _excelSheet++;
                 //MD跟進人
-                _ws.Cells["F3"].Value = Lang.txtSupervisor + ":" + GetTeamList_Base.wManagerCName;
+                _ws.Cells["F3"].Value = Lang.txtSupervisor + GetTeamList_Base.wManagerCName;
+                _ws.Cells["H3"].Value = Lang.txtPrintDate + " : " + DateTime.Now.ToString("yyyy/MM/dd");
                 _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;
                 _ws.Cells["C6"].Value = GetEAgentMDLstRst.wTeamName;
                 _ws.Cells["C7"].Value = GetEAgentMDLstRst.wFollowDt.ToString("yyyy/MM/dd");
-                _ws.Cells["G5"].Value = GetEAgentMDLstRst.wFollowBy;
+                _ws.Cells["G5"].Value = GetEAgentMDLstRst.wUsrId;
                 _ws.Cells["G6"].Value = GetEAgentMDLstRst.wTitle;
                 _ws.Cells["G7"].Value = GetEAgentMDLstRst.wPrivateTel;
 
@@ -143,7 +144,12 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["C28"].Value = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wDialCode).FirstOrDefault() + "-" +
                                         GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wTel).FirstOrDefault();
-                _ws.Cells["D29"].Value = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
+
+                string _relate = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
+                _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
+
+
+
 
                 string eContact = "";
 
@@ -168,14 +174,14 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["D32"].Value = _address;
                 _ws.Cells["D33"].Value = GetEAgentMDInfoRst.wAddress;
                 _ws.Cells["D34"].Value = GetEAgentMDInfoRst.wPostCode;
-                _ws.Cells["D36"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
-                _ws.Cells["F36"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
+                _ws.Cells["C36"].Value = HasNotOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
+                _ws.Cells["F36"].Value = GetEAgentMDInfoRst.wAccountBookRemark;
 
                 string _Character = "";
                 foreach (var item in GetEAgentMDInfoRst.wCharacter.Split(',')) {
                     string cha = "";
                     cha = CustCharOptLst.Options.Where(x => x.Key == item).FirstOrDefault().Title;
-                    if (_Character == "") cha = ", " + cha;
+                    if (_Character != "") cha = ", " + cha;
 
                     _Character = _Character + cha;
 
@@ -203,7 +209,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["G42"].Value = GetEAgentMDCompInfoRst.wNationalityName;
                 _ws.Cells["G43"].Value = GetEAgentMDCompInfoRst.wEstablishment;
                 _ws.Cells["G44"].Value = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
-                _ws.Cells["C45"].Value = TurnoverOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompAsset.ToString()).FirstOrDefault().Title;
+                _ws.Cells["G45"].Value = TurnoverOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompAsset.ToString()).FirstOrDefault().Title;
 
                 _ws.Cells["D47"].Value = GetEAgentMDCompInfoRst.wNationalityName;
 
@@ -226,7 +232,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _startRow = 58;
                 string _TimeYearMth = Lang.wTime + Environment.NewLine + "(" + Lang.txtYYMM + " - " + Lang.txtYYMM + ")";
                 string _agentCol = Lang.txtAccName + " & " + Lang.txtAgentCode;
-                List<GetRptLookUpResult> _MDCompLst = _info.GetRptLookUpList("", "COUNTRY", "", "");
+                List<GetRptLookUpResult> _MDCompLst = _info.GetRptLookUpList("", "MDCOMP", "", "");
                 //過往博彩經驗歷史
                 //營運經驗
                 _ws.Cells["H56"].Value = IntermediaryGamingYearsOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAgentExperience).FirstOrDefault().Title;
@@ -237,9 +243,9 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["F" + _startRow].Value = Lang.txtHighestOperate + Environment.NewLine + Lang.global_txtAmount10k;
                 _ws.Cells["H" + _startRow].Value = Lang.txtAvgOperate + Environment.NewLine + Lang.global_txtAmount10k;
                 _ws.Cells["I" + _startRow].Value = Lang.wCurrency;
+                _startRow++;
 
-
-                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "OPERATAE").OrderBy(x => x.wSeq)) {
+                foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "OPERATE").OrderBy(x => x.wSeq)) {
 
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
@@ -254,18 +260,34 @@ namespace RollsMary.Data.Infos.Report {
 
                 //其他廳轉碼
 
+
+                _ws.Cells["B" + _startRow].Value = Lang.txtOtherCageRolling;
+                FormatSubHeader(_ws, _startRow);
+                _startRow++;
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
+                FormatColumnHeader(_ws, _startRow, 1, 2, "B");
                 _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
-                _ws.Cells["F" + _startRow].Value = Lang.txtYearRollingM;
-                _ws.Cells["G" + _startRow].Value = Lang.wCurrency;
+                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                _ws.Cells["F" + _startRow].Value = Lang.txtCasino;
+                FormatColumnHeader(_ws, _startRow, 5, 5, "F");
+                _ws.Cells["G" + _startRow].Value = Lang.txtYearRollingM;
+                FormatColumnHeader(_ws, _startRow, 6, 7, "G");
+                _ws.Cells["I" + _startRow].Value = Lang.wCurrency;
+                FormatColumnHeader(_ws, _startRow, 8, 8, "I");
+
                 _startRow++;
                 foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "OTHERROLLING").OrderBy(x => x.wSeq)) {
 
-                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
+                    _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yyyy/MM");
+                    FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
+                    FormatDtl(_ws, _startRow, 3, 4, "D");
                     _ws.Cells["F" + _startRow].Value = item.wAgentCode;
+                    FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = Format10k(item.wRollingYearAmt);
+                    FormatDtl(_ws, _startRow, 6, 7, "G");
                     _ws.Cells["I" + _startRow].Value = item.wCurrCName;
+                    FormatDtl(_ws, _startRow, 8, 8, "I");
 
                     _startRow++;
                 }
@@ -391,9 +413,78 @@ namespace RollsMary.Data.Infos.Report {
 
             ws.Cells.GetSubrangeAbsolute(_row, 1, _row, 8).Merged = true;
             _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(112, 48, 160), Color.Empty);
-            ws.Cells["B" + (_row + 1)].Style = _dtlStyle;
+            ws.Cells["B" + (_row)].Style = _dtlStyle;
 
 
+
+        }
+
+        private void FormatSubHeader(ExcelWorksheet ws, int _row) {
+
+
+            //內容
+            CellStyle _dtlStyle = new CellStyle {
+                HorizontalAlignment = HorizontalAlignmentStyle.Left
+            };
+            _dtlStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 360,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.White
+
+
+            };
+
+            ws.Cells.GetSubrangeAbsolute(_row, 1, _row, 8).Merged = true;
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(112, 48, 160), Color.Empty);
+            _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            ws.Cells["B" + (_row)].Style = _dtlStyle;
+
+
+
+        }
+
+        private void FormatColumnHeader(ExcelWorksheet ws, int _row, int fromCol, int toCol, string _cell) {
+
+            //內容
+            CellStyle _dtlStyle = new CellStyle {
+                HorizontalAlignment = HorizontalAlignmentStyle.Left
+            };
+            _dtlStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 280,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.Black
+
+
+            };
+
+            ws.Cells.GetSubrangeAbsolute(_row, fromCol, _row, toCol).Merged = true;
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
+            _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            //_dtlStyle.ce
+            ws.Cells[_cell + (_row)].Style = _dtlStyle;
+
+        }
+
+        private void FormatDtl(ExcelWorksheet ws, int _row, int fromCol, int toCol, string _cell) {
+
+            //內容
+            CellStyle _dtlStyle = new CellStyle {
+                HorizontalAlignment = HorizontalAlignmentStyle.Left
+            };
+            _dtlStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 240,
+                Weight = ExcelFont.NormalWeight,
+                Color = Color.Black
+
+
+            };
+
+            ws.Cells.GetSubrangeAbsolute(_row, fromCol, _row, toCol).Merged = true;
+            _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
     }

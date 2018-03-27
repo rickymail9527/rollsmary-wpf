@@ -19935,8 +19935,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		
 		private string _wIsMDAgent;
 		
-		private char _wStatus1;
-		
 		private string _wUsrId;
 		
 		private string _wTitle;
@@ -20321,22 +20319,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wIsMDAgent != value))
 				{
 					this._wIsMDAgent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus1", DbType="Char(1) NOT NULL")]
-		public char wStatus1
-		{
-			get
-			{
-				return this._wStatus1;
-			}
-			set
-			{
-				if ((this._wStatus1 != value))
-				{
-					this._wStatus1 = value;
 				}
 			}
 		}

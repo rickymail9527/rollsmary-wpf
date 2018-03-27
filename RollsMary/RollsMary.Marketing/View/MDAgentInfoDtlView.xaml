@@ -41,7 +41,7 @@
                 <DockPanel DockPanel.Dock="Top">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{x:Static lang:Lang.txtMustInput}" Style="{StaticResource LabelStyle}"  HorizontalAlignment="Left" />
-                        <Button Command="{Binding ApproveCommand}" Content="{x:Static lang:Lang.txtApproveData}" Margin="10,0,0,0" Visibility="{Binding ShowApprove}" />
+                        <!--<Button Command="{Binding ApproveCommand}" Content="{x:Static lang:Lang.txtApproveData}" Margin="10,0,0,0" Visibility="{Binding ShowApprove}" />-->
                     </StackPanel>
                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                         <TextBlock
@@ -537,6 +537,7 @@
                                         IsReadOnly="True"
                                         Style="{StaticResource TextBoxStyle}" 
                                         Text="{Binding AgentType}"
+                                        
                                         />
 
                                 </Border>
@@ -678,6 +679,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <b:ListBoxEx
+                                     IsEnabled="False"
                                     Width="120"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{x:Static opt:SexOptLst.Options}"
@@ -707,7 +709,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Width="150" HorizontalAlignment="Left">
-                                        <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GetEAgentMDInfoRst.wBirthDate, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
+                                        <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GetEAgentMDInfoRst.wBirthDate, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" IsEnabled="False"/>
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -755,7 +757,9 @@
                                     <TextBox
                                     x:Name="tbIDNo"
                                     MaxLength="25"
-                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wIDNo}">
+                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wIDNo}"
+                                        IsReadOnly="True"
+                                        >
                                        
                                     </TextBox>
                                 </Border>
@@ -779,7 +783,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Width="150" HorizontalAlignment="Left">
+                                    <StackPanel Width="150" HorizontalAlignment="Left" IsEnabled="False">
                                         <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GetEAgentMDInfoRst.wPassptExpiry, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
                                     </StackPanel>
                                 </Border>
@@ -879,7 +883,8 @@
                                         </Button>
                                         <uc:UcTelInputListView DataContext="{Binding UcUrgentTelInputVM}" />-->
                                         <ComboBox SelectedValue="{Binding GetAgentMDTel_Urgent.wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
-                                        <TextBox Text="{Binding GetAgentMDTel_Urgent.wTel}" Style="{StaticResource TextBoxStyle_Text}" Margin="5,0,5,0"/>
+                                        <TextBox Text="{Binding GetAgentMDTel_Urgent.wTel}" Style="{StaticResource TextBoxStyle_Text}" Margin="5,0,5,0" MinWidth="150"/>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRelation}" />
                                         <ComboBox SelectedValue="{Binding GetAgentMDTel_Urgent.wRelation}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{Binding Path=DataContext.RelationLst,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
                                         
                                         
@@ -1434,7 +1439,7 @@
                                     <ComboBox
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding HasProofAssetsLst}"
-                                    SelectedValue="{Binding GetEAgentMDCompInfoRst.wBussiness}"
+                                    SelectedValue="{Binding GetEAgentMDCompInfoRst.wHasAssetCert}"
                                     SelectedValuePath="Key" />
 
                                 </Border>
@@ -1607,7 +1612,7 @@
                                                   ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
 
                                         <TextBox Text="{Binding GetAgentMDTel_Comp.wTel}" Style="{StaticResource TextBoxStyle_Text}" MinWidth="150" Margin="5,0,0,0"/>
-                                    
+                                        
                                     </StackPanel>
                                 </Border>
                             </Border>

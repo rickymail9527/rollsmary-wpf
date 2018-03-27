@@ -6,6 +6,8 @@ using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -21,6 +23,60 @@ namespace RollsMary.Marketing.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
+
+            if (_UcDepartmentVM != null) {
+                _UcDepartmentVM.PropertyChanged -= UcDepartmentVM_PropertyChanged;
+                _UcDepartmentVM.Cleanup();
+            }
+
+            if (_UcTeamMemberVM != null) {
+                _UcTeamMemberVM.PropertyChanged -= UcTeamMemberVM_PropertyChanged;
+                _UcTeamMemberVM.Cleanup();
+            }
+
+            if (_UcFollowDateVM != null) {
+
+                _UcFollowDateVM.Cleanup();
+            }
+            if (__ucAgentVM != null) {
+                __ucAgentVM.PropertyChanged -= __ucAgentVM_PropertyChanged;
+                __ucAgentVM.Cleanup();
+            }
+
+            if (_ucPhotoVM != null) {
+
+                _ucPhotoVM.Cleanup();
+            }
+
+            if (__UcNationVM != null) {
+
+                __UcNationVM.Cleanup();
+            }
+
+            if (__UcNationFixedAddressVM != null) {
+
+                __UcNationFixedAddressVM.Cleanup();
+            }
+
+            if (_CustCharaLst != null) {
+
+                _CustCharaLst.Cleanup();
+            }
+
+            if (__UcTelInputVM != null) {
+
+                __UcTelInputVM.Cleanup();
+            }
+
+            if (__UcUrgentTelInputVM != null) {
+
+                __UcUrgentTelInputVM.Cleanup();
+            }
+            if (__UcNationCompVM != null) {
+
+                __UcNationCompVM.Cleanup();
+            }
+
 
             base.Cleanup();
 
@@ -42,7 +98,6 @@ namespace RollsMary.Marketing.ViewModel {
                 return RelationOptLst.Options;
             }
         }
-
 
         public List<Option> YearLstResult {
             get {
@@ -1467,19 +1522,27 @@ namespace RollsMary.Marketing.ViewModel {
                     this.curRefNo = _Lst.wRefNo;
                     this.curAuth = _Lst.wAuthBy;
                     this.UcAgentVM.wAgentCodeIn = _Lst.wAgentCodeIn;
-                    //UcDepartmentVM.SelectedTeam =
+                    UcDepartmentVM.SelectedTeam = UcDepartmentVM.TeamResult.Where(x => x.RowID == _Lst.wTeamRid).FirstOrDefault();
+                    UcDepartmentVM.wTeamRid = _Lst.wTeamRid;
+                    UcTeamMemberVM.SelectedTeam = UcDepartmentVM.TeamResult.Where(x => x.RowID == _Lst.wTeamRid).FirstOrDefault();
+                    UcTeamMemberVM.SelectedTeamMember = UcTeamMemberVM.TeamMemberResult.Where(x => x.wUsrId == _Lst.wUsrId).FirstOrDefault();
+                    UcTeamMemberVM.wTeamMemberRid = _Lst.wFollowBy;
 
-                    //   UcTeamMemberVM.SelectedTeamMember =   UcTeamMemberVM.AllTeamMemberResult.Where(x => x.wUsrId == _Lst.wUsrId).FirstOrDefault(); 
-
+                    AgentLevel = (string)(new OptionConverter().Convert(_Lst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
+                    AgentType = (string)(new OptionConverter().Convert(_Lst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
 
                     UcFollowDateVM.wDate = _Lst.wFollowDt;
-                    GetUsrByRowId(UcTeamMemberVM.wTeamMemberRid);
-                    //FollowUsrId = _Lst.wUsrId;
+                    GetUsrByRowId(_Lst.wFollowBy);
+                    FollowUsrId = _Lst.wUsrId;
                     LoadEAgentMDCompInfo(ParamIn.bRowID);
                     LoadEAgentMDOtherInfo(ParamIn.bRowID);
                     LoadGetAgentMDTel(ParamIn.bRowID, "");
 
 
+                } else {
+
+                    this.Set_CommandEnable(CommandLst.ApproveCommand, false);
+                    this.Set_CommandEnable(CommandLst.ExportCommand, false);
                 }
             }
 
@@ -1522,8 +1585,8 @@ namespace RollsMary.Marketing.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (!string.IsNullOrEmpty(__ucAgentVM.wAccountType))
                     AgentLevel = __ucAgentVM.wAccountType;
-                //if (!string.IsNullOrEmpty(__ucAgentVM.wAgentType))
-                //    AgentType = __ucAgentVM.wAgentType;
+                if (!string.IsNullOrEmpty(__ucAgentVM.wAgentType))
+                    AgentType = __ucAgentVM.wAgentType;
 
                 //GetAgentTypeIdentityLst(__ucAgentVM.wAgentCodeIn);
                 //GetAgentDtl(Convert.ToInt64(__ucAgentVM.wAgentCodeIn));
@@ -1889,9 +1952,9 @@ namespace RollsMary.Marketing.ViewModel {
                     if (_rp != null) {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             //this.AgentDtlResult = _rp.wResult;
+                            GetEAgentMDInfoRst = _rp.wLst.FirstOrDefault();
 
                             if (ParamIn.bActionType == ActionType.INSERT) {
-                                GetEAgentMDInfoRst = _rp.wLst.FirstOrDefault();
                                 GetEAgentMDInfoRst.wAgentExperience = "";
                                 GetEAgentMDInfoRst.wAccountBook = 'N';
                                 GetEAgentMDInfoRst.wAccountBookRemark = "";
@@ -1934,6 +1997,10 @@ namespace RollsMary.Marketing.ViewModel {
                                 CountyCode = GetEAgentMDCompInfoRst.wCountyCode,
                                 CityCode = GetEAgentMDCompInfoRst.wCityCode
                             };
+
+                            wCompYears = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
+
+
 
 
                         }
@@ -2027,9 +2094,11 @@ namespace RollsMary.Marketing.ViewModel {
                         CustCharaLst.ItemList.Where(X => X.Key == item).FirstOrDefault().IsSelected = true;
 
                 }
-
+                CustCharaLst.SelectItemStr = CustCharaLst.SetSelectItemStr();
 
             }
+
+
 
 
         }
@@ -2369,15 +2438,15 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pFunctionCd == "MDAGENTINFODTL" && pActionType == "APPROVE") {
-                IsApprove = true;
-                Run_SaveCommand();
+        public override void Run_ApproveCommand() {
 
-            }
+            //  SaveMDAgentFollowMovement();
+            //if (ParamIn.bActionType == ActionType.UPDATE) {
+            IsApprove = true;
+            Run_SaveCommand();
+            base.Run_ApproveCommand();
 
         }
-
 
 
         public override bool Before_SaveCommand() {
@@ -2595,7 +2664,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (GetEAgentMDOtherInfoLst_Desc.Count > 0) {
                 foreach (var item in GetEAgentMDOtherInfoLst_Desc.Where(x => x.RecordState != "N")) {
-                    this.GetEAgentMDOtherInfoLst_Desc.Add(item);
+                    this.GetEAgentMDOtherInfoLst.Add(item);
                 }
             }
 
@@ -2679,10 +2748,51 @@ namespace RollsMary.Marketing.ViewModel {
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             }
-
-
-
         }
+
+        public override void Run_ExportCommand() {
+            ExcelReport();
+            base.Run_ExportCommand();
+        }
+
+        private void ExcelReport() {
+            String strExtend = string.Format("pReport={0}&pRefNo={1}",
+                                             "MDAGENTINFO", curRefNo);
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+
+                } else {
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
+
+
 
 
         #endregion

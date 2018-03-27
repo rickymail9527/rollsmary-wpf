@@ -1486,11 +1486,11 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pRefNo, string pCName, string pAgentCode, string pTeamName, string pFollowName, string pAgentType, string pMarketLevelType, string pNationality, string pSex, string pIsMDAgent) {
+        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pRefNo, string pAgentCodeIn, long pTeamRid, long pUsrRid) {
             List<GetEAgentMDLstResult> _rtnList = new List<GetEAgentMDLstResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pCName, pAgentCode, pTeamName, pFollowName, pAgentType, pMarketLevelType, pNationality, pSex, pIsMDAgent).ToList();
+                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pTeamRid, pUsrRid).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetEAgentMDLst", _ex);

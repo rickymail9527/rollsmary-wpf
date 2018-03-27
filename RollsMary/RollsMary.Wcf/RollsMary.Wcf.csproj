@@ -345,6 +345,7 @@
     <Content Include="ExcelTemplate\AgentMDContactNoteRPT.xlsx" />
     <Content Include="ExcelTemplate\RptMaxRollingKey.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDINFO_TEMPLATE.xlsx" />
+    <Content Include="ExRptMDINFO_TEMPLATE.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

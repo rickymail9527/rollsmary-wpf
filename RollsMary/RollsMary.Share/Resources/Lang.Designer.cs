@@ -30354,6 +30354,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已批核.
+        /// </summary>
+        public static string txtIsApprove {
+            get {
+                return ResourceManager.GetString("txtIsApprove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已獲授權轉帳.
         /// </summary>
         public static string txtIsAuthorized {
@@ -36237,6 +36246,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotAnswerCall {
             get {
                 return ResourceManager.GetString("txtNotAnswerCall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未批核.
+        /// </summary>
+        public static string txtNotApprove {
+            get {
+                return ResourceManager.GetString("txtNotApprove", resourceCulture);
             }
         }
         
