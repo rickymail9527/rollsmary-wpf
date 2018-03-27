@@ -500,13 +500,6 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			return ((ISingleResult<GetRptGiftResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetContactTran")]
-		public ISingleResult<GetContactTranResult> GetContactTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetContactTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetContactTran")]
 		public ISingleResult<SetContactTranResult> SetContactTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -514,6 +507,13 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetContactTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetContactTran")]
+		public ISingleResult<GetContactTranResult> GetContactTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetContactTranResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -14631,6 +14631,32 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		}
 	}
 	
+	public partial class SetContactTranResult
+	{
+		
+		private long _RowID;
+		
+		public SetContactTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetContactTranResult
 	{
 		
@@ -14687,6 +14713,10 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		private System.DateTime _wAssistantDt;
 		
 		private System.DateTime _wApproverDt;
+		
+		private string _Ename;
+		
+		private string _ChName;
 		
 		public GetContactTranResult()
 		{
@@ -15123,29 +15153,35 @@ namespace CRM.Data.DataContext.MarketingDataContext
 				}
 			}
 		}
-	}
-	
-	public partial class SetContactTranResult
-	{
 		
-		private long _RowID;
-		
-		public SetContactTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ename", DbType="NVarChar(40)")]
+		public string Ename
 		{
 			get
 			{
-				return this._RowID;
+				return this._Ename;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._Ename != value))
 				{
-					this._RowID = value;
+					this._Ename = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChName", DbType="NVarChar(30)")]
+		public string ChName
+		{
+			get
+			{
+				return this._ChName;
+			}
+			set
+			{
+				if ((this._ChName != value))
+				{
+					this._ChName = value;
 				}
 			}
 		}

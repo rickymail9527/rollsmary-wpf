@@ -311,6 +311,12 @@ namespace CRM.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EnameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -410,6 +416,32 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChName {
+            get {
+                return this.ChNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChNameField, value) != true)) {
+                    this.ChNameField = value;
+                    this.RaisePropertyChanged("ChName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Ename {
+            get {
+                return this.EnameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EnameField, value) != true)) {
+                    this.EnameField = value;
+                    this.RaisePropertyChanged("Ename");
+                }
             }
         }
         

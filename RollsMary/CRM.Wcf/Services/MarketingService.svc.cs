@@ -745,11 +745,11 @@ namespace CRM.Wcf.Services {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _re, _exParam);
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "Marketingervice_GetRptTaskSheet", _re, _exParam);
                 response.msg = _re.Message;
             } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _ex, _exParam);
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MarketingService_GetRptTaskSheet", _ex, _exParam);
                 response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
                 response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
             }

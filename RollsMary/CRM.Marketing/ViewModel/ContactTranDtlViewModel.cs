@@ -1018,6 +1018,9 @@ namespace CRM.Marketing.ViewModel {
                 if (ContactTranResultData.wStatus == 'T') {
                     IsActive = false;
                 }
+                if (SelectedApprover == null && ContactTranResultData.wApprover > 0) {
+                    ApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
+                }
                 //給類型賦值 
                 if (!string.IsNullOrEmpty(ContactTranResultData?.wCategoryCd) && CategoryLst?.Count > 0) {
                     string[] arrTemp = ContactTranResultData.wCategoryCd.Split(',');

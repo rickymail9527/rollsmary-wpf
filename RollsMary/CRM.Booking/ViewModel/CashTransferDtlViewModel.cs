@@ -210,6 +210,7 @@ namespace CRM.Booking.ViewModel {
                         SelectedBookingRefNoLstData.Add(_itemCopy);
                     }
                 }
+
             }
         }
         private bool __isShowIVRProcess;
@@ -764,7 +765,6 @@ namespace CRM.Booking.ViewModel {
                 CashTransferResultData.wInCurrCd = SysInfo.mServiceCounter.Where(obj => obj.RowID == CashTransferResultData.wInCounterRid).Select(obj => obj.wCurrCode).FirstOrDefault();
                 CashTransferResultData.wCashTransferStatus = "P";
                 CashTransferResultData.wCrtDt = DateTime.Now;
-                IsByPass = true;
             }
 
             __oldCashTransferResultData = CashTransferResultData;
@@ -795,16 +795,22 @@ namespace CRM.Booking.ViewModel {
             try {
                 if (e.PropertyName == "wAgentCode" || e.PropertyName == "wAgentCodeIn") {
                     if (!string.IsNullOrEmpty(UcOutAgentVM?.wAgentCodeIn) && !string.IsNullOrEmpty(UcOutAgentVM?.wAgentCode)) {
-                        if (InAgentLst != null)
+                        if (InAgentLst != null) {
                             InAgentLst.Clear();
+                            if (!string.IsNullOrEmpty(UcInAgentVM?.wAgentCodeIn)) {
+                                UcInAgentVM.wAgentCodeIn = "";
+                            }
+                        }
+
                         LoadInAgentLst();
                         InAgentLst.Add(new Option { Title = UcOutAgentVM.wAgentCode, Key = UcOutAgentVM.wAgentCodeIn });
-                    }
-                    if (IsByPass) {
-                        IsByPass = false;
-                    } else if (IsIVRProcess) {
-                        IsIVRProcess = false;
-                        IsByPass = false;
+
+                        if (IsByPass) {
+                            IsByPass = false;
+                        } else if (IsIVRProcess) {
+                            IsIVRProcess = false;
+                            IsByPass = false;
+                        }
                     }
                 }
 
