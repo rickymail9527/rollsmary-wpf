@@ -867,7 +867,7 @@ namespace RollsMary.Marketing.ViewModel {
                     //this.UcMDChartTopInfoVM.wDinner_Incomplete = _incompleteStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
 
                     this.UcMDChartTopInfoVM.wDinner_Complete = _u.wLst.Where(r => r.wFirstGroupCode == "DinnerTotalCount" && r.wSecondGroupCode == "Y").Select(s => s.wGroupAgentCnt).FirstOrDefault();
-                    this.UcMDChartTopInfoVM.wDinner_Incomplete = _u.wLst.Where(r => r.wFirstGroupCode == "DinnerTotalCount" && r.wSecondGroupCode == "Y").Select(s => s.wGroupAgentCnt).FirstOrDefault();
+                    this.UcMDChartTopInfoVM.wDinner_Incomplete = _u.wLst.Where(r => r.wFirstGroupCode == "DinnerTotalCount" && r.wSecondGroupCode == "N").Select(s => s.wGroupAgentCnt).FirstOrDefault();
 
 
                 }
