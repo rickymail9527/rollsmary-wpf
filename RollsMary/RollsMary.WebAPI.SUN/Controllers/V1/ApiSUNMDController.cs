@@ -617,6 +617,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _p_result = _dc.SUNMD_GetAgentDatingParticipantLst(pRt.pRowID, "zh-TW").ToList();
                         _u_result = _dc.SUNMD_GetAgentDatingUsrLst(pRt.pRowID, "zh-TW").ToList();
 
+                        if (!string.IsNullOrEmpty(_result.wCategoryCd)) {
+                            string[] arrCategoryCd = _result.wCategoryCd.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            string[] arrCategoryName = _result.wCategoryName.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            _rp.wResult.wCategory = new List<Models.AgentDatingCategoryModel>();
+
+                            for (int i = 0; i < arrCategoryCd.Length; i++) {
+                                _rp.wResult.wCategory.Add(new Models.AgentDatingCategoryModel() { wCategoryCd = arrCategoryCd[i], wCategoryName = arrCategoryName[i] });
+                            }
+                        }
+
                         if (_ts_result.Any()) {
                             _rp.wResult.wTaskSheetLst = new List<AgentDatingTaskSheetModel>();
                             _ts_result.ForEach(e => _rp.wResult.wTaskSheetLst.Add(e.CastWithPropertyNames<AgentDatingTaskSheetModel>()));
@@ -701,6 +711,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             List<SetAgentDatingRt> _wHeaderLst = new List<SetAgentDatingRt>();
             _wHeaderLst.Add(pRt.wDatingHeader);
+
+            foreach (var _t in _wHeaderLst) {
+                if (_t.wCategory?.Count > 0) {
+                    string _categoryLst = string.Empty;
+
+                    for (int i = 0; i < _t.wCategory.Count; i++) {
+                        if (i == _t.wCategory.Count - 1) {
+                            _categoryLst += _t.wCategory[i].wCategoryCd;
+                        } else {
+                            _categoryLst += _t.wCategory[i].wCategoryCd + ",";
+                        }
+                    }
+                    _t.wCategoryCd = _categoryLst;
+                    _t.wCategory = null;
+                }
+
+            }
 
             List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();
             _wParticipantLst.AddRange(pRt.wDatingParticipantLst);
@@ -1120,6 +1147,68 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtnList;
         }
 
+
+        #endregion
+
+        #region 
+
+        [HttpPost]
+        public JsonResult<GetManagementMonitorListRp> GetManagementMonitorList(GetManagementMonitorListRt pRt) {
+            GetManagementMonitorListRp _rp = new GetManagementMonitorListRp();
+
+            try {
+                List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
+                }
+
+                if (_result != null) {
+                    _rp.wResult = new List<GetManagementMonitorListResultModel>();
+                    _result.ForEach(e => _rp.wResult.Add(e.CastWithPropertyNames<GetManagementMonitorListResultModel>()));
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetManagementCategoryRp> GetManagementCategory() {
+            GetManagementCategoryRp _rp = new GetManagementCategoryRp();
+
+            try {
+                List<SUNMD_GetManagementCategoryResult> _result = new List<SUNMD_GetManagementCategoryResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.SUNMD_GetManagementCategory().ToList();
+                }
+
+                if (_result != null) {
+                    _rp.wResult = new List<GetManagementCategoryResultModel>();
+                    _result.ForEach(e => _rp.wResult.Add(e.CastWithPropertyNames<GetManagementCategoryResultModel>()));
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
 
         #endregion
 

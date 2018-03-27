@@ -4281,7 +4281,7 @@ namespace RollsMary.Data.Infos.WebApi {
                                             pRt.pCallBackStatus, pRt.pCreditType, pRt.pCustomerRid, pRt.pTelSMS,
                                             pRt.pCurrCode, pRt.pUpdBy, pRt.pInProgress, pRt.pActivationDt, pRt.pReservationRid,
                                             pRt.pTelbCreditAvaliable, pRt.pTelbCreditType, pRt.pTelbCashType, pRt.pTelbNotifyAgent,
-                                            pRt.pTelbBPlayRatio, pRt.pRemark, pRt.pIsAddCapital,
+                                            pRt.pTelbBPlayRatio, pRt.pRemark, pRt.pIsAddCapital, pRt.pIsVoiceCall,
                                             ref pRtnCode, ref pMsg);
                 }
             } catch (Exception _ex) {
