@@ -44,6 +44,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_DAIROLLRPT.ToString(), Title = Lang.txtRollingDailyRpt });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), Title = Lang.txtOpenSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), Title = Lang.txtOutSMS });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MD_TRIP.ToString(), Title = Lang.txtMD_TripSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(), Title = Lang.txtGamblersTripSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE.ToString(), Title = Lang.txtMonthEndSettleSMS });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL.ToString(), Title = Lang.txtMonthEndSettleCanelSMS });

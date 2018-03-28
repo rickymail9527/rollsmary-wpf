@@ -26807,7 +26807,7 @@
   <data name="txtIsApprove" xml:space="preserve">
     <value>已批核</value>
   </data>
-
-
-
+  <data name="txtMD_TripSMS" xml:space="preserve">
+    <value>行程訊息</value>
+  </data>
 </root>
