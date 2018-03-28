@@ -9,28 +9,122 @@ using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace RollsMary.Data.Infos.Report {
-    public class ExRptPointTransferReport : BaseExcelReport, IExcelReport {
-        public ExRptPointTransferReport(NameValueCollection valCollect) {
+namespace RollsMary.Data.Infos.Report
+{
+    public class ExRptPointTransferReport : BaseExcelReport, IExcelReport
+    {
+        public ExRptPointTransferReport(NameValueCollection valCollect)
+        {
             __valCollect = valCollect;
             base.InitParam();
         }
 
-        public byte[] ExportExcelReport() {
+        public byte[] ExportExcelReport()
+        {
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
-            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            //if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
 
             string _Path = __currDirectory + "ExcelTemplate\\RptPointTransfer.xlsx";
             string _locationGrp = pLocationGrp;
-            try {
+            try
+            {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+                //List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+                List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer("201510", "", "", "");
+
+                //int _pointTransfer_m_Total = _pointTransfer.FindIndex(s => s.wAgentCName == "總計" && s.wType == "M");
+
+                //List<GetRptMonthlyIntDtlSumResult> _pointTransfer_GetRptMonthlyIntDtl = _info.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+                List <GetRptMonthlyIntDtlSumResult> _pointTransfer_GetRptMonthlyIntDtl = _info.GetRptMonthlyIntDtlSum("201802", "", "", "");
+
+                foreach (GetRptMonthlyIntDtlSumResult _data in _pointTransfer_GetRptMonthlyIntDtl)
+                {
+                    GetRptPointTransferResult _PointTransferData = new GetRptPointTransferResult();
+                    _PointTransferData.wRowNum = _data.wRowNum;
+                    _PointTransferData.wIsTotal = _data.wIsTotal;
+                    _PointTransferData.wType = _data.wType;
+                    _PointTransferData.wAgentCodeIn = _data.wAgentCodeIn;
+                    _PointTransferData.wAgentCName = _data.wAgentCName;
+                    _PointTransferData.wAgentNo = _data.wAgentNo;
+
+                    _PointTransferData.wRpt_ManilaToMacau_Point_HKD = _data.wRpt_ManilaToMacau_Point_HKD;
+                    _PointTransferData.wRpt_ManilaToMacau_Point_PHP = _data.wRpt_ManilaToMacau_Point_PHP;
+                    _PointTransferData.wRpt_ManilaToMacau_Point_TWD = _data.wRpt_ManilaToMacau_Point_TWD;
+                    _PointTransferData.wRpt_ManilaToMacau_Point_CNY = _data.wRpt_ManilaToMacau_Point_CNY;
+                    _PointTransferData.wRpt_ManilaToViet_Point_HKD = _data.wRpt_ManilaToViet_Point_HKD;
+                    _PointTransferData.wRpt_ManilaToViet_Point_PHP = _data.wRpt_ManilaToViet_Point_PHP;
+                    _PointTransferData.wRpt_ManilaToViet_Point_TWD = _data.wRpt_ManilaToViet_Point_TWD;
+                    _PointTransferData.wRpt_ManilaToViet_Point_CNY = _data.wRpt_ManilaToViet_Point_CNY;
+                    _PointTransferData.wRpt_ManilaToAustralia_Point_HKD = _data.wRpt_ManilaToAustralia_Point_HKD;
+                    _PointTransferData.wRpt_ManilaToAustralia_Point_PHP = _data.wRpt_ManilaToAustralia_Point_PHP;
+                    _PointTransferData.wRpt_ManilaToAustralia_Point_TWD = _data.wRpt_ManilaToAustralia_Point_TWD;
+                    _PointTransferData.wRpt_ManilaToAustralia_Point_CNY = _data.wRpt_ManilaToAustralia_Point_CNY;
+                    _PointTransferData.wRpt_ManilaToKorea_Point_HKD = _data.wRpt_ManilaToKorea_Point_HKD;
+                    _PointTransferData.wRpt_ManilaToKorea_Point_PHP = _data.wRpt_ManilaToKorea_Point_PHP;
+                    _PointTransferData.wRpt_ManilaToKorea_Point_TWD = _data.wRpt_ManilaToKorea_Point_TWD;
+                    _PointTransferData.wRpt_ManilaToKorea_Point_CNY = _data.wRpt_ManilaToKorea_Point_CNY;
+
+                    _PointTransferData.wRpt_ManilaToCambodia_Point_HKD = _data.wRpt_ManilaToCambodia_Point_HKD;
+                    _PointTransferData.wRpt_ManilaToCambodia_Point_PHP = _data.wRpt_ManilaToCambodia_Point_PHP;
+                    _PointTransferData.wRpt_ManilaToCambodia_Point_TWD = _data.wRpt_ManilaToCambodia_Point_TWD;
+                    _PointTransferData.wRpt_ManilaToCambodia_Point_CNY = _data.wRpt_ManilaToCambodia_Point_CNY;
+
+                    _PointTransferData.wRpt_MacauToManila_Point_HKD = _data.wRpt_MacauToManila_Point_HKD;
+                    _PointTransferData.wRpt_MacauToManila_Point_CNY = _data.wRpt_MacauToManila_Point_CNY;
+                    _PointTransferData.wRpt_MacauToVietnam_Point_HKD = _data.wRpt_MacauToVietnam_Point_HKD;
+                    _PointTransferData.wRpt_MacauToVietnam_Point_CNY = _data.wRpt_MacauToVietnam_Point_CNY;
+                    _PointTransferData.wRpt_MacauToAustralia_Point_HKD = _data.wRpt_MacauToAustralia_Point_HKD;
+                    _PointTransferData.wRpt_MacauToAustralia_Point_CNY = _data.wRpt_MacauToAustralia_Point_CNY;
+                    _PointTransferData.wRpt_MacauToKorea_Point_HKD = _data.wRpt_MacauToKorea_Point_HKD;
+                    _PointTransferData.wRpt_MacauToKorea_Point_CNY = _data.wRpt_MacauToKorea_Point_CNY;
+                    _PointTransferData.wRpt_MacauToCambodia_Point_HKD = _data.wRpt_MacauToCambodia_Point_HKD;
+                    _PointTransferData.wRpt_MacauToCambodia_Point_CNY = _data.wRpt_MacauToCambodia_Point_CNY;
+                    _PointTransferData.wRpt_VietnamToMacau_Point_HKD = _data.wRpt_VietnamToMacau_Point_HKD;
+                    _PointTransferData.wRpt_VietnamToMacau_Point_CNY = _data.wRpt_VietnamToMacau_Point_CNY;
+                    _PointTransferData.wRpt_VietnamToManila_Point_HKD = _data.wRpt_VietnamToManila_Point_HKD;
+                    _PointTransferData.wRpt_VietnamToManila_Point_CNY = _data.wRpt_VietnamToManila_Point_CNY;
+                    _PointTransferData.wRpt_VietnamToAustralia_Point_HKD = _data.wRpt_VietnamToAustralia_Point_HKD;
+                    _PointTransferData.wRpt_VietnamToAustralia_Point_CNY = _data.wRpt_VietnamToAustralia_Point_CNY;
+                    _PointTransferData.wRpt_VietnamToKorea_Point_HKD = _data.wRpt_VietnamToKorea_Point_HKD;
+                    _PointTransferData.wRpt_VietnamToKorea_Point_CNY = _data.wRpt_VietnamToKorea_Point_CNY;
+                    _PointTransferData.wRpt_VietnamToCambodia_Point_HKD = _data.wRpt_VietnamToCambodia_Point_HKD;
+                    _PointTransferData.wRpt_VietnamToCambodia_Point_CNY = _data.wRpt_VietnamToCambodia_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToMacau_Point_HKD = _data.wRpt_AustraliaToMacau_Point_HKD;
+                    _PointTransferData.wRpt_AustraliaToMacau_Point_CNY = _data.wRpt_AustraliaToMacau_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToManila_Point_HKD = _data.wRpt_AustraliaToManila_Point_HKD;
+                    _PointTransferData.wRpt_AustraliaToManila_Point_CNY = _data.wRpt_AustraliaToManila_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToVietnam_Point_HKD = _data.wRpt_AustraliaToVietnam_Point_HKD;
+                    _PointTransferData.wRpt_AustraliaToVietnam_Point_CNY = _data.wRpt_AustraliaToVietnam_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToKorea_Point_HKD = _data.wRpt_AustraliaToKorea_Point_HKD;
+                    _PointTransferData.wRpt_AustraliaToKorea_Point_CNY = _data.wRpt_AustraliaToKorea_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToCambodia_Point_HKD = _data.wRpt_AustraliaToCambodia_Point_HKD;
+                    _PointTransferData.wRpt_AustraliaToCambodia_Point_CNY = _data.wRpt_AustraliaToCambodia_Point_CNY;
+                    _PointTransferData.wRpt_CambodiaToMacau_Point_HKD = _data.wRpt_CambodiaToMacau_Point_HKD;
+                    _PointTransferData.wRpt_CambodiaToMacau_Point_CNY = _data.wRpt_CambodiaToMacau_Point_CNY;
+                    _PointTransferData.wRpt_CambodiaToMacau_Point_USD = _data.wRpt_CambodiaToMacau_Point_USD;
+                    _PointTransferData.wRpt_CambodiaToManila_Point_HKD = _data.wRpt_CambodiaToManila_Point_HKD;
+                    _PointTransferData.wRpt_CambodiaToManila_Point_CNY = _data.wRpt_CambodiaToManila_Point_CNY;
+                    _PointTransferData.wRpt_CambodiaToManila_Point_USD = _data.wRpt_CambodiaToManila_Point_USD;
+                    _PointTransferData.wRpt_CambodiaToVietnam_Point_HKD = _data.wRpt_CambodiaToVietnam_Point_HKD;
+                    _PointTransferData.wRpt_CambodiaToVietnam_Point_CNY = _data.wRpt_CambodiaToVietnam_Point_CNY;
+                    _PointTransferData.wRpt_CambodiaToVietnam_Point_USD = _data.wRpt_CambodiaToVietnam_Point_USD;
+                    _PointTransferData.wRpt_CambodiaToKorea_Point_HKD = _data.wRpt_CambodiaToKorea_Point_HKD;
+                    _PointTransferData.wRpt_CambodiaToKorea_Point_CNY = _data.wRpt_CambodiaToKorea_Point_CNY;
+                    _PointTransferData.wRpt_CambodiaToKorea_Point_USD = _data.wRpt_CambodiaToKorea_Point_USD;
+                    _PointTransferData.wRpt_CambodiaToAustralia_Point_HKD = _data.wRpt_CambodiaToAustralia_Point_HKD;
+                    _PointTransferData.wRpt_CambodiaToAustralia_Point_CNY = _data.wRpt_CambodiaToAustralia_Point_CNY;
+                    _PointTransferData.wRpt_CambodiaToAustralia_Point_USD = _data.wRpt_CambodiaToAustralia_Point_USD;
+
+                    _pointTransfer.Add(_PointTransferData);
+                }
+
                 Dictionary<string, List<GetRptPointTransferResult>> _dicList = GetDicListByType(_pointTransfer);
 
+                //Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dicList_GetRptMonthlyIntDtl = GetDicListByType_GetRptMonthlyIntDtlSumResult(_pointTransfer_GetRptMonthlyIntDtl);
 
                 __excel.LoadXlsx(_Path, XlsxOptions.None);
                 ExcelWorksheet _tempWs = __excel.Worksheets[0];
@@ -42,22 +136,28 @@ namespace RollsMary.Data.Infos.Report {
 
                 int _startRow = 7;
 
-                if (_pointTransfer != null && _pointTransfer.Where(r => r.wIsTotal == 0).Count() > 0) {
-                    foreach (KeyValuePair<string, List<GetRptPointTransferResult>> _itemLst in _dicList) {
+                if (_pointTransfer != null && _pointTransfer.Where(r => r.wIsTotal == 0).Count() > 0)
+                {
+                    foreach (KeyValuePair<string, List<GetRptPointTransferResult>> _itemLst in _dicList)
+                    {
                         int _rowNum = _startRow;
                         string _currRow = _rowNum.ToString();
                         ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWs);
                         _ws.Cells["A1"].Value = __compGroupName + _itemLst.Key + Lang.txtReport;
                         List<GetRptPointTransferResult> _lst = _itemLst.Value;
-                        if (_lst != null && _lst.Count() > 0) {
-                            foreach (GetRptPointTransferResult item in _lst.OrderBy(o => o.wIsTotal)) {
-                                if (item.wIsTotal == 1) {
+                        if (_lst != null && _lst.Count() > 0)
+                        {
+                            foreach (GetRptPointTransferResult item in _lst.OrderBy(o => o.wIsTotal))
+                            {
+                                if (item.wIsTotal == 1)
+                                {
                                     _rowNum++;
                                     _currRow = _rowNum.ToString();
 
                                     //string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP";
                                     string borderCells = "C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE,AF,AG,AH,AI,AJ,AK,AL,AM,AN,AO,AP,AQ,AR,AS,AT,AU,AV,AW,AX,AY,AZ,BA,BB,BC,BD,BE,BF,BG,BH,BI,BJ,BK,BL,BM,BN,BO";
-                                    foreach (string charV in Regex.Split(borderCells, ",")) {
+                                    foreach (string charV in Regex.Split(borderCells, ","))
+                                    {
                                         _ws.Cells[charV + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                     }
                                     _ws.Cells["C" + (_rowNum - 1)].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -188,16 +288,26 @@ namespace RollsMary.Data.Infos.Report {
                                 _rowNum++;
                                 _currRow = _rowNum.ToString();
                             }
-                        } else {
+
+                        }
+                        else
+                        {
                             _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                         }
                     }
+
+
+
                     __excel.Worksheets[0].Delete();
-                } else {
+                }
+                else
+                {
                     _tempWs.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
             return ExportExcelStream(__excel);
@@ -205,9 +315,22 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-        private Dictionary<string, List<GetRptPointTransferResult>> GetDicListByType(List<GetRptPointTransferResult> list) {
+        private Dictionary<string, List<GetRptPointTransferResult>> GetDicListByType(List<GetRptPointTransferResult> list)
+        {
             Dictionary<string, List<GetRptPointTransferResult>> _dict = new Dictionary<string, List<GetRptPointTransferResult>>();
-            if (list != null || list.Count() > 0) {
+            if (list != null || list.Count() > 0)
+            {
+                _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
+                _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
+            }
+            return _dict;
+        }
+
+        private Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> GetDicListByType_GetRptMonthlyIntDtlSumResult(List<GetRptMonthlyIntDtlSumResult> list)
+        {
+            Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dict = new Dictionary<string, List<GetRptMonthlyIntDtlSumResult>>();
+            if (list != null || list.Count() > 0)
+            {
                 _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
                 _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
             }

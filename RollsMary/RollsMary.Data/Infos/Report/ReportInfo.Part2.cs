@@ -1445,6 +1445,26 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp)
+        {
+            List<GetRptMonthlyIntDtlSumResult> _rtnList = new List<GetRptMonthlyIntDtlSumResult>();
+            try
+            {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt))
+                {
+                    _rtnList = _dc.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp).ToList();
+                }
+            }
+            catch (Exception _ex)
+            {
+                AcsUtils.WriteEvtLog("GetRptPointTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+
         public List<GetSettleTranRewardsSummary_ReportResult> GetSettleTranRewardsSummary_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
             try {
                 List<GetSettleTranRewardsSummary_ReportResult> _return = null;
