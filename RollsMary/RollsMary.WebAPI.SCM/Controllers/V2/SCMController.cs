@@ -707,6 +707,37 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             return Json(_rp);
         }
 
+        /// <summary>
+        /// OP#17393  [好e投] 會員管理網, 需要有一個API 比SCM 拎每個AGENT 的錢包金額, 分貨幣
+        /// </summary>
+        [ActionName("telebet_agent_walletBal")]
+        [HttpPost]
+        public JsonResult<GetTelebet_Agent_WalletBalRp> GetTelebet_Agent_WalletBal([FromBody] GetTelebet_Agent_WalletBalRt pRt) {
+            GetTelebet_Agent_WalletBalRp _rp = new GetTelebet_Agent_WalletBalRp();
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 15;
+
+                    List<SCM_GetTelebet_Agent_WalletBalResult> _lst = new List<SCM_GetTelebet_Agent_WalletBalResult>();
+                    _lst = _dc.SCM_GetTelebet_Agent_WalletBal(pRt.pAgentCodeIn).ToList();
+
+                    if (_lst.Any()) {
+                        _lst.ForEach(s => _rp.wData.Add(s.CastWithPropertyNames<GetTelebet_Agent_WalletBal_CashChipList_Model>()));
+                    }
+                    _rp.code = "0001";
+                    _rp.msg = "Success";
+
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
         private long NewTelebetRollingRequest(SetTelebetRollingRequestRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = -1;
             try {
