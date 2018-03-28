@@ -33,13 +33,11 @@ namespace RollsMary.Data.Infos.Report
             try
             {
                 ReportInfo _info = new ReportInfo();
-                //List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
-                List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer("201510", "", "", "");
+                List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+                //List<GetRptPointTransferResult> _pointTransfer = _info.GetRptPointTransfer("201510", "", "", "");
 
-                //int _pointTransfer_m_Total = _pointTransfer.FindIndex(s => s.wAgentCName == "總計" && s.wType == "M");
-
-                //List<GetRptMonthlyIntDtlSumResult> _pointTransfer_GetRptMonthlyIntDtl = _info.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
-                List <GetRptMonthlyIntDtlSumResult> _pointTransfer_GetRptMonthlyIntDtl = _info.GetRptMonthlyIntDtlSum("201802", "", "", "");
+                List<GetRptMonthlyIntDtlSumResult> _pointTransfer_GetRptMonthlyIntDtl = _info.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+                //List <GetRptMonthlyIntDtlSumResult> _pointTransfer_GetRptMonthlyIntDtl = _info.GetRptMonthlyIntDtlSum("201802", "", "", "");
 
                 foreach (GetRptMonthlyIntDtlSumResult _data in _pointTransfer_GetRptMonthlyIntDtl)
                 {
@@ -123,8 +121,6 @@ namespace RollsMary.Data.Infos.Report
                 }
 
                 Dictionary<string, List<GetRptPointTransferResult>> _dicList = GetDicListByType(_pointTransfer);
-
-                //Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dicList_GetRptMonthlyIntDtl = GetDicListByType_GetRptMonthlyIntDtlSumResult(_pointTransfer_GetRptMonthlyIntDtl);
 
                 __excel.LoadXlsx(_Path, XlsxOptions.None);
                 ExcelWorksheet _tempWs = __excel.Worksheets[0];
