@@ -1846,7 +1846,9 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void InitControl() {
 
-            UcDepartmentVM.wDepartmentRid = 22;
+
+
+            UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(x => x.Key == "DEVELOP").FirstOrDefault();
             UcDepartmentVM.IsShowTeamMember = false;
             UcDepartmentVM.IsShowDepartment = false;
             UcDepartmentVM.IsShowTeam = true;
@@ -1865,7 +1867,7 @@ namespace RollsMary.Marketing.ViewModel {
             // 
 
 
-            UcTeamMemberVM.wDepartmentRid = 22;
+            UcTeamMemberVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(x => x.Key == "DEVELOP").FirstOrDefault();
             UcTeamMemberVM.IsShowTeamMember = true;
             UcTeamMemberVM.IsShowDepartment = false;
             UcTeamMemberVM.IsShowTeam = false;
