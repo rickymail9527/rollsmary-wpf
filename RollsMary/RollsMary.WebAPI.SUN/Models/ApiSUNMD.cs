@@ -1352,6 +1352,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "usrName")]
         public string wUsrName { get; set; }
 
+        [JsonProperty(PropertyName = "compNo")]
+        public int wCompNo { get; set; }
+
         [JsonProperty(PropertyName = "compName")]
         public string wCompName { get; set; }
 
@@ -1386,6 +1389,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "compNo")]
         public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "compName")]
+        public string wCompName { get; set; }
 
         [JsonProperty(PropertyName = "counterRid")]
         public long wCounterRid { get; set; }
