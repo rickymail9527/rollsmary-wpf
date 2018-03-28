@@ -156027,6 +156027,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.DateTime _wFollowDt;
 		
+		private string _wPrivateTelCountryCode;
+		
 		private string _wPrivateTel;
 		
 		private string _wNationalityName;
@@ -156453,6 +156455,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wFollowDt != value))
 				{
 					this._wFollowDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPrivateTelCountryCode", DbType="VarChar(10)")]
+		public string wPrivateTelCountryCode
+		{
+			get
+			{
+				return this._wPrivateTelCountryCode;
+			}
+			set
+			{
+				if ((this._wPrivateTelCountryCode != value))
+				{
+					this._wPrivateTelCountryCode = value;
 				}
 			}
 		}

@@ -345,7 +345,6 @@
     <Content Include="ExcelTemplate\AgentMDContactNoteRPT.xlsx" />
     <Content Include="ExcelTemplate\RptMaxRollingKey.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDINFO_TEMPLATE.xlsx" />
-    <Content Include="ExRptMDINFO_TEMPLATE.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -882,6 +881,7 @@
     <Compile Include="ResponseModels\Marketing\GetAgentMDTelRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentTypeIdentityLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetDocumentByRefRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDCompInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentLastRecordRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEAgentMDInfoRp.cs" />
@@ -948,6 +948,7 @@
     <Compile Include="ResponseModels\Marketing\GetTrip_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetDocument_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetProcessEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />

@@ -11649,6 +11649,7 @@
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFollowDt" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wPrivateTelCountryCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wNationalityName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
