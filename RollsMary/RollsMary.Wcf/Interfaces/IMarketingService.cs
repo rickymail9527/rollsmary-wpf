@@ -377,5 +377,61 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCRMContactTranLst")]
         GetCRMContactTranLstRp GetCRMContactTranLst(GetCRMContactTranLstRt pRt);
-    }
+    
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentLang")]
+        GetAgentLangRp GetAgentLang(RollsMary.Data.RequestModels.OnlyBaseRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeIdentityLst")]
+        GetAgentTypeIdentityLstRp GetAgentTypeIdentityLst(GetAgentTypeIdentityLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsr_ByRowId")]
+        GetUsr_ByRowIDRp GetUsr_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgent_ByKey")]
+        GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDLst")]
+        GetEAgentMDLstRp GetEAgentMDLst(GetEAgentMDLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDInfo")]
+        GetEAgentMDInfoRp GetEAgentMDInfo(GetAgentByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDCompInfo")]
+        GetEAgentMDCompInfoRp GetEAgentMDCompInfo(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDOtherInfo")]
+        GetEAgentMDOtherInfoRp GetEAgentMDOtherInfo(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentMDTel")]
+        GetAgentMDTelRp GetAgentMDTel(GetAgentMDTelRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessEAgentMD")]
+        SetProcessEAgentMDRp SetProcessEAgentMD(SetProcessEAgentMDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentLastRecord")]
+        GetEAgentLastRecordRp GetEAgentLastRecord(GetAgentByKeyRt pRt);
+	
+	}
 }
