@@ -2264,6 +2264,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_BASERp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
