@@ -208,7 +208,8 @@ namespace CRM.Share.ViewModel {
                 Set(() => SelectedType, ref __selectedType, value);
                 if (TaskSheetResult != null)
                     TaskSheetResult.wTaskType = value?.Key ?? string.Empty;
-                if (!__isFirstLoad)
+
+                if (!__isFirstLoad && string.IsNullOrEmpty(TaskSheetResult?.wTaskType))//类别改变副类也应该清空
                     SelectedSubType = null;
             }
         }
