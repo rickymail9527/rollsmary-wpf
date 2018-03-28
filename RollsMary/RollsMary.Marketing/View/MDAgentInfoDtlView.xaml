@@ -2565,7 +2565,7 @@
                 </AdornerDecorator>
 
                 <!-- 第五部分: 申請貸款所需文件 -->
-                <!--<AdornerDecorator>
+                <AdornerDecorator Visibility="{Binding ShowDoc}">
                     <StackPanel
                         Margin="0,0,0,10">
                         <Border Style="{StaticResource BorderStyle_Header}">
@@ -2660,14 +2660,112 @@
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_Left}" Grid.ColumnSpan="2">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    --><!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtUploadDoc}" Margin="0"/>
-                                        <TextBox Width="500" Text="{Binding wFilePath}" IsEnabled="False">
-                                        </TextBox>
-                                        <Button Content="{x:Static lang:Lang.global_btnBrowse}" HorizontalAlignment="Right" Command="{Binding UploadFileCommand}" Margin="5,0,0,0"/>
-                                    </StackPanel>--><!--
 
-                                    <b:ListViewEx
+                                    <Grid Visibility="{Binding IsShowAgentDocDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="30" />
+                                            <RowDefinition Height="180" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="430" />
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="210" />
+                                        </Grid.ColumnDefinitions>
+                                        <!--<b:ListBoxEx
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:FileTypeLst.OptionsAll}"
+                                ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                                SelectedValue="{Binding FilterDocFileType, Mode=TwoWay}"
+                                SelectedValuePath="Key" />-->
+                                        <Button
+                                x:Name="btnAddNewAgentDoc"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddNewAgentDocCommand}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                        </Button>
+
+                                        <b:ListViewEx
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                b:GridViewSort.DataSort="True"
+                                ItemsSource="{Binding AgentMDDocList}"
+                                SelectedItem="{Binding SelectedAgentDoc, Mode=TwoWay}"
+                                SelectionMode="Single">
+                                            <b:ListViewEx.View>
+                                                <GridView>
+                                                    <GridViewColumn>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button
+                                                        Command="{Binding DataContext.DeleteAgentDocCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button
+                                                        MinWidth="30"
+                                                        Margin="2,0,3,0"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        BorderThickness="0"
+                                                        Command="{Binding DataContext.DownLoadAgentDocCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                        CommandParameter="{Binding}"
+                                                        IsEnabled="{Binding IsEnabledDownLoad}"
+                                                        ToolTip="{x:Static lang:Lang.global_btnDownload}">
+                                                                    <Image
+                                                            Width="20"
+                                                            Height="20"
+                                                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoDownload.png" />
+                                                                </Button>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FileTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />-->
+                                                    <GridViewColumn Width="200" Header="{x:Static lang:Lang.wRemark}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding wDesc}" TextWrapping="Wrap" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtUploadDate}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                                </GridView>
+                                            </b:ListViewEx.View>
+                                        </b:ListViewEx>
+                                        <Border
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Grid.Column="2"
+                                BorderBrush="LightGray"
+                                BorderThickness="1">
+                                            <Canvas
+                                    Width="200"
+                                    Height="200"
+                                    Background="{Binding SelectedDocImage}">
+                                                <TextBlock
+                                        Canvas.Left="20"
+                                        Canvas.Top="100"
+                                        FontSize="18"
+                                        Text="{Binding DocImageErrorMsg}" />
+                                            </Canvas>
+                                        </Border>
+                                    </Grid>
+
+
+                                    <!--<b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
                                         ItemsSource="{Binding MDAgentFollowMovementList}"
@@ -2699,7 +2797,7 @@
                                                             <Button
                                                                 Command="{Binding DataContext.DeleteGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                                 CommandParameter="{Binding}"
-                                                                IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                
                                                                 Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
@@ -2732,7 +2830,7 @@
 
                                             </GridView>
                                         </b:ListViewEx.View>
-                                    </b:ListViewEx>
+                                    </b:ListViewEx>-->
 
                                 </Border>
                             </Border>
@@ -2745,7 +2843,7 @@
 
                         </Grid>
                     </StackPanel>
-                </AdornerDecorator>-->
+                </AdornerDecorator>
 
                 <!-- 第六部分: 見客接觸歷史 -->
                 <AdornerDecorator>

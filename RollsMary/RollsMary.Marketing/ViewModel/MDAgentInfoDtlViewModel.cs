@@ -231,17 +231,30 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => IsDocBusy, ref __IsDocBusy, value); }
         }
 
-        private ObservableCollection<GetDocumentByRefRidResult> __agentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>();
-        public ObservableCollection<GetDocumentByRefRidResult> AgentMDDocList {
+        private DataList<GetDocumentByRefRidResult> __agentMDDocList = new DataList<GetDocumentByRefRidResult>();
+        public DataList<GetDocumentByRefRidResult> AgentMDDocList {
             get {
-                ObservableCollection<GetDocumentByRefRidResult> _lst;
-                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentMDDocList);
+                DataList<GetDocumentByRefRidResult> _lst;
+                _lst = new DataList<GetDocumentByRefRidResult>(__agentMDDocList);
                 return _lst;
             }
             private set {
                 Set(() => AgentMDDocList, ref __agentMDDocList, value);
             }
         }
+
+        private GetDocumentByRefRidResult __SelectedAgentDoc = new GetDocumentByRefRidResult();
+        public GetDocumentByRefRidResult SelectedAgentDoc {
+            get {
+
+                return __SelectedAgentDoc;
+            }
+            set {
+                Set(() => SelectedAgentDoc, ref __SelectedAgentDoc, value);
+            }
+        }
+
+
 
         private ICommand _downLoadAgentDocCommand;
 
@@ -1368,11 +1381,11 @@ namespace RollsMary.Marketing.ViewModel {
 
 
 
-        private Visibility _ShowApprove = Visibility.Collapsed;
-        public Visibility ShowApprove {
-            get { return _ShowApprove; }
+        private Visibility _ShowDoc = Visibility.Collapsed;
+        public Visibility ShowDoc {
+            get { return _ShowDoc; }
             set {
-                Set(() => ShowApprove, ref _ShowApprove, value);
+                Set(() => ShowDoc, ref _ShowDoc, value);
             }
         }
 
@@ -1576,7 +1589,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 if (ParamIn.bActionType == ActionType.UPDATE) {
                     AllowEditAgent = false;
-                    //ShowApprove = Visibility.Visible;
+                    ShowDoc = Visibility.Visible;
                     //LoadEAgentMDInfo(ParamIn.bRowID, "");
                     GetEAgentMDLstResult _Lst = (GetEAgentMDLstResult)ParamIn.bData;
                     this.curRefID = _Lst.RowID;
@@ -1611,6 +1624,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             base.Preload();
         }
+
 
 
         #endregion
@@ -2189,12 +2203,13 @@ namespace RollsMary.Marketing.ViewModel {
                     pCategory = FileCategory.AgentMD.ToString()
                 });
                 if (_docRp.msg == "OK") {
-                    AgentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    AgentMDDocList = new DataList<GetDocumentByRefRidResult>();
                     List<GetDocumentByRefRidResult> _lst = new List<GetDocumentByRefRidResult>(_docRp.wLst.ToList());
 
-                    AgentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>(_lst);
+                    AgentMDDocList = new DataList<GetDocumentByRefRidResult>(_lst);
+                    RaisePropertyChanged("AgentMDDocList");
                 } else {
-                    AgentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    AgentMDDocList = new DataList<GetDocumentByRefRidResult>();
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _docRp.msg);
                 }
             } finally {
@@ -3094,6 +3109,15 @@ namespace RollsMary.Marketing.ViewModel {
                 }
             }
         }
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+
+            if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString() && pRtnType == PopupResultType.Success) {
+                Load_AgentMDDoc();
+            }
+        }
+
+
         #endregion
 
     }
