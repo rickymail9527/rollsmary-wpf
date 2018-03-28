@@ -1941,6 +1941,7 @@
     <Compile Include="RequestModels\Marketing\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentTypeIdentityLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoleTargetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
@@ -1956,6 +1957,7 @@
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetDocument_MarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovement_ByRowIDRt.cs" />

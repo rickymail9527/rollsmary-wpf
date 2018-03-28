@@ -426,5 +426,14 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentLastRecord")]
         GetEAgentLastRecordRp GetEAgentLastRecord(GetAgentByKeyRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefRid")]
+        GetDocumentByRefRidRp GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetDocument_Marketing")]
+        SetDocument_MarketingRp SetDocument_Marketing(SetDocument_MarketingRt pRt);
     }
 }

@@ -375,6 +375,9 @@
     <None Include="Service References\MarketingService\MarketingService216.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService217.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService22.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -451,6 +454,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCalendarInfoList_ByTripRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp.datasource">

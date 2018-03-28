@@ -942,7 +942,8 @@ namespace RollsMary.Share.Global.Constants {
         BPLAY,
         FLOOR_PLAN,
         IOU,
-        ROVE
+        ROVE,
+        AgentMD
     }
 
     [Flags]

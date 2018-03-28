@@ -101,7 +101,9 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(string agentCode = null);
 
+        Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
 
+        Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt);
     }
 }
 

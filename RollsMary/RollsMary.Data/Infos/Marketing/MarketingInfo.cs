@@ -1353,8 +1353,46 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetDocumentByRefRidResult> GetDocumentByRefRid(GetDocumentByRefRidRt pRt) {
+            List<GetDocumentByRefRidResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _rtnList = _dc.GetDocumentByRefRid(pRt.pRefRID, pRt.pCategory, "O").ToList();
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetDocumentByRefRid", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SetDocumentResult> SetDocument(SetDocument_MarketingRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetDocumentResult> _rtnLst = null;
+            var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                Share.Global.Func.GenGuid("DOC") :
+                pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+
+            pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
+
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
 
-
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

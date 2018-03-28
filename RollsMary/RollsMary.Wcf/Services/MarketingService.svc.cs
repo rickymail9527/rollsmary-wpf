@@ -1284,7 +1284,40 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetDocumentByRefRidRp GetDocumentByRefRid(GetDocumentByRefRidRt pRt) {
+            GetDocumentByRefRidRp _rp = new GetDocumentByRefRidRp();
+            string _msg = String.Empty;
 
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetDocumentByRefRid(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetDocument_MarketingRp SetDocument_Marketing(SetDocument_MarketingRt pRt) {
+            SetDocument_MarketingRp _rp = new SetDocument_MarketingRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.SetDocument(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
     }
 }

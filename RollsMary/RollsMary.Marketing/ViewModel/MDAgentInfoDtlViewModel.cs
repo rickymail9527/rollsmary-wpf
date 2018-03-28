@@ -1,8 +1,10 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using Microsoft.Win32;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -13,10 +15,12 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Marketing.ViewModel {
     public class MDAgentInfoDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -87,7 +91,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         public MDAgentInfoDtlViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
-
+            DeleteAgentDocCommand = new RelayCommand<GetDocumentByRefRidResult>(OnDeleteAgentDocCommand);
+            AddNewAgentDocCommand = new RelayCommand(OnAddNewAgentDocCommand);
         }
 
 
@@ -215,6 +220,43 @@ namespace RollsMary.Marketing.ViewModel {
                 Set(() => FollowTel, ref _FollowTel, value);
             }
         }
+        #endregion
+
+        //戶口貸款文件
+        #region 戶口貸款文件
+        private bool __IsDocBusy;
+
+        public bool IsDocBusy {
+            get { return __IsDocBusy; }
+            set { Set(() => IsDocBusy, ref __IsDocBusy, value); }
+        }
+
+        private ObservableCollection<GetDocumentByRefRidResult> __agentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+        public ObservableCollection<GetDocumentByRefRidResult> AgentMDDocList {
+            get {
+                ObservableCollection<GetDocumentByRefRidResult> _lst;
+                _lst = new ObservableCollection<GetDocumentByRefRidResult>(__agentMDDocList);
+                return _lst;
+            }
+            private set {
+                Set(() => AgentMDDocList, ref __agentMDDocList, value);
+            }
+        }
+
+        private ICommand _downLoadAgentDocCommand;
+
+        public ICommand DownLoadAgentDocCommand {
+            get {
+                if (_downLoadAgentDocCommand == null) {
+                    _downLoadAgentDocCommand = new RelayCommand<GetDocumentByRefRidResult>((param) => OnDownLoadAgentDocCommand(param));
+                }
+                return _downLoadAgentDocCommand;
+            }
+        }
+
+        public RelayCommand<GetDocumentByRefRidResult> DeleteAgentDocCommand { get; private set; }
+
+        public RelayCommand AddNewAgentDocCommand { get; private set; }
         #endregion
 
         #region 第一部分：申請目的
@@ -1557,7 +1599,7 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadEAgentMDCompInfo(ParamIn.bRowID);
                     LoadEAgentMDOtherInfo(ParamIn.bRowID);
                     LoadGetAgentMDTel(ParamIn.bRowID, "");
-
+                    Load_AgentMDDoc();
 
                 } else {
 
@@ -2136,6 +2178,27 @@ namespace RollsMary.Marketing.ViewModel {
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private async void Load_AgentMDDoc() {
+            try {
+                IsDocBusy = true;
+                GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
+                    pRefRID = curRefID,
+                    pCategory = FileCategory.AgentMD.ToString()
+                });
+                if (_docRp.msg == "OK") {
+                    AgentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    List<GetDocumentByRefRidResult> _lst = new List<GetDocumentByRefRidResult>(_docRp.wLst.ToList());
+
+                    AgentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>(_lst);
+                } else {
+                    AgentMDDocList = new ObservableCollection<GetDocumentByRefRidResult>();
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _docRp.msg);
+                }
+            } finally {
+                IsDocBusy = false;
             }
         }
 
@@ -2927,11 +2990,110 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private void OnDownLoadAgentDocCommand(GetDocumentByRefRidResult param) {
+            //DownLoadAgentDoc(param);
+            Check_ActionCodeProcess("EXPORT", new ModelBase() { bData = param }, ViewModelCode.POPUPUPLOADFILE);
+        }
 
+        private void OnDeleteAgentDocCommand(GetDocumentByRefRidResult doc) {
+            if (doc.wType != "OTHER")
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = doc }, ViewModelCode.UCPHOTOENLARGE);
+            else
 
+                Check_ActionCodeProcess("DELETE", new UploadFileModel() {
+                    RowID = doc.RowID,
+                    wRefRID = curRefID.ToString(),
+                    wCategory = FileCategory.AgentMD.ToString(),
+                    wRefTable = "eAgentMD",
+                    bActionType = ActionType.DELETE,
+                    bData = doc
+                }, ViewModelCode.POPUPUPLOADFILE);
+        }
 
+        private void OnAddNewAgentDocCommand() {
+            try {
+                if (curRefID != 0) {
+                    Check_ActionCodeProcess("UPDATE", new UploadFileModel() {
+                        wRefRID = curRefID.ToString(),
+                        wCategory = FileCategory.AgentMD.ToString(),
+                        wRefTable = "eAgentMD",
+                        pShowType = FileType.DOC,
+                        bActionType = ActionType.INSERT
+                    }, ViewModelCode.POPUPUPLOADFILE);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                case ViewModelCode.POPUPUPLOADFILE:
+                    if (pActionType == "DELETE") {
+                        DeleteAgentDoc(pParam.bData);
+                    } else if (pActionType == "EXPORT") {
+                        DownLoadAgentDoc(pParam.bData);
+                    } else {
+                        CreatePopup("RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupUploadFileView", ViewModelCode.POPUPUPLOADFILE, pParam, true, pParam.bActionType, true, false);
+                    }
+                    break;
+            }
+        }
 
+        private async void DeleteAgentDoc(object bData) {
+            var obj = bData as GetDocumentByRefRidResult;
+            var rp = await _repository.SetDocumentAsync(new SetDocument_MarketingRt() {
+                pDocumentModel = new GetDocumentResult[] { new GetDocumentResult() { RowID = obj.RowID, wStatus = obj.wStatus } },
+                bActionType = 'D',
+                bMainCompNo = LoginInfo.wCompMainNo
+            });
+            if (rp.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                Load_AgentMDDoc();
+            } else {
+                ShowMessage(DialogType.Error, rp.msg);
+            }
+        }
+
+        private void DownLoadAgentDoc(object bData) {
+            var obj = bData as GetDocumentByRefRidResult;
+            if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
+                var dialog = new SaveFileDialog {
+                    FileName = obj.wDocName,
+                    DefaultExt = "." + obj.wDocExt,
+                    Filter = string.Format("{0}|*.{0}|{1} (*.*)|*.*", obj.wDocExt, Lang.txtAllFiles),
+                    FilterIndex = 1
+                };
+                if (dialog.ShowDialog() ?? false) {
+                    try {
+                        MemoryStream _ms = new MemoryStream();
+                        var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
+
+                        if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
+                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
+
+                            _ms = new MemoryStream();
+                            JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
+                            encoder.Save(_ms);
+                        } else {
+                            _ms = new MemoryStream(obj.wFileData.Bytes);
+
+                        }
+
+                        using (var stream = dialog.OpenFile()) {
+                            var writer = new BinaryWriter(stream);
+                            writer.Write(_ms.ToArray());
+                        }
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                    } catch (Exception ex) {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
+                    }
+                }
+            }
+        }
         #endregion
 
     }

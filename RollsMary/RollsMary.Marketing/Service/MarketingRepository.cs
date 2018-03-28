@@ -1,6 +1,7 @@
 ﻿using RollsMary.Marketing.MarketingService;
 using RollsMary.Share.Global;
 using System;
+using System.Linq;
 using System.ServiceModel;
 using System.Threading.Tasks;
 
@@ -1043,6 +1044,40 @@ namespace RollsMary.Marketing.Service {
                 }
             }
             return _rp;
+        }
+
+        public async Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt) {
+            GetDocumentByRefRidRp _rtn = new GetDocumentByRefRidRp();
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByRefRidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt) {
+            SetDocument_MarketingRp _rtn = new SetDocument_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt != null) {
+                            if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile);
+                        }
+                    }
+                    _rtn = await _client.SetDocument_MarketingAsync(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
         }
     }
 }
