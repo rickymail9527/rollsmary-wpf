@@ -135,10 +135,10 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["C26"].Value = GetEAgentMDInfoRst.wLangName;
 
                 string Contact = "";
-                foreach (var item in CallingLst) {
+                foreach (var item in CallingLst.Select(x => new { x.wDialCode, x.wTel }).Distinct()) {
                     string _tel = "";
                     _tel = item.wDialCode + "-" + item.wTel;
-                    if (Contact == "") _tel = Environment.NewLine + _tel;
+                    if (Contact != "") _tel = "," + Environment.NewLine + _tel;
                     Contact = Contact + _tel;
                 }
 
