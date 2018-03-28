@@ -39,8 +39,20 @@
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" DockPanel.Dock="Top" MaxWidth="1520">
             <StackPanel>
                 <DockPanel DockPanel.Dock="Top">
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Vertical">
                         <TextBlock Text="{x:Static lang:Lang.txtMustInput}" Style="{StaticResource LabelStyle}"  HorizontalAlignment="Left" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtEditHistoryTime}" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="0"/>
+                            <TextBlock Text="[" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                            <TextBlock Text="{Binding wEditCount}" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                            <TextBlock Text="]" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+
+
+                            <TextBlock Text="{x:Static lang:Lang.txtNumber}" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="20,0,0,0"/>
+                            <TextBlock Text=":" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                            <TextBlock Text="{Binding curRefNo}" Style="{StaticResource TitleLabel_Style}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                        </StackPanel>
+                        
                         <!--<Button Command="{Binding ApproveCommand}" Content="{x:Static lang:Lang.txtApproveData}" Margin="10,0,0,0" Visibility="{Binding ShowApprove}" />-->
                     </StackPanel>
                     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
@@ -508,7 +520,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel MaxWidth="500" HorizontalAlignment="Left">
+                                    <StackPanel MaxWidth="500" HorizontalAlignment="Left" IsEnabled="{Binding AllowEditAgent}">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
@@ -806,9 +818,10 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <ComboBox
+                                    <ComboBox 
+                                        IsEnabled="False"
                                         x:Name="cbLang1"
-                                        MinWidth="120"
+                                        MinWidth="50"
                                         DisplayMemberPath="wCName"
                                         ItemsSource="{Binding AgentLangList}"
                                         SelectedValuePath="wLangCode" SelectedValue="{Binding GetEAgentMDInfoRst.wLang1, Mode=TwoWay}"/>

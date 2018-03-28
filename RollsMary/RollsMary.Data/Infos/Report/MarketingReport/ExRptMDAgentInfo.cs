@@ -84,6 +84,8 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
                 _excelSheet++;
                 //MD跟進人
+                _ws.Cells["C3"].Value = GetEAgentMDLstRst.wEditCount;
+                _ws.Cells["E3"].Value = GetEAgentMDLstRst.wRefNo;
                 _ws.Cells["F3"].Value = Lang.txtSupervisor + GetTeamList_Base.wManagerCName;
                 _ws.Cells["H3"].Value = Lang.txtPrintDate + " : " + DateTime.Now.ToString("yyyy/MM/dd");
                 _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;
