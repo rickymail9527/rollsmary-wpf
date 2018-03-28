@@ -93,7 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["C7"].Value = GetEAgentMDLstRst.wFollowDt.ToString("yyyy/MM/dd");
                 _ws.Cells["G5"].Value = GetEAgentMDLstRst.wUsrId;
                 _ws.Cells["G6"].Value = GetEAgentMDLstRst.wTitle;
-                _ws.Cells["G7"].Value = GetEAgentMDLstRst.wPrivateTel;
+                _ws.Cells["G7"].Value = GetEAgentMDLstRst.wPrivateTelCountryCode + "-" + GetEAgentMDLstRst.wPrivateTel;
 
                 //申請目的
                 string apply1 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 1 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
@@ -182,7 +182,7 @@ namespace RollsMary.Data.Infos.Report {
                 string _Character = "";
                 foreach (var item in GetEAgentMDInfoRst.wCharacter.Split(',')) {
                     string cha = "";
-                    cha = CustCharOptLst.Options.Where(x => x.Key == item).FirstOrDefault().Title;
+                    cha = CustCharOptLst.Options.Where(x => x.Key == item).Select(x => x.Title).FirstOrDefault() ?? "";
                     if (_Character != "") cha = ", " + cha;
 
                     _Character = _Character + cha;
