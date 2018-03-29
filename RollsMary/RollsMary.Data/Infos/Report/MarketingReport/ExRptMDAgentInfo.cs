@@ -62,7 +62,7 @@ namespace RollsMary.Data.Infos.Report {
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
-                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, "").ToList());
+                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, GetEAgentMDLstRst.wAgentCodeIn).ToList());
                 var _Task_MDCompInfo = Task.Run(() => _info.GetEAgentMDCompInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDOtherInfo = Task.Run(() => _info.GetEAgentMDOtherInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDTel = Task.Run(() => _info.GetAgentMDTel(GetEAgentMDLstRst.RowID, "").ToList());
@@ -77,7 +77,7 @@ namespace RollsMary.Data.Infos.Report {
                 GetTeamList_BaseResult GetTeamList_Base = _Task_MDTeamList.Result.FirstOrDefault();
                 List<GetUsrSMSTel_ByAgentCodeInResult> CallingLst = _Task_CallingLst.Result;
 
-                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
+                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
 
                 int _excelSheet = 0;
 
