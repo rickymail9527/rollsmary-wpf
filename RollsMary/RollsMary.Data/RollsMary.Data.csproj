@@ -322,6 +322,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>UpdateClient.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\WebApi.cs">
+      <DependentUpon>WebApi.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\WebApi.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
