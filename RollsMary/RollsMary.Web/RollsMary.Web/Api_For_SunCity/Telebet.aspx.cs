@@ -640,7 +640,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 39) ? "H" :
                                                 (p.wCompNo == 43) ? "I" :
                                                 (p.wCompNo == 52) ? "J" :
-                                                "")
+                                                ""),
+                                                new XElement("isVoiceCall", p.wIsVoiceCall)
                                             )
                                             )
                                     );
@@ -2860,7 +2861,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                     new XElement("wRolling", _result.wRolling),
                                     new XElement("wTelSMS", _result.wTelSMS),
                                     new XElement("wCurrCode", _result.wCurrCode),
-                                    new XElement("rollingDatetime", _result.wActivationDt)
+                                    new XElement("rollingDatetime", _result.wActivationDt),
+                                    new XElement("isVoiceCall", _result.wIsVoiceCall)
                                     );
                     } else {
                         __responseXml =
@@ -2918,7 +2920,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                     new XElement("wRolling", p.wRolling),
                                                     new XElement("wTelSMS", p.wTelSMS),
                                                     new XElement("wCurrCode", p.wCurrCode),
-                                                    new XElement("rollingDatetime", p.wActivationDt)
+                                                    new XElement("rollingDatetime", p.wActivationDt),
+                                                    new XElement("isVoiceCall", p.wIsVoiceCall)
                                                     )
                                          )
 
