@@ -2919,7 +2919,7 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                wDepositAmt = BookingResult.wDepositAmt
+                wDepositAmt = 0
             };
 
             actionBooking.pBookingFerryResult = new GetBookingFerryResult {

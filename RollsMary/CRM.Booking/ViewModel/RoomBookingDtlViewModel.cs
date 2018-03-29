@@ -1003,7 +1003,7 @@ namespace CRM.Booking.ViewModel {
                 __IsCheckAvailability = true;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU")) {
+                if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY")) {
                     IsShowCopy = Visibility.Visible;
                 }
 
@@ -3643,7 +3643,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffFollwedRid = pActionRoomBookingData.pBookingResult.wStaffFollwedRid;
                 BookingResultData.wStaffTelephone = pActionRoomBookingData.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = pActionRoomBookingData.pBookingResult.wOwnerAuthTelephone;
-                BookingResultData.wDepositAmt = pActionRoomBookingData.pBookingResult.wDepositAmt;
+                BookingResultData.wDepositAmt = 0;
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                         BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                         BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,

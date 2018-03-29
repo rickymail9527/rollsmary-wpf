@@ -949,7 +949,7 @@ namespace CRM.Booking.ViewModel {
                     StatusName = StatusLst.FirstOrDefault(x => x.Key == "P")?.Title;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    if (LoginInfo.RoleFunctionList.Any(x => x.wFunctionCd == FunctionCd && x.wActionType == "COPY" && x.wActionType != "MENU")) {
+                    if (LoginInfo.RoleFunctionList.Any(x => x.wFunctionCd == FunctionCd && x.wActionType == "COPY")) {
                         IsShowCopy = Visibility.Visible;
                     }
 
@@ -2494,7 +2494,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffFollwedRid = tempActionBookingShowTicketResultDataCopy.pBookingResult.wStaffFollwedRid;
                 BookingResultData.wStaffTelephone = tempActionBookingShowTicketResultDataCopy.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempActionBookingShowTicketResultDataCopy.pBookingResult.wOwnerAuthTelephone;
-                BookingResultData.wDepositAmt = tempActionBookingShowTicketResultDataCopy.pBookingResult.wDepositAmt;
+                BookingResultData.wDepositAmt = 0;
                 BookingResultData.wEventCodeRid = tempActionBookingShowTicketResultDataCopy.pBookingResult.wEventCodeRid;
                 BookingResultData.wTravePkgRid = tempActionBookingShowTicketResultDataCopy.pBookingResult.wTravePkgRid;
 

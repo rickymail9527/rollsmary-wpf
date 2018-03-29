@@ -1861,7 +1861,7 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested.TryParse<long>(),
                     wAsstBooker = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText ?? string.Empty,
                     wAssBookerTel = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn ?? string.Empty,
-                    wDepositAmt = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt,
+                    wDepositAmt = 0,
                     wDepositDebitDt = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
                     wUseTravelPkg = UcAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage ? 'Y' : 'N',
                     wTravePkgRid = UcAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage ? UcAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid.TryParse<long>() : 0,

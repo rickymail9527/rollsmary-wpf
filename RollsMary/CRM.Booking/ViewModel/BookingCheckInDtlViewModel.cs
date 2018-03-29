@@ -846,7 +846,7 @@ namespace CRM.Booking.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 // To get Check-In Service list data.
                 //暂时隐藏
-                if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU")) {
+                if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY")) {
                     IsShowCopy = Visibility.Visible;
                 }
 
@@ -2472,7 +2472,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffFollwedRid = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wStaffFollwedRid;
                 BookingResultData.wStaffTelephone = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wOwnerAuthTelephone;
-                BookingResultData.wDepositAmt = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wDepositAmt;
+                BookingResultData.wDepositAmt = 0;
                 // assign values to service counter user control
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,

@@ -509,7 +509,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     ////暂时隐藏
-                    if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU")) {
+                    if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY")) {
                         IsShowCopy = Visibility.Visible;
                     }
 
@@ -1448,7 +1448,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffFollwedRid = tempActionBookingRestaurantResultDataCopy.pBookingResult.wStaffFollwedRid;
                 BookingResultData.wStaffTelephone = tempActionBookingRestaurantResultDataCopy.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempActionBookingRestaurantResultDataCopy.pBookingResult.wOwnerAuthTelephone;
-                BookingResultData.wDepositAmt = tempActionBookingRestaurantResultDataCopy.pBookingResult.wDepositAmt;
+                BookingResultData.wDepositAmt = 0;
                 BookingResultData.wEventCodeRid = tempActionBookingRestaurantResultDataCopy.pBookingResult.wEventCodeRid;
                 BookingResultData.wTravePkgRid = tempActionBookingRestaurantResultDataCopy.pBookingResult.wTravePkgRid;
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,

@@ -755,7 +755,7 @@ namespace CRM.Booking.ViewModel {
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                     BookingLeadingResultData.wStartDt = DateTime.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY").Any()) {
                         IsShowCopy = Visibility.Visible;
                     }
                     ParamIn.bData = BookingLeadingResultData;
@@ -2015,7 +2015,7 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                wDepositAmt = BookingResultData.wDepositAmt
+                wDepositAmt = 0
             };
             actionBooking.pBookingLeadingResult = new GetBookingLeadingResult {
                 RowID = -1,

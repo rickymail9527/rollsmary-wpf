@@ -751,7 +751,7 @@ namespace CRM.Booking.ViewModel {
                 BookingTourResultData.wEndtDt = DateTime.Now;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                if (LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "COPY" && item.wActionType != "MENU"))
+                if (LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "COPY"))
                     IsShowCopy = Visibility.Visible;
 
                 GetDocumentByRefTableRt.pRefRID = BookingTourResultData.wBookingRid;
@@ -2326,7 +2326,7 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                wDepositAmt = BookingResultData.wDepositAmt
+                wDepositAmt = 0
             };
             actionBooking.pBookingTourResult = new GetBookingTourGuideResult {
                 RowID = -1,

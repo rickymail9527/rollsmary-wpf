@@ -1451,7 +1451,7 @@ namespace CRM.Booking.ViewModel {
                 wEndDate = DateTime.Now.Date;
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
                 //暂时隐藏
-                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY").Any()) {
                     IsShowCopy = Visibility.Visible;
                 }
                 IsEnable = false;
@@ -3272,7 +3272,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffFollwedRid = tempActionBookingTravelPackageResultDataCopy.pBookingResult.wStaffFollwedRid;
                 BookingResultData.wStaffTelephone = tempActionBookingTravelPackageResultDataCopy.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempActionBookingTravelPackageResultDataCopy.pBookingResult.wOwnerAuthTelephone;
-                BookingResultData.wDepositAmt = tempActionBookingTravelPackageResultDataCopy.pBookingResult.wDepositAmt;
+                BookingResultData.wDepositAmt = 0;
                 BookingResultData.wEventCodeRid = tempActionBookingTravelPackageResultDataCopy.pBookingResult.wEventCodeRid;
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,

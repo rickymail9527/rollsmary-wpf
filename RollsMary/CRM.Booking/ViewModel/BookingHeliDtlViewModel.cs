@@ -2943,7 +2943,7 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wStaffFollwedRid = tempActionBookingHelicopterResultDataCopy.pBookingResult.wStaffFollwedRid;
             BookingResultData.wStaffTelephone = tempActionBookingHelicopterResultDataCopy.pBookingResult.wStaffTelephone;
             BookingResultData.wOwnerAuthTelephone = tempActionBookingHelicopterResultDataCopy.pBookingResult.wOwnerAuthTelephone;
-            BookingResultData.wDepositAmt = tempActionBookingHelicopterResultDataCopy.pBookingResult.wDepositAmt;
+            BookingResultData.wDepositAmt = 0;
             BookingResultData.wEventCodeRid = tempActionBookingHelicopterResultDataCopy.pBookingResult.wEventCodeRid;
             BookingResultData.wTravePkgRid = tempActionBookingHelicopterResultDataCopy.pBookingResult.wTravePkgRid;
             await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,

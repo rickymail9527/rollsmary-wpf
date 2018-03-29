@@ -2867,7 +2867,7 @@ namespace CRM.Booking.ViewModel {
                     actionBookingPrivatePlaneDetail.pBookingResult.wStaffFollwedRid,
                     actionBookingPrivatePlaneDetail.pBookingResult.wStaffTelephone,
                     actionBookingPrivatePlaneDetail.pBookingResult.wOwnerAuthTelephone,
-                    actionBookingPrivatePlaneDetail.pBookingResult.wDepositAmt);
+                    0);
             }
         }
 

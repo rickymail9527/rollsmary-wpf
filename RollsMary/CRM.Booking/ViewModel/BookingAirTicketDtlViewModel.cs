@@ -913,7 +913,7 @@ namespace CRM.Booking.ViewModel {
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 //暂时隐藏
-                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY").Any()) {
                     IsShowCopy = Visibility.Visible;
                 }
                 PaymentMethod = BookingAirTicketResultData.wPaymentMethod;
@@ -3587,7 +3587,7 @@ namespace CRM.Booking.ViewModel {
                     tempActionBookingAirTicketResultDataCopy.pBookingResult.wDebitCustomerRid, tempActionBookingAirTicketResultDataCopy.pBookingResult.wApprovalAgentCodeIn,
                     tempActionBookingAirTicketResultDataCopy.pBookingResult.wAsstBookerEmail, tempActionBookingAirTicketResultDataCopy.pBookingResult.wDeptFollwedCd,
                     tempActionBookingAirTicketResultDataCopy.pBookingResult.wStaffFollwedRid, tempActionBookingAirTicketResultDataCopy.pBookingResult.wStaffTelephone,
-                    tempActionBookingAirTicketResultDataCopy.pBookingResult.wOwnerAuthTelephone, tempActionBookingAirTicketResultDataCopy.pBookingResult.wDepositAmt);
+                    tempActionBookingAirTicketResultDataCopy.pBookingResult.wOwnerAuthTelephone, 0);
             }
         }
 
