@@ -1,4 +1,5 @@
 ﻿1.sp:[RollsMary].[apiSet].[SUNMD_SetTripEvent] 
+     [RollsMary].[apiSet].[SUNMD_SetCustomEvent]
 
 2.insert data to mLookUp 
 
