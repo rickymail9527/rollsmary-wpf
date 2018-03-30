@@ -1130,5 +1130,103 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        #region MD接觸
+        public ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rtn.ReturnRowID = _info.SetProcessMDContactNotes(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+
+            return _rtn;
+        }
+
+        public GetRollTranInForPlaceByCageV2Rp GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt) {
+            GetRollTranInForPlaceByCageV2Rp _rp = new GetRollTranInForPlaceByCageV2Rp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetRollTranInForPlaceByCageV2(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentTypeRatioRp GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+            GetAgentTypeRatioRp _rp = new GetAgentTypeRatioRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentTypeRatio(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
+            GetMDContactNotesByRollTranNoRp _rp = new GetMDContactNotesByRollTranNoRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesByRollTranNo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt) {
+            GetAgent_ByKeyRp _rp = new GetAgent_ByKeyRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetAgent_ByKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public GetMDContactNotesDtlLstRp GetMDContactNotesDtlLst(GetMDContactNotesDtlLstRt pRt) {
+            GetMDContactNotesDtlLstRp _rp = new GetMDContactNotesDtlLstRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesDtlLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #endregion
+
     }
 }
