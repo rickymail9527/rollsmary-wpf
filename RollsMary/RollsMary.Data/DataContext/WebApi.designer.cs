@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class WebApiDataContext : System.Data.Linq.DataContext
 	{
 		
