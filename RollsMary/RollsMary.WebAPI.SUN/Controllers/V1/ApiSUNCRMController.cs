@@ -3,6 +3,7 @@ using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.Models;
 using System;
@@ -10,6 +11,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Data.Linq;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
 
@@ -1268,6 +1270,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<MeetUpComment_ColdCall> _coldCallList = new List<MeetUpComment_ColdCall>();
             List<MeetUpComment_Comp> _compList = new List<MeetUpComment_Comp>();
             List<MeetUpComment_MD_Contact> _mdContactList = new List<MeetUpComment_MD_Contact>();
+            List<SUNCRM_GetCRMContactResult> _conLst = new List<SUNCRM_GetCRMContactResult>();
+            List<MeetUpComment_CRM_Contact> _conDataLst = new List<MeetUpComment_CRM_Contact>();
 
 
             _rtn.Code = SuccessCode;
@@ -1290,19 +1294,26 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //Please replace SUNCRM_GetAgentMeetUp later
                     task_SUNCRM_GetAgentMeetUpV2.Start();
 
+                    //OP#17630 加新dataset:dating_dataset 20180330 branch: UAT_MDV2
+                    var task_SUNCRM_GetCRMContact = new Task<List<SUNCRM_GetCRMContactResult>>(() => _webApiInfo.SUNCRM_GetCRMContact(agent_codein, ref __errMsg));
+
+                    //Please replace SUNCRM_GetAgentMeetUp later
+                    task_SUNCRM_GetCRMContact.Start();
                     //Please replace SUNCRM_GetAgentMeetUp later
                     _list = task_SUNCRM_GetAgentMeetUpV2.Result;
-
-                    if (_list == null || _list.Count() == 0) {
+                    _conLst = task_SUNCRM_GetCRMContact.Result;
+                    if ((_list == null || _list.Count() == 0) && (_conLst == null || _conLst.Count() == 0)) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
                     _rtn.wAgentCodeIn = agent_codein;
                     GetMeetUpCommentlist(_list, out _coldCallList, out _compList, out _mdContactList);
+                    GetCRMContactList(_conLst, out _conDataLst);
                     _rtn.wColdCallDataset = _coldCallList;
                     _rtn.wCompDataset = _compList;
                     _rtn.wMDContactDataset = _mdContactList;
+                    _rtn.wCRM_ContactDataset = _conDataLst;
                 }
 
             } catch (Exception ex) {
@@ -1381,6 +1392,31 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
         }
 
+        private void GetCRMContactList(List<SUNCRM_GetCRMContactResult> rst, out List<MeetUpComment_CRM_Contact> pCRMContact) {
+            pCRMContact = new List<MeetUpComment_CRM_Contact>();
+            List<Option> _optLst = (from o in rst
+                                    where o.wType == "O"
+                                    select new Option() {
+                                        Key = o.wCategoryCd,
+                                        Title = o.wCategoryName
+                                    }).ToList();
+
+            pCRMContact = (from o in rst
+                           where o.wType == "D"
+                           select new MeetUpComment_CRM_Contact {
+                               wCategoryLst = GetCategoryLst(o.wCategoryCd, _optLst),
+                               wContactStatus = o.wContactStatus,
+                               wDateFrom = o.wDateFrom,
+                               wDateTo = o.wDateTo,
+                               wDeptCName = o.wDeptCName,
+                               wLocation = o.wLocation,
+                               wRefNo = o.wRefNo,
+                               wRegionName = o.wRegionName,
+                               wTitle = o.wTitle
+                           }).ToList();
+
+        }
+
         //Please replace SUNCRM_GetAgentMeetUp later
         private List<MeetUpComment_MD_Contact_Option> GetMeetUpComment_MD_Contact_Option(List<SUNCRM_GetAgentMeetUpV2Result> rst) {
             List<MeetUpComment_MD_Contact_Option> _lst = new List<MeetUpComment_MD_Contact_Option>();
@@ -1402,6 +1438,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _lst;
         }
 
+        private List<MeetUpComment_CRM_Contact_Category> GetCategoryLst(string categoryStrLst, List<Option> categoryOptionLst) {
+            List<MeetUpComment_CRM_Contact_Category> _rtnlst = new List<MeetUpComment_CRM_Contact_Category>();
+            List<string> codeStrLst = Regex.Split(categoryStrLst, ",").ToList();
+
+            foreach (var item in codeStrLst) {
+                _rtnlst.Add(new MeetUpComment_CRM_Contact_Category() { wCategoryName = categoryOptionLst.Where(r => r.Key == item).Select(s => s.Title).FirstOrDefault() });
+            }
+            return _rtnlst;
+        }
         #endregion GetAgentMeetUp
 
         #region 1.16 GetAgentPreferenceAndInterest

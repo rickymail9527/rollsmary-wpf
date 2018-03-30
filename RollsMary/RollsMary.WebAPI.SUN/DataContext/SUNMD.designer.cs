@@ -327,6 +327,13 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pContactTranRid, pLangCd);
 			return ((ISingleResult<SUNMD_GetAgentDatingUsrLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetCRMContact")]
+		public ISingleResult<SUNCRM_GetCRMContactResult> SUNCRM_GetCRMContact([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetCRMContactResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -6176,6 +6183,212 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wUpdByName != value))
 				{
 					this._wUpdByName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetCRMContactResult
+	{
+		
+		private string _wType;
+		
+		private string _wTitle;
+		
+		private string _wRefNo;
+		
+		private string _wLocation;
+		
+		private string _wCode;
+		
+		private string _wDeptCName;
+		
+		private string _wCategoryCd;
+		
+		private System.Nullable<System.DateTime> _wDateFrom;
+		
+		private System.Nullable<System.DateTime> _wDateTo;
+		
+		private string _wContactStatus;
+		
+		private string _wCategoryName;
+		
+		public SUNCRM_GetCRMContactResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(200)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="NVarChar(100)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30)")]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCName", DbType="NVarChar(50)")]
+		public string wDeptCName
+		{
+			get
+			{
+				return this._wDeptCName;
+			}
+			set
+			{
+				if ((this._wDeptCName != value))
+				{
+					this._wDeptCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryCd", DbType="VarChar(30)")]
+		public string wCategoryCd
+		{
+			get
+			{
+				return this._wCategoryCd;
+			}
+			set
+			{
+				if ((this._wCategoryCd != value))
+				{
+					this._wCategoryCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDateFrom", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDateFrom
+		{
+			get
+			{
+				return this._wDateFrom;
+			}
+			set
+			{
+				if ((this._wDateFrom != value))
+				{
+					this._wDateFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDateTo", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDateTo
+		{
+			get
+			{
+				return this._wDateTo;
+			}
+			set
+			{
+				if ((this._wDateTo != value))
+				{
+					this._wDateTo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactStatus", DbType="VarChar(20)")]
+		public string wContactStatus
+		{
+			get
+			{
+				return this._wContactStatus;
+			}
+			set
+			{
+				if ((this._wContactStatus != value))
+				{
+					this._wContactStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryName", DbType="NVarChar(50)")]
+		public string wCategoryName
+		{
+			get
+			{
+				return this._wCategoryName;
+			}
+			set
+			{
+				if ((this._wCategoryName != value))
+				{
+					this._wCategoryName = value;
 				}
 			}
 		}

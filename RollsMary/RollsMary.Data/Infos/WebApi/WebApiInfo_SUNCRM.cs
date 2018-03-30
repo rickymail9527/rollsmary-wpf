@@ -529,6 +529,26 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<SUNCRM_GetCRMContactResult> SUNCRM_GetCRMContact(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetCRMContactResult> _rtnList = new List<SUNCRM_GetCRMContactResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetCRMContact(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetCRMContact", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
         public List<SUNCRM_GetAgentShoppingRecordResult> SUNCRM_GetAgentShoppingRecord(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentShoppingRecordResult> _rtnList = new List<SUNCRM_GetAgentShoppingRecordResult>();
             try {
@@ -634,7 +654,6 @@ namespace RollsMary.Data.Infos.WebApi {
                     _rtnList = _dc.SUNCRM_GetAgentActivityDate(pAgentCodeIn, pDate, ref pErrCode, ref pMsg).ToList();
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                        pMsg = "OK";
                     }
                 }
             } catch (Exception _ex) {

@@ -1085,6 +1085,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "md_contact_dataset")]
         public List<MeetUpComment_MD_Contact> wMDContactDataset { get; set; }
 
+        //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+        [JsonProperty(PropertyName = "dating_dataset")]
+        public List<MeetUpComment_CRM_Contact> wCRM_ContactDataset { get; set; }
+
+		
         public AgentMeetUpModel() {
             Code = "";
             Message = "";
@@ -1171,6 +1176,41 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wMDContactValue { get; set; }
     }
 
+  //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+    public class MeetUpComment_CRM_Contact {
+        [JsonProperty(PropertyName = "title")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "refNo")]
+        public string wRefNo { get; set; }
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "deptCName")]
+        public string wDeptCName { get; set; }
+
+        [JsonProperty(PropertyName = "regionName")]
+        public string wRegionName { get; set; }
+
+        [JsonProperty(PropertyName = "dateFrom")]
+        public DateTime? wDateFrom { get; set; }
+
+        [JsonProperty(PropertyName = "dateTo")]
+        public DateTime? wDateTo { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatus")]
+        public string wContactStatus { get; set; }
+
+        [JsonProperty(PropertyName = "category")]
+        public List<MeetUpComment_CRM_Contact_Category> wCategoryLst { get; set; }
+    }
+
+    public class MeetUpComment_CRM_Contact_Category {
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+
+    }
     public class AgentPreferenceAndInterestModel : SUNApiResponseBase {
 
         [JsonProperty(PropertyName = "agent_codein")]
