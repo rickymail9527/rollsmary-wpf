@@ -1167,7 +1167,7 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region Del Record
-        private void DelItem(object pRecord) {
+        private async Task DelItem(object pRecord) {
             try {
                 GetPurchaseDtlLstResult _result = pRecord as GetPurchaseDtlLstResult;
                 _result.wUpdBy = (long)base.UpdateUserRid;
@@ -1180,7 +1180,7 @@ namespace CRM.Inventory.ViewModel {
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
                 _setRt.bIp = LoginInfo.wCurrentIp;
 
-                SetPurchaseDtlRp _setRp = __repository.SetPurchaseDtl(_setRt);
+                SetPurchaseDtlRp _setRp = await Task.Factory.StartNew(() => __repository.SetPurchaseDtl(_setRt));
 
                 if (!_setRp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Details - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
@@ -1362,7 +1362,7 @@ namespace CRM.Inventory.ViewModel {
             switch (pActionType) {
                 case "DELETE":
                     this.IsBusy = true;
-                    DelItem(pParam.bData);
+                    await DelItem(pParam.bData);
                     await this.LoadDetailData(CurrentRid);
                     this.IsBusy = false;
 
