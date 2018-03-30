@@ -2155,6 +2155,7 @@ namespace CRM.Booking.ViewModel {
 
                 if (_param.bPageActionType.Equals("AddPassengerInfoPageGridDetails") && _param.bData != null) {
                     BindPersonDetails(_param);
+                    UpdatePassengerStatus(BookingFerryResult.wBookingStatus);
                 }
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
@@ -3085,8 +3086,8 @@ namespace CRM.Booking.ViewModel {
 
             if (BookingFerryResult != null) {
                 _ucPassengerInfoModel.BookingRid = BookingFerryResult.wBookingRid;
-                _ucPassengerInfoModel.BookingStatus = BookingFerryResult.wBookingStatus.ToString();
-                _ucPassengerInfoModel.BookingClientStatus = BookingFerryResult.wBookingStatus.ToString();
+                _ucPassengerInfoModel.BookingStatus = BookingFerryResult.wBookingStatus;
+                _ucPassengerInfoModel.BookingClientStatus = BookingFerryResult.wBookingStatus;
             }
             return _ucPassengerInfoModel;
         }
@@ -3200,6 +3201,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentInProgress = false;
                 IsPaymentMethod_DC = false;
                 IsBookingCompleted = true;
+                IsClientEnable = false;
                 //Service Counter Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
@@ -3228,6 +3230,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentInProgress = false;
                 IsPaymentMethod_DC = false;
                 IsBookingCompleted = false;
+                IsClientEnable = false;
                 IsTicketCollectionEnable = false;
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
@@ -3256,6 +3259,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentInProgress = false;
                 IsPaymentMethod_DC = false;
                 IsBookingCompleted = false;
+                IsClientEnable = false;
                 IsTicketCollectionEnable = false;
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
