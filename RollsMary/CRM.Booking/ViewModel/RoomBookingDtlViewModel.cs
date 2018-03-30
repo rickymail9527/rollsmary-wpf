@@ -3871,7 +3871,13 @@ namespace CRM.Booking.ViewModel {
                 if (result.wAction == "ECI" || result.wAction == "ECO" || result.wAction == "LC" || result.wAction == "EX") {
                     _action = result.wAction;
                 }
-                _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+
+                if (RoomBookingDetailsResultData.wGetKeyMethod == "1") {       // Service Department Code
+                    _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+                } else if (RoomBookingDetailsResultData.wGetKeyMethod == "2") {  // Hotel Front Desk Code
+                    _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_HOTELCOLLECTKEY_" + _action;
+                }
+
                 CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
                     bData = _smsPreviewModel,
                     bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
