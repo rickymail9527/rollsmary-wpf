@@ -2384,6 +2384,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wHasManila = _mainResult.wHasManila;
                         _rtn.wHasKorea = _mainResult.wHasKorea;
                         _rtn.wHasVietnam = _mainResult.wHasVietnam;
+                        _rtn.wHasCambodia = _mainResult.wHasCambodia;
                         _rtn.wHasForeign = _mainResult.wHasForeign;
                         _rtn.wHasCNY = _mainResult.wHasCNY;
 
@@ -2469,6 +2470,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.wHasMacau = 'N';
                     _rtn.wHasManila = 'N';
                     _rtn.wHasVietnam = 'N';
+                    _rtn.wHasCambodia = 'N';
                     _rtn.wHasCNY = 'N';
 
                     if (_list.Where(s => s.wLocation == "australia" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
@@ -2483,6 +2485,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wHasManila = 'Y';
                     if (_list.Where(s => s.wLocation == "vietnam" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
                         _rtn.wHasVietnam = 'Y';
+                    if (_list.Where(s => s.wLocation == "cambodia" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasCambodia = 'Y';
                     if (_list.Where(s => ((s.wHasCNY ?? 'N') == 'Y')).Any())
                         _rtn.wHasCNY = 'Y';
 

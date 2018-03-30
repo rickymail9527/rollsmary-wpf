@@ -477,6 +477,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "hasVietnam")]
         public char wHasVietnam { get; set; }
 
+        [JsonProperty(PropertyName = "hasCambodia")]
+        public char wHasCambodia { get; set; }
+
         [JsonProperty(PropertyName = "hasForeign")]
         public char wHasForeign { get; set; }
 
@@ -1613,6 +1616,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "hasVietnam")]
         public char? wHasVietnam { get; set; }
+
+        [JsonProperty(PropertyName = "hasCambodia")]
+        public char? wHasCambodia { get; set; }
 
         [JsonProperty(PropertyName = "hasForeign")]
         public char? wHasForeign { get; set; }

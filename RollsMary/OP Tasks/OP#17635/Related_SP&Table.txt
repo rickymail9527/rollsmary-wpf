@@ -1,0 +1,21 @@
+﻿1.sp:[RollsMary].[apiSet].[SUNMD_SetTripEvent] 
+
+2.insert data to mLookUp 
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mLookUp WHERE wType = 'CRM_REGION_MAP' AND wCode = 'CBD')
+BEGIN
+	INSERT INTO dbo.mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
+	VALUES  ('CRM_REGION_MAP', -- wType - varchar(15)
+	         'CBD', -- wCode - varchar(30)
+	         1, -- wSeqNo - smallint
+	         N'camb01', -- wTitle - nvarchar(50)
+	         N'柬埔寨- CRM REGION Mapping Mary LocationGroup', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         )
+END
