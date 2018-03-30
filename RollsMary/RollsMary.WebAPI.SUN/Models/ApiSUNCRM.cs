@@ -1043,6 +1043,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
 
+        [JsonProperty(PropertyName = "referNo")]
+        public string wRefNo { get; set; }
+
         [JsonProperty(PropertyName = "rowId")]
         public long rowId { get; set; }
 

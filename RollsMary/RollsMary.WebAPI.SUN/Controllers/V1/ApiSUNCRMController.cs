@@ -1241,6 +1241,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             foreach (SUNCRM_GetAgentCommentResult _m in rst) {
 
                 lst.Add(new comment_list() {
+                    wRefNo = _m.wRefNo,
                     wStatus = _m.wStatus,
                     wContent = _m.wContent,
                     wCrtBy = _m.wCrtCName,
