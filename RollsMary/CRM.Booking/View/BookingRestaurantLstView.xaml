@@ -100,7 +100,16 @@
                         <!--  低消費用  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wMinCharge, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryMinCharge}" />
                         <!--  備註  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="300"
+                                        Text="{Binding wRemark}"
+                                        TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <!--  狀態原因  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='RESTAURANT_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  建立日期  -->
