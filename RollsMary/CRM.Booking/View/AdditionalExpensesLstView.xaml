@@ -82,10 +82,13 @@
                         <!--  付款方式  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                         <!--  備註  -->
-                        <GridViewColumn Width="200" Header="{x:Static lang:Lang.txtQueryRemark}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Width="300"
+                                        Text="{Binding wRemark}" 
+                                        TextWrapping="Wrap"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
