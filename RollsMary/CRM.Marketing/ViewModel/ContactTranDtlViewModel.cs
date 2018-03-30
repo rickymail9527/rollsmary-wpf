@@ -48,7 +48,7 @@ namespace CRM.Marketing.ViewModel {
         private GetContactTranResult __contactTranResultData;
         private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
-
+        private string _oldApproverName;
         #endregion
 
         #region "getter / setter"
@@ -445,7 +445,7 @@ namespace CRM.Marketing.ViewModel {
                 if (!string.IsNullOrEmpty(value?.Key)) {
                     var tempAllUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(value.Key, "", LoginInfo.wUsrSysLang);
                     if (tempAllUsersLists?.Count() > 0) {
-                        ApproverLst = new ObservableCollection<Option>(tempAllUsersLists.Select(lst => new Option { Key = lst.RowID.ToString(), Title = lst.wCName }));
+                        ApproverLst = new ObservableCollection<Option>(tempAllUsersLists.Where(x => x.wStatus == "ACTIVE").Select(lst => new Option { Key = lst.RowID.ToString(), Title = lst.wCName }));
                     }
                 }
             }
@@ -463,7 +463,9 @@ namespace CRM.Marketing.ViewModel {
             get { return this.__selectedApprover; }
             set {
                 Set(() => SelectedApprover, ref __selectedApprover, value);
-                if (ContactTranResultData != null) { ContactTranResultData.wApprover = value != null ? Convert.ToInt64(value.Key) : 0; }
+                if (ContactTranResultData != null && !string.IsNullOrEmpty(ApproverName) && value != null) {
+                    ContactTranResultData.wApprover = value != null ? Convert.ToInt64(value.Key) : 0;
+                }
             }
         }
         private Option __selectedRegion;
@@ -799,7 +801,7 @@ namespace CRM.Marketing.ViewModel {
                 }
             }
             //批准經理
-            if (SelectedApprover == null) {
+            if (SelectedApprover == null && (ApproverName != _oldApproverName)) {
                 if (!string.IsNullOrWhiteSpace(ApproverName) && ApproverLst?.Count > 0) {
                     if (ApproverLst.Count(obj => obj.Title == ApproverName) == 0) {
                         ApproverName = string.Empty;
@@ -1021,6 +1023,7 @@ namespace CRM.Marketing.ViewModel {
                 if (SelectedApprover == null && ContactTranResultData.wApprover > 0) {
                     ApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
                 }
+                _oldApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
                 //給類型賦值 
                 if (!string.IsNullOrEmpty(ContactTranResultData?.wCategoryCd) && CategoryLst?.Count > 0) {
                     string[] arrTemp = ContactTranResultData.wCategoryCd.Split(',');
@@ -1144,7 +1147,7 @@ namespace CRM.Marketing.ViewModel {
             if (SelectedAdviceRefNo == null) {
                 ContactTranResultData.wAdviceRid = 0;
             }
-            if (SelectedApprover == null) {
+            if (SelectedApprover == null && (ApproverName != _oldApproverName)) {
                 ContactTranResultData.wApprover = 0;
             }
 
