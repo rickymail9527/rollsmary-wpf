@@ -2821,22 +2821,20 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails result) {
-            ActionBookingAdditionalExpensesRt _rt = new ActionBookingAdditionalExpensesRt();
-            _rt.pAdditionalExpenseResult = new GetAdditionalExpenseResult();
+            var _rt = new ActionBookingAdditionalExpensesRt();
 
             Utils.SetAdditionalExpensesDetailsForDelete(result, ref _rt);
-            _rt.pVoucherLst = Utils.LoadVoucherForDelete(result.wBookingRefRid, __repository)?.ToArray();
             _rt.bActionType = 'D';
-            _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bNonceToken = __nonceGuid;
+            _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bIp = LoginInfo.wCurrentIp;
 
-            var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingId, ActionType.DELETE));
+            var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }
 
-            LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(result.wBookingRefRid)));
+            LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingTourResultData.wBookingRid)));
 
             SetAdditionalFee();
         }

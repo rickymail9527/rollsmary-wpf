@@ -3973,6 +3973,12 @@ namespace CRM.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookingEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookingStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4024,6 +4030,32 @@ namespace CRM.Master.MasterService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookingEndDate {
+            get {
+                return this.wBookingEndDateField;
+            }
+            set {
+                if ((this.wBookingEndDateField.Equals(value) != true)) {
+                    this.wBookingEndDateField = value;
+                    this.RaisePropertyChanged("wBookingEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookingStartDate {
+            get {
+                return this.wBookingStartDateField;
+            }
+            set {
+                if ((this.wBookingStartDateField.Equals(value) != true)) {
+                    this.wBookingStartDateField = value;
+                    this.RaisePropertyChanged("wBookingStartDate");
                 }
             }
         }
@@ -16072,6 +16104,12 @@ namespace CRM.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookingEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookingStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16132,6 +16170,32 @@ namespace CRM.Master.MasterService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookingEndDate {
+            get {
+                return this.wBookingEndDateField;
+            }
+            set {
+                if ((this.wBookingEndDateField.Equals(value) != true)) {
+                    this.wBookingEndDateField = value;
+                    this.RaisePropertyChanged("wBookingEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookingStartDate {
+            get {
+                return this.wBookingStartDateField;
+            }
+            set {
+                if ((this.wBookingStartDateField.Equals(value) != true)) {
+                    this.wBookingStartDateField = value;
+                    this.RaisePropertyChanged("wBookingStartDate");
                 }
             }
         }
@@ -16361,6 +16425,12 @@ namespace CRM.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookingEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookingStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16418,6 +16488,32 @@ namespace CRM.Master.MasterService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookingEndDate {
+            get {
+                return this.wBookingEndDateField;
+            }
+            set {
+                if ((this.wBookingEndDateField.Equals(value) != true)) {
+                    this.wBookingEndDateField = value;
+                    this.RaisePropertyChanged("wBookingEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookingStartDate {
+            get {
+                return this.wBookingStartDateField;
+            }
+            set {
+                if ((this.wBookingStartDateField.Equals(value) != true)) {
+                    this.wBookingStartDateField = value;
+                    this.RaisePropertyChanged("wBookingStartDate");
                 }
             }
         }

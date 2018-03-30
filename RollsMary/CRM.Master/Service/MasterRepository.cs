@@ -1563,62 +1563,23 @@ namespace CRM.Master.Service {
         }
         #endregion
         #region Event
-        public async Task<GetEventLstRp> GetEventLstAsync(GetEventLstRt GetRt) {
-            GetEventLstRp _rtn = new GetEventLstRp();
+
+        public GetEventLstRp GetEventLst(GetEventLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetEventLstAsync(GetRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetEventLst(pRt);
             }
-            return _rtn;
         }
 
-        public GetEventLstRp GetEventLst(GetEventLstRt GetRt) {
-            GetEventLstRp _rtn = new GetEventLstRp();
+        public GetEventRp GetEvent(GetEventRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetEventLst(GetRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetEvent(pRt);
             }
-            return _rtn;
-        }
-        public async Task<GetEventRp> GetEventAsync(GetEventRt GetRt) {
-            GetEventRp _rtn = new GetEventRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetEventAsync(GetRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
         }
 
-        public GetEventRp GetEvent(GetEventRt GetRt) {
-            GetEventRp _rtn = new GetEventRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetEvent(GetRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
         public SetEventRp SetEvent(SetEventRt pRt, ActionType pType) {
-            SetEventRp _rtn = new SetEventRp();
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetEvent(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.SetEvent(pRt, pType);
             }
-            return _rtn;
         }
         #endregion
     }

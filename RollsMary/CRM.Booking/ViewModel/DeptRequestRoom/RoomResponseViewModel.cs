@@ -7,11 +7,11 @@ using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -25,6 +25,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private RoomResponseModel __editRoomResponse;
         private List<RoomResponseModel> __editRoomResponseHistory = new List<RoomResponseModel>();
 
+        // eDeptReqRoom.RowID
         public long DeptRequestRoomRid { get; set; }
         public string RequestNo { get; set; }
         public long? HotelRid { get; set; }
@@ -157,33 +158,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         #region Events
-        public void SelectedHotelChanged(RoomResponseModel RoomResponse, string HotelName, IEnumerable<Option> HotelLst) {
-            if (!string.IsNullOrWhiteSpace(HotelName)) {
-                if (RoomResponse.HotelRid == null)
-                    RoomResponse.HotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Key, HotelName, true) == 0 || string.Compare(item.Title, HotelName, true) == 0)?.KeyID;
-                else {
-                    var hotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Key, HotelName, true) == 0)?.KeyID;
-                    if (hotelRid == null)
-                        hotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Title, HotelName, true) == 0)?.KeyID;
-
-                    if (hotelRid != null)
-                        RoomResponse.HotelRid = hotelRid;
-                }
-            }
-        }
-
-        public void SelectedHotelRoomChanged(RoomResponseModel RoomResponse, string HotelRoomName, IEnumerable<Option> HotelRoomLst) {
-            if (!string.IsNullOrWhiteSpace(HotelRoomName)) {
-                if (RoomResponse.RoomTypeRid == null)
-                    RoomResponse.RoomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Key, HotelRoomName, true) == 0 || string.Compare(item.Title, HotelRoomName, true) == 0)?.KeyID;
-                else {
-                    var roomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Key, HotelRoomName, true) == 0)?.KeyID;
-                    if (roomTypeRid == null)
-                        roomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Title, HotelRoomName, true) == 0)?.KeyID;
-
-                    if (roomTypeRid != null)
-                        RoomResponse.RoomTypeRid = roomTypeRid;
-                }
+        public void OnLoaded(RoomResponseModel RoomResponse) {
+            if (RoomResponse != null) {
+                RoomResponse.PropertyChanged -= OnPropertyChanged;
+                RoomResponse.PropertyChanged += OnPropertyChanged;
             }
         }
 
@@ -314,14 +292,54 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            var _roomResponse = sender as RoomResponseModel;
+            if (_roomResponse != null) {
+                switch (e.PropertyName) {
+                    case nameof(_roomResponse.RoomTypeRid):
+                    case nameof(_roomResponse.CheckInDate):
+                    case nameof(_roomResponse.CheckOutDate):
+                        this.LoadHotelRoomAmount(_roomResponse);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void LoadHotelRoomAmount(RoomResponseModel RoomResponse) {
+            var _roomResponse = RoomResponse;
+            if (_roomResponse?.IsEdit == true) {
+                if (_roomResponse.RoomTypeRid > 0 && _roomResponse.CheckInDate != null && _roomResponse.CheckOutDate != null) {
+                    GetDeptReqRoomHotelDailyLstRp _rp = null;
+
+                    BgWorker.DoWork(() => {
+                        var _rt = new GetDeptReqRoomHotelDailyLstRt {
+                            pHotemRoomRid = _roomResponse.RoomTypeRid.Value,
+                            pStartDate = _roomResponse.CheckInDate.Value,
+                            pEndDate = _roomResponse.CheckOutDate.Value
+                        };
+
+                        _rp = this.__repositoty.GetDeptReqRoomHotelDailyLst(_rt);
+                    }, () => {
+                        if (_rp?.wLst?.Length > 0) {
+                            _roomResponse.TotalAmount = _rp.wLst.Sum(item => item.wRoomPrice + item.wBreakfastPrice);
+                        } else {
+                            _roomResponse.TotalAmount = 0;
+                        }
+                    });
+                }
+            }
+        }
+
         private SetDeptResponseRoomRp SaveDeptResponseRoom(RoomResponseModel pRoomResponse, char pActionType) {
             try {
                 var _rt = new SetDeptResponseRoomRt {
-                    pReturnResultSet = 'Y',
+                    pReturnResult = 'Y',
                     bActionType = pActionType,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp,
-                    pSetDeptRespRoomModel = new[] { this.ConvertToSetDeptResponseRoomResult(pRoomResponse, pActionType) }
+                    pDeptRespRoomLst = new[] { this.ConvertToSetDeptResponseRoomResult(pRoomResponse, pActionType) }
                 };
 
                 return this.__repositoty.SetDeptResponseRoom(_rt);
@@ -343,6 +361,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wStartDate = pRoomResponse.CheckInDate.GetValueOrDefault(),
                 wEndDate = pRoomResponse.CheckOutDate.GetValueOrDefault(),
                 wRemark = pRoomResponse.Remark,
+                wTotalAmount = pRoomResponse.TotalAmount,
+                wIsApproved = pRoomResponse.IsApproved,
                 wRepStatus = pRoomResponse.ResponseStatus ?? "P",
                 wStatus = pActionType == 'I' ? "A" : pRoomResponse.Status,
                 wCrtBy = pActionType == 'I' ? this.UpdateUserRid.GetValueOrDefault(0) : pRoomResponse.CrtByRid,
@@ -355,14 +375,16 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private RoomResponseModel ConvertToRoomResponseModel(GetDeptResponseRoomLstResult pResult) {
             return pResult == null ? null : new RoomResponseModel(pResult.wDeptReqRoomRid) {
                 RowId = pResult.RowID,
-                BigBedRoomAmt = pResult.wBigBedCount ?? 0,
-                DoubleBedRoomAmt = pResult.wTwinBedCount ?? 0,
-                SuiteRoomAmt = pResult.wSetRoomCount ?? 0,
+                BigBedRoomAmt = pResult.wBigBedCount,
+                DoubleBedRoomAmt = pResult.wTwinBedCount,
+                SuiteRoomAmt = pResult.wSetRoomCount,
                 CheckInDate = pResult.wStartDate,
                 CheckOutDate = pResult.wEndDate,
                 HotelRid = pResult.wHotelRid,
                 RoomTypeRid = pResult.wRoomRid,
                 Remark = pResult.wRemark,
+                TotalAmount = pResult.wTotalAmount,
+                IsApproved = pResult.wIsApproved,
                 ResponseStatus = pResult.wRepStatus,
                 CrtByRid = pResult.wCrtBy,
                 CrtByName = "",

@@ -3127,28 +3127,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails pRecord) {
-            AdditionalExpensesDetails result = pRecord;
-            ObservableCollection<SeteVoucherResult> _voucherLstData = VoucherLstData;
-            //VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-            ActionBookingAdditionalExpensesRt _rt = new ActionBookingAdditionalExpensesRt();
-            ActionBookingAdditionalExpensesRt ActionAdditionalExpensesResultData = new ActionBookingAdditionalExpensesRt() { bIp = LoginInfo.wCurrentIp };
-            ActionAdditionalExpensesResultData.pAdditionalExpenseResult = new GetAdditionalExpenseResult();
+        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails result) {
+            var _rt = new ActionBookingAdditionalExpensesRt();
 
-            Utils.SetAdditionalExpensesDetailsForDelete(result, ref ActionAdditionalExpensesResultData);
-            //VoucherLstData = Utils.LoadVoucherForDelete(result.wBookingRefRid, __repository);
-            _voucherLstData = Utils.LoadVoucherForDelete(result.wBookingRefRid, __repository);
-            if (_voucherLstData != null && _voucherLstData.Count > 0) {
-                ActionAdditionalExpensesResultData.pVoucherLst = VoucherLstData.ToArray();
-                VoucherLstData = _voucherLstData;
-            }
-            _rt = ActionAdditionalExpensesResultData;
+            Utils.SetAdditionalExpensesDetailsForDelete(result, ref _rt);
             _rt.bActionType = 'D';
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bNonceToken = __nonceGuid;
             _rt.bIp = LoginInfo.wCurrentIp;
 
-            var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingId, ActionType.DELETE));
+            var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }

@@ -14,6 +14,14 @@ namespace CRM.Booking.Provider {
             RouteLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(isIncludeTerminate: false);
         }
 
+        public FerryRouteSuggestionProvider() {
+
+        }
+
+        public FerryRouteSuggestionProvider(IEnumerable<Option> routeLst) {
+            RouteLst = routeLst;
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return RouteLst;
 

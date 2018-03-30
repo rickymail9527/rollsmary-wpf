@@ -128,8 +128,11 @@ namespace CRM.Booking.Helper {
         }
 
         public static void SetAdditionalExpensesDetailsForDelete(AdditionalExpensesDetails result, ref ActionBookingAdditionalExpensesRt actionAdditionalExpensesResult) {
+            actionAdditionalExpensesResult.pAdditionalExpenseResult = new GetAdditionalExpenseResult();
             actionAdditionalExpensesResult.pAdditionalExpenseResult.RowID = result.RowID;
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wBookingRefRid = result.wBookingRefRid;
             actionAdditionalExpensesResult.pAdditionalExpenseResult.wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL";
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wOldBookingStatus = result.wBookingStatus;
 
             actionAdditionalExpensesResult.pAdditionalExpenseResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
             actionAdditionalExpensesResult.pAdditionalExpenseResult.wStatus = 'T';
@@ -137,7 +140,7 @@ namespace CRM.Booking.Helper {
             actionAdditionalExpensesResult.pAdditionalExpenseResult.wIsUseBlackCard = result.wIsUseBlackCard;
 
             actionAdditionalExpensesResult.pBookingResult = new SetBookingResult();
-            actionAdditionalExpensesResult.pBookingResult.RowID = result.wBookingId;
+            actionAdditionalExpensesResult.pBookingResult.RowID = result.wBookingRefRid;
             actionAdditionalExpensesResult.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
             actionAdditionalExpensesResult.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
         }

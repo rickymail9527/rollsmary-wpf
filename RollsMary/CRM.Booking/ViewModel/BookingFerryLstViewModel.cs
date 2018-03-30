@@ -426,7 +426,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private async Task LoadData() {

@@ -3050,6 +3050,12 @@ namespace CRM.Booking.Service {
                 return _client.GetDeptRequestRoomByRowId(pRt);
             }
         }
+
+        public GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetDeptReqRoomHotelDailyLst(pRt);
+            }
+        }
         #endregion
     }
 }

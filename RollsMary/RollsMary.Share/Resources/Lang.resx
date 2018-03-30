@@ -26347,4 +26347,22 @@
   <data name="txtMaxSMSRoomID" xml:space="preserve">
     <value>SMSRoomID 超出範圍，請重新輸入</value>
   </data>
+  <data name="txtIsApproved" xml:space="preserve">
+    <value>已批核</value>
+  </data>
+  <data name="txtBookingStartDate" xml:space="preserve">
+    <value>預訂開始日期</value>
+  </data>
+  <data name="txtBookingEndDate" xml:space="preserve">
+    <value>預訂截止日期</value>
+  </data>
+  <data name="txtBookingDeptRoomNotStart" xml:space="preserve">
+    <value>特別日子《{0}》活動尚未開始{1}</value>
+  </data>
+  <data name="txtBookingDeptRoomHasEnd" xml:space="preserve">
+    <value>特別日子《{0}》活動已結束{1}</value>
+  </data>
+  <data name="txtMissingDialAgentCodeIn" xml:space="preserve">
+    <value>沒有聯繫人</value>
+  </data>
 </root>

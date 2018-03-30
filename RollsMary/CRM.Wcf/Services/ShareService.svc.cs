@@ -331,6 +331,22 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt) {
+            var _rp = new GetUserByRowIdRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetUserByRowId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #endregion
 
         #region Document

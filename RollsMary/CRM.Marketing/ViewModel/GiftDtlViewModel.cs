@@ -378,7 +378,7 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => wDepartment, ref __wDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wDepartment)) {
-                        var tempMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        var tempMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                         if (tempMUsersLists != null && tempMUsersLists.Count() > 0) {
                             StaffLst = tempMUsersLists;
                             __tmpStaffLst = StaffLst.Select(s => s).ToList();
@@ -391,7 +391,7 @@ namespace CRM.Marketing.ViewModel {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wDepartment)) {
-                    var pMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    var pMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                     if (pMUsersLists != null && pMUsersLists.Count() > 0) {
                         StaffLst = pMUsersLists;
                         __tmpStaffLst = StaffLst.Select(s => s).ToList();

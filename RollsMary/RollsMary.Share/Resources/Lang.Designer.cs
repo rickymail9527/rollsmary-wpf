@@ -18972,6 +18972,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特別日子《{0}》活動已結束{1}.
+        /// </summary>
+        public static string txtBookingDeptRoomHasEnd {
+            get {
+                return ResourceManager.GetString("txtBookingDeptRoomHasEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特別日子《{0}》活動尚未開始{1}.
+        /// </summary>
+        public static string txtBookingDeptRoomNotStart {
+            get {
+                return ResourceManager.GetString("txtBookingDeptRoomNotStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預訂截止日期.
+        /// </summary>
+        public static string txtBookingEndDate {
+            get {
+                return ResourceManager.GetString("txtBookingEndDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 直升機票訂務.
         /// </summary>
         public static string txtBookingHeli {
@@ -19031,6 +19058,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBookingSMS {
             get {
                 return ResourceManager.GetString("txtBookingSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預訂開始日期.
+        /// </summary>
+        public static string txtBookingStartDate {
+            get {
+                return ResourceManager.GetString("txtBookingStartDate", resourceCulture);
             }
         }
         
@@ -29688,6 +29724,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已批核.
+        /// </summary>
+        public static string txtIsApproved {
+            get {
+                return ResourceManager.GetString("txtIsApproved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已獲授權轉帳.
         /// </summary>
         public static string txtIsAuthorized {
@@ -33797,6 +33842,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMinutes {
             get {
                 return ResourceManager.GetString("txtMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒有聯繫人.
+        /// </summary>
+        public static string txtMissingDialAgentCodeIn {
+            get {
+                return ResourceManager.GetString("txtMissingDialAgentCodeIn", resourceCulture);
             }
         }
         

@@ -205,6 +205,22 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Service Counter mUser
+        public List<GetUserByRowIdResult> GetUserByRowId(GetUserByRowIdRt pRt, ref string pMsg) {
+            List<GetUserByRowIdResult> _rtnLst = null;
+            try {
+                using (var _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetUserByRowId(pRt.pUserRid, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetUserByRowId", e);
+                throw e;
+            }
+        }
+
         public List<GetUsers_ByDeptResult> GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt, ref string pMsg) {
             List<GetUsers_ByDeptResult> _rtnList = null;
             try {

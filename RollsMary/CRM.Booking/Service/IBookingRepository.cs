@@ -726,6 +726,8 @@ namespace CRM.Booking.Service {
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
 
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt);
         #endregion
     }
 }

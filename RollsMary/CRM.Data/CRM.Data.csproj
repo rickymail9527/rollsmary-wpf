@@ -298,6 +298,7 @@
     <Compile Include="RequestModels\Booking\GetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferLst_UserControlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCheckInServiceRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomHotelDailyLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
@@ -670,6 +671,7 @@
     <Compile Include="RequestModels\Share\GetSMSHistory_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetUnqualifiedLstRt.cs" />
     <Compile Include="RequestModels\Share\GetUnqualifiedRt.cs" />
+    <Compile Include="RequestModels\Share\GetUserByRowIdRt.cs" />
     <Compile Include="RequestModels\Share\GetVoucher_ShareRt.cs" />
     <Compile Include="RequestModels\Master\SetRestaurantSettingRt.cs" />
     <Compile Include="RequestModels\Master\SetShiftHandoverDetailsRt.cs" />
@@ -725,7 +727,7 @@
     <Compile Include="RequestModels\Master\GetNonTeamMemberListRt.cs" />
     <Compile Include="RequestModels\Booking\GetShopRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberListRt.cs" />
-    <Compile Include="RequestModels\Share\GetMUsers_ByDept_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetUsers_ByDept_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheet_ShareRt.cs" />
     <Compile Include="RequestModels\Other\SetAgentFollowUpDtlRt.cs" />
     <Compile Include="RequestModels\Other\SetAgentFollowUpRt.cs" />

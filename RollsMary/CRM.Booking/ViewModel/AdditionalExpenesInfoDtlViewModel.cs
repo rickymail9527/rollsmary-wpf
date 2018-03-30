@@ -48,10 +48,9 @@ namespace CRM.Booking.ViewModel {
         private const string __errorMessageFormat = "Additional Expense Detail {0} - {1}";
         private string __nonceGuid = Guid.NewGuid().ToString();
 
-        private long? __bookingRid = null;
         // SMS
         private long? __originalBookingRid = null;
-        private string __originalBookingStatus = string.Empty;
+        private string __originalBookingStatus = "P";
 
         private GetAdditionalExpenseByBookingRefRidResult __oldAdditionalExpenseResult;
         private ObservableCollection<VoucherDetails> __oldVoucherLst;
@@ -443,7 +442,7 @@ namespace CRM.Booking.ViewModel {
                 var _rt = new ActionBookingAdditionalExpensesRt();
                 _rt.pBookingResult = SetBookingResult(result);
                 _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result);
-                _rt.pVoucherLst = await Task.Factory.StartNew(() => LoadVoucher(result.wBookingRefRid));
+                _rt.pVoucherLst = null;
                 _rt.bActionType = 'D';
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -1109,9 +1108,9 @@ namespace CRM.Booking.ViewModel {
         private GetAdditionalExpenseResult SetAdditionalExpenseResult(GetAdditionalExpenseByBookingRefRidResult result) {
             return result == null ? null : new GetAdditionalExpenseResult {
                 RowID = result.RowID,
-                wBookingRid = result.wBookingRid,
                 wBookingRefRid = result.wBookingRefRid,
                 wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
+                wOldBookingStatus = result.wBookingStatus,
                 wStatus = 'T',
                 wIsUseBlackCard = 'N',
                 wUpdBy = base.UpdateUserRid ?? 0,
