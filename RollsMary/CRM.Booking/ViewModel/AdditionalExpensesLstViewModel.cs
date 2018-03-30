@@ -489,9 +489,6 @@ namespace CRM.Booking.ViewModel {
                 try {
                     this.IsBusy = true;
 
-                    var _voucherRp = await Task.Factory.StartNew(() => LoadVoucher(result.wBookingRefRid));
-                    var _voucherLst = this.LoadVocherCallback(_voucherRp);
-
                     var _rt = new ActionBookingAdditionalExpensesRt() {
                         bActionType = 'D',
                         bNonceToken = __nonceGuid,
@@ -500,7 +497,7 @@ namespace CRM.Booking.ViewModel {
                     };
                     _rt.pBookingResult = SetBookingResult(result);
                     _rt.pAdditionalExpenseResult = SetAdditionalExpensesResult(result);
-                    _rt.pVoucherLst = _voucherLst;
+                    _rt.pVoucherLst = null;
 
                     var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                     if (_rp.msg != "OK") {
@@ -516,29 +513,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GeteVoucherRp LoadVoucher(long pBookingRid) {
-            var _rt = new GeteVoucherRt {
-                pwBookingRid = pBookingRid,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            return __repository.GeteVoucher(_rt);
-        }
-
-        private SeteVoucherResult[] LoadVocherCallback(GeteVoucherRp _rp) {
-            return _rp?.wLst?.Select(item => new SeteVoucherResult {
-                RowID = item.RowID,
-                wBookingRid = item.wBookingRid,
-                wVoucherRid = item.wVoucherRid,
-                wStatus = "T",
-                wUpdBy = item.wUpdBy
-            }).ToArray();
-        }
-
         private GetAdditionalExpenseResult SetAdditionalExpensesResult(GetAdditionalExpenseLstResult result) {
             return result == null ? null : new GetAdditionalExpenseResult {
                 RowID = result.RowID,
+                wBookingRefRid = result.wBookingRefRid,
                 wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
+                wOldBookingStatus = result.wBookingStatus,
                 wStatus = 'T',
                 wUpdBy = base.UpdateUserRid ?? 0,
                 wUpdDt = RollsMary.Share.Utils.Now

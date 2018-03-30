@@ -108,7 +108,7 @@
     <Compile Include="Global\Constants\CRMEnum.cs" />
     <Compile Include="Global\OptionLst\AirportLst.cs" />
     <Compile Include="Global\OptionLst\EventCodeLst.cs" />
-    <Compile Include="Global\OptionLst\GetUsersByDept.cs" />
+    <Compile Include="Global\OptionLst\UserLst.cs" />
     <Compile Include="Global\OptionLst\HotelLst.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
     <Compile Include="Global\OptionLst\RouteLst.cs" />
@@ -390,6 +390,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUnqualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUserByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUsers_ByDept_ShareRp.datasource">

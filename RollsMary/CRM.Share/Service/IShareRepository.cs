@@ -30,7 +30,7 @@ namespace CRM.Share.Service {
 
         #region Voucher
 
-        Task<GetVoucher_ShareRp> GetVoucherAsync(GetVoucher_ShareRt GetVoucherRt);
+        GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt GetVoucherRt);
 
         SetVoucher_ShareRp SetVoucher(SetVoucher_ShareRt SetVoucher_ShareRt, ActionType type);
 
@@ -91,6 +91,7 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Service Counter Dept users
+        GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt);
 
         GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt);
 

@@ -654,7 +654,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => wDepartmentRequested, ref __wDepartmentRequested, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                        var temp = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
+                        var temp = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
                         if (temp != null && temp.Count() > 0) {
                             StaffReqLst = temp;
                             __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
@@ -667,12 +667,12 @@ namespace CRM.Share.ViewModel.UserControls {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                    var tempMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
+                    var tempMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
                     if (tempMUsersLists != null && tempMUsersLists.Count() > 0) {
                         StaffReqLst = tempMUsersLists;
                         __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
                     }
-                    var tempAllUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wDepartmentRequested, "", LoginInfo.wUsrSysLang);
+                    var tempAllUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartmentRequested, "", LoginInfo.wUsrSysLang);
                     if (tempAllUsersLists != null && tempAllUsersLists.Count() > 0) {
                         __AllStaffReqLst = tempAllUsersLists;
                     }
@@ -1198,14 +1198,14 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadStaffFollwed() {
-            __AllstaffFollLst = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(wDeptFollwedCd, "", LoginInfo.wUsrSysLang);
-            StaffFollLst = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(wDeptFollwedCd, "ACTIVE", LoginInfo.wUsrSysLang);
+            __AllstaffFollLst = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(wDeptFollwedCd, "", LoginInfo.wUsrSysLang);
+            StaffFollLst = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(wDeptFollwedCd, "ACTIVE", LoginInfo.wUsrSysLang);
 
             wStaffFollwedRid = -1;
         }
 
         private void LoadRequestedClients() {
-            var tempMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
+            var tempMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
             if (tempMUsersLists?.Count > 0) {
                 StaffReqLst = tempMUsersLists;
                 __tmpStaffReqLst = tempMUsersLists.Select(s => s).ToList();

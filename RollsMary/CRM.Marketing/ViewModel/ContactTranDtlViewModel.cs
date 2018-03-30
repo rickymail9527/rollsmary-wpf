@@ -443,7 +443,7 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => SelectedDeparture, ref __selectedDeparture, value);
                 if (ContactTranResultData != null) { ContactTranResultData.wDeptCd = value != null ? value.Key : string.Empty; }
                 if (!string.IsNullOrEmpty(value?.Key)) {
-                    var tempAllUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(value.Key, "", LoginInfo.wUsrSysLang);
+                    var tempAllUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(value.Key, "", LoginInfo.wUsrSysLang);
                     if (tempAllUsersLists?.Count() > 0) {
                         ApproverLst = new ObservableCollection<Option>(tempAllUsersLists.Select(lst => new Option { Key = lst.RowID.ToString(), Title = lst.wCName }));
                     }

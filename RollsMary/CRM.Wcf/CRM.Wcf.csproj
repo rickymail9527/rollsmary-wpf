@@ -133,6 +133,7 @@
     <Compile Include="ResponseModels\Booking\GetCashTransferLst_UserControlRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCheckInServiceLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomHotelDailyLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomByRowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
@@ -507,6 +508,7 @@
     <Compile Include="ResponseModels\Master\GetTaskSheetTypeRp.cs" />
     <Compile Include="ResponseModels\Share\GetUnqualifiedLstRp.cs" />
     <Compile Include="ResponseModels\Share\GetUnqualifiedRp.cs" />
+    <Compile Include="ResponseModels\Share\GetUserByRowIdRp.cs" />
     <Compile Include="ResponseModels\Share\GetVoucher_ShareRp.cs" />
     <Compile Include="ResponseModels\Master\SetPersonRp.cs" />
     <Compile Include="ResponseModels\Master\SetPersonTravelDocRp.cs" />

@@ -212,7 +212,6 @@
     <Compile Include="ViewModel\PersonTravelDocDtlViewModel.cs" />
     <Compile Include="ViewModel\RoomBookingLstViewModel.cs" />
     <Compile Include="ViewModel\HotelBookingLstViewModel.cs" />
-    <Compile Include="ViewModel\PrivatePlaneAdditionalExpensesDtlViewModel.cs" />
     <Compile Include="ViewModel\BookingPrivatePlaneLstViewModel.cs" />
     <Compile Include="ViewModel\PickupServiceLstViewModel.cs" />
     <Compile Include="ViewModel\PickupServiceDtlViewModel.cs" />
@@ -355,9 +354,6 @@
     </Compile>
     <Compile Include="View\HotelBookingLstView.xaml.cs">
       <DependentUpon>HotelBookingLstView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\PrivatePlaneAdditionalExpensesDtlView.xaml.cs">
-      <DependentUpon>PrivatePlaneAdditionalExpensesDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\BookingPrivatePlaneLstView.xaml.cs">
       <DependentUpon>BookingPrivatePlaneLstView.xaml</DependentUpon>
@@ -637,10 +633,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\HotelBookingLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\PrivatePlaneAdditionalExpensesDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1173,6 +1165,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCheckInServiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomHotelDailyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomByRowIdRp.datasource">

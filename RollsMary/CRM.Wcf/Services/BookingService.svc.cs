@@ -3427,7 +3427,6 @@ namespace CRM.Wcf.Services {
             try {
                 var info = new BookingInfo();
                 reponse.wLst = info.SetDeptResponseRoom(pRt, ref errCode, ref msg);
-                reponse.wRecordCount = reponse.wLst.Count;
                 reponse.ErrCode = errCode;
                 reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
 
@@ -3552,6 +3551,22 @@ namespace CRM.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = _ex.Message ?? "";
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt) {
+            var _rp = new GetDeptReqRoomHotelDailyLstRp();
+
+            try {
+                var _msg = string.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptReqRoomHotelDailyLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = e.Message ?? "";
                 _rp.wLst = null;
             }
 

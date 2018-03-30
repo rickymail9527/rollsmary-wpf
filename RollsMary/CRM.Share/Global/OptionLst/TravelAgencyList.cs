@@ -214,7 +214,7 @@ namespace CRM.Share.Global.OptionLst {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetFerryTicTravelAgencyLst(bool isIncludeTerminate = false) {
+        public static ObservableCollection<Option> GetFerryTicketTravelAgencyLst(bool isIncludeTerminate = false) {
             if (__travelAgencyList?.Any() != true) {
                 var _rp = Get();
                 if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {

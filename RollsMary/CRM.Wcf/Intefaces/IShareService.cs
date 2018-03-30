@@ -116,6 +116,11 @@ namespace CRM.Wcf.Interfaces {
         #region Service Counter Dept users
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUserByRowId")]
+        GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsers_ByDept")]
         GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt);
         #endregion

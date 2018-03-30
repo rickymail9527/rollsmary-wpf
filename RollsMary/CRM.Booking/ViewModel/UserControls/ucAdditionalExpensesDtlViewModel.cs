@@ -758,11 +758,20 @@ namespace CRM.Booking.ViewModel.UserControls {
         #endregion
 
         #region OVERRIDE
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.ADDITIONALEXPENSEDTL;
+            ModuleTitle = Lang.typeADDITIONALEXPENSESDTL_Core;
+            TitleName = Lang.typeADDITIONALEXPENSESDTL_Core;
+
+            base.Set_ViewModel();
+        }
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType != PopupResultType.Cancel) {
                 switch (pFunctionCd?.ToUpper()) {
                     case "VOUCHERLST":
-                        AddVoucher(pRtn);
+                        ;
                         break;
                     default:
                         break;
@@ -898,6 +907,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _param.bFunctionCd = FunctionCd;
                 _param.bData = GeTempUsedVoucherNo();
                 CreatePopup(typeof(eVoucherLstView), "", _param, true);
+
+                AddVoucher(_param);
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveAdditionalExpensesBookingFirst);
             }

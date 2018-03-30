@@ -6162,9 +6162,9 @@ namespace CRM.Data.Infos.Booking {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML(pRt.pSetDeptRespRoomModel).InnerXml;
+                    string _pXMLStr = Transform.ToXML(pRt.pDeptRespRoomLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    list = dc.SetDeptResponseRoom(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pReturnResultSet, ref pErrCode, ref pMsg).ToList();
+                    list = dc.SetDeptResponseRoom(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pReturnResult, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -6293,6 +6293,22 @@ namespace CRM.Data.Infos.Booking {
             return list;
         }
 
+        public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
+            List<GetDeptReqRoomHotelDailyLstResult> list = null;
+
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetDeptReqRoomHotelDailyLst(pRt.pHotemRoomRid, pRt.pStartDate, pRt.pEndDate).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("BookingInfo.GetDeptReqRoomHotelDailyLst", e);
+            }
+
+            return list;
+        }
         #endregion
     }
 }

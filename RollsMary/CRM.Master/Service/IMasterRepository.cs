@@ -285,10 +285,8 @@ namespace CRM.Master.Service {
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
         #endregion
         #region Event
-        Task<GetEventLstRp> GetEventLstAsync(GetEventLstRt GetSpaDetailRt);
-        GetEventLstRp GetEventLst(GetEventLstRt GetSpaDetailRt);
-        Task<GetEventRp> GetEventAsync(GetEventRt GetSpaDetailRt);
-        GetEventRp GetEvent(GetEventRt GetSpaDetailRt);
+        GetEventLstRp GetEventLst(GetEventLstRt pRt);
+        GetEventRp GetEvent(GetEventRt pRt);
         SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
     }

@@ -89,27 +89,16 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Voucher
-        public async Task<GetVoucher_ShareRp> GetVoucherAsync(GetVoucher_ShareRt GetVoucherRt) {
-            GetVoucher_ShareRp _rtn = new GetVoucher_ShareRp();
+        public GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetVoucherAsync(GetVoucherRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetVoucher(pRt);
             }
-            return _rtn;
         }
+
         public SetVoucher_ShareRp SetVoucher(SetVoucher_ShareRt pRt, ActionType pType) {
-            SetVoucher_ShareRp _rtn = new SetVoucher_ShareRp();
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetVoucher(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.SetVoucher(pRt, pType);
             }
-            return _rtn;
         }
         #endregion
 
@@ -310,16 +299,16 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Service Counter Dept users
-        public GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt) {
-            GetUsers_ByDept_ShareRp _rtn = new GetUsers_ByDept_ShareRp();
+        public GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetUsers_ByDept(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetUserByRowId(pRt);
             }
-            return _rtn;
+        }
+
+        public GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetUsers_ByDept(pRt);
+            }
         }
         #endregion
 

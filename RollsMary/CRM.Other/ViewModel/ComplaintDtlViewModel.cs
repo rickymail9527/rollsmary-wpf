@@ -259,7 +259,7 @@ namespace CRM.Other.ViewModel {
                 Set(() => wReceivedDepartment, ref __wReceivedDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wReceivedDepartment)) {
-                        var tempReceivedMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        var tempReceivedMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                         if (tempReceivedMUsersLists != null && tempReceivedMUsersLists.Count > 0) {
                             ReceivedStaffLst = tempReceivedMUsersLists;
                             __tmpReceivedStaffLst = ReceivedStaffLst.Select(s => s).ToList();
@@ -272,7 +272,7 @@ namespace CRM.Other.ViewModel {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wReceivedDepartment)) {
-                    var pReceivedMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang);  //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    var pReceivedMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang);  //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                     if (pReceivedMUsersLists != null && pReceivedMUsersLists.Count() > 0) {
                         ReceivedStaffLst = pReceivedMUsersLists;
                         __tmpReceivedStaffLst = ReceivedStaffLst.Select(s => s).ToList();
@@ -411,7 +411,7 @@ namespace CRM.Other.ViewModel {
                 Set(() => wComplainDepartment, ref __wComplainDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wComplainDepartment)) {
-                        var tempComplainMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang);//_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        var tempComplainMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang);//_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                         if (tempComplainMUsersLists != null && tempComplainMUsersLists.Count() > 0) {
                             ComplainStaffLst = tempComplainMUsersLists;
                             __tmpComplainStaffLst = ComplainStaffLst.Select(s => s).ToList();
@@ -424,7 +424,7 @@ namespace CRM.Other.ViewModel {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wComplainDepartment)) {
-                    var pComplainMUsersLists = CRM.Share.Global.OptionLst.GetUsersByDept.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    var pComplainMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                     if (pComplainMUsersLists != null && pComplainMUsersLists.Count() > 0) {
                         ComplainStaffLst = pComplainMUsersLists;
                         __tmpComplainStaffLst = ComplainStaffLst.Select(s => s).ToList();
