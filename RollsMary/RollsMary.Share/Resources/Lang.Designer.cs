@@ -39555,6 +39555,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 乘客編號.
+        /// </summary>
+        public static string txtQueryRefNoAndSeqNo {
+            get {
+                return ResourceManager.GetString("txtQueryRefNoAndSeqNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 是否有文件.
         /// </summary>
         public static string txtQueryRefRIDInDoc {

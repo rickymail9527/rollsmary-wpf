@@ -349,6 +349,11 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             try {
+                //過濾器中顯示欄位 有的不起作用 不要顯示英文
+                SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.Key == "wArrivalAirportAndCity" || obj.Key == "wDepartureAirportAndCity" || obj.Key == "wFirstDepartureAirportAndCity" ||
+                obj.Key == "wLastAirportAndCity" || obj.Key == "wLastCityCd")
+                    .Foreach(item => { item.IsEnabled = false; item.IsSelected = false; });
+
                 foreach (Option _item in SearchPanelVM.UcList9VM.ItemList.ToList()) {
                     _item.PropertyChanged -= OnUcList9VMItemPropertyChanged;
                     _item.PropertyChanged += OnUcList9VMItemPropertyChanged;

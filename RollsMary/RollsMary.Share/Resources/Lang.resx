@@ -26365,4 +26365,7 @@
   <data name="txtMissingDialAgentCodeIn" xml:space="preserve">
     <value>沒有聯繫人</value>
   </data>
+  <data name="txtQueryRefNoAndSeqNo" xml:space="preserve">
+    <value>乘客編號</value>
+  </data>
 </root>
