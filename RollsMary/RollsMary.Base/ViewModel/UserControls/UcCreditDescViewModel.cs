@@ -800,7 +800,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             int _newFormatPeriod = 201512;
             //int _newFormatPeriod = 201510;
 
-            MthExpFxRateStr = string.Format(Lang.txtExpFxRate, UcDateVM.wMonth);
+            MthExpFxRateStr = string.Format(Lang.txtNewExpFxRate, UcDateVM.wMonth);
             MthAvgFxRateStr = string.Format(Lang.txtAvgFxRate, UcDateVM.wMonth);
 
             try {

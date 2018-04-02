@@ -26338,4 +26338,7 @@
   <data name="txtValidMDContactNotes" xml:space="preserve">
     <value>預約成立</value>
   </data>
+  <data name="txtNewExpFxRate" xml:space="preserve">
+    <value>{0}月消費匯率(澳門, 馬尼拉, 越南,柬埔寨)</value>
+  </data>
 </root>

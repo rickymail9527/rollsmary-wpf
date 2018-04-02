@@ -34945,6 +34945,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}月消費匯率(澳門, 馬尼拉, 越南,柬埔寨).
+        /// </summary>
+        public static string txtNewExpFxRate {
+            get {
+                return ResourceManager.GetString("txtNewExpFxRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新會員.
         /// </summary>
         public static string txtNewMember {
