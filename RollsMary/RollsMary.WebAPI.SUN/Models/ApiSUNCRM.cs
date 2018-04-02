@@ -1178,6 +1178,8 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
     public class MeetUpComment_CRM_Contact {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? RowID { get; set; }
         [JsonProperty(PropertyName = "title")]
         public string wTitle { get; set; }
 
@@ -1204,6 +1206,12 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "contactStatus")]
         public string wContactStatus { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdByCName { get; set; }
 
     }
 

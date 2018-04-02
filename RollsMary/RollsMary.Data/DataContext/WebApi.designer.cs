@@ -155604,6 +155604,8 @@ namespace RollsMary.Data.DataContext.WebApiContext
 	public partial class SUNCRM_GetCRMContactResult
 	{
 		
+		private System.Nullable<long> _RowID;
+		
 		private string _wType;
 		
 		private string _wTitle;
@@ -155628,8 +155630,28 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private string _wRegionName;
 		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		private string _wUpdByCName;
+		
 		public SUNCRM_GetCRMContactResult()
 		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
@@ -155820,6 +155842,38 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wRegionName != value))
 				{
 					this._wRegionName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
 				}
 			}
 		}

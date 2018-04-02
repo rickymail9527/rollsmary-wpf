@@ -1404,6 +1404,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             pCRMContact = (from o in rst
                            where o.wType == "D"
                            select new MeetUpComment_CRM_Contact {
+                               RowID = o.RowID,
                                wCategoryLst = GetCategoryLst(o.wCategoryCd, _optLst),
                                wContactStatus = o.wContactStatus,
                                wDateFrom = o.wDateFrom,
@@ -1412,7 +1413,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                wLocation = o.wLocation,
                                wRefNo = o.wRefNo,
                                wRegionName = o.wRegionName,
-                               wTitle = o.wTitle
+                               wTitle = o.wTitle,
+                               wUpdDt = o.wUpdDt,
+                               wUpdByCName = o.wUpdByCName
                            }).ToList();
 
         }
