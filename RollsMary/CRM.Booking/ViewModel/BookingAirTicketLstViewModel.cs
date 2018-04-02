@@ -257,13 +257,11 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = BookingAirTicketData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGAIRDTL };
             CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ResetCommand() {
@@ -289,6 +287,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
         }
@@ -355,7 +354,7 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private async void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
                 CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
@@ -365,11 +364,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-
-                this.IsBusy = true;
-                await this.LoadData();
-                this.IsBusy = false;
+                Run_Base_Command(CommandLst.SearchCommand);
 
                 SearchPanelVM.RefreshLayout();
             } catch (Exception ex) {
@@ -409,9 +404,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
