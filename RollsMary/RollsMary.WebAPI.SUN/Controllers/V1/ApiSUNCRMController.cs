@@ -1262,7 +1262,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion GetAgentComment
 
         #region 1.15 GetAgentMeetUp
-        [HttpPost]//1.15 GetAgentMeetUp       
+        [HttpPost, HttpGet]//1.15 GetAgentMeetUp       
         public AgentMeetUpModel GetAgentMeetUp(string token, string user_id, string agent_codein) {
             AgentMeetUpModel _rtn = new AgentMeetUpModel();
             //Please replace SUNCRM_GetAgentMeetUp later
@@ -1443,7 +1443,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<string> codeStrLst = Regex.Split(categoryStrLst, ",").ToList();
 
             foreach (var item in codeStrLst) {
-                _rtnlst.Add(new MeetUpComment_CRM_Contact_Category() { wCategoryName = categoryOptionLst.Where(r => r.Key == item).Select(s => s.Title).FirstOrDefault() });
+                if (!string.IsNullOrEmpty(item)) {
+                    _rtnlst.Add(new MeetUpComment_CRM_Contact_Category() { wCategoryName = categoryOptionLst.Where(r => r.Key == item).Select(s => s.Title).FirstOrDefault() });
+                }
+
             }
             return _rtnlst;
         }
