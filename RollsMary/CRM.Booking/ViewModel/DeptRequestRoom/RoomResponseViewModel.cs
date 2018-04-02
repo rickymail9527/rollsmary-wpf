@@ -323,7 +323,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         _rp = this.__repositoty.GetDeptReqRoomHotelDailyLst(_rt);
                     }, () => {
                         if (_rp?.wLst?.Length > 0) {
-                            _roomResponse.TotalAmount = _rp.wLst.Sum(item => item.wRoomPrice + item.wBreakfastPrice);
+                            _roomResponse.TotalAmount = _rp.wLst.Sum(item => item.wRoomPrice + item.wBreakfastPrice) * _roomResponse.TotalRoomAmt;
                         } else {
                             _roomResponse.TotalAmount = 0;
                         }

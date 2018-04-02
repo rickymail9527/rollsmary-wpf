@@ -103,13 +103,10 @@
                             UsingAlphaChannel="False" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
-                            <Run Text="{x:Static lang:Lang.txtBookingStartDate}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
+                        <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right" Text="{x:Static lang:Lang.txtBookingStartDate}" />
                         <TextBox
                             Width="220"
-                            Margin="5,0,0,0"
+                            Margin="4,0,0,0"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding EventResult.wBookingStartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                             <i:Interaction.Behaviors>
@@ -118,13 +115,10 @@
                         </TextBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
-                            <Run Text="{x:Static lang:Lang.txtBookingEndDate}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
+                        <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right" Text="{x:Static lang:Lang.txtBookingEndDate}"/>
                         <TextBox
                             Width="220"
-                            Margin="5,0,0,0"
+                            Margin="4,0,0,0"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding EventResult.wBookingEndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                             <i:Interaction.Behaviors>

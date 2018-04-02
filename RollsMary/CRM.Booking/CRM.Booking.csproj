@@ -120,6 +120,7 @@
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
     <Compile Include="Model\DeptRequestRoom\CalendarModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\MessageModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RoomRequestModel.cs" />
@@ -191,6 +192,7 @@
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomResponseViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\WeChatWindowViewModel.cs" />
     <Compile Include="ViewModel\TravelAgencyInvoiceLstViewModel.cs" />
     <Compile Include="ViewModel\BookingRestaurantDtlViewModel.cs" />
     <Compile Include="ViewModel\BookingRestaurantLstViewModel.cs" />
@@ -288,6 +290,9 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestView.xaml.cs">
       <DependentUpon>RoomRequestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeptRequestRoom\WeChatWindow.xaml.cs">
+      <DependentUpon>WeChatWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TravelAgencyInvoiceLstView.xaml.cs">
       <DependentUpon>TravelAgencyInvoiceLstView.xaml</DependentUpon>
@@ -545,6 +550,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\DeptRequestRoom\ShareSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DeptRequestRoom\WeChatWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

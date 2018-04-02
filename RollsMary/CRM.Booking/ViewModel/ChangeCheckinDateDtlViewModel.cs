@@ -820,10 +820,11 @@ namespace CRM.Booking.ViewModel {
                         HotelChangeDateCheckInByBookingRoomIdResultData.wReqUserRid = _wStaffRequested;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wRequestStaffRid = _wStaffRequested;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wApprovalAgentCodeIn = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wOwnerCode) ? string.Empty : UcStrCounterAndAccountVM.wOwnerCode;
-                        if (!string.IsNullOrEmpty(AllotmentGroup))
-                            HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = __RoomAllotmentRp.wLst.Where(x => x.RowID.ToString() == AllotmentGroup).FirstOrDefault().RowID;
-                        else
-                            HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = -1;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = AllotmentGroup.TryParse<long>(-1);
+                        //if (!string.IsNullOrEmpty(AllotmentGroup))
+                        //    HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = __RoomAllotmentRp.wLst.FirstOrDefault(x => x.RowID.ToString() == AllotmentGroup)?.RowID ?? -1;
+                        //else
+                        //    HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = -1;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wRemark = string.IsNullOrEmpty(HotelChangeDateCheckInByBookingRoomIdResultData.wRemark) ? string.Empty : HotelChangeDateCheckInByBookingRoomIdResultData.wRemark;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wDateChange = DateChange;
                         ActionHotelChangeCheckInRt _rt = new ActionHotelChangeCheckInRt();
