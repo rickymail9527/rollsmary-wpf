@@ -962,7 +962,7 @@
                                                     <Button Width="56" DockPanel.Dock="Left" Style="{StaticResource StandardButtonStyle}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Click">
-                                                                <ei:CallMethodAction MethodName="WeChatButton_Click" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}"/>
+                                                                <i:CallMethodAction MethodName="WeChatButton_Click" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}"/>
                                                             </i:EventTrigger>
                                                         </i:Interaction.Triggers>
                                                         <Image

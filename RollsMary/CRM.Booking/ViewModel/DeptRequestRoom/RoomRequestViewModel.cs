@@ -593,10 +593,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         #region WeChat
         private Window wechat = null;
 
-        public void WeChatButton_Click(object sender, RoutedEventArgs e) {
+        public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             if (wechat == null) {
                 wechat = new WeChatWindow();
-                wechat.Closed += (sender0, e0) => wechat = null;
+                wechat.Closed += (sender, e) => wechat = null;
                 wechat.Show();
 
             }
