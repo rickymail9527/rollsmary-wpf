@@ -49,6 +49,7 @@ namespace CRM.Marketing.ViewModel {
         private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         private string _oldApproverName;
+        private long _oldApproverID;
         #endregion
 
         #region "getter / setter"
@@ -463,7 +464,7 @@ namespace CRM.Marketing.ViewModel {
             get { return this.__selectedApprover; }
             set {
                 Set(() => SelectedApprover, ref __selectedApprover, value);
-                if (ContactTranResultData != null && !string.IsNullOrEmpty(ApproverName) && value != null) {
+                if (ContactTranResultData != null) {
                     ContactTranResultData.wApprover = value != null ? Convert.ToInt64(value.Key) : 0;
                 }
             }
@@ -1000,6 +1001,8 @@ namespace CRM.Marketing.ViewModel {
                     ContactTranResultData.wAssistantDt = Convert.ToDateTime(ContactTranResultData.wAssistantDate);
                 if (!string.IsNullOrEmpty(ContactTranResultData.wApproverDate))
                     ContactTranResultData.wApproverDt = Convert.ToDateTime(ContactTranResultData.wApproverDate);
+                if (ContactTranResultData.wApprover > 0)
+                    _oldApproverID = ContactTranResultData.wApprover;
 
                 __contactTranResultData.PropertyChanged += __contactTranResultData_PropertyChanged;
                 if (DepartmentLst?.Count > 0 && ContactTranResultData.wDeptCd != null) {
@@ -1020,8 +1023,11 @@ namespace CRM.Marketing.ViewModel {
                 if (ContactTranResultData.wStatus == 'T') {
                     IsActive = false;
                 }
-                if (SelectedApprover == null && ContactTranResultData.wApprover > 0) {
+                if (SelectedApprover == null && _oldApproverID > 0) {
                     ApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
+                }
+                if (SelectedApprover == null && _oldApproverID > 0) {
+                    ContactTranResultData.wApprover = _oldApproverID;
                 }
                 _oldApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
                 //給類型賦值 
