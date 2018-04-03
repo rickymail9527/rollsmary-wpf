@@ -1404,6 +1404,8 @@ namespace RollsMary.Marker.ViewModel {
 
                 }
 
+                UcAmountVM.IsKORCNY = true;
+
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {
                     if (!IsPageActionNew) {
                         PageActionType = ActionType.INSERT;
@@ -1492,6 +1494,7 @@ namespace RollsMary.Marker.ViewModel {
 
                             UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
 
+                           
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
                             if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {

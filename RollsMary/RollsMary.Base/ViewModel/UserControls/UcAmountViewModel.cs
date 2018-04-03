@@ -257,14 +257,34 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private List<CurrencyModel> _SourceCurrCodeResult;
         public List<CurrencyModel> SourceCurrCodeResult {
             get {
+                //if (_SourceCurrCodeResult == null) {
+                //    _SourceCurrCodeResult = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
+                //}
+                //return _SourceCurrCodeResult;
                 List<CurrencyModel> _rtn;
                 _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
 
+                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild,
+                // UcAmountVM.SourceCurrCodeResult = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode).ToList();
+                if (IsKORCNY && SysInfo.RollCombo != null) {
+                    string[] wSettleCurrCode = SysInfo.RollCombo.FirstOrDefault().wSettleCurrCode.Split(',');
+                    _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
+                    wSourceCurrCode = wSettleCurrCode[0];
+                }
+
                 return _rtn;
             }
+
+            set {
+                Set(() => SourceCurrCodeResult, ref _SourceCurrCodeResult, value);
+
+            }
         }
+        private bool _IsKORCNY = false;
+        public bool IsKORCNY { get { return _IsKORCNY; } set { Set(() => IsKORCNY, ref _IsKORCNY, value); RaisePropertyChanged("SourceCurrCodeResult"); } }
 
 
         private Brush _BorderColor = Brushes.Transparent;

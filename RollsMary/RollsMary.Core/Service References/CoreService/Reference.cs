@@ -13103,6 +13103,9 @@ namespace RollsMary.Core.CoreService {
         private string wRollComboENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -13241,6 +13244,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wRollComboENameField, value) != true)) {
                     this.wRollComboENameField = value;
                     this.RaisePropertyChanged("wRollComboEName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
