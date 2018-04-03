@@ -798,14 +798,11 @@ namespace RollsMary.Marketing.ViewModel {
                     //                                                 .Where(x => x.wSecondGroupCode == "N")
                     //                                                 .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
 
-                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
-                    //string _completeStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "Y" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
-                    //string _incompleteStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "N" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
-                    //this.UcMDChartTopInfoVM.wMeeting_Complete = _completeStr.Split(',').ToList().ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
-                    //this.UcMDChartTopInfoVM.wMeeting_Incomplete = _incompleteStr.Split(',').ToList().ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
+                    string _completeStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "Y" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
+                    string _incompleteStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "N" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
 
-                    this.UcMDChartTopInfoVM.wMeeting_Complete = _u.wLst.Where(r => r.wFirstGroupCode == "MeetingTotalCount" && r.wSecondGroupCode == "Y").Select(s => s.wGroupAgentCnt).FirstOrDefault();
-                    this.UcMDChartTopInfoVM.wMeeting_Incomplete = _u.wLst.Where(r => r.wFirstGroupCode == "MeetingTotalCount" && r.wSecondGroupCode == "N").Select(s => s.wGroupAgentCnt).FirstOrDefault();
+                    this.UcMDChartTopInfoVM.wMeeting_Complete = _completeStr.Split(',').ToList().ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
+                    this.UcMDChartTopInfoVM.wMeeting_Incomplete = _incompleteStr.Split(',').ToList().ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
 
                 }
             } catch (System.Exception _ex) {
@@ -859,16 +856,11 @@ namespace RollsMary.Marketing.ViewModel {
                     //                                                 .Where(x => x.wSecondGroupCode == "N")
                     //                                                 .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
 
-                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
-                    //string _completeStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "Y" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
-                    //string _incompleteStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "N" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
+                    string _completeStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "Y" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
+                    string _incompleteStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "N" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
 
-                    //this.UcMDChartTopInfoVM.wDinner_Complete = _completeStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
-                    //this.UcMDChartTopInfoVM.wDinner_Incomplete = _incompleteStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
-
-                    this.UcMDChartTopInfoVM.wDinner_Complete = _u.wLst.Where(r => r.wFirstGroupCode == "DinnerTotalCount" && r.wSecondGroupCode == "Y").Select(s => s.wGroupAgentCnt).FirstOrDefault();
-                    this.UcMDChartTopInfoVM.wDinner_Incomplete = _u.wLst.Where(r => r.wFirstGroupCode == "DinnerTotalCount" && r.wSecondGroupCode == "N").Select(s => s.wGroupAgentCnt).FirstOrDefault();
-
+                    this.UcMDChartTopInfoVM.wDinner_Complete = _completeStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
+                    this.UcMDChartTopInfoVM.wDinner_Incomplete = _incompleteStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
 
                 }
             } catch (System.Exception _ex) {
