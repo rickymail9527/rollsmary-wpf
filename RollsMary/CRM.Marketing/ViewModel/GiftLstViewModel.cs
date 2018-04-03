@@ -108,9 +108,9 @@ namespace CRM.Marketing.ViewModel {
             __receivedKey = Convert.ToChar(__spvm.UcList5VM.Key);
             __statusKey = __spvm.UcList6VM.Key;
 
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
 
-            LoadData();
             base.Run_SearchCommand();
         }
 
@@ -150,7 +150,7 @@ namespace CRM.Marketing.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = GiftLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRM_GIFTDTL };
             CreatePopup(typeof(GiftDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -570,7 +570,12 @@ namespace CRM.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

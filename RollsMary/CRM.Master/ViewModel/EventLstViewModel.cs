@@ -143,17 +143,15 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
-
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
         }
 
-        public override async void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRMEVENTDTL };
             CreatePopup(typeof(EventDtlView), "", _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -167,9 +165,14 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
+
                     break;
             }
         }

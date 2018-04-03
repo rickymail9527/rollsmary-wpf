@@ -213,7 +213,7 @@ namespace CRM.Master.ViewModel {
         #region search
         public override void Run_SearchCommand() {
             GetFilterResult(false);
-
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadEventCodeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -224,8 +224,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = EventCodeResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.EVENTCODEDTL };
             CreatePopup(typeof(EventCodeDtlView), "", _param, true, ActionType.UPDATE);
-            LoadEventCodeData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -382,7 +381,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadEventCodeData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadEventCodeData();
+                    }
+
                     break;
             }
         }

@@ -60,6 +60,7 @@ namespace CRM.Master.ViewModel {
             SearchStr = __spvm.GetSearchStr();
 
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadSpaDatailData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -82,9 +83,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = SpaDetailData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SPADTL };
             CreatePopup(typeof(SpaSettingsDtlView), "", _param, true, ActionType.UPDATE);
-            LoadSpaDatailData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #region EditSpaCommand
@@ -387,7 +386,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadSpaDatailData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadSpaDatailData();
+                    }
+
                     break;
             }
         }

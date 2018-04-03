@@ -212,7 +212,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadServiceCounterData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadServiceCounterData();
+                    }
+
                     break;
             }
         }
@@ -444,9 +449,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ServiceCounterDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadServiceCounterData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
@@ -464,6 +467,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
 
             __key1 = __spvm.UcList1VM.Key;
             __key2 = __spvm.UcList2VM.Key;
