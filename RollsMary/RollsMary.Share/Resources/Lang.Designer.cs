@@ -12931,6 +12931,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SMS Room ID 必須為正數.
+        /// </summary>
+        public static string msgSMSRoomIDtPositiveNumber {
+            get {
+                return ResourceManager.GetString("msgSMSRoomIDtPositiveNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Spa輸入不正確，請重新填寫.
         /// </summary>
         public static string msgSpaError {
@@ -18949,6 +18958,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBookAndSMS {
             get {
                 return ResourceManager.GetString("txtBookAndSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務預訂.
+        /// </summary>
+        public static string txtBooking {
+            get {
+                return ResourceManager.GetString("txtBooking", resourceCulture);
             }
         }
         
@@ -54694,6 +54712,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCRMDASH_AGENTMEETUP_Core {
             get {
                 return ResourceManager.GetString("typeCRMDASH_AGENTMEETUP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務預訂.
+        /// </summary>
+        public static string typeCRMDASH_BOOKING_Core {
+            get {
+                return ResourceManager.GetString("typeCRMDASH_BOOKING_Core", resourceCulture);
             }
         }
         

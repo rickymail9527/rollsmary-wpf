@@ -26368,4 +26368,13 @@
   <data name="txtQueryRefNoAndSeqNo" xml:space="preserve">
     <value>乘客編號</value>
   </data>
+  <data name="txtBooking" xml:space="preserve">
+    <value>服務預訂</value>
+  </data>
+  <data name="typeCRMDASH_BOOKING_Core" xml:space="preserve">
+    <value>服務預訂</value>
+  </data>
+  <data name="msgSMSRoomIDtPositiveNumber" xml:space="preserve">
+    <value>SMS Room ID 必須為正數</value>
+  </data>
 </root>
