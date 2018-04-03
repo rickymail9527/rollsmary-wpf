@@ -4055,7 +4055,8 @@ namespace RollsMary.Base.BaseService {
             }
         }
     }
-	[System.Diagnostics.DebuggerStepThroughAttribute()]
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
@@ -21263,7 +21264,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPointExp_V2Rp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetRollComboRp))]
-	[System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
@@ -22379,7 +22380,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPointExp_V2Rp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetRollComboRp))]
-	[System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
@@ -23206,7 +23207,8 @@ namespace RollsMary.Base.BaseService {
             }
         }
     }
-	[System.Diagnostics.DebuggerStepThroughAttribute()]
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
     [System.SerializableAttribute()]
@@ -40607,7 +40609,8 @@ namespace RollsMary.Base.BaseService {
             }
         }
     }
-	[System.Diagnostics.DebuggerStepThroughAttribute()]
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ByAgentCodeInResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BaseContext")]
     [System.SerializableAttribute()]
@@ -68562,6 +68565,12 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetRollCombo", ReplyAction="http://tempuri.org/IBaseService/GetRollComboResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetRollComboRp> GetRollComboAsync(RollsMary.Base.BaseService.GetRollComboRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetUsrSMSTel_ByAgentCodeIn", ReplyAction="http://tempuri.org/IBaseService/GetUsrSMSTel_ByAgentCodeInResponse")]
+        RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp GetUsrSMSTel_ByAgentCodeIn(RollsMary.Base.BaseService.GetUsrSMSRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetUsrSMSTel_ByAgentCodeIn", ReplyAction="http://tempuri.org/IBaseService/GetUsrSMSTel_ByAgentCodeInResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetUsrSMSRt rt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckActionAuthority", ReplyAction="http://tempuri.org/IBaseService/GetCheckActionAuthorityResponse")]
         RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt);
         
@@ -69621,8 +69630,8 @@ namespace RollsMary.Base.BaseService {
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetRollComboRp> GetRollComboAsync(RollsMary.Base.BaseService.GetRollComboRt pRt) {
             return base.Channel.GetRollComboAsync(pRt);
         }
-		
-		        public RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp GetUsrSMSTel_ByAgentCodeIn(RollsMary.Base.BaseService.GetUsrSMSRt rt) {
+        
+        public RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp GetUsrSMSTel_ByAgentCodeIn(RollsMary.Base.BaseService.GetUsrSMSRt rt) {
             return base.Channel.GetUsrSMSTel_ByAgentCodeIn(rt);
         }
         

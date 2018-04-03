@@ -381,6 +381,9 @@
     <None Include="Service References\MarketingService\MarketingService92.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -408,9 +411,13 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCalendarInfoList_ByTripRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCRMContactTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp.datasource">
@@ -608,6 +615,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetProcessEAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -634,12 +644,12 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\MDAgentInfoDtlView.xaml">
-      <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MDAgentInfoView.xaml">
-      <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\RoleTargetDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>

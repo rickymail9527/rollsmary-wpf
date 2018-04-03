@@ -11444,6 +11444,7 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <ElementType Name="GetRptVIPInOutTimeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
@@ -11464,6 +11465,7 @@
       <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(72)" CanBeNull="true" />
       <Column Name="wIsDenyContact" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wFollowBy" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wFollowByEName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetSettleInstantV3" Method="SetSettleInstantV3">

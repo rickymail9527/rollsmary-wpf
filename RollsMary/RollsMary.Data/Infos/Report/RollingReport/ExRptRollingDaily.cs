@@ -290,7 +290,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                     foreach (var company in _strLst) {
                         //var _companyItem = _lst.Where(q => q.wCompName == company).ToList();
-                        var _companyItem = _lst.Where(q => q.wCageCName == company).ToList();
+                        var _companyItem = _lst.Where(q => q.wCageCName_TT == company).ToList();
                         if (_companyItem.Any()) {
                             _ws.Cells["A" + _startRow.ToString()].Value = company;
                             _ws.Cells["A" + _startRow.ToString()].Style.Font.Weight = ExcelFont.BoldWeight;
