@@ -1619,6 +1619,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "subCategoryName")]
         public string wSubCategoryName { get; set; }
 
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
     }
 
     #endregion

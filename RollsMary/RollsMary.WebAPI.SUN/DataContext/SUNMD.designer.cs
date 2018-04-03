@@ -5249,6 +5249,8 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private string _wSubCategoryName;
 		
+		private string _wType;
+		
 		public SUNMD_GetManagementCategoryResult()
 		{
 		}
@@ -5313,6 +5315,22 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wSubCategoryName != value))
 				{
 					this._wSubCategoryName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(50)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
 				}
 			}
 		}
