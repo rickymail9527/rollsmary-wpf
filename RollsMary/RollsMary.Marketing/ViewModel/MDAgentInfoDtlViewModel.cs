@@ -81,6 +81,10 @@ namespace RollsMary.Marketing.ViewModel {
                 __UcNationCompVM.Cleanup();
             }
 
+            if (_CustCharaLst != null) {
+
+                _CustCharaLst.Cleanup();
+            }
 
             base.Cleanup();
 
@@ -150,6 +154,23 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => RecommID, ref _RecommID, value); }
         }
 
+        private string _UrgentDialCode;
+        public string UrgentDialCode {
+            get {
+
+                return _UrgentDialCode;
+            }
+            set { Set(() => UrgentDialCode, ref _UrgentDialCode, value); }
+        }
+
+        private string _CompDialCode;
+        public string CompDialCode {
+            get {
+
+                return _CompDialCode;
+            }
+            set { Set(() => CompDialCode, ref _CompDialCode, value); }
+        }
 
         #region MD跟進人
         private UcDepartmentViewModel _UcDepartmentVM;
@@ -2166,8 +2187,11 @@ namespace RollsMary.Marketing.ViewModel {
                             GetAgentMDTel_Urgent = _rp.wLst.Where(x => x.wType == "URGENT").FirstOrDefault();
                             GetAgentMDTel_Comp = _rp.wLst.Where(x => x.wType == "COMP").FirstOrDefault();
 
-                            GetAgentMDTel_Urgent.wDialCode = GetAgentMDTel_Urgent.wCountryCode + "," + GetAgentMDTel_Urgent.wDialCode;
-                            GetAgentMDTel_Comp.wDialCode = GetAgentMDTel_Comp.wCountryCode + "," + GetAgentMDTel_Comp.wDialCode;
+                            //GetAgentMDTel_Urgent.wDialCode = GetAgentMDTel_Urgent.wCountryCode + "," + GetAgentMDTel_Urgent.wDialCode;
+                            //GetAgentMDTel_Comp.wDialCode = GetAgentMDTel_Comp.wCountryCode + "," + GetAgentMDTel_Comp.wDialCode;
+
+                            this.UrgentDialCode = GetAgentMDTel_Urgent.wCountryCode + "," + GetAgentMDTel_Urgent.wDialCode;
+                            this.CompDialCode = GetAgentMDTel_Comp.wCountryCode + "," + GetAgentMDTel_Comp.wDialCode;
 
                         }
                     }
@@ -2623,7 +2647,7 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
-            if (string.IsNullOrEmpty(GetAgentMDTel_Urgent.wDialCode)) {
+            if (string.IsNullOrEmpty(UrgentDialCode)) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtUrgentContactNo + Lang.txtDial);
                 return false;
 
@@ -2662,28 +2686,50 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
-            //if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompScale)) {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtScale);
-            //    return false;
-            //}
+
             if (string.IsNullOrEmpty(UcNationCompVM.EnteredCountry.wCountryCode)) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCompRegisterNation);
                 return false;
             }
+
+            if (string.IsNullOrEmpty(CompDialCode)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtCompany + Lang.txtDial);
+                return false;
+
+            }
+
+            if (string.IsNullOrEmpty(GetAgentMDTel_Comp.wTel)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtCompany + Lang.txtTel);
+                return false;
+
+            }
+
             int a = 0;
             if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wEstablishment) || !int.TryParse(GetEAgentMDCompInfoRst.wEstablishment, out a)) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtEstablishment);
                 return false;
             }
-            //if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wBusiness)) {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtBusinessOperations);
-            //    return false;
-            //}
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wIsListed.ToString())) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtListedCompany);
+                return false;
+            }
 
             if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wCompAsset)) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtFinancialStatus);
                 return false;
             }
+
+            if (string.IsNullOrEmpty(GetEAgentMDCompInfoRst.wHasAssetCert.ToString())) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtProofAssets);
+                return false;
+            }
+
+            if (!int.TryParse(GetEAgentMDCompInfoRst.wEstablishment, out a)) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtEstablishment);
+                return false;
+            }
+
+
 
             //if (string.IsNullOrEmpty(GetEAgentMDInfoRst.wAgentExperience)) {
             //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtIntermediaryGamingYears);
@@ -2697,11 +2743,6 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (GetEAgentMDOtherInfoLst_Desc.Count() == 0) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.statusPlsSelect + Lang.txtPart7_RecommendDesc);
-                return false;
-            }
-
-            if (!int.TryParse(GetEAgentMDCompInfoRst.wEstablishment, out a)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtEstablishment);
                 return false;
             }
 
@@ -2744,7 +2785,7 @@ namespace RollsMary.Marketing.ViewModel {
                 GetAgentMDTel_Comp.RowID = 0;
             }
 
-            string[] _urgentDial = GetAgentMDTel_Urgent.wDialCode.Split(',');
+            string[] _urgentDial = UrgentDialCode.Split(',');
 
             GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
             if (_urgentDial.Count() == 1)
@@ -2752,7 +2793,7 @@ namespace RollsMary.Marketing.ViewModel {
             else
                 GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
 
-            string[] _CompDial = GetAgentMDTel_Comp.wDialCode.Split(',');
+            string[] _CompDial = CompDialCode.Split(',');
             GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
             if (_CompDial.Count() == 1)
                 GetAgentMDTel_Comp.wDialCode = _CompDial[0];
@@ -2978,9 +3019,9 @@ namespace RollsMary.Marketing.ViewModel {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         Run_CloseCommand(PopupResultType.Success);
                     } else {
-                        GetAgentMDTel_Urgent.wDialCode = GetAgentMDTel_Urgent.wCountryCode + "," + GetAgentMDTel_Urgent.wDialCode;
-                        GetAgentMDTel_Comp.wDialCode = GetAgentMDTel_Comp.wCountryCode + "," + GetAgentMDTel_Comp.wDialCode;
-                        ShowMessage(DialogType.Information, Lang.global_msgFail);
+                        //GetAgentMDTel_Urgent.wDialCode = GetAgentMDTel_Urgent.wCountryCode + "," + GetAgentMDTel_Urgent.wDialCode;
+                        //GetAgentMDTel_Comp.wDialCode = GetAgentMDTel_Comp.wCountryCode + "," + GetAgentMDTel_Comp.wDialCode;
+                        ShowMessage(DialogType.Information, _rp.msg);
                     }
 
                 }
