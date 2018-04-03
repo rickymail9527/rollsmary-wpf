@@ -118,7 +118,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
                                         <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />-->
                                         <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
@@ -143,7 +143,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
                                         <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />-->
                                         <uc:UcDepartmentView DataContext="{Binding UcTeamMemberVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
