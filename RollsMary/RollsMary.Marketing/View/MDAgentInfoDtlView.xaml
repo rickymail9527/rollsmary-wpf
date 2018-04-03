@@ -1859,6 +1859,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         
                                         SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
                                                 <!--<GridViewColumn Header="">
@@ -2091,6 +2108,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         
                                         SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2273,6 +2307,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedOtherCasino, Mode=TwoWay}"
                                         SelectionMode="Single" >
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2419,7 +2470,25 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedCasinoCredit, Mode=TwoWay}"
                                         SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
+                                            
                                             <GridView>
 
                                                 <GridViewColumn>
@@ -2926,6 +2995,24 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedMeetCustomer, Mode=TwoWay}"
                                         SelectionMode="Single">
+                                   
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2972,7 +3059,7 @@
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" Width="150">
                                                                 <StackPanel Orientation="Horizontal">
-                                                                    <DatePicker SelectedDate="{Binding wStartDateTime}" Style="{StaticResource DatePickerStyle}" />
+                                                                    <DatePicker SelectedDate="{Binding wStartDateTime}" Style="{StaticResource DatePickerStyle}"/>
 
                                                                 </StackPanel>
 
@@ -3115,6 +3202,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedDesc, Mode=TwoWay}"
                                         SelectionMode="Single">
+                                <ListView.Resources>
+                                    <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                        <Style.Triggers>
+                                            <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                            <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                        </BooleanAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListView.Resources>
                                 <b:ListViewEx.View>
                                     <GridView>
 

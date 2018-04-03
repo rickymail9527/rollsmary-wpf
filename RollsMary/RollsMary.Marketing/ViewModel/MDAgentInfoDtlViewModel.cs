@@ -1715,6 +1715,8 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wCurrCode":
                 case "wOperateTopAmt":
                 case "wOperateAvgAmt":
+                case "wDetailValue":
+                case "wDetailRemark":
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
                     break;
                 case "wFromYear":
@@ -1753,6 +1755,8 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wOtherComp":
                 case "wCurrCode":
                 case "wRollingYearAmt":
+                case "wDetailValue":
+                case "wDetailRemark":
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
                     break;
                 case "wFromYear":
@@ -1788,6 +1792,8 @@ namespace RollsMary.Marketing.ViewModel {
             switch (e.PropertyName) {
                 case "wDetailRemark":
                 case "wOtherComp":
+                case "wDetailValue":
+
 
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
                     break;
@@ -1828,6 +1834,8 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wCreditAmt":
                 case "wOutstandingAmt":
                 case "wCreditDay":
+                case "wDetailValue":
+                case "wDetailRemark":
 
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
                     break;
@@ -1868,6 +1876,8 @@ namespace RollsMary.Marketing.ViewModel {
                 case "wOperateTopAmt":
                 case "wOperateAvgAmt":
                 case "wCreditItem":
+                case "wDetailValue":
+                case "wDetailRemark":
 
                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
                     break;
