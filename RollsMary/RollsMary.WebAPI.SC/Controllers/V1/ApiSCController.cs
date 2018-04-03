@@ -375,7 +375,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             break;
                         case "SUNTRIP":
                             _privatekey = __privateKey_SUNTRIP;
-                            _IsPARTIAL_IVR = true;
+                            _IsPARTIAL_IVR = false;
                             break;
                         default:
                             break;
@@ -772,7 +772,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 switch (_requestData.sys_function) {
                                     case "SYNC_EXPENSE":
                                         List<SyncExpenseRt> _rtLst = new List<SyncExpenseRt>();
+                                        List<string> _rtnExpenseRid = new List<string>();
                                         SyncExpenseRtn _syncExpRtn = new SyncExpenseRtn();
+                                        _rtn.wSuccess = false;
                                         _rtLst = (from q in _requestData.SunTrip_SyncExpense_Data
                                                   select new SyncExpenseRt() {
                                                       acsRowId = q.acsRowId,
@@ -798,12 +800,17 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _syncExpRtn = SyncExpense(_rt);
                                             _rtn.wMsgNo = _syncExpRtn.wMsgNo;
                                             _rtn.wMsg = _syncExpRtn.wMsg;
-                                            _rtn.wSuccess = _rtn.wSuccess;
+                                            _rtn.wSuccess = _rtn.wSuccess || (_syncExpRtn.wMsgNo == 0);
                                             if (_syncExpRtn.wSuccess) {
-                                                _rtn.wRtnStr += _syncExpRtn.wAcsRowId.ToString() + ",";
+                                                _rtnExpenseRid.Add(_rtn.wRtnStr);
                                             } else {
                                                 break;
                                             }
+                                        }
+                                        _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
+
+                                        if (_rtnExpenseRid.Count > 0) {
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
                                         break;
                                 }
