@@ -244,7 +244,6 @@
     <Compile Include="ViewModel\RoomAllotmentDailyRecordLstViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostDtlViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostLstViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\ServiceBookingLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAdditionalExpensesDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAirTicketRouteDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCashTransferViewModel.cs" />
@@ -440,9 +439,6 @@
     </Compile>
     <Compile Include="View\UpdateFerryHelicopterTicketsCostLstView.xaml.cs">
       <DependentUpon>UpdateFerryHelicopterTicketsCostLstView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\UserControls\ServiceBookingLstView.xaml.cs">
-      <DependentUpon>ServiceBookingLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcAdditionalExpensesDtlView.xaml.cs">
       <DependentUpon>UcAdditionalExpensesDtlView.xaml</DependentUpon>
@@ -752,10 +748,6 @@
     <Page Include="View\UpdateFerryHelicopterTicketsCostLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\UserControls\ServiceBookingLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcAdditionalExpensesDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
