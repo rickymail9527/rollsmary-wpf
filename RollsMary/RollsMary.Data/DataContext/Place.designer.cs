@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
     #endregion
 		
 		public PlaceDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMary_IpadConnectionString2, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMary_IpadConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
