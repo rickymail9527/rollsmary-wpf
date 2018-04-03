@@ -548,6 +548,7 @@
 
         public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
+        public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";

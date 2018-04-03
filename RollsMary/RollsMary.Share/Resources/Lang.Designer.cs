@@ -61250,6 +61250,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金設定表(外團).
+        /// </summary>
+        public static string typeSETTLEOUTLINEITEMSETLST_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEOUTLINEITEMSETLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 綜合出糧備註.
         /// </summary>
         public static string typeSettleRemarkComplexDtl_Core {

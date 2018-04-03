@@ -26474,4 +26474,7 @@
   <data name="typeSETTLEINSTANT_V3_Core" xml:space="preserve">
     <value>即出佣金V3</value>
   </data>
+  <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
+    <value>佣金設定表(外團)</value>
+  </data>
 </root>

@@ -1229,6 +1229,7 @@
     <Compile Include="ResponseModels\Settlement\GetIOUPenaltyRtnListRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndFxRateRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndInfoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetOutLineSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetOutstandingBFPointListByAgent_SettlementRp.cs" />
