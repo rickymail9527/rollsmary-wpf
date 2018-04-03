@@ -32,10 +32,10 @@ namespace RollsMary.Settlement.ViewModel {
         #region Override
 
         public override void Set_ViewModel() {
-            base.Set_ViewModel();
             FunctionCd = ViewModelCode.BONUSPOINTSAPPROVE;
             //@@ModuleTitle = Lang.typeBONUSPOINTSAPPROVE_Core;
             SetDtlTitleName(Lang.typeBONUSPOINTSAPPROVE_Core);
+            base.Set_ViewModel();
         }
 
         public override void Preload() {
@@ -91,6 +91,7 @@ namespace RollsMary.Settlement.ViewModel {
                     if (BonusPointsLogApproveLst.Count == 0) {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
                     }
+                   
                     wRecord = rp.wLst.Length;
                 } else {
                     if (BonusPointsLogApproveLst != null && BonusPointsLogApproveLst.Count > 0) BonusPointsLogApproveLst.Clear();
