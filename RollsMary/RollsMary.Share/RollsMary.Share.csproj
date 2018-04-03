@@ -103,6 +103,15 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\BusinessOperationsOptLst.cs" />
+    <Compile Include="Global\OptionLst\CompanyYearsOptLst.cs" />
+    <Compile Include="Global\OptionLst\CustCharOptLst.cs" />
+    <Compile Include="Global\OptionLst\eCommOptLst.cs" />
+    <Compile Include="Global\OptionLst\EmployStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\EnterpriseTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
+    <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
+    <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
@@ -113,7 +122,10 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartTeamCompareColorOptLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetGameHistBetResultLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
+    <Compile Include="Global\OptionLst\MDApplyOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
+    <Compile Include="Global\OptionLst\RelationOptLst.cs" />
+    <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
@@ -167,6 +179,7 @@
     <Compile Include="Global\OptionLst\CreidtControlContactsV2ShowInterestLst.cs" />
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
@@ -724,6 +737,8 @@
     <Compile Include="Models\CRM\SC_TaskSheetModel.cs" />
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
+    <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />
     <Compile Include="Models\GetCustWinLossTableStaffModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3BoModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentCardActionModel.cs" />

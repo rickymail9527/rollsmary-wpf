@@ -550,6 +550,7 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wAgentType = AgentSummaryData.wAgentType;
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
                     AgentDtlResult.wNickName = AgentSummaryData.wNickName;
+                    AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
                     if (UcNationVM.EnteredCountry != null) {
                         AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
                         AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";

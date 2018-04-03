@@ -99,20 +99,22 @@
 
         <AdornerDecorator>
             <StackPanel>
-                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Bottom">
-                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}" VerticalAlignment="Bottom"/>
-                    <TextBlock Text=" : " VerticalAlignment="Bottom"/>
-                    <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" VerticalAlignment="Bottom"/>
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Bottom"
+                    Orientation="Horizontal">
+                    <TextBlock VerticalAlignment="Bottom" Text="{x:Static lang:Lang.wModifiedDate}" />
+                    <TextBlock VerticalAlignment="Bottom" Text=" : " />
+                    <TextBlock VerticalAlignment="Bottom" Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                     <uc:UcDateViewV2 DataContext="{Binding UcDateVM}" />
                 </StackPanel>
                 <StackPanel
                     Margin="0,2,0,0"
                     HorizontalAlignment="Left"
-                    Orientation="Horizontal"
-                   >
-                    
+                    Orientation="Horizontal">
+
                     <!--<Image Source="../Resources/CustTop1.png" />-->
-                    <Grid  b:AdornerBehaviour.Control="{StaticResource UserBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}">
+                    <Grid b:AdornerBehaviour.Control="{StaticResource UserBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition />
@@ -122,13 +124,13 @@
                             <RowDefinition Height="80" />
                         </Grid.RowDefinitions>
                         <Border
-                            Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
                             Grid.Row="0"
                             Grid.Column="0"
                             Grid.ColumnSpan="2"
                             Width="220"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_TopTotalCnt}">
+                            Style="{StaticResource BorderStyle_MDChart_TopTotalCnt}"
+                            Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -137,12 +139,24 @@
                                     <RowDefinition Height="40" />
                                     <RowDefinition Height="40" />
                                 </Grid.RowDefinitions>
-                                <StackPanel Grid.Row="0" VerticalAlignment="Center" Orientation="Horizontal">
-                                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/Marketing/MD_PEOPLE.png" Margin="10,0,0,0"/>
+                                <StackPanel
+                                    Grid.Row="0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Image
+                                        Width="30"
+                                        Margin="10,0,0,0"
+                                        Source="/RollsMary.Share;Component/Resources/images/Marketing/MD_PEOPLE.png" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopUserName}" Text="{Binding UserName}" />
                                 </StackPanel>
-                                <StackPanel Grid.Row="1" VerticalAlignment="Center" Orientation="Horizontal">
-                                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/Marketing/MD_STAR.png" Margin="10,0,0,0"/>
+                                <StackPanel
+                                    Grid.Row="1"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <Image
+                                        Width="30"
+                                        Margin="10,0,0,0"
+                                        Source="/RollsMary.Share;Component/Resources/images/Marketing/MD_STAR.png" />
 
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopUserName}">
                                         <Run Text="{Binding TeamName}" /><Run Text=" | " /><Run Text="{Binding LeaderName}" />
@@ -158,13 +172,12 @@
                             </Border.InputBindings>
                         </Border>
 
-                        <Border  Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                        <Border
                             Grid.Row="0"
                             Grid.Column="0"
-                            
                             Width="110"
                             Margin="1"
-                            >
+                            Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Width" Value="127" />
@@ -182,19 +195,17 @@
 
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtManagerCount}" />
-                                <TextBlock
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding ManagerCnt}" />
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding ManagerCnt}" />
                             </StackPanel>
                         </Border>
 
-                        <Border 
-                            Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                        <Border
                             Grid.Row="0"
                             Grid.Column="1"
                             Width="110"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_TopTotalCnt}">
+                            Style="{StaticResource BorderStyle_MDChart_TopTotalCnt}"
+                            Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtTotalTeamCount}" />
                                 <TextBlock
@@ -209,7 +220,7 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>
-                        
+
                         <Border
                             Grid.Row="1"
                             Grid.Column="0"
@@ -248,29 +259,35 @@
                                         <RowDefinition Height="25" />
                                     </Grid.RowDefinitions>
                                     <TextBlock
-                                        Grid.Row="0" Grid.Column="0"
+                                        Grid.Row="0"
+                                        Grid.Column="0"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.txtCRMActivate1}" />
                                     <TextBlock
-                                        Grid.Row="0" Grid.Column="1"
+                                        Grid.Row="0"
+                                        Grid.Column="1"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}"
                                         Text="{Binding ActiveCnt}"
                                         TextDecorations="Underline" />
                                     <TextBlock
-                                        Grid.Row="1" Grid.Column="0"
+                                        Grid.Row="1"
+                                        Grid.Column="0"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.typeStatus_I}" />
                                     <TextBlock
-                                        Grid.Row="1" Grid.Column="1"
+                                        Grid.Row="1"
+                                        Grid.Column="1"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}"
                                         Text="{Binding InactiveCnt}"
                                         TextDecorations="Underline" />
                                     <TextBlock
-                                        Grid.Row="2" Grid.Column="0"
+                                        Grid.Row="2"
+                                        Grid.Column="0"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.global_txtBadDebt}" />
                                     <TextBlock
-                                        Grid.Row="2" Grid.Column="1"
+                                        Grid.Row="2"
+                                        Grid.Column="1"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}"
                                         Text="{Binding BlackListCnt}"
                                         TextDecorations="Underline" />
@@ -297,9 +314,10 @@
                             </TextBlock>
                         </StackPanel>
                     </Border>-->
-                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
-                                b:AdornerBehaviour.Control="{StaticResource AgentBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding AgentBusy}"
-                                >
+                    <StackPanel
+                        b:AdornerBehaviour.Control="{StaticResource AgentBusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding AgentBusy}"
+                        Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Border
                             Width="100"
                             Height="52"
@@ -308,8 +326,9 @@
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtTotalNewAgentCnt}" />
                                 <TextBlock
+                                    Margin="0"
+                                    FontSize="14"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Margin="0" FontSize="14"
                                     Text="{Binding NewAgentCnt}"
                                     TextDecorations="Underline" />
                             </StackPanel>
@@ -328,8 +347,9 @@
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtNewRemoveAgentCnt}" />
                                 <TextBlock
+                                    Margin="0"
+                                    FontSize="14"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Margin="0" FontSize="14"
                                     Text="{Binding NewRemoveAgentCnt}"
                                     TextDecorations="Underline" />
                             </StackPanel>
@@ -348,8 +368,9 @@
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtFlowAwayAgentCnt}" />
                                 <TextBlock
+                                    Margin="0"
+                                    FontSize="14"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Margin="0" FontSize="14"
                                     Text="{Binding FlowAgentCnt}"
                                     TextDecorations="Underline" />
                             </StackPanel>
@@ -362,18 +383,22 @@
                         </Border>
                     </StackPanel>
 
-                    <!--Leader Player Grp-->
-                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
-                                b:AdornerBehaviour.Control="{StaticResource PlayGrpBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}"
-                                >
-                        <Border Height="108" Width="120" Margin="1">
+                    <!--  Leader Player Grp  -->
+                    <StackPanel
+                        b:AdornerBehaviour.Control="{StaticResource PlayGrpBusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}"
+                        Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border
+                            Width="120"
+                            Height="108"
+                            Margin="1">
                             <Border.Style>
-                                <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_Rating}">
-                                    <Setter Property="Background" Value="#b8ae91"/>
+                                <Style BasedOn="{StaticResource BorderStyle_MDChart_Rating}" TargetType="Border">
+                                    <Setter Property="Background" Value="#b8ae91" />
 
                                     <Style.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background" Value="#918972"/>
+                                            <Setter Property="Background" Value="#918972" />
                                             <Setter Property="Cursor" Value="Hand" />
                                         </Trigger>
                                     </Style.Triggers>
@@ -383,26 +408,49 @@
                             </Border.Style>
 
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPlayerTeam}"  Margin="1"/>
-                                <TextBlock  Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                <TextBlock
+                                    Margin="1"
+                                    Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                    Text="{x:Static lang:Lang.txtPlayerTeam}" />
+                                <TextBlock
+                                    Margin="1"
+                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding PlayerGroup}"
-                                    TextDecorations="Underline"   Margin="1"/>
+                                    TextDecorations="Underline" />
                                 <Border
-                                Width="100"
-                                Height="3"
-                                Margin="0,2,0,0"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                Background="#968d73" />
+                                    Width="100"
+                                    Height="3"
+                                    Margin="0,2,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Background="#968d73" />
 
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtAgentInTeamCount}"  Margin="1"/>
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding PlayerGroupWithAgentCnt}"  Margin="10,0,0,0"/>
+                                <StackPanel
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Left"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txtAgentInTeamCount}" />
+                                    <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding PlayerGroupWithAgentCnt}" />
                                 </StackPanel>
 
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtMemberInTeamCount}"  Margin="1"/>
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding PlayerGroupWithMemberCnt}"  Margin="10,0,0,0"/>
+                                <StackPanel
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Left"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txtMemberInTeamCount}" />
+                                    <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding PlayerGroupWithMemberCnt}" />
                                 </StackPanel>
 
                             </StackPanel>
@@ -414,24 +462,46 @@
                             </Border.InputBindings>
                         </Border>
                         <StackPanel Orientation="Horizontal">
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
+                            <Border
+                                Width="59"
+                                Height="48"
+                                Margin="1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.global_btnAdd}"  Margin="1"/>
-                                    <TextBlock  Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding PlayerGroupNewAgentCnt}"
-                                    FontSize="18"
-                                    TextDecorations="Underline"   Margin="1"/>
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.global_btnAdd}" />
+                                    <TextBlock
+                                        Margin="1"
+                                        FontSize="18"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding PlayerGroupNewAgentCnt}"
+                                        TextDecorations="Underline" />
                                 </StackPanel>
                             </Border>
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
+                            <Border
+                                Width="59"
+                                Height="48"
+                                Margin="1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtLost}"  Margin="1"/>
-                                    <TextBlock  Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding PlayerGroupFlowAgentCnt}"
-                                     FontSize="18"
-                                    TextDecorations="Underline"   Margin="1"/>
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txtLost}" />
+                                    <TextBlock
+                                        Margin="1"
+                                        FontSize="18"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding PlayerGroupFlowAgentCnt}"
+                                        TextDecorations="Underline" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -441,17 +511,21 @@
 
                     </StackPanel>
 
-                    <!--Leader Agent Grp-->
-                    <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
-                                b:AdornerBehaviour.Control="{StaticResource AgentGrpBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}"
-                                >
-                        <Border Height="108" Width="120" Margin="1">
+                    <!--  Leader Agent Grp  -->
+                    <StackPanel
+                        b:AdornerBehaviour.Control="{StaticResource AgentGrpBusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding UserBusy}"
+                        Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border
+                            Width="120"
+                            Height="108"
+                            Margin="1">
                             <Border.Style>
-                                <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_Rating}">
-                                    <Setter Property="Background" Value="#968cd5"/>
+                                <Style BasedOn="{StaticResource BorderStyle_MDChart_Rating}" TargetType="Border">
+                                    <Setter Property="Background" Value="#968cd5" />
                                     <Style.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background" Value="#696199"/>
+                                            <Setter Property="Background" Value="#696199" />
                                             <Setter Property="Cursor" Value="Hand" />
                                         </Trigger>
                                     </Style.Triggers>
@@ -461,26 +535,49 @@
                             </Border.Style>
 
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtAgentTeam}"  Margin="1"/>
-                                <TextBlock  Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                <TextBlock
+                                    Margin="1"
+                                    Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                    Text="{x:Static lang:Lang.txtAgentTeam}" />
+                                <TextBlock
+                                    Margin="1"
+                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding AgentGroup}"
-                                    TextDecorations="Underline"   Margin="1"/>
+                                    TextDecorations="Underline" />
                                 <Border
-                                Width="100"
-                                Height="3"
-                                Margin="0,2,0,0"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                Background="#7c73b7" />
+                                    Width="100"
+                                    Height="3"
+                                    Margin="0,2,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Background="#7c73b7" />
 
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtAgentInTeamCount}"  Margin="1"/>
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding AgentGroupWithAgentCnt}"  Margin="10,0,0,0"/>
+                                <StackPanel
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Left"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txtAgentInTeamCount}" />
+                                    <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding AgentGroupWithAgentCnt}" />
                                 </StackPanel>
 
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtMemberInTeamCount}"  Margin="1"/>
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding AgentGroupWithMemberCnt}"  Margin="10,0,0,0"/>
+                                <StackPanel
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Left"
+                                    Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txtMemberInTeamCount}" />
+                                    <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding AgentGroupWithMemberCnt}" />
                                 </StackPanel>
 
                             </StackPanel>
@@ -495,24 +592,46 @@
 
                         </Border>
                         <StackPanel Orientation="Horizontal">
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
+                            <Border
+                                Width="59"
+                                Height="48"
+                                Margin="1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.global_btnAdd}"  Margin="1"/>
-                                    <TextBlock  Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding AgentGroupNewAgentCnt}"
-                                    FontSize="18"
-                                    TextDecorations="Underline"   Margin="1"/>
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.global_btnAdd}" />
+                                    <TextBlock
+                                        Margin="1"
+                                        FontSize="18"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding AgentGroupNewAgentCnt}"
+                                        TextDecorations="Underline" />
                                 </StackPanel>
                             </Border>
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
+                            <Border
+                                Width="59"
+                                Height="48"
+                                Margin="1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtLost}"  Margin="1"/>
-                                    <TextBlock  Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding AgentGroupFlowAgentCnt}"
-                                    FontSize="18"
-                                    TextDecorations="Underline"   Margin="1"/>
+                                    <TextBlock
+                                        Margin="1"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txtLost}" />
+                                    <TextBlock
+                                        Margin="1"
+                                        FontSize="18"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding AgentGroupFlowAgentCnt}"
+                                        TextDecorations="Underline" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -523,10 +642,11 @@
                     </StackPanel>
 
                     <Border
-                        Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
                         Width="134"
+                        Height="158"
                         Margin="1"
-                        Height="158" VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Setter Property="Width" Value="127" />
@@ -544,20 +664,26 @@
                             </Style>
                         </Border.Style>
 
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130"
-                                    b:AdornerBehaviour.Control="{StaticResource KPIRankBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding KPIRankBusy}"
-                                    
-                                    >
+                        <StackPanel
+                            Width="130"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            b:AdornerBehaviour.Control="{StaticResource KPIRankBusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding KPIRankBusy}">
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPerformanceRating}" />
                             <TextBlock
-                                     VerticalAlignment="Bottom"
-                                     HorizontalAlignment="Left"
-                                     Foreground="{Binding KpiTotalColor}"
-                                     Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                     FontSize="12"
-                                     Margin="10,0,0,-10"
-                                     Text="{Binding wStandardTitle, Mode=TwoWay}" TextWrapping="Wrap" />
-                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,10,0,0">
+                                Margin="10,0,0,-10"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                FontSize="12"
+                                Foreground="{Binding KpiTotalColor}"
+                                Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
+                                Text="{Binding wStandardTitle, Mode=TwoWay}"
+                                TextWrapping="Wrap" />
+                            <StackPanel
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal">
                                 <TextBlock
                                     Foreground="{Binding KpiTotalColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
@@ -573,48 +699,56 @@
                                     Text="{x:Static lang:Lang.cent}" />
                             </StackPanel>
 
-                            <StackPanel Orientation="Vertical" Width="130" Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,10,0,0">
+                            <StackPanel
+                                Width="130"
+                                Margin="0,10,0,0"
+                                Orientation="Vertical"
+                                Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock
-                                    VerticalAlignment="Bottom"
+                                    Margin="0,0,0,-10"
                                     HorizontalAlignment="Left"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="12"
                                     Foreground="{Binding KpiBounsColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                    FontSize="12"
-                                    Margin="0,0,0,-10"
                                     Text="Bonus" />
 
-                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Visibility="{Binding IsPlusBouns, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,10,0,0">
+                                <StackPanel
+                                    Margin="0,10,0,0"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding IsPlusBouns, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <TextBlock
-                                    VerticalAlignment="Bottom"
-                                    Foreground="{Binding KpiBounsColor}"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                    Visibility="{Binding IsPlusBouns, Converter={StaticResource BoolToVisibilityConverter}}"
-                                    FontSize="18"
-                                    Text="+" />
+                                        VerticalAlignment="Bottom"
+                                        FontSize="18"
+                                        Foreground="{Binding KpiBounsColor}"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
+                                        Text="+"
+                                        Visibility="{Binding IsPlusBouns, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     <TextBlock
-                                    Foreground="{Binding KpiBounsColor}"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding KpiBouns, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
-                                    >
-                                    <!--<TextBlock.InputBindings>
+                                        Foreground="{Binding KpiBounsColor}"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding KpiBouns, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}">
+                                        <!--<TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectTmpNewAgentCntCommand}" MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>-->
                                     </TextBlock>
                                     <TextBlock
-                                    VerticalAlignment="Bottom"
-                                    Foreground="{Binding KpiBounsColor}"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                    Text="{x:Static lang:Lang.cent}" />
+                                        VerticalAlignment="Bottom"
+                                        Foreground="{Binding KpiBounsColor}"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
+                                        Text="{x:Static lang:Lang.cent}" />
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>
                     </Border>
 
                     <Border
-                        Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}"
                         Width="134"
+                        Height="158"
                         Margin="1"
-                        Height="158" VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Setter Property="Width" Value="127" />
@@ -632,22 +766,34 @@
                             </Style>
                         </Border.Style>
 
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130" Height="160"
-                                    b:AdornerBehaviour.Control="{StaticResource ManagerBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
-                                    >
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPerformanceRating}" Margin="25" FontSize="16"/>
+                        <StackPanel
+                            Width="130"
+                            Height="160"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            b:AdornerBehaviour.Control="{StaticResource ManagerBusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}">
                             <TextBlock
-                                     VerticalAlignment="Bottom"
-                                     HorizontalAlignment="Left"
-                                     Foreground="{Binding KpiTotalColor}"
-                                     Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                     FontSize="14"
-                                     Margin="10,0,0,-10"
-                                     Text="{Binding wStandardTitle, Mode=TwoWay}" TextWrapping="Wrap" />
-                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,5,0,0">
+                                Margin="25"
+                                FontSize="16"
+                                Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                Text="{x:Static lang:Lang.txtPerformanceRating}" />
+                            <TextBlock
+                                Margin="10,0,0,-10"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                FontSize="14"
+                                Foreground="{Binding KpiTotalColor}"
+                                Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
+                                Text="{Binding wStandardTitle, Mode=TwoWay}"
+                                TextWrapping="Wrap" />
+                            <StackPanel
+                                Margin="0,5,0,0"
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal">
                                 <TextBlock
-                                    Foreground="{Binding KpiTotalColor}"
                                     FontSize="30"
+                                    Foreground="{Binding KpiTotalColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding KpiTotal, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}">
                                     <TextBlock.InputBindings>
@@ -663,10 +809,11 @@
                         </StackPanel>
                     </Border>
 
-                    <!--Member -->
-                    <Grid Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
-                          b:AdornerBehaviour.Control="{StaticResource KPIRankBusy2Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding KPIRankBusy}"
-                          >
+                    <!--  Member  -->
+                    <Grid
+                        b:AdornerBehaviour.Control="{StaticResource KPIRankBusy2Ctrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding KPIRankBusy}"
+                        Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition />
@@ -674,8 +821,8 @@
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="53" />
-                            <RowDefinition Height="53"/>
-                            <RowDefinition Height="53"/>
+                            <RowDefinition Height="53" />
+                            <RowDefinition Height="53" />
                         </Grid.RowDefinitions>
                         <Border
                             Grid.Row="0"
@@ -694,7 +841,10 @@
                                     Text="{Binding KpiOnDuty, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
-                                        <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
+                                        <MouseBinding
+                                            Command="{Binding SelectGroupTabCommand}"
+                                            CommandParameter="RATIO"
+                                            MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                                 <TextBlock
@@ -746,9 +896,7 @@
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}"
-                            
-                            >
+                            Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -760,7 +908,10 @@
                                     Text="{Binding KpiProduct, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
-                                        <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="PRODUCT" MouseAction="LeftClick" />
+                                        <MouseBinding
+                                            Command="{Binding SelectGroupTabCommand}"
+                                            CommandParameter="PRODUCT"
+                                            MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                                 <TextBlock
@@ -778,12 +929,12 @@
                             </Border.InputBindings>
                         </Border>
                         <Border
-                            Visibility="{Binding }"
                             Grid.Row="0"
                             Grid.Column="1"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            Style="{StaticResource BorderStyle_MDChart_Rating}"
+                            Visibility="{Binding}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -851,10 +1002,9 @@
                             Grid.Column="2"
                             Width="150"
                             Margin="1"
-                            Visibility="{Binding IsShowBookingBtn, Converter={StaticResource InverseBoolToVisibilityConverter}}"
-                            >
+                            Visibility="{Binding IsShowBookingBtn, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <Border.Style>
-                                <Style  TargetType="Border">
+                                <Style TargetType="Border">
                                     <Setter Property="Width" Value="127" />
                                     <Setter Property="Height" Value="53" />
                                     <Setter Property="MinWidth" Value="20" />
@@ -866,7 +1016,7 @@
                                         <Setter.Value>
                                             <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_rating_bg.png" />
                                         </Setter.Value>
-                                    </Setter>            
+                                    </Setter>
                                 </Style>
                             </Border.Style>
                         </Border>
@@ -876,8 +1026,8 @@
                             Grid.Column="2"
                             Width="150"
                             Margin="1"
-                            Visibility="{Binding IsShowBookingBtn, Converter={StaticResource BoolToVisibilityConverter}}"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            Style="{StaticResource BorderStyle_MDChart_Rating}"
+                            Visibility="{Binding IsShowBookingBtn, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -889,7 +1039,10 @@
                                     Text="{Binding KpiBookingRatio, StringFormat={x:Static const:ConstantString.STR_TWO_FORMAT}}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
-                                        <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="BOOKINGRATIO" MouseAction="LeftClick" />
+                                        <MouseBinding
+                                            Command="{Binding SelectGroupTabCommand}"
+                                            CommandParameter="BOOKINGRATIO"
+                                            MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
                                 </TextBlock>
                                 <TextBlock
@@ -928,7 +1081,7 @@
                                             Width="{Binding CircleWidth}"
                                             Height="{Binding CircleHeight}"
                                             HorizontalAlignment="Center"
-                                            Fill="{Binding CircleColor}" >
+                                            Fill="{Binding CircleColor}">
                                             <Ellipse.Style>
                                                 <Style TargetType="Ellipse">
                                                     <Style.Triggers>
@@ -985,7 +1138,7 @@
                                             Width="{Binding CircleWidth}"
                                             Height="{Binding CircleHeight}"
                                             HorizontalAlignment="Center"
-                                            Fill="{Binding CircleColor}" >
+                                            Fill="{Binding CircleColor}">
                                             <Ellipse.Style>
                                                 <Style TargetType="Ellipse">
                                                     <Style.Triggers>
@@ -1026,10 +1179,8 @@
                     </Grid>
 
 
-                    <!--Leader 收帳/總批-->
-                    <Grid Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}" 
-                          
-                          >
+                    <!--  Leader 收帳/總批  -->
+                    <Grid Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition />
@@ -1037,19 +1188,19 @@
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="53" />
-                            <RowDefinition Height="53"/>
-                            <RowDefinition Height="53"/>
+                            <RowDefinition Height="53" />
+                            <RowDefinition Height="53" />
                         </Grid.RowDefinitions>
-                        
-                        
+
+
                         <Border
                             Grid.Row="0"
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}"
-                            b:AdornerBehaviour.Control="{StaticResource Manager2BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
-                            >
+                            b:AdornerBehaviour.Control="{StaticResource Manager2BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding Manager2Busy}"
+                            Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -1057,14 +1208,16 @@
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtReturnMRatio}" />
 
                                 <TextBlock
-                                    Foreground="#7fedcd"
                                     FontSize="16"
+                                    Foreground="#7fedcd"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    
                                     Text="{Binding wIOURtnRatio}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
-                                        <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="IOURtnRatio" MouseAction="LeftClick" />
+                                        <MouseBinding
+                                            Command="{Binding SelectGroupTabCommand}"
+                                            CommandParameter="IOURtnRatio"
+                                            MouseAction="LeftClick" />
                                     </TextBlock.InputBindings>
                                 </TextBlock>
 
@@ -1081,9 +1234,9 @@
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}"
-                            b:AdornerBehaviour.Control="{StaticResource Manager3BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding MeetingBusy}"
-                            >
+                            b:AdornerBehaviour.Control="{StaticResource Manager3BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding MeetingBusy}"
+                            Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -1092,40 +1245,40 @@
 
                                 <StackPanel>
                                     <TextBlock
-                                    Foreground="#7fedcd"
-                                    FontSize="13"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{x:Static lang:Lang.wCompleted}"/>
+                                        FontSize="13"
+                                        Foreground="#7fedcd"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{x:Static lang:Lang.wCompleted}" />
                                     <TextBlock
-                                    Foreground="#7fedcd"
-                                    FontSize="16"
-                                    Margin="0,0,0,0"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding wMeeting_Complete}"
-                                    TextDecorations="Underline"/>
+                                        Margin="0,0,0,0"
+                                        FontSize="16"
+                                        Foreground="#7fedcd"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding wMeeting_Complete}"
+                                        TextDecorations="Underline" />
                                 </StackPanel>
 
                                 <Border
-                                Width="1"
-                                Height="50"
-                                Margin="0,5,0,0"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                Background="#bfbdb9" />
+                                    Width="1"
+                                    Height="50"
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Background="#bfbdb9" />
 
                                 <StackPanel>
                                     <TextBlock
-                                    Foreground="#c15113"
-                                    FontSize="13"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{x:Static lang:Lang.txtInComplete}" />
+                                        FontSize="13"
+                                        Foreground="#c15113"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{x:Static lang:Lang.txtInComplete}" />
                                     <TextBlock
-                                    Foreground="#c15113"
-                                    FontSize="16"
-                                    Margin="0,0,0,0"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding wMeeting_Incomplete}"
-                                    TextDecorations="Underline"/>
+                                        Margin="0,0,0,0"
+                                        FontSize="16"
+                                        Foreground="#c15113"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding wMeeting_Incomplete}"
+                                        TextDecorations="Underline" />
                                 </StackPanel>
 
                             </StackPanel>
@@ -1141,9 +1294,9 @@
                             Grid.Column="0"
                             Width="150"
                             Margin="1"
-                            Style="{StaticResource BorderStyle_MDChart_Rating}"
-                            b:AdornerBehaviour.Control="{StaticResource Manager4BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding DinningBusy}"
-                            >
+                            b:AdornerBehaviour.Control="{StaticResource Manager4BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding DinningBusy}"
+                            Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -1152,50 +1305,41 @@
 
                                 <StackPanel>
                                     <TextBlock
-                                    Foreground="#7fedcd"
-                                    FontSize="13"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{x:Static lang:Lang.wCompleted}"
-                                   >
-
-                                    </TextBlock>
+                                        FontSize="13"
+                                        Foreground="#7fedcd"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{x:Static lang:Lang.wCompleted}" />
                                     <TextBlock
-                                    Foreground="#7fedcd"
-                                    FontSize="16"
-                                    Margin="0,0,0,0"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding wDinner_Complete}"
-                                    TextDecorations="Underline">
-
-                                    </TextBlock>
+                                        Margin="0,0,0,0"
+                                        FontSize="16"
+                                        Foreground="#7fedcd"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding wDinner_Complete}"
+                                        TextDecorations="Underline" />
 
 
                                 </StackPanel>
 
                                 <Border
-                                Width="1"
-                                Height="50"
-                                Margin="0,5,0,0"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                Background="#bfbdb9" />
+                                    Width="1"
+                                    Height="50"
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Background="#bfbdb9" />
                                 <StackPanel>
                                     <TextBlock
-                                    Foreground="#c15113"
-                                    FontSize="13"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{x:Static lang:Lang.txtInComplete}"
-                                   >
-
-                                    </TextBlock>
+                                        FontSize="13"
+                                        Foreground="#c15113"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{x:Static lang:Lang.txtInComplete}" />
                                     <TextBlock
-                                    Foreground="#c15113"
-                                    FontSize="16"
-                                    Margin="0,0,0,0"
-                                    Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="{Binding wDinner_Incomplete}"
-                                    TextDecorations="Underline">
-                                    </TextBlock>
+                                        Margin="0,0,0,0"
+                                        FontSize="16"
+                                        Foreground="#c15113"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding wDinner_Incomplete}"
+                                        TextDecorations="Underline" />
 
 
                                 </StackPanel>
@@ -1215,12 +1359,12 @@
                             Grid.Column="1"
                             MinWidth="140"
                             Margin="1"
-                            b:AdornerBehaviour.Control="{StaticResource MarkerBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}"
-                            >
+                            b:AdornerBehaviour.Control="{StaticResource MarkerBusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}">
 
                             <Border.Style>
-                                <Style TargetType="Border" >
-                                    <Setter Property="Background" Value="#d3f1ff"/>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#d3f1ff" />
                                     <!--<Style.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Background" Value="#adc7d3"/>
@@ -1236,20 +1380,42 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Vertical">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtCRMTotalCredit}" Foreground="#78c6ed"/>
+                                <TextBlock
+                                    Foreground="#78c6ed"
+                                    Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                    Text="{x:Static lang:Lang.txtCRMTotalCredit}" />
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding TotalCreditAmt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txt10M}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding TotalCreditAmt}" />
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txt10M}" />
                                     <Border
-                                    Width="2"
-                                    Height="15"
-                                    
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Background="#78c6ed" />
+                                        Width="2"
+                                        Height="15"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#78c6ed" />
 
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding TotalCreditCnt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wGroupAgentCnt}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding TotalCreditCnt}" />
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.wGroupAgentCnt}" />
 
 
                                 </StackPanel>
@@ -1270,11 +1436,11 @@
                             Grid.Column="1"
                             MinWidth="140"
                             Margin="1"
-                            b:AdornerBehaviour.Control="{StaticResource MarkerBusy2Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}"
-                            >
+                            b:AdornerBehaviour.Control="{StaticResource MarkerBusy2Ctrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}">
                             <Border.Style>
-                                <Style TargetType="Border" >
-                                    <Setter Property="Background" Value="#d3f1ff"/>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#d3f1ff" />
                                     <!--<Style.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Background" Value="#adc7d3"/>
@@ -1289,20 +1455,42 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Vertical">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtNewCreditAmt}" Foreground="#78c6ed"/>
+                                <TextBlock
+                                    Foreground="#78c6ed"
+                                    Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                    Text="{x:Static lang:Lang.txtNewCreditAmt}" />
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding New_CreditAmt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txt10M}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding New_CreditAmt}" />
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.txt10M}" />
                                     <Border
-                                    Width="2"
-                                    Height="15"
-                                    
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Background="#78c6ed" />
+                                        Width="2"
+                                        Height="15"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#78c6ed" />
 
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding New_CreditCnt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wGroupAgentCnt}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding New_CreditCnt}" />
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.wGroupAgentCnt}" />
 
 
                                 </StackPanel>
@@ -1323,11 +1511,11 @@
                             Grid.Column="1"
                             MinWidth="140"
                             Margin="1"
-                            b:AdornerBehaviour.Control="{StaticResource MarkerBusy3Ctrl}" b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}"
-                            >
+                            b:AdornerBehaviour.Control="{StaticResource MarkerBusy3Ctrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding MarkerBusy}">
                             <Border.Style>
-                                <Style TargetType="Border" >
-                                    <Setter Property="Background" Value="#d3f1ff"/>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#d3f1ff" />
                                     <!--<Style.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Background" Value="#adc7d3"/>
@@ -1342,20 +1530,37 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Vertical">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtExpireRatio}" Foreground="#78c6ed"/>
+                                <TextBlock
+                                    Foreground="#78c6ed"
+                                    Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                    Text="{x:Static lang:Lang.txtExpireRatio}" />
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding OverRatio}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding OverRatio}" />
 
                                     <Border
-                                    Width="2"
-                                    Height="15"
-                                    
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Background="#78c6ed" />
+                                        Width="2"
+                                        Height="15"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#78c6ed" />
 
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding OverRatioCnt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wGroupAgentCnt}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{Binding OverRatioCnt}" />
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        FontSize="14"
+                                        Foreground="#78c6ed"
+                                        Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                        Text="{x:Static lang:Lang.wGroupAgentCnt}" />
 
 
                                 </StackPanel>
@@ -1376,14 +1581,10 @@
                     </Grid>
 
                     <!--  業績  -->
-                    <Border
-                        Width="240"
-                        Height="158"
-                        
-                        >
+                    <Border Width="240" Height="158">
 
                         <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_MainAchieve}">
+                            <Style BasedOn="{StaticResource BorderStyle_MDChart_MainAchieve}" TargetType="Border">
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter Property="Background">
@@ -1397,7 +1598,7 @@
                             </Style>
                         </Border.Style>
 
-                        <Grid  b:AdornerBehaviour.Control="{StaticResource AchieveBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsAchieveBusy}">
+                        <Grid b:AdornerBehaviour.Control="{StaticResource AchieveBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsAchieveBusy}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
                             </Grid.ColumnDefinitions>
@@ -1488,12 +1689,10 @@
                     </Border>
 
                     <!--  入場  -->
-                    <Border
-                        Width="240"
-                        Height="158">
+                    <Border Width="240" Height="158">
 
                         <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_MainPlaceIn}">
+                            <Style BasedOn="{StaticResource BorderStyle_MDChart_MainPlaceIn}" TargetType="Border">
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter Property="Background">
@@ -1573,12 +1772,10 @@
                     </Border>
 
                     <!--  接觸  -->
-                    <Border
-                        Width="240"
-                        Height="158">
+                    <Border Width="240" Height="158">
 
                         <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_MainContact}">
+                            <Style BasedOn="{StaticResource BorderStyle_MDChart_MainContact}" TargetType="Border">
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter Property="Background">
@@ -1622,44 +1819,55 @@
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding InPlaceNoContactAgentCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding ValidInPlaceContactCnt}" />
                                     <TextBlock
                                         Width="50"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtPlaceInUnContactAgentCnt}"
+                                        Text="{x:Static lang:Lang.txtValidEntryContact}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding NoContactAgentCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding InvalidInPlaceContactCnt}" />
                                     <TextBlock
                                         Width="50"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtUnContactAgentCnt}"
+                                        Text="{x:Static lang:Lang.txtInvalidEntryContact}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalAdviceOpenCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalDinnerCnt}" />
                                     <TextBlock
-                                        Width="50"
+                                        Width="40"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtCRMUnHanderDemandCnt}"
+                                        Text="{x:Static lang:Lang.txtDinner}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="2,5,2,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalComplaintOpenCnt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalDatingCnt}" />
                                     <TextBlock
-                                        Width="50"
+                                        Width="40"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
-                                        Text="{x:Static lang:Lang.txtCRMUnHanderComplaintCnt}"
+                                        Text="{x:Static lang:Lang.txtDating}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="2,5,2,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top">
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalEntertainCnt}" />
+                                    <TextBlock
+                                        Width="40"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
+                                        Text="{x:Static lang:Lang.txtEntertain}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
                             </StackPanel>
@@ -1673,12 +1881,10 @@
                     </Border>
 
                     <!--  總Marker  -->
-                    <Border
-                        Width="240"
-                        Height="158">
+                    <Border Width="240" Height="158">
 
                         <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_MainMarker}">
+                            <Style BasedOn="{StaticResource BorderStyle_MDChart_MainMarker}" TargetType="Border">
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter Property="Background">

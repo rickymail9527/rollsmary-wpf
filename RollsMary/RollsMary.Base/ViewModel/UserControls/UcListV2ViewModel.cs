@@ -320,7 +320,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private string SetSelectItemStr() {
+        public string SetSelectItemStr() {
             string str = string.Empty;
             foreach (var item in ItemList.OrderBy(o => o.Key)) {
                 if (item.IsSelected) {

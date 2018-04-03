@@ -45,7 +45,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         private void BindingLangList() {
 
-            txtDispatchPoints.Text = __LangList.Where(w => w.wFieldName == "txtDispatchPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtDispatchPoints.Text = __LangList.Where(w => w.wFieldName == "txtDispatchPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalAmount.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtOriginalCurrency.Text = __RollLangList.Where(w => w.wFieldName == "txtOriginalCurrency").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtThisAccount.Text = __RollLangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
