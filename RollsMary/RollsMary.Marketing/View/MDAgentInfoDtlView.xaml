@@ -118,7 +118,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
                                         <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />-->
                                         <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
@@ -143,7 +143,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
                                         <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />-->
                                         <uc:UcDepartmentView DataContext="{Binding UcTeamMemberVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
@@ -895,7 +895,7 @@
                                             Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                                         </Button>
                                         <uc:UcTelInputListView DataContext="{Binding UcUrgentTelInputVM}" />-->
-                                        <ComboBox SelectedValue="{Binding GetAgentMDTel_Urgent.wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
+                                        <ComboBox SelectedValue="{Binding UrgentDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
                                         <TextBox Text="{Binding GetAgentMDTel_Urgent.wTel}" Style="{StaticResource TextBoxStyle_Text}" Margin="5,0,5,0" MinWidth="150"/>
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRelation}" />
                                         <ComboBox SelectedValue="{Binding GetAgentMDTel_Urgent.wRelation}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{Binding Path=DataContext.RelationLst,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
@@ -1225,7 +1225,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="160" />
                                 <ColumnDefinition MaxWidth="650" MinWidth="125" />
-                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="180" />
                                 <ColumnDefinition MaxWidth="550" MinWidth="125" />
 
 
@@ -1621,7 +1621,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <ComboBox SelectedValue="{Binding GetAgentMDTel_Comp.wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" 
+                                        <ComboBox SelectedValue="{Binding CompDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" 
                                                   ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
 
                                         <TextBox Text="{Binding GetAgentMDTel_Comp.wTel}" Style="{StaticResource TextBoxStyle_Text}" MinWidth="150" Margin="5,0,0,0"/>
@@ -1849,7 +1849,7 @@
                                 Grid.Column="0"
                                 Grid.ColumnSpan="4"
                                 Style="{StaticResource BorderStyle_Left}">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
                                     <b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
@@ -1859,6 +1859,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         
                                         SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
                                                 <!--<GridViewColumn Header="">
@@ -2081,7 +2098,7 @@
                                 Grid.Column="0"
                                 Grid.ColumnSpan="4"
                                 Style="{StaticResource BorderStyle_Left}">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
                                     <b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
@@ -2091,6 +2108,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         
                                         SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2264,7 +2298,7 @@
                                 Grid.Column="0"
                                 Grid.ColumnSpan="4"
                                 Style="{StaticResource BorderStyle_Left}">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
                                     <b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
@@ -2273,6 +2307,23 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedOtherCasino, Mode=TwoWay}"
                                         SelectionMode="Single" >
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2410,7 +2461,7 @@
                                 Grid.Column="0"
                                 Grid.ColumnSpan="4"
                                 Style="{StaticResource BorderStyle_Left}">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
                                     <b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
@@ -2419,7 +2470,25 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedCasinoCredit, Mode=TwoWay}"
                                         SelectionMode="Single">
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
+                                            
                                             <GridView>
 
                                                 <GridViewColumn>
@@ -2617,7 +2686,7 @@
                                 Grid.Row="1"
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_Left}" Grid.ColumnSpan="2">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
 
                                     <StackPanel VerticalAlignment="Top">
                                         <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtPart5_CreditDoc_Remark1}" Margin="10,0,0,0" Foreground="DarkGray"/>
@@ -2644,7 +2713,7 @@
                                 Grid.Row="3"
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_Left}" Grid.ColumnSpan="2">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
 
                                     <StackPanel VerticalAlignment="Top">
                                         <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtPart5_CreditDoc_Rule1}" Margin="10,0,0,0" Foreground="DarkGray"/>
@@ -2659,7 +2728,7 @@
                                 Grid.Row="4"
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_Left}" Grid.ColumnSpan="2">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
 
                                     <Grid Visibility="{Binding IsShowAgentDocDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <Grid.RowDefinitions>
@@ -2917,7 +2986,7 @@
                                 Grid.Column="0"
                                 Grid.ColumnSpan="4"
                                 Style="{StaticResource BorderStyle_Left}">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
                                     <b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
@@ -2926,6 +2995,24 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedMeetCustomer, Mode=TwoWay}"
                                         SelectionMode="Single">
+                                   
+                                        <ListView.Resources>
+                                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                                <Style.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                                    <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                                </BooleanAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListView.Resources>
                                         <b:ListViewEx.View>
                                             <GridView>
 
@@ -2972,7 +3059,7 @@
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" Width="150">
                                                                 <StackPanel Orientation="Horizontal">
-                                                                    <DatePicker SelectedDate="{Binding wStartDateTime}" Style="{StaticResource DatePickerStyle}" />
+                                                                    <DatePicker SelectedDate="{Binding wStartDateTime}" Style="{StaticResource DatePickerStyle}"/>
 
                                                                 </StackPanel>
 
@@ -3106,8 +3193,8 @@
 
                             </DockPanel>
                         </Border>
-
-                        <b:ListViewEx
+                        <Border Style="{StaticResource BorderStyle_RightBottom}" BorderThickness="1">
+                            <b:ListViewEx
                                         VerticalAlignment="Stretch"
                                         b:GridViewSort.DataSort="True"
                                         ItemsSource="{Binding GetEAgentMDOtherInfoLst_Desc}"
@@ -3115,56 +3202,74 @@
                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         SelectedItem="{Binding SelectedDesc, Mode=TwoWay}"
                                         SelectionMode="Single">
-                            <b:ListViewEx.View>
-                                <GridView>
+                                <ListView.Resources>
+                                    <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                                        <Style.Triggers>
+                                            <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <BooleanAnimationUsingKeyFrames
+                                                                        Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+
+                                                            <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                        </BooleanAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ListView.Resources>
+                                <b:ListViewEx.View>
+                                    <GridView>
 
 
-                                    <GridViewColumn>
-                                        <GridViewColumn.Header>
+                                        <GridViewColumn>
+                                            <GridViewColumn.Header>
 
-                                            <Button
+                                                <Button
                                                                 MinWidth="24"
                                                                 Margin="5,0"
                                                                 HorizontalAlignment="Right"
                                                                 Command="{Binding AddOtherLstCommand}"
                                                                 CommandParameter="DESC"
                                                                 ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                                <Image
+                                                    <Image
                                                                     Width="20"
                                                                     Height="20"
                                                                     Margin="0"
                                                                     Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                                            </Button>
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button
+                                                </Button>
+                                            </GridViewColumn.Header>
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
                                                 Command="{Binding DataContext.DelDescCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Del}" >
 
-                                                </Button>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
 
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wDesc}">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wDesc}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
 
-                                                <TextBox MinWidth="500" Text="{Binding wDetailRemark}" MaxLength="50" FontSize="18"/>
-
-
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    
+                                                    <TextBox MinWidth="500" Text="{Binding wDetailRemark}" MaxLength="50" FontSize="18"/>
 
 
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+
+
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </Border>
 
 
 

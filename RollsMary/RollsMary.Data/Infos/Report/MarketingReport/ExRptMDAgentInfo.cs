@@ -62,7 +62,7 @@ namespace RollsMary.Data.Infos.Report {
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
-                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, "").ToList());
+                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, GetEAgentMDLstRst.wAgentCodeIn).ToList());
                 var _Task_MDCompInfo = Task.Run(() => _info.GetEAgentMDCompInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDOtherInfo = Task.Run(() => _info.GetEAgentMDOtherInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDTel = Task.Run(() => _info.GetAgentMDTel(GetEAgentMDLstRst.RowID, "").ToList());
@@ -77,7 +77,7 @@ namespace RollsMary.Data.Infos.Report {
                 GetTeamList_BaseResult GetTeamList_Base = _Task_MDTeamList.Result.FirstOrDefault();
                 List<GetUsrSMSTel_ByAgentCodeInResult> CallingLst = _Task_CallingLst.Result;
 
-                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
+                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
 
                 int _excelSheet = 0;
 
@@ -144,12 +144,13 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["C27"].Value = Contact;
 
-                _ws.Cells["C28"].Value = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wDialCode).FirstOrDefault() + "-" +
-                                        GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wTel).FirstOrDefault();
+                if (GetAgentMDTel != null) {
+                    _ws.Cells["C28"].Value = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wDialCode).FirstOrDefault() + "-" +
+                                            GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wTel).FirstOrDefault();
 
-                string _relate = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
-                _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
-
+                    string _relate = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
+                    _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
+                }
 
 
 
@@ -206,8 +207,10 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["C45"].Value = BusinessOperationsOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wBusiness.ToString()).FirstOrDefault().Title;
                 _ws.Cells["C46"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wHasAssetCert.ToString()).FirstOrDefault().Title;
                 _ws.Cells["G40"].Value = GetEAgentMDCompInfoRst.wPosition;
-                _ws.Cells["G41"].Value = GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wDialCode).FirstOrDefault() + "-" +
-                                        GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wTel).FirstOrDefault();
+                if (GetAgentMDTel != null) {
+                    _ws.Cells["G41"].Value = GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wDialCode).FirstOrDefault() + "-" +
+                                            GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wTel).FirstOrDefault();
+                }
                 _ws.Cells["G42"].Value = GetEAgentMDCompInfoRst.wNationalityName;
                 _ws.Cells["G43"].Value = GetEAgentMDCompInfoRst.wEstablishment;
                 _ws.Cells["G44"].Value = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);

@@ -195,7 +195,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 };
 
 
-                SetProcessTripRt _rt = new SetProcessTripRt() { pLst = _tripLst.ToArray(), bMainCompNo = LoginInfo.wCompNo, pReturnResultSet = 'N' };
+                SetProcessTripRt _rt = new SetProcessTripRt() { pLst = _tripLst.ToArray(), bMainCompNo = LoginInfo.wCompMainNo, pReturnResultSet = 'N' };
                 SetBaseRp _a = await __repository.SetProcessTrip(_rt);
 
                 if (_a.msg == "OK") {

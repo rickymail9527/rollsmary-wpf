@@ -1536,7 +1536,6 @@
       <Column Name="wLvl2CreditContractNo" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wNationalityDesc" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wProvinceDesc" Type="System.String" DbType="NVarChar(110) NOT NULL" CanBeNull="false" />
-      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spa.SetProcessEAgentMD" Method="SetProcessEAgentMD">
@@ -1613,7 +1612,7 @@
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wFeature" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
@@ -1642,6 +1641,11 @@
       <Column Name="wCityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wCountyCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wLangName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wFollowBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetEAgentMDOtherInfo" Method="GetEAgentMDOtherInfo">

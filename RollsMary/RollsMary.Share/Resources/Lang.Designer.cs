@@ -32505,6 +32505,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 行程訊息.
+        /// </summary>
+        public static string txtMD_TripSMS {
+            get {
+                return ResourceManager.GetString("txtMD_TripSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 到訪因素/途徑.
         /// </summary>
         public static string txtMD_VISFATOR {

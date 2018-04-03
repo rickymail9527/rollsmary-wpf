@@ -546,13 +546,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 			return ((ISingleResult<GetEasyBetFundInOutSMSInfoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSCustWinLoss_Gamblers_Trip")]
-		public ISingleResult<GetSMSCustWinLoss_Gamblers_TripResult> GetSMSCustWinLoss_Gamblers_Trip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetSMSCustWinLoss_Gamblers_TripResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetComplexCommSummaryByGuid")]
 		public ISingleResult<GetComplexCommSummaryByGuidResult> GetComplexCommSummaryByGuid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid)
 		{
@@ -586,6 +579,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
 			return ((ISingleResult<GetCageByCompNoLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSCustWinLoss_Gamblers_Trip")]
+		public ISingleResult<GetSMSCustWinLoss_Gamblers_TripResult> GetSMSCustWinLoss_Gamblers_Trip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetSMSCustWinLoss_Gamblers_TripResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -32925,176 +32925,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 	}
 	
-	public partial class GetSMSCustWinLoss_Gamblers_TripResult
-	{
-		
-		private long _wTripRid;
-		
-		private string _wTripTypeStr;
-		
-		private string _wTripDateTimeFrameStr;
-		
-		private string _wTripUpdateStr;
-		
-		private string _wAgentCommentStr;
-		
-		private string _wBookingTripInfo;
-		
-		private string _wPreTripMsg;
-		
-		private string _wCurTripMsg;
-		
-		private string _wMDAgentFollowStr;
-		
-		public GetSMSCustWinLoss_Gamblers_TripResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt NOT NULL")]
-		public long wTripRid
-		{
-			get
-			{
-				return this._wTripRid;
-			}
-			set
-			{
-				if ((this._wTripRid != value))
-				{
-					this._wTripRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTypeStr", DbType="NVarChar(5)")]
-		public string wTripTypeStr
-		{
-			get
-			{
-				return this._wTripTypeStr;
-			}
-			set
-			{
-				if ((this._wTripTypeStr != value))
-				{
-					this._wTripTypeStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateTimeFrameStr", DbType="NVarChar(30)")]
-		public string wTripDateTimeFrameStr
-		{
-			get
-			{
-				return this._wTripDateTimeFrameStr;
-			}
-			set
-			{
-				if ((this._wTripDateTimeFrameStr != value))
-				{
-					this._wTripDateTimeFrameStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripUpdateStr", DbType="NVarChar(10)")]
-		public string wTripUpdateStr
-		{
-			get
-			{
-				return this._wTripUpdateStr;
-			}
-			set
-			{
-				if ((this._wTripUpdateStr != value))
-				{
-					this._wTripUpdateStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCommentStr", DbType="NVarChar(500)")]
-		public string wAgentCommentStr
-		{
-			get
-			{
-				return this._wAgentCommentStr;
-			}
-			set
-			{
-				if ((this._wAgentCommentStr != value))
-				{
-					this._wAgentCommentStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingTripInfo", DbType="NVarChar(MAX)")]
-		public string wBookingTripInfo
-		{
-			get
-			{
-				return this._wBookingTripInfo;
-			}
-			set
-			{
-				if ((this._wBookingTripInfo != value))
-				{
-					this._wBookingTripInfo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreTripMsg", DbType="NVarChar(MAX)")]
-		public string wPreTripMsg
-		{
-			get
-			{
-				return this._wPreTripMsg;
-			}
-			set
-			{
-				if ((this._wPreTripMsg != value))
-				{
-					this._wPreTripMsg = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurTripMsg", DbType="NVarChar(MAX)")]
-		public string wCurTripMsg
-		{
-			get
-			{
-				return this._wCurTripMsg;
-			}
-			set
-			{
-				if ((this._wCurTripMsg != value))
-				{
-					this._wCurTripMsg = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentFollowStr", DbType="NVarChar(100)")]
-		public string wMDAgentFollowStr
-		{
-			get
-			{
-				return this._wMDAgentFollowStr;
-			}
-			set
-			{
-				if ((this._wMDAgentFollowStr != value))
-				{
-					this._wMDAgentFollowStr = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetComplexCommSummaryByGuidResult
 	{
 		
@@ -34678,6 +34508,176 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSCustWinLoss_Gamblers_TripResult
+	{
+		
+		private long _wTripRid;
+		
+		private string _wTripTypeStr;
+		
+		private string _wTripDateTimeFrameStr;
+		
+		private string _wTripUpdateStr;
+		
+		private string _wAgentCommentStr;
+		
+		private string _wBookingTripInfo;
+		
+		private string _wPreTripMsg;
+		
+		private string _wCurTripMsg;
+		
+		private string _wMDAgentFollowStr;
+		
+		public GetSMSCustWinLoss_Gamblers_TripResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt NOT NULL")]
+		public long wTripRid
+		{
+			get
+			{
+				return this._wTripRid;
+			}
+			set
+			{
+				if ((this._wTripRid != value))
+				{
+					this._wTripRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTypeStr", DbType="NVarChar(10)")]
+		public string wTripTypeStr
+		{
+			get
+			{
+				return this._wTripTypeStr;
+			}
+			set
+			{
+				if ((this._wTripTypeStr != value))
+				{
+					this._wTripTypeStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateTimeFrameStr", DbType="NVarChar(30)")]
+		public string wTripDateTimeFrameStr
+		{
+			get
+			{
+				return this._wTripDateTimeFrameStr;
+			}
+			set
+			{
+				if ((this._wTripDateTimeFrameStr != value))
+				{
+					this._wTripDateTimeFrameStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripUpdateStr", DbType="NVarChar(10)")]
+		public string wTripUpdateStr
+		{
+			get
+			{
+				return this._wTripUpdateStr;
+			}
+			set
+			{
+				if ((this._wTripUpdateStr != value))
+				{
+					this._wTripUpdateStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCommentStr", DbType="NVarChar(500)")]
+		public string wAgentCommentStr
+		{
+			get
+			{
+				return this._wAgentCommentStr;
+			}
+			set
+			{
+				if ((this._wAgentCommentStr != value))
+				{
+					this._wAgentCommentStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingTripInfo", DbType="NVarChar(MAX)")]
+		public string wBookingTripInfo
+		{
+			get
+			{
+				return this._wBookingTripInfo;
+			}
+			set
+			{
+				if ((this._wBookingTripInfo != value))
+				{
+					this._wBookingTripInfo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreTripMsg", DbType="NVarChar(MAX)")]
+		public string wPreTripMsg
+		{
+			get
+			{
+				return this._wPreTripMsg;
+			}
+			set
+			{
+				if ((this._wPreTripMsg != value))
+				{
+					this._wPreTripMsg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurTripMsg", DbType="NVarChar(MAX)")]
+		public string wCurTripMsg
+		{
+			get
+			{
+				return this._wCurTripMsg;
+			}
+			set
+			{
+				if ((this._wCurTripMsg != value))
+				{
+					this._wCurTripMsg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentFollowStr", DbType="NVarChar(100)")]
+		public string wMDAgentFollowStr
+		{
+			get
+			{
+				return this._wMDAgentFollowStr;
+			}
+			set
+			{
+				if ((this._wMDAgentFollowStr != value))
+				{
+					this._wMDAgentFollowStr = value;
 				}
 			}
 		}
