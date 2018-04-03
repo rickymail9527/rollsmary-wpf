@@ -3,6 +3,7 @@ using RollsMary.Share.Global;
 using System;
 using System.Data.Linq;
 using System.Linq;
+using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Base.Service {
@@ -2342,6 +2343,18 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetRollCombo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(GetUsrSMSRt pRt) {
+            GetUsrSMSTel_ByAgentCodeInRp _rtn = new GetUsrSMSTel_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsrSMSTel_ByAgentCodeInAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

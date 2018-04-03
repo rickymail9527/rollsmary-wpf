@@ -2,6 +2,7 @@
 using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.Service {
@@ -917,6 +918,176 @@ namespace RollsMary.Marketing.Service {
                 }
             }
             return _rp;
+        }
+
+        public async Task<GetAgentLangRp> GetAgentLangAsync() {
+            GetAgentLangRp _rtn = new GetAgentLangRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentLangAsync(new OnlyBaseRt() { bUsrId = LoginInfo.wUserId, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentTypeIdentityLstRp> GetAgentTypeIdentityLstAsync(GetAgentTypeIdentityLstRt pRt) {
+            GetAgentTypeIdentityLstRp _rtn = new GetAgentTypeIdentityLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTypeIdentityLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUsr_ByRowIDRp> GetUsr_ByRowId(long RowID) {
+            GetUsr_ByRowIDRp _rtn = new GetUsr_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsr_ByRowIdAsync(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null) {
+            GetAgent_ByKeyRp _rtn = new GetAgent_ByKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgent_ByKeyAsync(new GetAgentByKeyRt() { RowID = RowID, AgentCodeIn = agentCode, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetEAgentMDLstRp> GetEAgentMDLstAsync(GetEAgentMDLstRt pRt) {
+            GetEAgentMDLstRp _rp = new GetEAgentMDLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetEAgentMDLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(long? RowID, string agentCodeIn = null) {
+            GetEAgentMDInfoRp _rp = new GetEAgentMDInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetEAgentMDInfoAsync(new GetAgentByKeyRt() { RowID = RowID, AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
+        public async Task<GetEAgentMDCompInfoRp> GetEAgentMDCompInfoAsync(long RowID) {
+            GetEAgentMDCompInfoRp _rp = new GetEAgentMDCompInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetEAgentMDCompInfoAsync(new GetByRowIdRt() { RowID = RowID });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetEAgentMDOtherInfoRp> GetEAgentMDOtherInfoAsync(long RowID) {
+            GetEAgentMDOtherInfoRp _rp = new GetEAgentMDOtherInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetEAgentMDOtherInfoAsync(new GetByRowIdRt() { RowID = RowID });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentMDTelRp> GetAgentMDTelAsync(GetAgentMDTelRt pRt) {
+            GetAgentMDTelRp _rp = new GetAgentMDTelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentMDTelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
+        public async Task<SetProcessEAgentMDRp> SetProcessEAgentMDAsync(SetProcessEAgentMDRt pRt) {
+            SetProcessEAgentMDRp _rtn = new SetProcessEAgentMDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessEAgentMDAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(string agentCodeIn = null) {
+            GetEAgentLastRecordRp _rp = new GetEAgentLastRecordRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetEAgentLastRecordAsync(new GetAgentByKeyRt() { AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt) {
+            GetDocumentByRefRidRp _rtn = new GetDocumentByRefRidRp();
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByRefRidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt) {
+            SetDocument_MarketingRp _rtn = new SetDocument_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt != null) {
+                            if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile);
+                        }
+                    }
+                    _rtn = await _client.SetDocument_MarketingAsync(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
         }
     }
 }

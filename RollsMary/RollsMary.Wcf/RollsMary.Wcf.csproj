@@ -344,6 +344,7 @@
     <Content Include="ExcelTemplate\RptAccountingSharedItem.xlsx" />
     <Content Include="ExcelTemplate\AgentMDContactNoteRPT.xlsx" />
     <Content Include="ExcelTemplate\RptMaxRollingKey.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMDINFO_TEMPLATE.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -635,6 +636,7 @@
     <Compile Include="ResponseModels\Base\GetSettleTranDtlSumPointExpDtl_BaseRp.cs" />
     <Compile Include="ResponseModels\Base\GetTransferAllTranRp.cs" />
     <Compile Include="ResponseModels\Base\GetUsrSMSTel_BASERp.cs" />
+    <Compile Include="ResponseModels\Base\GetUsrSMSTel_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\SetDeptCommunicationRp.cs" />
     <Compile Include="ResponseModels\Base\SetDocumentWithAgentContractRp.cs" />
     <Compile Include="ResponseModels\Base\SetIOUDialRp.cs" />
@@ -886,6 +888,16 @@
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCRMContactTranLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentLangRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentMDTelRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentTypeIdentityLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetDocumentByRefRidRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentMDCompInfoRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentLastRecordRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentMDInfoRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentMDLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEAgentMDOtherInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRoleTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRoleTargetLst_ByHeaderRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
@@ -945,6 +957,9 @@
     <Compile Include="ResponseModels\Marketing\GetTeamList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTrip_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetDocument_MarketingRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetProcessEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
