@@ -2220,6 +2220,7 @@ namespace RollsMary.Marketing.ViewModel {
                         UcFollowDateVM.wDate = _Lst.wFollowDt;
                         GetUsrByRowId(_Lst.wFollowBy);
                         //FollowUsrId = _Lst.wUsrId;
+                        LoadEAgentMDInfo(_Lst.RowID, pAgentCodeIn);
                         LoadEAgentMDCompInfo(_Lst.RowID);
                         LoadEAgentMDOtherInfo(_Lst.RowID);
                         LoadGetAgentMDTel(_Lst.RowID, "");
