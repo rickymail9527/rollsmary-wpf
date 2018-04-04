@@ -219,6 +219,11 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        public bool IsVisMDDetail {
+            get { return Check_RoleFunction("MDDETAIL", ViewModelCode.AGENTEXT); }
+
+        }
+
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
 
