@@ -491,7 +491,10 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetShowDetails(rt, ActionType.DELETE);
+                var _rp = __repository.SetShowDetails(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Show Delete", _rp.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Show Delete", ex.Message));
             } finally {

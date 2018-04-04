@@ -82,6 +82,7 @@ namespace CRM.Booking.ViewModel {
         private GetTicketCollectionResult __oldTicketCollectionResult;
         private ObservableCollection<SeteVoucherResult> __oldVoucherLst;
         private GetShow_BookingResult[] __shows;
+        private ObservableCollection<Option> __allShowLst;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -1537,6 +1538,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadShows() {
             var _showLst = new ObservableCollection<Option>();
+            __allShowLst = new ObservableCollection<Option>();
 
             var _rt = new GetShowRt() {
                 pwName = "",
@@ -1550,7 +1552,8 @@ namespace CRM.Booking.ViewModel {
             var _rp = __repository.GetShow(_rt);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 this.__shows = _rp.wLst;
-                _showLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+                _showLst.AddRange(_rp.wLst.Where(obj => obj.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+                __allShowLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
             }
 
             return _showLst;
@@ -2555,8 +2558,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.RowID = pBookingShowTicketResult.RowID;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingRid = pBookingShowTicketResult.wBookingRid;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowRid = pBookingShowTicketResult.wShowRid;
-                if (ShowLst != null && ShowLst.Count > 0 && pBookingShowTicketResult.wShowRid > 0) {
-                    SelectedShow = ShowLst.Where(obj => obj.Key == pBookingShowTicketResult.wShowRid.ToString()).FirstOrDefault();
+                if (__allShowLst?.Count > 0 && pBookingShowTicketResult.wShowRid > 0) {
+                    SelectedShow = __allShowLst.Where(obj => obj.Key == pBookingShowTicketResult.wShowRid.ToString()).FirstOrDefault();
                 }
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo = pBookingShowTicketResult.wOrderNo;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wSupplier = string.IsNullOrWhiteSpace(pBookingShowTicketResult.wSupplier) ? string.Empty : pBookingShowTicketResult.wSupplier;

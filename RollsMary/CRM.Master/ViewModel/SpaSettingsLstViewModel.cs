@@ -140,7 +140,10 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetSpaDetail(rt, ActionType.DELETE);
+                var _rp = __repository.SetSpaDetail(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete ", _rp.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete", ex.Message));
             } finally {

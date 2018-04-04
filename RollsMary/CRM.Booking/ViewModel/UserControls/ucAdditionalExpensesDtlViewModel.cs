@@ -435,6 +435,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => SpaOptionProvider, ref __spaOptionProvider, value); }
         }
 
+        private ObservableCollection<GetSpaListResult> __spaAllLst;
+        public ObservableCollection<GetSpaListResult> SpaAllLst {
+            get { return __spaAllLst; }
+            set {
+                Set(() => SpaAllLst, ref __spaAllLst, value);
+            }
+        }
         private ObservableCollection<GetSpaListResult> __spaLst;
         public ObservableCollection<GetSpaListResult> SpaLst {
             get { return __spaLst; }
@@ -512,7 +519,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     if (IsExpenseTypeRestaurant)
                         RestaurantOption = this.RestaurantOptionProvider.RestaurantTypeLst.FirstOrDefault(item => item.Key == value.ToString());
                     else if (!IsExpenseTypeRestaurant)
-                        SpaOption = SpaOptionProvider.SpaTypeList.FirstOrDefault(item => item.Key == value.ToString());
+                        SpaOption = SpaAllLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).FirstOrDefault(obj => obj.Key == value.ToString());
                 }
             }
         }
@@ -1006,7 +1013,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 StatusLst = _statusLst;
                 PaymentMethodLst = _paymentMethodLst;
                 ExpenseTypeLst = _expenseTypeLst;
-                SpaLst = _spaLst;
+                SpaAllLst = _spaLst;
+                SpaLst = new ObservableCollection<GetSpaListResult>(_spaLst.Where(obj => obj.wStatus == 'A'));
                 RestaurantSettingsLst = _restaurantSettingsLst;
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _travelAgencyList;
