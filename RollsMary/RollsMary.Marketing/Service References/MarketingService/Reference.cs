@@ -307,6 +307,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentMDTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetDocumentByRefRidRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetDocument_MarketingRt))]
     public partial class GetAgent_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -19648,7 +19649,7 @@ namespace RollsMary.Marketing.MarketingService {
         private string wAgentCode_OldField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wAgentLevelField;
+        private System.Nullable<int> wAgentLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentTypeField;
@@ -19666,7 +19667,7 @@ namespace RollsMary.Marketing.MarketingService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCreateDateField;
+        private System.Nullable<System.DateTime> wCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCurDateTimeField;
@@ -19708,7 +19709,7 @@ namespace RollsMary.Marketing.MarketingService {
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wSexField;
+        private System.Nullable<char> wSexField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -19794,7 +19795,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wAgentLevel {
+        public System.Nullable<int> wAgentLevel {
             get {
                 return this.wAgentLevelField;
             }
@@ -19872,7 +19873,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCreateDate {
+        public System.Nullable<System.DateTime> wCreateDate {
             get {
                 return this.wCreateDateField;
             }
@@ -20054,7 +20055,7 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wSex {
+        public System.Nullable<char> wSex {
             get {
                 return this.wSexField;
             }
@@ -23378,6 +23379,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentMDTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetDocumentByRefRidRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetDocument_MarketingRt))]
     public partial class GetTeamTarget_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -23731,6 +23733,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentMDTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetDocumentByRefRidRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetDocument_MarketingRt))]
     public partial class GetTeamRolling_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -25687,6 +25690,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25702,6 +25708,16 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIDNo {
+            get {
+                return this.pIDNoField;
+            }
+            set {
+                this.pIDNoField = value;
             }
         }
         
@@ -25878,6 +25894,39 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pUpdByField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEAgentLastRecordRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetEAgentLastRecordRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIDNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                this.AgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIDNo {
+            get {
+                return this.pIDNoField;
+            }
+            set {
+                this.pIDNoField = value;
             }
         }
     }
@@ -26515,10 +26564,10 @@ namespace RollsMary.Marketing.MarketingService {
         System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.SetProcessEAgentMDRp> SetProcessEAgentMDAsync(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetEAgentLastRecord", ReplyAction="http://tempuri.org/IMarketingService/GetEAgentLastRecordResponse")]
-        RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp GetEAgentLastRecord(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt);
+        RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp GetEAgentLastRecord(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetEAgentLastRecord", ReplyAction="http://tempuri.org/IMarketingService/GetEAgentLastRecordResponse")]
-        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp> GetEAgentLastRecordAsync(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp> GetEAgentLastRecordAsync(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetDocumentByRefRid", ReplyAction="http://tempuri.org/IMarketingService/GetDocumentByRefRidResponse")]
         RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp GetDocumentByRefRid(RollsMary.Marketing.MarketingService.GetDocumentByRefRidRt pRt);
@@ -27208,11 +27257,11 @@ namespace RollsMary.Marketing.MarketingService {
             return base.Channel.SetProcessEAgentMDAsync(pRt);
         }
         
-        public RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp GetEAgentLastRecord(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt) {
+        public RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp GetEAgentLastRecord(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt pRt) {
             return base.Channel.GetEAgentLastRecord(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp> GetEAgentLastRecordAsync(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp> GetEAgentLastRecordAsync(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt pRt) {
             return base.Channel.GetEAgentLastRecordAsync(pRt);
         }
         

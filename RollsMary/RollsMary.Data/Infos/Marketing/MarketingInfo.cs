@@ -1232,7 +1232,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetEAgentMDLst(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pTeamRid, pRt.pUsrRid).ToList();
+                    _rtn = _dc.GetEAgentMDLst(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pTeamRid, pRt.pUsrRid, pRt.pIDNo).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
@@ -1352,12 +1352,12 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
-        public List<GetEAgentLastRecordResult> GetEAgentLastRecord(GetAgentByKeyRt pRt, ref string pMsg) {
+        public List<GetEAgentLastRecordResult> GetEAgentLastRecord(GetEAgentLastRecordRt pRt, ref string pMsg) {
             List<GetEAgentLastRecordResult> _rtn = null;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetEAgentLastRecord(pRt.AgentCodeIn).ToList();
+                    _rtn = _dc.GetEAgentLastRecord(pRt.AgentCodeIn, pRt.pIDNo).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

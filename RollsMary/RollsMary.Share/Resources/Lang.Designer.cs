@@ -13786,6 +13786,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶背景資料報告.
+        /// </summary>
+        public static string RptMDAGENTINFODTL {
+            get {
+                return ResourceManager.GetString("RptMDAGENTINFODTL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 各股東線轉碼數.
         /// </summary>
         public static string rRollingDesc {

@@ -46,8 +46,10 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
 
             string pRefNo = "";
+            string pIsPDF = "";
 
             if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
+            if (__valCollect["pIsPDF"] is string) pRefNo = __valCollect["pIsPDF"].ToString();
 
 
 
@@ -58,7 +60,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
 
-                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0).ToList());
+                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0, "").ToList());
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
@@ -432,8 +434,21 @@ namespace RollsMary.Data.Infos.Report {
                     _startRow++;
                 }
 
+                if (pIsPDF == "N") {
+                    return ExportExcelStream(__excel);
+                } else {
 
-                return ExportExcelStream(__excel);
+                    var printOptions = _ws.PrintOptions;
+                    printOptions.HorizontalCentered = true;
+                    printOptions.VerticalCentered = false;
+                    printOptions.LeftMargin = 0;
+                    printOptions.RightMargin = 0;
+                    printOptions.TopMargin = 0;
+                    printOptions.BottomMargin = 0;
+                    printOptions.PaperType = PaperType.A4;
+
+                    return ExportPDF(__excel);
+                }
 
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);

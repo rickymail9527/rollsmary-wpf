@@ -744,6 +744,7 @@
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfo.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
+    <Compile Include="Infos\Report\MarketingReport\RptMDAgentInfo.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptOutstandingCommission.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSalarySettlementLst.cs" />
@@ -1976,6 +1977,7 @@
     <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentTypeIdentityLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEAgentLastRecordRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCRMContactTranLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoleTargetRt.cs" />

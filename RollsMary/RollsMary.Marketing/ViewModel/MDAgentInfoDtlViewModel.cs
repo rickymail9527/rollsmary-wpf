@@ -1641,12 +1641,14 @@ namespace RollsMary.Marketing.ViewModel {
                     if (_Lst.wStatus == 'C') {
                         this.Set_CommandEnable(CommandLst.ApproveCommand, false);
                         this.Set_CommandEnable(CommandLst.SaveCommand, false);
+
                     }
 
                 } else {
 
                     this.Set_CommandEnable(CommandLst.ApproveCommand, false);
                     this.Set_CommandEnable(CommandLst.ExportCommand, false);
+                    this.Set_CommandEnable(CommandLst.PrintCommand, false);
                 }
             }
 
@@ -1697,9 +1699,12 @@ namespace RollsMary.Marketing.ViewModel {
                 UcPhotoVM.wRefRID = Convert.ToInt64(__ucAgentVM.wAgentCodeIn);
                 UcPhotoVM.title = "";
 
-                LoadEAgentMDInfo(curRefID, __ucAgentVM.wAgentCodeIn);
+
                 if (curRefID == 0)
-                    LoadGetEAgentLastRecord(__ucAgentVM.wAgentCodeIn);
+                    LoadGetEAgentLastRecord(__ucAgentVM.wAgentCodeIn, GetEAgentMDInfoRst.wIDNo);
+                else
+                    LoadEAgentMDInfo(curRefID, __ucAgentVM.wAgentCodeIn);
+
                 UcTelInputVM.LoadUsrSMSTel_ByAgentCodeIn(__ucAgentVM.wAgentCodeIn);
 
             }
@@ -1926,6 +1931,16 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             //GetEAgentMDInfoRst.RecordState = ParamIn.bActionType == ActionType.INSERT ? "I" : "U";
+
+
+            switch (e.PropertyName) {
+                case "wIDNo":
+
+                    if (curRefID == 0)
+                        LoadGetEAgentLastRecord(__ucAgentVM.wAgentCodeIn, GetEAgentMDInfoRst.wIDNo);
+                    break;
+
+            }
         }
 
         private void GetEAgentMDCompInfoRst_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -2211,10 +2226,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private async void LoadGetEAgentLastRecord(string pAgentCodeIn) {
+        private async void LoadGetEAgentLastRecord(string pAgentCodeIn, string pIDNo) {
 
             try {
-                GetEAgentLastRecordRp _rp = await _repository.GetEAgentLastRecordAsync(pAgentCodeIn);
+                GetEAgentLastRecordRp _rp = await _repository.GetEAgentLastRecordAsync(new GetEAgentLastRecordRt {
+                    AgentCodeIn = pAgentCodeIn,
+                    pIDNo = pIDNo
+
+                });
                 if (_rp != null) {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         GetEAgentLastRecordResult _Lst = _rp.wLst.FirstOrDefault();
@@ -3047,8 +3066,8 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void ExcelReport() {
-            String strExtend = string.Format("pReport={0}&pRefNo={1}",
-                                             "MDAGENTINFO", curRefNo);
+            String strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF[2]",
+                                             "MDAGENTINFO", curRefNo, "N");
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
@@ -3081,6 +3100,51 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        public override void Run_PrintCommand() {
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF[2]",
+                                             "MDAGENTINFO", curRefNo, "Y");
+            Call_ActiveReport(strExtend, base.FunctionCd, Lang.RptMDAGENTINFODTL);
+            base.Run_PrintCommand();
+        }
+
+
+
+        private async void Call_ActiveReport(string pParam, string pFunctionCd = null, string pReportName = "", int filterRowNumber = 0) {
+            GetActiveRptRp _grp = new GetActiveRptRp();
+            string _taskKey = Variable.Get_IncrementTaskKey("Report");
+            bool _isNoData = false;
+            IsBusy = true;
+
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    SetTaskInProgress(true, "Pdf", _taskKey, pReportName, true, null, "", "", null);
+                    _grp = await _repository.GetActiveReport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0) {
+                            _isNoData = true;
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        }
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
+                    } else {
+                        _isNoData = true;
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+                bool _isShowMsg = (_isNoData) ? false : true;
+                bool _isRemoveProgress = (_isNoData) ? true : false;
+                SetTaskInProgress(false, "Pdf", _taskKey, pReportName, true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.PRINT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
+            }
+        }
         private void OnDownLoadAgentDocCommand(GetDocumentByRefRidResult param) {
             //DownLoadAgentDoc(param);
             Check_ActionCodeProcess("EXPORT", new ModelBase() { bData = param }, ViewModelCode.POPUPUPLOADFILE);

@@ -106,6 +106,10 @@ namespace RollsMary.Data.Infos {
                 //    _rtnArr = new ExRoveReport(__valCollect).ExportExcelReport();
                 //    //System.IO.File.WriteAllBytes("D:\\xxx.pdf", _rtnArr);
                 //    break;
+                //客戶背景資料報告
+                case "MDAGENTINFO":
+                    _rpt = new RptMDAgentInfo(__valCollect);
+                    break;
 
                 #region NoUse In Report
 

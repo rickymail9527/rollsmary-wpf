@@ -1044,11 +1044,11 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
-        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(string agentCodeIn = null) {
+        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(GetEAgentLastRecordRt pRt) {
             GetEAgentLastRecordRp _rp = new GetEAgentLastRecordRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp = await _client.GetEAgentLastRecordAsync(new GetAgentByKeyRt() { AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
+                    _rp = await _client.GetEAgentLastRecordAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
