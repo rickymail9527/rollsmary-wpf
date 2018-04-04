@@ -965,6 +965,7 @@
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompVIPMembershipClubRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompWinLossCompLstRp.cs" />
+    <Compile Include="ResponseModels\Master\GetCompanyPublicIPRp.cs" />
     <Compile Include="ResponseModels\Master\GetSpecialSMSSetLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetDepartmentLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompWinLossComp_ByRowIDRp.cs" />
@@ -1001,6 +1002,7 @@
     <Compile Include="ResponseModels\Master\GetUsrSMSTel_BySMSGrpRp.cs" />
     <Compile Include="ResponseModels\Master\SetQueProcsRp.cs" />
     <Compile Include="ResponseModels\Master\SetSpecialSMSRp.cs" />
+    <Compile Include="ResponseModels\Master\SetCompanyPublicIPRp.cs" />
     <Compile Include="ResponseModels\Master\SetTeamRp.cs" />
     <Compile Include="ResponseModels\Master\SetTeamTargetSetRp.cs" />
     <Compile Include="ResponseModels\OperateDb\ActionOperateRp.cs" />

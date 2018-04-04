@@ -1,22 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Web.Http;
-using RollsMary.WebAPI.CRM.Models;
-
+﻿using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.WebAPI.CRM.Models;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Web.Http;
 
 namespace RollsMary.WebAPICRM.Controllers.V1 {
 
-    public class ApiCRMController : ApiController
-    {
+    public class ApiCRMController : ApiController {
         WebApiInfo _webApiInfo = new WebApiInfo();
         private string __errMsg = string.Empty;
-        
+
         [HttpPost]
-        public string GetVersion()
-        {
+        public string GetVersion() {
             return "v1";
         }
 
@@ -74,7 +72,7 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
             List<CRM_AgentInfo_Auth> _auth = new List<CRM_AgentInfo_Auth>();
             List<CRM_AgentRemarkHis> _rem = new List<CRM_AgentRemarkHis>();
             List<CRM_UsrSMSTel> _smstel = new List<CRM_UsrSMSTel>();
-            GetCRMAgentCodeInRt _AgentCodeInRt= new GetCRMAgentCodeInRt();
+            GetCRMAgentCodeInRt _AgentCodeInRt = new GetCRMAgentCodeInRt();
 
             bool _isValid = true;
             try {
@@ -87,7 +85,24 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    CRM_GetAgentInfoResult _info = _webApiInfo.CRM_GetAgentInfo(_rp, ref __errMsg);
+
+                    var Task1 = new Task<CRM_GetAgentInfoResult>(() => _webApiInfo.CRM_GetAgentInfo(_rp, ref __errMsg));
+                    var Task2 = new Task<List<CRM_GetAgentInfo_AuthResult>>(() => _webApiInfo.CRM_GetAgentInfo_Auth(_rp, ref __errMsg));
+                    var Task3 = new Task<List<CRM_GetUsrSMSTelResult>>(() => _webApiInfo.CRM_GetUsrSMSTel(_AgentCodeInRt, ref __errMsg));
+                    var Task4 = new Task<List<CRM_GetAgentRemarkHisResult>>(() => _webApiInfo.CRM_GetAgentRemarkHis(_rp, ref __errMsg));
+
+                    Task1.Start();
+                    Task2.Start();
+                    Task3.Start();
+                    Task4.Start();
+
+                    Task.WaitAll(Task1, Task2, Task3, Task4);
+
+                    CRM_GetAgentInfoResult _info = Task1.Result;
+                    List<CRM_GetAgentInfo_AuthResult> _authLst = Task2.Result;
+                    List<CRM_GetUsrSMSTelResult> _smsTelLst = Task3.Result;
+                    List<CRM_GetAgentRemarkHisResult> _remLst = Task4.Result;
+
                     if (_info == null) {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Information Not Found by AgentId or AgentCode ";
@@ -119,9 +134,9 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
                     _rtn.Province = _info.wProvince;
                     _rtn.BirthDate = _info.wBirthDate;
                     _rtn.Address = _info.wAddress;
-                    
 
-                    List<CRM_GetAgentInfo_AuthResult> _authLst = _webApiInfo.CRM_GetAgentInfo_Auth(_rp, ref __errMsg);
+
+
                     foreach (CRM_GetAgentInfo_AuthResult _m in _authLst) {
                         _auth.Add(new CRM_AgentInfo_Auth() {
                             //AgentCodeIn = _m.wAgentCodeIn,
@@ -154,17 +169,17 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
                     }
                     _rtn.contact = _auth;
                     _AgentCodeInRt.pAgentCodeIn = _rtn.AgentId;
-                    List<CRM_GetUsrSMSTelResult> _smsTelLst = _webApiInfo.CRM_GetUsrSMSTel(_AgentCodeInRt, ref __errMsg);
+
                     foreach (CRM_GetUsrSMSTelResult _m in _smsTelLst) {
                         _smstel.Add(new CRM_UsrSMSTel() {
-                            SMSGrp =_m.wSMSGrp ,
-                            Tel =_m.wTel,
-                            DialCode =_m.wDialCode 
+                            SMSGrp = _m.wSMSGrp,
+                            Tel = _m.wTel,
+                            DialCode = _m.wDialCode
                         });
                     }
                     _rtn.smstel = _smstel;
 
-                    List<CRM_GetAgentRemarkHisResult> _remLst = _webApiInfo.CRM_GetAgentRemarkHis(_rp, ref __errMsg);
+
                     foreach (CRM_GetAgentRemarkHisResult _m in _remLst) {
                         _rem.Add(new CRM_AgentRemarkHis() {
                             DescId = _m.RowID,
@@ -294,7 +309,7 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
         public CRM_AgentBalRollingMthLst AgentBalRollingMth(CRM_GetAgentBalRollingMthRt _rp) {
             CRM_AgentBalRollingMthLst _rtn = new CRM_AgentBalRollingMthLst();
             List<CRM_AgentBalRollingMth> _list = new List<CRM_AgentBalRollingMth>();
-            
+
             bool _isValid = true;
             try {
                 //checking parameters
@@ -315,11 +330,11 @@ namespace RollsMary.WebAPICRM.Controllers.V1 {
                     _isValid = false;
                 }
                 if (_isValid) {
-         
-                    List<CRM_GetAgentBalRollingMthResult> _resultLst = _webApiInfo.CRM_GetAgentBalRollingMth (_rp, ref __errMsg);
+
+                    List<CRM_GetAgentBalRollingMthResult> _resultLst = _webApiInfo.CRM_GetAgentBalRollingMth(_rp, ref __errMsg);
                     foreach (CRM_GetAgentBalRollingMthResult _m in _resultLst) {
                         _list.Add(new CRM_AgentBalRollingMth() {
-                            YearMth = _m.wYearMth,                                                        
+                            YearMth = _m.wYearMth,
                             AgentCodeIn = _m.wAgentCodeIn,
                             CompNo = _m.wCompNo,
                             CurrCode = _m.wCurrCode,

@@ -12260,4 +12260,44 @@
     <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="spq.GetRptMDLastCheckIn" Method="GetRptMDLastCheckIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDLastCheckInResult">
+      <Column Name="wLastCheckinDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wHasComp" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDWinLossRate" Method="GetRptMDWinLossRate">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDWinLossRateResult">
+      <Column Name="wLastMonthWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDLastCheckInRemark" Method="GetRptMDLastCheckInRemark">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDLastCheckInRemarkResult">
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(999)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentLastActivity" Method="SUNCRM_GetAgentLastActivity1" IsComposable="true">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Return Type="object" />
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentLastEntryGift" Method="SUNCRM_GetAgentLastEntryGift">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentLastEntryGiftResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsReceived" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

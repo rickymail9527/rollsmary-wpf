@@ -9,7 +9,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace RollsMary.WebAPI.SUN.DataContext
+namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 {
 	using System.Data.Linq;
 	using System.Data.Linq.Mapping;

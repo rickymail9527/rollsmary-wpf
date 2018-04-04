@@ -9,11 +9,11 @@ using System.Web.Http.Results;
 
 namespace RollsMary.WebAPI.TG.Controllers.V1 {
     public class ApiSunTripController : ApiController {
-
         //write db        
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+
 
         //1.2 GetPointBalance
         [HttpPost]
@@ -118,8 +118,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             } else {
                 try {
                     using (TGDataContext _dc = new TGDataContext(__cs_API)) {
-                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn).ToList();
-
+                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
                     }
 
                     _rtn.wCode = _errCode ?? 0;

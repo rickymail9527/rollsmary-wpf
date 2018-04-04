@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="SUNMDDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" Class="SUNMDDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNMD_GetAgentFollowList" Method="SUNMD_GetAgentFollowList">
     <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(30)" />

@@ -248,6 +248,7 @@
         public const string SERVICE_COUNTER_RELATIVETOLOGDTBOOK = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
         public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
 
+        public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         //User Control
         public const string USRDTL = "USRDTL";
 

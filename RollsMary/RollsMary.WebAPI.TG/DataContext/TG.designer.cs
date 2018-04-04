@@ -92,10 +92,28 @@ namespace RollsMary.WebAPI.TG.DataContext
 			return ((ISingleResult<TG_GetAgentBalResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthPermission")]
-		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.TG_GetRequestIDRemainTime")]
+		public ISingleResult<TG_GetRequestIDRemainTimeResult> TG_GetRequestIDRemainTime([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRequestID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID, pCode, pMsg);
+			pCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<TG_GetRequestIDRemainTimeResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.WriteErrorLog")]
+		public int WriteErrorLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(120)")] string pLogCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pLogInfo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pMainCompNo, pCompNo, pLogCode, pLogInfo, pRtnCode, pErrMsg);
+			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthPermission")]
+		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel);
 			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
 		}
 	}
@@ -1733,6 +1751,32 @@ namespace RollsMary.WebAPI.TG.DataContext
 					this._wStatus = value;
 				}
 			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemainTime", DbType="Int")]
+		public System.Nullable<int> wRemainTime
+		{
+			get
+			{
+				return this._wRemainTime;
+			}
+			set
+			{
+				if ((this._wRemainTime != value))
+				{
+					this._wRemainTime = value;
+				}
+			}
+		}
+	}
+	
+	public partial class TG_GetRequestIDRemainTimeResult
+	{
+		
+		private System.Nullable<int> _wRemainTime;
+		
+		public TG_GetRequestIDRemainTimeResult()
+		{
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemainTime", DbType="Int")]

@@ -374,6 +374,7 @@
     <Compile Include="Extend\Base\GetMDTeamAnalysisResult.cs" />
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
+    <Compile Include="Extend\Master\GetCompanyPublicIPResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
     <Compile Include="Extend\CreditControl\GetCreditControlCreditSumResult.cs" />
     <Compile Include="Extend\CreditControl\GetCreditControlAgentListByFilterSetResult.cs" />
@@ -2018,6 +2019,7 @@
     <Compile Include="RequestModels\Master\GenStaffCardActCodeRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyPublicIP.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
@@ -2052,6 +2054,7 @@
     <Compile Include="RequestModels\Master\SetCompVIPMembershipClubRt.cs" />
     <Compile Include="RequestModels\Master\SetCompWinLossCompRt.cs" />
     <Compile Include="RequestModels\Master\SetDepartmentRt.cs" />
+    <Compile Include="RequestModels\Master\SetCompanyPublicIPRt.cs" />
     <Compile Include="RequestModels\Master\SetGiftRt.cs" />
     <Compile Include="RequestModels\Master\SetDocumentRt.cs" />
     <Compile Include="RequestModels\Master\SetFunctionRt.cs" />

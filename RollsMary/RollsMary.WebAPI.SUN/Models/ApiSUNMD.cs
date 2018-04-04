@@ -144,6 +144,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "toDate")]
         public DateTime? pToDate { get; set; }
+
+        [JsonProperty(PropertyName = "Date")]
+        public DateTime? pDate { get; set; }
     }
 
     public class GetAgentContactByRowIDRt {
@@ -941,6 +944,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long? wMDFollowBy { get; set; }
         [JsonProperty(PropertyName = "wUpdBy")]
         public long wMDUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "wPublicIP")]
+        public string wPublicIP { get; set; }
+        [JsonProperty(PropertyName = "wOnsitePublicIP")]
+        public string wOnsitePublicIP { get; set; }
+
     }
 
     public class AgentModel {

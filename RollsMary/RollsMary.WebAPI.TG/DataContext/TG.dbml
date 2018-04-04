@@ -114,9 +114,28 @@
       <Column Name="wRemainTime" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.TG_GetRequestIDRemainTime" Method="TG_GetRequestIDRemainTime">
+    <Parameter Name="pRequestID" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="TG_GetRequestIDRemainTimeResult">
+      <Column Name="wRemainTime" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLogCode" Type="System.String" DbType="NVarChar(120)" />
+    <Parameter Name="pLogInfo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
   <Function Name="apiGet.SUNTrip_GetAuthPermission" Method="SUNTrip_GetAuthPermission">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pUpLvAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
     <ElementType Name="SUNTrip_GetAuthPermissionResult">
       <Column Name="wType" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
       <Column Name="wValue" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
