@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using CRM.IM.Service;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Core.CoreService;
 using RollsMary.Share;
@@ -709,6 +710,9 @@ namespace RollsMary.Core.ViewModel {
                     LoginRp _rtn = await __repository.ProcessLogin(_rt);
                     if (_rtn.ProcessLogin != null) {
                         if (_rtn.ProcessLogin.wSuccess.ToString() == "Y") {
+                            var xmpp = XMPPChatService.GetSingleton();
+                            xmpp.Login(wUserID, wPass);
+
                             VisErrLogin = Visibility.Collapsed;
                             LoginInfo.wCageCodeIn = wCageCodeIn;
                             LoginInfo.wCageMainCodeIn = wCageCodeIn;

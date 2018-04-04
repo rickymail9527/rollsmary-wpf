@@ -1,20 +1,21 @@
 ﻿<Window
-    x:Class="CRM.Booking.View.DeptRequestRoom.WeChatWindow"
+    x:Class="CRM.IM.View.WeChatWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
-    xmlns:login="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:login="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     Title="WeChat"
-    WindowStyle="None"
+    Width="600"
+    Height="450"
+    HorizontalAlignment="Right"
+    VerticalAlignment="Bottom"
     AllowsTransparency="True"
     Background="Transparent"
-    Height="450"
-    Width="600"
     FontSize="14"
     Topmost="True"
-    VerticalAlignment="Bottom" HorizontalAlignment="Right">
+    WindowStyle="None">
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <ei:CallMethodAction MethodName="Window_Loaded" TargetObject="{Binding}" />
@@ -26,9 +27,9 @@
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
+                <ResourceDictionary Source="/CRM.IM;component/View/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            
+
             <SolidColorBrush x:Key="Window.Background" Color="#FFF2F2F2" />
             <SolidColorBrush x:Key="Window.TitleBackground" Color="#FF2CA2DD" />
             <SolidColorBrush x:Key="SendButton.Background" Color="#FF2BBF60" />
@@ -43,23 +44,23 @@
                         <ControlTemplate TargetType="{x:Type ScrollViewer}">
                             <DockPanel Background="{TemplateBinding Background}">
                                 <ScrollBar
-                                x:Name="PART_VerticalScrollBar"
-                                DockPanel.Dock="Right"
-                                Cursor="Arrow"
-                                Minimum="0"
-                                AutomationProperties.AutomationId="VerticalScrollBar"
-                                Maximum="{TemplateBinding ScrollableHeight}"
-                                ViewportSize="{TemplateBinding ViewportHeight}"
-                                Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
-                                Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    x:Name="PART_VerticalScrollBar"
+                                    AutomationProperties.AutomationId="VerticalScrollBar"
+                                    Cursor="Arrow"
+                                    DockPanel.Dock="Right"
+                                    Maximum="{TemplateBinding ScrollableHeight}"
+                                    Minimum="0"
+                                    ViewportSize="{TemplateBinding ViewportHeight}"
+                                    Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                    Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                 <ScrollContentPresenter
-                                x:Name="PART_ScrollContentPresenter"
-                                CanHorizontallyScroll="False"
-                                CanVerticallyScroll="False"
-                                Margin="{TemplateBinding Padding}"
-                                CanContentScroll="{TemplateBinding CanContentScroll}"
-                                Content="{TemplateBinding Content}"
-                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                    x:Name="PART_ScrollContentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    CanContentScroll="{TemplateBinding CanContentScroll}"
+                                    CanHorizontallyScroll="False"
+                                    CanVerticallyScroll="False"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
                             </DockPanel>
                         </ControlTemplate>
                     </Setter.Value>
@@ -71,33 +72,41 @@
     <Grid Margin="8">
         <Grid.Effect>
             <DropShadowEffect
-                Direction="0"
-                RenderingBias="Performance"
-                ShadowDepth="0"
                 BlurRadius="8"
-                Opacity="0.5" />
+                Direction="0"
+                Opacity="0.5"
+                RenderingBias="Performance"
+                ShadowDepth="0" />
         </Grid.Effect>
         <Grid.RowDefinitions>
             <RowDefinition Height="40" />
             <RowDefinition Height="*" />
             <RowDefinition Height="2" />
-            <RowDefinition Height="Auto" MaxHeight="200" MinHeight="80" />
+            <RowDefinition
+                Height="Auto"
+                MinHeight="80"
+                MaxHeight="200" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!--  Header  -->
         <Border
             Grid.Row="0"
             Height="40"
-            CornerRadius="4,4,0,0"
-            Background="{StaticResource Window.TitleBackground}">
+            Background="{StaticResource Window.TitleBackground}"
+            CornerRadius="4,4,0,0">
             <Grid>
                 <TextBlock
-                    Foreground="White"
-                    FontSize="16"
-                    VerticalAlignment="Center"
                     HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="White"
                     Text="{Binding Title, Mode=OneWay}" />
-                <Button Style="{StaticResource ColseButtonStyle}" HorizontalAlignment="Right" Margin="16,0" Width="25" Height="25">
+                <Button
+                    Width="25"
+                    Height="25"
+                    Margin="16,0"
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource ColseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:CallMethodAction MethodName="Close" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
@@ -107,7 +116,11 @@
             </Grid>
         </Border>
         <!--  Message History  -->
-        <ScrollViewer Name="MessageHistory" Grid.Row="1" Background="{StaticResource Window.Background}" Style="{StaticResource VerticalScrollViewer}">
+        <ScrollViewer
+            Name="MessageHistory"
+            Grid.Row="1"
+            Background="{StaticResource Window.Background}"
+            Style="{StaticResource VerticalScrollViewer}">
             <ListBox ItemsSource="{Binding MessageLst, Mode=OneWay, IsAsync=True}">
                 <ListBox.Resources>
                     <Style x:Key="ReadOnlyTextBoxStyle" TargetType="{x:Type TextBox}">
@@ -136,10 +149,10 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type Control}">
                                     <Border
-                                        CornerRadius="4"
-                                        Padding="4"
                                         MinHeight="40"
-                                        Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}">
+                                        Padding="4"
+                                        Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
+                                        CornerRadius="4">
                                         <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
                                     </Border>
                                 </ControlTemplate>
@@ -150,21 +163,24 @@
                     <ControlTemplate x:Key="MyMessageTemplate" TargetType="{x:Type ListBoxItem}">
                         <DockPanel LastChildFill="False">
                             <Ellipse
-                                DockPanel.Dock="Right"
-                                Height="32"
                                 Width="32"
+                                Height="32"
                                 Margin="4"
-                                VerticalAlignment="Top">
+                                VerticalAlignment="Top"
+                                DockPanel.Dock="Right">
                                 <Ellipse.Fill>
-                                    <ImageBrush Stretch="Uniform" ImageSource="{Binding UserIcon}" />
+                                    <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
                                 </Ellipse.Fill>
                             </Ellipse>
                             <Border
-                                DockPanel.Dock="Right"
                                 Height="32"
+                                Margin="2,4"
                                 VerticalAlignment="Top"
-                                Margin="2,4">
-                                <TextBlock FontSize="12" VerticalAlignment="Center" TextAlignment="Right">
+                                DockPanel.Dock="Right">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    TextAlignment="Right">
                                     <Run Text="{Binding UserName}" />
                                     <Run Text="[" />
                                     <Run Text="{Binding DeptCd}" />
@@ -174,9 +190,9 @@
                                 </TextBlock>
                             </Border>
                             <Control
-                                DockPanel.Dock="Right"
                                 MinHeight="32"
                                 Margin="4"
+                                DockPanel.Dock="Right"
                                 Style="{StaticResource MessageStyle}" />
                         </DockPanel>
                     </ControlTemplate>
@@ -184,21 +200,24 @@
                     <ControlTemplate x:Key="OtherMessageTemplate" TargetType="{x:Type ListBoxItem}">
                         <DockPanel LastChildFill="False">
                             <Ellipse
-                                DockPanel.Dock="Left"
-                                Height="32"
                                 Width="32"
+                                Height="32"
                                 Margin="4"
-                                VerticalAlignment="Top">
+                                VerticalAlignment="Top"
+                                DockPanel.Dock="Left">
                                 <Ellipse.Fill>
-                                    <ImageBrush Stretch="Uniform" ImageSource="{Binding UserIcon}" />
+                                    <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
                                 </Ellipse.Fill>
                             </Ellipse>
                             <Border
-                                DockPanel.Dock="Left"
                                 Height="32"
+                                Margin="2,4"
                                 VerticalAlignment="Top"
-                                Margin="2,4">
-                                <TextBlock FontSize="12" VerticalAlignment="Center" TextAlignment="Left">
+                                DockPanel.Dock="Left">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    TextAlignment="Left">
                                     <Run Text="[" />
                                     <Run Text="{Binding DeptCd}" />
                                     <Run Text="]" />
@@ -208,9 +227,9 @@
                                 </TextBlock>
                             </Border>
                             <Control
-                                DockPanel.Dock="Left"
                                 MinHeight="32"
                                 Margin="4"
+                                DockPanel.Dock="Left"
                                 Style="{StaticResource MessageStyle}" />
                         </DockPanel>
                     </ControlTemplate>
@@ -253,22 +272,28 @@
                 </ListBox.Resources>
             </ListBox>
         </ScrollViewer>
-        <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+        <GridSplitter
+            Grid.Row="2"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch" />
         <!--  Message Input  -->
         <Border
             Grid.Row="3"
             Padding="2,0,2,2"
+            Background="{StaticResource Window.Background}"
             BorderBrush="LightGray"
-            BorderThickness="0,1,0,0"
-            Background="{StaticResource Window.Background}">
+            BorderThickness="0,1,0,0">
             <TextBox Name="MessageContent" FontSize="14">
                 <i:Interaction.Triggers>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
-                        <i:CallMethodAction MethodName="SendMessage" TargetObject="{Binding}" Parameter="{Binding ElementName=MessageContent, Path=Text}" />
+                        <i:CallMethodAction
+                            MethodName="SendMessage"
+                            Parameter="{Binding ElementName=MessageContent, Path=Text}"
+                            TargetObject="{Binding}" />
                     </ei:KeyTrigger>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
                         <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
-                        <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}"/>
+                        <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}" />
                     </ei:KeyTrigger>
                 </i:Interaction.Triggers>
                 <TextBox.Style>
@@ -287,26 +312,33 @@
             </TextBox>
         </Border>
         <!--  Send Control  -->
-        <Border Grid.Row="4" CornerRadius="0,0,4,4" Background="{StaticResource Window.Background}">
+        <Border
+            Grid.Row="4"
+            Background="{StaticResource Window.Background}"
+            CornerRadius="0,0,4,4">
             <Button
-                Height="32"
                 Width="80"
+                Height="32"
                 Margin="0,2,8,4"
                 HorizontalAlignment="Right"
-                Foreground="White"
-                Content="{x:Static lang:Lang.global_btnSend}"
                 Background="{StaticResource SendButton.Background}"
+                Content="{x:Static lang:Lang.global_btnSend}"
+                Foreground="White"
                 Style="{StaticResource StandardButtonStyle}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Click">
-                        <i:CallMethodAction MethodName="SendMessage" TargetObject="{Binding}" Parameter="{Binding ElementName=MessageContent, Path=Text}" />
+                        <i:CallMethodAction
+                            MethodName="SendMessage"
+                            Parameter="{Binding ElementName=MessageContent, Path=Text}"
+                            TargetObject="{Binding}" />
                     </i:EventTrigger>
                     <i:EventTrigger EventName="Click">
                         <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
-                        <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}"/>
+                        <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}" />
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
             </Button>
         </Border>
     </Grid>
 </Window>
+

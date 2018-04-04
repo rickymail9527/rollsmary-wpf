@@ -1,0 +1,7 @@
+﻿namespace CRM.IM.Model {
+    public class User {
+        public string Name { get; set; }
+        public string UserID { get; set; }
+        public byte[] Photo { get; set; }
+    }
+}
