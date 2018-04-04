@@ -486,7 +486,7 @@ namespace CRM.Master.ViewModel {
                     pCompNo = LoginInfo.wCompNo,
                     pLocation = LoginInfo.wLocation,
                     pUserRid = LoginInfo.wUserRid,
-                    pIncludeTerminate = "",
+                    pIncludeTerminate = "I",
                     bIp = LoginInfo.wCurrentIp
                 };
                 GetAgentByAgentCodeUCRp _rtn = __Repository.GetAgentByAgentCodeUC(_rt);

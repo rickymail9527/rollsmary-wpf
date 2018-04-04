@@ -215,7 +215,7 @@
                                                 DisplayMemberPath="Title"
                                                 ItemsSource="{Binding InAgentLst}"
                                                 SelectedValue="{Binding UcInAgentVM.wAgentCodeIn, Mode=TwoWay}"
-                                                SelectedValuePath="Key" />
+                                                SelectedValuePath="Key"  Text="{Binding InAgentName,Mode=TwoWay}"/>
                                         </StackPanel>
                                         <StackPanel
                                             Margin="90,0,0,0"

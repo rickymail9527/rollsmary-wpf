@@ -30,8 +30,8 @@ namespace CRM.Booking.ViewModel {
             if (__ucDebitDateVM != null) {
                 __ucDebitDateVM.PropertyChanged -= __ucDebitDateVM_PropertyChanged;
                 __ucDebitDateVM.Cleanup();
-            }            
-            
+            }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PrivatePlaneAdditionalExpensesDtlViewModel>(TypeKey);
@@ -420,7 +420,7 @@ namespace CRM.Booking.ViewModel {
         private async void LoadExpenseSubType(Int64 expenseTypeId) {
             if (expenseTypeId > 0) {
                 ObservableCollection<Option> expenseSubTypeList = new ObservableCollection<Option>();
-                var response = await __repository.GetExpenseSubtypeAsync(new GetExpenseSubtypeRt() { wExpenseTypeId = expenseTypeId , bIp = LoginInfo.wCurrentIp });
+                var response = await __repository.GetExpenseSubtypeAsync(new GetExpenseSubtypeRt() { wExpenseTypeId = expenseTypeId, bIp = LoginInfo.wCurrentIp });
                 expenseSubTypeList.Add(new Option { Title = string.Empty, Key = "0" });
                 if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                     foreach (var result in response.wLst)

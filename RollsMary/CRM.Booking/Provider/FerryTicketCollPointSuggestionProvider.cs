@@ -1,5 +1,4 @@
-﻿using CRM.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,17 +11,12 @@ namespace CRM.Booking.Provider {
 
         private IEnumerable<Option> __ticketCollectionPointLst;
 
-        public void LoadData() {
-            var ticketCollectionPointList = new List<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
-            var lst = Common.GetTicketCollectionPointLst();
-            if (lst?.Count > 0)
-                ticketCollectionPointList.AddRange(lst.Where(item => item.wHasFerryTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
-
-            __ticketCollectionPointLst = ticketCollectionPointList;
+        public FerryTicketCollPointSuggestionProvider(IEnumerable<Option> ticketCollectionPointLst) {
+            this.__ticketCollectionPointLst = ticketCollectionPointLst;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            return string.IsNullOrWhiteSpace(filter) ? __ticketCollectionPointLst : __ticketCollectionPointLst.Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            return string.IsNullOrWhiteSpace(filter) ? __ticketCollectionPointLst : __ticketCollectionPointLst?.Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
         }
     }
 }

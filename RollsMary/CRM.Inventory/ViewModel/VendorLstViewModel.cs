@@ -96,6 +96,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadData();This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -105,8 +106,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.VENDORLST };
             CreatePopup(typeof(VendorDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
@@ -296,7 +296,12 @@ namespace CRM.Inventory.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

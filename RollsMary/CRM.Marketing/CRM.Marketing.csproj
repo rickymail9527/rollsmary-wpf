@@ -283,6 +283,9 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRoomBookingDetailsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRptGiftRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetTaskSheetLst_BaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -25,7 +25,8 @@ AS
             @vMthEndYearMth VARCHAR(6) ,
             @vDateUsingCRM DATETIME2 ,
             @sRowID BIGINT = 0 ,
-            @sXMLeGift NVARCHAR(MAX) = '' ,
+            @sXMLeGift NVARCHAR(MAX) = '',
+			@sXMLeBookingAirTicket NVARCHAR(MAX) = '',
             @sCageCodeIn VARCHAR(14);
 
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
@@ -676,7 +677,7 @@ AS
             -- Holly shit, Aloha 只係用呢個 sp 做機票, 所以唔可以響呢度 handle 埋直升機 ....
             ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
-            FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
+            FROM    RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';
             SET @vDateUsingCRM = ( SELECT TOP 1
                                             wValue
                                    FROM     RollsMary.dbo.mSysTable
@@ -1016,6 +1017,82 @@ AS
                 -- End Add eGift record
                 ---------------------------------------------------------------------------------------------
 
+				---------------------------------------------------------------------------------------------
+				-- Update eBookingAirTicket Passenger string
+				---------------------------------------------------------------------------------------------
+				SET @sXMLeBookingAirTicket = (
+				SELECT
+					bat.RowID, bat.wBookingRid, bat.wOrderNo, bat.wTravelAgencyRid, bat.wExpiryDt, bat.wQuantity, 
+					bat.wExpAmt, bat.wTotalAmt, bat.wTotalCost, bat.wIsRefund, bat.wChangeTicket, bat.wPaymentMethod, 
+					bat.wReceiptNo, bat.wCurrCode, bat.wAdditionalExp, 
+					wPassengerStr = dbo.fnGetPersonNamesByBookingRid(bat.wBookingRid, 'zh-TW'), 
+					bat.wStatus, 
+					bat.wSeqNo, bat.wCrtDt, bat.wCrtBy, bat.wUpdDt, bat.wUpdBy, bat.wRemark, bat.wFlightType, 
+					bat.wBookingStatus, bat.wUnqualifiedRid
+				FROM
+					dbo.eBookingAirTicket bat
+				INNER JOIN
+					#sDataSet_SetPassengerDetails tmp ON tmp.wBookingRid = bat.wBookingRid AND bat.wStatus = 'A'
+				FOR XML RAW('Record') , ROOT('DataSet'));
+
+                EXEC spa.SetBookingAirTicket  @sXMLeBookingAirTicket, -- xml
+					'U',
+                    @pMainCompNo, -- int
+                    '', -- varchar(64)
+                    'N', -- char(1)
+					@pBookingRid,
+					0,
+                    0, -- int
+                    N''; -- nvarchar(200)   
+				---------------------------------------------------------------------------------------------
+				-- END Update eBookingAirTicket Passenger string
+				---------------------------------------------------------------------------------------------
+
+				----------------------------------------------------------------------------------------------------
+				-- UPDATE stg.eBookingMisc
+				----------------------------------------------------------------------------------------------------
+				SELECT
+					pdOut.wBookingRid, l.wLangCd, 
+					wItemCd = 'CUST_NAME', wValue = ISNULL(SUBSTRING(
+							(
+								SELECT 
+									',' + CASE WHEN l.wLangCd = 'zh-TW' THEN p.wCName ELSE p.wEName END
+								From 
+									ePassengerDetails pd
+								INNER JOIN
+									mPerson p ON pd.wPersonRid = p.RowID AND pd.wStatus = 'A'
+								WHERE
+									pd.wBookingRid = pdOut.wBookingRid
+								ORDER BY pd.wUpdDt
+								For XML PATH ('')
+							), 2, 1000), '')
+				INTO
+					#tmpStaging
+				FROM
+					ePassengerDetails pdOut
+				CROSS JOIN
+					(SELECT wLangCd = 'en-GB' UNION SELECT 'zh-TW') AS l
+				INNER JOIN
+					#sDataSet_SetPassengerDetails tmp ON pdOut.RowID = tmp.RowID
+				GROUP BY
+					pdOut.wBookingRid, l.wLangCd;
+
+				DELETE
+					bm
+				FROM
+					[stg].[eBookingMisc] bm
+				INNER JOIN
+					#tmpStaging tmp ON bm.wBookingRid = tmp.wBookingRid AND bm.wLangCd = tmp.wLangCd AND bm.wItemCd = tmp.wItemCd;
+
+				INSERT INTO 
+					[stg].[eBookingMisc] (wBookingRid, wLangCd, wItemCd, wValue)
+				SELECT
+					wBookingRid, wLangCd, wItemCd, wValue
+				FROM
+					#tmpStaging;
+				----------------------------------------------------------------------------------------------------
+				-- END stg.eBookingMisc
+				----------------------------------------------------------------------------------------------------
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN

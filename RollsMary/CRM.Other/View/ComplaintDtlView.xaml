@@ -312,6 +312,20 @@
                     Margin="0,0,0,5"
                     DockPanel.Dock="Top"
                     Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIntro}" />
+                    <TextBox
+                        Width="700"
+                        Height="60"
+                        AcceptsReturn="True"
+                        Style="{StaticResource TextBoxMultiple}"
+                        Text="{Binding ComplaintResultData.wIntroduction, Mode=TwoWay}"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Visible" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,0,0,5"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wContent}" />
                     <TextBox
                         Width="700"

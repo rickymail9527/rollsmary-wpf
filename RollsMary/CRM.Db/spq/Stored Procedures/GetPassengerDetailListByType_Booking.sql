@@ -71,7 +71,7 @@ AS
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = pd.wBookingRid
                                 LEFT JOIN dbo.eBookingPrivatePlane ebpp ON pd.wBookingRid = ebpp.wBookingRid
                                 LEFT JOIN dbo.eBookingHeli bh ON bh.wBookingRid = pd.wBookingRid
-                                LEFT JOIN dbo.mRoute r ON r.RowID = bh.wRouteRid
+                                LEFT JOIN dbo.mRoute r ON r.RowID = pd.wRouteRid
                                 LEFT JOIN dbo.mLookUp luppr ON luppr.wCode = p.wRole
                                                               AND luppr.wType = 'PERSON_ROLE'
                                                               AND luppr.wLangCd = @pwLangCd

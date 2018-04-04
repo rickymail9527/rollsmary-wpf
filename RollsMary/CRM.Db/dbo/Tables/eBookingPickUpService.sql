@@ -45,3 +45,10 @@
 
 
 
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingPickUpService_01]
+    ON [dbo].[eBookingPickUpService]([wBookingRid] ASC);
+

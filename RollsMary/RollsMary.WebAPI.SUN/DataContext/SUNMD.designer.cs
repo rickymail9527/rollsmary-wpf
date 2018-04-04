@@ -276,6 +276,16 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			return ((ISingleResult<SUNMD_GetHasActivityAgentCountByDateResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNMD_SetAgentDatingProcess")]
+		public ISingleResult<SUNMD_SetAgentDatingProcessResult> SUNMD_SetAgentDatingProcess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pUXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pPXML, pUXML, pTXML, pRtnRid, pErrCode, pErrMsg);
+			pRtnRid = ((System.Nullable<long>)(result.GetParameterValue(4)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SUNMD_SetAgentDatingProcessResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetAgentDatingByRowID")]
 		public ISingleResult<SUNMD_GetAgentDatingByRowIDResult> SUNMD_GetAgentDatingByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
 		{
@@ -295,16 +305,6 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCurDateTime, pUsrId);
 			return ((ISingleResult<GetManagementMonitorListV3Result>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNMD_SetAgentDatingProcess")]
-		public ISingleResult<SUNMD_SetAgentDatingProcessResult> SUNMD_SetAgentDatingProcess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pUXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pPXML, pUXML, pTXML, pRtnRid, pErrCode, pErrMsg);
-			pRtnRid = ((System.Nullable<long>)(result.GetParameterValue(4)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((ISingleResult<SUNMD_SetAgentDatingProcessResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetAgentDatingTaskSheetLst")]
@@ -4134,6 +4134,32 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		}
 	}
 	
+	public partial class SUNMD_SetAgentDatingProcessResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUNMD_SetAgentDatingProcessResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUNMD_GetAgentDatingByRowIDResult
 	{
 		
@@ -4171,7 +4197,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private string _wContactStatusName;
 		
-		private string _wCancelRemark;
+		private string _wRemark;
 		
 		private char _wStatus;
 		
@@ -4193,7 +4219,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private string _wPurposeName;
 		
-		private System.Nullable<long> _wAdviceRid;
+		private long _wAdviceRid;
 		
 		private string _wAdviceName;
 		
@@ -4201,7 +4227,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private string _wPeriodName;
 		
-		private System.Nullable<long> _wApprover;
+		private long _wApprover;
 		
 		private string _wApproverName;
 		
@@ -4209,9 +4235,9 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private string _wRegionName;
 		
-		private System.Nullable<System.DateTime> _wAssistantDt;
+		private System.DateTime _wAssistantDt;
 		
-		private System.Nullable<System.DateTime> _wApproverDt;
+		private System.DateTime _wApproverDt;
 		
 		public SUNMD_GetAgentDatingByRowIDResult()
 		{
@@ -4313,7 +4339,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryCd", DbType="VarChar(100)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryCd", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
 		public string wCategoryCd
 		{
 			get
@@ -4489,18 +4515,18 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCancelRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wCancelRemark
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wRemark
 		{
 			get
 			{
-				return this._wCancelRemark;
+				return this._wRemark;
 			}
 			set
 			{
-				if ((this._wCancelRemark != value))
+				if ((this._wRemark != value))
 				{
-					this._wCancelRemark = value;
+					this._wRemark = value;
 				}
 			}
 		}
@@ -4617,7 +4643,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="NVarChar(200)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
 		public string wReason
 		{
 			get
@@ -4633,7 +4659,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPurpose", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPurpose", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wPurpose
 		{
 			get
@@ -4665,8 +4691,8 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceRid", DbType="BigInt")]
-		public System.Nullable<long> wAdviceRid
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceRid", DbType="BigInt NOT NULL")]
+		public long wAdviceRid
 		{
 			get
 			{
@@ -4697,7 +4723,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriod", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriod", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wPeriod
 		{
 			get
@@ -4729,8 +4755,8 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApprover", DbType="BigInt")]
-		public System.Nullable<long> wApprover
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApprover", DbType="BigInt NOT NULL")]
+		public long wApprover
 		{
 			get
 			{
@@ -4761,7 +4787,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wRegion
 		{
 			get
@@ -4793,8 +4819,8 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAssistantDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wAssistantDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAssistantDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wAssistantDt
 		{
 			get
 			{
@@ -4809,8 +4835,8 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApproverDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wApproverDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApproverDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wApproverDt
 		{
 			get
 			{
@@ -5233,32 +5259,6 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wUpdByCName != value))
 				{
 					this._wUpdByCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNMD_SetAgentDatingProcessResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SUNMD_SetAgentDatingProcessResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

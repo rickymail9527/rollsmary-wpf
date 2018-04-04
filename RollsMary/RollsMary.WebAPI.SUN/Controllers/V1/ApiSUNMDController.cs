@@ -622,7 +622,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             string[] arrCategoryName = _result.wCategoryName.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                             _rp.wResult.wCategory = new List<Models.AgentDatingCategoryModel>();
 
-                            for (int i = 0; i < arrCategoryCd.Length; i++) {
+                            int _length = Math.Min(arrCategoryCd.Length, arrCategoryName.Length);
+                            for (int i = 0; i < _length; i++) {
                                 _rp.wResult.wCategory.Add(new Models.AgentDatingCategoryModel() { wCategoryCd = arrCategoryCd[i], wCategoryName = arrCategoryName[i] });
                             }
                         }
@@ -714,19 +715,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             foreach (var _t in _wHeaderLst) {
                 if (_t.wCategory?.Count > 0) {
-                    string _categoryLst = string.Empty;
-
-                    for (int i = 0; i < _t.wCategory.Count; i++) {
-                        if (i == _t.wCategory.Count - 1) {
-                            _categoryLst += _t.wCategory[i].wCategoryCd;
-                        } else {
-                            _categoryLst += _t.wCategory[i].wCategoryCd + ",";
-                        }
-                    }
-                    _t.wCategoryCd = _categoryLst;
+                    _t.wCategoryCd = string.Join(",", _t.wCategory.Select(obj => obj.wCategoryCd));
                     _t.wCategory = null;
                 }
-
             }
 
             List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();

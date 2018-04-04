@@ -235,7 +235,10 @@
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtArea}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtArea}" />
+                        <Run Foreground="Red" Text="*" />
+                    </TextBlock>
                     <editors:AutoCompleteTextBox
                         Width="220"
                         Height="26"
@@ -295,7 +298,7 @@
                         HorizontalAlignment="Left"
                         AcceptsReturn="True"
                         Style="{StaticResource TextBoxMultiple}"
-                        Text="{Binding ContactTranResultData.wCancelRemark, Mode=TwoWay}"
+                        Text="{Binding ContactTranResultData.wRemark, Mode=TwoWay}"
                         TextWrapping="Wrap"
                         VerticalScrollBarVisibility="Visible" />
                 </StackPanel>

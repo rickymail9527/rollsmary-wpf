@@ -21,7 +21,9 @@ AS
                 pd_t.wUpdDt ,
                 pd_t.wUpdBy ,
                 'N' AS RecordState,
-                pd_t.wValidDate 
+                pd_t.wValidDate,
+                wHandleRemark,
+                wHandleStatus 
         FROM    dbo.ePurchaseDtl pd_t
         WHERE   pd_t.RowID = @pRowId;
     END;

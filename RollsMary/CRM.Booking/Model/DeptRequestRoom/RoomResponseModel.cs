@@ -31,7 +31,7 @@ namespace CRM.Booking.Model {
 
         private DeptRequestRoomOptionProvider __hotelProvider;
         public DeptRequestRoomOptionProvider HotelProvider {
-            get { return __hotelProvider ?? (__hotelProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelLst.Get(includeAllHotel: false))); }
+            get { return __hotelProvider ?? (__hotelProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelLst.Get(null, false))); }
         }
 
         private Option __oldSelectedHotel;
@@ -154,6 +154,19 @@ namespace CRM.Booking.Model {
         public string Remark {
             get { return __remark; }
             set { this.SetValue(ref __remark, value); }
+        }
+
+        private char __isApproved = 'N';
+        public char IsApproved {
+            get { return __isApproved == 'Y' ? 'Y' : 'N'; }
+            set { this.SetValue(ref __isApproved, value == 'Y' ? 'Y' : 'N'); }
+        }
+
+        // 金額
+        private decimal __totalAmount;
+        public decimal TotalAmount {
+            get { return __totalAmount; }
+            set { this.SetValue(ref __totalAmount, value); }
         }
 
         private string __responseStatus = "P";

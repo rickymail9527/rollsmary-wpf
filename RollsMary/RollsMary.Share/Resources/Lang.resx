@@ -16251,8 +16251,8 @@
   <data name="wArrivalTime" xml:space="preserve">
     <value>抵達時間</value>
   </data>
-  <data name="wArrivalTimeToG15G16" xml:space="preserve">
-    <value>到達G15/G16時間</value>
+  <data name="wArrivalTimeToG17G18" xml:space="preserve">
+    <value>到達G17/G18時間</value>
   </data>
   <data name="wAssessors" xml:space="preserve">
     <value>評估人</value>
@@ -21675,9 +21675,6 @@
   <data name="txtQueryAmount" xml:space="preserve">
     <value>單價</value>
   </data>
-  <data name="txtQueryArrivalTimeToG15nG16" xml:space="preserve">
-    <value>到達G15/G16時間</value>
-  </data>
   <data name="txtQueryChangeOrderCount" xml:space="preserve">
     <value>改單次數</value>
   </data>
@@ -26513,7 +26510,7 @@
   <data name="txtInvalidEntryContact" xml:space="preserve">
     <value>無效入場接觸</value>
   </data>
-<data name="txtSystemIdentify" xml:space="preserve">
+  <data name="txtSystemIdentify" xml:space="preserve">
       <value>系統身份</value>
     </data>
   <data name="txtFollowerTeam" xml:space="preserve">
@@ -26600,10 +26597,10 @@
   <data name="txtIndicateLocation" xml:space="preserve">
       <value>如有, 註明地點:</value>
     </data>
-   <data name="txtCharacter" xml:space="preserve">
+  <data name="txtCharacter" xml:space="preserve">
       <value>客人性格(可多選)</value>
     </data>
- <data name="txtPart3_CompInfo" xml:space="preserve">
+  <data name="txtPart3_CompInfo" xml:space="preserve">
       <value>第三部分: 公司資訊</value>
     </data>
   <data name="txtEmployStatus" xml:space="preserve">
@@ -26618,25 +26615,25 @@
   <data name="txtScale" xml:space="preserve">
     <value>規模</value>
   </data>
-   <data name="txtProofAssets" xml:space="preserve">
+  <data name="txtProofAssets" xml:space="preserve">
     <value>資產證明</value>
   </data>
-<data name="txtBusinessOperations" xml:space="preserve">
+  <data name="txtBusinessOperations" xml:space="preserve">
     <value>經營業務</value>
   </data>
   <data name="txtHeadquartersCompanyAddress" xml:space="preserve">
     <value>總部公司地址</value>
   </data>
-   <data name="txtCompTelNo" xml:space="preserve">
+  <data name="txtCompTelNo" xml:space="preserve">
     <value>公司電話</value>
   </data>
   <data name="txtCompRegisterNation" xml:space="preserve">
     <value>公司註冊國籍</value>
   </data>
-   <data name="txtEstablishment" xml:space="preserve">
+  <data name="txtEstablishment" xml:space="preserve">
     <value>公司成立年份</value>
   </data>
- <data name="txtEstablishmentYears" xml:space="preserve">
+  <data name="txtEstablishmentYears" xml:space="preserve">
     <value>公司成立年資</value>
   </data>
   <data name="txtFinancialStatus" xml:space="preserve">
@@ -26687,10 +26684,10 @@
   <data name="txtConverContent" xml:space="preserve">
     <value>談話內容</value>
   </data>
-   <data name="txtCasino" xml:space="preserve">
+  <data name="txtCasino" xml:space="preserve">
     <value>賭廳</value>
   </data>
-   <data name="txtHighestOperate" xml:space="preserve">
+  <data name="txtHighestOperate" xml:space="preserve">
     <value>最高開營運</value>
   </data>
   <data name="txtAvgOperate" xml:space="preserve">
@@ -26705,122 +26702,122 @@
   <data name="txtArrears_M" xml:space="preserve">
     <value>欠款(萬)</value>
   </data>
-   <data name="txtOverPeriodDayCount" xml:space="preserve">
+  <data name="txtOverPeriodDayCount" xml:space="preserve">
     <value>過期(天數)</value>
   </data>
-<data name="txtPart5_CreditDoc_Remark1" xml:space="preserve">
+  <data name="txtPart5_CreditDoc_Remark1" xml:space="preserve">
     <value>(1) 查閱申請私人貸款所需文件。</value>
   </data>
-<data name="txtPart5_CreditDoc_Remark2" xml:space="preserve">
+  <data name="txtPart5_CreditDoc_Remark2" xml:space="preserve">
     <value>(2) 在此所遞交之資料只用作處理有關的申請。</value>
   </data>
-<data name="txtPart5_CreditDoc_Remark3" xml:space="preserve">
+  <data name="txtPart5_CreditDoc_Remark3" xml:space="preserve">
     <value>(3) 致各客戶及其他個別人士關於個人資料（私隱）條例的通知。</value>
   </data>
-<data name="txtPart5_CreditDoc_Rule1" xml:space="preserve">
+  <data name="txtPart5_CreditDoc_Rule1" xml:space="preserve">
     <value>(1) 文件格式包括 gif, jpg(jpeg), tif(tiff) , png 或 pdf</value>
   </data>
-<data name="txtPart5_CreditDoc_Rule2" xml:space="preserve">
+  <data name="txtPart5_CreditDoc_Rule2" xml:space="preserve">
     <value>(2) 最大的文件大小為2MB (5個文件最大為10MB)</value>
   </data>
-<data name="txtPart5_CreditDoc_Rule3" xml:space="preserve">
+  <data name="txtPart5_CreditDoc_Rule3" xml:space="preserve">
     <value>(3) 文件名稱不能包含空格或符號(例如 x, y, z, 等)</value>
   </data>
- <data name="txtMeetUpDate" xml:space="preserve">
+  <data name="txtMeetUpDate" xml:space="preserve">
     <value>見客日期</value>
   </data>
-   <data name="txtApprovedSubject" xml:space="preserve">
+  <data name="txtApprovedSubject" xml:space="preserve">
     <value>已批項目</value>
   </data>
   <data name="txtCreditLimited" xml:space="preserve">
     <value>批額額度</value>
   </data>
-<data name="txtPleaseChoose" xml:space="preserve">
+  <data name="txtPleaseChoose" xml:space="preserve">
     <value>(請選擇)</value>
   </data>
-<data name="txtFirstApplyCredit" xml:space="preserve">
+  <data name="txtFirstApplyCredit" xml:space="preserve">
     <value>首次申請批額</value>
   </data>
-<data name="txtExtendCredit" xml:space="preserve">
+  <data name="txtExtendCredit" xml:space="preserve">
     <value>加大批額額度</value>
   </data>
-<data name="txtReduceCredit" xml:space="preserve">
+  <data name="txtReduceCredit" xml:space="preserve">
     <value>減少批額額度</value>
   </data>
-<data name="txtStopM" xml:space="preserve">
+  <data name="txtStopM" xml:space="preserve">
     <value>停碼(M)</value>
   </data>
-<data name="txtApplyWorkingRolling" xml:space="preserve">
+  <data name="txtApplyWorkingRolling" xml:space="preserve">
     <value>申請工作碼</value>
   </data>
-<data name="txtDiscountCondition" xml:space="preserve">
+  <data name="txtDiscountCondition" xml:space="preserve">
     <value>優惠條件</value>
   </data>
-<data name="txtAdjustComm" xml:space="preserve">
+  <data name="txtAdjustComm" xml:space="preserve">
     <value>佣金調整</value>
   </data>
-<data name="txtInformal" xml:space="preserve">
+  <data name="txtInformal" xml:space="preserve">
     <value>不拘小節</value>
   </data>
-<data name="txtGenerous" xml:space="preserve">
+  <data name="txtGenerous" xml:space="preserve">
     <value>寬宏大量</value>
   </data>
-<data name="txtCourteous" xml:space="preserve">
+  <data name="txtCourteous" xml:space="preserve">
     <value>彬彬有禮</value>
   </data>
-<data name="txtHumorous" xml:space="preserve">
+  <data name="txtHumorous" xml:space="preserve">
     <value>幽默風趣</value>
   </data>
-<data name="txtBold" xml:space="preserve">
+  <data name="txtBold" xml:space="preserve">
     <value>豪爽大方</value>
   </data>
-<data name="txtElegant" xml:space="preserve">
+  <data name="txtElegant" xml:space="preserve">
     <value>溫文優雅</value>
   </data>
-<data name="txtConfidence" xml:space="preserve">
+  <data name="txtConfidence" xml:space="preserve">
     <value>有自信心</value>
   </data>
-<data name="txtEnthusiasm" xml:space="preserve">
+  <data name="txtEnthusiasm" xml:space="preserve">
     <value>熱情健談</value>
   </data>
-<data name="txtGreatIdea" xml:space="preserve">
+  <data name="txtGreatIdea" xml:space="preserve">
     <value>思想前衞</value>
   </data>
-<data name="TxtTimid" xml:space="preserve">
+  <data name="TxtTimid" xml:space="preserve">
     <value>膽小</value>
   </data>
-<data name="txtStingy" xml:space="preserve">
+  <data name="txtStingy" xml:space="preserve">
     <value>吝嗇</value>
   </data>
-<data name="txtWinning" xml:space="preserve">
+  <data name="txtWinning" xml:space="preserve">
     <value>好勝</value>
   </data>
-<data name="txtAnxious" xml:space="preserve">
+  <data name="txtAnxious" xml:space="preserve">
     <value>急性子</value>
   </data>
-<data name="txtMean" xml:space="preserve">
+  <data name="txtMean" xml:space="preserve">
     <value>尖酸刻薄</value>
   </data>
-<data name="txtFuss" xml:space="preserve">
+  <data name="txtFuss" xml:space="preserve">
     <value>斤斤計較</value>
   </data>
-<data name="txtIrritable" xml:space="preserve">
+  <data name="txtIrritable" xml:space="preserve">
     <value>脾氣暴躁</value>
   </data>
-<data name="txtSilent" xml:space="preserve">
+  <data name="txtSilent" xml:space="preserve">
     <value>沉默寡言</value>
 </data>
-<data name="txtSelfEmployed" xml:space="preserve">
-	<value>自僱</value>
+  <data name="txtSelfEmployed" xml:space="preserve">
+  <value>自僱</value>
 </data>
   <data name="txtFullTime" xml:space="preserve">
-	<value>全職受僱</value>
+  <value>全職受僱</value>
 </data>
   <data name="txtPartTime" xml:space="preserve">
-	<value>兼職受僱</value>
+  <value>兼職受僱</value>
 </data>
   <data name="txtUnemployed" xml:space="preserve">
-	<value>無業或待業</value>
+  <value>無業或待業</value>
 </data>
   <data name="txtMicroEnterprises" xml:space="preserve">
     <value>微型企業</value>
@@ -26843,91 +26840,90 @@
   <data name="txtMultinationalCompanies" xml:space="preserve">
     <value>跨國企業</value>
   </data>
-<data name="txtSole" xml:space="preserve">
+  <data name="txtSole" xml:space="preserve">
     <value>獨資</value>
   </data>
-<data name="txtPartnership" xml:space="preserve">
+  <data name="txtPartnership" xml:space="preserve">
     <value>合夥</value>
   </data>
-<data name="txtUnlimitedCompany" xml:space="preserve">
+  <data name="txtUnlimitedCompany" xml:space="preserve">
     <value>無限公司</value>
   </data>
-<data name="txtLimitedCompany" xml:space="preserve">
+  <data name="txtLimitedCompany" xml:space="preserve">
     <value>有限公司</value>
   </data>
-<data name="txtJointliabilityCompany" xml:space="preserve">
+  <data name="txtJointliabilityCompany" xml:space="preserve">
     <value>兩合公司</value>
   </data>
-<data name="txtStockLimitedCompany" xml:space="preserve">
+  <data name="txtStockLimitedCompany" xml:space="preserve">
     <value>股份有限公司</value>
   </data>
-<data name="txtRetailIndustry" xml:space="preserve">
+  <data name="txtRetailIndustry" xml:space="preserve">
     <value>零售業</value>
   </data>
-<data name="txtRealEstate" xml:space="preserve">
+  <data name="txtRealEstate" xml:space="preserve">
     <value>房地產</value>
   </data>
-<data name="txtCatering" xml:space="preserve">
+  <data name="txtCatering" xml:space="preserve">
     <value>餐飲業</value>
   </data>
-<data name="txtFinance" xml:space="preserve">
+  <data name="txtFinance" xml:space="preserve">
     <value>金融、財務、保險</value>
   </data>
-<data name="txtEducation" xml:space="preserve">
+  <data name="txtEducation" xml:space="preserve">
     <value>教育</value>
   </data>
-<data name="txtTourismIndustry" xml:space="preserve">
+  <data name="txtTourismIndustry" xml:space="preserve">
     <value>旅遊業</value>
   </data>
-<data name="txtHotelIndustry" xml:space="preserve">
+  <data name="txtHotelIndustry" xml:space="preserve">
     <value>酒店業</value>
   </data>
-<data name="txtLogisticsWarehouse" xml:space="preserve">
+  <data name="txtLogisticsWarehouse" xml:space="preserve">
     <value>物流運輸、倉庫</value>
   </data>
-<data name="txtConstruction" xml:space="preserve">
+  <data name="txtConstruction" xml:space="preserve">
     <value>建築業</value>
   </data>
-<data name="txtInformationTechnology" xml:space="preserve">
+  <data name="txtInformationTechnology" xml:space="preserve">
     <value>資訊科技 </value>
   </data>
-<data name="txtPersonalSocialServices" xml:space="preserve">
+  <data name="txtPersonalSocialServices" xml:space="preserve">
     <value>個人及社會服務 </value>
   </data>
-<data name="txtManufacturing" xml:space="preserve">
+  <data name="txtManufacturing" xml:space="preserve">
     <value>製造業</value>
   </data>
-<data name="txtNaturalResources" xml:space="preserve">
+  <data name="txtNaturalResources" xml:space="preserve">
     <value>天然資源、食品與農業</value>
   </data>
-<data name="txtMining" xml:space="preserve">
+  <data name="txtMining" xml:space="preserve">
     <value>礦業、採石業、電力及燃料生產業</value>
   </data>
-<data name="txtTransmission" xml:space="preserve">
+  <data name="txtTransmission" xml:space="preserve">
     <value>藝文與影音傳播 </value>
   </data>
-<data name="txtWholesale" xml:space="preserve">
+  <data name="txtWholesale" xml:space="preserve">
     <value>批發、進出口貿易</value>
   </data>
-<data name="txtHealthcare" xml:space="preserve">
+  <data name="txtHealthcare" xml:space="preserve">
     <value>醫療保健</value>
   </data>
-<data name="txtBusinessManagement" xml:space="preserve">
+  <data name="txtBusinessManagement" xml:space="preserve">
     <value>企業經營與管理</value>
   </data>
-<data name="txtBelow" xml:space="preserve">
+  <data name="txtBelow" xml:space="preserve">
     <value>以下</value>
   </data>
-<data name="txtAbove" xml:space="preserve">
+  <data name="txtAbove" xml:space="preserve">
     <value>以上</value>
   </data>
- <data name="txtUploadDoc" xml:space="preserve">
+  <data name="txtUploadDoc" xml:space="preserve">
     <value>上載文檔</value>
   </data>
   <data name="txtSpouse2" xml:space="preserve">
     <value>配偶</value>
   </data>
-
   <data name="txtBrotherSister" xml:space="preserve">
     <value>兄弟姐妹</value>
   </data>
@@ -26948,5 +26944,50 @@
   </data>
   <data name="txtIncludeDecimal" xml:space="preserve">
     <value>包括小數</value>
+  </data>
+  <data name="wIntro" xml:space="preserve">
+    <value>簡介</value>
+  </data>
+  <data name="msg_DifferenceDates_IsChangeCheckIn" xml:space="preserve">
+    <value>扣數日期 &amp; 按金日期不一致，是否要確認更改入住日期？</value>
+  </data>
+  <data name="msg_DifferenceDates_IsSave" xml:space="preserve">
+    <value>扣數日期 &amp; 按金日期不一致，是否要繼續操作？</value>
+  </data>
+  <data name="wRefNoTG" xml:space="preserve">
+    <value>單編號(TG單號)</value>
+  </data>
+  <data name="txtMaxSMSRoomID" xml:space="preserve">
+    <value>SMSRoomID 超出範圍，請重新輸入</value>
+  </data>
+  <data name="txtIsApproved" xml:space="preserve">
+    <value>已批核</value>
+  </data>
+  <data name="txtBookingStartDate" xml:space="preserve">
+    <value>預訂開始日期</value>
+  </data>
+  <data name="txtBookingEndDate" xml:space="preserve">
+    <value>預訂截止日期</value>
+  </data>
+  <data name="txtBookingDeptRoomNotStart" xml:space="preserve">
+    <value>特別日子《{0}》活動尚未開始{1}</value>
+  </data>
+  <data name="txtBookingDeptRoomHasEnd" xml:space="preserve">
+    <value>特別日子《{0}》活動已結束{1}</value>
+  </data>
+  <data name="txtMissingDialAgentCodeIn" xml:space="preserve">
+    <value>沒有聯繫人</value>
+  </data>
+  <data name="txtQueryRefNoAndSeqNo" xml:space="preserve">
+    <value>乘客編號</value>
+  </data>
+  <data name="txtBooking" xml:space="preserve">
+    <value>服務預訂</value>
+  </data>
+  <data name="typeCRMDASH_BOOKING_Core" xml:space="preserve">
+    <value>服務預訂</value>
+  </data>
+  <data name="msgSMSRoomIDtPositiveNumber" xml:space="preserve">
+    <value>SMS Room ID 必須為正數</value>
   </data>
 </root>

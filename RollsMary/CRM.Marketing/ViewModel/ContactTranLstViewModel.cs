@@ -41,7 +41,7 @@ namespace CRM.Marketing.ViewModel {
             get {
                 if (__UcPagerVM == null) {
                     __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageSize = 999;
+                    __UcPagerVM.PageSize = 100;
                     __UcPagerVM.PageNum = 1;
                     __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
@@ -91,17 +91,18 @@ namespace CRM.Marketing.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __contactCategoryKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
             __UcPagerVM.PageNum = 1;
-            LoadData();
+
             base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ContactTranLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRM_CONTACTTRANDTL };
             CreatePopup(typeof(ContactTranDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -370,7 +371,12 @@ namespace CRM.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

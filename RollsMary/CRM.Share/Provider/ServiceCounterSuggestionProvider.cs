@@ -23,16 +23,20 @@ namespace CRM.Share.Provider {
                 }
             });
 
-            ServiceCounterList = _serviceCountList;
+            ServiceCounterLst = _serviceCountList;
+        }
+
+        public ServiceCounterSuggestionProvider(IEnumerable<Option> serviceCountList) {
+            ServiceCounterLst = serviceCountList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return ServiceCounterList;
-            return ServiceCounterList
+            if (string.IsNullOrWhiteSpace(filter)) return ServiceCounterLst;
+            return ServiceCounterLst?
                      .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                      .ToList();
         }
 
-        public IEnumerable<Option> ServiceCounterList { get; set; }
+        public IEnumerable<Option> ServiceCounterLst { get; set; }
     }
 }

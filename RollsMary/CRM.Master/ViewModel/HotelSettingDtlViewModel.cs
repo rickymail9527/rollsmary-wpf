@@ -1,6 +1,5 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -326,7 +325,7 @@ namespace CRM.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetHotelRp _rp = __repository.SetHotel(rt, ParamIn.bActionType);
                 if (_rp.msg == "OK") {
-                    Common.ClearHotelLst();//酒店設定有更改就要清空HotelLst,以便從新Load數據
+                    CRM.Share.Global.OptionLst.HotelLst.ClearHotelLst();//酒店設定有更改就要清空HotelLst,以便從新Load數據
                     Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), _rp.msg));

@@ -92,6 +92,7 @@ namespace CRM.Agent.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadAlterationOfShareData();
             base.Run_SearchCommand();
         }
@@ -99,8 +100,7 @@ namespace CRM.Agent.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = AlterationOfShareResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ALTERATIONOFSHAREDTL };
             CreatePopup(typeof(AlterationOfShareDtlView), "", _param, true, ActionType.UPDATE);
-            LoadAlterationOfShareData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -334,7 +334,12 @@ namespace CRM.Agent.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAlterationOfShareData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+
+                        LoadAlterationOfShareData();
+                    }
                     break;
             }
         }

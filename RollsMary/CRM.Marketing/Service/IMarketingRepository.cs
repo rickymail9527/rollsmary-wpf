@@ -52,6 +52,7 @@ namespace CRM.Marketing.Service {
         GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt);
         SetGiftRp SetGift(SetGiftRt pRt);
         Task<SetGiftRp> SetGiftAsync(SetGiftRt pRt);
+        GetRptGiftRp GetRptGift(GetRptGiftRt pRt);
         #endregion
 
         #region 喜好選項管理

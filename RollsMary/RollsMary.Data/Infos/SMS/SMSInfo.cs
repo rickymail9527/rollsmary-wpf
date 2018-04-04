@@ -4876,10 +4876,12 @@ namespace RollsMary.Data.Infos.SMS {
 
                                     } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ROUND") {
                                         // Outbound Flight
-                                        GetSMSPrivatePlaneBookingResult _OutboundFlight = _smsPrivatePlaneDataList.OrderBy(q => q.wGoDepartTime).FirstOrDefault();
+                                        //GetSMSPrivatePlaneBookingResult _OutboundFlight = _smsPrivatePlaneDataList.OrderBy(q => q.wGoDepartTime).FirstOrDefault();
+                                        GetSMSPrivatePlaneBookingResult _OutboundFlight = _smsPrivatePlaneDataList.FirstOrDefault(obj => obj.wIsReturn == 'N');
 
                                         // Return Flight
-                                        GetSMSPrivatePlaneBookingResult _ReturnFlight = _smsPrivatePlaneDataList.OrderByDescending(q => q.wGoDepartTime).FirstOrDefault();
+                                        //GetSMSPrivatePlaneBookingResult _ReturnFlight = _smsPrivatePlaneDataList.OrderByDescending(q => q.wGoDepartTime).FirstOrDefault();
+                                        GetSMSPrivatePlaneBookingResult _ReturnFlight = _smsPrivatePlaneDataList.FirstOrDefault(obj => obj.wIsReturn == 'Y');
 
                                         //_smsTripInfo = "<wtxtRoundTrip>";
                                         _smsTripInfo += "\r\n<wtxtTrip>";
