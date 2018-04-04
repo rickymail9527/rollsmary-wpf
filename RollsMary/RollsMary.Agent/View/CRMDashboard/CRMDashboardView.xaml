@@ -1016,8 +1016,9 @@
 
                     </StackPanel>
                 </Border>
-                        <!--14.服務預訂  -->
-                    <Border Visibility="{Binding IsShowBooking, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,10" BorderBrush="LightGray" BorderThickness="1">
+                        <!--14.服務預訂 -->
+                    <!-- 未完成，先註釋掉 -->
+                    <!--<Border Visibility="{Binding IsShowBooking, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,10" BorderBrush="LightGray" BorderThickness="1">
                         <StackPanel
                             Margin="5">
                             <Border Style="{StaticResource CRMDashboardBorderStyle_Header}">
@@ -1066,7 +1067,7 @@
                                 </Border>
                             </StackPanel>
                         </StackPanel>
-                    </Border>
+                    </Border>-->
                 </StackPanel>
                 </StackPanel>
         </ScrollViewer>

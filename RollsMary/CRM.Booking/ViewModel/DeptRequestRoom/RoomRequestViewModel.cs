@@ -426,7 +426,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 pTelExt_Out = pTelExt_Out,
                                 pTelExt_In = pTelExt_In,
                                 pCountryCode = pCountryCode,
-                                pTel = pTel
+                                pTel = pTel,
+                                bIp = LoginInfo.wCurrentIp
                             };
 
                             _rp = _repository.SetAPIClickToDial(_rt);
@@ -438,13 +439,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 pTelExt_Out = pTelExt_Out,
                                 pTelExt_In = pTelExt_In,
                                 pCountryCode = pCountryCode,
-                                pTel = pTel
+                                pTel = pTel,
+                                bIp = LoginInfo.wCurrentIp
                             };
 
                             _rp = _repository.SetAPIRedial(_rt);
                         }
 
-                        if (_rp?.data?.status?.ToUpper() == "OK") {
+                        if (string.Compare(_rp?.data?.status, "OK", true) == 0) {
 
                         } else {
                             string _errMsg = "";
@@ -455,7 +457,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             if (!string.IsNullOrWhiteSpace(_rp?.data?.error))
                                 _errMsg += "\r\n" + _rp.data.error;
 
-                            MessageBox.Show(Lang.txtDial + Lang.msgErrFail + "(" + _wTel + ")" + _errMsg);
+                            _errorMsg = Lang.txtDial + Lang.msgErrFail + "(" + _wTel + ")" + _errMsg;
                         }
                     }
                 },
@@ -463,7 +465,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     if (!string.IsNullOrWhiteSpace(_errorMsg)) {
                         ShowMessage(DialogType.Caution, _errorMsg);
                     } else {
-
+                        ShowMessage(DialogType.Information, Lang.txtDialing);
                     }
                 },
                 e => {
@@ -478,6 +480,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 switch (filter.Name) {
                     case "Region":
                         filter.SelectedItem = null;
+                        break;
+                    case "Hotel":
+                        this.RemoveFilter(this.FilterLst.FirstOrDefault(item => item.Name == "HotelRoom"));
                         break;
                     default:
                         break;
@@ -504,6 +509,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         filter.ItemLst = Helper.OptionLst.HotelLst.Get(regionFilter?.SelectedItem?.Key);
                         break;
                     case "HotelRoom":
+                        this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "Hotel"));
                         var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
                         filter.ItemLst = HotelRoomLst.Get(hotelFilter?.SelectedItem?.KeyID ?? 0);
                         break;
@@ -636,10 +642,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private async void LoadData(RoomRequestModel<RoomResponseViewModel> roomRequest, long pDeptRequestRid, char? pActionType = null) {
-            var _drp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid));
-            if (_drp?.msg == "OK") {
-                if (_drp.wLst?.Length > 0) {
-                    this.ConvertToRoomRequestModel(ref roomRequest, _drp.wLst.First());
+            var _rp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid));
+            if (_rp?.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    this.ConvertToRoomRequestModel(ref roomRequest, _rp.wLst.First());
 
                     // 如果是 Add, 自動打開Response，否則保存原來的狀態
                     if (pActionType == 'I')
@@ -648,7 +654,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _drp.msg));
+                ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _rp.msg));
             }
         }
 

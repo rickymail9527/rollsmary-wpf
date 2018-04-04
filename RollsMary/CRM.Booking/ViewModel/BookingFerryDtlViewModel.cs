@@ -1178,7 +1178,6 @@ namespace CRM.Booking.ViewModel {
                 _rt.pBookingFerryResult = SetBookingFerryResult(result);
                 _rt.pAllotmentTicketResult = await LoadAllotment(result);
                 _rt.pVoucherResult = null; // 設置為null，刪除所有使用的消費券
-                _rt.pAllotmentTicketResult = TicketAllotmentLst?.ToArray();
                 _rt.bActionType = 'D';
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
