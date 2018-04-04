@@ -220,14 +220,10 @@ namespace CRM.Booking.ViewModel {
             this.AddAdditionalExpenses();
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             this.ResetCustomQuery();
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
         }
 
         public override void Run_SearchCommand() {

@@ -339,11 +339,10 @@ namespace CRM.Inventory.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
-            SearchPanelVM.Reset();
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
 
-            GetFilterResult(true);
-            await this.LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {

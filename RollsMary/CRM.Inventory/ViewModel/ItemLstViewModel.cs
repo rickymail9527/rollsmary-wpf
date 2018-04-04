@@ -98,13 +98,9 @@ namespace CRM.Inventory.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __nameKey = "";
             __spvm.UcList2VM.SelectedValue = "A";
             __statusKey = "A";
-            __categoryKey = "";
-            __barcodeKey = "";
-            __isSerialItemKey = "";
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

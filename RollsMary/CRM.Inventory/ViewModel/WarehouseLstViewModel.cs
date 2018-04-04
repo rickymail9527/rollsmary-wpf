@@ -98,8 +98,7 @@ namespace CRM.Inventory.ViewModel {
                 __spvm.Reset();
             }
             __spvm.UcList2VM.SelectedValue = "A";
-            GetFilterResult(true);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
