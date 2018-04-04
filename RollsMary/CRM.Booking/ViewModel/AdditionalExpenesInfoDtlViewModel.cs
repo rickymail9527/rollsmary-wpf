@@ -341,11 +341,11 @@ namespace CRM.Booking.ViewModel {
                         Set_CommandVisibilty(CommandLst.Ext3Command);
                     }
                 }
-
-                LockUnLockFields(UcAdditionalExpensesDtlVM.BookingStatus);
-
-                base.PreCheckUpdateActionBar();
             }
+
+            LockUnLockFields(UcAdditionalExpensesDtlVM.BookingStatus);
+
+            base.PreCheckUpdateActionBar();
         }
 
         public override bool Before_SaveCommand() {
