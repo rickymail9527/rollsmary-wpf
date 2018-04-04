@@ -1064,16 +1064,6 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
 
-            if (ActionBookingShowTicketResultData?.pBookingShowTicketResult != null) {
-                /*------- Status Management Comman Code Started ----*/
-                IsCollected = ActionBookingShowTicketResultData.pTicketCollectionResult?.wIsCollected?.ToLower() == "true";
-
-                TypeOfBooking = BookingType.SHOWTICKET;
-                BookingStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
-                UpdateActionBarStausButtonHandler();
-                /*------- Status Management Comman Code Ended ----*/
-            }
-
             if (ActionBookingShowTicketResultData?.pBookingShowTicketResult?.wTravelAgencyRid > 0) {
                 var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicTravelAgencyLst(isIncludeTerminate: true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == ActionBookingShowTicketResultData.pBookingShowTicketResult.wTravelAgencyRid.ToString());
@@ -1089,6 +1079,8 @@ namespace CRM.Booking.ViewModel {
 
             base.Preload();
 
+            this.PreCheckUpdateActionBar();
+
             UcStrCounterAndAccountVM.IsInitState = false;
             this.IsFirstLoad = false;
             this.IsInitState = false;
@@ -1096,22 +1088,19 @@ namespace CRM.Booking.ViewModel {
         }
 
         protected override void PreCheckUpdateActionBar() {
+            if (!string.IsNullOrWhiteSpace(BookingResultData?.wRefNo)) {
+                if (ActionBookingShowTicketResultData.pTicketCollectionResult != null) {
+                    /*------- Status Management Comman Code Started ----*/
+                    IsCollected = ActionBookingShowTicketResultData.pTicketCollectionResult?.wIsCollected?.ToLower() == "true";
 
-            if (ActionBookingShowTicketResultData.pTicketCollectionResult != null) {
-                /*------- Status Management Comman Code Started ----*/
-                if (TicketCollectionResultData?.wIsCollected == null)
-                    IsCollected = false;
-                else
-                    IsCollected = true;
-
-                TypeOfBooking = BookingType.SHOWTICKET;
-                BookingStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
-                /*------- Status Management Comman Code Ended ----*/
+                    TypeOfBooking = BookingType.SHOWTICKET;
+                    BookingStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
+                    UpdateActionBarStausButtonHandler();
+                    /*------- Status Management Comman Code Ended ----*/
+                }
             }
 
             base.PreCheckUpdateActionBar();
-            base.Set_CommandEnable();
-            base.Set_CommandVisibilty();
         }
 
         public override bool Before_CloseCommand() {

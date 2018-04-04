@@ -66,7 +66,10 @@
                                     <Run Text="{Binding ActionBookingHelicopterResultData.pBookingHeliResult.wChangeOrderCount}" />
                                 </TextBlock>
                             </StackPanel>
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding TicketNo, Mode=TwoWay}" />
+                            <TextBlock Style="{StaticResource TextStyle_Data}">
+                                <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
+                                <Run Text="{Binding TicketNo}" />
+                            </TextBlock>
                             <Button
                                 Margin="10,0,0.4,-0.4"
                                 Command="{Binding CopyOrder}"
@@ -92,18 +95,9 @@
                     </StackPanel>
 
                     <!--  Booking Details  -->
-                    <StackPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsBookingEnable}">
-                        <TextBlock
-                            FontWeight="Bold"
-                            Style="{StaticResource TextStyle_Data}"
-                            Text="{x:Static lang:Lang.wBookingDetail}" />
-                        <Rectangle
-                            Margin="0,5"
-                            Fill="Black"
-                            Height="2" />
+                    <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsBookingEnable}">
+                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingDetail}" />
+                        <Rectangle Margin="0,5" Fill="Black" Height="2" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.wPaymentMethod}" />
@@ -121,10 +115,7 @@
                                 SelectedValuePath="Key" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtGiftReason}"
-                                Visibility="{Binding IsVisPaymentMethod_GC}" />
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtGiftReason}" Visibility="{Binding IsVisPaymentMethod_GC}" />
                             <ComboBox
                                 Width="220"
                                 Margin="5,0,0,0"
@@ -212,10 +203,7 @@
                             </TextBox>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <StackPanel
-                                IsEnabled="{Binding IsChangeOrder}"
-                                Orientation="Horizontal"
-                                Visibility="{Binding IsDisplayHandlingFee, Converter={StaticResource VisiblityConverter}}">
+                            <StackPanel IsEnabled="{Binding IsChangeOrder}" Orientation="Horizontal" Visibility="{Binding IsDisplayHandlingFee, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandlingFee}" />
                                 <TextBox
                                     Width="220"
@@ -250,10 +238,7 @@
                             </editors:AutoCompleteTextBox>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.wUnitPrice}"
-                                Visibility="{Binding IsCharteredFlight, Converter={convert:ValueToVisibilityConverter IsInverse=True}}" />
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUnitPrice}" Visibility="{Binding IsCharteredFlight, Converter={convert:ValueToVisibilityConverter IsInverse=True}}" />
                             <TextBox
                                 Width="220"
                                 Margin="5,0,0,0"
@@ -305,18 +290,9 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCardFlag}" />
-                            <CheckBox
-                                Margin="5,0,200,0"
-                                IsChecked="{Binding ActionBookingHelicopterResultData.pBookingHeliResult.wUseBlackCardFlag, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                                IsEnabled="{Binding IsPaymentInProgress}" />
-                            <TextBlock
-                                IsEnabled="{Binding IsPaymentInProgress}"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.wCharteredFlight}" />
-                            <CheckBox
-                                Margin="5,0,200,0"
-                                IsChecked="{Binding IsCharteredFlight}"
-                                IsEnabled="{Binding IsPaymentInProgress}" />
+                            <CheckBox Margin="5,0,200,0" IsChecked="{Binding ActionBookingHelicopterResultData.pBookingHeliResult.wUseBlackCardFlag, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="{Binding IsPaymentInProgress}" />
+                            <TextBlock IsEnabled="{Binding IsPaymentInProgress}" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCharteredFlight}" />
+                            <CheckBox Margin="5,0,200,0" IsChecked="{Binding IsCharteredFlight}" IsEnabled="{Binding IsPaymentInProgress}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
@@ -343,10 +319,7 @@
                     </DockPanel>
 
                     <!--  Client Info  -->
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsClientEnable}">
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsClientEnable}">
                         <DockPanel DockPanel.Dock="Top">
                             <Button
                                 Margin="15,0"
@@ -354,10 +327,7 @@
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}"
                                 Visibility="{Binding PassengerGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wClientInfo}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
                         </DockPanel>
                         <Rectangle
                             Margin="0,4"
@@ -378,10 +348,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
@@ -406,10 +373,7 @@
                     </DockPanel>
 
                     <!--  Voucher Data  -->
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsVoucherEnable}">
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsVoucherEnable}">
                         <DockPanel DockPanel.Dock="Top">
                             <Button
                                 Margin="15,0"
@@ -417,10 +381,7 @@
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}"
                                 Visibility="{Binding VoucherGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wVoucher}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVoucher}" />
                         </DockPanel>
                         <Rectangle
                             DockPanel.Dock="Top"
@@ -490,34 +451,22 @@
                     </DockPanel>
 
                     <!--  Additional Expenses  -->
-                    <DockPanel
-                        Margin="0,20,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcAdditionalExpensesLstView DataContext="{Binding UcAdditionalExpensesLstVM}" />
                     </DockPanel>
 
                     <!--  Task Sheet  -->
-                    <DockPanel
-                        Margin="0,20,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcTaskSheetLstView DataContext="{Binding UcTaskSheetLstVM}" />
                     </DockPanel>
 
                     <!--  Related Document  -->
-                    <DockPanel
-                        Margin="0,20,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcDocumentLstView DataContext="{Binding UcDocumentLstVM}" />
                     </DockPanel>
 
                     <!--  Booking Related Expenses Transaction  -->
-                    <DockPanel
-                        Margin="0,20,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcBookingRelatedExpTranLstView DataContext="{Binding UcBookingRelatedExpTranVM}" />
                     </DockPanel>
                 </DockPanel>

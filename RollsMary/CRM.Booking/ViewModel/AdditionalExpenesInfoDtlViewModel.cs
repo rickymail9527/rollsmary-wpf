@@ -304,45 +304,48 @@ namespace CRM.Booking.ViewModel {
         }
 
         protected override void PreCheckUpdateActionBar() {
-            if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.BookingStatus)) {
-                LabelExt1 = LabelExt2 = LabelExt3 = LabelExt4 = LabelExt5 = string.Empty;
+            // 新建訂單，未保存前，不能做【確認消費】、【取消】、【不達標】操作
+            if (!string.IsNullOrWhiteSpace(BookingResult?.wRefNo)) {
+                if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.BookingStatus)) {
+                    LabelExt1 = LabelExt2 = LabelExt3 = LabelExt4 = LabelExt5 = string.Empty;
 
-                if (UcAdditionalExpensesDtlVM.BookingStatus.ToLower().Equals("p")) { // In progress
-                    var uriSourceCP = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
-                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP);
-                    LabelExt1 = Lang.Action_ConfirmPayment;
-                    Ext1ActionType = "CONFIRMPAYMENT";
-                    Set_CommandVisibilty(CommandLst.Ext1Command);
+                    if (UcAdditionalExpensesDtlVM.BookingStatus.ToLower().Equals("p")) { // In progress
+                        var uriSourceCP = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
+                        ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP);
+                        LabelExt1 = Lang.Action_ConfirmPayment;
+                        Ext1ActionType = "CONFIRMPAYMENT";
+                        Set_CommandVisibilty(CommandLst.Ext1Command);
 
-                    var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
-                    ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
-                    LabelExt2 = Lang.Action_CancelBooking;
-                    Ext2ActionType = "CANCELLED";
-                    Set_CommandVisibilty(CommandLst.Ext2Command);
+                        var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
+                        ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
+                        LabelExt2 = Lang.Action_CancelBooking;
+                        Ext2ActionType = "CANCELLED";
+                        Set_CommandVisibilty(CommandLst.Ext2Command);
 
-                    var uriSourceUQ = new Uri(@"/RollsMary.Share;Component/Resources/images/Unqualified.png", UriKind.Relative);
-                    ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceUQ);
-                    LabelExt3 = Lang.Action_Unqualified;
-                    Ext3ActionType = "UNQUALIFIED";
-                    Set_CommandVisibilty(CommandLst.Ext3Command);
-                } else if (UcAdditionalExpensesDtlVM.BookingStatus.ToLower().Equals("c")) { // Completed                                  
-                    var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);
-                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceRF);
-                    LabelExt1 = Lang.Action_Refund;
-                    Ext1ActionType = "REFUND";
-                    Set_CommandVisibilty(CommandLst.Ext1Command);
+                        var uriSourceUQ = new Uri(@"/RollsMary.Share;Component/Resources/images/Unqualified.png", UriKind.Relative);
+                        ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceUQ);
+                        LabelExt3 = Lang.Action_Unqualified;
+                        Ext3ActionType = "UNQUALIFIED";
+                        Set_CommandVisibilty(CommandLst.Ext3Command);
+                    } else if (UcAdditionalExpensesDtlVM.BookingStatus.ToLower().Equals("c")) { // Completed                                  
+                        var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);
+                        ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceRF);
+                        LabelExt1 = Lang.Action_Refund;
+                        Ext1ActionType = "REFUND";
+                        Set_CommandVisibilty(CommandLst.Ext1Command);
 
-                    LabelExt2 = string.Empty;
-                    Set_CommandVisibilty(CommandLst.Ext2Command);
+                        LabelExt2 = string.Empty;
+                        Set_CommandVisibilty(CommandLst.Ext2Command);
 
-                    LabelExt3 = string.Empty;
-                    Set_CommandVisibilty(CommandLst.Ext3Command);
+                        LabelExt3 = string.Empty;
+                        Set_CommandVisibilty(CommandLst.Ext3Command);
+                    }
                 }
+
+                LockUnLockFields(UcAdditionalExpensesDtlVM.BookingStatus);
+
+                base.PreCheckUpdateActionBar();
             }
-
-            LockUnLockFields(UcAdditionalExpensesDtlVM.BookingStatus);
-
-            base.PreCheckUpdateActionBar();
         }
 
         public override bool Before_SaveCommand() {
