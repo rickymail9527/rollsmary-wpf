@@ -64,7 +64,7 @@ namespace RollsMary.Data.Infos.Report {
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
-                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, GetEAgentMDLstRst.wAgentCodeIn).ToList());
+                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, GetEAgentMDLstRst.wAgentCodeIn, GetEAgentMDLstRst.wIDNo).ToList());
                 var _Task_MDCompInfo = Task.Run(() => _info.GetEAgentMDCompInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDOtherInfo = Task.Run(() => _info.GetEAgentMDOtherInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDTel = Task.Run(() => _info.GetAgentMDTel(GetEAgentMDLstRst.RowID, "").ToList());
@@ -196,7 +196,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (wPhoto != null)
                     _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["G"], _ws.Rows[21], 100000, 50000), 270, 229,
+                    new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 100000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
 
                 //公司資訊

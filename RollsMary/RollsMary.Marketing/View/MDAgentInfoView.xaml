@@ -62,7 +62,8 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtNumber}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wAccountId}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtBirthDay}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wIDNo}" DisplayMemberBinding="{Binding wIDNo}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtBirthDay}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.global_txtSex}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wNationalityName}" Header="{x:Static lang:Lang.wNationality}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Header="{x:Static lang:Lang.txtSystemIdentify}" />

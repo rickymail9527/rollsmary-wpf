@@ -305,6 +305,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentTypeIdentityLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentByKeyRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentMDTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt))]
@@ -19688,6 +19689,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.DateTime wFollowDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsMDAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -19959,6 +19963,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wFollowDtField.Equals(value) != true)) {
                     this.wFollowDtField = value;
                     this.RaisePropertyChanged("wFollowDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIDNo {
+            get {
+                return this.wIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIDNoField, value) != true)) {
+                    this.wIDNoField = value;
+                    this.RaisePropertyChanged("wIDNo");
                 }
             }
         }
@@ -23377,6 +23394,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentTypeIdentityLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentByKeyRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentMDTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt))]
@@ -23731,6 +23749,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentTypeIdentityLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentByKeyRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgentMDTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetProcessEAgentMDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetEAgentLastRecordRt))]
@@ -25754,6 +25773,83 @@ namespace RollsMary.Marketing.MarketingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEAgentMDInfoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetEAgentMDInfoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
+                    this.AgentCodeInField = value;
+                    this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDNo {
+            get {
+                return this.IDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDNoField, value) != true)) {
+                    this.IDNoField = value;
+                    this.RaisePropertyChanged("IDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentMDTelRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
     [System.SerializableAttribute()]
     public partial class GetAgentMDTelRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -26534,10 +26630,10 @@ namespace RollsMary.Marketing.MarketingService {
         System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentMDLstRp> GetEAgentMDLstAsync(RollsMary.Marketing.MarketingService.GetEAgentMDLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetEAgentMDInfo", ReplyAction="http://tempuri.org/IMarketingService/GetEAgentMDInfoResponse")]
-        RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp GetEAgentMDInfo(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt);
+        RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp GetEAgentMDInfo(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetEAgentMDInfo", ReplyAction="http://tempuri.org/IMarketingService/GetEAgentMDInfoResponse")]
-        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp> GetEAgentMDInfoAsync(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp> GetEAgentMDInfoAsync(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetEAgentMDCompInfo", ReplyAction="http://tempuri.org/IMarketingService/GetEAgentMDCompInfoResponse")]
         RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp GetEAgentMDCompInfo(RollsMary.Marketing.MarketingService.GetByRowIdRt pRt);
@@ -27217,11 +27313,11 @@ namespace RollsMary.Marketing.MarketingService {
             return base.Channel.GetEAgentMDLstAsync(pRt);
         }
         
-        public RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp GetEAgentMDInfo(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt) {
+        public RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp GetEAgentMDInfo(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt pRt) {
             return base.Channel.GetEAgentMDInfo(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp> GetEAgentMDInfoAsync(RollsMary.Marketing.MarketingService.GetAgentByKeyRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp> GetEAgentMDInfoAsync(RollsMary.Marketing.MarketingService.GetEAgentMDInfoRt pRt) {
             return base.Channel.GetEAgentMDInfoAsync(pRt);
         }
         

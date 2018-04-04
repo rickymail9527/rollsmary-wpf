@@ -90,7 +90,7 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetEAgentMDLstRp> GetEAgentMDLstAsync(GetEAgentMDLstRt pRt);
 
-        Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(long? RowID, string agentCode = null);
+        Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt);
 
         Task<GetEAgentMDCompInfoRp> GetEAgentMDCompInfoAsync(long RowID);
 

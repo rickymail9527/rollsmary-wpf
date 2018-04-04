@@ -404,7 +404,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDInfo")]
-        GetEAgentMDInfoRp GetEAgentMDInfo(GetAgentByKeyRt pRt);
+        GetEAgentMDInfoRp GetEAgentMDInfo(GetEAgentMDInfoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

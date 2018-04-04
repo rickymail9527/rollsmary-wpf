@@ -1243,12 +1243,12 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
-        public List<GetEAgentMDInfoResult> GetEAgentMDInfo(GetAgentByKeyRt pRt, ref string pMsg) {
+        public List<GetEAgentMDInfoResult> GetEAgentMDInfo(GetEAgentMDInfoRt pRt, ref string pMsg) {
             List<GetEAgentMDInfoResult> _rtn = null;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetEAgentMDInfo(pRt.RowID, pRt.AgentCodeIn).ToList();
+                    _rtn = _dc.GetEAgentMDInfo(pRt.RowID, pRt.AgentCodeIn, pRt.IDNo).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
