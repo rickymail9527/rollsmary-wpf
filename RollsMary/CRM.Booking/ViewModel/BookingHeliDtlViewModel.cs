@@ -668,6 +668,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+#warning 此處不要用StatusName，轉用BookingHeliResult.wBookingStatus綁定，統一參照BookingFerryDtlViewModel
         private string __statusName;
         public string StatusName {
             get { return GetStatus(__statusName); }
@@ -999,9 +1000,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         protected override void PreCheckUpdateActionBar() {
-            base.PreCheckUpdateActionBar();
-
-            if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null) {
+            if (!string.IsNullOrWhiteSpace(TicketNo)) {
                 /*------- Status Management Comman Code Started ----*/
                 TypeOfBooking = BookingType.HELI;
                 BookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
@@ -1009,6 +1008,7 @@ namespace CRM.Booking.ViewModel {
                 UpdateActionBarStausButtonHandler();
                 /*------- Status Management Common Code Ended ----*/
             }
+
             if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null) {
                 LockUnLockFields(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus);
                 if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != null &&
@@ -1017,9 +1017,10 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
-            if (BookingStatus == "C" && IsCharteredFlight) {
+            if (BookingStatus == "C" && IsCharteredFlight)
                 Set_CommandEnable(CommandLst.Ext4Command, false);
-            }
+
+            base.PreCheckUpdateActionBar();
         }
 
         public override bool Before_CloseCommand() {
@@ -1528,9 +1529,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingHelicopterResultData.pBookingHeliResult.wTicketId = BookingHeliResultData.wTicketId;
                 ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = BookingHeliResultData.wBookingStatus;
 
-                if (!string.IsNullOrEmpty(BookingHeliResultData.wTicketNo)) {
-                    TicketNo = Lang.wBookingRefNo + " " + BookingHeliResultData.wTicketNo;
-                }
+                TicketNo = BookingHeliResultData.wTicketNo;
 
                 HeliCopterBookingStatus = BookingHeliResultData.wBookingStatus;
 
@@ -1990,13 +1989,9 @@ namespace CRM.Booking.ViewModel {
 
                         ActionBookingHelicopterResultData.pBookingResult.RowID = _rp.wBookingId;
                         ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid = _rp.wBookingId;
-                        if (this.LoadBookingDataCallback(await Task.Factory.StartNew(() => this.LoadBookingData(_rp.wBookingId)))) {
+                        if (!this.LoadBookingDataCallback(await Task.Factory.StartNew(() => this.LoadBookingData(_rp.wBookingId)))) {
                             ObjBookingResultData = BookingResultData;
-                            TicketNo = Lang.wBookingRefNo + " " + BookingResultData.wRefNo;
-                        }
-
-                        if (ObjBookingResultData != null && !string.IsNullOrEmpty(ObjBookingResultData.wRefNo)) {
-                            TicketNo = Lang.wBookingRefNo + " " + ObjBookingResultData.wRefNo;
+                            TicketNo = BookingResultData.wRefNo;
                         }
 
                         IsVisAddMode = Visibility.Visible;
@@ -2971,7 +2966,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentInProgress = true;
                 IsShowGrid = true;
                 IsCurrency = true;
-                TicketNo = Lang.wBookingRefNo;
+                TicketNo = string.Empty;
                 IsRouteAndDateEnabled = true;
                 IsReceiptShow = true;
                 return;

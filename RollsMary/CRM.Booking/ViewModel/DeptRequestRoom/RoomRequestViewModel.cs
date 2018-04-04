@@ -3,7 +3,6 @@ using CRM.Booking.Helper;
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.Booking.View.DeptRequestRoom;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
@@ -600,12 +599,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private Window wechat = null;
 
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            if (wechat == null) {
-                wechat = new WeChatWindow();
-                wechat.Closed += (sender, e) => wechat = null;
-                wechat.Show();
+            //if (wechat == null) {
+            //    wechat = new WeChatWindow();
+            //    wechat.Closed += (sender, e) => wechat = null;
+            //    wechat.Show();
 
-            }
+            //}
         }
         #endregion
 
