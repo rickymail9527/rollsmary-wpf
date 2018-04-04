@@ -380,8 +380,7 @@ AS
                         FROM    #sDataSet_RecalInventory_Result ri_result
                         WHERE   ri_result.wQty < 0 )
                 BEGIN			 
-                    ;
-                    SET @pErrMsg=dbo.fnGetErroMsg('2007','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2007','zh-TW');
                     THROW 50001, @pErrMsg, 1;
                 END;
 

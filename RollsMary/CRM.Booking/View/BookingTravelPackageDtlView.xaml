@@ -58,16 +58,10 @@
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
-                                <TextBlock
-                                    Margin="5,0,0,0"
-                                    Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding BookingTravelPackageResultData.wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='TRAVEL_PACKAGE_STATUS', Mode=TwoWay}" />
+                                <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding BookingTravelPackageResultData.wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='TRAVEL_PACKAGE_STATUS', Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
-                                <TextBlock
-                                    Margin="10,0,0,0"
-                                    Style="{StaticResource TextStyle_Data}"
-                                    Text="{Binding TicketNo, Mode=TwoWay}" />
+                                <TextBlock Margin="10,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding TicketNo, Mode=TwoWay}" />
                                 <Button
                                     Grid.Column="1"
                                     Margin="0,0,0.4,-0.4"
@@ -139,10 +133,7 @@
                                         SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
                                 </StackPanel>
-                                <StackPanel
-                                    DockPanel.Dock="Top"
-                                    Orientation="Horizontal"
-                                    Visibility="{Binding IsVisPaymentMethod_GC}">
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Visibility="{Binding IsVisPaymentMethod_GC}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtGiftReason}" />
                                     <ComboBox
                                         Width="220"
@@ -380,10 +371,7 @@
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}"
                         Visibility="{Binding IsVisPaymentMethod_DC}">
-                        <ucBooking:UcCashTransferView
-                            Margin="0,10,0,0"
-                            HorizontalAlignment="Stretch"
-                            DataContext="{Binding UcCashTransferVM}" />
+                        <ucBooking:UcCashTransferView Margin="0,10,0,0" HorizontalAlignment="Stretch" DataContext="{Binding UcCashTransferVM}" />
                     </DockPanel>
 
                     <!--  Client Info  -->
@@ -394,10 +382,7 @@
                                 Command="{Binding AddPassengerInfoCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wClientInfo}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -421,10 +406,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -461,39 +443,26 @@
                         <DockPanel DockPanel.Dock="Top">
                             <Button
                                 Margin="15,0"
-                                Command="{Binding AddFerryTicketCmd}"
+                                Command="{Binding AddBookingFerryCommand}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wFerryTicket}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wFerryTicket}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
                             BorderBrush="Black"
                             BorderThickness="1"
                             DockPanel.Dock="Top" />
-                        <b:ListViewEx
-                            x:Name="lvLstFerryResult"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            ItemsSource="{Binding LstFerryResult}"
-                            ScrollViewer.VerticalScrollBarVisibility="Visible"
-                            SelectionMode="Single"
-                            Tag="LstFerryResult">
+                        <b:ListViewEx ItemsSource="{Binding BookingFerryLst}" ScrollViewer.VerticalScrollBarVisibility="Visible" SelectionMode="Single">
                             <b:ListViewEx.View>
                                 <GridView>
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
+                                                    <Button Command="{Binding Path=DataContext.EditBookingFerryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
-                                                        Command="{Binding Path=DataContext.EditFerryInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.DeleteFerryInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                        Command="{Binding Path=DataContext.DeleteBookingFerryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
                                                         IsEnabled="{Binding wBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
                                                         Style="{StaticResource ButtonStyle_ListView_Del}" />
@@ -523,10 +492,7 @@
                                 Command="{Binding AddHeliTicketCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wHelicopterTicket}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wHelicopterTicket}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -547,10 +513,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditHeliInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditHeliInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeleteHeliInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
@@ -580,10 +543,7 @@
                                 Command="{Binding AddCheckInServiceCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wCheckInService}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCheckInService}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -608,10 +568,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editCheckInServiceRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.editCheckInServiceRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.deleteCheckInServiceCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                         CommandParameter="{Binding}"
@@ -639,10 +596,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment}" Header="{x:Static lang:Lang.wRequestedDepartment}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.wServiceCounterAndAccount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PRIVATE_PLANE_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn
-                                        b:GridViewSort.PropertyName="wUpdByCName"
-                                        DisplayMemberBinding="{Binding wUpdByCName}"
-                                        Header="{x:Static lang:Lang.wUpdBy}" />
+                                    <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                 </GridView>
                             </b:ListViewEx.View>
@@ -657,10 +611,7 @@
                                 Command="{Binding AddAirTicketCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wAirTicket}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wAirTicket}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -681,10 +632,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditAirTicketInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditAirTicketInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeleteAirTicketInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
@@ -710,10 +658,7 @@
                     <!--  Room Booking  -->
                     <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top">
                         <DockPanel DockPanel.Dock="Top">
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wRoomDetails}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRoomDetails}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -738,10 +683,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editRoomRoomBookingRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.editRoomRoomBookingRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -780,10 +722,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.wDayOfStay}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.wClient}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ROOM_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn
-                                        b:GridViewSort.PropertyName="wUpdByCName"
-                                        DisplayMemberBinding="{Binding wUpdByCName}"
-                                        Header="{x:Static lang:Lang.wUpdBy}" />
+                                    <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                 </GridView>
                             </b:ListViewEx.View>
@@ -798,10 +737,7 @@
                                 Command="{Binding AddShowTicketTicketCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wShowTicket}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wShowTicket}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -823,10 +759,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditShowTicketInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditShowTicketInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeleteShowTicketInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
@@ -842,10 +775,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wShowDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtShowDateTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalQuantity}" Header="{x:Static lang:Lang.txtTotalQuantity}" />
-                                    <GridViewColumn
-                                        Width="100"
-                                        DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wTotalAmount}" />
+                                    <GridViewColumn Width="100" DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PERFORMANCE_TICKET_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
@@ -862,10 +792,7 @@
                                 Command="{Binding AddLeadingCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.typeLEADINGSERVICE_Core}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.typeLEADINGSERVICE_Core}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -889,10 +816,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditLeadingCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditLeadingCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeleteLeadingCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
@@ -906,14 +830,8 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAgencyName}" Header="{x:Static lang:Lang.wSupplier}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wApplyDateTime}" />
-                                    <GridViewColumn
-                                        Width="100"
-                                        DisplayMemberBinding="{Binding wNoofPolice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wNoOfPolice}" />
-                                    <GridViewColumn
-                                        Width="100"
-                                        DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wTotalAmount}" />
+                                    <GridViewColumn Width="100" DisplayMemberBinding="{Binding wNoofPolice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wNoOfPolice}" />
+                                    <GridViewColumn Width="100" DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='LEADING_SERVICE_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
@@ -937,10 +855,7 @@
                                 Command="{Binding AddTourGuideCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wTourGuide}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wTourGuide}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -964,10 +879,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditTourGuideInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditTourGuideInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeleteTourGuideInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                         CommandParameter="{Binding}"
@@ -985,10 +897,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAgencyName}" Header="{x:Static lang:Lang.wSupplier}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wLanguageTitle}" Header="{x:Static lang:Lang.wLangCd}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingTourStatusTitle}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn
-                                        b:GridViewSort.PropertyName="wUpdByCName"
-                                        DisplayMemberBinding="{Binding wUpdByCName}"
-                                        Header="{x:Static lang:Lang.wUpdBy}" />
+                                    <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                                 </GridView>
                             </b:ListViewEx.View>
@@ -1003,10 +912,7 @@
                                 Command="{Binding AddPickupServiceCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wPickupService}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wPickupService}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -1030,10 +936,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditBookingPickUpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditBookingPickUpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.RemoveBookingPickUpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                         CommandParameter="{Binding}"
@@ -1066,10 +969,7 @@
                                 Command="{Binding AddRestaurantCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wRestaurant}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRestaurant}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -1093,10 +993,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditBookingRestaurantCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditBookingRestaurantCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.RemoveBookingRestaurantCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                         CommandParameter="{Binding}"
@@ -1125,10 +1022,7 @@
                                 Command="{Binding AddVisaBookingCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wVisaApplication}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVisaApplication}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -1152,10 +1046,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.EditVisaBookingCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.EditVisaBookingCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -1193,10 +1084,7 @@
                                 Command="{Binding AddPrivatePlaneBookingCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.typePRIVATEPLANETICKET_Core}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.typePRIVATEPLANETICKET_Core}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -1220,10 +1108,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editBookingPrivatePlaneCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button Command="{Binding Path=DataContext.editBookingPrivatePlaneCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     <Button
                                                         Command="{Binding Path=DataContext.removeBookingPrivatePlaneCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                         CommandParameter="{Binding}"
@@ -1247,10 +1132,7 @@
                     </DockPanel>
 
                     <!--  Voucher Data  -->
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <DockPanel DockPanel.Dock="Top">
                             <Button
                                 Margin="15,0"
@@ -1258,10 +1140,7 @@
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}"
                                 Visibility="{Binding VoucherGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                            <TextBlock
-                                FontWeight="Bold"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.wVoucher}" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVoucher}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -1314,21 +1193,12 @@
                     </DockPanel>
 
                     <!--  Task Sheet  -->
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:UcTaskSheetLstView
-                            Margin="0,10,0,0"
-                            HorizontalAlignment="Stretch"
-                            DataContext="{Binding UcTaskSheetLstViewModel}" />
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucShare:UcTaskSheetLstView Margin="0,10,0,0" HorizontalAlignment="Stretch" DataContext="{Binding UcTaskSheetLstViewModel}" />
                     </DockPanel>
 
                     <!--  Related Document  -->
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcDocumentLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
@@ -1337,10 +1207,7 @@
                     </DockPanel>
 
                     <!--  Booking Related Expenses Transaction  -->
-                    <DockPanel
-                        Margin="0,10,0,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcBookingRelatedExpTranLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"

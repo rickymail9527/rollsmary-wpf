@@ -114,6 +114,7 @@ namespace CRM.Inventory.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __nameKey = __spvm.wText1;
             __categoryKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
@@ -128,8 +129,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ITEMLST };
             CreatePopup(typeof(ItemDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -379,7 +379,12 @@ namespace CRM.Inventory.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

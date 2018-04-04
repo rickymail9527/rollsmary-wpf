@@ -58,7 +58,7 @@ AS
                            FROM #sDataSet_SetStockAdjustmentDtl ds WHERE RecordState='I' OR RecordState ='U')--状态在OPEN 可以改变仓库，仓库改变,需要T旧仓库的记录， 如果新的仓库没有I\U货存调整产品记录则不需要check 
                 BEGIN
 			  ;
-                    SET @pErrMsg=dbo.fnGetErroMsg('2001','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2001','zh-TW');
                     THROW 50001, @pErrMsg, 1;
                 END;
 			     

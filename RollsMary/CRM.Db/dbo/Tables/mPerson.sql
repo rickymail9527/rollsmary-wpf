@@ -17,6 +17,8 @@
     [wTelOther]     VARCHAR (100)  CONSTRAINT [DF_mPerson_wTelOther] DEFAULT ('') NOT NULL,
     [wRefRID]       BIGINT         NULL,
     [wStatus]       CHAR (1)       NOT NULL,
+    [wSource]       VARCHAR(30)    DEFAULT ('ROLLSMARY') NOT NULL,
+    [wSouceId]      VARCHAR(64)    DEFAULT('') NOT NULL,
     [wCrtDt]        DATETIME2 (7)  NOT NULL,
     [wCrtBy]        BIGINT         NOT NULL,
     [wUpdDt]        DATETIME2 (7)  NOT NULL,

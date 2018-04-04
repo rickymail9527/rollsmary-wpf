@@ -127,8 +127,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set {
                 Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
@@ -281,13 +281,10 @@ namespace CRM.Booking.ViewModel {
             OnDeleteData(pParam.bData as GetBookingVisaLstResult);
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, ActionType.INSERT);
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ResetCommand() {
@@ -312,6 +309,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __searchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -332,9 +330,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -391,6 +393,15 @@ namespace CRM.Booking.ViewModel {
             __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
 
             if (!pIsInit) {
+                if (__searchPanelVM.SelectedItem?.Key == "VISAAPPLICATIONBOOKINGLST_CURRENTMONTH") {
+                    double _tmpDoubleVal, _tmpDoubleVal2;
+                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                    __searchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                    __searchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+                }
                 __refNoKey = __searchPanelVM.wText1;
                 __reqDeptCodeKey = __searchPanelVM.UcList2VM.Key;
                 __followUpDeptCodeKey = __searchPanelVM.UcList3VM.Key;
@@ -469,7 +480,10 @@ namespace CRM.Booking.ViewModel {
                 pBookingRid = 0,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pApplyDate = __applyDtKey?.ToString(ConstantString.STR_DATETIME),
             };
 
             return __repository.GetBookingVisaLst(request);
@@ -492,7 +506,7 @@ namespace CRM.Booking.ViewModel {
                 //先Get完數據再統一Update UI Binding Property
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _departmentLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 DataList<Option> _placeOfIssueLst = null;
                 DataList<Option> _paymentMethodLst = null;
                 DataList<Option> _ticketCollectionCdLst = null;
@@ -589,19 +603,8 @@ namespace CRM.Booking.ViewModel {
             return _ticketCollectionCdLst;
         }
 
-        private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            });
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst)
-                    _travelAgencyLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: true);
         }
         private SearchPanelViewModel SetSearchPanelVM() {
             var _searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
@@ -851,9 +854,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __searchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

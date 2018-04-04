@@ -185,6 +185,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             //__spvm.UcPagerVM.PageNum = 1;
@@ -201,9 +202,7 @@ namespace CRM.Booking.ViewModel {
 
             ModelBase _param = new ModelBase() { bData = new GetTicketPricingResult(), bActionType = ActionType.INSERT, bFunctionCd = bFunctionCdType };
             CreatePopup(typeof(FerryTicketPriceDtlView), "", _param, true, ActionType.INSERT);
-            GetFilterResult(false);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         private ICommand _editGrid;
@@ -689,9 +688,7 @@ namespace CRM.Booking.ViewModel {
                     __spvm.RefreshLayout();
                 }
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -881,7 +878,12 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

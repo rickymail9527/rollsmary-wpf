@@ -134,7 +134,6 @@ AS
 	-- Update existing records after that insert new records.
             IF @pActionType = 'U'
                 BEGIN
-
                     IF @pBookingType != 'PASSENGER'
                         BEGIN
                             UPDATE  TMP
@@ -147,7 +146,7 @@ AS
                                                ) DTL ON DTL.RowID = TMP.RowID
                                                         AND TMP.wType = 'PASSENGER';
                         END;
-
+                        
 		--- Update existing records
                     UPDATE  [dbo].[eAirTicketRouteDtl]
                     SET     [wPNRNo] = ISNULL(RTS.wPNRNo, '') ,
@@ -175,14 +174,14 @@ AS
                   --更新客戶航線的狀態
 	               UPDATE  [dbo].[eAirTicketRouteDtl]
                     SET
-                        wStatus ='T',
+                        wStatus = 'T',
                         wUpdBy = @sUpdatedBy ,
                         wUpdDt = dbo.fnUTC8Now()
                     FROM [dbo].[eAirTicketRouteDtl] DTL
-                    INNER JOIN [dbo].[ePassengerDetails] p on p.RowID = DTL.wTypeRid 
+                    INNER JOIN [dbo].[ePassengerDetails] p on p.RowID = DTL.wTypeRid
                     INNER JOIN [dbo].[eBookingAirTicket] t on t.wBookingRid = p.wBookingRid
                     LEFT JOIN #DataSet_SetAirTicketRoutesFirst tmp ON tmp.RowID = DTL.RowID
-                    WHERE t.wBookingRid = @pBookingRid AND tmp.RowID IS NULL;
+                    WHERE t.wBookingRid = @pBookingRid AND DTL.wType = 'PASSENGER' AND tmp.RowID IS NULL;
 
 
                     IF @pBookingType != 'PASSENGER'
@@ -204,9 +203,6 @@ AS
 		-- Delete updated records
                     DELETE  FROM #DataSet_SetAirTicketRoutesFirst
                     WHERE   RowID > 0;		
-
-                    SELECT  *
-                    FROM    #DataSet_SetAirTicketRoutesFirst;
 		
 		-- Set Action type to insert new records
                     SET @pActionType = 'I';
@@ -352,6 +348,39 @@ AS
 									[wExpiryDt]
                             FROM    #DataSet_SetAirTicketRoutes tmp;
                 END;
+
+				---------------------------------------------------------------------------------------------
+				-- Update eBookingAirTicket Passenger string
+				---------------------------------------------------------------------------------------------
+				--DECLARE @sXMLeBookingAirTicket AS NVARCHAR(MAX) = '';
+
+				--SET @sXMLeBookingAirTicket = (
+				--SELECT
+				--	bat.RowID, bat.wBookingRid, bat.wOrderNo, bat.wTravelAgencyRid, bat.wExpiryDt, bat.wQuantity, 
+				--	bat.wExpAmt, bat.wTotalAmt, bat.wTotalCost, bat.wIsRefund, bat.wChangeTicket, bat.wPaymentMethod, 
+				--	bat.wReceiptNo, bat.wCurrCode, bat.wAdditionalExp, bat.wPassengerStr, 
+				--	wRouteStr, 
+				--	bat.wStatus, 
+				--	bat.wSeqNo, bat.wCrtDt, bat.wCrtBy, bat.wUpdDt, bat.wUpdBy, bat.wRemark, bat.wFlightType, 
+				--	bat.wBookingStatus, bat.wUnqualifiedRid
+				--FROM
+				--	dbo.eBookingAirTicket bat
+				--INNER JOIN
+				--	#DataSet_SetAirTicketRoutes tmp ON tmp.wTypeRid = bat.RowID AND bat.wStatus = 'A' AND wType = 'AIRTICKET'
+				--FOR XML RAW('Record') , ROOT('DataSet'));
+
+    --            EXEC spa.SetBookingAirTicket  @sXMLeBookingAirTicket, -- xml
+				--	'U',
+    --                @pMainCompNo, -- int
+    --                '', -- varchar(64)
+    --                'N', -- char(1)
+				--	@pBookingRid,
+				--	0,
+    --                0, -- int
+    --                N''; -- nvarchar(200)   
+				---------------------------------------------------------------------------------------------
+				-- END Update eBookingAirTicket Passenger string
+				---------------------------------------------------------------------------------------------
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

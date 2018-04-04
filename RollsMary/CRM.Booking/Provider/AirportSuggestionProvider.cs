@@ -1,6 +1,4 @@
-﻿using CRM.Share.Global;
-using RollsMary.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,27 +9,24 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     public class AirportSuggestionProvider : ISuggestionProvider {
-        private IEnumerable<Option> AirportList;
+        private IEnumerable<Option> AirportLst;
 
         public AirportSuggestionProvider() {
             this.LoadData();
         }
 
         public async void LoadData() {
-            var lst = await Task.Factory.StartNew(() => Common.GetAirportLst());
-            List<Option> _airportLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
-            if (lst?.Count > 0) {
-                foreach (var item in lst.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && item.wStatus != 'T'))
-                    _airportLst.Add(new Option { Title = item.wCode.Trim() + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? item.wCName : item.wEName) + ", " + item.wCity.Trim(), Key = item.RowID.ToString() });
-            }
+            AirportLst = await Task.Factory.StartNew(() => CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: false));
+        }
 
-            AirportList = _airportLst;
+        public AirportSuggestionProvider(IEnumerable<Option> airportLst) {
+            this.AirportLst = airportLst;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return AirportList;
+            if (string.IsNullOrWhiteSpace(filter)) return AirportLst;
 
-            return AirportList
+            return AirportLst?
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
