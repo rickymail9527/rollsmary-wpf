@@ -101,6 +101,7 @@ namespace RollsMary.Data.Infos.Report {
         protected string pInstantCardCodeIn = "";
         protected string pSeason = string.Empty;
         protected string pLocation = string.Empty;
+        protected string pIncludeDecimal = string.Empty;
         protected string pLocationGrp = string.Empty;
         protected string pForeignTourNo = string.Empty;
         protected string bUsrId = string.Empty;

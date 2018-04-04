@@ -26946,4 +26946,7 @@
   <data name="txtMD_TripSMS" xml:space="preserve">
     <value>行程訊息</value>
   </data>
+  <data name="txtIncludeDecimal" xml:space="preserve">
+    <value>包括小數</value>
+  </data>
 </root>

@@ -75,6 +75,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
             pLocation = __valCollect["pLocation"];
 
+            pIncludeDecimal = __valCollect["pIncludeDecimal"];
+
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV2.xlsx";
             int StartYear = DateTime.Now.Year;
             int EndYear = DateTime.Now.Year;
@@ -188,7 +190,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B14"].Value = LstMDInfo[0].wTeamFollow.ToString();
             _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wNickName.ToString();
             _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
-            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString();
+            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString() ?? "";
 
             CurrRow = 14;
             int _labelRow = 0;
@@ -1444,14 +1446,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     case "ReturnM":
                     case "Cash":
                     case "Marker":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                        if(pIncludeDecimal == "Y")
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                        else
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "PlaceCnt":
                     case "ExpireDue":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "MaxCustCapital":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
                         break;
                     case "WinLossPercert":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";

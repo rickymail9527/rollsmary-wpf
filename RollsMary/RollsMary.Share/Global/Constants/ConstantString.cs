@@ -198,7 +198,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string STR_AMT_FORMAT_ONE = "#,##0.#";//one digit										
         public const string STR_AMT_ZEROFOUR_FORMAT = "0.####";//顯示decimal 小數點后4位
-        public const string STR_AMT_FORMAT_THREE = "#.##0";//顯示decimal 小數點后三位
+        public const string STR_AMT_FORMAT_THREE = "#,##0.##0";//顯示decimal 小數點后三位
         public const string STR_AMT_FORMAT_Sep_10k = "#,###";//顯示decimal 小數點后三位
         public const string STR_AMT_FORMAT_Zero = "#,##0.0###";
         public const string STR_AMT_FORMAT_NoZero = "#,###.####";
