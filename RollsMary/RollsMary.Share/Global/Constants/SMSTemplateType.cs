@@ -86,6 +86,7 @@
         public const string SMS_FOREIGN_ADDCAPITAL = "SMS_FOREIGN_ADDCAPITAL";
         public const string SMS_FOREIGN_SETTLE_CU = "SMS_FOREIGN_SETTLE_CU";
         public const string SMS_FOREIGN_SETTLEPROCESS = "SMS_FOREIGN_SETTLEPROCESS";
+        public const string SMS_FOREIGN_OPENCONTADDCAPITAL = "SMS_FOREIGN_OPENCONTADDCAPITAL";
 
         //BP Play
         public const string SMS_BPLAY_OPEN = "SMS_BPLAY_OPEN";

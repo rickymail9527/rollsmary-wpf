@@ -61943,6 +61943,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 加彩續場.
+        /// </summary>
+        public static string typeStatusForeign_ConAddCapital {
+            get {
+                return ResourceManager.GetString("typeStatusForeign_ConAddCapital", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 要求修改佔成.
         /// </summary>
         public static string typeStatusOperate_SectionRatioEdit {

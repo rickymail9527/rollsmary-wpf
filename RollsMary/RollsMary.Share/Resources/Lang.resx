@@ -26513,4 +26513,7 @@
   <data name="txtInvalidEntryContact" xml:space="preserve">
     <value>無效入場接觸</value>
   </data>
+  <data name="typeStatusForeign_ConAddCapital" xml:space="preserve">
+    <value>加彩續場</value>
+  </data>
 </root>
