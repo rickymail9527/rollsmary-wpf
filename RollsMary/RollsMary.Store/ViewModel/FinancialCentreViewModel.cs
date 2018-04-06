@@ -5429,7 +5429,7 @@ namespace RollsMary.Store.ViewModel {
 
         private void Reset_ExchangeRate() {
             UcAmountVM_To.IsMonthRate = false;
-            if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null) {
+            if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null && ChipRtnCurrCode != null) {
 
                 //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
                 //    wExchangeFxRate = 1;
