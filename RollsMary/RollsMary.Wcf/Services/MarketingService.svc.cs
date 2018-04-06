@@ -1203,7 +1203,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetEAgentMDInfoRp GetEAgentMDInfo(GetAgentByKeyRt pRt) {
+        public GetEAgentMDInfoRp GetEAgentMDInfo(GetEAgentMDInfoRt pRt) {
             GetEAgentMDInfoRp _rp = new GetEAgentMDInfoRp();
             string _msg = string.Empty;
             try {
@@ -1284,7 +1284,7 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public GetEAgentLastRecordRp GetEAgentLastRecord(GetAgentByKeyRt pRt) {
+        public GetEAgentLastRecordRp GetEAgentLastRecord(GetEAgentLastRecordRt pRt) {
             GetEAgentLastRecordRp _rp = new GetEAgentLastRecordRp();
             string _msg = string.Empty;
             try {

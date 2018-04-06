@@ -13786,6 +13786,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶背景資料報告.
+        /// </summary>
+        public static string RptMDAGENTINFODTL {
+            get {
+                return ResourceManager.GetString("RptMDAGENTINFODTL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 各股東線轉碼數.
         /// </summary>
         public static string rRollingDesc {
@@ -28950,6 +28959,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有戶口/無戶口.
+        /// </summary>
+        public static string txtHasAgentCode {
+            get {
+                return ResourceManager.GetString("txtHasAgentCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有設房額.
         /// </summary>
         public static string txtHasAllotmentTitle {
@@ -30633,20 +30651,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 脾氣暴躁.
-        /// </summary>
-        public static string txtIrritable {
-            get {
-                return ResourceManager.GetString("txtIrritable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 網際網路位址.
         /// </summary>
         public static string txtIP {
             get {
                 return ResourceManager.GetString("txtIP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 脾氣暴躁.
+        /// </summary>
+        public static string txtIrritable {
+            get {
+                return ResourceManager.GetString("txtIrritable", resourceCulture);
             }
         }
         

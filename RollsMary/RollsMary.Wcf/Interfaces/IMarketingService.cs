@@ -370,8 +370,8 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRoleTargetSet")]
         SetRoleTargetSetRp SetRoleTargetSet(SetRoleTargetSetRt pRt);
-		
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCRMContactTranLst")]
         GetCRMContactTranLstRp GetCRMContactTranLst(GetCRMContactTranLstRt pRt);
@@ -404,7 +404,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDInfo")]
-        GetEAgentMDInfoRp GetEAgentMDInfo(GetAgentByKeyRt pRt);
+        GetEAgentMDInfoRp GetEAgentMDInfo(GetEAgentMDInfoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -429,7 +429,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentLastRecord")]
-        GetEAgentLastRecordRp GetEAgentLastRecord(GetAgentByKeyRt pRt);
+        GetEAgentLastRecordRp GetEAgentLastRecord(GetEAgentLastRecordRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

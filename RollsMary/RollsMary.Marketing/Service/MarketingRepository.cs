@@ -981,11 +981,11 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
-        public async Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(long? RowID, string agentCodeIn = null) {
+        public async Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt) {
             GetEAgentMDInfoRp _rp = new GetEAgentMDInfoRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp = await _client.GetEAgentMDInfoAsync(new GetAgentByKeyRt() { RowID = RowID, AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
+                    _rp = await _client.GetEAgentMDInfoAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1044,11 +1044,11 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
-        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(string agentCodeIn = null) {
+        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(GetEAgentLastRecordRt pRt) {
             GetEAgentLastRecordRp _rp = new GetEAgentLastRecordRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp = await _client.GetEAgentLastRecordAsync(new GetAgentByKeyRt() { AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
+                    _rp = await _client.GetEAgentLastRecordAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
