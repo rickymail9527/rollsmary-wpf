@@ -601,6 +601,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不發送SMS(不活躍戶口).
+        /// </summary>
+        public static string action_NOTSENDSMS_type {
+            get {
+                return ResourceManager.GetString("action_NOTSENDSMS_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD駐場接觸.
         /// </summary>
         public static string action_ONSITECONTACT_type {
@@ -10438,6 +10447,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括下線.
+        /// </summary>
+        public static string global_txtWithUnderAgent {
+            get {
+                return ResourceManager.GetString("global_txtWithUnderAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 年.
         /// </summary>
         public static string global_txtYear {
@@ -14794,6 +14812,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口.
+        /// </summary>
+        public static string SMS_SPECIAL_AGENT_CATEGORY {
+            get {
+                return ResourceManager.GetString("SMS_SPECIAL_AGENT_CATEGORY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 負數咭.
         /// </summary>
         public static string SMS_STORE_NEGATIVE {
@@ -14808,6 +14835,15 @@ namespace RollsMary.Share.Resources {
         public static string SMS_SUBAGENT_INFO {
             get {
                 return ResourceManager.GetString("SMS_SUBAGENT_INFO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新開戶代理及股東下線(4-9層).
+        /// </summary>
+        public static string SMS_WELCOME_LVL4TO9 {
+            get {
+                return ResourceManager.GetString("SMS_WELCOME_LVL4TO9", resourceCulture);
             }
         }
         
@@ -46971,6 +47007,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口.
+        /// </summary>
+        public static string txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC {
+            get {
+                return ResourceManager.GetString("txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 海外貸款.
         /// </summary>
         public static string txtSpecialMarker_F {
@@ -63145,6 +63190,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSPALST_Core {
             get {
                 return ResourceManager.GetString("typeSPALST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口設定記錄.
+        /// </summary>
+        public static string typeSPECIALAGENTCATEGORYDTL_Core {
+            get {
+                return ResourceManager.GetString("typeSPECIALAGENTCATEGORYDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批營運B數戶口設定管理.
+        /// </summary>
+        public static string typeSPECIALAGENTCATEGORYLST_Core {
+            get {
+                return ResourceManager.GetString("typeSPECIALAGENTCATEGORYLST_Core", resourceCulture);
             }
         }
         

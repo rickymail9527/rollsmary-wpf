@@ -237,6 +237,7 @@ namespace RollsMary.Agent.ViewModel {
             AddNewAgentRemarkHisCommand = new RelayCommand(OnAddNewAgentRemarkHisCommand);
             EditAgentCommand = new RelayCommand(OnEditAgentCommand);
             EditAgentExtCommand = new RelayCommand(OnEditAgentExtCommand);
+            EditAgentExtMembershipCommand = new RelayCommand(OnEditAgentExtMembershipCommand);
             EditAgentIDCommand = new RelayCommand(OnEditAgentIDCommand);
             NewUnderAgentCommand = new RelayCommand(OnNewUnderAgentCommand);
             NewAuthorizeCommand = new RelayCommand(OnNewAuthorizeCommand);
@@ -282,6 +283,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand AddNewAgentRemarkHisCommand { get; private set; }
         public RelayCommand EditAgentCommand { get; private set; }
         public RelayCommand EditAgentExtCommand { get; private set; }
+        public RelayCommand EditAgentExtMembershipCommand { get; private set; }
+
         public RelayCommand EditAgentIDCommand { get; private set; }
         public RelayCommand NewUnderAgentCommand { get; private set; }
         public RelayCommand NewAuthorizeCommand { get; private set; }
@@ -494,6 +497,22 @@ namespace RollsMary.Agent.ViewModel {
 
         private bool __VisSwitchPageBtn = false;
         public bool VisSwitchPageBtn { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_SHOW_CRM_DASHBOARD" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && !base.IsPopup; } }
+
+        private bool _wRbStanda = true;
+        public bool wRbStanda {
+            get { return _wRbStanda; }
+            set {
+                Set(() => wRbStanda, ref _wRbStanda, value);
+            }
+        }
+
+        private bool _wRbNameShow = false;
+        public bool wRbNameShow {
+            get { return _wRbNameShow; }
+            set {
+                Set(() => wRbNameShow, ref _wRbNameShow, value);
+            }
+        }
 
         //private string __CRM_RightBarHtml;
 
@@ -2651,7 +2670,9 @@ namespace RollsMary.Agent.ViewModel {
                     pCompNo = __UcCompanyVM.wCompNo,
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,
                     pYearMth = __UcDateVM.wYearMth,
-                    pPlayMethod = PlayMethod
+                    pPlayMethod = PlayMethod,
+                    pShowSubLevel = wRbStanda ? "N" : "Y"
+
                 });
 
                 AgentSummary_RollingAmtDataList = new ObservableCollection<GetAgentSummary_RollingAmtResult>(_agentRollingAmtListRp.wLst);
@@ -3847,6 +3868,7 @@ namespace RollsMary.Agent.ViewModel {
             SearchStr = "";
         }
 
+
         private void OnEditAgentCommand() {
             var _data = AgentSummaryData;
             Check_ActionCodeProcess(ActionType.EDIT.ToString(), new EditAgentMessage() {
@@ -3863,6 +3885,16 @@ namespace RollsMary.Agent.ViewModel {
                 bFunctionCd = ViewModelCode.AGENTEXT,
             }, true, ActionType.EDIT);
         }
+
+        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
+        private void OnEditAgentExtMembershipCommand() {
+            CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
+                bRowID = AgentSummaryData.RowID,
+                bData = AgentSummaryData,
+                bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
+            }, true, ActionType.EDIT);
+        }
+
 
         private void OnEditAgentIDCommand() {
             CreatePopup(typeof(AgentIdentityLstView), "", new ModelBase() {

@@ -13489,6 +13489,9 @@ namespace RollsMary.Base.BaseService {
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pShowSubLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -13549,6 +13552,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
                     this.pLocationGrpField = value;
                     this.RaisePropertyChanged("pLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pShowSubLevel {
+            get {
+                return this.pShowSubLevelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pShowSubLevelField, value) != true)) {
+                    this.pShowSubLevelField = value;
+                    this.RaisePropertyChanged("pShowSubLevel");
                 }
             }
         }

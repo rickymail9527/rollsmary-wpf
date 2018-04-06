@@ -1,0 +1,461 @@
+﻿1.sp: [RollsMary].[spq].[GetCreditTranCapitalAmt]
+
+2. Insert data to mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_BECOMESHAREHOLDER_V2')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_SMS_BECOMESHAREHOLDER_V2', -- wItemCode - varchar(50)
+			 N'新入股股東用新的內容', -- wDesc - nvarchar(100)
+			 N'N', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+3. Insert data into sms template
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_BECOMESHAREHOLDER_V2')
+BEGIN
+INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+VALUES  (NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'zh-TW', -- wLang - varchar(10)
+			6, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'尊貴的<wAgentName>老闆，恭喜您成為太陽城集團股東！除可享有每月的股東分紅，如果您的業績或殺數超標，也可獲得額外分紅。希望您在澳門及全球各太陽城集團旗下的貴賓會發展您的業務。您的貴賓服務及客戶關係發展部專屬助理也會為您提供專有的服務，包括：列印股東報表、印制股東名片、安排股東專屬電話、處理全球各種訂務、勞斯萊斯接送、活動邀請等，務求為您提供最便捷的服務。如有查詢，請聯絡您的專屬助理<wContectName>，電話<wContectTel>。'  -- wTemplateValue - nvarchar(4000)
+			),
+		(NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'en-US', -- wLang - varchar(10)
+			6, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'Dear <wAgentName>, congratulate you on becoming a Suncity Group shareholder! In addition to enjoying monthly shareholder dividends, you can also receive additional dividends if your performance or house edge exceeds the target. We sincerely hope that you can grow your business in the VIP clubs of Suncity Group in Macau and around the world. Your Dedicated Assistant at the VIP Services and Guest Relations Development Department will also provide you a wide range of exclusive services, including printing shareholder reports and shareholder’s business cards, arranging shareholder’s direct line, and handling worldwide bookings, Rolls Royce shuttle service and event invitations, so you can always enjoy the most convenient services. For inquiries, please contact your dedicated assistant, <wContectName>, Telephone <wContectTel>.'  -- wTemplateValue - nvarchar(4000)
+			),
+		(NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'jp-JP', -- wLang - varchar(10)
+			6, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'<wAgentName>様、おめでとうございます。あなたは、サンシティ・グループの株主になりました！毎月の株主配当に加えて、パフォーマンスやハウスエッジの目標を上回っていれば、追加配当をお受け取りいただくことも可能です。当社は、マカオおよび世界中におけるサンシティ・グループのVIPクラブで、事業を発展させていただけることを心から願っております。またVIPサービスおよびゲスト・リレーションズ開発部門の専属アシスタントは、株主レポートと株主用名刺の印刷、株主専用直通電話の手配、世界中の予約の管理、ロールスロイス車のシャトルサービス、イベントへのご招待を含む、幅広い専用サービスを提供しておりますので、この最も便利なサービスを常にお楽しみいただけます。お問い合わせは、専属アシスタント、 <wContectName>、電話番号<wContectTel>までご連絡ください。'  -- wTemplateValue - nvarchar(4000)
+			),
+		(NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'zh-CN', -- wLang - varchar(10)
+			6, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'尊贵的<wAgentName>老板，恭喜您成为太阳城集团股东！除可享有每月的股东分紅，如果您的业绩或杀数超标，也可获得额外分紅。希望您在澳门及全球各太阳城集团旗下的贵宾会发展您的业务。您的贵宾服务及客戶关系发展部专属助理也会为您提供专有的服务，包括：列印股东报表、印制股东名片、安排股东专属电话、处理全球各种订务、劳斯莱斯接送、活动邀请等，务求为您提供最便捷的服务。如有查询，请联络您的专属助理<wContectName>，电话<wContectTel>。'  -- wTemplateValue - nvarchar(4000)
+			),
+		(NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'ko-KO', -- wLang - varchar(10)
+			6, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'<wAgentName> 님, 선시티 그룹의 주주가 된 것을 축하합니다! 귀하는 매월 주주배당을 받는 외에도, 귀하의 실적이나 할당량이 목표를 초과할 경우 추가 배당도 받을 수 있습니다. 저희 회사는 귀하가 마카오 및 세계 도처에 있는 선시티 그룹의 VIP클럽에서 귀하의 비즈니스를 성장시킬 수 있기를 진심으로 바랍니다. VIP 서비스 및 고객관계 개발부의 귀하 전담직원은 귀하가 항상 가장 편리한 서비스를 즐길 수 있도록, 주주 보고서 및 주주 명함의 인쇄, 주주의 전용 전화 배정, 전세계적인  각종 예약 서비스, 롤스로이스 셔틀 픽업 서비스 및 행사 초청의 처리 등을  포함하는 광범위한 전용 서비스도 제공할 것입니다. 문의하시려면, 귀하의 전담직원 <wContectName> (전화 <wContectTel>)에게 연락하십시오.'  -- wTemplateValue - nvarchar(4000)
+			),
+		(NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'th-TH', -- wLang - varchar(10)
+			6, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'เรียนคุณ <wAgentName> ขอแสดงความยินดีอย่างยิ่งที่ท่านได้เข้าร่วมเป็นผู้ถือหุ้นของ Suncity Group นอกจากท่านจะได้รับเงินปันผลรายเดือนแล้ว ท่านยังจะได้รับเงินปันผลเพิ่มเติมหากท่านมียอดสะสมเกินเป้าที่กำหนด เราหวังเป็นอย่างยิ่งว่า ท่านจะได้ใช้บริการคลับวีไอพีของ Suncity Group ทั้งในมาเก๊าและในประเทศอื่นๆ ทั่วโลก เพื่อต่อยอดธุรกิจให้เจริญก้าวหน้ายิ่งขึ้น แผนกบริการวีไอพีและแผนกพัฒนาลูกค้าสัมพันธ์ได้จัดเตรียมผู้ช่วยส่วนตัวให้แก่ท่าน เพื่อคอยดูแลและให้บริการอันสุดพิเศษ เช่น การจัดพิมพ์รายงานผู้ถือหุ้นและนามบัตรผู้ถือหุ้น สายตรงสำหรับผู้ถือหุ้น รวมถึงการจองบริการต่างๆ ทั่วโลก บริการรับส่งด้วย Rolls Royce และการเชิญเข้าร่วมกิจกรรมต่างๆ เพื่อให้ท่านได้เพลิดเพลินกับบริการอันแสนสะดวกสบายที่สุด หากมีข้อสงสัย กรุณาติดต่อผู้ช่วยส่วนตัวของท่าน คือ <wContectName> ได้ที่โทร <wContectTel>'  -- wTemplateValue - nvarchar(4000)
+			),
+		(NULL, -- wSMSLex1Id - int
+			'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+			'zh-TW', -- wLang - varchar(10)
+			5, -- wRecipientType - int
+			N'SMS Template - Become Share Holder', -- wTemplateDesc - nvarchar(100)
+			N'尊貴的<wAgentName>老闆，恭喜您成為太陽城集團股東！除可享有每月的股東分紅，如果您的業績或殺數超標，也可獲得額外分紅。希望您在澳門及全球各太陽城集團旗下的貴賓會發展您的業務。您的貴賓服務及客戶關係發展部專屬助理也會為您提供專有的服務，包括：列印股東報表、印制股東名片、安排股東專屬電話、處理全球各種訂務、勞斯萊斯接送、活動邀請等，務求為您提供最便捷的服務。如有查詢，請聯絡您的專屬助理<wContectName>，電話<wContectTel>。'  -- wTemplateValue - nvarchar(4000)
+			)
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_BECOMESHAREHOLDER_V2')
+BEGIN
+INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+VALUES  (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		(NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+	(NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+	(NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wContectName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDStaff', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_BECOMESHAREHOLDER_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wContectTel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'Shareholder.wBDTel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         )
+END

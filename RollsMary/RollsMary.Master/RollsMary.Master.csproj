@@ -109,6 +109,8 @@
     <Compile Include="ViewModel\AgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpecialAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
@@ -171,6 +173,12 @@
     </Compile>
     <Compile Include="View\ShiftUserLstView.xaml.cs">
       <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialAgentCategoryDtlView.xaml.cs">
+      <DependentUpon>SpecialAgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialAgentCategoryLstView.xaml.cs">
+      <DependentUpon>SpecialAgentCategoryLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialSMSEditView.xaml.cs">
       <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
@@ -301,6 +309,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ShiftUserLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialAgentCategoryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialAgentCategoryLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -475,6 +491,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLst_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">

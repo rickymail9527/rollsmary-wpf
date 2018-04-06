@@ -962,6 +962,7 @@
     <Compile Include="ResponseModels\Marketing\SetProcessEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetAgentCategoryLst_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompVIPMembershipClubRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompWinLossCompLstRp.cs" />

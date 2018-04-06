@@ -2020,6 +2020,7 @@
     <Compile Include="RequestModels\Marketing\SetProcessTripRt.cs" />
     <Compile Include="RequestModels\Master\CloneRoleAndRoleProgRt.cs" />
     <Compile Include="RequestModels\Master\GenStaffCardActCodeRt.cs" />
+    <Compile Include="RequestModels\Master\GetAgentCategoryLst_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyPublicIP.cs" />

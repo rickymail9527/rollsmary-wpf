@@ -712,6 +712,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+            _dtlStyle.WrapText = true;//R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
 
             //標題
             CellStyle _titleStyle = new CellStyle {
@@ -780,12 +781,25 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["D" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
             ws.Cells["E" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
 
+            //R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
+            ws.Cells["F" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["G" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["H" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["I" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+
+
             //Detail Cell Style
             ws.Cells["A" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["B" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["D" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["E" + RelativeCurrRow].Style = _dtlStyle;
+
+            //R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
+            ws.Cells["F" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["G" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["H" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["I" + RelativeCurrRow].Style = _dtlStyle;
         }
 
         private void FormatContactDtl(ExcelWorksheet ws, int _contactDtlFirstRow) {

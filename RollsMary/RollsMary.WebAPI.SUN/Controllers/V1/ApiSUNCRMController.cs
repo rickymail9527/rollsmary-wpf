@@ -2311,7 +2311,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
-                    wTotalSavingAmount = GetAgentListForSMSTotalSavingAmount(s.wAgentCodeIn, pListAgentListForSMS_Credit)
+                    wTotalSavingAmountHKD = GetAgentListForSMSTotalSavingAmountHKD(s.wAgentCodeIn, pListAgentListForSMS_Credit),
+                    wTotalSavingAmount = GetAgentListForSMSTotalSavingAmount(s.wAgentCodeIn, pListAgentListForSMS_Credit),
                 };
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
@@ -2394,6 +2395,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //    _rtnStr = "0 HKD" + Lang.txt10K;
             //}
 
+
+            return _rtnStr;
+        }
+
+        public string GetAgentListForSMSTotalSavingAmountHKD(string pAgentCodeIn, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
+            //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
+            string _fmt1 = "{0:###0.####}";
+            string _fmt2 = "{0}{1}" + Lang.txt10K;
+            decimal? _totalSavingAmountHKD = 0;
+            string _rtnStr = string.Empty;
+            if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
+                _totalSavingAmountHKD = pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().Sum(s => s.wTotalSavingAmountHKD ?? 0);
+
+                string _amtStr = string.Format(_fmt1, (_totalSavingAmountHKD ?? 0) / __amtBase);
+                _rtnStr = "," + string.Format(_fmt2, _amtStr, "HKD");
+            }
 
             return _rtnStr;
         }

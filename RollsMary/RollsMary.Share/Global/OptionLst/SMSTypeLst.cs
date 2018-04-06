@@ -74,6 +74,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MIX.ToString(), Title = Lang.SMS_SHAREROLLING_MIX });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_COMPANYGROUP.ToString(), Title = Lang.SMS_SHAREROLLING_COMPANYGROUP });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString(), Title = Lang.SMS_IOUWARN_ONEDAYTOOVERDUE });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY.ToString(), Title = Lang.SMS_SPECIAL_AGENT_CATEGORY });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_WELCOME_LVL4TO9.ToString(), Title = Lang.SMS_WELCOME_LVL4TO9 });
 
         }
 

@@ -1588,6 +1588,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "幕後老闆")]
         public string wMDBOSS_CName { get; set; }
 
+        [JsonProperty(PropertyName = "折算港幣結餘")]
+        public string wTotalSavingAmountHKD { get; set; }
+
         [JsonProperty(PropertyName = "結餘")]
         public string wTotalSavingAmount { get; set; }
     }

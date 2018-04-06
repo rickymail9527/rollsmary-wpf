@@ -26207,6 +26207,27 @@
   <data name="wRewardsCutOff10K" xml:space="preserve">
     <value>禮遇金(萬)</value>
   </data>
+  <data name="typeSPECIALAGENTCATEGORYDTL_Core" xml:space="preserve">
+    <value>特批營運B數戶口設定記錄</value>
+  </data>
+  <data name="typeSPECIALAGENTCATEGORYLST_Core" xml:space="preserve">
+    <value>特批營運B數戶口設定管理</value>
+  </data>
+  <data name="txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC" xml:space="preserve">
+    <value>特批營運B數戶口</value>
+  </data>
+  <data name="SMS_SPECIAL_AGENT_CATEGORY" xml:space="preserve">
+    <value>特批營運B數戶口</value>
+  </data>
+  <data name="SMS_WELCOME_LVL4TO9" xml:space="preserve">
+    <value>新開戶代理及股東下線(4-9層)</value>
+  </data>
+  <data name="action_NOTSENDSMS_type" xml:space="preserve">
+    <value>不發送SMS(不活躍戶口)</value>
+  </data>
+  <data name="global_txtWithUnderAgent" xml:space="preserve">
+    <value>包括下線</value>
+  </data>
   <data name="SMS_CRM_INVENTORY_PURCHASE" xml:space="preserve">
     <value>購物消費</value>
   </data>

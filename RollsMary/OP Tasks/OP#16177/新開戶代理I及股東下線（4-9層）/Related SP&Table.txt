@@ -1,0 +1,254 @@
+﻿1. sp:[RollsMary].[spq].[GetSMSWELCOME_LVL4TO9]
+
+2. Insert data to mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_WELCOME_LVL4TO9')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_SMS_WELCOME_LVL4TO9', -- wItemCode - varchar(50)
+			 N'新開戶代理及股東下線(4-9層)', -- wDesc - nvarchar(100)
+			 N'N', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+
+3. Insert data to mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+DECLARE @sThisTableName VARCHAR(50),
+  @sRowID BIGINT
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_WELCOME_LVL4TO9')
+BEGIN
+ INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_WELCOME_LVL4TO9' , 'SMS_WELCOME_LVL4TO9' ,'MANAGE' ,N'新開戶代理及股東下線（4-9層）' ,1)
+END
+
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_WELCOME_LVL4TO9')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_WELCOME_LVL4TO9',NULL,NULL,'SUNPEOPLE','A')
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_WELCOME_LVL4TO9')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ --注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 '' ,  這裡UAT和LIVE的GroupID暫時沒給
+ INSERT INTO dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_WELCOME_LVL4TO9',NULL,0,NULL)
+END
+
+
+
+4. Insert data into sms template
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_WELCOME_LVL4TO9')
+BEGIN
+INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+VALUES  (NULL, -- wSMSLex1Id - int
+			'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+			'zh-TW', -- wLang - varchar(10)
+			5, -- wRecipientType - int
+			N'SMS Template - Welcome Agent Level 4 to Level 9', -- wTemplateDesc - nvarchar(100)
+			N'<wtxtAgentCode_Old>:<wAgentCode_Old>
+<wtxtAgentCName>:<wAgentCName>
+<wtxtUpLvlAgent>:<wUpLvlAgentCName><wUpLvlAgentCode_Old>
+<wtxtUpLvlVIPAgentFollow>:<wUpLvlVIPAgentFollowStr>
+<wtxtAgentLevel>:<wAgentLevel>
+<wtxtCreateDate>:<wCreateDate>'  -- wTemplateValue - nvarchar(4000)
+			)
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_WELCOME_LVL4TO9')
+BEGIN
+INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+VALUES  (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentCode_Old', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'DownAgent.wAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'DownAgent.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'DownAgent.wUpLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlAgentCode_Old', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'DownAgent.wUpLvlAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wUpLvlVIPAgentFollowStr', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'DownAgent.wUpLvlVIPAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentLevel', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'DownAgent.wAgentLevel', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wCreateDate', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'ConvertDateFormat(DownAgent.wCreateDate,"yyyy/MM/dd","N")', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_WELCOME_LVL4TO9')
+BEGIN
+	INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+	VALUES  (NULL, -- wSMSLex3Id - int
+	         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtAgentCode_Old', -- wTemplateName - nvarchar(40)
+	         N'戶口 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'戶口'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtAgentCName', -- wTemplateName - nvarchar(40)
+	         N'戶主 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'戶主'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtUpLvlAgent', -- wTemplateName - nvarchar(40)
+	         N'上線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'上線'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtUpLvlVIPAgentFollow', -- wTemplateName - nvarchar(40)
+	         N'上線跟進組別 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'上線跟進組別'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtAgentLevel', -- wTemplateName - nvarchar(40)
+	         N'層數 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'層數'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_WELCOME_LVL4TO9', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtCreateDate', -- wTemplateName - nvarchar(40)
+	         N'開戶日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'開戶日期'  -- wValue - nvarchar(3000)
+			 )
+END
