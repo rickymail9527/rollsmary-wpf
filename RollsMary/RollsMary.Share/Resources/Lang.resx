@@ -26059,4 +26059,7 @@
   <data name="txtIncludeDecimal" xml:space="preserve">
     <value>包括小數</value>
   </data>
+  <data name="wtxtECommunication" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
 </root>

@@ -1129,6 +1129,20 @@
                                 </Border>
                             </Border>
 
+                            <Border
+                                Grid.Row="5"
+                                Grid.Column="4"
+                                Style="{StaticResource BorderStyle_LeftTop}">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAddress}" />-->
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wtxtECommunication}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowECommunicationCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </Border>
+                            </Border>
+                            
                             <!--  Column 4  -->
 
                             <Border
@@ -1669,7 +1683,7 @@
 
                             <Border
                                 Grid.Row="0"
-                                Grid.Column="5"
+                                Grid.Column="6"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">

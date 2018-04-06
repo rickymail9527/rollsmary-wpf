@@ -41,7 +41,7 @@
         public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
-
+        public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";
