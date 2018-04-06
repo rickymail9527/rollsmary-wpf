@@ -71,7 +71,7 @@ namespace RollsMary.Store.ViewModel {
             }
 
             __batchProcess = SysInfo.mSysTable.Where(m => m.wItemCode == "BATCH_PROCESS_MONTHLYINT" && m.wValue == "Y").Any();
-
+            HideColumns = IsDeductBFExp ? "" : "21,22,23,24,25,26,31,32";
             base.Preload();
             //LoadData();
         }
@@ -183,6 +183,18 @@ namespace RollsMary.Store.ViewModel {
         private string __wTotalRealPoint;
         public string wTotalRealPoint { get { return __wTotalRealPoint; } set { Set(() => wTotalRealPoint, ref __wTotalRealPoint, value); } }
 
+        private string __wTotalChargeBFExp;
+        public string wTotalChargeBFExp { get { return __wTotalChargeBFExp; } set { Set(() => wTotalChargeBFExp, ref __wTotalChargeBFExp, value); } }
+
+        private string __wTotalRealBFExp;
+        public string wTotalRealBFExp { get { return __wTotalRealBFExp; } set { Set(() => wTotalRealBFExp, ref __wTotalRealBFExp, value); } }
+
+        private string __wTotalChargeBFExpCard;
+        public string wTotalChargeBFExpCard { get { return __wTotalChargeBFExpCard; } set { Set(() => wTotalChargeBFExpCard, ref __wTotalChargeBFExpCard, value); } }
+
+        private string __wTotalRealBFExpCard;
+        public string wTotalRealBFExpCard { get { return __wTotalRealBFExpCard; } set { Set(() => wTotalRealBFExpCard, ref __wTotalRealBFExpCard, value); } }
+
         private bool __IsSaveBusy;
         public bool IsSaveBusy {
             get { return __IsSaveBusy; }
@@ -194,6 +206,10 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private string __HideColumns = "";
+
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
         private Visibility __VisSpPoint = Visibility.Visible;
         public Visibility VisSpPoint { get { return __VisSpPoint; } set { Set(() => VisSpPoint, ref __VisSpPoint, value); } }
 
@@ -203,6 +219,8 @@ namespace RollsMary.Store.ViewModel {
 
         private Visibility __VisMonthlyInt = Visibility.Collapsed;
         public Visibility VisMonthlyInt { get { return __VisMonthlyInt; } set { Set(() => VisMonthlyInt, ref __VisMonthlyInt, value); } }
+
+        public bool IsDeductBFExp { get { return SysInfo.mSysTable.Where(m => m.wItemCode == "IS_MONTHLYINTEREST_DEDUCTBFEXP" && m.wValue == "Y").Any() && !__isMonthlySendInterest; } }
 
         //UcPager
         private UcPagerViewModel __UcPagerVM;
@@ -719,6 +737,10 @@ namespace RollsMary.Store.ViewModel {
             wTotalRealInterest = _resultSet.Where(p => !(p.wStatus ?? "").Equals("T") && p.wCurrCode == "HKD").Sum(p => p.wRealInterestAmount.HasValue ? p.wRealInterestAmount.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString(ConstantString.STR_AMT_FORMAT);
             wTotalRealInterestCNY = _resultSet.Where(p => !p.wStatus.Equals("T") && p.wCurrCode == "CNY").Sum(p => p.wRealInterestAmount.HasValue ? p.wRealInterestAmount.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString("#,##0.####");
             wTotalRealPoint = _resultSet.Where(p => !(p.wStatus ?? "").Equals("T")).Sum(p => p.wPoint.HasValue ? p.wPoint.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString(ConstantString.STR_AMT_FORMAT);
+            wTotalChargeBFExp = _resultSet.Where(p => !(p.wStatus ?? "").Equals("T")).Sum(p => p.wChargeBFExpAmount.HasValue ? p.wChargeBFExpAmount.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString(ConstantString.STR_AMT_FORMAT);
+            wTotalRealBFExp = _resultSet.Where(p => !(p.wStatus ?? "").Equals("T")).Sum(p => p.wRealBFExpAmount.HasValue ? p.wRealBFExpAmount.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString(ConstantString.STR_AMT_FORMAT);
+            wTotalChargeBFExpCard = _resultSet.Where(p => !(p.wStatus ?? "").Equals("T")).Sum(p => p.wChargeBFExpCardAmount.HasValue ? p.wChargeBFExpCardAmount.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString(ConstantString.STR_AMT_FORMAT);
+            wTotalRealBFExpCard = _resultSet.Where(p => !(p.wStatus ?? "").Equals("T")).Sum(p => p.wRealBFExpCardAmount.HasValue ? p.wRealBFExpCardAmount.Value / Convert.ToDecimal(Utils.AmtBase()) : 0).ToString(ConstantString.STR_AMT_FORMAT);
             VisSpPoint = Visibility.Visible;
         }
 
@@ -800,6 +822,8 @@ namespace RollsMary.Store.ViewModel {
                 __isMonthlySendInterest = false;
 
                 MonthlyInterestWorkList = null;
+
+                HideColumns = IsDeductBFExp ? "" : "21,22,23,24,25,26,31,32";
             } else {
                 if (__spvm.NViswText1 == Visibility.Visible) {
 
@@ -905,16 +929,129 @@ namespace RollsMary.Store.ViewModel {
             GetMonthlyInterestWorkPartialPointListResult _monthlyInterestWork = (GetMonthlyInterestWorkPartialPointListResult)tb.DataContext;
             if (_monthlyInterestWork != null) {
                 string _nuName = tb.Name;
-                if (_nuName == "nuInterest") {
-                    if (Convert.ToDouble(((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimPoint ?? 0)) / 10000) < Convert.ToDouble(tb.Text)) {
-                        tb.Text = Convert.ToDouble(((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimPoint ?? 0)) / 10000).ToString();
+                if (!IsDeductBFExp) {
+                    if (_nuName == "nuInterest") {
+                        if (Convert.ToDouble(((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimPoint ?? 0)) / 10000) < Convert.ToDouble(tb.Text)) {
+                            tb.Text = Convert.ToDouble(((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimPoint ?? 0)) / 10000).ToString();
+                        }
+
+                    } else if (_nuName == "nuPoint") {
+                        if (Convert.ToDouble(((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimInterestAmount ?? 0))) < Convert.ToDouble(tb.Text)) {
+                            tb.Text = Convert.ToDouble((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimInterestAmount ?? 0)).ToString();
+                        }
                     }
 
-                } else if (_nuName == "nuPoint") {
-                    if (Convert.ToDouble(((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimInterestAmount ?? 0))) < Convert.ToDouble(tb.Text)) {
-                        tb.Text = Convert.ToDouble((_monthlyInterestWork.wOrgInterestAmount ?? 0) - (_monthlyInterestWork.wConfrimPenalty ?? 0) - (_monthlyInterestWork.wConfrimInterestAmount ?? 0)).ToString();
-                    }
+                } else {
+                    if (_nuName == "nuBFExp") {
+                        //前欠消費扣積分
+                        double _wBFExpRemain = 0;
+                        double _wBFExpCardRemain = 0;
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - (Convert.ToDouble(tb.Text) * 10000);
+                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
+                            _wPoint = _wPoint * 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        } else {
+                            _wBFExpRemain = Math.Abs(_wPoint);
+                        }
 
+                        _wBFExpCardRemain = _wBFExpRemain > 0 ? Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount) : Math.Abs(_wPoint);
+                        double _wInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount ?? 0) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty ?? 0);
+
+                        if (_wBFExpRemain > 0) {
+                            _wInterestAmount = _wInterestAmount - _wBFExpRemain;
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                        } else {
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                        }
+
+                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount)) < 0) {
+                            _monthlyInterestWork.wConfirmBFExpAmount = 0;
+                            tb.Text = "0";
+                        }
+
+                    } else if (_nuName == "nuBFExpCard") {
+                        //前欠消費扣積分
+                        double _wBFExpRemain = 0;
+                        double _wBFExpCardRemain = 0;
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
+                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
+                            _wPoint = _wPoint * 0.8 - (Convert.ToDouble(tb.Text) * 10000);
+                        } else {
+                            _wBFExpRemain = Math.Abs(_wPoint);
+                        }
+
+                        _wBFExpCardRemain = _wBFExpRemain > 0 ? (Convert.ToDouble(tb.Text) * 10000) : Math.Abs(_wPoint);
+                        double _wInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount ?? 0) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty ?? 0);
+
+                        if (_wBFExpRemain > 0) {
+                            _wInterestAmount = _wInterestAmount - _wBFExpRemain;
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                        } else {
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                        }
+
+                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount)) < 0) {
+                            _monthlyInterestWork.wConfirmBFExpCardAmount = 0;
+                            tb.Text = "0";
+                        } else {
+                            return;
+                        }
+                    } else if (_nuName == "nuPenalty") {
+                        //前欠消費扣積分
+                        double _wBFExpRemain = 0;
+                        double _wBFExpCardRemain = 0;
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
+                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
+                            _wPoint = _wPoint * 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        } else {
+                            _wBFExpRemain = Math.Abs(_wPoint);
+                        }
+
+                        _wBFExpCardRemain = _wBFExpRemain > 0 ? Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount) : Math.Abs(_wPoint);
+                        double _wInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount ?? 0) - (Convert.ToDouble(tb.Text) * 10000);
+
+                        if (_wBFExpRemain > 0) {
+                            _wInterestAmount = _wInterestAmount - _wBFExpRemain;
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                        } else {
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                        }
+
+                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount)) < 0) {
+                            _monthlyInterestWork.wConfrimPenalty = 0;
+                            tb.Text = "0";
+                        } else {
+                            return;
+                        }
+                    } else if (_nuName == "nuInterest") {
+                        //前欠消費扣積分
+                        double _wBFExpRemain = 0;
+                        double _wBFExpCardRemain = 0;
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
+                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
+                            _wPoint = _wPoint * 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        } else {
+                            _wBFExpRemain = Math.Abs(_wPoint);
+                        }
+
+                        if (_wPoint < 0) {
+                            _wBFExpCardRemain = _wBFExpRemain > 0 ? (Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount)) : Math.Abs(_wPoint);
+                        }
+
+                        double _MaxInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty) - _wBFExpRemain - _wBFExpCardRemain;
+
+                        if (Convert.ToDouble(tb.Text) * 10000 > _MaxInterestAmount) {
+                            tb.Text = (_MaxInterestAmount / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                        }
+                    } else if (_nuName == "nuPoint") {
+                        //前欠消費扣積分
+                        double _wMaxPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount) - (Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount) * 0.8);
+
+                        _wMaxPoint = (_wMaxPoint < 0) ? 0 : _wMaxPoint;
+
+                        if (Convert.ToDouble(tb.Text) * 10000 > _wMaxPoint) {
+                            tb.Text = (_wMaxPoint / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                        }
+                    }
                 }
             }
         }

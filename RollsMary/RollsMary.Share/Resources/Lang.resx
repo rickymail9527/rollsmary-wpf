@@ -26150,7 +26150,7 @@
     <value>尚餘欠費HKD(萬)</value>
   </data>
   <data name="wConfirmBFExpAmount" xml:space="preserve">
-    <value>確認欠費</value>
+    <value>確認欠費(萬)</value>
   </data>
   <data name="wBFExpCardAmount" xml:space="preserve">
     <value>扣減卡欠費</value>
@@ -26162,6 +26162,18 @@
     <value>尚餘卡欠費HKD(萬)</value>
   </data>
   <data name="wConfirmBFExpCardAmount" xml:space="preserve">
-    <value>確認卡欠費</value>
+    <value>確認卡欠費(萬)</value>
+  </data>
+  <data name="wTotalChargeBFExp" xml:space="preserve">
+    <value>總扣減欠費(港幣)(萬)</value>
+  </data>
+  <data name="wTotalChargeBFExpCard" xml:space="preserve">
+    <value>總扣減卡欠費(港幣)(萬)</value>
+  </data>
+  <data name="wTotalRealBFExp" xml:space="preserve">
+    <value>總尚餘欠費(港幣)(萬)</value>
+  </data>
+  <data name="wTotalRealBFExpCard" xml:space="preserve">
+    <value>總尚餘卡欠費(港幣)(萬)</value>
   </data>
 </root>
