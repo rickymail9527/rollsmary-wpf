@@ -25712,6 +25712,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string pIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsAgentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25737,6 +25740,16 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pIDNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsAgent {
+            get {
+                return this.pIsAgentField;
+            }
+            set {
+                this.pIsAgentField = value;
             }
         }
         

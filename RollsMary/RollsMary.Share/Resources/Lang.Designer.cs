@@ -28959,6 +28959,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有戶口/無戶口.
+        /// </summary>
+        public static string txtHasAgentCode {
+            get {
+                return ResourceManager.GetString("txtHasAgentCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有設房額.
         /// </summary>
         public static string txtHasAllotmentTitle {

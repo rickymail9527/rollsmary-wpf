@@ -770,7 +770,7 @@
                                     x:Name="tbIDNo"
                                     MaxLength="25"
                                     Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wIDNo}"
-                                       IsEnabled="{Binding AllowEditAgentInfo}"
+                                       IsEnabled="{Binding AllowEditIDNo}"
                                         >
                                        
                                     </TextBox>
@@ -924,11 +924,11 @@
                                                 CornerRadius="5"
                                                 >
                                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowAgentPhoto}">
+                                    <!--<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowAgentPhoto}">
                                         <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
                                         
-                                    </StackPanel>
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowIDPhoto}">
+                                    </StackPanel>-->
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <uc:UcPhotoView DataContext="{Binding UcMDPhotoVM}" />
 
                                     </StackPanel>

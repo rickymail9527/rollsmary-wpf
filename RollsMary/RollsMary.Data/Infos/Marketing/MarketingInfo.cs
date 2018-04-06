@@ -1232,7 +1232,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetEAgentMDLst(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pTeamRid, pRt.pUsrRid, pRt.pIDNo).ToList();
+                    _rtn = _dc.GetEAgentMDLst(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pTeamRid, pRt.pUsrRid, pRt.pIDNo, pRt.pIsAgent).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

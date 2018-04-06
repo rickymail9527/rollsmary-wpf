@@ -26993,4 +26993,8 @@
   <data name="RptMDAGENTINFODTL" xml:space="preserve">
       <value>客戶背景資料報告</value>
     </data>
+  <data name="txtHasAgentCode" xml:space="preserve">
+      <value>有戶口/無戶口</value>
+    </data>
+ 
 </root>

@@ -1760,6 +1760,7 @@
     <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pIDNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIsAgent" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetEAgentMDLstResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />

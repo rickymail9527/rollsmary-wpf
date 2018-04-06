@@ -47,10 +47,10 @@ namespace RollsMary.Marketing.ViewModel {
                 __ucAgentVM.Cleanup();
             }
 
-            if (_ucPhotoVM != null) {
+            //if (_ucPhotoVM != null) {
 
-                _ucPhotoVM.Cleanup();
-            }
+            //    _ucPhotoVM.Cleanup();
+            //}
 
             if (__UcNationVM != null) {
 
@@ -747,19 +747,19 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
 
-        private UcPhotoViewModel _ucPhotoVM;
+        //private UcPhotoViewModel _ucPhotoVM;
 
-        public UcPhotoViewModel UcPhotoVM {
-            get {
-                if (_ucPhotoVM == null) {
-                    _ucPhotoVM = new UcPhotoViewModel(Lang.txtAgentPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true);
-                    _ucPhotoVM.borderThickness = 0;
-                    _ucPhotoVM.isVisReadOnly = Visibility.Collapsed;
+        //public UcPhotoViewModel UcPhotoVM {
+        //    get {
+        //        if (_ucPhotoVM == null) {
+        //            _ucPhotoVM = new UcPhotoViewModel(Lang.txtAgentPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true);
+        //            _ucPhotoVM.borderThickness = 0;
+        //            _ucPhotoVM.isVisReadOnly = Visibility.Collapsed;
 
-                }
-                return _ucPhotoVM;
-            }
-        }
+        //        }
+        //        return _ucPhotoVM;
+        //    }
+        //}
 
         private UcPhotoViewModel _ucMDPhotoVM;
 
@@ -768,7 +768,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_ucMDPhotoVM == null) {
                     _ucMDPhotoVM = new UcPhotoViewModel(Lang.txtAgentPhoto, FileCategory.AgentMD.ToString(), "eAgentMD", null, FileType.PHOTO.ToString(), true);
                     _ucMDPhotoVM.borderThickness = 0;
-                    _ucMDPhotoVM.isVisReadOnly = Visibility.Collapsed;
+                    _ucMDPhotoVM.isVisReadOnly = Visibility.Visible;
 
                 }
                 return _ucMDPhotoVM;
@@ -1104,8 +1104,11 @@ namespace RollsMary.Marketing.ViewModel {
         private GetEAgentMDInfoResult _GetEAgentMDInfoRst;
         public GetEAgentMDInfoResult GetEAgentMDInfoRst {
             get {
-                if (_GetEAgentMDInfoRst == null)
+                if (_GetEAgentMDInfoRst == null) {
                     _GetEAgentMDInfoRst = new GetEAgentMDInfoResult();
+                    _GetEAgentMDInfoRst.PropertyChanged -= GetEAgentMDInfoRst_PropertyChanged;
+                    _GetEAgentMDInfoRst.PropertyChanged += GetEAgentMDInfoRst_PropertyChanged;
+                }
                 return _GetEAgentMDInfoRst;
             }
             set {
@@ -1500,6 +1503,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private bool _AllowEditIDNo = true;
+        public bool AllowEditIDNo {
+            get { return _AllowEditIDNo; }
+            set {
+                Set(() => AllowEditIDNo, ref _AllowEditIDNo, value);
+            }
+        }
+
 
 
 
@@ -1711,8 +1722,9 @@ namespace RollsMary.Marketing.ViewModel {
 
                 if (ParamIn.bActionType == ActionType.UPDATE) {
                     AllowEditAgent = false;
+                    AllowEditIDNo = false;
                     ShowDoc = Visibility.Visible;
-                    //LoadEAgentMDInfo(ParamIn.bRowID, "");
+
                     GetEAgentMDLstResult _Lst = (GetEAgentMDLstResult)ParamIn.bData;
                     this.curRefID = _Lst.RowID;
                     this.curRefNo = _Lst.wRefNo;
@@ -1743,16 +1755,17 @@ namespace RollsMary.Marketing.ViewModel {
                         ShowAgentContact = Visibility.Visible;
                         ShowIDContact = Visibility.Collapsed;
                         ShowIDPhoto = Visibility.Collapsed;
-                    } else {
-
-                        UcMDPhotoVM.isVisReadOnly = Visibility.Visible;
-                        UcMDPhotoVM.wRefRID = _Lst.RowID;
                     }
+
+                    UcMDPhotoVM.wRefRID = _Lst.RowID;
+                    UcMDPhotoVM.title = "";
 
 
                     if (_Lst.wStatus == 'C') {
+                        UcMDPhotoVM.isVisReadOnly = Visibility.Collapsed;
                         this.Set_CommandEnable(CommandLst.ApproveCommand, false);
                         this.Set_CommandEnable(CommandLst.SaveCommand, false);
+
 
                     }
 
@@ -1809,9 +1822,9 @@ namespace RollsMary.Marketing.ViewModel {
 
                     //GetAgentTypeIdentityLst(__ucAgentVM.wAgentCodeIn);
                     //GetAgentDtl(Convert.ToInt64(__ucAgentVM.wAgentCodeIn));
-                    UcPhotoVM.ClearPhoto();
-                    UcPhotoVM.wRefRID = Convert.ToInt64(__ucAgentVM.wAgentCodeIn);
-                    UcPhotoVM.title = "";
+                    // UcPhotoVM.ClearPhoto();
+                    // UcPhotoVM.wRefRID = Convert.ToInt64(__ucAgentVM.wAgentCodeIn);
+                    // UcPhotoVM.title = "";
 
 
                     if (curRefID == 0)
@@ -1823,7 +1836,7 @@ namespace RollsMary.Marketing.ViewModel {
                     ShowIDPhoto = Visibility.Collapsed;
 
                     AllowEditAgentInfo = false;
-
+                    AllowEditIDNo = false;
                     UcTelInputVM.LoadUsrSMSTel_ByAgentCodeIn(__ucAgentVM.wAgentCodeIn);
                 }
             }
@@ -2055,13 +2068,13 @@ namespace RollsMary.Marketing.ViewModel {
             switch (e.PropertyName) {
                 case "wIDNo":
 
-                    if (curRefID == 0 && AllowEditAgent) {
+                    if (curRefID == 0 && AllowEditIDNo) {
                         LoadGetEAgentLastRecord("", GetEAgentMDInfoRst.wIDNo);
                         AllowEditAgent = false;
                     }
-                    if (curRefID != 0 && string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) && AllowEditAgentInfo) {
-                        UcMDPhotoVM.wRefRID = curRefID;
-                    }
+                    //if (curRefID != 0 && string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) && AllowEditIDNo) {
+                    //    UcMDPhotoVM.wRefRID = curRefID;
+                    //}
                     break;
 
             }
@@ -2382,12 +2395,41 @@ namespace RollsMary.Marketing.ViewModel {
                         LoadEAgentMDOtherInfo(_Lst.RowID);
                         LoadGetAgentMDTel(_Lst.RowID, "");
 
+                        UcMDPhotoVM.ClearPhoto();
+                        UcMDPhotoVM.wRefRID = _Lst.RowID;
+
+                        if (UcMDPhotoVM.wPhoto == null) {
+                            getAgentCodeInPhoto();
+                        }
+
+                        UcMDPhotoVM.title = "";
+
+                    } else {
+
+                        if (!string.IsNullOrEmpty(pAgentCodeIn)) {
+                            LoadEAgentMDInfo(0, pAgentCodeIn, pIDNo);
+                            getAgentCodeInPhoto();
+                            UcMDPhotoVM.NewPhoto = true;
+                        }
+
                     }
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             }
         }
+
+
+        private void getAgentCodeInPhoto() {
+
+            UcMDPhotoVM.ClearPhoto();
+            UcMDPhotoVM.wCategory = FileCategory.AGENT.ToString();
+            UcMDPhotoVM.wRefTable = "mAgent";
+            UcMDPhotoVM.wRefRID = Convert.ToInt64(__ucAgentVM.wAgentCodeIn);
+            UcMDPhotoVM.title = "";
+        }
+
+
 
         private async void Load_AgentMDDoc() {
             try {
@@ -2982,10 +3024,13 @@ namespace RollsMary.Marketing.ViewModel {
             } else {
                 GetAgentMDTel_Urgent.RowID = 0;
                 GetAgentMDTel_Urgent.wRefRID = 0;
+                GetAgentMDTel_Urgent.RecordState = "I";
                 GetAgentMDTel_Comp.wRefRID = 0;
                 GetAgentMDTel_Comp.RowID = 0;
+                GetAgentMDTel_Comp.RecordState = "I";
                 GetAgentMDTel_Agent.wRefRID = 0;
                 GetAgentMDTel_Agent.RowID = 0;
+                GetAgentMDTel_Agent.RecordState = "I";
             }
 
             string[] _urgentDial = UrgentDialCode.Split(',');
@@ -3214,9 +3259,7 @@ namespace RollsMary.Marketing.ViewModel {
                 _MDInfoLst.Add(GetEAgentMDInfoRst);
                 _CompLst.Add(GetEAgentMDCompInfoRst);
 
-                if (UcMDPhotoVM.NewPhoto == true) {
-                    UcMDPhotoVM.SaveFile(curRefID.ToString(), LoginInfo.wUserRid);
-                }
+
 
 
                 SetProcessEAgentMDRt _rt = new SetProcessEAgentMDRt() {
@@ -3233,6 +3276,12 @@ namespace RollsMary.Marketing.ViewModel {
                 SetProcessEAgentMDRp _rp = await _repository.SetProcessEAgentMDAsync(_rt);
                 if (_rp != null) {
                     if (_rp.msg == "OK") {
+
+                        if (UcMDPhotoVM.NewPhoto == true) {
+                            UcMDPhotoVM.wCategory = FileCategory.AgentMD.ToString();
+                            UcMDPhotoVM.wRefTable = "eAgentMD";
+                            UcMDPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), LoginInfo.wUserRid);
+                        }
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         Run_CloseCommand(PopupResultType.Success);
                     } else {
