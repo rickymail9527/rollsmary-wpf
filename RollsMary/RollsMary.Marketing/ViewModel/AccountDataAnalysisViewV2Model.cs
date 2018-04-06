@@ -925,7 +925,7 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentListVM.Sort = _sort;
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UCMDAgentListVM.SearchLstCommand.Execute(null); });
             //UCMDAgentListVM.SearchLstCommand.Execute(null);
-            UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
+            // UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
         }
 
         void LoadTeamList() {
@@ -2006,6 +2006,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
                     UCMDAgentListVM.AgentListForMeetingAndDinner = _agentList;
+                    UCMDAgentListVM.AgentListStr = _agentList;
                 }
 
             } catch (System.Exception _ex) {
@@ -2069,6 +2070,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
                     UCMDAgentListVM.AgentListForMeetingAndDinner = _agentList;
+                    UCMDAgentListVM.AgentListStr = _agentList;
                 }
 
             } catch (System.Exception _ex) {
@@ -2127,6 +2129,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 CleanupChart();
             //Clear Agent List Filter
+            UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
             UCMDAgentListVM.AgentListStr = string.Empty;
             switch (pParam.ToString()) {
                 case "MAINCHART":
