@@ -50723,6 +50723,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數碼通訊.
+        /// </summary>
+        public static string typeAGENT_ECOMMUNICATION_Core {
+            get {
+                return ResourceManager.GetString("typeAGENT_ECOMMUNICATION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 查數易.
         /// </summary>
         public static string typeAGENT_SUMMARY_Core {
