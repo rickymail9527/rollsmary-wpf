@@ -14686,6 +14686,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 介紹助理.
+        /// </summary>
+        public static string SMS_INTRODUCE_FOLLOWSTAFF {
+            get {
+                return ResourceManager.GetString("SMS_INTRODUCE_FOLLOWSTAFF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸過期提示（前一天）.
         /// </summary>
         public static string SMS_IOUWARN_ONEDAYTOOVERDUE {
