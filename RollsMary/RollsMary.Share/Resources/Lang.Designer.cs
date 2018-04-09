@@ -19908,6 +19908,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 卡卡灣只支援語音投注.
+        /// </summary>
+        public static string txtCAGAYAN_MustVoiceCall {
+            get {
+                return ResourceManager.GetString("txtCAGAYAN_MustVoiceCall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貴賓廳.
         /// </summary>
         public static string txtCage {
