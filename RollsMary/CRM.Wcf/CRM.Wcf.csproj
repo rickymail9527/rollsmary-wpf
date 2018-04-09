@@ -277,6 +277,7 @@
     <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventorySummaryLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockInventoryTotalLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstByItemRp.cs" />

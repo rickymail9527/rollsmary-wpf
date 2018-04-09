@@ -1085,6 +1085,8 @@
         //Stock Inventory Query
         public const string STOCKINVENTORYLST = "STOCKINVENTORYLST";
 
+        public const string STOCKINVENTORYDETAILLST = "STOCKINVENTORYDETAILLST";
+
         public const string UCIMAGE = "UCIMAGE";
 
         //CRM旅遊套票類型

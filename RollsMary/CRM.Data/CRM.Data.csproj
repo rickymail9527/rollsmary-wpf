@@ -325,6 +325,7 @@
     <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomNoRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventorySummaryLstRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetStockInventoryTotalLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />

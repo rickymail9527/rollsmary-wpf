@@ -26377,4 +26377,7 @@
   <data name="msgSMSRoomIDtPositiveNumber" xml:space="preserve">
     <value>SMS Room ID 必須為正數</value>
   </data>
+  <data name="txtStockProcess" xml:space="preserve">
+    <value>貨品流程</value>
+  </data>
 </root>

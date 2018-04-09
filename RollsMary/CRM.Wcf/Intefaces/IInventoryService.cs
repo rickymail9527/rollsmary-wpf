@@ -1,7 +1,6 @@
 ﻿using CRM.Data.RequestModels.Inventory;
 using CRM.Wcf.Behaviors;
 using CRM.Wcf.ResponseModels.Inventory;
-using RollsMary.Share.Global.Constants;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
@@ -171,7 +170,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetStockAdjustmentItem")]
-        GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt pRt);       
+        GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -318,6 +317,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetStockInventorySummaryLst")]
         GetStockInventorySummaryLstRp GetStockInventorySummaryLst(GetStockInventorySummaryLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockInventoryTotalLst")]
+        GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
