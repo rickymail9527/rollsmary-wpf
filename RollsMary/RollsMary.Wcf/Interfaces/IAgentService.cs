@@ -1076,5 +1076,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSIntroduceFollowStaffTemplateType")]
         GetSMSIntroduceFollowStaffTemplateTypeRp GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowDtl_SMS_WELCOME_LVL4TO9")]
+        GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt);
     }
 }

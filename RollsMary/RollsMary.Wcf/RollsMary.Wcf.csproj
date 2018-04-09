@@ -399,6 +399,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCreditTran_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_RollingLvRp.cs" />

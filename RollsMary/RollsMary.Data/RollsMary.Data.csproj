@@ -1498,6 +1498,7 @@
     <Compile Include="RequestModels\Agent\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingLvRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_AllIOUTrace_MDDRt.cs" />

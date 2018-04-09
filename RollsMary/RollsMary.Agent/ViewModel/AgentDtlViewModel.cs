@@ -2235,19 +2235,29 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void SendSMSToLvl4To9() {//2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）
+        private async void SendSMSToLvl4To9() {//2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）,注意：上線需要有VIP同事跟進才發
             if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_WELCOME_LVL4TO9", "") == "Y") {
                 if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn) && AgentDtlResult.wAgentLevel >= 4 && AgentDtlResult.wAgentLevel <= 9) && IsSendSMS == true) {
-                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                    GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp _rp = await _repository.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(new GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt() {
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn
+                    });
+                    if (_rp.msg == "OK") {
+                        if (_rp.wLst.Count() > 0) {
+                            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
-                    _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
-                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                    _smsModel.ActionType = 'I';
-                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                    smsModelList.Add(_smsModel);
-                    BaseSetSMS(smsModelList);
+                            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                            _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                            _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                            smsModelList.Add(_smsModel);
+                            BaseSetSMS(smsModelList);
+                        }
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
                 }
             }
         }

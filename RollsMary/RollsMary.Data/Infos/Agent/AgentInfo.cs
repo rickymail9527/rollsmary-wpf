@@ -4384,5 +4384,21 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Result> GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt, ref string pMsg) {
+            List<GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Result> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFollowDtl_SMS_WELCOME_LVL4TO9", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
