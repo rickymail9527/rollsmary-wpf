@@ -15,7 +15,6 @@ using System.Collections.Specialized;
 using System.Configuration;
 using System.Data.Linq;
 using System.Drawing;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
@@ -31,14 +30,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         NameValueCollection __valCollect = new NameValueCollection();
 
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
-        public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         public SUNDataContext _dc = new SUNDataContext(__cs);
-        public SUNDataContext _dc_rpt = new SUNDataContext(__cs_rpt);
+        public SUNDataContext _dc_api = new SUNDataContext(__cs_api);
 
         public static NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
 
-        public SUNCRMDataContext _dc_CRM = new SUNCRMDataContext(__cs);
+        public SUNCRMDataContext _dc_CRM = new SUNCRMDataContext(__cs_api);
 
 
         [HttpPost]
@@ -70,7 +69,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     List<SUN_GetAgentSummaryResult> _resultLst = new List<SUN_GetAgentSummaryResult>();
 
-                    _resultLst = _dc.SUN_GetAgentSummary(_rt.pAgentCodeIn, _rt.pYearMth).ToList();
+                    _resultLst = _dc_api.SUN_GetAgentSummary(_rt.pAgentCodeIn, _rt.pYearMth).ToList();
 
 
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -151,7 +150,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
-                    List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc.SUN_GetAgentSummaryDetail(
+                    List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api.SUN_GetAgentSummaryDetail(
                         _rp.agent_codein, _rp.currency_code, _rp.show_type, _rp.show_sub, _rp.yearmth
                         ).ToList();
 
@@ -206,7 +205,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    List<SUN_GetAgentCardBalResult> _resultLst = _dc.SUN_GetAgentCardBal(_rp.agent_codein, _rp.yearmth).ToList();
+                    List<SUN_GetAgentCardBalResult> _resultLst = _dc_api.SUN_GetAgentCardBal(_rp.agent_codein, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -251,7 +250,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    List<SUN_GetAgentSavingDetailResult> _resultLst = _dc.SUN_GetAgentSavingDetail(_rp.agent_codein, _rp.currency_code, _rp.yearmth).ToList();
+                    List<SUN_GetAgentSavingDetailResult> _resultLst = _dc_api.SUN_GetAgentSavingDetail(_rp.agent_codein, _rp.currency_code, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -318,7 +317,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
-                    List<SUN_GetAgentExpenseDetailResult> _resultLst = _dc.SUN_GetAgentExpenseDetail(_rp.agent_codein, _rp.currency_code, _rp.yearmth, "").ToList();
+                    List<SUN_GetAgentExpenseDetailResult> _resultLst = _dc_api.SUN_GetAgentExpenseDetail(_rp.agent_codein, _rp.currency_code, _rp.yearmth, "").ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -402,7 +401,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         //string _yearMth = "";
                         if (string.IsNullOrEmpty(_rp.yearmth)) {
-                            GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
+                            GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
                             //_yearMth = _compShift.wYear + _compShift.wMonth;
                             _rp.yearmth = _compShift.sYear + _compShift.sMonth;
                         }
@@ -411,7 +410,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         if (pMsg == "OK") {
 
                             pMsg = "";
-                            _resultLst = _dc.SUN_GetAgentPointDtlByMth(_rp.agent_codein, _rp.yearmth, _rp.currency_code, _rp.points_type).ToList();
+                            _resultLst = _dc_api.SUN_GetAgentPointDtlByMth(_rp.agent_codein, _rp.yearmth, _rp.currency_code, _rp.points_type).ToList();
                             pMsg = "OK";
                         }
 
@@ -578,7 +577,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    List<SUN_GetAgentBFSummaryResult> _resultLst = _dc.SUN_GetAgentBFSummary(
+                    List<SUN_GetAgentBFSummaryResult> _resultLst = _dc_api.SUN_GetAgentBFSummary(
                         _rp.agent_codein, _rp.item_type, _rp.currency_code, _rp.points_type, _rp.expiry_type, _rp.yearmth, "").ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
@@ -644,7 +643,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
-                    List<SUN_GetAgentBFSummaryResult> _resultLst = _dc.SUN_GetAgentBFSummary(
+                    List<SUN_GetAgentBFSummaryResult> _resultLst = _dc_api.SUN_GetAgentBFSummary(
                         _rp.agent_codein, _rp.item_type, _rp.currency_code, _rp.points_type, _rp.expiry_type, _rp.yearmth, "").ToList();
 
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -705,7 +704,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224 
                     // List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
                     if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                        GetAgentByCodeInResult _agent = _dc_api.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
                         _lineGrp = _agent.wLineGrp;
                     }
                     Data.RequestModels.WebApi.GetAgentPointExp_V2Rt _rt = new Data.RequestModels.WebApi.GetAgentPointExp_V2Rt() {
@@ -804,7 +803,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetFreezeDepositDtlResult> _resultLst = _dc.SUN_GetFreezeDepositDtl(_rp.agent_codein, _rp.currency_code).ToList();
+                    List<SUN_GetFreezeDepositDtlResult> _resultLst = _dc_api.SUN_GetFreezeDepositDtl(_rp.agent_codein, _rp.currency_code).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -858,7 +857,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentCommissionResult> _resultLst = _dc.SUN_GetAgentCommission(_rp.agent_codein, _rp.yearmth).ToList();
+                    List<SUN_GetAgentCommissionResult> _resultLst = _dc_api.SUN_GetAgentCommission(_rp.agent_codein, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -908,12 +907,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
-                        GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
+                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
                         _rp.yearmth = _compShift.sYear + _compShift.sMonth;
                     }
-                    _dc.CommandTimeout = 180;
+                    _dc_api.CommandTimeout = 180;
 
-                    List<SUN_GetAgentSummaryInHKDResult> _resultLst = _dc.SUN_GetAgentSummaryInHKD(_rp.agent_codein, _rp.yearmth).ToList();
+                    List<SUN_GetAgentSummaryInHKDResult> _resultLst = _dc_api.SUN_GetAgentSummaryInHKD(_rp.agent_codein, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -968,12 +967,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
-                        GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
+                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
                         _rp.yearmth = _compShift.sYear + _compShift.sMonth;
                     }
-                    _dc.CommandTimeout = 180;
+                    _dc_api.CommandTimeout = 180;
 
-                    List<SUN_GetAgentMarkerInHKDResult> _resultLst = _dc.SUN_GetAgentMarkerInHKD(_rp.agent_codein, _rp.yearmth).ToList();
+                    List<SUN_GetAgentMarkerInHKDResult> _resultLst = _dc_api.SUN_GetAgentMarkerInHKD(_rp.agent_codein, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1024,7 +1023,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
                     // List<SUN_GetAgentNetPointInHKDResult> _resultLst = _webApiInfo.SUN_GetAgentNetPointInHKD(_rp, ref __errMsg);
                     if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                        GetAgentByCodeInResult _agent = _dc_api.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
                         _lineGrp = _agent.wLineGrp;
                     }
                     Data.RequestModels.WebApi.GetAgentPointExp_V2Rt _rt = new Data.RequestModels.WebApi.GetAgentPointExp_V2Rt() {
@@ -1111,7 +1110,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
                 if (_isValid) {
-                    List<SUN_GetChipiDtlResult> _resultLst = _dc.SUN_GetChipiDtl(_rp.agent_codein, _rp.currency_code, _rp.yearmth).ToList();
+                    List<SUN_GetChipiDtlResult> _resultLst = _dc_api.SUN_GetChipiDtl(_rp.agent_codein, _rp.currency_code, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1170,7 +1169,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetShareRollingRankResult> _resultLst = _dc.SUN_GetShareRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    List<SUN_GetShareRollingRankResult> _resultLst = _dc_api.SUN_GetShareRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1220,7 +1219,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentRollingRankResult> _resultLst = _dc.SUN_GetAgentRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    List<SUN_GetAgentRollingRankResult> _resultLst = _dc_api.SUN_GetAgentRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1271,7 +1270,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentActiveRankResult> _resultLst = _dc.SUN_GetAgentActiveRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    List<SUN_GetAgentActiveRankResult> _resultLst = _dc_api.SUN_GetAgentActiveRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1321,7 +1320,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentWinLossRankResult> _resultLst = _dc.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
+                    List<SUN_GetAgentWinLossRankResult> _resultLst = _dc_api.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1372,7 +1371,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentMarkerRankResult> _resultLst = _dc.SUN_GetAgentMarkerRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    List<SUN_GetAgentMarkerRankResult> _resultLst = _dc_api.SUN_GetAgentMarkerRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1417,7 +1416,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //    }
                 //}
                 if (_isValid) {
-                    List<SUN_GetAgentResult> _resultLst = _dc.SUN_GetAgent(_rp.agentcodein, _rp.agentcode, _rp.StartDatetime).ToList();
+                    List<SUN_GetAgentResult> _resultLst = _dc_api.SUN_GetAgent(_rp.agentcodein, _rp.agentcode, _rp.StartDatetime).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1504,7 +1503,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
-                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000).ToList();
+                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1617,7 +1616,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentInHouseSummaryByCageResult> _resultLst = _dc.SUN_GetAgentInHouseSummaryByCage(_rp.agent_codein, "", "").ToList();
+                    List<SUN_GetAgentInHouseSummaryByCageResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummaryByCage(_rp.agent_codein, "", "").ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1668,7 +1667,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetAgentMarkerSummaryResult> _resultLst = _dc.SUN_GetAgentMarkerSummary(_rp.agent_codein).ToList();
+                    List<SUN_GetAgentMarkerSummaryResult> _resultLst = _dc_api.SUN_GetAgentMarkerSummary(_rp.agent_codein).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1740,7 +1739,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetAgentMarkerDetailByTypeResult> _resultLst = _dc.SUN_GetAgentMarkerDetailByType(_rp.agent_codein, _rp.currency_code, _rp.show_type, 0, 10000).ToList();
+                    List<SUN_GetAgentMarkerDetailByTypeResult> _resultLst = _dc_api.SUN_GetAgentMarkerDetailByType(_rp.agent_codein, _rp.currency_code, _rp.show_type, 0, 10000).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1817,7 +1816,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    SUN_GetAgentInterestCalcResult _result = _dc.SUN_GetAgentInterestCalc(_rp.agent_codein, _rp.credit_date, _rp.return_date, _rp.currency_code, _rp.credit_amount).FirstOrDefault();
+                    SUN_GetAgentInterestCalcResult _result = _dc_api.SUN_GetAgentInterestCalc(_rp.agent_codein, _rp.credit_date, _rp.return_date, _rp.currency_code, _rp.credit_amount).FirstOrDefault();
 
                     _rtn.interest = _result.wInterest ?? 0;
                     _rtn.wSuccess = true;
@@ -1856,7 +1855,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetPenaltySummaryResult> _resultLst = _dc.SUN_GetPenaltySummary(_rp.agent_codein, _rp.currency_code, _rp.show_type).ToList();
+                    List<SUN_GetPenaltySummaryResult> _resultLst = _dc_api.SUN_GetPenaltySummary(_rp.agent_codein, _rp.currency_code, _rp.show_type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1916,7 +1915,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetFreezeMarkerDtlResult> _resultLst = _dc.SUN_GetFreezeMarkerDtl(_rp.agent_codein, _rp.currency_code, _rp.show_subsidiary).ToList();
+                    List<SUN_GetFreezeMarkerDtlResult> _resultLst = _dc_api.SUN_GetFreezeMarkerDtl(_rp.agent_codein, _rp.currency_code, _rp.show_subsidiary).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1982,7 +1981,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetFreezePenaltySummaryResult> _resultLst = _dc.SUN_GetFreezePenaltySummary(_rp.agent_codein, _rp.currency_code ?? "", _rp.show_type).ToList();
+                    List<SUN_GetFreezePenaltySummaryResult> _resultLst = _dc_api.SUN_GetFreezePenaltySummary(_rp.agent_codein, _rp.currency_code ?? "", _rp.show_type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -2538,55 +2537,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-        // Get Daily Foreign Exchange Rates (即日貨幣兌換)
-        /*
-        [HttpPost]
-        public CurrencyRateLst GetDailyForeignExchangeRate(string pData = "") {
-            CurrencyRateLst _rtn = new CurrencyRateLst();
-            List<CurrencyRate> _list = new List<CurrencyRate>();
-            try {
-                SUN_GetCurrencyRateRt _rp = new SUN_GetCurrencyRateRt();
-
-                if (!string.IsNullOrEmpty(pData))
-                    _rp = JsonConvert.DeserializeObject<SUN_GetCurrencyRateRt>(pData);
-
-                //checking parameters
-                if (string.IsNullOrEmpty(_rp.currency_code_from)) {
-                    _rp.currency_code_from = "";
-                }
-
-                List<SUN_GetCurrencyRateResult> _resultLst = _webApiInfo.SUN_GetCurrencyRate(_rp, ref __errMsg);
-                if (_resultLst == null || _resultLst.Count() == 0) {
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg += "Record Not Found";
-                    return _rtn;
-                }
-                foreach (SUN_GetCurrencyRateResult _m in _resultLst) {
-                    _list.Add(new CurrencyRate() {
-                        currency_code_TT = _m.wCurrCode_TT,
-                        currency_code = _m.wToCurrCode,
-                        exchange_rate = _m.wFxRate ?? 0
-                    });
-                }
-                _rtn.data = _list;
-                _rtn.wSuccess = true;
-                _rtn.wMsg = "";
-
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-
-            return _rtn;
-        }
-        */
-
-        [HttpPost]
-        public void testReport() {
-            RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
-        }
-
-
-
 
         // 6.1   Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
         [HttpPost]
@@ -2613,7 +2563,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentSMSByPhoneNoBySequenceResult> _resultLst = _dc.SUN_GetAgentSMSByPhoneNoBySequence(_rp.dial_code, _rp.phone_no, _rp.datetime_from, _rp.datetime_to, _rp.top, _rp.sms_type, _rp.sms_grp, _rp.company_no, _rp.message_contain).ToList();
+                    List<SUN_GetAgentSMSByPhoneNoBySequenceResult> _resultLst = _dc_api.SUN_GetAgentSMSByPhoneNoBySequence(_rp.dial_code, _rp.phone_no, _rp.datetime_from, _rp.datetime_to, _rp.top, _rp.sms_type, _rp.sms_grp, _rp.company_no, _rp.message_contain).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -2649,19 +2599,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-
-
-
-        private void StreamByteToPDF(byte[] byteData) {
-            string filename = "D:\\Temp\\Test.pdf";
-            FileStream fs = new FileStream(filename, FileMode.Create, FileAccess.Write);
-
-            //Read block of bytes from stream into the byte array
-            fs.Write(byteData, 0, byteData.Length);
-
-            //Close the File Stream
-            fs.Close();
-        }
 
         //public void GetReportMarker(string pData)
         //{
@@ -2768,13 +2705,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
                     _rtn.agent_codein_up = _rp.agent_codein;
-                    GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                    GetAgentByCodeInResult _agent = _dc_api.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
                     if (_agent != null) {
                         _rtn.agent_code_up = _agent.wAgentCode;
                         _rtn.agent_name_up = _agent.wCName;
                     }
 
-                    List<SUN_GetSubAgentInfoByTypeResult> _resultLst = _dc.SUN_GetSubAgentInfoByType(_rp.agent_codein, _rp.currency_code, _rp.show_type, "", _rp.agent_name).ToList();
+                    List<SUN_GetSubAgentInfoByTypeResult> _resultLst = _dc_api.SUN_GetSubAgentInfoByType(_rp.agent_codein, _rp.currency_code, _rp.show_type, "", _rp.agent_name).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -2834,7 +2771,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    SUN_GetAgentInfoResult _result = _dc.SUN_GetAgentInfo(_rp.agent_codein).FirstOrDefault();
+                    SUN_GetAgentInfoResult _result = _dc_api.SUN_GetAgentInfo(_rp.agent_codein).FirstOrDefault();
                     if (_result == null) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -2888,7 +2825,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentLevelInfoResult> _resultLst = _dc.SUN_GetAgentLevelInfo(_rp.agent_codein).ToList();
+                    List<SUN_GetAgentLevelInfoResult> _resultLst = _dc_api.SUN_GetAgentLevelInfo(_rp.agent_codein).ToList();
 
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
@@ -3045,7 +2982,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetSubAgentCreditResult> _resultLst = _dc.SUN_GetSubAgentCredit(_rp.agent_codein, _rp.currency_code, "").ToList();
+                    List<SUN_GetSubAgentCreditResult> _resultLst = _dc_api.SUN_GetSubAgentCredit(_rp.agent_codein, _rp.currency_code, "").ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3103,7 +3040,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetAgentRollingByMonthsResult> _resultLst = _dc.SUN_GetAgentRollingByMonths(_rp.agent_codein, _rp.show_months).ToList();
+                    List<SUN_GetAgentRollingByMonthsResult> _resultLst = _dc_api.SUN_GetAgentRollingByMonths(_rp.agent_codein, _rp.show_months).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3148,13 +3085,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(_rp.agent_codein).ToList();
+                    List<GetAgentByCodeInResult> _agentInfo = _dc_api.GetAgentByCodeIn(_rp.agent_codein).ToList();
                     if (_agentInfo.Count == 0) {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Agent Not Found;";
                         _isValid = false;
                     } else {
-                        List<SUN_GetSubAgentLevelInfoResult> _resultLst = _dc.SUN_GetSubAgentLevelInfo(_rp.agent_codein, 0, 200).ToList();
+                        List<SUN_GetSubAgentLevelInfoResult> _resultLst = _dc_api.SUN_GetSubAgentLevelInfo(_rp.agent_codein, 0, 200).ToList();
                         if (_resultLst == null || _resultLst.Count() == 0) {
                             _rtn.wSuccess = true;
                             _rtn.wMsg += "Record Not Found";
@@ -3280,7 +3217,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetSubAgentMarkerResult> _resultLst = _dc.SUN_GetSubAgentMarker(_rp.agent_codein, _rp.currency_code, _rp.iou_type, _rp.include_under).ToList();
+                    List<SUN_GetSubAgentMarkerResult> _resultLst = _dc_api.SUN_GetSubAgentMarker(_rp.agent_codein, _rp.currency_code, _rp.iou_type, _rp.include_under).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3345,7 +3282,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under).ToList();
+                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3521,7 +3458,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                    List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -4070,7 +4007,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetCodeDictResult> _resultLst = _dc.SUN_GetCodeDict(_rp.key, _rp.lang).ToList();
+                    List<SUN_GetCodeDictResult> _resultLst = _dc_api.SUN_GetCodeDict(_rp.key, _rp.lang).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -4120,7 +4057,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                     if (!string.IsNullOrEmpty(_rt.agent_codein)) {
-                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(_rt.agent_codein).ToList();
+                        List<GetAgentByCodeInResult> _agentInfo = _dc_api.GetAgentByCodeIn(_rt.agent_codein).ToList();
                         if (_agentInfo.Count == 0) {
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Agent Not Found;";
@@ -4132,7 +4069,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<GetRptMDWinLossInfoResult> _infoLst = _dc.GetRptMDWinLossInfo(_rt.agent_codein, _rt.showsublevel).ToList();
+                    List<GetRptMDWinLossInfoResult> _infoLst = _dc_api.GetRptMDWinLossInfo(_rt.agent_codein, _rt.showsublevel).ToList();
                     if (_infoLst != null) {
                         foreach (GetRptMDWinLossInfoResult _m in _infoLst) {
                             byte[] wBossPhoto = null;
@@ -4179,7 +4116,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
 
-                    List<GetAgentCredit_AgentCodeInResult> _creditLst = _dc.GetAgentCredit_AgentCodeIn(_rt.agent_codein, "", "MD").ToList();
+                    List<GetAgentCredit_AgentCodeInResult> _creditLst = _dc_api.GetAgentCredit_AgentCodeIn(_rt.agent_codein, "", "MD").ToList();
                     if (_creditLst != null) {
                         foreach (GetAgentCredit_AgentCodeInResult _m in _creditLst) {
                             _DataSet_Credit.Add(new DataSet_Credit() {
@@ -4196,7 +4133,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
 
-                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = _dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
+                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = _dc_api.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
                     if (_winlossdtlLst != null) {
                         foreach (SUN_GetAgentMDWinLossMthDtlResult _m in _winlossdtlLst) {
                             _DataSet_WinLossDtl.Add(new DataSet_WinLossDtl() {
@@ -4278,7 +4215,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                     if (!string.IsNullOrEmpty(_rt.agent_codein)) {
-                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(_rt.agent_codein).ToList();
+                        List<GetAgentByCodeInResult> _agentInfo = _dc_api.GetAgentByCodeIn(_rt.agent_codein).ToList();
                         if (_agentInfo.Count == 0) {
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Agent Not Found;";
@@ -4289,15 +4226,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => _dc.GetRptMDWinLossInfoV2(_rt.agent_codein, _rt.showsublevel).ToList());
-                    var Task2 = new Task<List<GetAgentRelationResult>>(() => _dc.GetAgentRelation(_rt.agent_codein, 'N').ToList());
-                    var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => _dc.GetAgentCredit_AgentCodeIn_V2(_rt.agent_codein, "", "MD").ToList());
-                    var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => _dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList());
-                    var Task5 = new Task<List<GetAgentContactDtlResult>>(() => _dc.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw").ToList());
-                    var Task6 = new Task<List<GetRptMDLastCheckInResult>>(() => _dc.GetRptMDLastCheckIn(_rt.agent_codein).ToList());
-                    var Task7 = new Task<List<GetRptMDWinLossRateResult>>(() => _dc.GetRptMDWinLossRate(_rt.agent_codein).ToList());
-                    var Task8 = new Task<List<GetRptMDLastCheckInRemarkResult>>(() => _dc.GetRptMDLastCheckInRemark(_rt.agent_codein).ToList());
-                    var Task9 = new Task<List<SUNCRM_GetAgentLastEntryGiftResult>>(() => _dc.SUNCRM_GetAgentLastEntryGift(_rt.agent_codein).ToList());
+                    var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => _dc_api.GetRptMDWinLossInfoV2(_rt.agent_codein, _rt.showsublevel).ToList());
+                    var Task2 = new Task<List<GetAgentRelationResult>>(() => _dc_api.GetAgentRelation(_rt.agent_codein, 'N').ToList());
+                    var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => _dc_api.GetAgentCredit_AgentCodeIn_V2(_rt.agent_codein, "", "MD").ToList());
+                    var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => _dc_api.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList());
+                    var Task5 = new Task<List<GetAgentContactDtlResult>>(() => _dc_api.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw").ToList());
+                    var Task6 = new Task<List<GetRptMDLastCheckInResult>>(() => _dc_api.GetRptMDLastCheckIn(_rt.agent_codein).ToList());
+                    var Task7 = new Task<List<GetRptMDWinLossRateResult>>(() => _dc_api.GetRptMDWinLossRate(_rt.agent_codein).ToList());
+                    var Task8 = new Task<List<GetRptMDLastCheckInRemarkResult>>(() => _dc_api.GetRptMDLastCheckInRemark(_rt.agent_codein).ToList());
+                    var Task9 = new Task<List<SUNCRM_GetAgentLastEntryGiftResult>>(() => _dc_api.SUNCRM_GetAgentLastEntryGift(_rt.agent_codein).ToList());
 
                     Task1.Start();
                     Task2.Start();
@@ -4434,7 +4371,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
 
-                    List<GetAgentCreditPreset_AgentCodeInResult> _creditPresetLst = _dc.GetAgentCreditPreset_AgentCodeIn(_rt.agent_codein).ToList();
+                    List<GetAgentCreditPreset_AgentCodeInResult> _creditPresetLst = _dc_api.GetAgentCreditPreset_AgentCodeIn(_rt.agent_codein).ToList();
                     if (_creditPresetLst != null) {
                         int _rowNum = 1;
                         foreach (GetAgentCreditPreset_AgentCodeInResult _m in _creditPresetLst) {
@@ -4453,7 +4390,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     }
 
-                    List<GetRptMDLabelResult> _mdlabelLst = _dc.GetRptMDLabel(_rt.agent_codein).ToList();
+                    List<GetRptMDLabelResult> _mdlabelLst = _dc_api.GetRptMDLabel(_rt.agent_codein).ToList();
                     if (_mdlabelLst != null) {
                         int _rowNum = 1;
                         foreach (GetRptMDLabelResult _m in _mdlabelLst) {
@@ -4472,7 +4409,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     }
 
-                    List<GetAgentContactCountResult> _agentContactCountLst = _dc.GetAgentContactCount(_rt.agent_codein, "zh-tw").ToList();
+                    List<GetAgentContactCountResult> _agentContactCountLst = _dc_api.GetAgentContactCount(_rt.agent_codein, "zh-tw").ToList();
                     if (_agentContactCountLst != null) {
                         int _rowNum = 1;
                         int _totalContactCount = _agentContactCountLst.Sum(c => (int)c.wConactCount);
@@ -4598,7 +4535,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
         public List<GetAgentSummary_ForAgentDataRptResult> GetAgentDataRpt(string pAgentCodeIn) {
             List<GetAgentSummary_ForAgentDataRptResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
                 result = dc.GetAgentSummary_ForAgentDataRpt("", "", "", "", pAgentCodeIn, "").ToList();
             }
             return result;
@@ -4606,7 +4543,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<GetCreditTran_ForAgentDataRptResult> GetCreditTran_ForAgentDataRpt(string pAgentCodeIn) {
             List<GetCreditTran_ForAgentDataRptResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
                 result = dc.GetCreditTran_ForAgentDataRpt(pAgentCodeIn).ToList();
             }
             return result;
@@ -4614,7 +4551,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<GetAgentYearMonthResult> GetGetAgentYearMonth(string pAgentCodeIn) {
             List<GetAgentYearMonthResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
                 result = dc.GetAgentYearMonth(pAgentCodeIn).ToList();
             }
             return result;
@@ -4622,7 +4559,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<GetRptAgentDataResult> GetRptAgentData(string pAgentCodeIn) {
             List<GetRptAgentDataResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
                 result = dc.GetRptAgentData(pAgentCodeIn).ToList();
             }
             return result;
@@ -4653,7 +4590,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                     if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        using (SUNDataContext _dc = new SUNDataContext(__cs_api)) {
                             _agentInfo_List = _dc.GetAgentByCodeIn(_rp.agent_codein).ToList();
                         }
                         if (_agentInfo_List.Count == 0) {
@@ -4928,7 +4865,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 };
 
-                SUN_GetAgentResult _resultLst = _dc.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
                 if (_resultLst != null) {
 
                     var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo;
