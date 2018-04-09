@@ -255,6 +255,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(obj => obj.IsSelected) == null);
             #endregion Custom Query
 
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
