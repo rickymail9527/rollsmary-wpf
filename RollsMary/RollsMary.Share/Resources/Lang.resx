@@ -27035,7 +27035,7 @@
   <data name="wMDAdjust" xml:space="preserve">
     <value>市場部系數</value>
   </data>
-
-
- 
+  <data name="txtCAGAYAN_MustVoiceCall" xml:space="preserve">
+	  <value>卡卡灣只支援語音投注</value>
+  </data>
 </root>
