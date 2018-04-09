@@ -27,7 +27,7 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
             List<byte[]> wByteFileLst;
             byte[] wBytePhoto;
-            pWatermark = "xxxx";
+
             List<GetDocumentByCategoryTypeResult> LstDCTR = _info.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum);
 
             wByteFileLst = new System.Collections.Generic.List<byte[]>();
@@ -48,9 +48,10 @@ namespace RollsMary.Data.Infos.Report {
 
             string pRefNo = "";
             string pIsPDF = "";
-
+            string pUsrID = "";
             if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
-            if (__valCollect["pIsPDF"] is string) pRefNo = __valCollect["pIsPDF"].ToString();
+            if (__valCollect["pIsPDF"] is string) pIsPDF = __valCollect["pIsPDF"].ToString();
+            if (__valCollect["pUsrID"] is string) pUsrID = __valCollect["pUsrID"].ToString();
 
 
 
@@ -450,12 +451,12 @@ namespace RollsMary.Data.Infos.Report {
                     printOptions.PaperType = PaperType.A4;
 
 
-                    //var ms = new MemoryStream();
-                    //Font font = new System.Drawing.Font("arial", 40);
+                    var ms = new MemoryStream();
+                    Font font = new System.Drawing.Font("arial", 40);
 
-                    //Image img = DrawText("xxx", font, Color.DarkGray, Color.White, 20, 30);
+                    Image img = DrawText(pUsrID, font, Color.DarkGray, Color.GhostWhite, 400, 600);
 
-                    //img.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
+                    img.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
 
 
 
@@ -467,7 +468,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-                    return ExportPDF(__excel);
+                    return ExportPDF(__excel, ms.ToArray());
                 }
 
             } catch (Exception ex) {
@@ -557,8 +558,9 @@ namespace RollsMary.Data.Infos.Report {
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-            //_dtlStyle.ce
+            _dtlStyle.WrapText = true;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
+
 
         }
 
@@ -579,6 +581,7 @@ namespace RollsMary.Data.Infos.Report {
 
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            _dtlStyle.WrapText = true;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
@@ -600,6 +603,7 @@ namespace RollsMary.Data.Infos.Report {
 
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            _dtlStyle.WrapText = true;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
@@ -631,12 +635,12 @@ namespace RollsMary.Data.Infos.Report {
             drawing.TranslateTransform(-((int)width - textSize.Width) / 2, -((int)height - textSize.Height) / 2);
 
             //paint the background
-
-            drawing.Clear(backColor);
+            Color halfTransparentBack = Color.FromArgb(1, backColor.R, backColor.G, backColor.B);
+            drawing.Clear(halfTransparentBack);
 
             //create a brush for the text
-
-            Brush textBrush = new SolidBrush(textColor);
+            Color halfTransparentText = Color.FromArgb(70, textColor.R, textColor.G, textColor.B);
+            Brush textBrush = new SolidBrush(halfTransparentText);
 
             //draw text on the image at center position
 

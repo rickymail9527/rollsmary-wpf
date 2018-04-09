@@ -3306,8 +3306,9 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void ExcelReport() {
-            String strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF[2]",
-                                             "MDAGENTINFO", curRefNo, "N");
+
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
+                                             "MDAGENTINFO", curRefNo, "N", LoginInfo.wUserId);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
@@ -3341,8 +3342,8 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Run_PrintCommand() {
-            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF[2]",
-                                             "MDAGENTINFO", curRefNo, "Y");
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
+                                             "MDAGENTINFO", curRefNo, "Y", LoginInfo.wUserId);
             Call_ActiveReport(strExtend, base.FunctionCd, Lang.RptMDAGENTINFODTL);
             base.Run_PrintCommand();
         }
