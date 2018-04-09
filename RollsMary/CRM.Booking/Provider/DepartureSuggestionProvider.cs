@@ -9,19 +9,18 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     public class DepartureSuggestionProvider : ISuggestionProvider {
+        private static IEnumerable<Option> __departureCityLst { get; set; }
 
-        public DepartureSuggestionProvider() {
-            DepartureCityLst = Helper.Utils.GetLookupList(CRMConstant.City);
+        public void LoadData() {
+            __departureCityLst = Helper.Utils.GetLookupList(CRMConstant.City);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return DepartureCityLst;
+            if (string.IsNullOrWhiteSpace(filter)) return __departureCityLst;
 
-            return DepartureCityLst
-                    .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
+            return __departureCityLst
+                    ?.Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
-
-        public IEnumerable<Option> DepartureCityLst { get; set; }
     }
 }

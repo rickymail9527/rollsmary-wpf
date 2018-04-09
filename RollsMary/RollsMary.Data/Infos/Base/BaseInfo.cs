@@ -1574,6 +1574,23 @@ namespace RollsMary.Data.Infos.Base {
             return _rtnList;
         }
 
+        public List<GetAgentSummaryCredit_UpLvl_V3Result> GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_UpLvl_V3Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_V3Result>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
         public List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result>();
             try {
@@ -1589,6 +1606,22 @@ namespace RollsMary.Data.Infos.Base {
             return _rtnList;
         }
 
+        public List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
         public List<GetAgentSummaryCredit_Dtl_V2Result> GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V2Result>();
             try {
@@ -1603,6 +1636,23 @@ namespace RollsMary.Data.Infos.Base {
             }
             return _rtnList;
         }
+
+        public List<GetAgentSummaryCredit_Dtl_V3Result> GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_Dtl_V3Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V3Result>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentSummaryCredit_Dtl_V3(pRt.pAgentCodeIn, 'Y', pRt.pCreditType, 'Y', pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
 
         public List<GetAgentSummaryCredit_FreezeDtlResult> GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_FreezeDtlResult> _rtnList = new List<GetAgentSummaryCredit_FreezeDtlResult>();
@@ -2473,6 +2523,67 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+
+        public List<GetIOUDialResult> GetIOUDial(GetByRowIdRt_Base pRt, ref string pMsg) {
+            List<GetIOUDialResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetIOUDial(pRt.RowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIOUDialDtlResult> GetIOUDialDtl(GetByRowIdRt_Base pRt, ref string pMsg) {
+            List<GetIOUDialDtlResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetIOUDialDtl(pRt.RowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIOUDialResult> SetIOUDial(SetIOUDialRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetIOUDialResult> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement XML = null;
+                    string _pStrXML = Transform.ToXML<GetIOUDialResult>(pRt.pHdrData).InnerXml;
+                    XML = XElement.Parse(_pStrXML);
+
+
+                    XElement XMLDtl = null;
+                    string _pStrXMLDtl = Transform.ToXML<GetIOUDialDtlResult>(pRt.pDtlData).InnerXml;
+                    XMLDtl = XElement.Parse(_pStrXMLDtl);
+
+
+
+                    _rtnLst = _dc.SetIOUDial(XML, XMLDtl, pRt.pFlowGuid, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnLst;
+                }
+            } catch (Exception _ex) {
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+                AcsUtils.WriteEvtLog("SetIOUDial", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> GetMD_AgentDataAnalysis_V2_Manage_Dinner(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
             List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> _rtnLst = null;
             try {
@@ -2519,6 +2630,36 @@ namespace RollsMary.Data.Infos.Base {
                 AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetRollComboResult> GetRollCombo(GetRollComboRt pRt, ref string pMsg) {
+            List<GetRollComboResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetRollCombo(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsrSMSTel_ByAgentCodeInResult> GetUsrSMSTel_ByAgentCodeIn(GetUsrSMSRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_ByAgentCodeInResult> _rtnList = new List<GetUsrSMSTel_ByAgentCodeInResult>();
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetUsrSMSTel_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUsrSMSTel_ByAgentCodeInResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 

@@ -472,5 +472,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCategoryLst_ByAgentCodeIn")]
         GetAgentCategoryLst_ByAgentCodeInRp GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyPublicIP")]
+        GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCompanyPublicIP")]
+        SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt);
+
+
     }
 }

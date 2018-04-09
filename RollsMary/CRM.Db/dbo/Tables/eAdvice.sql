@@ -15,8 +15,16 @@
     [wUpdDt]          DATETIME2 (7)   NOT NULL,
     [wUpdBy]          BIGINT          NOT NULL,
     [wIsHighPriority] CHAR (1)        CONSTRAINT [DF_eAdvice_wIsHighPirority] DEFAULT ('N') NOT NULL,
+    [wRefNo]          VARCHAR (30)    NULL,
     CONSTRAINT [PK_eAdvice] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
 
+
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eAdvice_01]
+    ON [dbo].[eAdvice]([wAgentCodeIn] ASC);
 

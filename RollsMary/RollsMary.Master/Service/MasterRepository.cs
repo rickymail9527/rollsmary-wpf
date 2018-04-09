@@ -1,20 +1,18 @@
 ﻿using RollsMary.Master.MasterService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Master.Service {
     public class MasterRepository : IMasterRepository {
         private MasterServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MasterServiceClient _client = new MasterServiceClient(_certBaseBinding, ConnectionSet.MasterEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MasterService.IMasterService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IMasterService>(_client);
             return _client;
         }
 
@@ -1033,5 +1031,41 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt)
+        {
+            GetCompanyPublicIPRp _rtn = new GetCompanyPublicIPRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetCompanyPublicIPAsync(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt)
+        {
+            SetCompanyPublicIPRp _rtn = new SetCompanyPublicIPRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = _client.SetCompanyPublicIP(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

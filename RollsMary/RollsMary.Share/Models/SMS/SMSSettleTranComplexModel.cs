@@ -273,5 +273,51 @@ namespace RollsMary.Share.Models.SMS {
         }
 
         public string wWrittenLang { get; set; }
+
+        public string wGrpCommRewardsTtlDtl {
+            get {
+                string _wGrpCommTtlDtl = "";
+                if (wCommStr != "") {
+                    //Multi Store Ttl
+                    List<MultiCurrAmtModel> _multiStoreAmountLst = new List<MultiCurrAmtModel>();
+
+                    string[] _multiCurrAmt = wCommStr.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                    for (int i = 0; i < _multiCurrAmt.Length; i++) {
+                        MultiCurrAmtModel _multiStoretotalAmount = new MultiCurrAmtModel();
+                        string[] _multiCurrAmtLst = _multiCurrAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                        _multiStoretotalAmount.wCurrCode = _multiCurrAmtLst[0];
+                        _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
+                        _multiStoretotalAmount.wLocationCName = _multiCurrAmtLst[2];
+                        _multiStoretotalAmount.wLocationEName = _multiCurrAmtLst[3];
+                        if (_multiStoretotalAmount.wAmount != 0) {
+                            _multiStoreAmountLst.Add(_multiStoretotalAmount);
+                        }
+                    }
+                    if (_multiStoreAmountLst.Count > 0) {
+                        //_t.wMessage = _t.wMessage.Replace("<tagGrpCommTtlDtl>",getMessageByItemCode("tagGrpCommTtlDtl", _t.wWrittenLang));
+                        string _msgStoretttl = "";
+                        string _location = "";
+                        string _locationStr = "";
+                        int count = 0;
+                        foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                            if (count > 0)
+                                _msgStoretttl += Environment.NewLine;
+
+                            _msgStoretttl += Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                            _msgStoretttl += " <wtxt" + _multiStoretotalAmt.wCurrCode + ">";
+                            count++;
+                        }
+                        _wGrpCommTtlDtl += _msgStoretttl;
+                    }
+                }
+
+                return _wGrpCommTtlDtl;
+            }
+        }
+        public string wRewardsRemark {
+            get {
+                return wYearMth + "<wtxtRewardsRemark>";
+            }
+        }
     }
 }

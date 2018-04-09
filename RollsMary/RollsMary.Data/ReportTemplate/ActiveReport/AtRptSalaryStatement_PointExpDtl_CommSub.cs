@@ -49,7 +49,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-            txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
 
         }
 

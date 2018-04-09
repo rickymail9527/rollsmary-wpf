@@ -15,6 +15,7 @@
         public const string POPUPNAMECARD = "POPUPNAMECARD";
 
         public const string IVR = "IVR";
+        public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
@@ -119,6 +120,8 @@
         public const string BOOKINGRESTAURANTDETAIL = "BOOKINGRESTAURANTDETAIL";
         public const string BOOKINGRESTAURANTLIST = "BOOKINGRESTAURANTLIST";
 
+        public const string SERVICEBOOKINGLST = "SERVICEBOOKINGLST";
+
         public const string AIRTICKETPASSENGERINFOLST = "AIRTICKETPASSENGERINFOLST";
         public const string AIRTICKETPASSENGERINFODTL = "AIRTICKETPASSENGERINFODTL";
         public const string CHECKINPRIVATEPLANEPASSENGERINFODTLVIEW = "CHECKINPRIVATEPLANEPASSENGERINFODTLVIEW";
@@ -178,6 +181,7 @@
 
         public const string SETTLEINSTANT = "SETTLEINSTANT";
         public const string SETTLEINSTANTV2 = "SETTLEINSTANTV2";
+        public const string SETTLEINSTANT_V3 = "SETTLEINSTANT_V3";
 
         public const string POPUPREMARK = "POPUPREMARK";
         public const string POPUPCUSTOMERREMARK = "POPUPCUSTOMERREMARK";
@@ -244,9 +248,11 @@
         public const string TRIPDTLRELATE = "TRIPDTLRELATE";
         public const string SERVICE_COUNTER_LOGBOOK = "SERVICE_COUNTER_LOGBOOK";
         public const string SERVICE_COUNTER_RELATIVETOLOGDTBOOK = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
+        public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
 
+        public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -521,6 +527,8 @@
         public const string ROLLINGMONTHLYADJUSTLST = "ROLLINGMONTHLYADJUSTLST";
 
         public const string SETTLEINSTANTSETLST = "SETTLEINSTANTSETLST";
+        public const string SETTLEINSTANTMANAGEMENT = "SETTLEINSTANTMANAGEMENT";
+        public const string SETTLEINSTANTADD = "SETTLEINSTANTADD";
 
         public const string SETTLETRANLST = "SETTLETRANLST";
         public const string SETTLETRANINSTANTLST = "SETTLETRANINSTANTLST";
@@ -543,6 +551,8 @@
         public const string BONUSPOINTSAPPROVE = "BONUSPOINTSAPPROVE";
         public const string CAPITALTRANG_SETTLE = "CAPITALTRANG_SETTLE";
 
+        public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
+        public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -681,9 +691,37 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        //會計什項
+        public const string MISCLST = "MISCLST";
+        public const string MISCDTL = "MISCDTL";
+
+        //會計各館薪金
+        public const string COMPSALARYLST = "COMPSALARYLST";
+        public const string COMPSALARYDTL = "COMPSALARYDTL";
+
+        //薪金調整表
+        public const string INCOMELST = "INCOMELST";
+        public const string INCOMEDTL = "INCOMEDTL";
+
+        //業績分紅
+        public const string INCOMEDIVIDENDLST = "INCOMEDIVIDENDLST";
+        public const string INCOMEDIVIDENDDTL = "INCOMEDIVIDENDDTL";
+
+        //股東分紅比例設定表 
+        public const string BONUSRATESETLST = "BONUSRATESETLST";
+        public const string BONUSRATESETDTL = "BONUSRATESETDTL";
+
+        //支援各館分配表
+        public const string ACCOUNTINGSUPPORTCOMPLST = "ACCOUNTINGSUPPORTCOMPLST";
+        public const string ACCOUNTINGSUPPORTCOMPDTL = "ACCOUNTINGSUPPORTCOMPDTL";
+
         //目標轉碼數
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";
         public const string TARGETROLLINGDTL = "TARGETROLLINGDTL";
+
+        //各項費用管理
+        public const string EXPLST = "EXPLST";
+        public const string EXPDTL = "EXPDTL";
 
         //CRM DASHBOARD
         public const string CRMDASH_AGENTACHIEVE = "CRMDASH_AGENTACHIEVE";
@@ -992,6 +1030,8 @@
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
+        public const string MDAGENTINFODTL = "MDAGENTINFODTL";
+        public const string MDAGENTINFO = "MDAGENTINFO";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";

@@ -9542,6 +9542,12 @@ namespace RollsMary.Store.StoreService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wSourceFxRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotSetAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9995,6 +10001,32 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceCurrCode {
+            get {
+                return this.wSourceCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceCurrCodeField, value) != true)) {
+                    this.wSourceCurrCodeField = value;
+                    this.RaisePropertyChanged("wSourceCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wSourceFxRate {
+            get {
+                return this.wSourceFxRateField;
+            }
+            set {
+                if ((this.wSourceFxRateField.Equals(value) != true)) {
+                    this.wSourceFxRateField = value;
+                    this.RaisePropertyChanged("wSourceFxRate");
                 }
             }
         }

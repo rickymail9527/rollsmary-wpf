@@ -89,10 +89,7 @@
                             </i:Interaction.Behaviors>
                         </TextBox>
                     </StackPanel>
-                    <StackPanel
-                        Margin="0,0,0,5"
-                        Orientation="Horizontal"
-                        Visibility="Collapsed">
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                         <TextBlock
                             Name="txtVoiceCall"
                             Margin="-8,0,0,0"
@@ -102,7 +99,8 @@
                             x:Name="chkIsVoiceCall"
                             VerticalAlignment="Center"
                             VerticalContentAlignment="Center"
-                            Content="">
+                            Content=""
+                            IsEnabled="{Binding EnableVoiceCall}">
                             <CheckBox.IsChecked>
                                 <Binding
                                     Converter="{StaticResource CheckBoxValConverter}"

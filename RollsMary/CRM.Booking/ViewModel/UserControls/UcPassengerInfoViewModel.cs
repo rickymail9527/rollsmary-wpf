@@ -65,6 +65,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         private List<Option> __clientStatusList;
         private ObservableCollection<Option> __airportLst;
         private ObservableCollection<Option> __airLineLst;
+        private Type __paramInDataType;
         #endregion
 
         #region PROPERTY
@@ -406,7 +407,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         private ObservableCollection<GetPersonTravelDocListResult> __personTravelDocListResult;
         public ObservableCollection<GetPersonTravelDocListResult> PersonTravelDocListResult {
-            get { return __personTravelDocListResult; }
+            get { return __personTravelDocListResult ?? (__personTravelDocListResult = new ObservableCollection<GetPersonTravelDocListResult>()); }
             set {
                 Set(() => PersonTravelDocListResult, ref __personTravelDocListResult, value);
                 if (value != null && value.Count == 0) {
@@ -639,6 +640,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
             }
 
+            __paramInDataType = ParamIn.bData.GetType();
             PassengerInfoModel.AdditionalExpenseModel = null;
             IsImageAvailableToShow = true;
             IsDetailEnable = true;
@@ -1239,6 +1241,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 } else {
                     ParamIn.bData = _ucPassengerInfoModel;
                 }
+
+                __paramInDataType = ParamIn.bData.GetType();
 
                 if (!ParamIn.IsDirty)
                     ParamIn.IsDirty = CheckChanges();
@@ -2005,20 +2009,21 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private async void EditClient() {
-            var _rt = new GetPersonRt() {
-                pwAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString(),
-                pwAgentCode = "",
-                pwCName = ClientData == null ? null : ClientData.wCName,
-                pwRole = "",
-                pwStatus = ' ',
-                pwLangCd = LoginInfo.wUsrSysLang,
-                pwIsCompanyAgentCode = false,
+            var _rt = new GetPersonAuthRt() {
+                pAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString(),
+                pAgentCode = "",
+                pCName = ClientData?.wCName,
+                pRole = "",
+                pStatus = ' ',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetPersonAuth(_rt);
 
-            if (_rp.msg == "OK") {
+            if (_rp != null && _rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 GetPersonAuth_BookingResult data = new GetPersonAuth_BookingResult();
                 if (ClientData != null) {
                     data = _rp.wLst.Where(ls => ls.RowID == ClientData.RowID).FirstOrDefault();
@@ -2054,6 +2059,9 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                 if (PersonTravelDocListResult.Where(p => p.IsSelected == "Y") != null && PersonTravelDocListResult.Where(p => p.IsSelected == "Y").ToList().Count > 1)
                     IsAllTravelDocSelected = PersonTravelDocListResult.Where(p => p.IsSelected == "Y").ToList().Count == PersonTravelDocListResult.Count ? "Y" : "N";
+
+                SelectedClient = ClientProvider.ClientLst.FirstOrDefault(item => item.KeyID == ClientId);
+                this.ClientData.wCName = SelectedClient?.Title;
             }
         }
 
@@ -2085,7 +2093,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             _getPassengerDetailsResult.wEName = ClientData.wEName;
             _getPassengerDetailsResult.wBirthdate = ClientData.wBirthdate;
             _getPassengerDetailsResult.wNickname = ClientData.wNickname;
-            _getPassengerDetailsResult.wPersonRole = ClientData.wRoleName;
+            _getPassengerDetailsResult.wPersonRole = SysInfo.mCRMDBLookup?.Where(item => item.wType == "PERSON_ROLE").FirstOrDefault(item => item.wCode == ClientData.wRole)?.wTitle;
             _getPassengerDetailsResult.wGender = ClientData.wGender;
             _getPassengerDetailsResult.wExpiryDt = PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt;
             // Keep original action for air ticket / heli identification
@@ -2378,14 +2386,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             SelectedImageList = new ObservableCollection<ImageExtension>();
 
             var _rt = new GetPersonRt {
-                pwAgentCodeIn = wAgentCodeIn,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = 'A',
-                pwLangCd = LoginInfo.wUsrSysLang,
-                pwIsCompanyAgentCode = false,
+                pAgentCodeIn = wAgentCodeIn,
+                pCName = null,
+                pRole = null,
+                pStatus = 'A',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -2395,7 +2402,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
 
             if (ParamIn.bRowID != 0) {
-                if (ParamIn.bData != null && (ParamIn.bData.GetType() == typeof(UcPassengerInfoModel) || ParamIn.bData.GetType() == typeof(List<UcPassengerInfoModel>))) {
+                if (__paramInDataType != null && (__paramInDataType == typeof(UcPassengerInfoModel) || __paramInDataType == typeof(List<UcPassengerInfoModel>))) {
                     long _personRid = 0;
                     if (PassengerInfoLst?.FirstOrDefault()?.GetPassengerDetailsResult != null)
                         _personRid = PassengerInfoLst.FirstOrDefault().GetPassengerDetailsResult.wPersonRid;

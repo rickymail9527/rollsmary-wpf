@@ -10,29 +10,26 @@ using System.Linq;
 using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
-
-    internal class TravelPackageTypeSuggestionProvider : ISuggestionProvider {
-
-        public TravelPackageTypeSuggestionProvider() {
-            var respository = new BookingRepository();
-            ObservableCollection<Option> List = new ObservableCollection<Option>();
-            var response = respository.GetTravelPackageTypeLst(new GetTravelPackageTypeLstRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageSize = int.MaxValue, bPageNum = 1, bIp = LoginInfo.wCurrentIp });
-            List.Add(new Option { Title = string.Empty, Key = string.Empty });
-            if (response.msg.Equals("OK") && response.wRecordCount > 0) {
-                foreach (var result in response.wLst)
-                    List.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+    public class TravelPackageTypeSuggestionProvider : ISuggestionProvider {
+        private static IEnumerable<Option> __travelPackageTypeLst;
+        public void LoadData() {
+            var repository = new BookingRepository();
+            var list = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
+            var rsponse = repository.GetTravelPackageTypeLst(new GetTravelPackageTypeLstRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageSize = int.MaxValue, bPageNum = 1, bIp = LoginInfo.wCurrentIp });
+            if (rsponse?.msg == "OK" && rsponse.wLst?.Length > 0) {
+                foreach (var item in rsponse.wLst)
+                    list.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
             }
-            TravelPackageTypeLst = List;
+
+            __travelPackageTypeLst = list;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return TravelPackageTypeLst;
+            if (string.IsNullOrWhiteSpace(filter)) return __travelPackageTypeLst;
 
-            return TravelPackageTypeLst
-                    .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
+            return __travelPackageTypeLst
+                    ?.Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
-
-        public IEnumerable<Option> TravelPackageTypeLst { get; set; }
     }
 }

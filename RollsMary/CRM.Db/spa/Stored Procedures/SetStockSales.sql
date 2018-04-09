@@ -78,7 +78,7 @@ AS
                             )
                 BEGIN			                    
                     ;
-                    SET @pErrMsg=dbo.fnGetErroMsg('2002','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
                     THROW 70002, @pErrMsg, 1;
                 END;
 
@@ -89,7 +89,7 @@ AS
                                                                          AND ds.RecordState = 'I' )
                 BEGIN
              ;
-                    SET @pErrMsg=dbo.fnGetErroMsg('2006','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2006','zh-TW');
                     THROW 50001, @pErrMsg, 1;
                 END;
 

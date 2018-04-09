@@ -218,6 +218,9 @@
         public const string SMS_CRM_TOURGUIDEBOOKING_REFUND = "SMS_CRM_TOURGUIDEBOOKING_REFUND";
         public const string SMS_CRM_TOURGUIDEBOOKING_REMINDER = "SMS_CRM_TOURGUIDEBOOKING_REMINDER";
 
+        //庫存
+        public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_TEL = "SMS_PLACE_POTENTIAL_FOREIGN_TEL";
@@ -248,15 +251,18 @@
 
         //SunPeople越南峴港內部訊息優化 越南場面電投
         public const string SMS_PLACE_LOCATION_TEL = "SMS_PLACE_LOCATION_TEL";
-		
-		//針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
+
+        //針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
         public const string SMS_IOUWARN_ONEDAYTOOVERDUE = "SMS_IOUWARN_ONEDAYTOOVERDUE";
+
+        //越南禮遇金
+        public const string SMS_MONTH_END_SETTLE_REWARDS = "SMS_MONTH_END_SETTLE_REWARDS";
+        public const string SMS_MONTH_END_SETTLE_CANCEL_REWARDS = "SMS_MONTH_END_SETTLE_CANCEL_REWARDS";
 
         //2018-03-22 R#45990,OP#16177,Feature 新開戶及新會籍SMS， 介紹助理部分
         public const string SMS_INTRODUCE_FOLLOWSTAFF = "SMS_INTRODUCE_FOLLOWSTAFF";
         public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3";
         public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9";
         public const string SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3";
-
     }
 }

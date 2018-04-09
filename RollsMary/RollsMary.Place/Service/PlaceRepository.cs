@@ -1,21 +1,19 @@
 ﻿using RollsMary.Place.PlaceService;
 using RollsMary.Share;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Model;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Place.Service {
     public class PlaceRepository : IPlaceRepository {
         private PlaceServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             PlaceServiceClient _client = new PlaceServiceClient(_certBaseBinding, ConnectionSet.PlaceEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<IPlaceService>.Configure(_client);
+            Utils.ConfigureCustomBinding<IPlaceService>(_client);
             return _client;
         }
 

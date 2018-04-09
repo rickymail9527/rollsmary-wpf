@@ -40,6 +40,8 @@
 
 
 
+
+
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'refer to LookUp.HELICOPTER_BOOKING_LOCATION', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingHeli', @level2type = N'COLUMN', @level2name = N'wBookingLocation';
 
@@ -82,4 +84,9 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'LookUp Tabl
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Additional expenses for services: e.g. Handling fee for correction of tickets ', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingHeli', @level2type = N'COLUMN', @level2name = N'wAdditionalExp';
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingHeli_01]
+    ON [dbo].[eBookingHeli]([wBookingRid] ASC);
 

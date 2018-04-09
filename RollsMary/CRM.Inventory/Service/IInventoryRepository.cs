@@ -1,5 +1,4 @@
 ﻿using CRM.Inventory.InventoryService;
-using RollsMary.Share.Global.Constants;
 using System.Threading.Tasks;
 
 namespace CRM.Inventory.Service {
@@ -54,6 +53,7 @@ namespace CRM.Inventory.Service {
 
         #region Stock Adjustment Management
         Task<GetStockAdjustmentLstRp> GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt pRt);
+        GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt);
         GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt pRt);
         GetStockAdjustmentDtlRp GetStockAdjustmentDtl(GetStockAdjustmentDtlRt pRt);
         GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt pRt);

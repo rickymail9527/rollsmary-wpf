@@ -128,7 +128,8 @@ namespace RollsMary.Agent.ViewModel {
         private ObservableCollection<GetAgentSummaryCredit_UpLvlResult> __agentSummaryCredit_Summary_UpLv = new ObservableCollection<GetAgentSummaryCredit_UpLvlResult>();
         private ObservableCollection<AgentSummaryCreditInfoModel> __agentSummaryCreditInfoDataList = new ObservableCollection<AgentSummaryCreditInfoModel>();
         private List<GetAgentSummaryCredit_UpLvl_DtlResult> __agentSummaryCredit_UpLvl_Dtl_Filter = new List<GetAgentSummaryCredit_UpLvl_DtlResult>();
-        private ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result> __agentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result>();
+
+        private ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> __agentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result>();
         private ObservableCollection<GetAgentSummary_RollingAmtResult> __agentSummary_RollingAmtDataList = new ObservableCollection<GetAgentSummary_RollingAmtResult>();
         private ObservableCollection<GetCustomer_UserControlResult> __customerDataList_All = new ObservableCollection<GetCustomer_UserControlResult>();
         private ObservableCollection<GetCustomer_UserControlResult> __customerDataList = new ObservableCollection<GetCustomer_UserControlResult>();
@@ -178,6 +179,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private List<GetAgentIdentityLstResult> AgentIdentityLstData = new List<GetAgentIdentityLstResult>();
 
+        private List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result> data;
 
         private Visibility __IsNoPlan = Visibility.Collapsed;
         public Visibility IsNoPlan { get { return __IsNoPlan; } set { Set(() => IsNoPlan, ref __IsNoPlan, value); } }
@@ -241,6 +243,7 @@ namespace RollsMary.Agent.ViewModel {
             NewAuthorizeCommand = new RelayCommand(OnNewAuthorizeCommand);
             AddNewIOUCommand = new RelayCommand(OnAddNewIOUCommand);
             SettleTranCommand = new RelayCommand(OnSettleTranCommand);
+            SettleTran_V3Command = new RelayCommand(OnSettleTran_V3Command);
             CreateLIMOBookingCommand = new RelayCommand(OnCreateLIMOBookingCommand);
             AddNewExpCommand = new RelayCommand(OnAddNewExpCommand);
             EditCreditCommand = new RelayCommand(OnEditCreditCommand);
@@ -287,6 +290,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand NewAuthorizeCommand { get; private set; }
         public RelayCommand AddNewIOUCommand { get; private set; }
         public RelayCommand SettleTranCommand { get; private set; }
+        public RelayCommand SettleTran_V3Command { get; private set; }
         public RelayCommand CreateLIMOBookingCommand { get; private set; }
         public RelayCommand AddNewExpCommand { get; private set; }
         public RelayCommand EditCreditCommand { get; private set; }
@@ -445,9 +449,27 @@ namespace RollsMary.Agent.ViewModel {
                 return __AgentAuth_SelectionChangedCommand;
             }
         }
+
         #endregion commands
 
         #region getters and setters
+
+
+        private string __SelectedCurrency = "HKD";
+        public string SelectedCurrency {
+            get {
+                return __SelectedCurrency;
+            }
+            set {
+                Set(() => SelectedCurrency, ref __SelectedCurrency, value);
+                __SelectedCurrencyCHINESE = Share.Global.OptionLst.CurrCodeLst.Options.Where(p => p.Key == value.ToString()).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                Load_AgentSummary_CreditInfo_V3(__SelectedCurrency);
+            }
+        }
+
+        private string __SelectedCurrencyCHINESE = "港幣";
+        public string SelectedCurrencyCHINESE { get { return __SelectedCurrencyCHINESE; } set { Set(() => SelectedCurrencyCHINESE, ref __SelectedCurrencyCHINESE, value); } }
+
 
         private string __AgentCode;
         public string AgentCode { get { return __AgentCode; } set { Set(() => AgentCode, ref __AgentCode, value); } }
@@ -1748,8 +1770,12 @@ namespace RollsMary.Agent.ViewModel {
 
         public List<GetAgentSummaryCredit_UpLvl_DtlResult> AgentSummaryCredit_UpLvl_Dtl_Filter { get { return __agentSummaryCredit_UpLvl_Dtl_Filter; } set { Set(() => AgentSummaryCredit_UpLvl_Dtl_Filter, ref __agentSummaryCredit_UpLvl_Dtl_Filter, value); } }
 
-        //<!--信貸額概況 CreditStatus V2-->
-        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2 { get { return __agentSummaryCredit_Summary_UpLv_V2; } set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); } }
+
+
+        public ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit_Summary_UpLv_V3 {
+            get { return __agentSummaryCredit_Summary_UpLv_V3; }
+            set { Set(() => AgentSummaryCredit_Summary_UpLv_V3, ref __agentSummaryCredit_Summary_UpLv_V3, value); }
+        }
 
         //<!--信貸額概況 CreditStatus--> For Popup
         public ObservableCollection<GetAgentSummaryCredit_UpLvlResult> PopCredit_Summary { get { return __PopCredit_Summary; } set { Set(() => PopCredit_Summary, ref __PopCredit_Summary, value); } }
@@ -1805,15 +1831,26 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private string __CreditStatusItemV2 = "ALL";
+        //private string __CreditStatusItemV2 = "ALL";
 
-        public string CreditStatusItemV2 {
-            get { return __CreditStatusItemV2; }
+        //public string CreditStatusItemV2 {
+        //    get { return __CreditStatusItemV2; }
+        //    set {
+        //        Set(() => CreditStatusItemV2, ref __CreditStatusItemV2, value);
+        //        Load_AgentSummary_CreditInfo_V2();
+        //    }
+        //}
+
+        private string __CreditStatusItemV3 = "ALL";
+
+        public string CreditStatusItemV3 {
+            get { return __CreditStatusItemV3; }
             set {
-                Set(() => CreditStatusItemV2, ref __CreditStatusItemV2, value);
-                Load_AgentSummary_CreditInfo_V2();
+                Set(() => CreditStatusItemV3, ref __CreditStatusItemV3, value);
+                Load_AgentSummary_CreditInfo_V3();
             }
         }
+
 
         private bool __btnCreditStatusUpLvSummary = false;
 
@@ -1955,6 +1992,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private CheckAgentIVRResultModel __CheckAgentIVRResult = new CheckAgentIVRResultModel();
         public CheckAgentIVRResultModel CheckAgentIVRResult { get { return __CheckAgentIVRResult; } set { Set(() => CheckAgentIVRResult, ref __CheckAgentIVRResult, value); } }
+
         #endregion getters and setters
 
         #region public functions
@@ -1971,6 +2009,8 @@ namespace RollsMary.Agent.ViewModel {
                         GetAgentSummaryRt = new GetAgentSummaryRt();
                     }
                     GetAgentSummaryRt.pAgentCodeIn = _agentCodeIn;
+
+
 
 
                     _isCorrectParam = true;
@@ -2175,6 +2215,14 @@ namespace RollsMary.Agent.ViewModel {
                     pType = ""
                 });
 
+
+                if (GetAgentSummaryRt.pAgentCodeIn != LoginInfo.wIOUCallingList_AgentCodeIn)
+                    LoginInfo.wIOUCallingList_RowID = 0;
+
+                LoginInfo.wIsMDAgent = "N";
+                LoginInfo.wIOUCallingList_AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
+
                 await Task.WhenAll(_Task_agentSummaryRp, _Task_agentAuthRp);
 
                 GetAgentSummaryRp _agentSummaryRp = await _Task_agentSummaryRp;
@@ -2199,6 +2247,8 @@ namespace RollsMary.Agent.ViewModel {
                         AgentCode = GetAgentSummaryRt.pAgentCode;
                         AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                         ShowMDBoss = _rtn.wIsShowMDBoss == "Y" ? true : false;
+                        LoginInfo.wIsMDAgent = _rtn.wIsMDAgent;
+
                         Load_AgentMDBoss(_rtn.wAgentCodeIn);
 
                         Load_LookUp();
@@ -2266,6 +2316,7 @@ namespace RollsMary.Agent.ViewModel {
                                 VisEditCredit = VisNewUnderAgent = Visibility.Visible;
                             } else {
                                 VisSettleTranInstant = Visibility.Visible;
+                                VisSettleTranInstant_V3 = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" ? Visibility.Visible : Visibility.Collapsed;
                             }
                         } else if (AgentSummaryData.wType == "STORE") {
                             VisEditAgent = VisWithdrawChipBook = Visibility.Visible;
@@ -3329,27 +3380,51 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private async void Load_AgentSummary_CreditInfo_V2() {
+        //private async void Load_AgentSummary_CreditInfo_V2() {
+        //    IsCreditStatus_V2Busy = true;
+        //    try {
+        //        string _wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+
+        //        Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt()
+        //        { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV2.First() };
+
+        //        Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+
+        //        AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+
+        //        AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
+
+        //    } catch (Exception) {
+        //        AgentSummaryCredit_Summary_UpLv_V2 = null;
+
+        //        ShowMessage(DialogType.Error, Lang.global_msgError);
+        //    } finally {
+        //        IsCreditStatus_V2Busy = false;
+        //    }
+        //}
+
+        private async void Load_AgentSummary_CreditInfo_V3(string pCurrency = "HKD") {
             IsCreditStatus_V2Busy = true;
             try {
                 string _wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
 
-                Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV2.First() };
+                Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV3.First(), pCurrCode = pCurrency };
 
-                Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+                Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _u = await GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
 
-                AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+                AgentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result>(_u.wLst);
 
-                AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
+                AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn.Equals(_wAgentCodeIn)).FirstOrDefault(x => x.wShowRemarkBtn = false);
 
             } catch (Exception) {
-                AgentSummaryCredit_Summary_UpLv_V2 = null;
+                AgentSummaryCredit_Summary_UpLv_V3 = null;
 
                 ShowMessage(DialogType.Error, Lang.global_msgError);
             } finally {
                 IsCreditStatus_V2Busy = false;
             }
         }
+
 
         private async void LoadDLAgentExpCredit() {
             GetDLAgentExpCreditRt _rt = new AgentService.GetDLAgentExpCreditRt() {
@@ -3890,6 +3965,10 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void OnSettleTran_V3Command() {
+            CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3View", ViewModelCode.SETTLEINSTANT, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bData = UcTopDateVM.wYearMth }, ActionType.EDIT);
+        }
+
         private void OnCreateLIMOBookingCommand() {
             CreatePopup("RollsMary.Others.dll", "RollsMary.Others.View.LIMOBookingView", "", new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn }, true, ActionType.NONE);
         }
@@ -4216,7 +4295,35 @@ namespace RollsMary.Agent.ViewModel {
                          new ModelBase() { bRt = GetAgentSummaryRt },
                          ActionType.SWITCH);
         }
+
+        private string GetCurrencySummary(List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result> pdata) {
+            var result = pdata.GroupBy(d => d.wCurrCode).Select(
+            g => new {
+                Key = g.Select(s => s.wCurrCode).First(),
+                Value = Convert_10K(g.Sum(s => s.wAmountOrg))
+            });
+
+            string currencySummary = Lang.txtDetailInfo + " (";
+
+            int countResult = 1;
+            foreach (var item in result) {
+                string currencyChinese = CurrCodeLst.Options.Where(p => p.Key == item.Key.ToString()).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+
+                if (result.Count() == countResult)
+                    currencySummary += currencyChinese + ":" + item.Value;
+                else
+                    currencySummary += currencyChinese + ":" + item.Value + ", ";
+                countResult++;
+            }
+
+            return currencySummary + ")";
+        }
+
+
+
         #endregion private functions
+
+
 
         //======================= Version 2============================
 
@@ -4369,6 +4476,9 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility _VisSettleTranInstant = Visibility.Collapsed;
         public Visibility VisSettleTranInstant { get { return _VisSettleTranInstant; } set { Set(() => VisSettleTranInstant, ref _VisSettleTranInstant, value); } }
+
+        private Visibility _VisSettleTranInstant_V3 = Visibility.Collapsed;
+        public Visibility VisSettleTranInstant_V3 { get { return _VisSettleTranInstant_V3; } set { Set(() => VisSettleTranInstant_V3, ref _VisSettleTranInstant_V3, value); } }
 
         private Visibility _VisCreateLIMO = Visibility.Collapsed;
         public Visibility VisCreateLIMO { get { return _VisCreateLIMO; } set { Set(() => VisCreateLIMO, ref _VisCreateLIMO, value); } }
@@ -4542,10 +4652,15 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "CREDITSTATUS_V2":
                     if (!IsShowCreditStatus_V2Dtl) {
-                        Load_AgentSummary_CreditInfo_V2();
+                        Load_AgentSummary_CreditInfo_V3();
                     }
                     IsShowCreditStatus_V2Dtl = !IsShowCreditStatus_V2Dtl;
                     break;
+
+
+
+
+
             }
         }
 
@@ -4663,8 +4778,8 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wForeignCapitalAmt = new GridViewColumn { Header = Lang.wForeignCapitalAmt, DisplayMemberBinding = new Binding("wForeignCapitalAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.wCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.txtIOU10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wPendingAmount = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.wtxtDiscount + SelectedCurrencyCHINESE + Lang.txtIOU10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wPendingAmount = new GridViewColumn { Header = Lang.wtxtDiscount + SelectedCurrencyCHINESE + Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding_TextAmt = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wRealDeduction = new GridViewColumn { Header = Lang.wDeduct_10K, DisplayMemberBinding = new Binding("wRealDeduction") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -4799,6 +4914,11 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wRefNoBPlay = new GridViewColumn { Header = Lang.global_txtBPlayRefNo2, DisplayMemberBinding = new Binding("wRefNoBPlay") };
             GridViewColumn _Col_wTopAmt = new GridViewColumn { Header = Lang.global_txtCapLimitAmt, DisplayMemberBinding = new Binding("wTopAmt") };
 
+            //GetAgentSummaryCredit_UpLvl_V3
+            GridViewColumn _Col_wAmountOrg = new GridViewColumn { Header = Lang.OriginalBorrowAmount, DisplayMemberBinding = new Binding("wAmountOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wOutstandingOrg = new GridViewColumn { Header = Lang.OriginalOutstanding, DisplayMemberBinding = new Binding("wOutstandingOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
+
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -4818,6 +4938,11 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
                     _GridView.Columns.Add(_Col_wRefNo);
+
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wAmountOrg);
+                    _GridView.Columns.Add(_Col_wOutstandingOrg);
+
                     _GridView.Columns.Add(_Col_wIOUType);
                     _GridView.Columns.Add(_Col_wOutstanding);
                     _GridView.Columns.Add(_Col_wRealDeduction);
@@ -7332,6 +7457,11 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     break;
 
+                case "PopMarkerCalculator":
+                    CreatePopup(typeof(View.Popup.PopupMarkerCalculatorView), "", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn },
+                          true, ActionType.NONE, true, true, true, ScrollBarVisibility.Auto);
+                    break;
+
             }
             #endregion Call Popup
 
@@ -7613,6 +7743,9 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wBorrower);
                     _GridView.Columns.Add(_Col_wRealCustName);
                     _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wAmountOrg);
+                    _GridView.Columns.Add(_Col_wOutstandingOrg);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);
                     _GridView.Columns.Add(_Col_wHoldIOUAmount);
@@ -7683,6 +7816,9 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_SettlementDate);
                     _GridView.Columns.Add(_Col_wBorrower);
                     _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wAmountOrg);
+                    _GridView.Columns.Add(_Col_wOutstandingOrg);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);
                     _GridView.Columns.Add(_Col_wRemark);
@@ -7722,7 +7858,7 @@ namespace RollsMary.Agent.ViewModel {
                         pCol = _DevGridCol,
                         pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
                             pAgentCodeIn = _pValue,
-                            pCreditType = CreditStatusItemV2.First()
+                            pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_Sum > 0)),
                         pTitle = Lang.txtDetailInfo,
                         pKeyFieldName = "wAgentCodeIn",
@@ -7735,7 +7871,7 @@ namespace RollsMary.Agent.ViewModel {
                         pCol = _DevGridCol,
                         pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
                             pAgentCodeIn = _pValue,
-                            pCreditType = CreditStatusItemV2.First()
+                            pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_OD_Sum > 0)),
                         pTitle = Lang.txtDetailInfo,
                         pKeyFieldName = "wAgentCodeIn",
@@ -7748,7 +7884,7 @@ namespace RollsMary.Agent.ViewModel {
                         pCol = _DevGridCol,
                         pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
                             pAgentCodeIn = _pValue,
-                            pCreditType = CreditStatusItemV2.First()
+                            pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_NSettle > 0)),
                         pTitle = Lang.txtDetailInfo,
                         pKeyFieldName = "wAgentCodeIn",
@@ -7761,7 +7897,7 @@ namespace RollsMary.Agent.ViewModel {
                         pCol = _DevGridCol,
                         pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
                             pAgentCodeIn = _pValue,
-                            pCreditType = CreditStatusItemV2.First()
+                            pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_Store > 0)),
                         pTitle = Lang.txtDetailInfo,
                         pKeyFieldName = "wAgentCodeIn",
@@ -7811,10 +7947,12 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_SO_IOUNotExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "SO", "N").wLst);
+
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "SO", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7826,10 +7964,12 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_SO_IOUNotExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "SO", "N").wLst);
+
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "SO", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7841,10 +7981,12 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CREDITAMTU_IOUNotExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "IOU", "N").wLst);
+
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "IOU", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7856,10 +7998,12 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CREDITAMTU_IOUNotExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "IOU", "N").wLst);
+
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "IOU", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7871,10 +8015,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CASHTYPECH_IOUNotExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "CH", "N").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "CH", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7886,10 +8031,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_SO_IOUExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "SO", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "SO", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7901,10 +8047,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_SO_IOUExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "SO", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "SO", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7916,10 +8063,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CREDITAMTU_IOUExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "IOU", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "IOU", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7931,10 +8079,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CREDITAMTU_IOUExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "IOU", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "IOU", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7946,10 +8095,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CASHTYPECH_IOUExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "CH", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "CH", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7961,10 +8111,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_SO_IOU":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "SO", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "SO", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7976,10 +8127,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_SO_IOU_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "SO", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "SO", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -7991,10 +8143,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CREDITAMTU_IOU":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "IOU", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "IOU", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8006,10 +8159,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CREDITAMTU_IOU_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "IOU", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "IOU", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8021,10 +8175,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_CASHTYPECH_IOU":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "CH", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "CH", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8036,10 +8191,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUNotExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "N").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8051,10 +8207,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUNotExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "N").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8066,26 +8223,29 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUNotExpired_Loan":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "N_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "N_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUNotExpired_Loan_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "N_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "N_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUNotExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "N").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8097,10 +8257,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUNotExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "N").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "N").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8112,26 +8273,29 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUNotExpired_Loan":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "N_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "N_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUNotExpired_Loan_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "N_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "N_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8143,10 +8307,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8157,26 +8322,29 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOUExpired_Loan":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "OD_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "OD_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOUExpired_Loan_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "OD_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "OD_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUExpired":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8188,10 +8356,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUExpired_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "OD").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "OD").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8202,26 +8371,29 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOUExpired_Loan":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "OD_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "OD_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOUExpired_Loan_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "OD_L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "OD_L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOU":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8233,10 +8405,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_FOREIGN_IOU_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8247,53 +8420,60 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOU_Loan":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOU_Loan_p":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOU_Store":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "STORE").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "STORE").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOU_Store_p":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "STORE").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "STORE").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOU_NSettle":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "F", "NS").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "F", "NS").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_FOREIGN_IOU_NSettle_p":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "F", "NS").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "F", "NS").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOU":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8305,10 +8485,11 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "Dev_PopCS_CI_OPERATE_IOU_p":
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "ALL").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "ALL").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
 
                     //CreatePopup_DevGrid(new PopupDevGridModel() {
@@ -8319,45 +8500,51 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOU_Loan":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOU_Loan_p":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "L").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "L").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOU_Store":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "STORE").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "STORE").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOU_Store_p":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "STORE").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "STORE").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOU_NSettle":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'Y', "Y", "NS").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'Y', "Y", "NS").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
                 case "Dev_PopCS_CI_OPERATE_IOU_NSettle_p":      // Loan
+                    data = new List<Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(_pValue, 'N', "Y", "NS").wLst);
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
-                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(_pValue, 'N', "Y", "NS").wLst),
-                        pTitle = Lang.txtDetailInfo
+                        pDataSet = data.Cast<object>().ToList(),
+                        pTitle = GetCurrencySummary(data)
                     });
                     break;
             }
@@ -8373,6 +8560,17 @@ namespace RollsMary.Agent.ViewModel {
                 pMode = pMode
             });
         }
+
+        private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V3(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
+            return GetAgentSummaryCredit_UpLvl_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pIsUpAgent = pIsUpAgent,
+                pType = pType,
+                pMode = pMode,
+                pCurrCode = SelectedCurrency
+            });
+        }
+
 
         private async void Load_CustomerChipTranInfo() {
             //string _year = PeriodDateTime.ToString("yyyy");

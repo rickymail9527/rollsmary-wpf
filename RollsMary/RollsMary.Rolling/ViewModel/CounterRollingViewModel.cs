@@ -2156,6 +2156,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 NationModel _nationModel = new NationModel();
                 if (IsSysEnableNationVM &&
+                    UcAgentVM.AgentData.wIsOtherLineGrp != 'Y' &&
                             (
                                 _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ||
                                 _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ||

@@ -1,4 +1,65 @@
 ﻿==============================================================================================
+OP#17287, API : SUNMD API 加 GetManagementMonitorList, GetManagementCategory 及對應的SP修正, David, 22/03/2018
+SP: 
+spq.GetManagementMonitorListV3
+==============================================================================================
+OP#17356 [場面管理] 有效接觸時間改為一小時內
+spq.spa.SetCounterRollingCheckOut
+
+OP#17568 [市場部系統] 不能顯示NICKNAME Carey, 27/03/2018
+spq.GetTeamList_Base
+
+OP#15334 [市場部系統]客戶背景資料報告 Carey, 27/03/2018
+Table:
+dbo.eAgentMD
+dbo.eAgentMDInfo
+dbo.eAgentMDCompInfo
+dbo.eAgentMDOtherInfo
+dbo.eAgentMDTel
+SP:
+spa.SetEAgentMD
+spa.SetEAgentMDInfo
+spa.SetEAgentMDCompInfo
+spa.SetEAgentMDOtherInfo
+spa.SetEAgentMDTel
+spa.SetProcessEAgentMD
+spq.GetAgentMDTel
+spq.GetEAgentMDCompInfo
+spq.GetEAgentMDInfo
+spq.GetEAgentMDLst
+spq.GetEAgentMDOtherInfo
+==============================================================================================
+OP#17313, [市場部系統] 接觸次數 數據統計修改 (管理層 View+Sales View), David, 27/03/2018
+SP: 
+spq.GetMD_AgentDataAnalysis_V2_Top_Contact
+spq.GetMD_AgentDataAnalysis_V2_Contact
+==============================================================================================
+OP#17351, [市場部系統] 5個KPI 要加入到 部門組別管理/組員列表, David, 27/03/2018
+SP: 
+spq.GetMDTeamList_MDD_V2
+spq.GetMDTeamMemberList_MDD_V2
+==============================================================================================
+OP#17287, API : SUNMD API 加 GetManagementMonitorList, GetManagementCategory 及對應的SP修正, David, 22/03/2018
+SP: 
+apiGet.SUNMD_GetManagementCategory
+==============================================================================================
+OP#17312, [市場部系統] 約會／飯局計算 修改, David, 22/03/2018
+SP:
+[spq].[GetMD_AgentDataAnalysis_V2_Manage_Dinner]
+[spq].[GetMD_AgentDataAnalysis_V2_Manage_Meeting]
+==============================================================================================
+OP#17287, API : SUNMD API 加 GetManagementMonitorList, GetManagementCategory 及對應的SP修正, David, 19/03/2018
+SP: 
+spq.GetManagementMonitorListV3
+==============================================================================================
+OP#16939, 最高本金開場報表, David, 08/03/2018
+SP: 
+spq.GetRptMaxRollingKey
+==============================================================================================
+OP#16852, OP#16853, MD戶口接觸報表 優化, MD KPI (戶口預約成立記錄) ISUUE, David, 05/03/2018
+SP: 
+spq.GetRptMDContactNotes
+==============================================================================================
 OP#16382, KPI管理報表加入 "己回M轉碼數", David, 14/02/2018
 SP: 
 spq.GetRptMDKPI_Manage

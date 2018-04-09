@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.CRMDataContext
     #endregion
 		
 		public CRMDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.CRMConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.CRMConnectionString2, mappingSource)
 		{
 			OnCreated();
 		}

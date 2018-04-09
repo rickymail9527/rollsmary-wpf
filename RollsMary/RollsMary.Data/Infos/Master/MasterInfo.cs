@@ -1768,5 +1768,57 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+
+        public List<GetCompanyPublicIPResult> GetCompanyPublicIPLst(GetCompanyPublicIPRt pRt, ref string pMsg)
+        {
+            List<GetCompanyPublicIPResult> _rtnList = null;
+            try
+            {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompanyPublicIP(pRt.wRowID, pRt.wCompNo, pRt.wSitePublicIP, pRt.wStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            }
+            catch (System.Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetCompanyPublicIPResult> SetCompanyPublicIPLst(SetCompanyPublicIPRt pRt, ref int? pErrCode, ref string pMsg)
+        {
+            List<SetCompanyPublicIPResult> _rtnLst = null;
+            try
+            {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompanyPublicIPResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetCompanyPublicIP(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode))
+                {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            }
+            catch (System.Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+
     }
 }

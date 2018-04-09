@@ -24,6 +24,7 @@ AS
 		
         WITH    cteData
                   AS ( SELECT   a.RowID ,
+                                a.wRefNo ,
                                 a.wAim ,
                                 a.wDate ,
                                 a.wAgentCodeIn ,

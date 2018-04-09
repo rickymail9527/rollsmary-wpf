@@ -27,12 +27,12 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetShowTicketBooking")]
-        GetShowTicketBookingInfoRp GetShowTicketBooking(GetShowTicketBookingLstRt pRt);
+        GetBookingShowTicketRp GetShowTicketBooking(GetBookingShowTicketRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetShowTicketBookingLst")]
-        GetShowTicketBookingLstRp GetShowTicketBookingLst(GetShowTicketBookingLstRt pRt);
+        GetBookingShowTicketLstRp GetShowTicketBookingLst(GetBookingShowTicketLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -372,22 +372,7 @@ namespace CRM.Wcf.Interfaces {
 
         #endregion
 
-        #region FerryBooking
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryRecord")]
-        GetBookingFerryRp GetBookingFerry(GetBookingFerryRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryLst")]
-        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryTicketsAllotmentLst")]
-        GetBookingFerryTicketsAllotmentLstRp GetBookingFerryTicketsAllotmentLst(GetBookingFerryTicketsAllotmentLstRt pRt);
-
+        #region BookingFerry
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/ActionBookingFerry")]
@@ -395,9 +380,23 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetMaxRecieptNoFerry")]
-        long? GetMaxRecieptNoFerry();
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryByBookingRid")]
+        GetBookingFerryByBookingRidRp GetBookingFerryByBookingRid(GetBookingFerryByBookingRidRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryByTravelPkgRid")]
+        GetBookingFerryByTravelPkgRidRp GetBookingFerryByTravelPkgRid(GetBookingFerryByTravelPkgRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryLst")]
+        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingFerryTicketsAllotmentLst")]
+        GetBookingFerryTicketsAllotmentLstRp GetBookingFerryTicketsAllotmentLst(GetBookingFerryTicketsAllotmentLstRt pRt);
         #endregion
 
         #region HeliBooking
@@ -524,12 +523,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingPrivatePlaneLst")]
-        GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingPrivatePlaneByBookingRIdRecord")]
-        GetBookingPrivatePlaneByBookingRIdRp GetBookingPrivatePlaneByBookingRId(GetBookingPrivatePlaneByBookingRIdRt pRt);
+        GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -582,28 +576,28 @@ namespace CRM.Wcf.Interfaces {
         #region Additional Expenses
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpensesByRowId")]
-        GetAdditionalExpensesByRowIdRp GetAdditionalExpensesByRowId(GetAdditionalExpensesByRowIdRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpensesByBookingId")]
-        GetAdditionalExpensesByBookingIdRp GetAdditionalExpensesByBookingId(GetAdditionalExpensesByBookingIdRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpense")]
-        GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpense")]
-        GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/ActionBookingAdditionalExpenses")]
         ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingId, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpenseByBookingRefRid")]
+        GetAdditionalExpenseByBookingRefRidRp GetAdditionalExpenseByBookingRefRid(GetAdditionalExpenseByBookingRefRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpenseByBookingRid")]
+        GetAdditionalExpenseByBookingRidRp GetAdditionalExpenseByBookingRid(GetAdditionalExpenseByBookingRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpenseByTravelPkgRid")]
+        GetAdditionalExpenseByTravelPkgRidRp GetAdditionalExpenseByTravelPkgRid(GetAdditionalExpenseByTravelPkgRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpenseLst")]
+        GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseLstRt pRt);
         #endregion
 
         #region Room Additional Expenses
@@ -626,11 +620,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetFerryDetailsByPackageId")]
-        GetFerryDetailsByPackageIdRp GetFerryDetailsByPackageId(GetFerryDetailsByPackageIdRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingTourDetailsByPackageId")]
         GetBookingTourDetailsByPackageIdRp GetBookingTourDetailsByPackageId(GetBookingTourDetailsByPackageIdRt pRt);
 
@@ -643,11 +632,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAirTicketDetailsByPackageId")]
         GetAirTicketDetailsByPackageIdRp GetAirTicketDetailsByPackageId(GetAirTicketDetailsByPackageIdRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAddExpDetailsByPackageId")]
-        GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -720,8 +704,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCheckinServiceLst")]
-        GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceRt pRt);
-
+        GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceLstRt pRt);
         #endregion
 
         #region BookingVisa
@@ -739,7 +722,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingVisaLst")]
-        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaRt pRt);
+        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
 
         #endregion
 
@@ -904,7 +887,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPersonAuth")]
-        GetPersonAuthRp GetPersonAuth(GetPersonRt pRt);
+        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -1142,6 +1125,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomByRowId")]
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptReqRoomHotelDailyLst")]
+        GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt);
         #endregion
     }
 }

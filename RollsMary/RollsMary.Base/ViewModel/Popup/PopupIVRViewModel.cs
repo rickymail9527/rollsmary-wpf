@@ -17,6 +17,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -57,6 +58,10 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
         private bool __forceUpdateIVRPwd = false;
+
+        private ObservableCollection<GetIOUDialDtlResult> __IOUDtlList = new ObservableCollection<GetIOUDialDtlResult>();
+        public ObservableCollection<GetIOUDialDtlResult> IOUDtlList { get { return __IOUDtlList; } set { Set(() => IOUDtlList, ref __IOUDtlList, value); } }
+
 
         /// <summary>
         /// Initializes a new instance of the PopupIVRViewModel class.
@@ -102,7 +107,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 //PopupClose(false);
             }
 
+
             if ((SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                || (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
                 || (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)))
                 IVRMethod = "TEL";
 
@@ -150,11 +157,12 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 Load_IVRAuthPerson();
 
-                if (IVRType == IVRType.CALL_AGENT) {
+                if (IVRType == IVRType.CALL_AGENT || IVRType == IVRType.CALL_AGENT_IOU) {
                     OnSwitchCiscoLive("TEL");
                     if (IVRAuthPersonData.Count == 1) {
                         OnDialCommand(IVRAuthPerson);
                     }
+                    wExt = LoginInfo.wExt.ToString();
                 }
 
                 switch (IVRType) {
@@ -182,6 +190,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 bool _rtn = false;
 
                 if ((SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoOut.StatusHistory))
+                    || (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoIOU.StatusHistory))
                     || (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoIn.StatusHistory)))
                     _rtn = true;
 
@@ -300,8 +309,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (SysInfo.CiscoIn.Status == "1200") {
                         _rtn = true;
                     }
+                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                    if (SysInfo.CiscoIOU.Status == "1200") {
+                        _rtn = true;
+                    }
                 }
-
                 return _rtn && (!StartedPINVerify && !StartedPINReset && !StartedDial);
             }
         }
@@ -322,6 +334,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                     }
                 } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
                     if (SysInfo.CiscoIn.Status != "1000") {
+                        _rtn = true;
+                    }
+                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                    if (SysInfo.CiscoIOU.Status != "1000") {
                         _rtn = true;
                     }
                 }
@@ -345,7 +361,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else
                         return (string.IsNullOrEmpty(SysInfo.CiscoIn.AgentName) ? "" : (SysInfo.CiscoIn.AgentCode + "(" + SysInfo.CiscoIn.AgentName + "), "))
                                + Lang.txtCiscoExt + ": " + SysInfo.CiscoIn.TelExt + "(" + SysInfo.CiscoIn.Guid + ")";
-                } else
+                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
+                    return (string.IsNullOrEmpty(SysInfo.CiscoIOU.AgentName) ? "" : (SysInfo.CiscoIOU.AgentCode + "(" + SysInfo.CiscoIOU.AgentName + "), "))
+                           + Lang.txtCiscoExt + ": " + SysInfo.CiscoIOU.TelExt + "(" + SysInfo.CiscoIOU.Guid + ")";
+
+                else
                     return "";
             }
         }
@@ -415,7 +435,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
                         IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoIn.Guid, wInOutType = CiscoInOutType.In, wStatusCode = SysInfo.CiscoIn.Status, wAgentCodeIn = SysInfo.CiscoIn.AgentCodeIn };
                         SysInfo.CiscoIn.IsPassReset = __forceUpdateIVRPwd;
+                    } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                        IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoIOU.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = SysInfo.CiscoIOU.Status, wAgentCodeIn = SysInfo.CiscoIOU.AgentCodeIn };
+                        SysInfo.CiscoIOU.IsPassReset = __forceUpdateIVRPwd;
                     }
+
+
                 } else {
                     txtCheckIVRAuth = Lang.txtCheckIVRAuth;
                     wIVRLang = "";
@@ -487,10 +512,19 @@ namespace RollsMary.Base.ViewModel.Popup {
             get { return __wExt; }
             set {
                 Set(() => wExt, ref __wExt, value);
-                if (SysInfo.CiscoOut == null)
+
+                if (IVRType == IVRType.CALL_AGENT_IOU) {
+                    SysInfo.CiscoIOU = new CiscoModel();
+                    SysInfo.CiscoOut = null;
+                } else if (SysInfo.CiscoOut == null)
                     SysInfo.CiscoOut = new CiscoModel();
 
-                SysInfo.CiscoOut.TelExt = value;
+
+                if (IVRType == IVRType.CALL_AGENT_IOU)
+
+                    SysInfo.CiscoIOU.TelExt = value;
+                else
+                    SysInfo.CiscoOut.TelExt = value;
             }
         }
 
@@ -511,6 +545,18 @@ namespace RollsMary.Base.ViewModel.Popup {
             get { return __ciscoOutStatusCode; }
             set {
                 Set(() => CiscoOutStatusCode, ref __ciscoOutStatusCode, value);
+            }
+        }
+
+        private string __ciscoIOUStatus = "";
+        public string CiscoIOUStatus { get { return __ciscoIOUStatus; } set { Set(() => CiscoIOUStatus, ref __ciscoIOUStatus, value); ShowMessage(DialogType.Information, __ciscoIOUStatus, 15); RaisePropertyChanged("txtInfo"); } }
+
+        private string __ciscoIOUStatusCode = "";
+
+        public string CiscoIOUStatusCode {
+            get { return __ciscoIOUStatusCode; }
+            set {
+                Set(() => CiscoIOUStatusCode, ref __ciscoIOUStatusCode, value);
             }
         }
 
@@ -607,7 +653,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public ICommand CancelCommand { get { return new RelayCommand(() => PopupClose(false)); } }
+        public ICommand CancelCommand { get { return new RelayCommand(() => OnCancelPopUp()); } }
 
         private ICommand __ChangeMethodCommand;
 
@@ -888,6 +934,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                 //    _curTelNo = SysInfo.CiscoIn.CountryCode + "-" + SysInfo.CiscoIn.TelNo;
 
                 _curCiscoType = ENUM_CISCO_TYPE.CALL_IN;
+            } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoIOU.TelExt) && !string.IsNullOrEmpty(SysInfo.CiscoIOU.TelNo)) {
+                _curGuid = SysInfo.CiscoIOU.Guid;
+
+
+                _curTelNo = SysInfo.CiscoIOU.TelNo;
+                _curCountryCode = SysInfo.CiscoIOU.CountryCode;
+
+
+                _curCiscoType = ENUM_CISCO_TYPE.CALL_OUT;
             }
 
             if (_curGuid == null) {
@@ -928,6 +983,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _curGuid = SysInfo.CiscoIn.Guid;
                 _curTelExt = SysInfo.CiscoIn.TelExt;
                 _curTelNo = SysInfo.CiscoIn.TelNo;
+            } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                _curGuid = SysInfo.CiscoIOU.Guid;
+                _curTelExt = SysInfo.CiscoIOU.TelExt;
+                _curTelNo = SysInfo.CiscoIOU.TelNo;
             }
 
             Messenger.Default.Send(new CiscoStatusMessage {
@@ -1482,6 +1541,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _historyStr += "------------------------------\r\n";
 
                 _historyStr += SysInfo.CiscoIn.StatusHistory;
+
+            } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.StatusHistory)) {
+                _historyStr += (string.IsNullOrEmpty(SysInfo.CiscoIOU.AgentName) ? "" : (SysInfo.CiscoIOU.AgentCode + "(" + SysInfo.CiscoIOU.AgentName + "), "))
+                           + Lang.txtCiscoExt + ": " + SysInfo.CiscoIOU.TelExt + "(" + SysInfo.CiscoIOU.Guid + ")\r\n";
+
+                _historyStr += "------------------------------\r\n";
+
+                _historyStr += SysInfo.CiscoIOU.StatusHistory;
             } else {
                 _historyStr = Lang.global_msgNoRecord;
             }
@@ -1521,7 +1588,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        private void OnDialCommand(object pRecord) {
+        private async void OnDialCommand(object pRecord) {
             if (string.IsNullOrEmpty(wExt) || wExt == "0") {
                 Edit();
                 ShowMessage(DialogType.Caution, Lang.msgInfoIVRMissingTelExt);
@@ -1542,6 +1609,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 GetIVRAuthPersonResult _authPerson = pRecord as GetIVRAuthPersonResult;
 
                 try {
+
+
                     string _tel = _authPerson.wTel;
 
                     if (string.IsNullOrEmpty(_tel)) {
@@ -1562,75 +1631,184 @@ namespace RollsMary.Base.ViewModel.Popup {
                         }
                     }
 
-                    string _oldGuid = SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid : "";
+                    if (IVRType == IVRType.CALL_AGENT_IOU) {
+                        #region ciscoIOU
+                        string _oldGuid = SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid : "";
 
-                    SetCiscoAPIRp _rp = null;
+                        SetCiscoAPIRp _rp = null;
 
-                    StartedDial = true;
-                    if (IVRAuthPerson != null) {
-                        IVRAuthPerson.wIsDialing = true;
-                    }
+                        StartedDial = true;
+                        if (IVRAuthPerson != null) {
+                            IVRAuthPerson.wIsDialing = true;
+                        }
 
-                    if (string.IsNullOrEmpty(_oldGuid))
-                        _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
-                    else
-                        _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                        if (string.IsNullOrEmpty(_oldGuid))
+                            _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = "", pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                        //_rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                        else
+                            _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
 
-                    if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
-                        if (string.IsNullOrEmpty(_oldGuid)) {
-                            if (SysInfo.CiscoOut == null)
-                                SysInfo.CiscoOut = new CiscoModel();
+                        if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
+                            if (string.IsNullOrEmpty(_oldGuid)) {
+                                if (SysInfo.CiscoIOU == null)
+                                    SysInfo.CiscoIOU = new CiscoModel();
+                            } else {
+                                //reset previous outcoming info as redial success
+                                SysInfo.CiscoIOU = null;
+                                SysInfo.CiscoIOU = new CiscoModel();
+                                IVRAuthPersonData.Where(w => w.wCiscoStatus.wGuid == _oldGuid).ToList().ForEach(fe => fe.wCiscoStatus = null);
+                            }
+
+                            if (IVRAuthPerson != null) {
+                                //If click to dial success, should be ringing
+                                IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = _rp.guid, wInOutType = CiscoInOutType.Out, wStatusCode = "1180", wAgentCodeIn = SysInfo.CiscoIOU.AgentCodeIn };
+                                CiscoIOUStatus = Lang.txtProcess + Lang.txtDial + "(1180)";
+
+                                SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + CiscoIOUStatus + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
+                                RaisePropertyChanged("IsCiscoStarted");
+                            }
+
+                            SysInfo.CiscoIOU.Guid = _rp.guid;
+                            SysInfo.CiscoIOU.TelExt = wExt;
+                            SysInfo.CiscoIOU.AgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+                            SysInfo.CiscoIOU.AgentName = IVRAuthPerson.wCName;
+                            SysInfo.CiscoIOU.CountryCode = IVRAuthPerson.wDialCode;
+
+                            string _authTel = IVRAuthPerson.wTel;
+                            if (_authTel.Contains("-"))
+                                _authTel = _authTel.Substring(_authTel.IndexOf('-'), _authTel.Length - _authTel.IndexOf('-')).Replace("-", "");
+
+                            SysInfo.CiscoIOU.TelNo = _authTel;
+                            SysInfo.CiscoIOU.Status = "1180";
+
+                            RaisePropertyChanged("CurrentProcessingCiscoInfo");
+                            RaisePropertyChanged("AllowIVRAction");
+                            RaisePropertyChanged("AllowRestartIVRAction");
+
+                            if (IVRAuthPerson != null) {
+                                IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoIOU.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = SysInfo.CiscoIOU.Status, wAgentCodeIn = SysInfo.CiscoIOU.AgentCodeIn };
+                            }
+
+
+
+
+                            //ShowMessage(DialogType.Information, Lang.txtDialing + "(" + _authPerson.wTel + ")", 15);
+                            //ShowMessage(DialogType.Information, Lang.txtDialing);
+                            //if (IVRType == IVRType.CALL_AGENT)
+                            //    base.PopupClose();
                         } else {
-                            //reset previous outcoming info as redial success
-                            SysInfo.CiscoOut = null;
-                            SysInfo.CiscoOut = new CiscoModel();
-                            IVRAuthPersonData.Where(w => w.wCiscoStatus.wGuid == _oldGuid).ToList().ForEach(fe => fe.wCiscoStatus = null);
+                            (from p in IOUDtlList
+                             where p.wAgentCodeIn == IVRAuthPerson.wAgentCodeIn select p).ToList()
+                                       .ForEach(
+                                               x => {
+                                                   x.wKey = SysInfo.CiscoIOU.Guid;
+                                                   x.wStatus = "1000";//SysInfo.CiscoIOU.Status;
+                                                   x.RecordState = "U";
+                                               });
+
+
+                            await UpdateIOUDialDtl();
+
+                            this.ParamOut = new ModelBase() {
+                                bFunctionCd = this.FunctionCd,
+                                bData = this.IOUDtlList.ToList()
+                            };
+
+
+
+                            string _errMsg = "";
+
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.msg) && _rp.msg != "OK")
+                                _errMsg = "\r\n" + _rp.msg;
+
+                            if (_rp != null && _rp.data != null && !string.IsNullOrEmpty(_rp.data.error))
+                                _errMsg += "\r\n" + _rp.data.error;
+
+
+
+
+
+                            MessageBox.Show(Lang.txtDial + Lang.msgErrFail + "(" + _authPerson.wTel + ")" + _errMsg);
                         }
 
-                        if (IVRAuthPerson != null) {
-                            //If click to dial success, should be ringing
-                            IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = _rp.guid, wInOutType = CiscoInOutType.Out, wStatusCode = "1180", wAgentCodeIn = SysInfo.CiscoOut.AgentCodeIn };
-                            CiscoOutStatus = Lang.txtProcess + Lang.txtDial + "(1180)";
-
-                            SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + CiscoOutStatus + "\r\n" + SysInfo.CiscoOut.StatusHistory;
-                            RaisePropertyChanged("IsCiscoStarted");
-                        }
-
-                        SysInfo.CiscoOut.Guid = _rp.guid;
-                        SysInfo.CiscoOut.TelExt = wExt;
-                        SysInfo.CiscoOut.AgentCodeIn = IVRAuthPerson.wAgentCodeIn;
-                        SysInfo.CiscoOut.AgentName = IVRAuthPerson.wCName;
-                        SysInfo.CiscoOut.CountryCode = IVRAuthPerson.wDialCode;
-
-                        string _authTel = IVRAuthPerson.wTel;
-                        if (_authTel.Contains("-"))
-                            _authTel = _authTel.Substring(_authTel.IndexOf('-'), _authTel.Length - _authTel.IndexOf('-')).Replace("-", "");
-
-                        SysInfo.CiscoOut.TelNo = _authTel;
-                        SysInfo.CiscoOut.Status = "1180";
-
-                        RaisePropertyChanged("CurrentProcessingCiscoInfo");
-                        RaisePropertyChanged("AllowIVRAction");
-                        RaisePropertyChanged("AllowRestartIVRAction");
-
-                        if (IVRAuthPerson != null) {
-                            IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoOut.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = SysInfo.CiscoOut.Status, wAgentCodeIn = SysInfo.CiscoOut.AgentCodeIn };
-                        }
-                        //ShowMessage(DialogType.Information, Lang.txtDialing + "(" + _authPerson.wTel + ")", 15);
-                        //ShowMessage(DialogType.Information, Lang.txtDialing);
-                        //if (IVRType == IVRType.CALL_AGENT)
-                        //    base.PopupClose();
+                        #endregion
                     } else {
-                        string _errMsg = "";
+                        #region ciscoOut
+                        string _oldGuid = SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid : "";
 
-                        if (_rp != null && !string.IsNullOrEmpty(_rp.msg) && _rp.msg != "OK")
-                            _errMsg = "\r\n" + _rp.msg;
+                        SetCiscoAPIRp _rp = null;
 
-                        if (_rp != null && _rp.data != null && !string.IsNullOrEmpty(_rp.data.error))
-                            _errMsg += "\r\n" + _rp.data.error;
+                        StartedDial = true;
+                        if (IVRAuthPerson != null) {
+                            IVRAuthPerson.wIsDialing = true;
+                        }
 
-                        MessageBox.Show(Lang.txtDial + Lang.msgErrFail + "(" + _authPerson.wTel + ")" + _errMsg);
+                        if (string.IsNullOrEmpty(_oldGuid))
+                            _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                        else
+                            _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+
+                        if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
+                            if (string.IsNullOrEmpty(_oldGuid)) {
+                                if (SysInfo.CiscoOut == null)
+                                    SysInfo.CiscoOut = new CiscoModel();
+                            } else {
+                                //reset previous outcoming info as redial success
+                                SysInfo.CiscoOut = null;
+                                SysInfo.CiscoOut = new CiscoModel();
+                                IVRAuthPersonData.Where(w => w.wCiscoStatus.wGuid == _oldGuid).ToList().ForEach(fe => fe.wCiscoStatus = null);
+                            }
+
+                            if (IVRAuthPerson != null) {
+                                //If click to dial success, should be ringing
+                                IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = _rp.guid, wInOutType = CiscoInOutType.Out, wStatusCode = "1180", wAgentCodeIn = SysInfo.CiscoOut.AgentCodeIn };
+                                CiscoOutStatus = Lang.txtProcess + Lang.txtDial + "(1180)";
+
+                                SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + CiscoOutStatus + "\r\n" + SysInfo.CiscoOut.StatusHistory;
+                                RaisePropertyChanged("IsCiscoStarted");
+                            }
+
+                            SysInfo.CiscoOut.Guid = _rp.guid;
+                            SysInfo.CiscoOut.TelExt = wExt;
+                            SysInfo.CiscoOut.AgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+                            SysInfo.CiscoOut.AgentName = IVRAuthPerson.wCName;
+                            SysInfo.CiscoOut.CountryCode = IVRAuthPerson.wDialCode;
+
+                            string _authTel = IVRAuthPerson.wTel;
+                            if (_authTel.Contains("-"))
+                                _authTel = _authTel.Substring(_authTel.IndexOf('-'), _authTel.Length - _authTel.IndexOf('-')).Replace("-", "");
+
+                            SysInfo.CiscoOut.TelNo = _authTel;
+                            SysInfo.CiscoOut.Status = "1180";
+
+                            RaisePropertyChanged("CurrentProcessingCiscoInfo");
+                            RaisePropertyChanged("AllowIVRAction");
+                            RaisePropertyChanged("AllowRestartIVRAction");
+
+                            if (IVRAuthPerson != null) {
+                                IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoOut.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = SysInfo.CiscoOut.Status, wAgentCodeIn = SysInfo.CiscoOut.AgentCodeIn };
+                            }
+
+
+                            //ShowMessage(DialogType.Information, Lang.txtDialing + "(" + _authPerson.wTel + ")", 15);
+                            //ShowMessage(DialogType.Information, Lang.txtDialing);
+                            //if (IVRType == IVRType.CALL_AGENT)
+                            //    base.PopupClose();
+                        } else {
+                            string _errMsg = "";
+
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.msg) && _rp.msg != "OK")
+                                _errMsg = "\r\n" + _rp.msg;
+
+                            if (_rp != null && _rp.data != null && !string.IsNullOrEmpty(_rp.data.error))
+                                _errMsg += "\r\n" + _rp.data.error;
+
+                            MessageBox.Show(Lang.txtDial + Lang.msgErrFail + "(" + _authPerson.wTel + ")" + _errMsg);
+                        }
+
+                        #endregion
                     }
+
                 } catch (Exception ex) {
                     MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
                 } finally {
@@ -1640,8 +1818,18 @@ namespace RollsMary.Base.ViewModel.Popup {
                         IVRAuthPerson.wIsDialing = false;
                     }
                 }
+
             }
+
+
         }
+
+
+
+
+
+
+
 
         private void OnAppAuthCommand() {
             if (IVRAuthPerson == null) {
@@ -1701,6 +1889,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pGuid = IVRMethod == "TEL" ?
                         SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
                         SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
+                        SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
                         "" : //  CiscoOut, CiscoIn 都無 GUID
                         ""; // New GUID
 
@@ -1798,6 +1987,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pCName = _wCName;
                 _rt.pGuid = IVRMethod == "TEL" ?
                         SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
+                        SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
                         SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
                         "" : //  CiscoOut, CiscoIn 都無 GUID
                         ""; // New GUID
@@ -1910,6 +2100,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
                 _rt.pGuid = IVRMethod == "TEL" ?
                         SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
+                        SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
                         SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
                         "" : //  CiscoOut, CiscoIn 都無 GUID
                         ""; // New GUID
@@ -1992,6 +2183,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pGuid = IVRMethod == "TEL" ?
                         SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
                         SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
+                        SysInfo.CiscoIOU != null ? SysInfo.CiscoIOU.Guid :
                         generatedGUID : //  CiscoOut, CiscoIn 都無 GUID
                         generatedGUID; // New GUID
 
@@ -2132,6 +2324,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _curGuid = SysInfo.CiscoOut.Guid;
             else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid))
                 _curGuid = SysInfo.CiscoIn.Guid;
+            else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
+                _curGuid = SysInfo.CiscoIOU.Guid;
+
 
             if (string.IsNullOrEmpty(_curGuid)) {
                 ShowMessage(DialogType.Warning, Lang.txtNo + Lang.txtDial + Lang.txtConnected);
@@ -2183,6 +2378,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             SysInfo.CiscoOut.IsWaitingIVR = true;
                         else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid))
                             SysInfo.CiscoIn.IsWaitingIVR = true;
+                        else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
+                            SysInfo.CiscoIOU.IsWaitingIVR = true;
                         //ShowMessage(DialogType.Information, Lang.txtDialing + "(" + _authPerson.wTel + ")", 15);
                     } else {
                         string _errMsg = "";
@@ -2221,7 +2418,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             Check_ActionCodeProcess("RESET_PWD", null);
         }
 
-        private void Load_IVRAuthPerson() {
+        private async void Load_IVRAuthPerson() {
             try {
                 GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetByAgentCodeIn_Base() { pAgentCodeIn = __PageAgentCodeIn });
                 if (_rp.wRecordCount > 0 && _rp.wLst != null) {
@@ -2237,8 +2434,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                     else
                         IVRAuthPersonData = new ObservableCollection<GetIVRAuthPersonResult>(_rp.wLst);
 
+                    if (IVRType == IVRType.CALL_AGENT_IOU && IVRAuthPersonData.Count() > 0) {
+                        await LoadIOUDtl();
+
+
+                    }
+
                     bool _ciscoOutConnected = false;
                     bool _ciscoInConnected = false;
+                    bool _ciscoIOUConnected = false;
 
                     //CiscoOut has higher priority
                     if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoOut.AgentCodeIn)) {
@@ -2249,6 +2453,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                           && SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoIn.AgentCodeIn)) {
                         if (SysInfo.CiscoIn.Status == "1200") {
                             _ciscoInConnected = true;
+                        }
+                    } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid) && !string.IsNullOrEmpty(SysInfo.CiscoIOU.AgentCodeIn)) {
+                        if (SysInfo.CiscoIOU.Status == "1200") {
+                            _ciscoIOUConnected = true;
                         }
                     }
 
@@ -2261,6 +2469,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else if (_ciscoInConnected) {
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn && q.wDialCode == SysInfo.CiscoIn.CountryCode && q.wTel == "+" + SysInfo.CiscoIn.CountryCode + "-" + SysInfo.CiscoIn.TelNo).FirstOrDefault();
 
+                        if (IVRAuthPerson == null) {
+                            MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
+                        }
+                    } else if (_ciscoIOUConnected) {
+                        IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn && q.wDialCode == SysInfo.CiscoIOU.CountryCode && q.wTel == "+" + SysInfo.CiscoIOU.CountryCode + "-" + SysInfo.CiscoIOU.TelNo).FirstOrDefault();
                         if (IVRAuthPerson == null) {
                             MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
                         }
@@ -2308,6 +2521,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _curGuid = SysInfo.CiscoOut.Guid;
                 else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid))
                     _curGuid = SysInfo.CiscoIn.Guid;
+                else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
+                    _curGuid = SysInfo.CiscoIOU.Guid;
 
                 if (string.IsNullOrEmpty(_curGuid)) {
                     ShowMessage(DialogType.Warning, Lang.txtNo + Lang.txtDial + Lang.txtConnected);
@@ -2523,7 +2738,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             return _reg.IsMatch(pData);
         }
 
-        private void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
+        private async void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
             if (pMessage.IsHandled)
                 return;
 
@@ -2531,11 +2746,14 @@ namespace RollsMary.Base.ViewModel.Popup {
             _symCrpt.Salt = Share.Resources.DbLang.wSalt;
 
             if ((SysInfo.CiscoIn != null && SysInfo.CiscoIn.LatestUpdateStatusTime != null && pMessage.Guid == SysInfo.CiscoIn.Guid && pMessage.StatusDateTime <= SysInfo.CiscoIn.LatestUpdateStatusTime)
-                || (SysInfo.CiscoOut != null && SysInfo.CiscoOut.LatestUpdateStatusTime != null && pMessage.Guid == SysInfo.CiscoOut.Guid && pMessage.StatusDateTime <= SysInfo.CiscoOut.LatestUpdateStatusTime))
+                || (SysInfo.CiscoOut != null && SysInfo.CiscoOut.LatestUpdateStatusTime != null && pMessage.Guid == SysInfo.CiscoOut.Guid && pMessage.StatusDateTime <= SysInfo.CiscoOut.LatestUpdateStatusTime)
+                || (SysInfo.CiscoIOU != null && SysInfo.CiscoIOU.LatestUpdateStatusTime != null && pMessage.Guid == SysInfo.CiscoIOU.Guid && pMessage.StatusDateTime <= SysInfo.CiscoIOU.LatestUpdateStatusTime)
+                )
                 return;
 
             bool _isCallIn = false;
             bool _isCallOut = false;
+            bool _isCallIOU = false;
 
             if (SysInfo.CiscoOut != null && pMessage.Guid == SysInfo.CiscoOut.Guid) {
                 CiscoOutStatus = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
@@ -2559,6 +2777,20 @@ namespace RollsMary.Base.ViewModel.Popup {
                 RaisePropertyChanged("IsCiscoStarted");
 
                 _isCallIn = true;
+            } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
+                CiscoIOUStatus = (pMessage.Message ?? "") + (!string.IsNullOrEmpty(pMessage.Status) ? ("(" + pMessage.Status + ")") : "");
+                CiscoIOUStatusCode = pMessage.Status;
+
+                if (pMessage.Status == "2000")
+                    MessageBox.Show(CiscoIOUStatus);
+
+                SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + CiscoIOUStatus + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
+                RaisePropertyChanged("IsCiscoStarted");
+
+                if (IVRAuthPerson != null)
+                    IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoIOU.Guid, wInOutType = CiscoInOutType.Out, wStatusCode = pMessage.Status, wAgentCodeIn = SysInfo.CiscoIOU.AgentCodeIn };
+
+                _isCallIOU = true;
             }
 
             if (SysInfo.CiscoIn != null) {
@@ -2739,7 +2971,90 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
 
-            if (pMessage.Status == "0007" && (_isCallIn || _isCallOut)) { //Check PIN
+            if (SysInfo.CiscoIOU != null) {
+                if (SysInfo.CiscoIOU.Guid == pMessage.Guid && !string.IsNullOrEmpty(pMessage.Guid)) {
+
+                    (from p in IOUDtlList
+                     where p.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn select p).ToList()
+                                        .ForEach(
+                                                x => {
+                                                    x.wKey = SysInfo.CiscoIOU.Guid;
+                                                    x.wStatus = SysInfo.CiscoIOU.Status;
+                                                    x.RecordState = "U";
+                                                });
+
+
+                    await UpdateIOUDialDtl();
+
+                    this.ParamOut = new ModelBase() {
+                        bFunctionCd = this.FunctionCd,
+                        bData = this.IOUDtlList.ToList()
+                    };
+
+                    if (pMessage.Status == "1180"           //撥號已準備
+                        || pMessage.Status == "1190"        //正在撥號至客戶
+                        || pMessage.Status == "1200"        //已接通客戶
+
+                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+
+                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+
+                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+                        || pMessage.Status == "2003"        //戶主按入了 * 號
+                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+
+                        || pMessage.Status == "3001")       //密碼輸入不相同
+                        {
+                        SysInfo.CiscoIOU.Status = pMessage.Status;
+                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+
+                        PopupClose(true);
+                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
+                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+                        } else {
+                            SysInfo.CiscoIOU.Status = "1200";    //已接通客戶    
+
+                            PopupClose(true);
+                        }
+                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+                        AlertWrongPWDMsg(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd));
+                        //Do nothing
+                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+                        SysInfo.CiscoIOU.Status = "1200";    //已接通客戶                        
+                    } else {
+                        SysInfo.CiscoIOU = null;
+
+                        //use income extension if exists
+                        if (IVRAuthPerson != null && SysInfo.CiscoIn != null)
+                            IVRAuthPerson.wCiscoStatus = new CiscoStatus() { wGuid = SysInfo.CiscoIn.Guid, wInOutType = CiscoInOutType.In, wStatusCode = SysInfo.CiscoIn.Status, wAgentCodeIn = SysInfo.CiscoIn.AgentCodeIn };
+                        else if (IVRAuthPerson != null) {
+                            IVRAuthPerson.wCiscoStatus = null;
+                        }
+
+                        RaisePropertyChanged("CurrentProcessingCiscoInfo");
+                    }
+
+                    if (SysInfo.CiscoIOU != null)
+                        SysInfo.CiscoIOU.LatestUpdateStatusTime = pMessage.StatusDateTime;
+
+
+                    if (pMessage.Status == "1190") {
+
+                        base.PopupClose();
+                    }
+                }
+            }
+
+            if (pMessage.Status == "0007" && (_isCallIn || _isCallOut || _isCallIOU)) { //Check PIN
                 pMessage.Status = "1200";
 
                 string _decryptedPIN = "";
@@ -2758,7 +3073,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                         } else if (SysInfo.CiscoIn != null && pMessage.Guid == SysInfo.CiscoIn.Guid) {
                             SysInfo.CiscoIn.StatusHistory += DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.msgErrIVRAuthFail + ": " + ex.Message.Substring(0, 100) + "\r\n";
                             RaisePropertyChanged("IsCiscoStarted");
+                        } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
+                            SysInfo.CiscoIOU.StatusHistory += DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.msgErrIVRAuthFail + ": " + ex.Message.Substring(0, 100) + "\r\n";
+                            RaisePropertyChanged("IsCiscoStarted");
                         }
+
+
 
                         return;
                     }
@@ -2787,8 +3107,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                 } else if (SysInfo.CiscoIn != null && pMessage.Guid == SysInfo.CiscoIn.Guid) {
                     SysInfo.CiscoIn.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIn.StatusHistory;
                     RaisePropertyChanged("IsCiscoStarted");
+                } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
+                    SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
+                    RaisePropertyChanged("IsCiscoStarted");
                 }
-
+                this.ParamOut = new ModelBase() {
+                    bFunctionCd = this.FunctionCd,
+                    bGuid = ParamIn.bGuid,
+                    bMsg = SysInfo.CiscoIOU.Status
+                };
                 PopupClose(true);
             }
             // }
@@ -2811,6 +3138,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             //}
 
             if ((SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                || (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
                 || (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)))
                 CiscoCurrTelExt = Lang.txtCiscoExt + "(" + pMessage.TelExt + ")";
             else
@@ -2868,6 +3196,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     DeviceModel _data = (DeviceModel)pRtn.bData;
                     OnIpad3BOAuthCommand(_data.wDeviceID);
                 }
+
             }
         }
 
@@ -2899,6 +3228,42 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private async Task LoadIOUDtl() {
+
+            GetIOUDialDtlRp rtn = new GetIOUDialDtlRp();
+            rtn = await __repository.GetIOUDialDtlAsync(new GetByRowIdRt_Base() {
+                RowID = LoginInfo.wIOUCallingList_RowID
+            });
+
+            if (rtn != null && rtn.wLst.Count() > 0) {
+                this.IOUDtlList = new ObservableCollection<GetIOUDialDtlResult>(rtn.wLst);
+            }
+        }
+
+
+        private async Task UpdateIOUDialDtl() {
+
+
+            SetIOUDialRp _rtn = new SetIOUDialRp();
+            SetIOUDialRt rt = new SetIOUDialRt() {
+                pHdrData = new ObservableCollection<GetIOUDialResult>().ToArray(),
+                pDtlData = IOUDtlList.Where(x => x.RecordState == "U").ToArray()
+
+            };
+            _rtn = await __repository.SetIOUDialAsync(rt);
+
+        }
+
+        private void OnCancelPopUp() {
+            if (IVRType == IVRType.CALL_AGENT_IOU) {
+                this.ParamOut = new ModelBase() {
+                    bFunctionCd = this.FunctionCd,
+                    bData = this.IOUDtlList.ToList()
+                };
+                PopupClose(true);
+            } else
+                PopupClose(false);
+        }
 
         #endregion Function
     }

@@ -179,6 +179,13 @@
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT}" />
                 <Button
+                    Width="80"
+                    Margin="2,0,0,0"
+                    Command="{Binding SettleTran_V3Command}"
+                    Content="{x:Static lang:Lang.typeSETTLEINSTANT_V3_Core}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT_V3}" />
+                <Button
                     Width="107"
                     Margin="2,0,27,0"
                     Command="{Binding StoreCTransferToCommand}"
@@ -1120,6 +1127,58 @@
 
                         </StackPanel>
                     </Border>
+                    <!--14.服務預訂 -->
+                    <!-- 未完成，先註釋掉 -->
+                    <!--<Border Visibility="{Binding IsShowBooking, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,10" BorderBrush="LightGray" BorderThickness="1">
+                        <StackPanel
+                            Margin="5">
+                            <Border Style="{StaticResource CRMDashboardBorderStyle_Header}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CRMDASH_BOOKING" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <DockPanel LastChildFill="False">
+                                    <TextBlock DockPanel.Dock="Left"  Style="{StaticResource TextStyle_CRMDashboardHeader}" Text="{x:Static lang:Lang.txtBooking}" />
+                                    <Button  DockPanel.Dock="Right"
+                                        Command="{Binding ShowDtl_Command}"
+                                        CommandParameter="CRMDASH_BOOKING"
+                                        Width="25">
+                                        <Button.Template>
+                                            <ControlTemplate>
+                                                <Border x:Name="border" Background="Transparent">
+                                                    <Image Width="20" Height="20">
+                                                        <Image.Style>
+                                                            <Style TargetType="{x:Type Image}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsShowBookingDtl}" Value="True">
+                                                                        <Setter Property="Source" Value="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-up-arrow-blue.png"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding IsShowBookingDtl}" Value="False">
+                                                                        <Setter Property="Source" Value="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Image.Style>
+                                                    </Image>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Cursor" Value="Hand" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DockPanel>
+                            </Border>
+                            <StackPanel Margin="5" Visibility="{Binding IsShowBookingDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Header2}" >
+                                    <aduc:CRMDashboardBookingView DataContext="{Binding CRMDashboardBookingViewModel}" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>-->
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

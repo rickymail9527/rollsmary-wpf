@@ -10,10 +10,10 @@ namespace CRM.Data.RequestModels.Booking {
         public SetBookingResult pBookingResult { get; set; }
 
         [DataMember]
-        public GetAdditionalExpenseResult pAdditionalExpenses { get; set; }
+        public GetAdditionalExpenseResult pAdditionalExpenseResult { get; set; }
 
         [DataMember]
-        public List<SeteVoucherResult> pVoucherResult { get; set; }
+        public List<SeteVoucherResult> pVoucherLst { get; set; }
 
     }
 }

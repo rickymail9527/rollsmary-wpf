@@ -407,7 +407,7 @@ BEGIN
         -- 由P --> C，CL，UQ，RF，按金必須為0，退按金（房間完成后依然可以設按金，P->C不可以設置按金，如果要設，必須完成單后，再設；如果確認消費時有輸入按金，自動變0）
         SET @sOldBookingStatus = ISNULL(@sOldBookingStatus, '');
         SET @sNewBookingStatus = ISNULL(@sNewBookingStatus, '');
-        IF(@pXMLBooking IS NOT NULL AND ((@sOldBookingStatus = 'P' AND @sNewBookingStatus = 'C') OR @sNewBookingStatus IN ('CL', 'UQ', 'RF')))
+        IF(@pXMLBooking IS NOT NULL AND ((@sOldBookingStatus = 'P' AND @sNewBookingStatus = 'C') OR @sNewBookingStatus IN ('CL', 'UQ', 'RF', 'CO')))
         BEGIN
             SET @pXMLBooking.modify('replace value of(/DataSet[1]/SetBookingResult[1]/@wDepositAmt) with ("0")')
         END;

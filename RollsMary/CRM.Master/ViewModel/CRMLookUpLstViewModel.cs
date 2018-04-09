@@ -97,6 +97,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __key1 = __spvm.UcList1VM.Key;
             __txt2 = __spvm.wText2;
             __txt3 = __spvm.wText3;
@@ -111,9 +112,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(CRMLookUpDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadLookUpData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -414,7 +413,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadLookUpData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadLookUpData();
+                    }
+
                     break;
             }
         }
