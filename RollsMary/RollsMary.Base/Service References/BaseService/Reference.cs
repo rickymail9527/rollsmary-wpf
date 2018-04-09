@@ -32299,13 +32299,7 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<long> wInOutPeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wIsMDCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wMDAdjustField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMDAgentCodeInField;
@@ -32780,19 +32774,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wIsMDCount {
-            get {
-                return this.wIsMDCountField;
-            }
-            set {
-                if ((this.wIsMDCountField.Equals(value) != true)) {
-                    this.wIsMDCountField = value;
-                    this.RaisePropertyChanged("wIsMDCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLang1 {
             get {
                 return this.wLang1Field;
@@ -32801,19 +32782,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wLang1Field, value) != true)) {
                     this.wLang1Field = value;
                     this.RaisePropertyChanged("wLang1");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wMDAdjust {
-            get {
-                return this.wMDAdjustField;
-            }
-            set {
-                if ((this.wMDAdjustField.Equals(value) != true)) {
-                    this.wMDAdjustField = value;
-                    this.RaisePropertyChanged("wMDAdjust");
                 }
             }
         }

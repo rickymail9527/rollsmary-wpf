@@ -2021,5 +2021,22 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetSMSIntroduceFollowStaffTemplateTypeResult> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt, ref string pMsg) {
+            List<GetSMSIntroduceFollowStaffTemplateTypeResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSIntroduceFollowStaffTemplateType(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSIntroduceFollowStaffTemplateType", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
     }
 }
