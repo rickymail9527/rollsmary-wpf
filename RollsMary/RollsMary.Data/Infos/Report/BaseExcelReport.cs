@@ -489,9 +489,14 @@ namespace RollsMary.Data.Infos.Report {
             var saveOptions = new PdfSaveOptions();
             saveOptions.SelectionType = SelectionType.EntireFile;
 
+            
+
             excelFile.Save(ms, saveOptions);
+            
             return ms.ToArray();
         }
+
+
 
         protected byte[] ExportPDF(Document _document) {
             System.IO.MemoryStream m_stream = new System.IO.MemoryStream();

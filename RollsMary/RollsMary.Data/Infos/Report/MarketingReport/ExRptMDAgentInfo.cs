@@ -27,6 +27,7 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
             List<byte[]> wByteFileLst;
             byte[] wBytePhoto;
+            pWatermark = "xxxx";
             List<GetDocumentByCategoryTypeResult> LstDCTR = _info.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum);
 
             wByteFileLst = new System.Collections.Generic.List<byte[]>();
@@ -60,7 +61,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
 
-                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0, "").ToList());
+                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0, "", "").ToList());
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
@@ -435,6 +436,7 @@ namespace RollsMary.Data.Infos.Report {
                 }
 
                 if (pIsPDF == "N") {
+
                     return ExportExcelStream(__excel);
                 } else {
 
@@ -446,6 +448,24 @@ namespace RollsMary.Data.Infos.Report {
                     printOptions.TopMargin = 0;
                     printOptions.BottomMargin = 0;
                     printOptions.PaperType = PaperType.A4;
+
+
+                    //var ms = new MemoryStream();
+                    //Font font = new System.Drawing.Font("arial", 40);
+
+                    //Image img = DrawText("xxx", font, Color.DarkGray, Color.White, 20, 30);
+
+                    //img.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
+
+
+
+                    //SheetHeaderFooter headerFooter = _ws.HeadersFooters;
+
+                    //headerFooter.FirstPage.Header.LeftSection.AppendPicture(ms, ExcelPictureFormat.Jpeg);
+
+                    //headerFooter.DefaultPage.Header.LeftSection = headerFooter.FirstPage.Header.LeftSection;
+
+
 
                     return ExportPDF(__excel);
                 }
@@ -583,6 +603,52 @@ namespace RollsMary.Data.Infos.Report {
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
+
+
+
+        private static System.Drawing.Image DrawText(String text, System.Drawing.Font font, Color textColor, Color backColor, double height, double width) {
+
+            //create a bitmap image with specified width and height
+
+            Image img = new Bitmap((int)width, (int)height);
+
+            Graphics drawing = Graphics.FromImage(img);
+
+            //get the size of text
+
+            SizeF textSize = drawing.MeasureString(text, font);
+
+            //set rotation point
+
+            drawing.TranslateTransform(((int)width - textSize.Width) / 2, ((int)height - textSize.Height) / 2);
+
+            //rotate text
+
+            drawing.RotateTransform(-45);
+
+            //reset translate transform   
+
+            drawing.TranslateTransform(-((int)width - textSize.Width) / 2, -((int)height - textSize.Height) / 2);
+
+            //paint the background
+
+            drawing.Clear(backColor);
+
+            //create a brush for the text
+
+            Brush textBrush = new SolidBrush(textColor);
+
+            //draw text on the image at center position
+
+            drawing.DrawString(text, font, textBrush, ((int)width - textSize.Width) / 2, ((int)height - textSize.Height) / 2);
+
+            drawing.Save();
+
+            return img;
+
+        }
     }
+
+
 }
 
