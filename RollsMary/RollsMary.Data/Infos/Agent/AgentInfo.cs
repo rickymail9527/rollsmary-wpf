@@ -4368,5 +4368,21 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetSMSIntroduceFollowStaffTemplateTypeResult> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt, ref string pMsg) {
+            List<GetSMSIntroduceFollowStaffTemplateTypeResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSIntroduceFollowStaffTemplateType(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSIntroduceFollowStaffTemplateType", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

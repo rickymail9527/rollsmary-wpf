@@ -468,6 +468,7 @@
     <Compile Include="ResponseModels\Agent\GetRoveDtlListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetSMSAgentFollowRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRoveListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Agent\GetStaffFollowDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetStaffFollowLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetTeamList_AgentRp.cs" />
@@ -1150,6 +1151,7 @@
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\PropsChipFundInRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetQuickTranRequestWithLoginUsrRp.cs" />

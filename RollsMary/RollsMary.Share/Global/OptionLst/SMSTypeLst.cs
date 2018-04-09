@@ -73,6 +73,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString(), Title = Lang.SMS_IOUWARN_ONEDAYTOOVERDUE });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY.ToString(), Title = Lang.SMS_SPECIAL_AGENT_CATEGORY });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_WELCOME_LVL4TO9.ToString(), Title = Lang.SMS_WELCOME_LVL4TO9 });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF.ToString(), Title = Lang.SMS_INTRODUCE_FOLLOWSTAFF });
 
         }
 

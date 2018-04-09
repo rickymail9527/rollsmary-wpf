@@ -6348,4 +6348,11 @@
       <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSIntroduceFollowStaffTemplateType" Method="GetSMSIntroduceFollowStaffTemplateType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSIntroduceFollowStaffTemplateTypeResult">
+      <Column Name="wTemplateType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsNeedSend" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

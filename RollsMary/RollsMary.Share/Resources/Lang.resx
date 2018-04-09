@@ -26158,4 +26158,7 @@
   <data name="global_txtWithUnderAgent" xml:space="preserve">
     <value>包括下線</value>
   </data>
+  <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
+    <value>介紹助理</value>
+  </data>
 </root>

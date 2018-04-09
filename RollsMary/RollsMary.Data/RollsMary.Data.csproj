@@ -1556,6 +1556,7 @@
     <Compile Include="RequestModels\Agent\GetRoveIdentity_ByTranNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetRoveDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetSMSAgentFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberListByAgentRt.cs" />
@@ -2008,6 +2009,7 @@
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />

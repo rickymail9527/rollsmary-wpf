@@ -1118,5 +1118,20 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSMSIntroduceFollowStaffTemplateTypeRp GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rp = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetSMSIntroduceFollowStaffTemplateType(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
     }
 }

@@ -894,5 +894,22 @@ namespace RollsMary.Queue {
                 WriteEventLog(_ex.Message);
             }
         }
+
+        public void ProcessIntroduceFollowStaffSMS(string pAgentCodeIn, string pTemplateType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pResult = pTemplateType;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
     }
 }

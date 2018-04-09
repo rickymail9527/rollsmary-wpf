@@ -319,6 +319,7 @@ namespace RollsMary.Data.Infos.SMS {
                         SMSFirstRollFollowModel _firstrollModel = new SMSFirstRollFollowModel();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
                         SMSSpecialAgentCategoryModel _specialAgentCategoryModel = new SMSSpecialAgentCategoryModel();
+                        SMSIntroduceFollowStaffModel _introduceFollowStaffModel = new SMSIntroduceFollowStaffModel();
                         List<GetSMSCustWinLossResult> _TmpCustWinLossLst = new List<GetSMSCustWinLossResult>();
                         List<GetSMSCustWinLossRemarkResult> _CustWinLossRemarkLst = new List<GetSMSCustWinLossRemarkResult>();
                         GetSMSBPlaySettleResult _BPlaySettle = new GetSMSBPlaySettleResult();
@@ -2196,6 +2197,35 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _smsDataObj = _specialAgentCategoryModel;
                                 break;
+                            case SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF:
+                                #region SMS_INTRODUCE_FOLLOWSTAFF
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _introduceFollowStaffModel = _dc.GetSMSIntroduceFollowStaff(pRt.pAgentCodeIn).Select(s => s.CastWithPropertyNames<SMSIntroduceFollowStaffModel>()).FirstOrDefault();
+
+                                _smsEbolaKey = "IntroduceFollowStaff";
+                                switch (pRt.pResult) {
+                                    case "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3":
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3;
+                                        break;
+                                    case "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9":
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        break;
+                                    case "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3":
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3;
+                                        break;
+                                    default://大部分情況下應該都是4-9層的，所以用於默認
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        break;
+                                }
+                                
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = _introduceFollowStaffModel;
+                                break;
+                            #endregion
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);
@@ -2221,7 +2251,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wEnquiryTel += "+63 2299 1988";
                         }
                         #endregion
-                        if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP)
+                        if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP&&
+                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {

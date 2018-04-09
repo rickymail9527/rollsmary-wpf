@@ -2317,4 +2317,20 @@
       <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSIntroduceFollowStaff" Method="GetSMSIntroduceFollowStaff">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSIntroduceFollowStaffResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDFollowStaffRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wMDFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -2878,5 +2878,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public async Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rp = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetSMSIntroduceFollowStaffTemplateTypeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

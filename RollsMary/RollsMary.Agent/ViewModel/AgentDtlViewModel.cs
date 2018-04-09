@@ -2189,6 +2189,37 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private async void SendIntroduceFollowStaffSMS(string pAgentCodeIn) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF","") == "Y") {
+                GetSMSIntroduceFollowStaffTemplateTypeRp _rp = await _repository.GetSMSIntroduceFollowStaffTemplateType(new GetSMSIntroduceFollowStaffTemplateTypeRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                });
+                if (_rp.msg == "OK") {
+                    GetSMSIntroduceFollowStaffTemplateTypeResult _result = new GetSMSIntroduceFollowStaffTemplateTypeResult();
+                    if (_rp.wLst.Count() > 0) {
+                        _result = _rp.wLst.FirstOrDefault();
+                    }
+
+                    if (_result.wIsNeedSend == "Y") {
+                        List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                        SetSMSModel _smsModel = new SetSMSModel();
+                        _smsModel.wAgentCodeIn = pAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.ActionType = 'I';
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        _smsModel.pResult = _result.wTemplateType;
+                        smsModelList.Add(_smsModel);
+                        BaseSetSMS(smsModelList);
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            }
+        }
+
         private void SendSMSToUpLvAgent() {
             if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
                 List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -4246,6 +4277,7 @@ namespace RollsMary.Agent.ViewModel {
 
                                     if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
                                         _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                                        SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                                     } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
                                         _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
                                     }

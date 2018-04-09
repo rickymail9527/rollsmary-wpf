@@ -1194,6 +1194,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSMSAgentFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSMSIntroduceFollowStaffTemplateTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetStaffFollowDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
