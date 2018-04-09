@@ -2,6 +2,7 @@
 using Matrix.Xmpp.Client;
 using Matrix.Xmpp.Register;
 using System.Collections;
+using System.Configuration;
 using System.Linq;
 
 namespace CRM.IM.Helper {
@@ -19,18 +20,18 @@ namespace CRM.IM.Helper {
         }
 
         public static void SetLicense() {
-            // request demo license here:
-            // http://www.ag-software.net/matrix-xmpp-sdk/request-demo-license/
-            string lic = @"eJxkkNtSwjAQhl/F8ZbR0qIWnDUjcmxBKQIeuIvNRgpNUtIEqE9vVTzf7Ozu
-t4d/F4ZJjDLHg51IZX5xSJ+PcsXNlmo8Tz/QIYFIK2ZjEzAyMZYlCpzvDIwt
-lSYxBXHB+fKhZXOjBGoCN1Qg6WxoaqlRGpz3GFpKZFQWnyBR8mAvBZxPBh1B
-k5TkNMX88oeyY1YWfbCy+GvRLGPUYGeXJRrbpUe8qtuo1jwPnH8IgryNQhGj
-bTlrH8Cb/d1fr5545V1/AEySZ0mN1Uiu15VFKs+eWtPWaoosicKwv/JxMNhO
-2iz0lx6fb8LJbbPr6cJWZvahv2s0IzFGd82md7EtetxdiRquZVfV+SlX8S7Q
-hX+1bd5ntXsZqgX3l1EneBg0VhEuRnzo+acbnDM5nlXGay/ein6dD7PwcWRf
-7kR4gt2zAGM2zyLZCF3eM6NFjy8fh+z6Apxv3eDs301eBRA=";
+            //            // request demo license here:
+            //            // http://www.ag-software.net/matrix-xmpp-sdk/request-demo-license/
+            //            string lic = @"eJxkkNtSwjAQhl/F8ZbR0qIWnDUjcmxBKQIeuIvNRgpNUtIEqE9vVTzf7Ozu
+            //t4d/F4ZJjDLHg51IZX5xSJ+PcsXNlmo8Tz/QIYFIK2ZjEzAyMZYlCpzvDIwt
+            //lSYxBXHB+fKhZXOjBGoCN1Qg6WxoaqlRGpz3GFpKZFQWnyBR8mAvBZxPBh1B
+            //k5TkNMX88oeyY1YWfbCy+GvRLGPUYGeXJRrbpUe8qtuo1jwPnH8IgryNQhGj
+            //bTlrH8Cb/d1fr5545V1/AEySZ0mN1Uiu15VFKs+eWtPWaoosicKwv/JxMNhO
+            //2iz0lx6fb8LJbbPr6cJWZvahv2s0IzFGd82md7EtetxdiRquZVfV+SlX8S7Q
+            //hX+1bd5ntXsZqgX3l1EneBg0VhEuRnzo+acbnDM5nlXGay/ein6dD7PwcWRf
+            //7kR4gt2zAGM2zyLZCF3eM6NFjy8fh+z6Apxv3eDs301eBRA=";
 
-            Matrix.License.LicenseManager.SetLicense(lic);
+            //            Matrix.License.LicenseManager.SetLicense(lic);
 
 
         }
@@ -42,8 +43,8 @@ hX+1bd5ntXsZqgX3l1EneBg0VhEuRnzo+acbnDM5nlXGay/ein6dD7PwcWRf
 
         private static string GetWebConfigValue(string pName) {
             string _rtn = string.Empty;
-            if (System.Configuration.ConfigurationSettings.AppSettings[pName] != null) {
-                _rtn = System.Configuration.ConfigurationSettings.AppSettings[pName].ToString();
+            if (ConfigurationManager.AppSettings[pName] != null) {
+                _rtn = ConfigurationManager.AppSettings[pName].ToString();
             }
             return _rtn;
         }

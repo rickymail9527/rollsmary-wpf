@@ -606,9 +606,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 Messenger.Default.Send<string>(title, "WeChat_Title");
                 var xmpp = XMPPChatService.GetSingleton();
                 xmpp.EnterRoom(LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
-                if (LoginInfo.wUserId != "testxmpp") {
-                    xmpp.Invite("testxmpp", title);
-                }
+                //if (LoginInfo.wUserId != "testxmpp") {
+                //    xmpp.Invite("testxmpp", title);
+                //}
 
                 wechat.Show();
             }

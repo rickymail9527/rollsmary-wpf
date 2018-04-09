@@ -46,8 +46,8 @@
       <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
     </Reference>
     <Reference Include="Matrix, Version=2.1.0.4, Culture=neutral, PublicKeyToken=0120f1df71ff86bc, processorArchitecture=MSIL">
-      <HintPath>..\packages\MatriX.2.1.0.4\lib\net45\Matrix.dll</HintPath>
-      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Matrix.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -66,6 +66,7 @@
     <Reference Include="PresentationFramework" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Runtime.Serialization" />
