@@ -306,9 +306,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             };
             try {
                 GetAgentFollowRp _rtn = await __repository.GetAgentFollowAsync(_rt);
+                GetAgentFollow_LeaderRp _rtnLeader = await __repository.GetAgentFollow_LeaderAsync(_rt);
                 if (_rtn.wData != null) {
-
-                    UcCRMBarAgentFollowViewModel.AgentFollowLst = _rtn.wData.ToList();
+                    UcCRMBarAgentFollowViewModel.SetAgentFollowLstAndLeader(_rtn.wData.ToList(), _rtnLeader.wData == null ? null : _rtnLeader.wData.ToList());
                     UcCRMBarAgentFollowViewModel.MaxAgentIndex = UcCRMBarAgentFollowViewModel.AgentFollowLst.Count();
                     UcCRMBarAgentFollowViewModel.AgentIndex = 0;
 
@@ -439,7 +439,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     List<BarCharItem> BarCharItemList = new List<CRMBar.BarCharItem>();
 
                     if (_AgentTypeAp != "GAMBLERS") {
-                        _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
+                        _TotalRolling = _rtn2.wData.Where(x => x.wRollingHKD > 0).Select(x => x.wRollingHKD).Sum() ?? 0;
 
 
                         foreach (var item in _rtn2.wData.OrderBy(x => x.wYearMth)) {
@@ -591,7 +591,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             try {
                 GetAgentExpensesRp _rtn = await __repository.GetAgentExpensesAsync(_rt);
-                if (_rtn.wData != null) {
+                if (_rtn.wData != null && _rtn.wData.Count() > 0) {
                     UcCRMBarAgentExpensesViewModel.wAvgExpAmtHKD
                         = (_rtn.wData.FirstOrDefault().wAvgExpAmtHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_TWO);
                     UcCRMBarAgentExpensesViewModel.wSuggestRefuneAmtHKD

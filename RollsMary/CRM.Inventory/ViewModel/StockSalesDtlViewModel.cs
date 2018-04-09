@@ -108,6 +108,8 @@ namespace CRM.Inventory.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
+
                 }
                 return _UcAgentVM;
             }
@@ -119,6 +121,7 @@ namespace CRM.Inventory.ViewModel {
 
                 if (_UcAgentVM_Recipient == null) {
                     _UcAgentVM_Recipient = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM_Recipient.IncludeTerminate = "I";
                 }
                 return _UcAgentVM_Recipient;
             }

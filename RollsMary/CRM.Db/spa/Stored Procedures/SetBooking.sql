@@ -121,7 +121,9 @@ AS
             wGiftReasonCd VARCHAR(30),
             wUseTravelPkg CHAR(1),
             wDepositDebitDt DATETIME2(7),
-            wBookingStatus VARCHAR(10)
+            wBookingStatus VARCHAR(10),
+            wSource VARCHAR(30),
+            wSouceId VARCHAR(64)
         );  
     
         --- Booking Required Field Validation Start
@@ -184,7 +186,7 @@ AS
         --------------------------------------------------------
         -- wDepositAmt
         --------------------------------------------------------
-        SELECT  @vMthEndYearMth = MAX(wYearMth) FROM RollsMary.dbo.eSettleTran (NOLOCK);	
+        SELECT  @vMthEndYearMth = MAX(wYearMth) FROM RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';	
         SET @vDateUsingCRM = ( SELECT TOP 1
                                         wValue
                                FROM     RollsMary.dbo.mSysTable
@@ -226,7 +228,7 @@ AS
             LEFT JOIN 
                 dbo.mServiceCounter sc ON tmp.wDebitCounterRid = sc.RowID
             INNER JOIN 
-                Rollsmary.dbo.mSettlePeriod sp ON ISNULL(tmp.wCancelDebitDt, tmp.wDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime
+                Rollsmary.dbo.mSettlePeriod sp ON sc.wRollexCompNo = sp.wCompNo AND tmp.wDepositDebitDt BETWEEN sp.wStartDateTime AND sp.wEndDateTime
             WHERE
                 CONCAT(sp.wYear, sp.wMonth) <= @vMthEndYearMth
         ) BEGIN
@@ -528,7 +530,9 @@ AS
                               [wDepositAmt] ,
                               [wGiftReasonCd],
                               [wHasDeposit],
-                              [wDepositDebitDt]
+                              [wDepositDebitDt],
+                              [wSource],
+                              [wSouceId]
                             )
                             SELECT  s.RowID ,
                                     s.wBookingType ,
@@ -567,7 +571,9 @@ AS
                                     ISNULL(s.wDepositAmt, 0) ,
                                     ISNULL(s.wGiftReasonCd, ''),
                                     wHasDeposit = CASE WHEN ISNULL(s.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- INSERT，按金不等於0， wHasDeposit = 'Y' ELSE 'N'
-                                    wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) 
+                                    wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2),
+                                    ISNULL(s.wSource, 'ROLLSMARY'),
+                                    ISNULL(s.wSouceId, '')
                             FROM    #sDataSet_SetBooking s;  
                 END;
             ELSE
@@ -871,7 +877,7 @@ AS
 
                                     SET @vRemark = CONCAT(N'<預訂按金>', dbo.fnGetBookingTypeName(@vwBookingType), N', 編號: ', @vwRefNo);
 
-                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
+                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
                                     BEGIN
                                         DECLARE @zTmpDate DATE;
                                         SET @zTmpDate =  CAST(ISNULL(@vwCancelDebitDt, @vwDebitDt) AS date);
@@ -909,7 +915,7 @@ AS
                                                 wVoucherNo = '' ,
                                                 wVoucherDt = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wRemark = @vRemark ,
-                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime) ,
+                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime ORDER BY sp.wPeriodCodeIn) ,
                                                 wExpType = 'I' ,
                                                 wExpGroup = 'RCRM' ,
                                                 wDeductType = 'DC' ,

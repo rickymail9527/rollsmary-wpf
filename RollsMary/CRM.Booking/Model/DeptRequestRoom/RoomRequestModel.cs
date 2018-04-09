@@ -1,5 +1,4 @@
 ﻿using CRM.Booking.Provider;
-using CRM.Share.Global;
 using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
 using RollsMary.Share.Global;
@@ -11,7 +10,7 @@ using System.Reflection;
 
 namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
-        public RoomRequestModel(string dept) {
+        public RoomRequestModel(string dept, long eventRid) {
             this.RequestDeptCd = dept;
 
             this.DeptFollowedCd = LoginInfo.wDept == "ROOM" ? "ROOM" : "DEVELOP";
@@ -22,6 +21,13 @@ namespace CRM.Booking.Model {
         public bool IsBusy {
             get { return __isBusy; }
             set { this.SetValue(ref __isBusy, value); }
+        }
+
+        // 正在撥號呼叫
+        private bool __isCalling;
+        public bool IsCalling {
+            get { return __isCalling; }
+            set { this.SetValue(ref __isCalling, value); }
         }
 
         private bool __isExpanded;
@@ -43,10 +49,12 @@ namespace CRM.Booking.Model {
             }
         }
 
+        public long EventRid { get; set; }
+
         private bool __isEditabled = true;
         public bool IsEditabled {
             get { return __isEditabled; }
-            private set { this.SetValue(ref __isEditabled, value); }
+            set { this.SetValue(ref __isEditabled, value); }
         }
 
         private bool __isEdit;
@@ -119,6 +127,7 @@ namespace CRM.Booking.Model {
                     __oldSelectedHotel = value != null ? value : __oldSelectedHotel;
                     __selectedHotel = value;
                     this.HotelRid = value?.KeyID;
+                    this.HotelName = value?.Title;
 
                     this.NotifyPropertyChanged(nameof(SelectedHotel));
                 }
@@ -145,6 +154,12 @@ namespace CRM.Booking.Model {
             }
         }
 
+        private string __hotelName;
+        public string HotelName {
+            get { return __hotelName; }
+            private set { this.SetValue(ref __hotelName, value); }
+        }
+
         private DeptRequestRoomOptionProvider __hotelRoomProvider;
         public DeptRequestRoomOptionProvider HotelRoomProvider {
             get { return __hotelRoomProvider; }
@@ -160,6 +175,7 @@ namespace CRM.Booking.Model {
                     __oldSelectedHotelRoom = value != null ? value : __oldSelectedHotelRoom;
                     __selectedHotelRoom = value;
                     this.RoomTypeRid = value?.KeyID;
+                    this.HotelRoomName = value?.Title;
 
                     this.NotifyPropertyChanged(nameof(SelectedHotelRoom));
                 }
@@ -178,6 +194,12 @@ namespace CRM.Booking.Model {
                     this.UpdateRoomResponse("RoomTypeRid", value);
                 }
             }
+        }
+
+        private string __hotelRoomName;
+        public string HotelRoomName {
+            get { return __hotelRoomName; }
+            private set { this.SetValue(ref __hotelRoomName, value); }
         }
 
         private int __bigBedRoomAmt;
@@ -255,7 +277,7 @@ namespace CRM.Booking.Model {
                 if (__deptFollowedCd != value) {
                     this.SetValue(ref __deptFollowedCd, value);
 
-                    this.StaffFollowedProvider = new DeptRequestRoomOptionProvider(Common.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }));
+                    this.StaffFollowedProvider = new DeptRequestRoomOptionProvider(CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }).OrderBy(item => item.Title));
                     this.StaffFollowed = null;
                     this.__oldStaffFollowed = null;
                 }
@@ -277,6 +299,7 @@ namespace CRM.Booking.Model {
                     __oldStaffFollowed = value != null ? value : __oldStaffFollowed;
                     this.SetValue(ref __staffFollowed, value);
                     this.StaffFollowedRid = value?.KeyID;
+                    this.FollowedStaffName = value?.Title;
                 }
             }
         }
@@ -296,6 +319,30 @@ namespace CRM.Booking.Model {
                     }
                 }
             }
+        }
+
+        private string __followedStaffName;
+        public string FollowedStaffName {
+            get { return __followedStaffName; }
+            private set { this.SetValue(ref __followedStaffName, value); }
+        }
+
+        private string __followedStaffTel;
+        public string FollowedStaffTel {
+            get { return __followedStaffTel; }
+            set { this.SetValue(ref __followedStaffTel, string.IsNullOrWhiteSpace(value) ? null : value); }
+        }
+
+        private string __followedStaffTelExt;
+        public string FollowedStaffTelExt {
+            get { return __followedStaffTelExt; }
+            set { this.SetValue(ref __followedStaffTelExt, string.IsNullOrWhiteSpace(value) ? null : value); }
+        }
+
+        private string __followedStaffTelCountryCd;
+        public string FollowedStaffTelCountryCd {
+            get { return __followedStaffTelCountryCd; }
+            set { this.SetValue(ref __followedStaffTelCountryCd, string.IsNullOrWhiteSpace(value) ? null : value); }
         }
 
         private string __requestStatus;
@@ -342,6 +389,12 @@ namespace CRM.Booking.Model {
         public int CompletedRoomAmt {
             get { return __complateRoomAmt; }
             set { this.SetValue(ref __complateRoomAmt, value); }
+        }
+
+        private int __approvedRoomAmt;
+        public int ApprovedRoomAmt {
+            get { return __approvedRoomAmt; }
+            set { this.SetValue(ref __approvedRoomAmt, value); }
         }
 
         // 酒店房間詳細資料

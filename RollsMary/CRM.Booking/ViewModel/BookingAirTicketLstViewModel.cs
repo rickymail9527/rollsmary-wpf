@@ -163,8 +163,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TicketCollectionCdLst, ref __ticketCollectionCdLst, value); }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
@@ -251,18 +251,17 @@ namespace CRM.Booking.ViewModel {
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
 
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = BookingAirTicketData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGAIRDTL };
             CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ResetCommand() {
@@ -278,14 +277,17 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
+                this.IsBusy = true;
+                await this.LoadData();
+                this.IsBusy = false;
+            }
         }
 
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
         }
@@ -335,6 +337,10 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             if (SearchPanelVM.UcList12VM?.ItemList != null) {
+                //過濾器中顯示欄位 有的不起作用 不要顯示英文
+                SearchPanelVM.UcList12VM.ItemList.Where(obj => obj.Key == "wFirstDepartureAirportAndCity" || obj.Key == "wSecondArrivalAirportAndCity" || obj.Key == "wSecondArrivalAirportCityCd")
+                    .Foreach(item => { item.IsEnabled = false; item.IsSelected = false; });
+
                 foreach (var item in SearchPanelVM.UcList12VM.ItemList) {
                     item.PropertyChanged -= OnUcList12VMItemPropertyChanged;
                     item.PropertyChanged += OnUcList12VMItemPropertyChanged;
@@ -348,7 +354,7 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private async void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
                 CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
@@ -358,11 +364,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-
-                this.IsBusy = true;
-                await this.LoadData();
-                this.IsBusy = false;
+                Run_Base_Command(CommandLst.SearchCommand);
 
                 SearchPanelVM.RefreshLayout();
             } catch (Exception ex) {
@@ -377,6 +379,8 @@ namespace CRM.Booking.ViewModel {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void OnUcList12VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            // 此處要先設置為空再Update，否則更新不了ListView
+            VisibleCustomColumn = null;
             VisibleCustomColumn = sender as Option;
         }
 
@@ -400,9 +404,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -429,6 +437,15 @@ namespace CRM.Booking.ViewModel {
             __travelAgencyRidKey = null;
 
             if (!pIsInit) {
+                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGAIRTICKETLST_CURRENTMONTH") {
+                    double _tmpDoubleVal, _tmpDoubleVal2;
+                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+                }
                 __arrivalAirportRidKey = long.Parse(SearchPanelVM.UcList7VM.Key);
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
                 __departureAirportRidKey = long.Parse(SearchPanelVM.UcList6VM.Key);
@@ -568,7 +585,7 @@ namespace CRM.Booking.ViewModel {
                 DataList<Option> _paymentMethodLst = null;
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _ticketCollectionCdLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 ObservableCollection<Option> _statusLst = null;
 
                 await Task.Factory.StartNew(() => {
@@ -675,15 +692,8 @@ namespace CRM.Booking.ViewModel {
             return _ticketCollectionCdLst;
         }
 
-        private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst.Where(item => item.wIsAirTic == 'Y'))
-                    _travelAgencyLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetAirTicTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private async Task LoadData() {
@@ -729,7 +739,11 @@ namespace CRM.Booking.ViewModel {
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pTakeOffDate = __takeOffDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pArrivalDate = __arrivalDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME)
             };
 
             return __repository.GetBookingAirTicketLst(request);

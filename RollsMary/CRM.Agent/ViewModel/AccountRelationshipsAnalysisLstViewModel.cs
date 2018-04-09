@@ -43,7 +43,8 @@ namespace CRM.Agent.ViewModel {
             __repository = pRepository;
         }
         public override void Preload() {
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -139,7 +140,11 @@ namespace CRM.Agent.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }
@@ -199,6 +204,7 @@ namespace CRM.Agent.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadData();
             base.Run_SearchCommand();
         }

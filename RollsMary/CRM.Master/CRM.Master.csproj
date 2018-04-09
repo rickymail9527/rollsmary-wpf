@@ -668,12 +668,6 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.ActionStrCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAdditionalExpenseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAdditionalExpensesByRowIdRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAgentAuthList_ByAgentCodeInForPassengerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -686,49 +680,7 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingFerryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHeliRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHotelByBookingRidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingLeadingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingPickUpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingPrivatePlaneRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingRestaurantRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingShowTicketRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingTourGuideRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingTravelPackageRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingVisaRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetCheckInServiceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetCmpLineGrpRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetComplaintRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetDepartmentRp.datasource">
@@ -753,12 +705,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelBookingRequestRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRequestDtlByRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomPricingRp.datasource">
@@ -819,9 +765,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentServiceCounterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomBookingRefNoByRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteRp.datasource">

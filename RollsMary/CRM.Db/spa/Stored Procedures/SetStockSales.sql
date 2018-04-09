@@ -50,7 +50,7 @@ AS
         INTO    #sDataSet_SetStockSales
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
     WITH (
-         RowID BIGINT, wDebitCompNo INT, wDebitCounterRid BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50),  wSalesType VARCHAR(30), wPaymentMethod VARCHAR(30), wGiftReasonCd VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wDebitDt DATETIME2, wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(6), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wExpenseAmount NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, wCancelDebitBy BIGINT, wCancelDebitDt  DATETIME2, wCancelBy BIGINT, wCancelDt DATETIME2, wCancelReasonCd VARCHAR(30), wCancelOtherReason NVARCHAR(200), RecordState VARCHAR(1));        
+         RowID BIGINT, wDebitCompNo INT, wDebitCounterRid BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50),  wSalesType VARCHAR(30), wPaymentMethod VARCHAR(30), wGiftReasonCd VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wDebitDt DATETIME2, wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(6), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wExpenseAmount NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, wCancelDebitBy BIGINT, wCancelDebitDt  DATETIME2, wCancelBy BIGINT, wCancelDt DATETIME2, wCancelReasonCd VARCHAR(30), wCancelOtherReason NVARCHAR(200), RecordState VARCHAR(1),wTotalCost NUMERIC(18, 4));        
         BEGIN TRY	                
             -- check next step valid or not
             IF ( SELECT COUNT(*)
@@ -78,7 +78,8 @@ AS
                             )
                 BEGIN			                    
                     ;
-                    THROW 70002, 'process not allowed', 1;
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
+                    THROW 70002, @pErrMsg, 1;
                 END;
 
             IF EXISTS ( SELECT  1
@@ -88,7 +89,8 @@ AS
                                                                          AND ds.RecordState = 'I' )
                 BEGIN
              ;
-                    THROW 50001, 'Ref No already exists', 1;
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2006','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
                 END;
 
             IF @sBeginTranCount = 0
@@ -221,7 +223,8 @@ AS
                                                      ELSE 'U'
                                                 END AS RecordState ,
                                                 ISNULL(ss.wGiftReasonCd,'') AS wReasonCd ,
-                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END
+                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END,
+                                                tmp.wTotalCost AS wCost
                                        FROM     #sDataSet_SetStockSales tmp
                                                 INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
                                                 INNER JOIN #sSalesDtlList ssd ON ssd.RowID = tmp.RowID
@@ -322,7 +325,8 @@ AS
                                     wCancelBy ,
                                     wCancelDt ,
                                     wCancelReasonCd ,
-                                    wCancelOtherReason
+                                    wCancelOtherReason,
+                                    wTotalCost 
                             )
                             SELECT  									
                                     RowID ,
@@ -353,7 +357,8 @@ AS
                                     wCancelBy ,
                                     wCancelDt ,
                                     wCancelReasonCd ,
-                                    ISNULL(wCancelOtherReason,'')
+                                    ISNULL(wCancelOtherReason,''),
+                                    wTotalCost 
                             FROM    #sDataSet_SetStockSales
                             WHERE   RecordState = 'I';
                 END;
@@ -410,7 +415,8 @@ AS
                             wCancelBy  = tmp.wCancelBy ,
                             wCancelDt  = CASE WHEN tmp.wSalesStatus IN ('VOID', 'REFUND') THEN tmp.wCancelDt ELSE NULL END ,
                             wCancelReasonCd = tmp.wCancelReasonCd ,
-                            wCancelOtherReason = ISNULL(tmp.wCancelOtherReason ,'')
+                            wCancelOtherReason = ISNULL(tmp.wCancelOtherReason ,''),
+                            wTotalCost =tmp.wTotalCost 
                     FROM    [dbo].[eStockSales] ss_t
                             INNER JOIN #sDataSet_SetStockSales tmp ON ss_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';

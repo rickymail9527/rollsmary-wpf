@@ -1351,6 +1351,9 @@ namespace CRM.Other.OtherService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIntroductionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wPersonRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1594,6 +1597,19 @@ namespace CRM.Other.OtherService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIntroduction {
+            get {
+                return this.wIntroductionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIntroductionField, value) != true)) {
+                    this.wIntroductionField = value;
+                    this.RaisePropertyChanged("wIntroduction");
                 }
             }
         }
@@ -2240,6 +2256,9 @@ namespace CRM.Other.OtherService {
         private string wReceivedDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2445,6 +2464,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wReceivedDeptCdField, value) != true)) {
                     this.wReceivedDeptCdField = value;
                     this.RaisePropertyChanged("wReceivedDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }
@@ -3481,7 +3513,7 @@ namespace CRM.Other.OtherService {
         private string wPaymentStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wPaymentTimeField;
+        private System.Nullable<System.DateTime> wPaymentTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPointField;
@@ -3641,7 +3673,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wPaymentTime {
+        public System.Nullable<System.DateTime> wPaymentTime {
             get {
                 return this.wPaymentTimeField;
             }
@@ -6226,6 +6258,9 @@ namespace CRM.Other.OtherService {
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6483,6 +6518,19 @@ namespace CRM.Other.OtherService {
                 if ((this.wRecordCountField.Equals(value) != true)) {
                     this.wRecordCountField = value;
                     this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }
@@ -7468,7 +7516,7 @@ namespace CRM.Other.OtherService {
         private string wPaymentStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wPaymentTimeField;
+        private System.Nullable<System.DateTime> wPaymentTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPointField;
@@ -7628,7 +7676,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wPaymentTime {
+        public System.Nullable<System.DateTime> wPaymentTime {
             get {
                 return this.wPaymentTimeField;
             }

@@ -965,6 +965,7 @@ namespace RollsMary.Queue.Infos {
                         SMSAgentTranLogModel _SMSAgentTranLog = new SMSAgentTranLogModel();
                         List<SMSEasyBetAgentDaily_CustModel> _EasyBetCust = new List<SMSEasyBetAgentDaily_CustModel>();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
+                        SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
 
@@ -985,7 +986,7 @@ namespace RollsMary.Queue.Infos {
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
                         List<string> TeamFollowLst = new List<string>();
-                        string[] _smsTypeToFollowStaff = { SMSTemplateType.SMS_IOUWARN,SMSTemplateType.SMS_EASYBET_AGENTDAILY
+                        string[] _smsTypeToFollowStaff = { SMSTemplateType.SMS_IOUWARN,SMSTemplateType.SMS_EASYBET_AGENTDAILY,SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN
                                                 };
@@ -1343,6 +1344,20 @@ namespace RollsMary.Queue.Infos {
                                 _smsRecipientType = RecipientType.MANAGEMENT;
                                 _smsDataObj = _agentfollowupd;
                                 break;
+                            case SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE:
+                                _SMSIOUWarnOneDayToOverdue = _dc.GetSMSIOUWarnOneDayToOverdue(pRt.pExtNo).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUWarnOneDayToOverdueModel>()).FirstOrDefault();
+
+                                _smsEbolaTemplateType = TemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+                                _smsTemplateType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+                                _smsType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE.ToString();
+
+                                if (_SMSIOUWarnOneDayToOverdue != null && !string.IsNullOrEmpty(_SMSIOUWarnOneDayToOverdue.wAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(_SMSIOUWarnOneDayToOverdue.wAgentCodeIn).FirstOrDefault();
+                                    _smsEbolaKey = "iouwarn";
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _smsDataObj = _SMSIOUWarnOneDayToOverdue;
+                                }
+                                break;
                                 #endregion
                         }
 
@@ -1459,7 +1474,7 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN&&pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -2424,6 +2439,5 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
     }
 }

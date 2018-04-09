@@ -61,8 +61,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAppointmentVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAppointmentStatus,
                         ColorOptList = MDChartCreditColorOptLst.OptionsColor,
-                        ChartWidth = 470,
-                        ChartHeight = 470,
+                       // ChartWidth = 470,
+                      //  ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

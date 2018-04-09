@@ -821,8 +821,19 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         #region Data List
         //<!--信貸額概況 CreditStatus V2-->
-        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> __agentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>();
-        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2 { get { return __agentSummaryCredit_Summary_UpLv_V2; } set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); } }
+        //private ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> __agentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>();
+        //public ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2
+        //{
+        //    get { return __agentSummaryCredit_Summary_UpLv_V2; }
+        //    set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); }
+        //}
+
+        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> __agentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>();
+        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit_Summary_UpLv_V3 {
+            get { return __agentSummaryCredit_Summary_UpLv_V3; }
+            set { Set(() => AgentSummaryCredit_Summary_UpLv_V3, ref __agentSummaryCredit_Summary_UpLv_V3, value); }
+        }
+
 
         private ObservableCollection<GetCreditControlAgent_UpLvlResult> __PopCredit_Summary = new ObservableCollection<GetCreditControlAgent_UpLvlResult>();
         public ObservableCollection<GetCreditControlAgent_UpLvlResult> PopCredit_Summary { get { return __PopCredit_Summary; } set { Set(() => PopCredit_Summary, ref __PopCredit_Summary, value); } }
@@ -1014,6 +1025,20 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             get { return _creditDate; }
             private set {
                 Set(() => CreditDate, ref _creditDate, value);
+            }
+        }
+
+        private string __SelectedCurrency = "HKD";
+        public string SelectedCurrency
+        {
+            get
+            {
+                return __SelectedCurrency;
+            }
+            set
+            {
+                Set(() => SelectedCurrency, ref __SelectedCurrency, value);
+                Load_AgentSummary_CreditInfo_V3(_SelectedAgentCodeIn,__SelectedCurrency);
             }
         }
 
@@ -1693,7 +1718,9 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         #region 還款記錄
         private void Load_ReturnInfo(string pAgentCodeIn) {
-            Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            //Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            Load_AgentSummary_CreditInfo_V3(pAgentCodeIn);
+
             Load_CreditControlContract(pAgentCodeIn);
             Load_Document(pAgentCodeIn);
             Load_CreditControlAppointment(pAgentCodeIn);
@@ -1703,40 +1730,80 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         #region 批額資料
         private void Load_CreditInfo(string pAgentCodeIn) {
-            Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            //Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            Load_AgentSummary_CreditInfo_V3(pAgentCodeIn);
             Load_CreditControlContract(pAgentCodeIn);
             Load_Document(pAgentCodeIn);
             Load_CreditControlAppointment(pAgentCodeIn);
             //Load_CreditMarker(pAgentCodeIn);
         }
 
-        private async void Load_AgentSummary_CreditInfo_V2(string pAgentCodeIn) {
+        //private async void Load_AgentSummary_CreditInfo_V2(string pAgentCodeIn) {
+        //    IsCreditStatusBusy = true;
+        //    try {
+        //        if (string.IsNullOrEmpty(pAgentCodeIn))
+        //            return;
+
+        //        GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A' };
+
+        //        GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+
+        //        AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+
+        //        decimal _outstanding_OD_Sum = 0;
+        //        _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
+        //        if (_outstanding_OD_Sum == 0) {
+        //            ContactDtlResult.wAppointmentDate = null;
+        //            ContactDtlResult.wAppointmentDay = 0;
+        //            ContactDtlResult.wAppointmentStatus = "NONE";
+        //        }
+
+        //    } catch (Exception) {
+        //        AgentSummaryCredit_Summary_UpLv_V2 = null;
+        //        ShowMessage(DialogType.Error, Lang.global_msgError);
+        //    } finally {
+        //        IsCreditStatusBusy = false;
+        //    }
+        //}
+
+        private async void Load_AgentSummary_CreditInfo_V3(string pAgentCodeIn, string currencyCode = "HKD")
+        {
             IsCreditStatusBusy = true;
-            try {
+            try
+            {
                 if (string.IsNullOrEmpty(pAgentCodeIn))
                     return;
 
-                GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A' };
+                GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt = new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt()
+                { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = currencyCode };
 
-                GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+                GetAgentSummaryCredit_UpLvl_V3Rp _u = await GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
 
-                AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+                AgentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_u.wLst);
 
                 decimal _outstanding_OD_Sum = 0;
-                _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
-                if (_outstanding_OD_Sum == 0) {
+                _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
+                if (_outstanding_OD_Sum == 0)
+                {
                     ContactDtlResult.wAppointmentDate = null;
                     ContactDtlResult.wAppointmentDay = 0;
                     ContactDtlResult.wAppointmentStatus = "NONE";
                 }
 
-            } catch (Exception) {
-                AgentSummaryCredit_Summary_UpLv_V2 = null;
+            }
+            catch (Exception)
+            {
+                AgentSummaryCredit_Summary_UpLv_V3 = null;
                 ShowMessage(DialogType.Error, Lang.global_msgError);
-            } finally {
+            }
+            finally
+            {
                 IsCreditStatusBusy = false;
             }
         }
+
+
+
 
         public async void Load_CreditControlContract(string pAgentCodeIn) {
             GetCreditControlContact_ByAgentCodeInRp _u = await _repository.GetCreditControlContact_ByAgentCodeInAsync(new GetCreditControlContact_ByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn });

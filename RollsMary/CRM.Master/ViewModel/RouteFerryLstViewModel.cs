@@ -91,7 +91,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadRouteData();
+            //LoadRouteData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -152,6 +153,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadRouteData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -162,9 +164,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(RouteFerryDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadRouteData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -225,7 +225,15 @@ namespace CRM.Master.ViewModel {
                 rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                _repository.SetRoute(rt, ActionType.DELETE);
+
+                var rp = _repository.SetRoute(rt, ActionType.DELETE);
+
+                if (rp == null || !rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", "DELETE", rp?.msg));
+                } else {
+                    //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+                    CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst();
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Route Delete", ex.Message));
             } finally {
@@ -423,9 +431,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                _UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -559,7 +565,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadRouteData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadRouteData();
+                    }
+
                     break;
             }
         }

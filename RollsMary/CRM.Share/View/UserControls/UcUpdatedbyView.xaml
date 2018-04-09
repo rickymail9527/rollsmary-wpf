@@ -9,6 +9,7 @@
     <local:BaseCore.Resources>
         <convert:CRMDateConverter x:Key="DateConverterKey" />
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
     <StackPanel
         HorizontalAlignment="left"
@@ -29,7 +30,7 @@
                 Width="160"
                 Style="{StaticResource LabelStyle}"
                 Text="{x:Static lang:Lang.wCreateDate}" />
-            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wCreateDate, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wCreateDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
             <TextBlock
@@ -43,7 +44,7 @@
                 Width="160"
                 Style="{StaticResource LabelStyle}"
                 Text="{x:Static lang:Lang.wUpdDate}" />
-            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wUpdDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
         </StackPanel>
     </StackPanel>
 </local:BaseCore>

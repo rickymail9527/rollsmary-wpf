@@ -18,5 +18,7 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public string pLocationGrp { get; set; }
+        [DataMember]
+        public string pShowSubLevel { get; set; }
     }
 }

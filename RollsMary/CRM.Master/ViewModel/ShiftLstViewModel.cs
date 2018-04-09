@@ -85,7 +85,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            LoadShiftData();
+            //LoadShiftData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         #endregion
@@ -96,6 +97,7 @@ namespace CRM.Master.ViewModel {
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadShiftData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -105,8 +107,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ShiftResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SHIFTDTL };
             CreatePopup(typeof(ShiftDtlView), "", _param, true, ActionType.UPDATE);
-            LoadShiftData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
         #region Edit Command
@@ -275,7 +276,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadShiftData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadShiftData();
+                    }
+
                     break;
             }
         }

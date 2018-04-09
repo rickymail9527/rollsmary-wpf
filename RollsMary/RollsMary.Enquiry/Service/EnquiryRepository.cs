@@ -1,9 +1,9 @@
 ﻿using RollsMary.Enquiry.EnquiryService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Security.Cryptography;
-using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,11 +12,9 @@ namespace RollsMary.Enquiry.Service {
     public class EnquiryRepository : IEnquiryRepository {
 
         private EnquiryServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             EnquiryServiceClient _client = new EnquiryServiceClient(_certBaseBinding, ConnectionSet.EnquiryEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<EnquiryService.IEnquiryService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IEnquiryService>(_client);
             return _client;
         }
 

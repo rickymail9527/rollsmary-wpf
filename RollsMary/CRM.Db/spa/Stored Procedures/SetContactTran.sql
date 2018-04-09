@@ -40,7 +40,8 @@ AS
         FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
         WITH (
             -- PRINT [dbo].[fnGetAllFieldNameInTable]('eContactTran', '', 'Y', '', '', '')
-            RowID BIGINT, wCompNo INT, wContactType VARCHAR(30), wContactTypeName NVARCHAR(100), wRefNo VARCHAR(30), wLocation NVARCHAR(50), wCategoryCd VARCHAR(30), wDeptCd VARCHAR(30), wExpAmount NUMERIC(18,4), wExpAmountCurrCode VARCHAR(3), wDateFrom DATETIME2, wDateTo DATETIME2, wIsFullDay CHAR(1), wContent NVARCHAR(200), wContactStatus VARCHAR(20), wCancelRemark NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+            RowID BIGINT, wCompNo INT,  wContactTypeName NVARCHAR(100), wRefNo VARCHAR(30), wLocation NVARCHAR(50), wCategoryCd VARCHAR(30), wDeptCd VARCHAR(30), wExpAmount NUMERIC(18,4), wExpAmountCurrCode VARCHAR(3), wDateFrom DATETIME2, wDateTo DATETIME2,  wContent NVARCHAR(200), wContactStatus VARCHAR(20), wCancelRemark NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT,
+            wReason NVARCHAR(200),wPurpose VARCHAR(30),wAdviceRid BIGINT,wPeriod VARCHAR(30),wApprover BIGINT,wRegion VARCHAR(30),wAssistantDt DATETIME2,wApproverDt DATETIME2
         );
 
         --better don't put everything within try, for example
@@ -84,7 +85,6 @@ AS
                     INSERT  INTO dbo.eContactTran
                             (   RowID ,
                                 wCompNo ,
-                                wContactType ,
                                 wContactTypeName, 
                                 wRefNo ,
                                 wLocation ,                            
@@ -94,7 +94,6 @@ AS
                                 wExpAmountCurrCode ,
                                 wDateFrom ,
                                 wDateTo ,
-                                wIsFullDay ,
                                 wContent ,
                                 wContactStatus ,
                                 wCancelRemark ,
@@ -102,13 +101,20 @@ AS
                                 wCrtDt ,
                                 wCrtBy ,
                                 wUpdDt ,
-                                wUpdBy
+                                wUpdBy,
+                                wReason,
+                                wPurpose,
+                                wAdviceRid,
+                                wPeriod,
+                                wApprover,
+                                wRegion,
+                                wAssistantDt,
+                                wApproverDt
                             )
                             SELECT
                                 -- PRINT [dbo].[fnGetAllFieldNameInTable]('eContactTran', '', 'N', '', 'Y', 's')
                                 RowID = s.RowID ,
                                 wCompNo = s.wCompNo ,
-                                wContactType = s.wContactType ,
                                 wContactTypeName = s.wContactTypeName,
                                 wRefNo = s.wRefNo ,
                                 wLocation = s.wLocation ,                               
@@ -118,7 +124,6 @@ AS
                                 wExpAmountCurrCode = s.wExpAmountCurrCode ,
                                 wDateFrom = s.wDateFrom ,
                                 wDateTo = s.wDateTo ,
-                                wIsFullDay = s.wIsFullDay ,
                                 wContent = s.wContent ,
                                 wContactStatus = s.wContactStatus ,
                                 wCancelRemark = s.wCancelRemark ,
@@ -126,7 +131,15 @@ AS
                                 wCrtDt = @vNow ,
                                 wCrtBy = s.wCrtBy ,
                                 wUpdDt = @vNow ,
-                                wUpdBy = s.wUpdBy
+                                wUpdBy = s.wUpdBy,
+                                wReason = s.wReason,
+                                wPurpose = s.wPurpose,
+                                wAdviceRid = s.wAdviceRid,
+                                wPeriod = s.wPeriod,
+                                wApprover = s.wApprover,
+                                wRegion = s.wRegion,
+                                wAssistantDt = s.wAssistantDt,
+                                wApproverDt = s.wApproverDt
                             FROM    #sDataSet_SetContactTran s;
                 END;
             ELSE
@@ -135,7 +148,6 @@ AS
                         UPDATE  d
                         SET     -- PRINT [dbo].[fnGetAllFieldNameInTable]('eContactTran', '', 'N', '', 'Y', 'tmp')                                
                             wCompNo = tmp.wCompNo ,
-                            wContactType = tmp.wContactType ,
                             wContactTypeName = tmp.wContactTypeName,
                             wRefNo = tmp.wRefNo ,
                             wLocation = tmp.wLocation ,                              
@@ -145,7 +157,6 @@ AS
                             wExpAmountCurrCode = tmp.wExpAmountCurrCode ,
                             wDateFrom = tmp.wDateFrom ,
                             wDateTo = tmp.wDateTo ,
-                            wIsFullDay = tmp.wIsFullDay ,
                             wContent = tmp.wContent ,
                             wContactStatus = tmp.wContactStatus ,
                             wCancelRemark = tmp.wCancelRemark ,
@@ -153,7 +164,15 @@ AS
                             wCrtDt = tmp.wCrtDt ,
                             wCrtBy = tmp.wCrtBy ,
                             wUpdDt = @vNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy,
+                            wReason = tmp.wReason,
+                            wPurpose = tmp.wPurpose,
+                            wAdviceRid = tmp.wAdviceRid,
+                            wPeriod = tmp.wPeriod,
+                            wApprover = tmp.wApprover,
+                            wRegion = tmp.wRegion,
+                            wAssistantDt = tmp.wAssistantDt,
+                            wApproverDt = tmp.wApproverDt
                         FROM dbo.eContactTran AS d
                         INNER JOIN #sDataSet_SetContactTran tmp ON d.RowID = tmp.RowID
                         WHERE d.RowID = tmp.RowID;
@@ -168,9 +187,19 @@ AS
                         END;
 
             -- 【Calendar】-->【Mary】
-            SELECT @sRowID = RowID FROM #sDataSet_SetContactTran;
-            IF @sRowID IS NOT NULL AND @sRowID > 0 BEGIN
-                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTran';
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetContactTran WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_ContactTran CURSOR FOR SELECT RowID FROM #sDataSet_SetContactTran WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_ContactTran;
+                FETCH NEXT FROM c_ContactTran INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTran';
+
+                    FETCH NEXT FROM c_ContactTran INTO @sRowID;
+                END;
+                CLOSE c_ContactTran;
+                DEALLOCATE c_ContactTran;
             END;
 
             IF @sBeginTranCount = 0

@@ -64,7 +64,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
             GetFilterResult(true);
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -139,6 +140,7 @@ namespace CRM.Master.ViewModel {
             SearchStr = __spvm.GetSearchStr();
 
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -147,7 +149,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = GetRestaurantSettingsResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.RESTAURANTSETTINGDTL };
             CreatePopup(typeof(RestaurantSettingDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -169,7 +171,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

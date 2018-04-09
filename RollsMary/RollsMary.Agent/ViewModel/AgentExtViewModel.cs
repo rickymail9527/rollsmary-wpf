@@ -171,7 +171,26 @@ namespace RollsMary.Agent.ViewModel {
         private string __prevCityDesc;
         public string prevCityDesc { get { return __prevCityDesc; } set { Set(() => prevCityDesc, ref __prevCityDesc, value); } }
 
+        private string __prevPhotoGUID;
+        public string prevPhotoGUID { get { return __prevPhotoGUID; } set { Set(() => prevPhotoGUID, ref __prevPhotoGUID, value); } }
+
+        private string __prevEmail;
+        public string prevEmail { get { return __prevEmail; } set { Set(() => prevEmail, ref __prevEmail, value); } }
+
+        private string __prevQQ;
+        public string prevQQ { get { return __prevQQ; } set { Set(() => prevQQ, ref __prevQQ, value); } }
+
+        private string __prevWeChat;
+        public string prevWeChat { get { return __prevWeChat; } set { Set(() => prevWeChat, ref __prevWeChat, value); } }
+
+        private string __prevWhatsApp;
+        public string prevWhatsApp { get { return __prevWhatsApp; } set { Set(() => prevWhatsApp, ref __prevWhatsApp, value); } }
+
+        private string __prevLINE;
+        public string prevLINE { get { return __prevLINE; } set { Set(() => prevLINE, ref __prevLINE, value); } }
+
         private UcPhotoViewModel _ucPhotoVM;
+        private bool _NewPhoto = false;
 
         public UcPhotoViewModel UcPhotoVM {
             get {
@@ -197,6 +216,11 @@ namespace RollsMary.Agent.ViewModel {
 
         public bool IsVisContactDetail {
             get { return Check_RoleFunction("CONTACT", ViewModelCode.AGENTEXT); }
+
+        }
+
+        public bool IsVisMDDetail {
+            get { return Check_RoleFunction("MDDETAIL", ViewModelCode.AGENTEXT); }
 
         }
 
@@ -313,10 +337,10 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
 
-                    prevProvinceCode = AgentExtByAgentCodeIn.wProvinceCode;
-                    prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc;
-                    prevCityCode = AgentExtByAgentCodeIn.wCityCode;
-                    prevCityDesc = AgentExtByAgentCodeIn.wCityDesc;
+                    prevProvinceCode = AgentExtByAgentCodeIn.wProvinceCode ?? "";
+                    prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc ?? "";
+                    prevCityCode = AgentExtByAgentCodeIn.wCityCode ?? "";
+                    prevCityDesc = AgentExtByAgentCodeIn.wCityDesc ?? "";
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -350,6 +374,11 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (AgentDtlResult.wNationality == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
                     prevNationality = AgentDtlResult.wNationality;
+                    prevEmail = AgentDtlResult.wEmail;
+                    prevQQ = AgentDtlResult.wQQ;
+                    prevWeChat = AgentDtlResult.wWeChat;
+                    prevWhatsApp = AgentDtlResult.wWhatsapp;
+                    prevLINE = AgentDtlResult.wLine;
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
                 }
@@ -400,7 +429,9 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+            //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
+            // if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+            if ((AgentDtlResult.wStatus == 'I' && !CheckRoleFunctionByActionType("NOTSENDSMS")) || AgentDtlResult.wStatus == 'T') {
                 ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
                 return false;
             }
@@ -423,37 +454,41 @@ namespace RollsMary.Agent.ViewModel {
 
         #region private functions
         private async void SaveData() {
+            prevPhotoGUID = UcPhotoVM.wPhotoGuid ?? "";
             if (UcPhotoVM.NewPhoto && !string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossAgentCodeIn)) {
                 //UcPhotoVM.wRefRID = Convert.ToInt64(AgentExtByAgentCodeIn.wMDBossAgentCodeIn);
+                _NewPhoto = true;
                 UcPhotoVM.SaveFile(UcPhotoVM.wRefRID.ToString(), base.UpdateUserRid);
             }
 
             if (UcNationVM.EnteredProvince != null) {
-                AgentExtByAgentCodeIn.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;
+                AgentExtByAgentCodeIn.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode ?? "";
 
             }
             if (UcNationVM.EnteredCounty != null) {
-                AgentExtByAgentCodeIn.wCountyCode = UcNationVM.EnteredCounty.wCountryCode;
+                AgentExtByAgentCodeIn.wCountyCode = UcNationVM.EnteredCounty.wCountryCode ?? "";
 
             }
             if (UcNationVM.EnteredCity != null) {
-                AgentExtByAgentCodeIn.wCityCode = UcNationVM.EnteredCity.wCountryCode;
+                AgentExtByAgentCodeIn.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
             }
 
             List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
             List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
             _tempResult.Add(AgentExtByAgentCodeIn);
 
-            if (_tempResult.Count > 0) {
-                foreach (var item in _tempResult) {
-                    item.wUpdBy = base.UpdateUserRid ?? 0;
-                    item.wUpdDt = DateTime.UtcNow.AddHours(8);
+            try {
+                if (_tempResult.Count > 0) {
+                    foreach (var item in _tempResult) {
+                        item.wUpdBy = base.UpdateUserRid ?? 0;
+                        item.wUpdDt = DateTime.UtcNow.AddHours(8);
 
-                    foreach (var _col in item.GetType().GetProperties()) {
-                        // Check char column and value is null, set default value for Transform XML
-                        if (_col.PropertyType.Equals(typeof(char)) &&
-                            _col.GetValue(item).Equals(char.MinValue)) {
-                            _col.SetValue(item, 'N');
+                        foreach (var _col in item.GetType().GetProperties()) {
+                            // Check char column and value is null, set default value for Transform XML
+                            if (_col.PropertyType.Equals(typeof(char)) &&
+                                _col.GetValue(item).Equals(char.MinValue)) {
+                                _col.SetValue(item, 'N');
+                            }
                         }
                     }
                 }
@@ -466,45 +501,44 @@ namespace RollsMary.Agent.ViewModel {
                 _contentChangeStr += Environment.NewLine;
                 bool isSendSMS = false;
 
-                if (AgentDtlResult.wAgentType != AgentSummaryData.wAgentType) {
-                    _contentChangeStr += "<wtxtIdentity>： " + "<wtxtAgentType_" + AgentDtlResult.wAgentType + ">" +
-                        " -> " + "<wtxtAgentType_" + AgentSummaryData.wAgentType + ">" + Environment.NewLine;
-                    isSendSMS = true;
-                }
+                IsBusy = true;
 
-                if (prevMarketLevelType != AgentExtByAgentCodeIn.wMarketLevelType) {
-                    _contentChangeStr += "<wtxtMarketLevelType>： " + (prevMarketLevelType != "STAR" ? "<wtxtNo>" : "<wtxtYes>") +
-                        " -> " + (AgentExtByAgentCodeIn.wMarketLevelType != "STAR" ? "<wtxtNo>" : "<wtxtYes>") + Environment.NewLine;
-                    isSendSMS = true;
-                }
+                Share.Models.SMS.SMSAgentUpdateChangeModel _org = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wAgentType = AgentDtlResult.wAgentType,
+                    wMarketLevelType = prevMarketLevelType,
+                    wIsPatron = prevIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == prevNationality).Any() ? _countryList.Where(q => q.wCountryCode == prevNationality).FirstOrDefault().wCName : "",
+                    wProvince = prevProvinceDesc,
+                    wCity = prevCityDesc,
+                    wNickName = _oldNickName ?? "",
+                    wMDBossPhoto = prevPhotoGUID,
+                    wEmail = prevEmail,
+                    wQQ = prevQQ,
+                    wWeChat = prevWeChat,
+                    wWhatsApp = prevWhatsApp,
+                    wLINE = prevLINE
+                };
 
-                if (prevIsPatron != AgentExtByAgentCodeIn.wIsPatron) {
-                    _contentChangeStr += "<wtxtAgentPatron>： " + (prevIsPatron == 'Y' ? "<wtxtYes>" : "<wtxtNo>") +
-                        " -> " + (AgentExtByAgentCodeIn.wIsPatron == 'Y' ? "<wtxtYes>" : "<wtxtNo>") + Environment.NewLine;
-                    isSendSMS = true;
-                }
 
-                if (prevNationality != AgentDtlResult.wNationality) {
-                    _fromValue = _countryList.Where(q => q.wCountryCode == prevNationality).Any() ? _countryList.Where(q => q.wCountryCode == prevNationality).FirstOrDefault().wCName : "";
-                    _toValue = _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).FirstOrDefault().wCName : "";
-                    _contentChangeStr += "<wtxtAgentNationality> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
-                    isSendSMS = true;
-                }
+                Share.Models.SMS.SMSAgentUpdateChangeModel _new = new Share.Models.SMS.SMSAgentUpdateChangeModel {
+                    wAgentType = AgentSummaryData.wAgentType,
+                    wMarketLevelType = AgentExtByAgentCodeIn.wMarketLevelType,
+                    wIsPatron = AgentExtByAgentCodeIn.wIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == AgentDtlResult.wNationality).FirstOrDefault().wCName : "",
+                    wProvince = UcNationVM.EnteredProvince.wCName ?? "",
+                    wCity = UcNationVM.EnteredCity.wCName ?? "",
+                    wNickName = AgentSummaryData.wNickName ?? "",
+                    wMDBossPhoto = _NewPhoto ? DateTime.UtcNow.Ticks.ToString() : prevPhotoGUID, //UcPhotoVM.wPhotoGuid,
+                    wEmail = AgentDtlResult.wEmail,
+                    wQQ = AgentDtlResult.wQQ,
+                    wWeChat = AgentDtlResult.wWeChat,
+                    wWhatsApp = AgentDtlResult.wWhatsapp,
+                    wLINE = AgentDtlResult.wLine
+                };
 
-                if (prevProvinceCode != AgentExtByAgentCodeIn.wProvinceCode) {
-                    _fromValue = prevProvinceDesc;
-                    _toValue = UcNationVM.EnteredProvince.wCName ?? ""; // AgentExtByAgentCodeIn.wProvinceDesc;
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
 
-                    _contentChangeStr += "<wtxtAgentProvince> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
-                    isSendSMS = true;
-                }
-                if (prevCityCode != AgentExtByAgentCodeIn.wCityCode) {
-                    _fromValue = prevCityDesc;
-                    _toValue = UcNationVM.EnteredCity.wCName ?? ""; // AgentExtByAgentCodeIn.wCityDesc;
 
-                    _contentChangeStr += "<wtxtAgentCity> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
-                    isSendSMS = true;
-                }
                 if (_msg == "OK") {
                     //OP#12731 - 代理,玩家及股東級別
                     //20180130 - 將不會上Live因此Comment
@@ -527,6 +561,7 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wAgentType = AgentSummaryData.wAgentType;
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
                     AgentDtlResult.wNickName = AgentSummaryData.wNickName;
+                    AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
                     if (UcNationVM.EnteredCountry != null) {
                         AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
                         AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
@@ -536,14 +571,18 @@ namespace RollsMary.Agent.ViewModel {
                      new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                      _usrSMSTelChangeList,
                      new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
-             new List<GetAgentAccountTypeTranV2LstResult>() { },
+                     new List<GetAgentAccountTypeTranV2LstResult>() { },
                      //new List<GetAgentAccountTypeTranV2LstResult>() { _AgentAccountTypeLog },
                      'U');
                     if (_rtn.msg == "OK") {
 
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
                         //SMS
-                        if (isSendSMS) {
+
+                        //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料 20180315 
+                        //  if (isSendSMS) {
+                        if (isSendSMS && ((!CheckRoleFunctionByActionType("NOTSENDSMS") && AgentDtlResult.wStatus == 'I') || AgentDtlResult.wStatus == 'A')) {
                             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
@@ -578,6 +617,9 @@ namespace RollsMary.Agent.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
                 }
+
+            } finally {
+                IsBusy = false;
             }
         }
 
@@ -619,6 +661,15 @@ namespace RollsMary.Agent.ViewModel {
             //if (!AccountTypeLst.Any(x => x.Key == AgentSummaryData.wAccountType)) {
             //    AgentSummaryData.wAccountType = string.Empty;
             //}
+        }
+
+        //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
+        private bool CheckRoleFunctionByActionType(string actionType) {
+            bool b = false;
+            if (LoginInfo.RoleFunctionList != null) {
+                b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+            }
+            return b;
         }
 
         #endregion

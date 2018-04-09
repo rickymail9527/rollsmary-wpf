@@ -8,120 +8,109 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeROOMALLOTMENTDAILYRECORDLST_Core}" />
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+        <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeROOMALLOTMENTDAILYRECORDLST_Core}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
             <uc:UcPagerView
-                x:Name="pvRoom"
+                DockPanel.Dock="Bottom"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-                    <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
-                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                </DockPanel.Resources>
-                <b:ListViewEx
-                    x:Name="lvRoomAllotmentDailyRecord"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewSort.DataSort="True"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvHotelRoomPrice}"
-                    ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    ItemsSource="{Binding RoomAllotmentDailyRecordResult}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="RoomAllotmentDailyRecordResult"
-                    VirtualizingPanel.IsVirtualizing="False">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.editRoomAllotmentDailyRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.removeRoomAllotmentDailyRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="False"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wHotelName"
-                                DisplayMemberBinding="{Binding wHotelName}"
-                                Header="{x:Static lang:Lang.txtHotelName}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wHotelRoomName"
-                                DisplayMemberBinding="{Binding wHotelRoomName}"
-                                Header="{x:Static lang:Lang.txtRoom}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wAllotmentGroupName"
-                                DisplayMemberBinding="{Binding wAllotmentGroupName}"
-                                Header="{x:Static lang:Lang.txtRoomAllotmentName}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wAllotmentQty"
-                                DisplayMemberBinding="{Binding wAllotmentQty}"
-                                Header="{x:Static lang:Lang.wTotalNoOfRooms}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wExtraQty"
-                                DisplayMemberBinding="{Binding wExtraQty}"
-                                Header="{x:Static lang:Lang.wQuantityOfExtraRooms}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wBookedQty"
-                                DisplayMemberBinding="{Binding wBookedQty}"
-                                Header="{x:Static lang:Lang.wQuantityOfRoomsBooked}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wRoomsLeft"
-                                DisplayMemberBinding="{Binding wRoomsLeft}"
-                                Header="{x:Static lang:Lang.wNoOfRoomsLeft}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrencyName}" Header="{x:Static lang:Lang.wCurrency}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wRoomPrice"
-                                DisplayMemberBinding="{Binding wRoomPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.wPriceOfRoom}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wBreakfastPrice"
-                                DisplayMemberBinding="{Binding wBreakfastPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.wPriceOfBreakfast}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wStatus"
-                                DisplayMemberBinding="{Binding wAllotmentStatus, Converter={StaticResource CRMLookupConverterKey},ConverterParameter='ROOM_BOOKING_STATUS'}"
-                                Header="{x:Static lang:Lang.wStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdByCName"
-                                DisplayMemberBinding="{Binding wUpdByCName}"
-                                Header="{x:Static lang:Lang.wUpdBy}" />
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}"
-                                Header="{x:Static lang:Lang.wUpdDt}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+            <b:ListViewEx
+                x:Name="lvRoomAllotmentDailyRecord"
+                VerticalAlignment="Stretch"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvHotelRoomPrice}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                ItemsSource="{Binding RoomAllotmentDailyRecordResult}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single"
+                Tag="RoomAllotmentDailyRecordResult"
+                VirtualizingPanel.IsVirtualizing="False">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            Command="{Binding Path=DataContext.editRoomAllotmentDailyRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.removeRoomAllotmentDailyRecord, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="False"
+                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wHotelName"
+                            DisplayMemberBinding="{Binding wHotelName}"
+                            Header="{x:Static lang:Lang.txtHotelName}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wHotelRoomName"
+                            DisplayMemberBinding="{Binding wHotelRoomName}"
+                            Header="{x:Static lang:Lang.txtRoom}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wAllotmentGroupName"
+                            DisplayMemberBinding="{Binding wAllotmentGroupName}"
+                            Header="{x:Static lang:Lang.txtRoomAllotmentName}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wAllotmentQty"
+                            DisplayMemberBinding="{Binding wAllotmentQty}"
+                            Header="{x:Static lang:Lang.wTotalNoOfRooms}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wExtraQty"
+                            DisplayMemberBinding="{Binding wExtraQty}"
+                            Header="{x:Static lang:Lang.wQuantityOfExtraRooms}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wBookedQty"
+                            DisplayMemberBinding="{Binding wBookedQty}"
+                            Header="{x:Static lang:Lang.wQuantityOfRoomsBooked}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wRoomsLeft"
+                            DisplayMemberBinding="{Binding wRoomsLeft}"
+                            Header="{x:Static lang:Lang.wNoOfRoomsLeft}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Mode=OneWay}" Header="{x:Static lang:Lang.wCurrency}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wRoomPrice"
+                            DisplayMemberBinding="{Binding wRoomPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                            Header="{x:Static lang:Lang.wPriceOfRoom}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wBreakfastPrice"
+                            DisplayMemberBinding="{Binding wBreakfastPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                            Header="{x:Static lang:Lang.wPriceOfBreakfast}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wStatus"
+                            DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}"
+                            Header="{x:Static lang:Lang.wStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.wUpdBy}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdDt"
+                            DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}"
+                            Header="{x:Static lang:Lang.wUpdDt}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

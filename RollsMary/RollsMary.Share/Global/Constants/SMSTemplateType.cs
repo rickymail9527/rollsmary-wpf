@@ -20,6 +20,8 @@
         public const string SMS_WELCOMEUNDER = "SMS_WELCOMEUNDER";
         public const string SMS_WELCOMEUNDERXZ = "SMS_WELCOMEUNDERXZ";
         public const string SMS_WELCOME_UPAGENT_NOTICE = "SMS_WELCOME_UPAGENT_NOTICE";
+        public const string SMS_WELCOME_V2 = "SMS_WELCOME_V2";
+        public const string SMS_WELCOME_LVL4TO9 = "SMS_WELCOME_LVL4TO9";
         public const string SMS_EXP = "SMS_EXP";
         public const string SMS_MONTHLYINT = "SMS_MONTHLYINT";
         public const string SMS_IOUWARN = "SMS_IOUWARN";
@@ -44,6 +46,7 @@
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
         public const string SMS_BECOMESHAREHOLDER = "SMS_BECOMESHAREHOLDER";
+        public const string SMS_BECOMESHAREHOLDER_V2 = "SMS_BECOMESHAREHOLDER_V2";
         public const string SMS_MONTH_END_SETTLE = "SMS_MONTH_END_SETTLE"; //出糧管理 > 出佣SMS
         public const string SMS_MONTH_END_SETTLE_CANCEL = "SMS_MONTH_END_SETTLE_CANCEL"; //出糧管理 > 取消出佣SMS
         public const string SMS_BONUSPOINTS = "SMS_BONUSPOINTS"; //贈送積分批核後出SMS
@@ -147,6 +150,8 @@
         public const string SMS_PLACE_POTENTIAL_GAMBLERS = "SMS_PLACE_POTENTIAL_GAMBLERS";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS = "SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS";
 
+        public const string SMS_SPECIAL_AGENT_CATEGORY = "SMS_SPECIAL_AGENT_CATEGORY";
+
         // CRM
         public const string SMS_CRM_RESTAURANTBOOKING = "SMS_CRM_RESTAURANTBOOKING";
         public const string SMS_CRM_RESTAURANTBOOKING_CANCEL = "SMS_CRM_RESTAURANTBOOKING_CANCEL";
@@ -213,6 +218,9 @@
         public const string SMS_CRM_TOURGUIDEBOOKING_REFUND = "SMS_CRM_TOURGUIDEBOOKING_REFUND";
         public const string SMS_CRM_TOURGUIDEBOOKING_REMINDER = "SMS_CRM_TOURGUIDEBOOKING_REMINDER";
 
+        //庫存
+        public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_TEL = "SMS_PLACE_POTENTIAL_FOREIGN_TEL";
@@ -240,5 +248,15 @@
         public const string SMS_SHAREROLLING_COMPANYGROUP = "SMS_SHAREROLLING_COMPANYGROUP";
 
         public const string SMS_AGENTTRAN = "SMS_AGENTTRAN";
+
+        //SunPeople越南峴港內部訊息優化 越南場面電投
+        public const string SMS_PLACE_LOCATION_TEL = "SMS_PLACE_LOCATION_TEL";
+
+        //針對所有的Marker借貸到期“前一天”，要發送提示訊息給所有戶口跟進人
+        public const string SMS_IOUWARN_ONEDAYTOOVERDUE = "SMS_IOUWARN_ONEDAYTOOVERDUE";
+
+        //越南禮遇金
+        public const string SMS_MONTH_END_SETTLE_REWARDS = "SMS_MONTH_END_SETTLE_REWARDS";
+        public const string SMS_MONTH_END_SETTLE_CANCEL_REWARDS = "SMS_MONTH_END_SETTLE_CANCEL_REWARDS";
     }
 }

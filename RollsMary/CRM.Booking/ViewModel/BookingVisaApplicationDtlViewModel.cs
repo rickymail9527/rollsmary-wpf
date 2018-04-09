@@ -7,7 +7,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
-using CRM.Share.Global;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -917,6 +916,15 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
 
+            string strStatus = ActionBookingVisaDtlResultData?.pBookingVisaResult?.wBookingStatus ?? "P";
+            if (strStatus == "C"
+                && BookingResultData?.wDepositAmt > 0
+                && Convert.ToDateTime(UcBookingDateVM.wDebitDate).Date != Convert.ToDateTime(UcStrCounterAndAccountVM.wDepositDebitDate).Date) {
+                if (MessageBox.Show(Lang.msg_DifferenceDates_IsSave, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                    return false;
+                }
+            }
+
             ShowAddionalExpInProgressMsg(true);
 
             return base.Before_SaveCommand();
@@ -966,27 +974,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
-                long? pTravelPkgRid = null;
-
                 //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "RestaurantTravelPackage") {
-                    var data = ParamIn.bData as GetBookingVisaResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                        pTravelPkgRid = data.wTravePkgRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingVisaResultData = (ParamIn.bData as GetBookingVisaResult);
-                        ParamIn.bRowID = BookingVisaResultData.wBookingRid;
-                        UcBookingDateVM.Status = BookingVisaResultData.wBookingStatus;
-                    }
+                long pBookingRid = ParamIn.bRowID;
 
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid, pTravelPkgRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -994,7 +985,7 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
-            if (ParamIn.bPageActionType?.ToString() == "RestaurantTravelPackage" && ParamIn.bActionType.Equals(ActionType.INSERT)) {
+            if (ParamIn.bPageActionType?.ToString() == "VisaTravelPackage" && ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 EnableVisaFieldsForTravelPkg();
                 UcBookingDateVM.UcUpdatedbyVM.IsShow = false;
                 PaymentMethod = "DA";
@@ -1010,7 +1001,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
                 StatusText = GetStatusTextFromCode("P");
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = DateTime.Now;
             } else {
                 UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Visible;
                 UcStrCounterAndAccountVM.IsUpdate = false;
@@ -1023,19 +1014,25 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wCurrCode = "HKD";
                     EnableAllField();
                     StatusText = GetStatusTextFromCode("P");
-                    UcBookingDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
-                    ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
+                    UcBookingDateVM.wExpenseDateTime = DateTime.Now;
+                    ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = DateTime.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    IsShowCopy = Visibility.Visible;
-                    if (ParamIn.bMsg != null && ParamIn.bMsg.ToLower() == "voucher") {
-                        ParamIn.bData = BookingVisaResultData;
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY").Any()) {
+                        IsShowCopy = Visibility.Visible;
                     }
+
                     UcStrCounterAndAccountVM.IsEnable = false;
                     GetDocumentByRefTableRt.pRefRID = BookingVisaResultData.wBookingRid;
                     GetDocumentByRefTableRt.pRefTable = "eBooking";
                     UcBookingDateVM.Status = BookingVisaResultData.wStatusCode;
                     PaymentMethod = BookingVisaResultData.wPaymentMethodCode;
+
+                    //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                    if (BookingResultData?.wDepositAmt == 0 && BookingVisaResultData?.wBookingStatus == "P") {
+                        BookingResultData.wDepositDebitDt = DateTime.Now.Date;
+                    }
+
                     await LoadBookingDetailData();
 
                     if (BookingVisaResultData != null) {
@@ -1069,8 +1066,8 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = "P";
                     VisaBookingStatus = "P";
                     StatusText = GetStatusTextFromCode("P");
-                    UcBookingDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
-                    UcBookingDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                    UcBookingDateVM.wExpenseDateTime = DateTime.Now;
+                    UcBookingDateVM.wDebitDate = DateTime.Now.Date;
                     EnableAllField();
                     ParamIn.bActionType = ActionType.INSERT;
                 }
@@ -1109,6 +1106,17 @@ namespace CRM.Booking.ViewModel {
             if (PaymentMethod == "DC" && UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count > 0)
                 IsPaymentMethod_DC = false;
             UcStrCounterAndAccountVM.IsInitState = false;
+
+            if (!string.IsNullOrEmpty(VisaCollectionResultData?.wTicCollPoint)) {
+                var _collPoinLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(isIncludeTerminate: true);
+                SelectedCollPoint = _collPoinLst.FirstOrDefault(item => item.Key == VisaCollectionResultData.wTicCollPoint);
+            }
+
+            if (BookingVisaResultData?.wTravelAgencyRid.ToString() != null) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: true);
+                SelectedSupplier = _supplierLst.Where(dl => dl.Key == BookingVisaResultData.wTravelAgencyRid.ToString()).FirstOrDefault();
+            }
+
             base.Preload();
             this.IsBusy = false;
         }
@@ -1131,7 +1139,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_CancelCommand() {
             StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "CL");
-            UcBookingDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wCancelDate = DateTime.Now.Date;
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
@@ -1212,7 +1220,7 @@ namespace CRM.Booking.ViewModel {
             UcBookingDateVM.IsCancelDebitVisible = true;
             UcBookingDateVM.IsCancelReasonEnable = true;
             UcBookingDateVM.wCancelDebitDate = DateTime.Now.Date;
-            UcBookingDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wCancelDate = DateTime.Now.Date;
             StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "RF");
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "RF";
             StatusText = GetStatusTextFromCode(VisaBookingStatus);
@@ -1226,6 +1234,28 @@ namespace CRM.Booking.ViewModel {
             //fixed  bug  --签证 退款 数量为零
             //if (PassengerInfoListData != null && PassengerInfoListData.Count > 0)
             //    Quantity = PassengerInfoListData.Where(obj => obj.wPassengerBookingStatus == "P" || obj.wPassengerBookingStatus == "C").Count();
+
+            //case :先Click取票，未Save，再Click退款，此时应该把取票的相关信息（「已取票」、「取票日期」、「經手人」）都清空，如果已经取票并Save，不清空
+            if (!IsCollected) {
+                VisaCollectionResultData.wTicCollPoint = null;
+                VisaCollectionResultData.wIsCollected = null;
+                VisaCollectionResultData.wCollDate = null;
+                VisaCollectionResultData.wCollRemark = null;
+                VisaCollectionResultData.wSeqNo = null;
+                VisaCollectionResultData.wCrtBy = 0;
+                VisaCollectionResultData.wUpdBy = 0;
+                VisaCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
+
+                ActionBookingVisaDtlResultData.pVisaCollectionResult.wIsCollected = VisaCollectionResultData.wIsCollected;
+                ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = VisaCollectionResultData.wCollDate;
+                ActionBookingVisaDtlResultData.pVisaCollectionResult.wUpdBy = 0;
+                ActionBookingVisaDtlResultData.pVisaCollectionResult.wUpdDt = RollsMary.Share.Utils.Now;
+
+                SelectedCollPoint = null;
+                IsVisaCollected = VisaCollectionResultData.wIsCollected == "true" ? true : false;
+                wCollectDate = VisaCollectionResultData.wCollDate;
+                HandlerBy = "";
+            }
 
             base.Run_RefundCommand();
         }
@@ -1263,14 +1293,14 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
             IsVisaDetailEnable = true;
-            wCollectDate = RollsMary.Share.Utils.Now;
+            wCollectDate = DateTime.Now;
             IsVisaCollected = true;
             HandlerBy = CreatedBy;
             IsRemarkCollEnable = true;
 
             IsCollPointEnable = true;
             ActionBookingVisaDtlResultData.pVisaCollectionResult.wIsCollected = "true";
-            ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+            ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = DateTime.Now;
             //完成狀態下點擊了退款，沒有進行保存再點取票
             if (VisaBookingStatus != "C") {
                 StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "C");
@@ -1338,7 +1368,7 @@ namespace CRM.Booking.ViewModel {
         #endregion OVERRIDE FUNCTIONS
 
         #region ASYNC CALLS
-        private async Task<bool> LoadData(long pBookingRid, long? pTravelPkgRid) {
+        private async Task<bool> LoadData(long pBookingRid) {
             bool hasError = false;
             if (pBookingRid > 0) {
                 try {
@@ -1360,7 +1390,7 @@ namespace CRM.Booking.ViewModel {
                     // load eBooking、eBookingAirTicket失敗，不再load其他數據
                     if (!hasError) {
                         GetVisaCollectionRp _ticketCollectionRp = null;
-                        GetAdditionalExpensesByBookingIdRp _addExpRp = null;
+                        GetAdditionalExpenseByBookingRidRp _addExpRp = null;
                         GeteVoucherRp _voucherRp = null;
                         GetPassengerDetailsByBookingIdRp _passengerRp = null;
                         GetPassengerTravelDocsRp _travelDocRp = null;
@@ -1385,7 +1415,7 @@ namespace CRM.Booking.ViewModel {
 
                     }
                 } catch (Exception e) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), e.Message));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wVisaApplication, ParamIn.bActionType.ToString(), e.Message));
                 }
             } else {
                 hasError = true;
@@ -1422,7 +1452,7 @@ namespace CRM.Booking.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pBookingRid <= 0 ? null : __repository.GetBookingVisaResult(_rt);
+            return pBookingRid <= 0 ? null : __repository.GetBookingVisa(_rt);
         }
         private bool LoadVisaDataCallback(GetBookingVisaRp _rp) {
             bool hasError = true;
@@ -1454,7 +1484,8 @@ namespace CRM.Booking.ViewModel {
                 if (!string.IsNullOrEmpty(VisaCollectionResultData?.wTicCollPoint) && CollectionPointList?.Count > 0) {
                     SelectedCollPoint = CollectionPointList.FirstOrDefault(item => item.Key == VisaCollectionResultData.wTicCollPoint);
                 }
-                ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = VisaCollectionResultData.wCollDate;
+                //ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = VisaCollectionResultData.wCollDate;
+                ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = string.IsNullOrEmpty(VisaCollectionResultData.wCollDateTime) ? VisaCollectionResultData.wCollDate : Convert.ToDateTime(VisaCollectionResultData.wCollDateTime);
                 ActionBookingVisaDtlResultData.pVisaCollectionResult.wIsCollected = VisaCollectionResultData.wIsCollected;
                 IsCollected = VisaCollectionResultData.wIsCollected == "true" ? true : false;
                 ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollStaff = VisaCollectionResultData.wCollStaff;
@@ -1475,12 +1506,18 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = null;
             }
         }
-        private GetAdditionalExpensesByBookingIdRp LoadAdditionalExpenseData(long pBookingRid) {
-            var _rt = new GetAdditionalExpensesByBookingIdRt() { pwBookingId = pBookingRid, pLangcd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = 999, bIp = LoginInfo.wCurrentIp };
+        private GetAdditionalExpenseByBookingRidRp LoadAdditionalExpenseData(long pBookingRid) {
+            var _rt = new GetAdditionalExpenseByBookingRidRt() {
+                pBookingRid = pBookingRid,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-            return pBookingRid <= 0 ? null : __repository.GetAdditionalExpensesByBookingId(_rt);
+            return pBookingRid <= 0 ? null : __repository.GetAdditionalExpenseByBookingRid(_rt);
         }
-        private async void LoadAdditionalExpenseDataCallback(GetAdditionalExpensesByBookingIdRp _rp) {
+        private async void LoadAdditionalExpenseDataCallback(GetAdditionalExpenseByBookingRidRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var addExpLst = new List<AdditionalExpensesDetails>();
                 foreach (var result in _rp.wLst) {
@@ -1534,7 +1571,7 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wRefNo = result.wRefNo;
                     addExpInfo.wBookingRefRid = result.wBookingRefRid;
                     addExpInfo.pAdditionalExpensesServiceCounter = await this.LoadAdditionalExpenseServiceCounterData(result.wBookingRefRid);
-                    addExpInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
+                    addExpInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter?.Title;
                     addExpInfo.pVoucherList = Utils.GetVoucherLst(await Task.Factory.StartNew(() => this.LoadVoucherData(addExpInfo.wBookingRefRid)));
                     addExpLst.Add(addExpInfo);
                 }
@@ -1721,13 +1758,7 @@ namespace CRM.Booking.ViewModel {
             await UcCashTransferVM.LoadData();
         }
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            var ticketCollectionPointList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " ", wDescr = string.Empty } };
-            var lst = Common.GetTicketCollectionPointLst();
-            if (lst?.Count > 0) {
-                ticketCollectionPointList.AddRange(lst.Where(item => item.wHasVisa == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
-            }
-
-            return ticketCollectionPointList;
+            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> SaveBookingResults() {
@@ -1737,17 +1768,17 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wCurrCode = this.GetDebitCounterCurrrCode(ActionBookingVisaDtlResultData.pBookingResult.wDebitCounterRid);
                 ActionBookingVisaRt _rt = new ActionBookingVisaRt();
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0) {
+                    if (RemoveVoucherLstData?.Count > 0) {
                         foreach (var _rec in RemoveVoucherLstData) {
                             VoucherLstData.Add(_rec);
                         }
                     }
                     if (ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus.Equals("CL") || ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus.Equals("RF") || ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus.Equals("UQ")) {
-                        if (VoucherLstData != null && VoucherLstData.Count > 0) {
+                        if (VoucherLstData?.Count > 0) {
                             VoucherLstData.Select(c => { c.wStatus = "T"; return c; }).ToList();
                         }
                     }
-                    if (VoucherLstData != null && VoucherLstData.Count > 0) {
+                    if (VoucherLstData?.Count > 0) {
                         ActionBookingVisaDtlResultData.pVoucherResult = VoucherLstData.ToArray();
                     }
 
@@ -1776,7 +1807,7 @@ namespace CRM.Booking.ViewModel {
 
                 //获取签证的总值、数量，否则退款时会出现“完成状态不能更新总值或数量”
                 if (this.VisaBookingStatus?.ToUpper() == "RF") {
-                    var _rpVisa = await Task.Factory.StartNew(() => __repository.GetBookingVisaResult(new GetBookingVisaRt() { pBookingRid = ParamIn.bRowID, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                    var _rpVisa = await Task.Factory.StartNew(() => __repository.GetBookingVisa(new GetBookingVisaRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
                     if (_rpVisa.msg == "OK" && _rpVisa.wLst?.Count() == 1) {
                         var visa = _rpVisa.wLst.First();
                         _rt.pBookingVisaResult.wPaymentMethod = visa.wPaymentMethod;
@@ -1838,6 +1869,9 @@ namespace CRM.Booking.ViewModel {
 
                     }
                 }
+                ActionBookingVisaDtlResultData.pBookingResult.wExpDateTime = UcBookingDateVM.wExpenseDateTime?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDateTime = ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDateTime = ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
 
                 ActionBookingVisaRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingVisaListResult(_rt, ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -1889,12 +1923,13 @@ namespace CRM.Booking.ViewModel {
                     this.LoadPassengerDataCallback(LoadPassengerData(ActionBookingVisaDtlResultData.pBookingResult.RowID));
                     this.LoadPassengerTravelDocDataCallback(LoadPassengerTravelDocData(ActionBookingVisaDtlResultData.pBookingResult.RowID));
                     this.LoadVoucherDataCallback(LoadVoucherData(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid));
+                    this.LoadVisaDataCallback(LoadVisaData(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid));
 
                     SetOldObject();
                     // Get refno. from booking
 
                     //LoadAdditionalExpenseDetails(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid);
-                    var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid));
+                    var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingVisaResultData.wBookingRid));
                     this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
                     RemoveVoucherLstData.Clear();
                     if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
@@ -1986,7 +2021,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Visa";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
                 this.IsBusy = true;
-                var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingResultData.RowID));
+                var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingVisaResultData.wBookingRid));
                 this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
                 this.IsBusy = false;
             } else {
@@ -2249,7 +2284,7 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt
+                wDepositAmt = 0
             };
 
             actionBooking.pBookingVisaResult = new GetBookingVisaResult {
@@ -2343,7 +2378,7 @@ namespace CRM.Booking.ViewModel {
             _param.bMsg = "Visa";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             this.IsBusy = true;
-            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingResultData.RowID));
+            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingVisaResultData.wBookingRid));
             this.LoadAdditionalExpenseDataCallback(_rp);
             this.IsBusy = false;
         }
@@ -2406,7 +2441,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             PaymentMethod = "DA";
-            UcBookingDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wExpenseDateTime = DateTime.Now;
         }
 
         private string GetStatusTextFromCode(string pStatusCode) {
@@ -2443,7 +2478,8 @@ namespace CRM.Booking.ViewModel {
                 UcBookingDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt;
                 UcBookingDateVM.wCancelReason = BookingResultData.wCancelReasonCd;
                 UcBookingDateVM.wOtherReason = BookingResultData.wOtherReason;
-                UcBookingDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                //UcBookingDateVM.wExpenseDateTime = BookingResultData.wExpDt;
+                UcBookingDateVM.wExpenseDateTime = string.IsNullOrEmpty(BookingResultData.wExpDateTime) ? BookingResultData.wExpDt : Convert.ToDateTime(BookingResultData.wExpDateTime);
                 //Assign Travel Package Id
                 UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
@@ -2501,7 +2537,7 @@ namespace CRM.Booking.ViewModel {
                 SupplierLst = _supplierLst;
                 CollectionPointList = _collectionPointList;
             } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), e.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wVisaApplication, ParamIn.bActionType.ToString(), e.Message));
             }
 
         }
@@ -2518,29 +2554,24 @@ namespace CRM.Booking.ViewModel {
             }
 
             AdditionalExpensesModel output = param as AdditionalExpensesModel;
-            output.pAdditionalExpensesDetails.pVoucherList = output.pVoucherDetails;
+            output.pAdditionalExpensesDetails.pVoucherList = output.pVoucherLst;
             tmpGridList.Add(output.pAdditionalExpensesDetails);
             ucAdditionalExpensesLstVM.AdditionalExpensesList = tmpGridList;
             SetAdditionalFee();
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            var rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (rp.msg == "OK" && rp.wLst?.Length > 0) {
-                foreach (var result in rp.wLst)
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-
-            return travelAgencyList;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: false);
         }
+
         private void LoadVisaBookingDetailData(GetBookingVisaResult pGeteBookingVisaResult) {
-            if (pGeteBookingVisaResult != null && ParamIn != null && ParamIn.bData != null) {
+            if (pGeteBookingVisaResult != null) {
                 ActionBookingVisaDtlResultData.pBookingVisaResult.RowId = pGeteBookingVisaResult.RowId;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid = ParamIn.bRowID;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = pGeteBookingVisaResult.wStatusCode;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wOrderNo = pGeteBookingVisaResult.wOrderNo;
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = pGeteBookingVisaResult.wApplyDt;
+                //ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = pGeteBookingVisaResult.wApplyDt;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = string.IsNullOrEmpty(pGeteBookingVisaResult.wApplyDateTime) ? pGeteBookingVisaResult.wApplyDt : Convert.ToDateTime(pGeteBookingVisaResult.wApplyDateTime);
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard = pGeteBookingVisaResult.wUseBlackCard;
 
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wPlaceOfIssue = pGeteBookingVisaResult.wPlaceOfIssue;
@@ -2569,30 +2600,21 @@ namespace CRM.Booking.ViewModel {
                 }
             }
         }
-        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails pRecord) {
-            AdditionalExpensesDetails result = pRecord;
-            VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-            ActionBookingAdditionalExpensesRt _rt = new ActionBookingAdditionalExpensesRt();
-            ActionBookingAdditionalExpensesRt ActionAdditionalExpensesResultData = new ActionBookingAdditionalExpensesRt() { bIp = LoginInfo.wCurrentIp };
-            ActionAdditionalExpensesResultData.pAdditionalExpenses = new GetAdditionalExpenseResult();
+        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails result) {
+            var _rt = new ActionBookingAdditionalExpensesRt();
 
-            Utils.SetAdditionalExpensesDetailsForDelete(result, ref ActionAdditionalExpensesResultData);
-            VoucherLstData = Utils.LoadVoucherForDelete(result.wBookingRefRid, __repository);
-            if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                ActionAdditionalExpensesResultData.pVoucherResult = VoucherLstData.ToArray();
-            }
-            _rt = ActionAdditionalExpensesResultData;
+            Utils.SetAdditionalExpensesDetailsForDelete(result, ref _rt);
             _rt.bActionType = 'D';
-            _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bNonceToken = __nonceGuid;
+            _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bIp = LoginInfo.wCurrentIp;
 
-            ActionBookingAdditionalExpensesRp _rp = __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingId, ActionType.DELETE);
+            var _rp = __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE);
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }
             this.IsBusy = true;
-            var _addRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(result.wBookingRefRid));
+            var _addRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingVisaResultData.wBookingRid));
             this.LoadAdditionalExpenseDataCallback(_addRp);
             SetAdditionalFee();
             this.IsBusy = false;
@@ -2823,7 +2845,7 @@ namespace CRM.Booking.ViewModel {
             if (UcBookingDateVM.wExpenseDateTime != null)
                 ActionBookingVisaDtlResultData.pBookingResult.wExpDt = (DateTime)UcBookingDateVM.wExpenseDateTime;
             else
-                ActionBookingVisaDtlResultData.pBookingResult.wExpDt = RollsMary.Share.Utils.Now;
+                ActionBookingVisaDtlResultData.pBookingResult.wExpDt = DateTime.Now;
 
             ActionBookingVisaDtlResultData.pBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
             ActionBookingVisaDtlResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
@@ -2859,8 +2881,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wAssistantBooker) ? pAdditionalExpensesServiceCounter.wAssistantBooker : string.Empty,
                     wAssBookerTel = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wAssistantBookerPhn) ? pAdditionalExpensesServiceCounter.wAssistantBookerPhn : string.Empty,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -2894,7 +2916,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingVisaDtlResultData.pBookingVisaResult.wUpdDt = RollsMary.Share.Utils.Now;
 
             if (ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt == null) {
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = DateTime.Now;
             }
 
             if (string.IsNullOrEmpty(ActionBookingVisaDtlResultData.pBookingVisaResult.wOrderNo))
@@ -2992,7 +3014,6 @@ namespace CRM.Booking.ViewModel {
             if (pGetBookingVisaResult != null) {
                 ActionBookingVisaDtlResultData.pBookingVisaResult.RowId = pGetBookingVisaResult.RowId;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid = pGetBookingVisaResult.wBookingRid;
-                //ActionBookingVisaDtlResultData.pBookingVisaResult.wClientTicketId = (ParamIn.bData as GetBookingAirTicketResult).wClientTicketId;
 
                 if (pGetBookingVisaResult.wStatusCode == "C")
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = "RF";
@@ -3001,7 +3022,8 @@ namespace CRM.Booking.ViewModel {
 
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wStatus = pGetBookingVisaResult.wStatus;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wOrderNo = pGetBookingVisaResult.wOrderNo;
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = pGetBookingVisaResult.wApplyDt;
+                //ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = pGetBookingVisaResult.wApplyDt;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = string.IsNullOrEmpty(pGetBookingVisaResult.wApplyDateTime) ? pGetBookingVisaResult.wApplyDt : Convert.ToDateTime(pGetBookingVisaResult.wApplyDateTime);
 
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wPlaceOfIssue = pGetBookingVisaResult.wPlaceOfIssue;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wPaymentMethod = pGetBookingVisaResult.wPaymentMethodCode;
@@ -3028,7 +3050,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollRemark = string.Empty;
 
                 if (ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate == null)
-                    ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
+                    ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = DateTime.Now;
 
                 if (string.IsNullOrEmpty(ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint))
                     ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint = string.Empty;
@@ -3047,10 +3069,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void ShowAddionalExpInProgressMsg(bool pDisplayMsg = false) {
-            if (VisaBookingStatus == "C" && ucAdditionalExpensesLstVM?.AdditionalExpensesList?.Count > 0) {
+            if (ucAdditionalExpensesLstVM?.AdditionalExpensesList?.Count > 0) {
                 List<AdditionalExpensesDetails> _additionalExpensesList = ucAdditionalExpensesLstVM.AdditionalExpensesList.ToList().FindAll(x => x.wBookingStatus == "P");
                 if (_additionalExpensesList != null && _additionalExpensesList.Count > 0) {
-                    if (pDisplayMsg)
+                    if (VisaBookingStatus == "C" && pDisplayMsg)
                         ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count));
                     else
                         AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _additionalExpensesList.Count);
@@ -3158,7 +3180,7 @@ namespace CRM.Booking.ViewModel {
                         IsRemarkCollEnable = true;
                         //IsCollectDateEnable = false;
                         IsCollPointEnable = true;
-                        IsCollected = false;
+                        //IsCollected = false;
                         IsAdditionalEnable = true;
                         break;
 

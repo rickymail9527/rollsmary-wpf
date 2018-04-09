@@ -1,5 +1,4 @@
-﻿using CRM.Share.Global;
-using CRM.Share.Helper;
+﻿using CRM.Share.Helper;
 using CRM.Share.Model;
 using CRM.Share.Provider;
 using CRM.Share.Service;
@@ -43,6 +42,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #region PRIVATE FIELD
+        private Task __loadTask;
         private IShareRepository __repository;
         private List<GetAgentAuthListsResult> __tmpassistantBookerLst;
         private List<GetAgentAuthListsResult> __tmpClientRequestLst;
@@ -522,7 +522,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return __wEventCodeRid; }
             set {
                 if (Set(() => wEventCodeRid, ref __wEventCodeRid, value)) {
-                    this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == this.wEventCodeRid.ToString());
+                    this.SelectedEventCode = this.EventCodeAllList?.Where(item => item.RowID == this.wEventCodeRid).Select(item => new Option { Title = item.wEventCode + " - " + item.Name, Key = item.RowID.ToString() }).FirstOrDefault();
                 }
             }
         }
@@ -654,7 +654,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => wDepartmentRequested, ref __wDepartmentRequested, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                        var temp = Common.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
+                        var temp = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
                         if (temp != null && temp.Count() > 0) {
                             StaffReqLst = temp;
                             __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
@@ -667,12 +667,12 @@ namespace CRM.Share.ViewModel.UserControls {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                    var tempMUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
+                    var tempMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
                     if (tempMUsersLists != null && tempMUsersLists.Count() > 0) {
                         StaffReqLst = tempMUsersLists;
                         __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
                     }
-                    var tempAllUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "", LoginInfo.wUsrSysLang);
+                    var tempAllUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wDepartmentRequested, "", LoginInfo.wUsrSysLang);
                     if (tempAllUsersLists != null && tempAllUsersLists.Count() > 0) {
                         __AllStaffReqLst = tempAllUsersLists;
                     }
@@ -908,6 +908,19 @@ namespace CRM.Share.ViewModel.UserControls {
                 LoadStaffFollwed();
             }
         }
+
+        private GetServiceCounterResult[] __serviceCounterAllList;
+        public GetServiceCounterResult[] ServiceCounterAllList {
+            get { return __serviceCounterAllList; }
+            set { Set(() => ServiceCounterAllList, ref __serviceCounterAllList, value); }
+        }
+
+        private GetEventCodeListResult[] __eventCodeAllList;
+        public GetEventCodeListResult[] EventCodeAllList {
+            get { return __eventCodeAllList; }
+            set { Set(() => EventCodeAllList, ref __eventCodeAllList, value); }
+        }
+
         #endregion
 
         #region INPUT COMMANDS
@@ -1107,16 +1120,22 @@ namespace CRM.Share.ViewModel.UserControls {
             if (this.EventCodeLst?.Any() != true)
                 await Task.Factory.StartNew(() => this.EventCodeSuggestionProvider.LoadData());
 
-            this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == this.wEventCodeRid.ToString());
+            this.SelectedEventCode = this.EventCodeAllList?.Where(item => item.RowID == this.wEventCodeRid).Select(item => new Option { Title = item.wEventCode + " - " + item.Name, Key = item.RowID.ToString() }).FirstOrDefault();
+
         }
 
         public void LoadData(bool isUpdate) {
             try {
-                Task.Factory.StartNew(() => {
+
+                // 每次只能有一個線程在LoadData，否則可能會產生線程衝突
+                this.__loadTask?.Wait();
+                this.__loadTask = Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => this.LoadServiceCounter(),
                         () => this.LoadDepartment(),
                         () => this.LoadStaffFollwed(),
+                        () => this.LoadServiceCounterAllList(),
+                        () => this.LoadEvenCodeAllList(),
                         () => {
                             if (!isUpdate)
                                 LoadAgentAuthLists();
@@ -1126,6 +1145,7 @@ namespace CRM.Share.ViewModel.UserControls {
                                 LoadRequestedClients();
                         });
                 });
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
@@ -1178,14 +1198,14 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadStaffFollwed() {
-            __AllstaffFollLst = Common.GetUsers_ByDept(wDeptFollwedCd, "", LoginInfo.wUsrSysLang);
-            StaffFollLst = Common.GetUsers_ByDept(wDeptFollwedCd, "ACTIVE", LoginInfo.wUsrSysLang);
+            __AllstaffFollLst = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(wDeptFollwedCd, "", LoginInfo.wUsrSysLang);
+            StaffFollLst = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(wDeptFollwedCd, "ACTIVE", LoginInfo.wUsrSysLang);
 
             wStaffFollwedRid = -1;
         }
 
         private void LoadRequestedClients() {
-            var tempMUsersLists = Common.GetUsers_ByDept(wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
+            var tempMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang);
             if (tempMUsersLists?.Count > 0) {
                 StaffReqLst = tempMUsersLists;
                 __tmpStaffReqLst = tempMUsersLists.Select(s => s).ToList();
@@ -1215,6 +1235,15 @@ namespace CRM.Share.ViewModel.UserControls {
                 //wAsstBookerEmail = string.Empty;
             }
         }
+
+        private void LoadServiceCounterAllList() {
+            ServiceCounterAllList = CRM.Share.Global.OptionLst.ServiceCounterLst.GetServiceCounterLst();
+        }
+
+        private void LoadEvenCodeAllList() {
+            EventCodeAllList = CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLstResult(isIncludeTerminate: true);
+        }
+
         #endregion Function
 
         #region Event
@@ -1222,6 +1251,8 @@ namespace CRM.Share.ViewModel.UserControls {
         private async void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
+                    this.IsBusy2 = true;
+
                     if (UcAgentVM.AgentData?.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
 
@@ -1237,11 +1268,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
                             AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>();
                             //不能在非UI线程更改绑定集合
-                            Utils.Invoke(() => {
-                                foreach (var agent in _filteredList) {
-                                    AssistantBookerLst.Add(new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity });
-                                }
-                            });
+                            Utils.Invoke(() => AssistantBookerLst.AddRange(_filteredList.Select(agent => new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity })));
                             __tmpassistantBookerLst = AssistantBookerLst.ToList();
 
                             ComboText = string.Empty;
@@ -1255,9 +1282,8 @@ namespace CRM.Share.ViewModel.UserControls {
 
                             // Client Requested
                             ClientRequestLst = new ObservableCollection<GetAgentAuthListsResult>();
-                            foreach (var agent in _filteredList) {
-                                ClientRequestLst.Add(new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity });
-                            }
+                            ClientRequestLst.AddRange(_filteredList.Select(agent => new GetAgentAuthListsResult() { wAgentCodeIn = agent.wAgentCodeIn, wCName = agent.wCName, wAuthIdentity = agent.wAuthIdentity }));
+
                             __tmpClientRequestLst = ClientRequestLst.ToList();
 
                             if (!string.IsNullOrWhiteSpace(_accountOwnerName)) {
@@ -1323,6 +1349,11 @@ namespace CRM.Share.ViewModel.UserControls {
                         wAssistantBookerPhn = string.Empty;
                         wDebitAccountName = string.Empty;
                     }
+
+                    this.IsBusy2 = false;
+
+                    if (!this.IsInitState)
+                        this.IsBusy = this.IsBusy2 || UcAgentVM.IsLoadingAgentInfo;
                 } else {
                     wAssistantBooker = string.Empty;
                     wAssistantBookerPhn = string.Empty;
@@ -1336,6 +1367,9 @@ namespace CRM.Share.ViewModel.UserControls {
                 } else {
                     IsOwnerShow = false;
                 }
+            } else if (e.PropertyName == "IsLoadingAgentInfo") {
+                if (!this.IsInitState)
+                    this.IsBusy = this.IsBusy2 || UcAgentVM.IsLoadingAgentInfo;
             }
         }
 
@@ -1399,15 +1433,18 @@ namespace CRM.Share.ViewModel.UserControls {
                     string pAssBookerTel, long pReqCustomerRid, string pReqDepartment, long pReqUserRid, long pDebitCustomerRid, string pApprovalAgentCodeIn,
                     //long pEventCodeRid,
                     string pAsstBookerEmail = "", string pDeptFollwedCd = "", long pStaffFollowRid = -1, string pStaffTelephone = "", string pOwnerAuthTelephone = "", decimal pDepositAmt = 0, DateTime? pDepositDebitDt = null) {
+            // 必須LoadData完成后才能運行後面的值，否則有可能會被 初始化數據覆蓋
+            if (this.__loadTask != null)
+                await this.__loadTask;
+
             wDebitStrCounter = pDebitCounterRid.ToString();
-            if (!string.IsNullOrEmpty(wDebitStrCounter) && DepartmentLst?.Count > 0) {
-                SelectedDebitStrCounter = ServiceCountLst.FirstOrDefault(item => item.Key == wDebitStrCounter);
-            }
+            //即使被T掉的数据也能显示出来
+            SelectedDebitStrCounter = ServiceCounterAllList?.Where(item => item.RowID.ToString() == wDebitStrCounter).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }).FirstOrDefault();
 
             wReqStrCounter = pReqCounterRid.ToString();
-            if (!string.IsNullOrEmpty(wReqStrCounter) && DepartmentLst?.Count > 0) {
-                SelectedRequestedStrCounter = ServiceCountLst.FirstOrDefault(item => item.Key == wReqStrCounter);
-            }
+            //即使被T掉的数据也能显示出来
+            SelectedRequestedStrCounter = ServiceCounterAllList?.Where(item => item.RowID.ToString() == wReqStrCounter).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }).FirstOrDefault(); ;
+
             wAccountRequested = pReqAgentCodeIn;
             wDebitAccount = pDebitAgentCodeIn;
             wClientRequested = pReqCustomerRid.ToString();
@@ -1621,7 +1658,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 CompareLongAndString(_oldStrValues.pReqCounterRid, wReqStrCounter) ||
                 CompareLongAndString(_oldStrValues.pReqCustomerRid, wClientRequested) ||
                 CompareLongAndString(_oldStrValues.pReqUserRid, wStaffRequested) ||
-                _oldStrValues.pDepositDebitDate != wDepositDebitDate) {
+                (IsShowDepositAmt && _oldStrValues.pDepositDebitDate != wDepositDebitDate)) {
                 return true;
             } else {
                 return false;

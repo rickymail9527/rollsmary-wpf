@@ -25,5 +25,9 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public char? pwStatus { get; set; }
+        [DataMember]
+        public string pwFromDt { get; set; }
+        [DataMember]
+        public string pwToDt { get; set; }
     }
 }

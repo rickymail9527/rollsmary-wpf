@@ -23,6 +23,7 @@
         <convert:CRMDateConverter x:Key="DateConverterKey" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter"/>
         <DataTemplate x:Key="AutoTemplate">
             <TextBlock Text="{Binding Path=Title}" />
         </DataTemplate>
@@ -312,7 +313,7 @@
                                 Margin="5,0,0,0"
                                 IsEnabled="{Binding IsHeliEnable}"
                                 Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wDepartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                                Text="{Binding wDepartDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock

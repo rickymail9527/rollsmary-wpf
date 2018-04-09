@@ -79,7 +79,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadTicketCollectionPointData();
+            //LoadTicketCollectionPointData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -108,6 +109,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
             __statusKey1 = __spvm.UcList1VM.Key;
@@ -122,9 +124,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(TicketCollectionPointDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadTicketCollectionPointData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -187,19 +187,29 @@ namespace CRM.Master.ViewModel {
                         wIsShowTic = 'Y',
                         wIsVisa = 'Y',
                         wUpdBy = base.UpdateUserRid ?? 0,
+                        wCode = result.wCode
                     });
                 SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();
                 rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                _repository.SetTicketCollectionPoint(rt, ActionType.DELETE);
+                var _rp = _repository.SetTicketCollectionPoint(rt, ActionType.DELETE);
+
+                if (_rp?.msg == "OK") {
+                    CRM.Share.Global.OptionLst.TicketCollectionPointLst.ClearTicketCollectionPointLst();//取票地点有更新，则清空重新Load 取票地点
+                    ShowMessage(DialogType.Information, string.Format("{0} - {1}", "Service Counter Delete", Lang.global_msgDelSuccess));
+                    LoadTicketCollectionPointData();
+
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", _rp?.msg));
+                }
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
             } finally {
                 IsBusy = false;
             }
 
-            LoadTicketCollectionPointData();
         }
 
 
@@ -395,7 +405,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadTicketCollectionPointData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadTicketCollectionPointData();
+                    }
+
                     break;
             }
         }

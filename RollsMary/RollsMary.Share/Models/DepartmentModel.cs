@@ -22,5 +22,6 @@ namespace RollsMary.Share.Models {
         public char wIsRealDept { get; set; }
 
         public char wIsForAgentRemark { get; set; }
+        public string wDeptCode_CRM { get; set; }
     }
 }

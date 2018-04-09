@@ -94,7 +94,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
-            LoadServiceCountData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadServiceCountData();
             base.Preload();
         }
         #endregion
@@ -106,7 +107,7 @@ namespace CRM.Master.ViewModel {
         }
         public override void Run_SearchCommand() {
             __txt1 = __spvm.wText1;
-
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadServiceCountData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -232,7 +233,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadServiceCountData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadServiceCountData();
+                    }
+
                     break;
             }
         }

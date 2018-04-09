@@ -1611,7 +1611,8 @@ namespace RollsMary.Operate.ViewModel {
             //SelectedCommType = OperateTranDtl.wCommType;
 
             LoadOpTranDtlPhoto();
-            LoadOpCustPhotoDtl();
+            //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+            //LoadOpCustPhotoDtl();
         }
 
         private void NewData() {
@@ -1964,6 +1965,9 @@ namespace RollsMary.Operate.ViewModel {
                     //因為TranComp要跟局數，而局數要從OperateTranDtl取得，所以修改到此
                     LoadOpTranComp();
                     SetVisCommDay();
+
+                    //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+                    LoadOpCustPhotoDtl();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     if (OperateTranDtlLst != null) {

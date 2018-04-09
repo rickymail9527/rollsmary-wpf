@@ -1346,7 +1346,7 @@ namespace RollsMary.Data.Infos.Rolling {
 
                     _dc.ActionTelebetMovement('U', pRt.pLogType, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID,
                         pRt.pRollTranID, pRt.pRolling, null, null, null, null, null, pRt.pCurrCode, pRt.pRtnStatus,
-                        pRt.pTelebetRid.ToString(), pRt.pUpdBy, pRt.pReservationRid, ref pCode, ref pMsg, ref _pRtnRequestRid, ref _pRtnSessionID);
+                        pRt.pTelebetRid.ToString(), pRt.pUpdBy, pRt.pReservationRid, "Y", ref pCode, ref pMsg, ref _pRtnRequestRid, ref _pRtnSessionID);//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
 
                     if (pRt.pLogType == "BUYCHIP") {
                         _ApiCallSuccess = CallTelebet(_apiName, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);

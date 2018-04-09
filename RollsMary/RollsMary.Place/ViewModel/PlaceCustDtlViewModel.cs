@@ -750,11 +750,27 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void OnRightBarClickCommand() {
-            ShowPLCRightBar = !ShowPLCRightBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowPLCRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowPLCRightBar = !ShowPLCRightBar;
+                }
+            } else {
+                ShowPLCRightBar = !ShowPLCRightBar;
+            }
         }
 
         private void OnTopBarClickCommand() {
-            ShowPLCTopBar = !ShowPLCTopBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowPLCTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowPLCTopBar = !ShowPLCTopBar;
+                }
+            } else {
+                ShowPLCTopBar = !ShowPLCTopBar;
+            }
         }
 
         private ObservableCollection<GetCustomerMemberClub_CompanyResult> __CustomerMemberClubLst;
@@ -1191,9 +1207,15 @@ namespace RollsMary.Place.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //vwCustWinLossTranDisplay _data = ((vwCustWinLossTranDisplay)DataContext);
+                    if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                        ShowPLCTopBar = false;
+                        ShowPLCRightBar = false;
+                        Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
 
-                    //Load Agent Html Info
-                    ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+                    } else {
+                        //Load Agent Html Info
+                        ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+                    }
 
                     // load BPlayTranDtl
                     if (!string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay)) {
@@ -1441,6 +1463,15 @@ namespace RollsMary.Place.ViewModel {
                     UpdateCustWinLossRemark_CopyAll(pParam.bMsg);
                 }
             }
+
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowPLCRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowPLCTopBar = true;
+                }
+                ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+            }
         }
 
         private async void SetCustWinLossData(char pSPActionType) {
@@ -1482,6 +1513,7 @@ namespace RollsMary.Place.ViewModel {
                         }
                     }
                 }
+                //C=加彩  G=加彩跟進  P=加彩巨額  F=跟進    Y=巨額
                 bool _isPreStatusAddCap = false;
                 CustWinLossData.wUpdBy = this.UpdateUserRid;
                 CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
@@ -1499,9 +1531,9 @@ namespace RollsMary.Place.ViewModel {
                         _isPotentialSMS = true;
                         if (CustWinLossData.wPotentialSMS == 'C' || CustWinLossData.wPotentialSMS == 'G') {
                             _isPreStatusAddCap = true;
-                            CustWinLossData.wPotentialSMS = 'P';
+                            CustWinLossData.wPotentialSMS = 'P';   //前加彩 轉 巨額
                         } else
-                            CustWinLossData.wPotentialSMS = 'Y';
+                            CustWinLossData.wPotentialSMS = 'Y';  //直接 巨額
                     }
                 }
 
@@ -1537,7 +1569,7 @@ namespace RollsMary.Place.ViewModel {
                 string[] PreCapitalLst = PreCustWinLossData.wCapitalRemark.Split('+');
                 string[] PostCapitalLst = PostCustWinLossData.wCapitalRemark.Split('+');
 
-                if (pSPActionType != 'I') {
+                if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus != 'N') {
                     if (IsUpdateCapital() && PreCapitalLst.Count() != PostCapitalLst.Count()) {
                         foreach (GetRemark_PLACEResult changeDate in __capitalRemarkChangeList) {
                             if (changeDate.RecordState == "I" && changeDate.wIsAddCapital == 'Y') {
@@ -1550,12 +1582,15 @@ namespace RollsMary.Place.ViewModel {
                                     CustWinLossData.wPotentialSMS = 'P';
                             }
                         }
-                    } else if (IsUpdateCapital() || IsUpdateOpen()) {
+                    } else if ((IsUpdateCapital() || IsUpdateOpen()) && (CustWinLossData.wStatus != 'C' && PrevStatus != 'O')) {
                         _isUpdateSMS = true;
                         if (CustWinLossData.wPotentialSMS == 'C' || CustWinLossData.wPotentialSMS == 'G' || CustWinLossData.wPotentialSMS == 'P')
                             _isPreStatusAddCap = true;
                     }
                 }
+
+                CustWinLossData.wOpenSMSStatus = 'Y';
+
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
                 string _LeaveRemarkTraceID = Func.GenTraceID() + "LeaveRemark";
@@ -1581,6 +1616,9 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
+
+                    if (PreCustWinLossData.wOpenSMSStatus == 'N')
+                        pSPActionType = 'I';
 
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && (IsCheckFollower == "Y" && !__compExcludeCompNo.Contains(CustWinLossData.wCompNo.ToString()))) {

@@ -255,15 +255,6 @@
     <None Include="Service References\ExpenseService\ExpenseService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExpenseService\ExpenseService61.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExpenseService\ExpenseService62.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExpenseService\ExpenseService63.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\ExpenseService\ExpenseService7.xsd">
       <SubType>Designer</SubType>
     </None>

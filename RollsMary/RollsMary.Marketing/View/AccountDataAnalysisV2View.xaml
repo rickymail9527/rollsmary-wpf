@@ -87,6 +87,22 @@
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                 </TextBlock>
+                <TextBlock
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text=" &gt; "
+                    Visibility="{Binding VisThirdPage, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                <TextBlock
+                    Cursor="Hand"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text="{Binding ThirdPageName}"
+                    Visibility="{Binding VisThirdPage, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                            <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="THIRDPAGE" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </TextBlock>
             </StackPanel>
             <StackPanel
                 HorizontalAlignment="Right"
@@ -137,10 +153,8 @@
             <ScrollViewer
                 DockPanel.Dock="Left"
                 HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto"
-                
-                >
-                
+                VerticalScrollBarVisibility="Auto">
+
                 <StackPanel>
 
                     <!--  Main Chart & Tracking  -->
@@ -152,7 +166,7 @@
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAchieve}">
                                 <ucMkt:UcMDChartAchieveView DataContext="{Binding UcMDChartAchieveVM}" />
-                                <!--<ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />-->
+                                <ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAgent, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartAgentChangeView DataContext="{Binding UcMDChartAgentChangeVM}" />
@@ -206,6 +220,10 @@
                                 <ucMkt:UcMDChartMemberSpreadView DataContext="{Binding UcMDChartMemberSpreadVM}" />
                             </StackPanel>
 
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamMemberCompare, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartTeamMemberCompareView DataContext="{Binding UcMDChartTeamMemberCompareVM}" />
+                            </StackPanel>
+
 
                         </StackPanel>
 
@@ -232,7 +250,7 @@
                         HorizontalScrollBarVisibility="Auto"
                         VerticalScrollBarVisibility="Auto"
                         Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" HorizontalAlignment="Center"/>
+                        <ucCRM:UCMDAgentTripListView HorizontalAlignment="Center" DataContext="{Binding UCMDAgentTripListVM}" />
 
                     </ScrollViewer>
                 </StackPanel>

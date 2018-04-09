@@ -22,6 +22,7 @@ AS
               wQty INT NOT NULL ,
               wRunningTotalQty INT NULL ,
               wCost NUMERIC NOT NULL ,
+              wUnitCost NUMERIC NOT NULL ,
               wCurrCode CHAR(3) NOT NULL ,
               wCurrRate NUMERIC NOT NULL ,
               wStatus CHAR(1) NOT NULL ,
@@ -45,7 +46,8 @@ AS
                 p.wBatchNo ,
                 si.wQty ,
                 SUM(si.wQty) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ) AS wRunningTotalQty ,
-                p.wCost ,
+                p.wCost ,--采购总成本
+                dtl.wUnitCost,--每个货品成本
                 p.wCurrCode ,
                 p.wCurrRate ,
                 si.wStatus ,
@@ -53,6 +55,7 @@ AS
         INTO    #sDataSet_GetStockSalesItemLstByItem
         FROM    dbo.eStockInventory si
                 LEFT JOIN dbo.ePurchase p ON p.RowID = si.wPurchaseRid
+                LEFT JOIN dbo.ePurchaseDtl dtl ON p.RowID=dtl.wPurchaseRid AND si.wItemRid=dtl.wItemRid
         WHERE   si.wWarehouseRid = @pWarehouseRid
                 AND si.wItemRid = @pItemRid
                 AND si.wStatus ='A'
@@ -71,6 +74,7 @@ AS
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,
+                ssi.wUnitCost,
                 ssi.wCurrCode ,
                 ssi.wCurrRate ,
                 ssi.wStatus ,
@@ -99,6 +103,7 @@ AS
                           wQty ,
                           wRunningTotalQty ,
                           wCost ,
+                          wUnitCost,
                           wCurrCode ,
                           wCurrRate ,
                           wStatus ,
@@ -112,6 +117,7 @@ AS
                                 ssi.wQty - ( ssi.wRunningTotalQty - @pQty ) AS wQty ,
                                 ssi.wRunningTotalQty ,
                                 ssi.wCost ,
+                                ssi.wUnitCost,
                                 ssi.wCurrCode ,
                                 ssi.wCurrRate ,
                                 ssi.wStatus ,
@@ -132,6 +138,7 @@ AS
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,
+                ssi.wUnitCost,
                 ssi.wCurrCode ,
                 ssi.wCurrRate ,
                 ssi.wStatus ,

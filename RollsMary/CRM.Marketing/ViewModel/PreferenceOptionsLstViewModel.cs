@@ -146,7 +146,12 @@ namespace CRM.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }
@@ -173,12 +178,12 @@ namespace CRM.Marketing.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = PreferenceOptionsData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PREFERENCEOPTIONSLST };
             CreatePopup(typeof(PreferenceOptionsDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __preferenceCd = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
             __UcPagerVM.PageNum = 1;
@@ -195,8 +200,8 @@ namespace CRM.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 

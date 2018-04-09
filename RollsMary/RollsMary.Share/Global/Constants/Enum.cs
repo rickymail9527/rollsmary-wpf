@@ -942,7 +942,8 @@ namespace RollsMary.Share.Global.Constants {
         BPLAY,
         FLOOR_PLAN,
         IOU,
-        ROVE
+        ROVE,
+        AgentMD
     }
 
     [Flags]
@@ -1288,7 +1289,8 @@ namespace RollsMary.Share.Global.Constants {
         FIRST_SET_PWD,
         RESET_PWD,
         CHECKING_PWD,
-        CALL_AGENT
+        CALL_AGENT,
+        CALL_AGENT_IOU
     }
 
     public enum IVRProcessType {
@@ -1829,7 +1831,11 @@ namespace RollsMary.Share.Global.Constants {
         /// 組別結構
         /// </summary>
         TeamStructure,
-        MemberSpread
+        MemberSpread,
+        /// <summary>
+        /// 組員比較
+        /// </summary>
+        TeamMemberCompare
     }
 
     /// <summary>
@@ -2327,6 +2333,11 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         PlayerGroupFlowAgentCnt,
 
+        ValidInPlaceContactCnt,
+        InvalidInPlaceContactCnt,
+        TotalDinnerCnt,
+        TotalDatingCnt,
+        TotalEntertainCnt,
     }
 
     /// <summary>
@@ -2416,6 +2427,25 @@ namespace RollsMary.Share.Global.Constants {
     public enum MDChartAppiontmentType {
         Valid,
         InValid
+    }
+    public enum MDRoleTargetCategory {
+        KPI_ITEM_RATIO,
+        KPI_TARGET,
+        BOOKING_AGENT_RATIO,
+        CASH_ROLLING_RATIO,
+        CNY_ROLLING_RATIO,
+        CREDIT_ROLLING_RATIO,
+        FOREIGN_ROLLING_RATIO,
+        GROUP_TTL_ROLLING_RATIO,
+        MARKER_RTN_RATIO,
+        OPERATE_ROLLING_RATIO,
+        OVERSEA_ROLLING_RATIO,
+        RETENTION_RATIO,
+        AGENTLOSS_RATIO,
+        DINMEETINCOMP_RATIO,
+        CREDITUSAGE_RATIO,
+        NONFOLLOWBKING_RATIO,
+        ACTAGINFOCOMP_RATIO
     }
     #endregion "Marketing"
 }

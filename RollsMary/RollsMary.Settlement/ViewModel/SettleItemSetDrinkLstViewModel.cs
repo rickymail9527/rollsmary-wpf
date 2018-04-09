@@ -299,12 +299,17 @@ namespace RollsMary.Settlement.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadDataSet();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadDataSet();
+                    }
                     break;
             }
         }
 
         private void LoadData() {
+            SearchStr_Org = _spvm.GetSearchStr();
             //LoadDataSet();
             _UcPagerVM.PageNum = 1;
             LoadDataSetDef();

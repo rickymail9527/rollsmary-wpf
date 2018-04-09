@@ -431,8 +431,27 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 PlaceInfo _info = new PlaceInfo();
+                //SMSInfo _smsInfo = new SMSInfo();
                 _rp.wCustWinLossRowID = _info.SetCustWinLoss(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+                //if (string.IsNullOrEmpty(_msg)) {
+                /*
+                SetTransferSMSRt smsRt = new SetTransferSMSRt();
+                smsRt.pRowID = _rp.wCustWinLossRowID;
+                smsRt.pAgentCodeIn = pRt.pData.wAgentCodeIn;
+                smsRt.pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
+                smsRt.pPrevStatus = 'O';
+                smsRt.pIsAddCapital = false;
+                smsRt.pIsPreStatusAddCap = false;
+                smsRt.pCompNo = pRt.pData.wCompNo;
+                smsRt.pCurrCode = pRt.pData.wCurrCode;
+                smsRt.pCageCodeIn = pRt.pData.wCageCodeIn;
+                smsRt.wActionType = 'I';
+                _smsInfo.SetTransferSMS(smsRt, ref _msg);
+                */
+                //}
+
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
@@ -1049,6 +1068,14 @@ namespace RollsMary.Wcf.Services {
                 _info.SetIpadCrashLog(pRt);
             } catch (Exception _ex) {
             }
+        }
+
+        /// <summary>
+        /// ipad check network
+        /// </summary>
+        /// <returns></returns>
+        public string CheckNetwork() {
+            return "OK";
         }
 
     }

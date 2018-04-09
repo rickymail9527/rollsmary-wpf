@@ -364,8 +364,15 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                var s = _repository.SetTravelAgency(rt, ParamIn.bActionType);
-                Run_CloseCommand();
+                var _rp = _repository.SetTravelAgency(rt, ParamIn.bActionType);
+                if (_rp?.msg == "OK") {
+                    //有更新就要清空之前的数据 重新Load
+                    CRM.Share.Global.OptionLst.TravelAgencyList.ClearTravelAgencyList();
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_CloseCommand();
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), _rp?.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), ex.Message));
             } finally {

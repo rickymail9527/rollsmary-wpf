@@ -1,19 +1,17 @@
 ﻿using RollsMary.Others.OthersService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Others.Service {
     public class OthersRepository : IOthersRepository {
 
         private OthersServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             OthersServiceClient _client = new OthersServiceClient(_certBaseBinding, ConnectionSet.OthersEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<OthersService.IOthersService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IOthersService>(_client);
             return _client;
         }
 

@@ -45,7 +45,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         private void BindingLangList() {
 
-            txtDispatchPoints.Text = __LangList.Where(w => w.wFieldName == "txtDispatchPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtDispatchPoints.Text = __LangList.Where(w => w.wFieldName == "txtDispatchPoints").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalAmount.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtOriginalCurrency.Text = __RollLangList.Where(w => w.wFieldName == "txtOriginalCurrency").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtThisAccount.Text = __RollLangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -76,6 +76,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbPHPDtl_P);
             CheckField(tbHKDDtl_P);
             CheckField(tbCNYDtl_P);
+            CheckField(tbTWDDtl_P);
             CheckField(tbAUDDtl_A);
             CheckField(tbHKDDtl_A);
             CheckField(tbCNYDtl_A);
@@ -83,6 +84,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbCNYDtl_K);
             CheckField(tbHKDDtl_V);
             CheckField(tbCNYDtl_V);
+            CheckField(tbHKDDtl_C);
+            CheckField(tbCNYDtl_C);
+            CheckField(tbUSDDtl_C);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {

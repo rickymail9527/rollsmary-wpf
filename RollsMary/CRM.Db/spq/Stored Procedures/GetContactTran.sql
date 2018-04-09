@@ -8,7 +8,6 @@ AS
      
         SELECT  ct.RowID,
                 ct.wCompNo,
-                ct.wContactType,
 				ct.wContactTypeName,
                 ct.wRefNo,
                 ct.wLocation,				
@@ -26,7 +25,15 @@ AS
                 ct.wCrtDt,
                 ct.wCrtBy,
                 ct.wUpdDt,
-                ct.wUpdBy
+                ct.wUpdBy,
+                ct.wReason,
+                ct.wPurpose,
+                ct.wAdviceRid,
+                ct.wPeriod,
+                ct.wApprover,
+                ct.wRegion,
+                ct.wAssistantDt,
+                ct.wApproverDt
         FROM    dbo.eContactTran ct
         WHERE   ct.RowID = @pRowID;
     END;

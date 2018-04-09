@@ -135,6 +135,7 @@ namespace CRM.Other.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -332,6 +333,10 @@ namespace CRM.Other.ViewModel {
                 PointsTradingHistoryResultData.wCurrCode = wCurrCode;
                 PointsTradingHistoryResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 PointsTradingHistoryResultData.wRemark = PointsTradingHistoryResultData.wRemark ?? "";
+
+                if (PointsTradingHistoryResultData.wPaymentTime?.ToString(ConstantString.STR_DATE) == "0001-01-01") {
+                    PointsTradingHistoryResultData.wPaymentTime = null;
+                }
 
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];

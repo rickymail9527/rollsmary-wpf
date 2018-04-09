@@ -96,7 +96,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelRoomNameSettingData();
+            //LoadHotelRoomNameSettingData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -131,6 +132,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadHotelRoomNameSettingData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -144,9 +146,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = HotelRoomResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELROOMNAMESETTINGDTL };
             CreatePopup(typeof(HotelRoomNameSettingDtlView), "", _param, true, ActionType.UPDATE);
-            LoadHotelRoomNameSettingData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #region Command
@@ -202,7 +202,10 @@ namespace CRM.Master.ViewModel {
                 rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                __repository.SetHotelRoom(rt, ActionType.DELETE);
+                var _rp = __repository.SetHotelRoom(rt, ActionType.DELETE);
+                if (_rp?.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Name Setting", ParamIn.bActionType.ToString(), _rp.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
             } finally {
@@ -441,9 +444,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -597,7 +598,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadHotelRoomNameSettingData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadHotelRoomNameSettingData();
+                    }
+
                     break;
             }
         }

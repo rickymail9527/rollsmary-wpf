@@ -37,6 +37,7 @@ namespace CRM.Other.ViewModel {
         private IOtherRepository _repository;
         private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
+        private bool __isFirstLoad = true;
         #endregion private properties
         public PointsTradingDtlViewModel(IOtherRepository pRepository) {
             _repository = pRepository;
@@ -183,9 +184,28 @@ namespace CRM.Other.ViewModel {
         public GetPointsTradingResult PointsTradingResultData {
             get { return __PointsTradingResultData; }
             set {
-                Set(() => PointsTradingResultData, ref __PointsTradingResultData, value);
-                RaisePropertyChanged("PointsTradingResultData");
+                if (Set(() => PointsTradingResultData, ref __PointsTradingResultData, value)) {
+                    if (PointsTradingResultData?.wTargetAmt == null || PointsTradingResultData?.wAmtDone == null) {
+                        PointsTradingResultData.wOutstandAmt = 0;
+                    } else {
+                        PointsTradingResultData.wOutstandAmt = PointsTradingResultData.wTargetAmt - PointsTradingResultData.wAmtDone;
+                    }
+                }
+
+                if (__PointsTradingResultData != null)
+                    __PointsTradingResultData.PropertyChanged += __PointsTradingResultData_PropertyChanged;
             }
+        }
+
+        private void __PointsTradingResultData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "wTargetAmt" && !this.__isFirstLoad) {
+                if (PointsTradingResultData?.wTargetAmt == null || PointsTradingResultData?.wAmtDone == null) {
+                    PointsTradingResultData.wOutstandAmt = 0;
+                } else {
+                    PointsTradingResultData.wOutstandAmt = PointsTradingResultData.wTargetAmt - PointsTradingResultData.wAmtDone;
+                }
+            }
+
         }
 
         private ObservableCollection<GetPointsTradingLstResult> __PointsTradingLstData;
@@ -213,6 +233,7 @@ namespace CRM.Other.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -324,6 +345,7 @@ namespace CRM.Other.ViewModel {
             IsEnable = true;
             IsEnable_Agent = true;
             UcAgentVM.wIsEnabled = true;
+            this.__isFirstLoad = true;
             PointsTradingResultData = new GetPointsTradingResult();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -355,7 +377,7 @@ namespace CRM.Other.ViewModel {
             LoadPointsType();
             LoadTradingType();
             LoadTradingStatus();
-
+            this.__isFirstLoad = false;
             base.Preload();
         }
 

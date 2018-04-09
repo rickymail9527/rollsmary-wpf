@@ -1,0 +1,46 @@
+﻿1.sp: [RollsMary].[spq].[GetSMSCustWinLoss_Gamblers_Trip]
+
+2.update SMS template
+UPDATE dbo.mSMSLexL1
+SET wTemplateValue = N'<w2IsUpdate><w2IsNewAccount><w2TripUpdate><w2WinLossStatus>：<wCompName>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>) <wAgentCName><w2BPlayRefNo><wAuthBoss><wStayArea>
+<w2SysIdentity>
+<w2TripType>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+客人名稱：<wCustCName><w2CustRemark><w2LikeRemark>
+<w2AgentComment>
+
+<wtxtPlaceInfo>
+投注方法：<wPlayType>
+開始時間：<wStartDateTime>
+本金：<wClientDetail><w2SMSRemark><w2EndDateTime><wStayTimeStr><w2WinLoss><w2Rolling>
+<wBookingTripInfo><wPreTripMsg><wCurTripMsg><wMDAgentFollow><w2CustWinLossDiffStr>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP'
+
+UPDATE dbo.mSMSLexL2
+SET wIfTrueTemplateValue = N'[更正]\r\n'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2IsUpdate'
+
+UPDATE dbo.mSMSLexL2
+SET wIfTrueTemplateValue = N'[<wtxtNewAccount>]\r\n'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2IsNewAccount'
+
+UPDATE dbo.mSMSLexL2
+SET wPreCondition = N'!string.IsNullOrEmpty(TripHeader.wTripUpdateStr)', 
+	wIfCondition = N'(WinLossHeader.wPrevStatus == ''C'' || WinLossHeader.wDaysAfterAgentCreated <= 45)',
+	wIfTrueTemplateValue = N'\r\n<wtxtTripUpdate> : <wTripUpdate>\r\n\r\n',
+	wIfFalseTemplateValue = '<wtxtTripUpdate> : <wTripUpdate>\r\n\r\n'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2TripUpdate'
+
+UPDATE dbo.mSMSLexL2
+SET wIfCondition = '1 == 1',wIfTrueTemplateValue = '<wtxtTripType> : <wTripType>', wIfFalseTemplateValue = N''
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2TripType'
+
+UPDATE dbo.mSMSLexL3
+SET wTemplateDesc = N'行程類型 - 繁體中文', wValue = N'行程類型'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'txtTripType'

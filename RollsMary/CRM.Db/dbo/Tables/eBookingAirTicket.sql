@@ -40,6 +40,10 @@
 
 
 
+
+
+
+
 GO
 
 
@@ -74,4 +78,9 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'(refer to C
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Additional expenses for services: e.g. Handling fee for correction of tickets ', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingAirTicket', @level2type = N'COLUMN', @level2name = N'wAdditionalExp';
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingAirTicket_01]
+    ON [dbo].[eBookingAirTicket]([wBookingRid] ASC);
 

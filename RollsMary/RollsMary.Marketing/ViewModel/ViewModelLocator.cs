@@ -30,6 +30,12 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
+                SimpleIoc.Default.Register<RoleTargetLstViewModel>();
+                SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+				SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
+
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -46,6 +52,11 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
+                SimpleIoc.Default.Register<RoleTargetLstViewModel>();
+                SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+				SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoViewModel>();
+                SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
             }
 
         }
@@ -128,6 +139,24 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+
+        public static MDAgentInfoViewModel MDAgentInfoView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentInfoViewModel>(pKey);
+            MDAgentInfoViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static MDAgentInfoDtlViewModel MDAgentInfoDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentInfoDtlViewModel>(pKey);
+            MDAgentInfoDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentInfoDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+
+
         public static MDAgentFollowPreviewViewModel MDAgentFollowPreviewView(string pKey) {
             string _key = Func.Get_RealKey<MDAgentFollowPreviewViewModel>(pKey);
             MDAgentFollowPreviewViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowPreviewViewModel>(_key);
@@ -138,6 +167,27 @@ namespace RollsMary.Marketing.ViewModel {
         public static TeamAnalysisViewModel TeamAnalysisView(string pKey) {
             string _key = Func.Get_RealKey<TeamAnalysisViewModel>(pKey);
             TeamAnalysisViewModel _vm = ServiceLocator.Current.GetInstance<TeamAnalysisViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static RoleTargetLstViewModel RoleTargetLstView(string pKey) {
+            string _key = Func.Get_RealKey<RoleTargetLstViewModel>(pKey);
+            RoleTargetLstViewModel _vm = ServiceLocator.Current.GetInstance<RoleTargetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static RoleTargetDtlViewModel RoleTargetDtlView(string pKey) {
+            string _key = Func.Get_RealKey<RoleTargetDtlViewModel>(pKey);
+            RoleTargetDtlViewModel _vm = ServiceLocator.Current.GetInstance<RoleTargetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CRMContactTranLstViewModel CRMContactTranLstView(string pKey) {
+            string _key = Func.Get_RealKey<CRMContactTranLstViewModel>(pKey);
+            CRMContactTranLstViewModel _vm = ServiceLocator.Current.GetInstance<CRMContactTranLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -161,6 +211,11 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDAgentFollowMovementDtlViewModel>();
             SimpleIoc.Default.Unregister<MDAgentFollowPreviewViewModel>();
             SimpleIoc.Default.Unregister<TeamAnalysisViewModel>();
+            SimpleIoc.Default.Unregister<RoleTargetLstViewModel>();
+            SimpleIoc.Default.Unregister<RoleTargetDtlViewModel>();
+			SimpleIoc.Default.Unregister<CRMContactTranLstViewModel>();
+            SimpleIoc.Default.Unregister<MDAgentInfoViewModel>();
+            SimpleIoc.Default.Unregister<MDAgentInfoDtlViewModel>();
         }
     }
 }

@@ -77,6 +77,10 @@ namespace RollsMary.Master.Service {
 
         Task<SetBaseRp> SetDevice(List<GetDevice_ByRowIDResult> pDeviceData, char pActionType);
 
+        Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt);
+
+        SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt);
+
         Task<GetFunctionByRootRp> GetFunctionByRoot(OnlyBaseRt pRt);
 
         Task<SetBaseRp> SetAuthorSource(SetAuthorSourceRt pRt);
@@ -148,5 +152,9 @@ namespace RollsMary.Master.Service {
         Task<SetSpecialSMSRp> SetSpecialSMS(SetSpecialSMSRt pRt);
         Task<GetUsrSMSTel_BySMSGrpRp> GetUsrSMSTel_BySMSGrp(GetUsrSMSTel_BySMSGrpRt pRt);
 
+        Task<GetTeamLst_ByUsrRp> GetTeamLst_ByUsrAsync(GetTeamLst_ByUsrRt pRt);
+        Task<GetTeamMemberLst_ByUsrRp> GetTeamMemberLst_ByUsrAsync(GetTeamMemberLst_ByUsrRt pRt);
+        Task<SetTeamMember_ByUsrRp> SetTeamMember_ByUsrAsync(SetTeamMember_ByUsrRt pRt);
+        Task<GetAgentCategoryLst_ByAgentCodeInRp> GetAgentCategoryLst_ByAgentCodeInAsync(GetAgentCategoryLst_ByAgentCodeInRt pRt);
     }
 }

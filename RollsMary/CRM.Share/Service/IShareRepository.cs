@@ -14,22 +14,6 @@ namespace CRM.Share.Service {
 
         #endregion Route
 
-        #region Person
-
-        Task<GetPerson_ShareRp> GetPersonAsync(GetPerson_ShareRt GetPersonRt);
-
-        GetPerson_ShareRp GetPerson(GetPerson_ShareRt GetPersonRt);
-
-        Task<GetPersonAuth_ShareRp> GetPeronAuthAsync(GetPerson_ShareRt getPersonRt);
-
-        GetPersonAuth_ShareRp GetPeronAuth(GetPerson_ShareRt getPersonRt);
-
-        Task<GetPersonList_ShareRp> GetPersonListAsync();
-
-        GetPersonList_ShareRp GetPersonList();
-
-        #endregion Person
-
         #region PersonTravelDoc
 
         Task<GetPersonTravelDoc_ShareRp> GetPersonTravelDocAsync(GetPersonTravelDoc_ShareRt GetPersonTravelDocRt);
@@ -46,7 +30,7 @@ namespace CRM.Share.Service {
 
         #region Voucher
 
-        Task<GetVoucher_ShareRp> GetVoucherAsync(GetVoucher_ShareRt GetVoucherRt);
+        GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt GetVoucherRt);
 
         SetVoucher_ShareRp SetVoucher(SetVoucher_ShareRt SetVoucher_ShareRt, ActionType type);
 
@@ -61,8 +45,6 @@ namespace CRM.Share.Service {
         #region mUSER
 
         GetMUsr_ById_ShareRp GetMUsr_ById(GetMUsr_ById_ShareRt pRt);
-
-        Task<GetMUsr_ById_ShareRp> GetMUsr_ByIdAsync(GetMUsr_ById_ShareRt pRt);
 
         #endregion`
 
@@ -109,6 +91,7 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Service Counter Dept users
+        GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt);
 
         GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt);
 
@@ -288,11 +271,28 @@ namespace CRM.Share.Service {
 
         GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
 
-        GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt);
+        GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt);
         #endregion
 
         #region get static AirportList
         GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt);
+        #endregion
+
+        #region 
+        CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt);
+        CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt);
+        #endregion
+
+        #region GetTravelAgencyList
+        GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt);
+        #endregion
+
+        #region Complaint
+        GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt);
+        #endregion
+
+        #region GetServiceCounterAllList
+        GetServiceCounter_ShareRp GetServiceCounterAllList();
         #endregion
     }
 }

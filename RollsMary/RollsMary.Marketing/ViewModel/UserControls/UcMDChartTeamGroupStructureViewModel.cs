@@ -81,6 +81,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => Type, ref __Type, value); }
         }
 
+        private long __TeamRID;
+        public long TeamRID {
+            get { return __TeamRID; }
+            set { Set(() => TeamRID, ref __TeamRID, value); }
+        }
+
         private List<GetMD_AgentDataAnalysis_V2_Manage_TeamGroupResult> __resultList;
         public List<GetMD_AgentDataAnalysis_V2_Manage_TeamGroupResult> ResultList {
             get { return __resultList; }
@@ -102,7 +108,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtTeamPlayerDistribute,
                         ColorOptList = _color,
                         ChartWidth = 500,
-                        ChartHeight = 450,
+                        ChartHeight = 400,
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         AxisYTitle = "(" + Lang.txtTeam + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
@@ -131,7 +137,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtTeamAgentDistribute,
                         ColorOptList = _color,
                         ChartWidth = 550,
-                        ChartHeight = 450,
+                        ChartHeight = 400,
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         AxisYTitle = "(" + Lang.txtTeam + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
@@ -154,8 +160,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAgentChange,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 600,
-                        ChartHeight = 430,
+                        // ChartWidth = 600,
+                        //ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -219,7 +225,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_TeamGroupAsync(__request);
 
                 if (_u.msg == "OK" && _u.wLst != null) {
-                    ResultList = _u.wLst.ToList();
+                    ResultList = _u.wLst.Where(m => m.wFirstGroupCode == TeamRID.ToString() || TeamRID == 0).ToList();
                     LoadBarChartData();
 
                 } else {
@@ -279,23 +285,26 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
             int _TotalCnt = 0;
             IsPieBusy = true;
+            string _agentList = string.Empty;
+            int _agentCnt = 0;
             try {
 
                 GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(new GetMD_AgentDataAnalysis_V2Rt {
                     pUsrRid = __request.pUsrRid,
                     pLineGrp = __request.pLineGrp,
                     pRole = __request.pRole,
-                    pTeamRID = 0,
+                    pTeamRID = TeamRID,
                     pYearMonth = __request.pYearMonth
 
                 });
                 PieChartList = new List<GetMD_AgentDataAnalysisV2Result>();
 
                 if (_u.msg == "OK" && _u.wLst != null) {
+                    var _tmpLst = _u.wLst.Where(m => m.wSecondGroupCode == TeamRID.ToString() || TeamRID == 0);
 
-                    _TotalCnt = _u.wLst.Sum(x => x.wGroupAgentCnt) ?? 0;
+                    _TotalCnt = _tmpLst.Sum(x => x.wGroupAgentCnt) ?? 0;
 
-                    foreach (var item in _u.wLst.ToList().Where(x => x.wGroupType == (this.Type == "Agent" ? "AgentGroup" : "PlayerGroup"))) {
+                    foreach (var item in _tmpLst.ToList().Where(x => x.wGroupType == (this.Type == "Agent" ? "AgentGroup" : "PlayerGroup"))) {
 
 
                         _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
@@ -311,7 +320,28 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                     }
 
-                    PieChartList = _rtn;
+                    //All AgentGroup data with team and type
+                    PieChartList = new List<GetMD_AgentDataAnalysisV2Result>(_rtn);
+
+
+                    //Sum up AgentCnt By FirstGroupCode(type)
+                    _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
+                    _tmpLst.ToList().Where(x => x.wGroupType == (this.Type == "Agent" ? "AgentGroup" : "PlayerGroup")).Select(x => new { x.wFirstGroupCode, x.wFirstGroupName }).Distinct().ToList().ForEach(x => {
+                        //Since AgentCnt will be duplicated by teams, so correct agent cnt should be distinct  by agent list
+                        _agentList = _tmpLst.ToList().Where(q => q.wGroupType == (this.Type == "Agent" ? "AgentGroup" : "PlayerGroup") && q.wFirstGroupCode == x.wFirstGroupCode).Select(q => q.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                        _agentCnt = _agentList.Split(',').Distinct().Count();
+                        _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                        //Group by FirstGroupCode(type)
+                        _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                            wGroupType = "AgentChange",
+                            wGroupCode = x.wFirstGroupCode,
+                            wGroupName = x.wFirstGroupName,
+                            wGroupAgentCnt = _agentCnt,
+                            wGroupAgentList = _agentList
+                        });
+                    });
+
                     List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.AgentChange, MDChartGroupPercentBy.GroupAgentCnt, true);
                     UcChartPieVM.PieDataList = _DataList;
 

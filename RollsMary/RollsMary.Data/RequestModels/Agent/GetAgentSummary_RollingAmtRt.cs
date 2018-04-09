@@ -20,5 +20,9 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pPlayMethod { get; set; }
+
+        [DataMember]
+        public string pShowSubLevel { get; set; }
+
     }
 }

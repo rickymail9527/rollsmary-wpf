@@ -27,7 +27,7 @@ AS
 		inner join 
 			dbo.eBooking eb on eb.RowID = etc.wBookingRid
 		LEFT JOIN
-			RollsMary.dbo.mUsr u ON etc.wCrtBy = u.RowID
+			RollsMary.dbo.mUsr u ON etc.wUpdBy = u.RowID
 		WHERE   
 		( @pwBookingRid = ''
             OR @pwBookingRid IS NULL

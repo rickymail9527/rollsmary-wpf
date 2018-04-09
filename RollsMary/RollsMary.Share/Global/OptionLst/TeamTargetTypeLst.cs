@@ -57,6 +57,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "KPI_AREA_KOREA", Title = Lang.txtTeamTargetType_KPI_Area_Korea, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_VIETNAM", Title = Lang.txtTeamTargetType_KPI_Area_Vietnam, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_AUSTRALIA", Title = Lang.txtTeamTargetType_KPI_Area_Australia, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AREA_CAMBODIA", Title = Lang.txtTeamTargetType_KPI_Area_Cambodia, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_AREA_FOREIGNTOUR", Title = Lang.txtTeamTargetType_KPI_Area_ForeignTour, wDescr = TeamTargetTypeUnit.Person.ToString() });
             #endregion
 
@@ -123,7 +124,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "KPI_NEW_MARKER_AGENT", Title = Lang.txtTeamTargetType_KPI_New_Marker_Agent, wDescr = TeamTargetTypeUnit.Person.ToString() });
 
             //轉碼倍數
-            __lst.Add(new Option() { Key = "KPI_ROLLIG_RATIO", Title = Lang.txtTeamTargetType_KPI_Rolling_Ratio, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_ROLLING_RATIO", Title = Lang.txtTeamTargetType_KPI_Rolling_Ratio, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             #endregion
 
             #region KPI 項目分佈
@@ -155,6 +156,46 @@ namespace RollsMary.Share.Global.OptionLst {
             //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T3", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Above_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
             //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T4", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Perfect), wDescr = TeamTargetTypeUnit.Person.ToString() });
             //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Max), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            #endregion
+
+            #region 戶口流失率
+
+            __lst.Add(new Option() { Key = "KPI_AGENTLOSS_RATIO_T1", Title = "KPI" + Lang.txtAgentLossRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AGENTLOSS_RATIO_T2", Title = "KPI" + Lang.txtAgentLossRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_AGENTLOSS_RATIO_T3", Title = "KPI" + Lang.txtAgentLossRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 約見/飯局 /不達標 完成度
+
+            __lst.Add(new Option() { Key = "KPI_DINMEETINCOMP_RATIO_T1", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_DINMEETINCOMP_RATIO_T2", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_DINMEETINCOMP_RATIO_T3", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 戶口批額使用率
+
+            __lst.Add(new Option() { Key = "KPI_CREDITUSAGE_RATIO_T1", Title = "KPI" + Lang.txtCreditUsageRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_CREDITUSAGE_RATIO_T2", Title = "KPI" + Lang.txtCreditUsageRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_CREDITUSAGE_RATIO_T3", Title = "KPI" + Lang.txtCreditUsageRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 戶口自助訂務比例
+
+            __lst.Add(new Option() { Key = "KPI_NONFOLLOWBKING_RATIO_T1", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_NONFOLLOWBKING_RATIO_T2", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_NONFOLLOWBKING_RATIO_T3", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
+            #endregion
+
+            #region 開工戶口資料完成度
+
+            __lst.Add(new Option() { Key = "KPI_ACTAGINFOCOMP_RATIO_T1", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_ACTAGINFOCOMP_RATIO_T2", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+            __lst.Add(new Option() { Key = "KPI_ACTAGINFOCOMP_RATIO_T3", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
             #endregion
 
             #endregion

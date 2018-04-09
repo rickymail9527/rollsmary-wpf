@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spa].[SetStockAdjustment]
+﻿CREATE PROCEDURE [spa].[SetStockAdjustment]
     (
       @pXML XML ,
       @pMainCompNo INT ,
@@ -70,7 +69,8 @@ AS
                            )
                 BEGIN			                    
                     ;
-                    THROW 70002, 'process not allowed', 1;
+                    SET @pErrMsg=[dbo].[fnGetErrorMsg]('2002','zh-TW');
+                    THROW 70002, @pErrMsg, 1;
                 END;
                                 
             IF @sBeginTranCount = 0

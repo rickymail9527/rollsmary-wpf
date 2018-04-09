@@ -48,7 +48,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
         /// <summary>
         /// 月RATE
         /// </summary>
-        public bool IsMonthRate { get { return _IsMonthRate; } set { Set(() => IsMonthRate, ref _IsMonthRate, value); RaisePropertyChanged("wFxRate"); RaisePropertyChanged("wAmountHKD"); } }
+        public bool IsMonthRate {
+            get { return _IsMonthRate; }
+            set {
+                Set(() => IsMonthRate, ref _IsMonthRate, value);
+                RaisePropertyChanged("wFxRate");
+                RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("VisSource");
+                RaisePropertyChanged("VisFxRate");
+                RaisePropertyChanged("VisAmountHKD");
+            }
+        }
 
         private bool _IsEnabledwCurrCode = true;
         public bool IsEnabledwCurrCode { get { return _IsEnabledwCurrCode; } set { Set(() => IsEnabledwCurrCode, ref _IsEnabledwCurrCode, value); IsReadOnlywFxRate = !IsEnabledwCurrCode; RaisePropertyChanged("CurrCodeResult"); } }
@@ -84,17 +94,44 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        public decimal wSourceFxRate_Default {
+            get {
+                if (!SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode && q.wToCurrCode == wSourceCurrCode).Any()) {
+                    return 0;
+                }
+
+                if (IsMonthRate) {
+                    return SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode && q.wToCurrCode == wSourceCurrCode).Select(s => s.wFxRate_Mth).FirstOrDefault() ?? 0;
+                }
+
+                return SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode && q.wToCurrCode == wSourceCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
+            }
+        }
+
+        private decimal _wSourceFxRate = 0;
+        public decimal wSourceFxRate {
+            get { return _wSourceFxRate == 0 ? wSourceFxRate_Default : _wSourceFxRate; }
+            set {
+                Set(() => wSourceFxRate, ref _wSourceFxRate, value);
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
+            }
+        }
+
         private decimal _wAmount;
         public decimal wAmount {
             get { return _wAmount; }
             set {
                 Set(() => wAmount, ref _wAmount, value);
                 RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
                 RaisePropertyChanged("wAmount_Ttl");
             }
         }
 
         public decimal wAmountHKD { get { return wAmount * wFxRate; } set { } }
+        public decimal wSourceAmount { get { return wAmount * wSourceFxRate; } set { } }
 
         private string _wCurrCode = "HKD";
         public string wCurrCode {
@@ -114,6 +151,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("VisAmountHKD");
                 RaisePropertyChanged("VisAmountHKD_Win");
                 RaisePropertyChanged("wFxRate");
+                RaisePropertyChanged("VisSource");
+                RaisePropertyChanged("SourceCurrCodeResult");
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
+            }
+        }
+
+        private string _wSourceCurrCode = "HKD";
+        public string wSourceCurrCode {
+            get { return _wSourceCurrCode ?? "HKD"; }
+            set {
+                Set(() => wSourceCurrCode, ref _wSourceCurrCode, value);
+                RaisePropertyChanged("wSourceAmount");
+                RaisePropertyChanged("wSourceFxRate");
             }
         }
 
@@ -121,6 +172,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private string _wTxtCurrCode = Lang.global_txtCurrCode;
         public string wTxtCurrCode { get { return _wTxtCurrCode; } set { Set(() => wTxtCurrCode, ref _wTxtCurrCode, value); } }
+
+        private string _wTxtSourceCurrCode = Lang.wTxtSourceCurrCode;
+        public string wTxtSourceCurrCode {
+            get { return _wTxtSourceCurrCode; }
+            set { Set(() => wTxtSourceCurrCode, ref _wTxtSourceCurrCode, value); }
+        }
 
         private string _wTxtFxRate = Lang.txtHKDFxRate;
         public string wTxtFxRate { get { return _wTxtFxRate; } set { Set(() => wTxtFxRate, ref _wTxtFxRate, value); } }
@@ -140,9 +197,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _VisCurrCode;
         public Visibility VisCurrCode { get { return _VisCurrCode; } set { Set(() => VisCurrCode, ref _VisCurrCode, value); } }
 
-        public bool VisFxRate { get { return wCurrCode != "HKD"; } }
+        private Visibility _VisSource = Visibility.Collapsed;
+        public Visibility VisSource {
+            get { return wCurrCode != "HKD" && IsMonthRate && IsEnable_Marker_SourceCurrCode ? Visibility.Visible : Visibility.Collapsed; }
+            set { Set(() => VisSource, ref _VisSource, value); }
+        }
 
-        public bool VisAmountHKD { get { return wCurrCode != "HKD"; } }
+        public bool VisFxRate { get { return wCurrCode != "HKD" && (!IsMonthRate || !IsEnable_Marker_SourceCurrCode); } }
+
+        public bool VisAmountHKD { get { return wCurrCode != "HKD" && (!IsMonthRate || !IsEnable_Marker_SourceCurrCode); } }
 
         private bool _IsChgCompNoToChgCurrCode = false;//这个属性是用于改变wCompNo再改变wCurrCode,不需要显示公司
         public bool IsChgCompNoToChgCurrCode { get { return _IsChgCompNoToChgCurrCode; } set { Set(() => IsChgCompNoToChgCurrCode, ref _IsChgCompNoToChgCurrCode, value); } }
@@ -193,6 +256,37 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 return _rtn;
             }
         }
+
+        private List<CurrencyModel> _SourceCurrCodeResult;
+        public List<CurrencyModel> SourceCurrCodeResult {
+            get {
+                List<CurrencyModel> _rtn;
+                _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
+
+                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                if (SysInfo.RollCombo != null) {
+                    string[] wSettleCurrCode = SysInfo.RollCombo.FirstOrDefault().wSettleCurrCode.Split(',');
+                    _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
+                    wSourceCurrCode = wSettleCurrCode[0];
+                }
+
+                if (!IsEnable_Marker_SourceCurrCode) {
+                    _rtn = _rtn.Where(x => x.wToCurrCode == "HKD").ToList();
+                    wSourceCurrCode = "HKD";
+
+                }
+
+                return _rtn;
+            }
+
+            set {
+                Set(() => SourceCurrCodeResult, ref _SourceCurrCodeResult, value);
+
+            }
+        }
+
+        public bool IsEnable_Marker_SourceCurrCode { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() == "Y"; } }
 
 
         private Brush _BorderColor = Brushes.Transparent;

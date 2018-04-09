@@ -71,8 +71,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaContactAgentCntVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_CurrMthAgentMeetUp,
                         ColorOptList = MDChartContactColorOptLst.OptionsColor,
-                        ChartHeight = 450,
-                        ChartWidth = 450,
+                        //ChartHeight = 450,
+                        //ChartWidth = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -92,8 +92,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaContactTypeAgentCntVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_ContactTypeAgentCnt,
                         ColorOptList = MDChartContactColorOptLst.OptionsColor,
-                        ChartHeight = 450,
-                        ChartWidth = 450,
+                        // ChartHeight = 450,
+                        // ChartWidth = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -115,6 +115,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ColorOptList = MDChartContactColorOptLst.OptionsContactTypeColor,
                         AxisXTitle = null,
                         ChartHeight = 400,
+                        ChartWidth = 600,
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
 
                     };
@@ -135,7 +136,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYBarAgentComplaintCntVM = new UcChartXYStackedBarViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AgentComplaintCnt,
                         ChartHeight = 400,
-                        ChartWidth = 450,
+                        ChartWidth = 600,
                         ColorOptList = MDChartContactColorOptLst.OptionsComplaintColor
 
                     };

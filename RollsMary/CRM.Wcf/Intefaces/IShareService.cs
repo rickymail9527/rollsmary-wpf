@@ -19,25 +19,6 @@ namespace CRM.Wcf.Interfaces {
 
         #endregion
 
-        #region Person
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPerson")]
-        GetPerson_ShareRp GetPerson(GetPerson_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPeronAuth")]
-        GetPersonAuth_ShareRp GetPeronAuth(GetPerson_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonList")]
-        GetPersonList_ShareRp GetPersonList();
-
-        #endregion
-
         #region PersonTravelDoc
         [OperationInspectorBehavior]
         [OperationContract]
@@ -133,6 +114,11 @@ namespace CRM.Wcf.Interfaces {
         #endregion
 
         #region Service Counter Dept users
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUserByRowId")]
+        GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsers_ByDept")]
@@ -375,8 +361,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestByRid")]
-        GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt prt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestNoForShare")]
+        GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt prt);
         #endregion
 
         #region get static AirportList
@@ -384,6 +370,40 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAirportList")]
         GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt);
+        #endregion
+
+        #region get mary sms tel for manager
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetUsrSMSTel_ForManage")]
+        CRM_GetUsrSMSTel_ForManageRp CRM_GetUsrSMSTel_ForManage(CRM_GetUsrSMSTel_ForManageRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetUsrSMSGroupBySMSType")]
+        CRM_GetUsrSMSGroupBySMSTypeRp CRM_GetUsrSMSGroupBySMSType(CRM_GetUsrSMSGroupBySMSTypeRt pRt);
+        #endregion
+
+        #region GetTravelAgencyList
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyList")]
+        GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt);
+        #endregion
+
+        #region Complaint
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetComplaintForShare")]
+        GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt);
+        #endregion
+
+        #region GetServiceCounter
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterList")]
+        GetServiceCounter_ShareRp GetServiceCounterList();
         #endregion
     }
 }

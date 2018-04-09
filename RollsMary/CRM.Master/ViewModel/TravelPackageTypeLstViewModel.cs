@@ -99,8 +99,8 @@ namespace CRM.Master.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            GetFilterResult(true);
-            LoadTravelPackageTypeData();
+            //LoadTravelPackageTypeData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         #endregion
@@ -175,7 +175,7 @@ namespace CRM.Master.ViewModel {
         #region search
         public override void Run_SearchCommand() {
             GetFilterResult(false);
-
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -185,8 +185,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = TravelPackageTypeResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.TRAVELPACKAGETYPEDTL };
             CreatePopup(typeof(TravelPackageTypeDtlView), "", _param, true, ActionType.UPDATE);
-            LoadTravelPackageTypeData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -291,7 +290,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadTravelPackageTypeData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadTravelPackageTypeData();
+                    }
+
                     break;
             }
         }

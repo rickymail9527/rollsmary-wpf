@@ -1,9 +1,21 @@
-﻿using System.Runtime.Serialization;
+﻿using System;
+using System.Runtime.Serialization;
 using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.DataContext.PlaceContext {
     public partial class GetRollTranInForPlaceByCageV2Result {
         private bool __wShowMarketLevelType = false;
+        private int __wDaysCreated = 999;
+        [DataMember]
+        public int wDaysCreated {
+            get {
+                if (wCreateDate == null)
+                    return 999;
+                return DateTime.UtcNow.AddHours(8).Subtract(wCreateDate.Value).Days;
+            }
+            set { __wDaysCreated = value; }
+        }
+
         [DataMember]
         public bool wShowMarketLevelType {
             get {
@@ -125,8 +137,8 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             get {
                 string _wWinLossColor = "Black";
 
-                if (wCustWinLoss != null && wCustWinLoss < 0) _wWinLossColor = "#3cc0a9";
-                else if (wCustWinLoss != null && wCustWinLoss > 0) _wWinLossColor = "#f15454";
+                if (wCustWinLoss != null && wCustWinLoss > 0) _wWinLossColor = "#3cc0a9";
+                else if (wCustWinLoss != null && wCustWinLoss < 0) _wWinLossColor = "#f15454";
                 return _wWinLossColor;
             }
             set {

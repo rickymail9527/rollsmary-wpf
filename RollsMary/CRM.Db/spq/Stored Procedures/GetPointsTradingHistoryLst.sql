@@ -34,7 +34,8 @@ AS
                                 pth.wUpdBy ,
                                 CASE WHEN @pLangCd = 'en-GB' THEN u.wName
                                      ELSE u.wCName
-                                END AS wUpdByName
+                                END AS wUpdByName,
+                                pth.wPaymentTime 
                        FROM     dbo.ePointsTradingHistory pth
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = pth.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = pth.wCrtBy

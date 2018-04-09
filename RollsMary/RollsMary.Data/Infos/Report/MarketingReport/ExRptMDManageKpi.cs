@@ -1,7 +1,9 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Specialized;
+using System.Resources;
 
 namespace RollsMary.Data.Infos.Report.MarketingReport {
     public class ExRptMDManageKpi : BaseExcelReport, IExcelReport {
@@ -63,17 +65,17 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     }
 
                     if (item.wGroupID == "PLAYER") {
-                        _wsPlayer.Cells["A" + _rowNumAgent].Value = item.wRole;
-                        _wsPlayer.Cells["B" + _rowNumAgent].Value = FormatAmount(item.wOperateRolling);
-                        _wsPlayer.Cells["C" + _rowNumAgent].Value = FormatAmount(item.wCNYRolling);
-                        _wsPlayer.Cells["D" + _rowNumAgent].Value = FormatAmount(item.wOverseaRolling);
-                        _wsPlayer.Cells["E" + _rowNumAgent].Value = FormatAmount(item.wForeignRolling);
-                        _wsPlayer.Cells["F" + _rowNumAgent].Value = FormatAmount(item.wGroupTTLRolling);
-                        _wsPlayer.Cells["G" + _rowNumAgent].Value = FormatAmount(item.wCashRolling);
-                        _wsPlayer.Cells["H" + _rowNumAgent].Value = FormatRatio(item.wRetention);
-                        _wsPlayer.Cells["I" + _rowNumAgent].Value = FormatRatio(item.wMarkerReturn);
-                        _wsPlayer.Cells["J" + _rowNumAgent].Value = FormatRatio(item.wCreditRolling);
-                        _wsPlayer.Cells["K" + _rowNumAgent].Value = FormatRatio(item.wBookingAgent);
+                        _wsPlayer.Cells["A" + _rowNumPlayer].Value = item.wRole;
+                        _wsPlayer.Cells["B" + _rowNumPlayer].Value = FormatAmount(item.wOperateRolling);
+                        _wsPlayer.Cells["C" + _rowNumPlayer].Value = FormatAmount(item.wCNYRolling);
+                        _wsPlayer.Cells["D" + _rowNumPlayer].Value = FormatAmount(item.wOverseaRolling);
+                        _wsPlayer.Cells["E" + _rowNumPlayer].Value = FormatAmount(item.wForeignRolling);
+                        _wsPlayer.Cells["F" + _rowNumPlayer].Value = FormatAmount(item.wGroupTTLRolling);
+                        _wsPlayer.Cells["G" + _rowNumPlayer].Value = FormatAmount(item.wCashRolling);
+                        _wsPlayer.Cells["H" + _rowNumPlayer].Value = FormatRatio(item.wRetention);
+                        _wsPlayer.Cells["I" + _rowNumPlayer].Value = FormatRatio(item.wMarkerReturn);
+                        _wsPlayer.Cells["J" + _rowNumPlayer].Value = FormatRatio(item.wCreditRolling);
+                        _wsPlayer.Cells["K" + _rowNumPlayer].Value = FormatRatio(item.wBookingAgent);
 
                         _rowNumPlayer++;
                     }
@@ -82,28 +84,31 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                 foreach (var item in _SummaryLst) {
                     _wsSum.Cells["A" + _rowNumSum].Value = item.wRole;
                     _wsSum.Cells["B" + _rowNumSum].Value = item.wUsrName;
-                    _wsSum.Cells["C" + _rowNumSum].Value = item.wNumOfCommission;
-                    _wsSum.Cells["D" + _rowNumSum].Value = FormatRatio(item.wKPI_Total);
-                    _wsSum.Cells["E" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingOperate);
-                    _wsSum.Cells["F" + _rowNumSum].Value = FormatAmount(item.wRollingOperate);
-                    _wsSum.Cells["G" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingCNY);
-                    _wsSum.Cells["H" + _rowNumSum].Value = FormatAmount(item.wRollingCNY);
-                    _wsSum.Cells["I" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingHKD_OS);
-                    _wsSum.Cells["J" + _rowNumSum].Value = FormatAmount(item.wRollingHKD_OS);
-                    _wsSum.Cells["K" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingForeign);
-                    _wsSum.Cells["L" + _rowNumSum].Value = FormatAmount(item.wRollingForeign);
-                    _wsSum.Cells["M" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingHKD);
-                    _wsSum.Cells["N" + _rowNumSum].Value = FormatAmount(item.wRollingHKD);
-                    _wsSum.Cells["O" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingCash);
-                    _wsSum.Cells["P" + _rowNumSum].Value = FormatAmount(item.wRollingCash);
-                    _wsSum.Cells["Q" + _rowNumSum].Value = FormatRatio(item.wKPI_RtnRatio);
-                    _wsSum.Cells["R" + _rowNumSum].Value = FormatRatio(item.wRtnRatio);
-                    _wsSum.Cells["S" + _rowNumSum].Value = FormatRatio(item.wKPI_IOURtnRatio);
-                    _wsSum.Cells["T" + _rowNumSum].Value = FormatRatio(item.wIOURtnRatio);
-                    _wsSum.Cells["U" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingRatio);
-                    _wsSum.Cells["V" + _rowNumSum].Value = FormatRatio(item.wRollingRatio);
-                    _wsSum.Cells["W" + _rowNumSum].Value = FormatRatio(item.wKPI_BookingRatio);
-                    _wsSum.Cells["X" + _rowNumSum].Value = FormatRatio(item.wBookingRatio);
+                    _wsSum.Cells["C" + _rowNumSum].Value = item.wTeamNames;
+                    _wsSum.Cells["D" + _rowNumSum].Value = new ResourceManager(typeof(Lang)).GetString("txtTeam" + item.wGroupID);
+                    _wsSum.Cells["E" + _rowNumSum].Value = item.wNumOfCommission;
+                    _wsSum.Cells["F" + _rowNumSum].Value = FormatRatio(item.wKPI_Total);
+                    _wsSum.Cells["G" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingOperate);
+                    _wsSum.Cells["H" + _rowNumSum].Value = FormatAmount(item.wRollingOperate);
+                    _wsSum.Cells["I" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingCNY);
+                    _wsSum.Cells["J" + _rowNumSum].Value = FormatAmount(item.wRollingCNY);
+                    _wsSum.Cells["K" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingHKD_OS);
+                    _wsSum.Cells["L" + _rowNumSum].Value = FormatAmount(item.wRollingHKD_OS);
+                    _wsSum.Cells["M" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingForeign);
+                    _wsSum.Cells["N" + _rowNumSum].Value = FormatAmount(item.wRollingForeign);
+                    _wsSum.Cells["O" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingHKD);
+                    _wsSum.Cells["P" + _rowNumSum].Value = FormatAmount(item.wRollingHKD);
+                    _wsSum.Cells["Q" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingCash);
+                    _wsSum.Cells["R" + _rowNumSum].Value = FormatAmount(item.wRollingCash);
+                    _wsSum.Cells["S" + _rowNumSum].Value = FormatRatio(item.wKPI_RtnRatio);
+                    _wsSum.Cells["T" + _rowNumSum].Value = FormatRatio(item.wRtnRatio);
+                    _wsSum.Cells["U" + _rowNumSum].Value = FormatRatio(item.wKPI_IOURtnRatio);
+                    _wsSum.Cells["V" + _rowNumSum].Value = FormatRatio(item.wIOURtnRatio);
+                    _wsSum.Cells["W" + _rowNumSum].Value = FormatRatio(item.wKPI_RollingRatio);
+                    _wsSum.Cells["X" + _rowNumSum].Value = FormatRatio(item.wRollingRatio);
+                    _wsSum.Cells["Y" + _rowNumSum].Value = FormatRatio(item.wKPI_BookingRatio);
+                    _wsSum.Cells["Z" + _rowNumSum].Value = FormatRatio(item.wBookingRatio);
+                    _wsSum.Cells["AA" + _rowNumSum].Value = FormatAmount(item.wRtnRollingIOU);
                     _rowNumSum++;
                 }
 
@@ -111,16 +116,18 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     _wsDetail.Cells["A" + _rowNumDetail].Value = item.wRole;
                     _wsDetail.Cells["B" + _rowNumDetail].Value = item.wUsrName;
                     _wsDetail.Cells["C" + _rowNumDetail].Value = item.wTeamName;
-                    _wsDetail.Cells["D" + _rowNumDetail].Value = FormatAmount(item.wRollingOperate);
-                    _wsDetail.Cells["E" + _rowNumDetail].Value = FormatAmount(item.wRollingCNY);
-                    _wsDetail.Cells["F" + _rowNumDetail].Value = FormatAmount(item.wRollingHKD_OS);
-                    _wsDetail.Cells["G" + _rowNumDetail].Value = FormatAmount(item.wRollingForeign);
-                    _wsDetail.Cells["H" + _rowNumDetail].Value = FormatAmount(item.wRollingHKD);
-                    _wsDetail.Cells["I" + _rowNumDetail].Value = FormatAmount(item.wRollingCash);
-                    _wsDetail.Cells["J" + _rowNumDetail].Value = FormatRatio(item.wRtnRatio);
-                    _wsDetail.Cells["K" + _rowNumDetail].Value = FormatRatio(item.wIOURtnRatio);
-                    _wsDetail.Cells["L" + _rowNumDetail].Value = FormatRatio(item.wRollingRatio);
-                    _wsDetail.Cells["M" + _rowNumDetail].Value = FormatRatio(item.wBookingRatio);
+                    _wsDetail.Cells["D" + _rowNumDetail].Value = new ResourceManager(typeof(Lang)).GetString("txtTeam" + item.wGroupID);
+                    _wsDetail.Cells["E" + _rowNumDetail].Value = FormatAmount(item.wRollingOperate);
+                    _wsDetail.Cells["F" + _rowNumDetail].Value = FormatAmount(item.wRollingCNY);
+                    _wsDetail.Cells["G" + _rowNumDetail].Value = FormatAmount(item.wRollingHKD_OS);
+                    _wsDetail.Cells["H" + _rowNumDetail].Value = FormatAmount(item.wRollingForeign);
+                    _wsDetail.Cells["I" + _rowNumDetail].Value = FormatAmount(item.wRollingHKD);
+                    _wsDetail.Cells["J" + _rowNumDetail].Value = FormatAmount(item.wRollingCash);
+                    _wsDetail.Cells["K" + _rowNumDetail].Value = FormatRatio(item.wRtnRatio);
+                    _wsDetail.Cells["L" + _rowNumDetail].Value = FormatRatio(item.wIOURtnRatio);
+                    _wsDetail.Cells["M" + _rowNumDetail].Value = FormatRatio(item.wRollingRatio);
+                    _wsDetail.Cells["N" + _rowNumDetail].Value = FormatRatio(item.wBookingRatio);
+                    _wsDetail.Cells["O" + _rowNumDetail].Value = FormatAmount(item.wRtnRollingIOU);
                     _rowNumDetail++;
                 }
 
