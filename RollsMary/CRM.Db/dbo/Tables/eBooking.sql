@@ -37,6 +37,8 @@
     [wUseTravelPkg]        CHAR (1)         DEFAULT ('N') NULL,
     [wHasDeposit]          CHAR (1)         DEFAULT ('N') NOT NULL,
     [wDepositDebitDt]      DATETIME2 (7)    NOT NULL,
+    [wSource]              VARCHAR(30)      DEFAULT ('ROLLSMARY') NOT NULL,
+    [wSouceId]             VARCHAR(64)      DEFAULT('') NOT NULL,
     CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 

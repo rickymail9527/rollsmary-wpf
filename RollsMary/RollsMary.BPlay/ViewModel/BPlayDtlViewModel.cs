@@ -760,24 +760,19 @@ namespace RollsMary.BPlay.ViewModel {
                     if (IsEnabled == BPlayStatusType.NEW)
                         AllowMType = true;
 
-                    //BPlayTranDtlData.wRateType = 'M';
-
                 }
 
                 BPlayTranDtlData.wRateType = 'D';
             }
 
-            //if (pFieldName == "wRateType") {
 
-            if (BPlayTranDtlData.wRateType == 'D') {
+            if (BPlayTranDtlData.wRateType == 'D' || SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() != "Y") {
                 this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCode == "HKD" && q.wToCurrCode == "HKD").ToList();
                 BPlayTranDtlData.wSourceCurrCode = "HKD";
             } else {
                 this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == LoginInfo.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
                 BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
             }
-            //}
-
 
         }
 

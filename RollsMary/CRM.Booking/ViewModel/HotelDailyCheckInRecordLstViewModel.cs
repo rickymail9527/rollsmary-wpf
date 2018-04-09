@@ -262,6 +262,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -331,9 +332,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -504,7 +509,9 @@ namespace CRM.Booking.ViewModel {
                 pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pRoomStartDt = __roomStartDateKey?.ToString(ConstantString.STR_DATETIME),
+                pRoomEndDt = __roomEndDateKey?.ToString(ConstantString.STR_DATETIME)
             };
 
             return __repository.GetHotelDailyCheckInRecordList(_rt);
@@ -576,6 +583,14 @@ namespace CRM.Booking.ViewModel {
             __statusKey = null;
 
             if (!pIsInit) {
+                if (SearchPanelVM.SelectedItem?.Key == "HOTELDAILYCHECKINRECORDLST_GROUPLASTDAY" || SearchPanelVM.SelectedItem?.Key == "HOTELDAILYCHECKINRECORDLST_MACAULASTDAY") {
+                    SearchPanelVM.UcDateVM.wDate = DateTime.Now.AddDays(-1);
+                    SearchPanelVM.UcDate2VM.wDate = DateTime.Now.AddDays(-1);
+                }
+                if (SearchPanelVM.SelectedItem?.Key == "HOTELDAILYCHECKINRECORDLST_GROUPCURRENT" || SearchPanelVM.SelectedItem?.Key == "HOTELDAILYCHECKINRECORDLST_MACAUCURRENT") {
+                    SearchPanelVM.UcDateVM.wDate = DateTime.Now;
+                    SearchPanelVM.UcDate2VM.wDate = DateTime.Now;
+                }
                 __hotelRidKey = long.Parse(SearchPanelVM.UcList1VM.Key);
                 __roomRidKey = long.Parse(SearchPanelVM.UcList2VM.Key);
                 __allotmentGroupRid = long.Parse(SearchPanelVM.UcList3VM.Key);
@@ -810,9 +825,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadRoomDetails(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

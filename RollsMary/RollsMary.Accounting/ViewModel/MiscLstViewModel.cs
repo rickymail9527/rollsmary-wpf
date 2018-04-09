@@ -55,11 +55,14 @@ namespace RollsMary.Accounting.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-            } else {
-                _spvm.UcList1VM.SelectedValue = "";
+            if (IsInitState) {
+                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                } else {
+                    _spvm.UcList1VM.SelectedValue = "";
+                }
             }
+            IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -133,6 +136,7 @@ namespace RollsMary.Accounting.ViewModel {
                     if (pParam.bType == "LOCATION") {
                         GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
                         _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+                        _result.wLocationName = _spvm.UcList1VM.SelectedItem.Title;
                         _result.wYearMth = _spvm.UcDateVM.wYearMth;
                         _param.bData = _result;
                     } else {

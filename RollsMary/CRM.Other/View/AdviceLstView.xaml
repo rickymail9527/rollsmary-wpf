@@ -79,6 +79,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wAdviceRefNo}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAim}" Header="{x:Static lang:Lang.wSubject}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAdviceStatus, Converter={StaticResource AdviceStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />

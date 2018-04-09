@@ -9,41 +9,32 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
-                <convert:CRMDateConverter x:Key="DateConverterKey" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:OptionConverter x:Key="OptionConverter" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+        <convert:CRMDateConverter x:Key="DateConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:OptionConverter x:Key="OptionConverter" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+    </local:BaseCore.Resources>
 
-        <!--  Page Title Name  -->
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.wVisaBookingTitle}" />
-        <!--  To bind Status list to DropDown field  -->
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.wVisaBookingTitle}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
                 x:Name="pvBookingVisa"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <!--  To load Booking Passenger data in Grid format using User Control  -->
-        <AdornerDecorator>
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
             <DockPanel>
                 <b:ListViewEx
                     x:Name="lvBookingVisa"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                     b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                     b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                     b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
@@ -147,6 +138,6 @@
                     </b:ListViewEx.View>
                 </b:ListViewEx>
             </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

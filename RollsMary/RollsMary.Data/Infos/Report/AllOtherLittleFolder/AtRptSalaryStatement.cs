@@ -845,7 +845,8 @@ namespace RollsMary.Data.Infos.Report {
                         rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPHPRate", Value = __rateList.Where(w => w.wCurrCode == "PHP" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
                         rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAUDRate", Value = __rateList.Where(w => w.wCurrCode == "AUD" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
                         rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pKRWRate", Value = __rateList.Where(w => w.wCurrCode == "KRW" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
-
+                        rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pTWDRate", Value = __rateList.Where(w => w.wCurrCode == "TWD" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
+                        rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUSDRate", Value = __rateList.Where(w => w.wCurrCode == "USD" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
                     }
 
                     rptExpSum.SetParam(_expenseSumLst, __langList, __langCode, _ExpSumSubLangList, _lookUpLangList);

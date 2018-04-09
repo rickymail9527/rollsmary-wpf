@@ -1,4 +1,5 @@
-﻿CREATE PROCEDURE [spq].[GetStockInventorySummaryLst]
+﻿
+CREATE PROCEDURE [spq].[GetStockInventorySummaryLst]
     @pWarehouseRid BIGINT ,
     @pItemRid BIGINT ,
     @pCategoryRid BIGINT ,
@@ -6,12 +7,13 @@
     @pLang VARCHAR(10) ,
     @pStatus CHAR(1) ,
     @pLotNo VARCHAR(50) ,
+    @pHadStockGoods  VARCHAR(50),
     @pPageNum INT = 1 ,
     @pPageSize INT = 999
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-                
+				
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
@@ -19,7 +21,7 @@ AS
 
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = LOWER(ISNULL(@pLang, ''));    
-    
+	
         WITH    cteData
                   AS ( SELECT   si_t.RowID ,
                                 si_t.wWarehouseRid ,
@@ -77,16 +79,24 @@ AS
                                 wItemRid ,
                                 wLotNo
                      ),
+                cteFilterData
+                  AS ( SELECT *
+                       FROM cteGrpData
+                       WHERE (@pHadStockGoods IS NULL OR @pHadStockGoods ='' 
+                              OR (@pHadStockGoods ='YES' AND (wQty >0 OR wOnHoldQty >0))
+                              OR (@pHadStockGoods ='NO'AND wQty<=0 AND wOnHoldQty<=0)
+                             ) 
+                     ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)
-                       FROM     cteGrpData
+                       FROM     cteFilterData
                      )
             SELECT  d.* ,
                     c.wRecordCount
-            FROM    cteGrpData d ,
-                    cteCount c
+            FROM    cteFilterData d ,
+                    cteCount c            
             ORDER BY d.wWarehouseRid DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-    FETCH NEXT @pPageSize ROWS ONLY
+	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;

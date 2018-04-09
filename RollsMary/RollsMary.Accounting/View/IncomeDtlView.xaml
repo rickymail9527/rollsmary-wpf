@@ -17,50 +17,43 @@
     </local:BaseCore.Resources>
 
     <DockPanel>
-        <StackPanel Orientation="Vertical">
-            <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
-            <DockPanel x:Name="spHorizontalScroll">
-
-                <ScrollViewer x:Name="spVerticalScroll"    
-                                  Width="{Binding ActualWidth, ElementName=spHorizontalScroll}"                                                                  
-                                  Height="800"    
-                                  HorizontalScrollBarVisibility="Auto"
-                                  VerticalScrollBarVisibility="Auto">
-                    <StackPanel Orientation="Vertical">
-                        <!--title 上下數-->
-                        <StackPanel>
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_WinLoss}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtWinLoss}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
+                <!--title 上下數-->
+                <StackPanel>
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_WinLoss}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtWinLoss}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                         </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                                <!--<ItemsControl.ContextMenu>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        <!--<ItemsControl.ContextMenu>
                                     <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                                         <MenuItem
                                     Header="{x:Static lang:Lang.global_btnExport}">
@@ -72,53 +65,51 @@
                                         </MenuItem>
                                     </ContextMenu>
                                 </ItemsControl.ContextMenu>-->
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data 上下數-->
-                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
-                        <ScrollViewer Height="100" ScrollViewer.CanContentScroll="True">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_WinLoss}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!-- Item Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-                                                <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                <!--固定 (Auto Create) -->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data 上下數-->
+                <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                <ScrollViewer Height="100" ScrollViewer.CanContentScroll="True">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_WinLoss}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!-- Item Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                         </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                                <!--<ItemsControl.ContextMenu>
+                                        <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                        <!--固定 (Auto Create) -->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        <!--<ItemsControl.ContextMenu>
                     <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                         <MenuItem
                                     Header="{x:Static lang:Lang.global_btnExport}">
@@ -130,565 +121,549 @@
                         </MenuItem>
                     </ContextMenu>
                 </ItemsControl.ContextMenu>-->
-                            </ItemsControl>
-                        </ScrollViewer>
-
-                        <!--title Tips 茶資-->
-                        <StackPanel Margin="0,10,0,0">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_Tips}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtTeaTimeInfo}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data Tips 茶資-->
-                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
-                        <ScrollViewer Height="100" ScrollViewer.CanContentScroll="True">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Tips}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!-- Item Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-                                                <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                <!--固定 (Auto Create) -->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                                <!--<ItemsControl.ContextMenu>
-                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                        <MenuItem
-                                    Header="{x:Static lang:Lang.global_btnExport}">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="Click">
-                                    <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </MenuItem>
-                    </ContextMenu>
-                </ItemsControl.ContextMenu>-->
-                            </ItemsControl>
-                        </ScrollViewer>
-
-                        <!--title Tips Distribute 茶資份數-->
-                        <StackPanel Margin="0,10,0,0">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_Tips_Distribute}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtTeaTimeInfoRatio}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data Tips Distribute -->
-                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
-                        <ScrollViewer Height="120" ScrollViewer.CanContentScroll="True">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Tips_Distribute}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!-- Item Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-                                                <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                <!--固定 (Auto Create) -->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-
-                        <!--title Card 刷卡數-->
-                        <StackPanel Margin="0,10,0,0" Visibility="{Binding IsVisCard}">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_Card}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCardAmount}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data Card -->
-                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
-                        <StackPanel Visibility="{Binding IsVisCard}">
-                            <ScrollViewer Height="60" ScrollViewer.CanContentScroll="True">
-                                <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Card}" >
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                                <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                    <!-- Item Name-->
-                                                    <Border  BorderThickness="1">
-                                                        <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                    </Border>
-                                                    <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                    <!--固定 (Auto Create) -->
-                                                    <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                    <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                    <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                    <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-                        </StackPanel>
-                        <!--title Expense Card 咭消費數-->
-                        <StackPanel Margin="0,10,0,0">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_ExpenseCard}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtExpenseCardAmount}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data Expense Card 咭消費數-->
-                        <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
-                        <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_ExpenseCard}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!-- Item Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-                                                <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                <!--固定 (Auto Create) -->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-
-                        <!--title Wynn Point Commission 永利積分佣金-->
-                        <StackPanel Margin="0,10,0,0" Visibility="{Binding IsVisWynnPointComm}" >
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_WynnPointComm}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtBuyWynnPointComm}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data EWynn Point Commission 永利積分佣金-->
-                        <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True" Visibility="{Binding IsVisWynnPointComm}">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_WynnPointComm}" >
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!-- Item Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-                                                <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                <!--固定 (Auto Create) -->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                                             
-                        <!--title Winloss dividends 殺數分紅份數-->
-                        <StackPanel Margin="0,10,0,0" Visibility="{Binding IsVisWinLossDividends}">
-                            <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_WinLossDividends}"  Visibility="{Binding IsVisWinLossDividends}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
-                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                <!--title Name-->
-                                                <Border  BorderThickness="1">
-                                                    <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtWinLossDividendsAmount}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                </Border>
-
-                                                <!--固定Actions(Auto Create) titles-->
-                                                <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                                <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                                    <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
-                                                                </Border>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <!--  Data Winloss dividends 殺數分紅份數 -->
-                        <StackPanel Visibility="{Binding VisWinLossDividends}">
-                            <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True"  Visibility="{Binding IsVisWinLossDividends}">
-                                <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_WinLossDividends}" Visibility="{Binding IsVisWinLossDividends}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                                <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                    <!-- Item Name-->
-                                                    <Border  BorderThickness="1">
-                                                        <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                    </Border>
-                                                    <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                    <!--固定 (Auto Create) -->
-                                                    <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                    <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                    <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                    <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-                        </StackPanel>
-               
-
-                        <!--  Other Data List e.g. 薪金 -->
-                        <StackPanel Margin="0,10,0,0">
-                            <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True">
-                                <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Other}" >
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
-                                                <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
-                                                    <!-- Item Name-->
-                                                    <Border  BorderThickness="1">
-                                                        <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
-                                                    </Border>
-                                                    <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
-
-                                                    <!--固定 (Auto Create) -->
-                                                    <ItemsControl ItemsSource="{Binding CompList}"  >
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
-                                                                    <TextBox 
-                                                            Padding="0,0,0,0"                                                           
-                                                            Width="80"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Top"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"                                                          
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
-                                                                    <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
-
-                                                                    <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-                        </StackPanel>
-                    </StackPanel>
+                    </ItemsControl>
                 </ScrollViewer>
-            </DockPanel>
-        </StackPanel>
+
+                <!--title Tips 茶資-->
+                <StackPanel Margin="0,10,0,0">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_Tips}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtTeaTimeInfo}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data Tips 茶資-->
+                <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                <ScrollViewer Height="100" ScrollViewer.CanContentScroll="True">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Tips}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!-- Item Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+                                        <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                        <!--固定 (Auto Create) -->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        <!--<ItemsControl.ContextMenu>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                    </ContextMenu>
+                </ItemsControl.ContextMenu>-->
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!--title Tips Distribute 茶資份數-->
+                <StackPanel Margin="0,10,0,0">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_Tips_Distribute}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtTeaTimeInfoRatio}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data Tips Distribute -->
+                <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                <ScrollViewer Height="120" ScrollViewer.CanContentScroll="True">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Tips_Distribute}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!-- Item Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+                                        <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                        <!--固定 (Auto Create) -->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!--title Card 刷卡數-->
+                <StackPanel Margin="0,10,0,0" Visibility="{Binding IsVisCard}">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_Card}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCardAmount}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data Card -->
+                <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                <StackPanel Visibility="{Binding IsVisCard}">
+                    <ScrollViewer Height="60" ScrollViewer.CanContentScroll="True">
+                        <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Card}" >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                        <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                            <!-- Item Name-->
+                                            <Border  BorderThickness="1">
+                                                <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            </Border>
+                                            <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                            <!--固定 (Auto Create) -->
+                                            <ItemsControl ItemsSource="{Binding CompList}"  >
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                            <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+                <!--title Expense Card 咭消費數-->
+                <StackPanel Margin="0,10,0,0">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_ExpenseCard}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtExpenseCardAmount}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data Expense Card 咭消費數-->
+                <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
+                <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_ExpenseCard}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!-- Item Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+                                        <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                        <!--固定 (Auto Create) -->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!--title Wynn Point Commission 永利積分佣金-->
+                <StackPanel Margin="0,10,0,0" Visibility="{Binding IsVisWynnPointComm}" >
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_WynnPointComm}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtBuyWynnPointComm}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data EWynn Point Commission 永利積分佣金-->
+                <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True" Visibility="{Binding IsVisWynnPointComm}">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_WynnPointComm}" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!-- Item Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+                                        <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                        <!--固定 (Auto Create) -->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                        <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!--title Winloss dividends 殺數分紅份數-->
+                <StackPanel Margin="0,10,0,0" Visibility="{Binding IsVisWinLossDividends}">
+                    <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeTitle_WinLossDividends}"  Visibility="{Binding IsVisWinLossDividends}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                    <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                        <!--title Name-->
+                                        <Border  BorderThickness="1">
+                                            <TextBlock Width="150" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtWinLossDividendsAmount}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                        </Border>
+
+                                        <!--固定Actions(Auto Create) titles-->
+                                        <ItemsControl ItemsSource="{Binding CompList}"  >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
+                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <!--  Data Winloss dividends 殺數分紅份數 -->
+                <StackPanel Visibility="{Binding VisWinLossDividends}">
+                    <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True"  Visibility="{Binding IsVisWinLossDividends}">
+                        <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_WinLossDividends}" Visibility="{Binding IsVisWinLossDividends}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                        <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                            <!-- Item Name-->
+                                            <Border  BorderThickness="1">
+                                                <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            </Border>
+                                            <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                            <!--固定 (Auto Create) -->
+                                            <ItemsControl ItemsSource="{Binding CompList}"  >
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                            <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+
+
+                <!--  Other Data List e.g. 薪金 -->
+                <StackPanel Margin="0,10,0,0">
+                    <ScrollViewer Height="50" ScrollViewer.CanContentScroll="True">
+                        <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Other}" >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,0" Background="{StaticResource Brush_Background_ListView}" Padding="0,0,0,0">
+                                        <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                            <!-- Item Name-->
+                                            <Border  BorderThickness="1">
+                                                <TextBlock Padding="0,0,0,0" Width="150" FontSize="13" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wItemCName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            </Border>
+                                            <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
+
+                                            <!--固定 (Auto Create) -->
+                                            <ItemsControl ItemsSource="{Binding CompList}"  >
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
+                                                            <b:TextBoxExAccounting Margin="0,0,0,0"
+                                                                                 Padding="0,0,0,0" 
+                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 HorizontalAlignment="Center"
+                                                                                 VerticalContentAlignment="Center"
+                                                                                 FontSize="13"                                                                      
+                                                                                 Height="20"
+                                                                                 TextAlignment="Right"                                                                                                                                                                  
+                                                                                 BorderThickness="2,2,1,2"                                                                                                                                                                  
+                                                                                 Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
     </DockPanel>
 </local:BaseCore>

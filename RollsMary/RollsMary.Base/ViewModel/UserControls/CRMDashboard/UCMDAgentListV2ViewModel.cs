@@ -1,8 +1,8 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -517,7 +517,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void OnContactCommand(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
             // CreatePopup(typeof(PopupAgentContactListView), "", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true);
-            CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+            // CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+            // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+            CreatePopup_ContactTranLstView(AgentResult.wAgentCodeIn);
         }
 
         public void SetViewSize(bool pIsShowChart) {
@@ -648,34 +650,40 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private async void OnShowPhotoCommand(object pData) {
 
-            if (!string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_THUMBNAIL_PHOTO" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "")) {
-                var defaultImage = new Image {
-                    Source = new BitmapImage(
-                   new Uri(
-                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
-                };
-                string _guid = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoGuid;
+            LoadToolTipsPhoto(pData);
+            LoadFollowTeamMember(pData);
 
-                if (((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImageSizeM == null && !string.IsNullOrEmpty(_guid)) {
-                    GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
-                        pSizeType = 'M',
-                        pGuid = _guid
 
-                    });
-                    if (_PhotoRp.wRecordCount > 0) {
 
-                        ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+        }
 
-                    }
+        private async void LoadToolTipsPhoto(object pData) {
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                  new Uri(
+                      "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+            string _guid = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoGuid;
+
+            if (((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImageSizeM == null && !string.IsNullOrEmpty(_guid)) {
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'M',
+                    pGuid = _guid
+
+                });
+                if (_PhotoRp.wRecordCount > 0) {
+
+                    ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
 
                 } else {
                     ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImage;
                 }
 
-            } else {
-                ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Result)pData).wPhotoImage;
             }
 
+        }
+
+        private async void LoadFollowTeamMember(object pData) {
 
             if (((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst == null) {
 
@@ -690,9 +698,13 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 }
 
             }
+        }
 
-
+        // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+        private void CreatePopup_ContactTranLstView(string agentCodeIn) {
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.CRMContactTranLstView", "MEMBERCARD_RTN", new ModelBase() { bAgentCodeIn = agentCodeIn }, true, ActionType.EDIT, true, false);
 
         }
+
     }
 }

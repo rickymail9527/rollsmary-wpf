@@ -1404,8 +1404,6 @@ namespace RollsMary.Marker.ViewModel {
 
                 }
 
-                UcAmountVM.IsKORCNY = true;
-
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {
                     if (!IsPageActionNew) {
                         PageActionType = ActionType.INSERT;
@@ -1418,7 +1416,6 @@ namespace RollsMary.Marker.ViewModel {
                                 case "BPlay":
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
                                     wRateType = Convert.ToChar(((MarkerModel)ParamIn).wRateType);
-                                    // UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
 
 
                                     if (((MarkerModel)ParamIn).wHoldAmt > 0) {
@@ -1435,8 +1432,8 @@ namespace RollsMary.Marker.ViewModel {
                                         }
                                     }
 
-                                    // if(wRateType == 'M')
-                                    // UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+                                    if (wRateType == 'M')
+                                        UcAmountVM.wSourceCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
 
                                     break;
 
@@ -1489,12 +1486,10 @@ namespace RollsMary.Marker.ViewModel {
                             }
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
-                            if (wRateType == 'M')
-                                UcAmountVM.wSourceCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
 
                             UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
 
-                           
+
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
                             if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {
@@ -1549,6 +1544,8 @@ namespace RollsMary.Marker.ViewModel {
                         //UcAmountVM.wCompNo = IOUTranResult.wCompNo;
                         UcAmountVM.wCageCodeIn = IOUTranResult.wCageCodeIn;
                         UcAmountVM.wCurrCode = IOUTranResult.wCurrCode;
+                        UcAmountVM.wSourceCurrCode = IOUTranResult.wSourceCurrCode;
+                        UcAmountVM.wSourceFxRate = IOUTranResult.wSourceFxRate ?? 0;
                         UcAmountVM.wFxRate = IOUTranResult.wFxRate ?? 1;
                         UcAmountVM.wAmount = IOUTranResult.wAmount ?? 0;
 
@@ -1731,6 +1728,11 @@ namespace RollsMary.Marker.ViewModel {
                         });
                     }
 
+                    decimal _MthRateToHKD = 1;
+                    if (UcAmountVM.IsMonthRate) {
+                        _MthRateToHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wSourceCurrCode && q.wToCurrCode == "HKD").Select(x => x.wFxRate).FirstOrDefault() ?? 1;
+                    }
+
                     //Gen FROM Record
                     pTM.TransferDtl.Add(new TransferModelDtl() {
                         TranID = _TranID,
@@ -1747,6 +1749,7 @@ namespace RollsMary.Marker.ViewModel {
                         wAmount = item.wAmount,
                         wCurrCode = UcAmountVM.wCurrCode,
                         wFxRate = UcAmountVM.wFxRate,
+                        wFxRateToHKD = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate * _MthRateToHKD : UcAmountVM.wFxRate,
                         wRefNo = wRefNo,
                         wRemark = wRemark,
 
@@ -1778,7 +1781,8 @@ namespace RollsMary.Marker.ViewModel {
                             wBetLocation = wBetLocation,
                             wFxRateHKD = UcAmountVM.wFxRate,
                             wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
-                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1
+                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1,
+                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID
 
                         },
 
@@ -2419,16 +2423,16 @@ namespace RollsMary.Marker.ViewModel {
             } else {
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Count() > 0) {
                     if (wRateType == 'D') {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Select(x => x.wFxRate).FirstOrDefault() ?? 1;
+                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Select(x => x.wFxRateDivide).FirstOrDefault() ?? 1;
 
-                        wHoldStoreRate = 1 / wHoldStoreRate;
+                        //wHoldStoreRate = 1 / wHoldStoreRate;
                     } else {
                         if (UcAmountVM_Hold.wCurrCode == UcAmountVM.wSourceCurrCode) {
                             wHoldStoreRate = UcAmountVM.wSourceFxRate;
                         } else {
-                            wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wSourceCurrCode).Select(x => x.wFxRate).FirstOrDefault() ?? 1;
+                            wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wSourceCurrCode).Select(x => x.wFxRateDivide).FirstOrDefault() ?? 1;
 
-                            wHoldStoreRate = 1 / wHoldStoreRate;
+                            //wHoldStoreRate = 1 / wHoldStoreRate;
                         }
                     }
 
@@ -3540,7 +3544,7 @@ namespace RollsMary.Marker.ViewModel {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
 
-                            _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+                            _finalAmount = _TtlIOUAmount - IOUSplitLst_IOUSource.Sum(s => s.wAmount);
 
                             if (IOUSplitLst_IOUSource.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wIOUSource == _wIOUSource).Count() > 0) {
                                 IOUSplitModel _tmpIOUSplitLst = IOUSplitLst_IOUSource.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wIOUSource == _wIOUSource).FirstOrDefault();
@@ -3654,7 +3658,7 @@ namespace RollsMary.Marker.ViewModel {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
 
-                            _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+                            _finalAmount = _TtlIOUAmount - IOUSplitLst_IOUSource.Sum(s => s.wAmount);
 
                             IOUSplitLst_IOUSource.Add(new IOUSplitModel() {
                                 wAgentCodeIn = _wCreditAgentCodeIn,
@@ -3718,12 +3722,13 @@ namespace RollsMary.Marker.ViewModel {
                     _IOUAmt = subitem.wAmount - IOUSplitLst_SubIOUSource.Where(q => q.RowID == _subrowid).Sum(s => s.wAmount);
                     if (_IOUAmt > 0) {
                         IOUSplitModel _insertitem = new IOUSplitModel() {
+                            RowID = _subrowid,
                             wRefRID = _rowid,
                             wAgentCodeIn = subitem.wAgentCodeIn,
                             wAgentCode_Display = subitem.wAgentCode_Display,
-                            wDisplayAmount = subitem.wAmount,
-                            wAmount = subitem.wAmount,
-                            wPendingAmount = subitem.wAmount,
+                            wDisplayAmount = _IOUAmt,
+                            wAmount = _IOUAmt,
+                            wPendingAmount = _IOUAmt,
                             wRollSource = subitem.wRollSource,
                             wIOUSource = subitem.wIOUSource,
                             wTranType = subitem.wTranType,

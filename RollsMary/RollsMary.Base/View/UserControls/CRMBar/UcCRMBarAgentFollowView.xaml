@@ -79,7 +79,7 @@
                             Margin="5,0,0,0"
                             Style="{StaticResource TextStyle_CRMBarDataSize3}"
                             Text="{Binding wPhone}" />
-                        <!--<StackPanel
+                        <StackPanel
                             HorizontalAlignment="Left"
                             Orientation="Horizontal"
                             Visibility="{Binding wIsMainInCharge, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -95,7 +95,7 @@
                                 Foreground="#dea067"
                                 Style="{StaticResource TextStyle_CRMBarDataSize2}"
                                 Text=")" />
-                        </StackPanel>-->
+                        </StackPanel>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Left" Orientation="Vertical">

@@ -53,7 +53,7 @@ AS
                              WHERE  sm.wMovementStatus IN ( 'STOCK_IN', 'STOCK_OUT' ) )
                 BEGIN
 			  ;
-                    SET @pErrMsg=dbo.fnGetErroMsg('2005','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2005','zh-TW');
                     THROW 50001, @pErrMsg, 1;
                 END;
 				   

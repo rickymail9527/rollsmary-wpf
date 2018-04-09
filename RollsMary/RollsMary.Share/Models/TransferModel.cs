@@ -379,6 +379,9 @@ namespace RollsMary.Share.Models {
         private decimal _wSourceFxRate = 0;
         public decimal wSourceFxRate { get { return _wSourceFxRate; } set { _wSourceFxRate = value; } }
 
+        private decimal _wIOUDialRID = 0;
+        public decimal wIOUDialRID { get { return _wIOUDialRID; } set { _wIOUDialRID = value; } }
+
     }
 
     public class CapitalTranDtl : TranDtl {

@@ -33,5 +33,8 @@ namespace RollsMary.Data.RequestModels.Telebet {
 
         [DataMember]
         public long? pReservationRid { get; set; }
+
+        [DataMember]
+        public string pIsVoiceCall { get; set; }
     }
 }

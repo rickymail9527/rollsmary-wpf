@@ -864,11 +864,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptVIPInOutTimeResult
-        public List<GetRptVIPInOutTimeResult> GetVIPInOutTime(int pCompNo, string pLineGrp, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, int pVIP, int pVVIP, int pHolder) {
+        public List<GetRptVIPInOutTimeResult> GetVIPInOutTime(DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, int pCompNo) {
             try {
                 List<GetRptVIPInOutTimeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptVIPInOutTime(pCompNo, pLineGrp, pAgentCodeIn, pFromDate, pToDate, pVIP, pVVIP, pHolder).ToList();
+                    _return = _db.GetRptVIPInOutTime(pFromDate, pToDate, pAgentCodeIn, pCompNo).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2068,11 +2068,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem(string pYearMth) {
+        public List<GetRptAccountingSharedItemResult> GetRptAccountingSharedItem(string pYearMth,string pLocationGrp) {
             try {
                 List<GetRptAccountingSharedItemResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptAccountingSharedItem(pYearMth).ToList();
+                    _return = _dc.GetRptAccountingSharedItem(pYearMth , pLocationGrp).ToList();
                 }
                 return _return;
             }

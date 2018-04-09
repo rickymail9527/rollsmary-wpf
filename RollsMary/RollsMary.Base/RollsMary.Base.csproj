@@ -199,6 +199,7 @@
     <Compile Include="Model\CRMUploadFileModel.cs" />
     <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
+    <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
     <Compile Include="Model\Extend\GetIVRAuthPersonResult.cs" />
@@ -332,6 +333,7 @@
     <Compile Include="SystemClass\ListBoxDropBehavior.cs" />
     <Compile Include="SystemClass\IgnoreMouseWheelBehavior.cs" />
     <Compile Include="SystemClass\GridViewSort.cs" />
+    <Compile Include="SystemClass\TextBoxExAccounting.cs" />
     <Compile Include="SystemClass\TextBoxEx.cs" />
     <Compile Include="SystemClass\ListBoxEx.cs" />
     <Compile Include="SystemClass\ListViewEx.cs" />
@@ -503,6 +505,7 @@
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTeamMemberListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcTelInputListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcTelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcDateViewModel.cs" />
@@ -983,6 +986,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcTeamMemberListView.xaml.cs">
       <DependentUpon>UcTeamMemberListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTelInputListView.xaml.cs">
+      <DependentUpon>UcTelInputListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcTelView.xaml.cs">
       <DependentUpon>UcTelView.xaml</DependentUpon>
@@ -1663,6 +1669,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\UcTelInputListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcTelView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1704,8 +1714,20 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
     <Fakes Include="Fakes\RollsMary.SMS.fakes" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
     <None Include="Service References\BaseService\BaseService.wsdl" />
     <None Include="Service References\BaseService\BaseService.xsd">
       <SubType>Designer</SubType>
@@ -1716,106 +1738,10 @@
     <None Include="Service References\BaseService\BaseService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1010.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1011.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1012.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1013.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1014.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService104.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService105.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService106.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService107.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService108.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService109.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1211.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1212.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1213.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1214.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1215.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1216.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1217.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1218.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1219.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService124.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService125.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService126.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService127.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService128.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService129.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService13.xsd">
@@ -2250,6 +2176,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetPrintoutAlignLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetRollComboRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettlePeriodListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2287,6 +2216,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_BASERp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp3.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">
@@ -2392,16 +2324,6 @@
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr_queueRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
-      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
-      <Name>RollsMary.Share</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
-      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
-      <Name>RollsMary.SMS</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\BaseService\" />

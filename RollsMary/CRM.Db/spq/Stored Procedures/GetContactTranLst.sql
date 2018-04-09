@@ -21,7 +21,6 @@ AS
     WITH  cteData
             AS ( SELECT ct.RowID,
                         ct.wRefNo,
-                        ct.wContactType,
                         ct.wContactTypeName,
                         ct.wDateFrom,
                         ct.wDateTo,

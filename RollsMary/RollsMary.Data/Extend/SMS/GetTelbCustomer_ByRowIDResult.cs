@@ -16,6 +16,7 @@ namespace RollsMary.Data.DataContext.SMSContext {
         private string _wSMSTitle_CName = "";
         private string _wSMSTitle_EName = "";
         private string _wWebsite = "";
+        private bool _wShowRollingAmt = false;
 
 
         [DataMember]
@@ -116,6 +117,16 @@ namespace RollsMary.Data.DataContext.SMSContext {
 
             set {
                 _wWebsite = value;
+            }
+        }
+        [DataMember]
+        public bool wShowRollingAmt {
+            get {
+                return _wShowRollingAmt;
+            }
+
+            set {
+                _wShowRollingAmt = value;
             }
         }
 

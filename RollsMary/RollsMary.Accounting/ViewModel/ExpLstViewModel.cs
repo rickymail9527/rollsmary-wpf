@@ -51,11 +51,14 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
-                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
-            } else {
-                _spvm.UcList1VM.SelectedValue = "";
+            if (IsInitState) {
+                if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                    _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+                } else {
+                    _spvm.UcList1VM.SelectedValue = "";
+                }
             }
+            IsInitState = false;
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -70,9 +73,10 @@ namespace RollsMary.Accounting.ViewModel {
             LoadData();
             base.Run_SearchCommand();
         }
-             
+
 
         public override void Run_ResetCommand() {
+
             if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
                 _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
             } else {
@@ -103,6 +107,7 @@ namespace RollsMary.Accounting.ViewModel {
         public override void Run_AddCommand() {
             GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
             _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+            _result.wLocationName = _spvm.UcList1VM.SelectedItem.Title;
             _result.wYearMth = _spvm.UcDateVM.wYearMth;
 
             ModelBase _param = new ModelBase();
@@ -115,7 +120,7 @@ namespace RollsMary.Accounting.ViewModel {
         private void CreatePageDtl(ModelBase pParam) {
             CreatePage(typeof(ExpDtlView).Module.Name, typeof(ExpDtlView).FullName, "EXPDTL", pParam, pParam.bActionType);
         }
-                
+
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             ActionType _actionType = (ActionType)Enum.Parse(typeof(ActionType), pActionType);
             ModelBase _param = new ModelBase();

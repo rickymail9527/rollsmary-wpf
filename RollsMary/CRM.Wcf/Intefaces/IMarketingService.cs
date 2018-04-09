@@ -152,6 +152,10 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefTable")]
         GetDocumentByRefTableRp GetDocumentByRefTable(GetDocumentByRefTableRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdviceRefNoLst")]
+        GetAdviceRefNoLstRp GetAdviceRefNoLst();
 
         #region 節目管理
         [OperationInspectorBehavior]
@@ -235,6 +239,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetGift")]
         SetGiftRp SetGift(SetGiftRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptGift")]
+        GetRptGiftRp GetRptGift(GetRptGiftRt pRt);
         #endregion
 
         #region 喜好選項管理

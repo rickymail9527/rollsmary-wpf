@@ -942,7 +942,8 @@ namespace RollsMary.Share.Global.Constants {
         BPLAY,
         FLOOR_PLAN,
         IOU,
-        ROVE
+        ROVE,
+        AgentMD
     }
 
     [Flags]
@@ -2332,6 +2333,11 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         PlayerGroupFlowAgentCnt,
 
+        ValidInPlaceContactCnt,
+        InvalidInPlaceContactCnt,
+        TotalDinnerCnt,
+        TotalDatingCnt,
+        TotalEntertainCnt,
     }
 
     /// <summary>
@@ -2434,7 +2440,12 @@ namespace RollsMary.Share.Global.Constants {
         MARKER_RTN_RATIO,
         OPERATE_ROLLING_RATIO,
         OVERSEA_ROLLING_RATIO,
-        RETENTION_RATIO
+        RETENTION_RATIO,
+        AGENTLOSS_RATIO,
+        DINMEETINCOMP_RATIO,
+        CREDITUSAGE_RATIO,
+        NONFOLLOWBKING_RATIO,
+        ACTAGINFOCOMP_RATIO
     }
     #endregion "Marketing"
 }

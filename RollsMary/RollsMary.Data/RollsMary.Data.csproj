@@ -322,6 +322,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>UpdateClient.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\WebApi.cs">
+      <DependentUpon>WebApi.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\WebApi.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -371,6 +374,7 @@
     <Compile Include="Extend\Base\GetMDTeamAnalysisResult.cs" />
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
+    <Compile Include="Extend\Master\GetCompanyPublicIPResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
     <Compile Include="Extend\CreditControl\GetCreditControlCreditSumResult.cs" />
     <Compile Include="Extend\CreditControl\GetCreditControlAgentListByFilterSetResult.cs" />
@@ -383,6 +387,10 @@
     <Compile Include="Extend\Foreign\GetForeignTranDtlRollResult.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtlV2Result.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtl_ByRefNoResult.cs" />
+    <Compile Include="Extend\Marketing\GetAgentMDTelResult.cs" />
+    <Compile Include="Extend\Marketing\GetEAgentMDCompInfoResult.cs" />
+    <Compile Include="Extend\Marketing\GetEAgentMDInfoResult.cs" />
+    <Compile Include="Extend\Marketing\GetEAgentMDOtherInfoResult.cs" />
     <Compile Include="Extend\Marketing\GetRoleTargetDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
@@ -496,10 +504,12 @@
     <Compile Include="Extend\Report\GetRptMthEndExpense2Result.cs" />
     <Compile Include="Extend\Report\GetRptMthEndResult.cs" />
     <Compile Include="Extend\Report\GetRptOperateWinLossCustResult.cs" />
+    <Compile Include="Extend\Report\GetSettleInstantPrintOutV3Result.cs" />
     <Compile Include="Extend\Report\GetSettleTranDtlSumDeduct_ReportResult.cs" />
     <Compile Include="Extend\Report\GetRptOperateWinLossCompResult.cs" />
     <Compile Include="Extend\Report\GetSettleTranInstantDtlSum_ReportResult.cs" />
     <Compile Include="Extend\Report\GetSettleTranDtl_ReportResult.cs" />
+    <Compile Include="Extend\Report\SetSettleInstantV3Result.cs" />
     <Compile Include="Extend\Rolling\GetRollTranDtlByTranNoResult.cs" />
     <Compile Include="Extend\Rolling\GetCounterRollingRollTranResult.cs" />
     <Compile Include="Extend\Rolling\GetCustomerTelbRollingResult.cs" />
@@ -517,6 +527,8 @@
     <Compile Include="Extend\Settlement\GetIOUPenaltyDailyDtlResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndInfoSubmitJobModel.cs" />
+    <Compile Include="Extend\Settlement\GetSettleInstantCardSetLstResult.cs" />
+    <Compile Include="Extend\Settlement\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleItemSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleTranMgmDtlResult.cs" />
@@ -623,6 +635,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSalarySummary_SelectReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstantReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstantV2Report.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstantV3Report.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSettleTranInstant_ForeginReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptForeignCompWLReportV2.cs" />
@@ -726,10 +739,13 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfo.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
+    <Compile Include="Infos\Report\MarketingReport\RptMDAgentInfo.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptOutstandingCommission.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSalarySettlementLst.cs" />
@@ -788,6 +804,7 @@
     <Compile Include="Infos\Report\ReportInfo.Function.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part1.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part2.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMaxRollingKey.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRolling1Report.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRollingAllReport.cs" />
     <Compile Include="Infos\Report\RollingReport\AtRptRollingDetailsReport.cs" />
@@ -1424,6 +1441,30 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV2.Designer.cs">
       <DependentUpon>AtRptSettleTranInstantV2.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.Designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3_CommSub.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3_DrinkSub.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.designer.cs">
+      <DependentUpon>AtRptSettleTranInstantV3_PointSub.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSettleTranInstant_Foreign.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1627,7 +1668,10 @@
     <Compile Include="RequestModels\Base\GetMDTeamContactRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_V2Rt.cs" />
+    <Compile Include="RequestModels\Base\GetRollComboRt.cs" />
     <Compile Include="RequestModels\Base\GetTeamMemberList_MDDRt.cs" />
+    <Compile Include="RequestModels\Base\PrintoutAlignTypes.cs" />
+    <Compile Include="RequestModels\Base\GetUsrSMSRt.cs" />
     <Compile Include="RequestModels\Base\SetCalendarInfoRt.cs" />
     <Compile Include="RequestModels\Base\GetCalendarInfoRt.cs" />
     <Compile Include="RequestModels\Base\GetCalendarInfoListRt.cs" />
@@ -1930,6 +1974,14 @@
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
     <Compile Include="RequestModels\Marker\SetIOUTranRoveRefNoRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetAgentByKeyRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetAgentTypeIdentityLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEAgentLastRecordRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEAgentMDInfoRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEAgentMDLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetCRMContactTranLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoleTargetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
@@ -1944,6 +1996,8 @@
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetProcessEAgentMDRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetDocument_MarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovement_ByRowIDRt.cs" />
@@ -1966,8 +2020,10 @@
     <Compile Include="RequestModels\Marketing\SetProcessTripRt.cs" />
     <Compile Include="RequestModels\Master\CloneRoleAndRoleProgRt.cs" />
     <Compile Include="RequestModels\Master\GenStaffCardActCodeRt.cs" />
+    <Compile Include="RequestModels\Master\GetAgentCategoryLst_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyPublicIP.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
@@ -2002,6 +2058,7 @@
     <Compile Include="RequestModels\Master\SetCompVIPMembershipClubRt.cs" />
     <Compile Include="RequestModels\Master\SetCompWinLossCompRt.cs" />
     <Compile Include="RequestModels\Master\SetDepartmentRt.cs" />
+    <Compile Include="RequestModels\Master\SetCompanyPublicIPRt.cs" />
     <Compile Include="RequestModels\Master\SetGiftRt.cs" />
     <Compile Include="RequestModels\Master\SetDocumentRt.cs" />
     <Compile Include="RequestModels\Master\SetFunctionRt.cs" />
@@ -2040,8 +2097,19 @@
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
+    <Compile Include="RequestModels\SMS\GetSMSInventoryPurchaseRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLstRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstantCommSetLstRt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantCardSetProcessRt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantCardSetRt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetProcessRt.cs" />
+    <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
@@ -3364,8 +3432,8 @@
     </None>
     <None Include="DataContext\WebApi.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>WebApi.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>WebApi.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\WebApiOperateDbContext\WebApiOperateDb.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
@@ -4274,6 +4342,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV2.resx">
       <DependentUpon>AtRptSettleTranInstantV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3.resx">
+      <DependentUpon>AtRptSettleTranInstantV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_CommSub.resx">
+      <DependentUpon>AtRptSettleTranInstantV3_CommSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_DrinkSub.resx">
+      <DependentUpon>AtRptSettleTranInstantV3_DrinkSub.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstantV3_PointSub.resx">
+      <DependentUpon>AtRptSettleTranInstantV3_PointSub.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSettleTranInstant_Foreign.resx">
       <DependentUpon>AtRptSettleTranInstant_Foreign.cs</DependentUpon>

@@ -32,6 +32,7 @@ namespace RollsMary.Accounting.ViewModel {
         private IAccountingRepository __repository = new AccountingRepository();
         private string __curYearMth = "";
         private string __curLocationGrp = "";
+        private string __curLocationGrpName = "";
         private string __showType = "";
         private List<MultipleSelection<string>> __CompNoXMLKeys;
         private List<MultipleSelection<string>> __MiscItemXMLKeys;
@@ -56,6 +57,7 @@ namespace RollsMary.Accounting.ViewModel {
                     GetAccountingMiscLstResult _rc = new GetAccountingMiscLstResult();
                     _rc = (GetAccountingMiscLstResult)ParamIn.bData;
                     __curLocationGrp = _rc.wLocationGrp;
+                    __curLocationGrpName = _rc.wLocationName + " - ";
                     __curYearMth = _rc.wYearMth;
                     IsVisLocation = Visibility.Visible;
                     IsVisGroup = Visibility.Collapsed;
@@ -65,13 +67,14 @@ namespace RollsMary.Accounting.ViewModel {
                     GetAccountingMiscLstByGrpResult _rc = new GetAccountingMiscLstByGrpResult();
                     _rc = (GetAccountingMiscLstByGrpResult)ParamIn.bData;
                     __curLocationGrp = "";
+                    __curLocationGrpName = "";
                     __curYearMth = _rc.wYearMth;
                     IsVisLocation = Visibility.Collapsed;
                     IsVisGroup = Visibility.Visible;
                     LoadMiscTitle();
                 }
 
-                SetDtlTitleName(Lang.typeMISCDTL_Core + ": " + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
+                SetDtlTitleName(Lang.typeMISCDTL_Core + ": " + __curLocationGrpName + __curYearMth.Substring(0, 4) + Lang.wYear + __curYearMth.Substring(4, 2) + Lang.wMonth);
 
                 LoadData();
             }
@@ -395,11 +398,12 @@ namespace RollsMary.Accounting.ViewModel {
                     } else {
                         _miscLst = _u.wLst.Where(q => q.wCompNo > 0).ToList();
                     }
-                    var _grpLst = _miscLst.GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+                    var _grpLst = _miscLst.GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wRollType, x.wSortSeq })
                                .Select(cl => new {
                                    wCompNo = cl.First().wCompNo,
                                    wCompName = cl.First().wCompName,
                                    wCurrCode = cl.First().wCurrCode,
+                                   wRollType = cl.First().wRollType,
                                    wSortSeq = cl.First().wSortSeq
                                }).ToList();
 
@@ -412,16 +416,16 @@ namespace RollsMary.Accounting.ViewModel {
                                 long _rid = 0;
                                 if (__MiscItemXMLKeys != null && __MiscItemXMLKeys.Count > 0) {
                                     if (__MiscItemXMLKeys.Where(q => q.SelectionItem == item.RowID.ToString()).Any()) {
-                                        _value = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
-                                        _rid = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                                        _value = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode && q.wRollType == _row.wRollType).Select(s => s.wAmt).FirstOrDefault();
+                                        _rid = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode && q.wRollType == _row.wRollType).Select(s => s.RowID).FirstOrDefault();
                                         //      _strFormat = item.wItemCd.Contains("FXRATE") ? Share.Global.Constants.ConstantString.STR_RATE_FORMAT : Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
-                                        _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = _row.wCompNo, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = _row.wCurrCode, wAmt = _value });
+                                        _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = _row.wCompNo, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = _row.wCurrCode, wRollType = _row.wRollType, wAmt = _value });
                                     }
                                 } else {
-                                    _value = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
-                                    _rid = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode).Select(s => s.RowID).FirstOrDefault();
+                                    _value = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode && q.wRollType == _row.wRollType).Select(s => s.wAmt).FirstOrDefault();
+                                    _rid = _miscLst.Where(q => q.wCompNo == _row.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == _row.wCurrCode && q.wRollType == _row.wRollType).Select(s => s.RowID).FirstOrDefault();
                                     //    _strFormat = item.wItemCd.Contains("FXRATE") ? Share.Global.Constants.ConstantString.STR_RATE_FORMAT : Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
-                                    _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = _row.wCompNo, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = _row.wCurrCode, wAmt = _value });
+                                    _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = _row.wCompNo, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = _row.wCurrCode, wRollType = _row.wRollType, wAmt = _value });
                                 }
 
                             }
@@ -438,7 +442,7 @@ namespace RollsMary.Accounting.ViewModel {
                                 _value = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.wAmt).FirstOrDefault();
                                 _rid = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.RowID).FirstOrDefault();
                                 //  _strFormat = Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
-                                _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wAmt = _value });
+                                _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wRollType = "", wAmt = _value });
                             }
                             AccountingMiscListBySpecial.Add(new MiscRowItemModel() { wCompNo = 0, wCurrCode = "HKD", wCompName = item.wItemCName, ItemList = _titleColumns });
                         }
@@ -454,7 +458,7 @@ namespace RollsMary.Accounting.ViewModel {
                                 _value = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.wAmt).FirstOrDefault();
                                 _rid = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.RowID).FirstOrDefault();
                                 //  _strFormat = Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
-                                _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wAmt = _value });
+                                _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wRollType = "", wAmt = _value });
                             }
                             AccountingMiscListByGroup.Add(new MiscRowItemModel() { wCompNo = 0, wCurrCode = "HKD", wCompName = item.wItemCName, ItemList = _titleColumns });
                         }
@@ -528,6 +532,7 @@ namespace RollsMary.Accounting.ViewModel {
                             _rc.wCompNo = _rec.wCompNo;
                             _rc.wYearMth = __curYearMth;
                             _rc.wCurrCode = _itemLst.wCurrCode;
+                            _rc.wRollType = _itemLst.wRollType;
                             _rc.wAmt = _itemLst.wAmt;
                             _rc.wStatus = 'A';
                             _rc.wCrtBy = (long)base.UpdateUserRid;
@@ -546,6 +551,7 @@ namespace RollsMary.Accounting.ViewModel {
                             _rc.wCompNo = _rec.wCompNo;
                             _rc.wYearMth = __curYearMth;
                             _rc.wCurrCode = _itemLst.wCurrCode;
+                            _rc.wRollType = _itemLst.wRollType;
                             _rc.wAmt = _itemLst.wAmt;
                             _rc.wStatus = 'A';
                             _rc.wCrtBy = (long)base.UpdateUserRid;
@@ -565,6 +571,7 @@ namespace RollsMary.Accounting.ViewModel {
                             _rc.wCompNo = _rec.wCompNo;
                             _rc.wYearMth = __curYearMth;
                             _rc.wCurrCode = _itemLst.wCurrCode;
+                            _rc.wRollType = _itemLst.wRollType;
                             _rc.wAmt = _itemLst.wAmt;
                             _rc.wStatus = 'A';
                             _rc.wCrtBy = (long)base.UpdateUserRid;

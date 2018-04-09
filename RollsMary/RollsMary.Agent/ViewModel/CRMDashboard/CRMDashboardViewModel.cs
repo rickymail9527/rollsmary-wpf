@@ -64,6 +64,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 __CRMDashboardAgentDocumentViewModel.Cleanup();
             }
 
+            if (__CRMDashboardBookingViewModel != null) {
+                __CRMDashboardBookingViewModel.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CRMDashboardViewModel>(TypeKey);
@@ -93,6 +97,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             EditAgentCommand = new RelayCommand(OnEditAgentCommand);
             EditAgentExtCommand = new RelayCommand(OnEditAgentExtCommand);
+            EditAgentExtMembershipCommand = new RelayCommand(OnEditAgentExtMembershipCommand);
             EditAgentIDCommand = new RelayCommand(OnEditAgentIDCommand);
             NewUnderAgentCommand = new RelayCommand(OnNewUnderAgentCommand);
             NewAuthorizeCommand = new RelayCommand(OnNewAuthorizeCommand);
@@ -100,6 +105,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             Call_GroupMarkerInfoCommand = new RelayCommand(Call_GroupMarkerInfo);
             AddNewIOUCommand = new RelayCommand(OnAddNewIOUCommand);
             SettleTranCommand = new RelayCommand(OnSettleTranCommand);
+            SettleTran_V3Command = new RelayCommand(OnSettleTran_V3Command);
             StoreCTransferToCommand = new RelayCommand(OnStoreCTransferToCommand);
             CreateLIMOBookingCommand = new RelayCommand(OnCreateLIMOBookingCommand);
             AddNewExpCommand = new RelayCommand(OnAddNewExpCommand);
@@ -123,6 +129,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand EditAgentCommand { get; private set; }
         public RelayCommand EditAgentExtCommand { get; private set; }
+        public RelayCommand EditAgentExtMembershipCommand { get; private set; }
+
         public RelayCommand EditAgentIDCommand { get; private set; }
         public RelayCommand NewUnderAgentCommand { get; private set; }
         public RelayCommand NewAuthorizeCommand { get; private set; }
@@ -130,6 +138,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public RelayCommand Call_GroupMarkerInfoCommand { get; private set; }
         public RelayCommand AddNewIOUCommand { get; private set; }
         public RelayCommand SettleTranCommand { get; private set; }
+        public RelayCommand SettleTran_V3Command { get; private set; }
         public RelayCommand StoreCTransferToCommand { get; private set; }
         public RelayCommand CreateLIMOBookingCommand { get; private set; }
         public RelayCommand AddNewExpCommand { get; private set; }
@@ -299,6 +308,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool _IsShowAgentCalendarDtl = false;
         public bool IsShowAgentCalendarDtl { get { return _IsShowAgentCalendarDtl; } set { Set(() => IsShowAgentCalendarDtl, ref _IsShowAgentCalendarDtl, value); } }
 
+        private bool __IsShowBooking;
+        public bool IsShowBooking { get { return __IsShowBooking; } set { Set(() => IsShowBooking, ref __IsShowBooking, value); } }
+
+        private bool __IsShowBookingDtl = false;
+        public bool IsShowBookingDtl { get { return __IsShowBookingDtl; } set { Set(() => IsShowBookingDtl, ref __IsShowBookingDtl, value); } }
+
         private CRMDashboardAgentIdentityViewModel __CRMDashboardAgentIdentityViewModel;
         public CRMDashboardAgentIdentityViewModel CRMDashboardAgentIdentityViewModel {
             get {
@@ -311,6 +326,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             get {
                 return __CRMDashboardAgentCalendarViewModel;
             }
+        }
+
+        private CRMDashboardBookingViewModel __CRMDashboardBookingViewModel;
+        public CRMDashboardBookingViewModel CRMDashboardBookingViewModel {
+            get { return __CRMDashboardBookingViewModel; }
         }
 
         private CRMDashboardAgentAchieveViewModel __CRMDashboardAgentAchieveViewModel;
@@ -677,6 +697,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case "CRMDASH_AGENTCUSTOMER":
                 case "CRMDASH_AGENTDOCUMENT":
                 case "CRMDASH_AGENTCALENDAR":
+                case "CRMDASH_BOOKING":
 
                     __Authorized = Authorized;
 
@@ -767,6 +788,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsShowAgentCustomer = Check_RoleFunction("VIEW", "CRMDASH_AGENTCUSTOMER");
             IsShowAgentDocument = Check_RoleFunction("VIEW", "CRMDASH_AGENTDOCUMENT");
             IsShowAgentCalendar = Check_RoleFunction("VIEW", "CRMDASH_AGENTCALENDAR");
+            IsShowBooking = Check_RoleFunction("VIEW", "CRMDASH_BOOKING");
 
         }
         private void Check_Detail(string DetailTitle) {
@@ -829,6 +851,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     break;
                 case "CRMDASH_AGENTCALENDAR":
                     result = IsShowAgentCalendarDtl;
+                    break;
+                case "CRMDASH_BOOKING":
+                    result = IsShowBookingDtl;
                     break;
 
             }
@@ -996,6 +1021,17 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         RaisePropertyChanged("CRMDashboardAgentCalendarViewModel");
                     }
                     break;
+                case "CRMDASH_BOOKING":
+                    IsShowBookingDtl = !IsShowBookingDtl;
+                    if (IsShowBookingDtl) {
+                        if (__CRMDashboardBookingViewModel == null) {
+                            __CRMDashboardBookingViewModel = new CRMDashboardBookingViewModel(__repository) { TypeKey = TypeKey };
+                        }
+                        CRMDashboardBookingViewModel.OnLoaded(AgentSummaryData.wAgentCodeIn);
+                        RaisePropertyChanged("CRMDashboardBookingViewModel");
+                    }
+
+                    break;
 
             }
         }
@@ -1031,6 +1067,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 bRowID = AgentSummaryData.RowID,
                 bData = AgentSummaryData,
                 bFunctionCd = ViewModelCode.AGENTEXT,
+            }, true, ActionType.EDIT);
+        }
+
+        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
+        private void OnEditAgentExtMembershipCommand() {
+            CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
+                bRowID = AgentSummaryData.RowID,
+                bData = AgentSummaryData,
+                bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
             }, true, ActionType.EDIT);
         }
 
@@ -1116,6 +1161,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantView", ViewModelCode.SETTLEINSTANT, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bData = UcTopDateVM.wYearMth }, ActionType.EDIT);
             }
         }
+
+        private void OnSettleTran_V3Command() {
+            CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleInstantV3View", ViewModelCode.SETTLEINSTANT, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bData = UcTopDateVM.wYearMth }, ActionType.EDIT);
+        }
+
         private void OnStoreCTransferToCommand() {
             CreatePopup(
                 typeof(Agent.View.Popup.PopupStoreCTransferToView), "",

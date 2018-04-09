@@ -1921,7 +1921,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummary_RollingAmt(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pLocationGrp, pRt.pPlayMethod).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingAmt(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pLocationGrp, pRt.pPlayMethod, pRt.pShowSubLevel).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;

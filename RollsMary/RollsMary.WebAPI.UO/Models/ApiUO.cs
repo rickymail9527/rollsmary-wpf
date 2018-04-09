@@ -1,9 +1,7 @@
-﻿using System;
+﻿using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Runtime.Serialization;
-using RollsMary.Share.Helper;
 
 namespace RollsMary.WebAPI.UO.Models {
 
@@ -45,7 +43,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public decimal freeze_deposit { get; set; }
         public decimal freeze_marker_total { get; set; }
         public decimal freeze_marker_self { get; set; }
-        public decimal freeze_marker_sub { get; set; }        
+        public decimal freeze_marker_sub { get; set; }
     }
 
     //1.2   Get Agent Rolling Detail (戶口概況- 轉碼明細) 
@@ -107,7 +105,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public string depositor_name { get; set; }
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
-        public string company_name {get;set;}
+        public string company_name { get; set; }
         public DateTime? process_time { get; set; }
         public string process_type_TT { get; set; }
         public string process_type { get; set; }
@@ -134,6 +132,7 @@ namespace RollsMary.WebAPI.UO.Models {
     }
     public class AgentExpenseDetail {
         public DateTime? process_time { get; set; }
+        public string exp_type { get; set; }
         public string customer_Name { get; set; }
 
         public string company_no_TT { get; set; }
@@ -171,8 +170,8 @@ namespace RollsMary.WebAPI.UO.Models {
         public string company_name { get; set; }
         public string agent_codein { get; set; }
         public string agent_code { get; set; }
-        public string agent_Name { get; set; } 
-        public string currency_code_TT { get; set; }       
+        public string agent_Name { get; set; }
+        public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
         public decimal point_amount { get; set; }
         public decimal rolling_amount { get; set; }
@@ -203,7 +202,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public string cage_name { get; set; }
     }
 
-    
+
     //1.9  Get Agent B/F Expense Detail Summary 欠前消費明細
     public class AgentBFSummaryExpLst : WsMsg {
         public List<AgentBFSummaryExp> data { get; set; }
@@ -217,6 +216,7 @@ namespace RollsMary.WebAPI.UO.Models {
     }
     public class AgentBFSummaryExp {
         public string period { get; set; }
+        public string exp_type { get; set; }
 
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
@@ -270,7 +270,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public DateTime? process_time { get; set; }
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
-		public string company_name { get; set; }
+        public string company_name { get; set; }
         public string depositor { get; set; }
         public string reference_no { get; set; }
         public string currency_code_TT { get; set; }
@@ -278,7 +278,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public decimal freeze_deposit { get; set; }
         public string remark { get; set; }
     }
-   
+
 
 
 
@@ -409,7 +409,7 @@ namespace RollsMary.WebAPI.UO.Models {
              }
          }*/
         public List<RollingCageTotalLst> rolling_cage_total { get; set; }
-       
+
         public List<AgentSummaryPlace> data { get; set; }
 
 
@@ -449,18 +449,18 @@ namespace RollsMary.WebAPI.UO.Models {
         public string cage_name { get; set; }
         public List<CustWinLossRemarkLst> capital_remark { get; set; }
         public AgentSummaryPlace() {
-            capital_remark = new List<CustWinLossRemarkLst>();        
+            capital_remark = new List<CustWinLossRemarkLst>();
         }
-}
-        public class CustWinLossRemarkLst {
-            public DateTime? datetime { get; set; }
-            public string type { get; set; }
-            public string remark { get; set; }
-        }
+    }
+    public class CustWinLossRemarkLst {
+        public DateTime? datetime { get; set; }
+        public string type { get; set; }
+        public string remark { get; set; }
+    }
 
     public class RollingCageTotalLst {
         public string currency_code { get; set; }
-        public decimal rolling { get; set; }     
+        public decimal rolling { get; set; }
     }
     // 3.2   Get Agent In House Summary By Cage (戶口動態 -ALL)
     public class AgentSummaryPlaceByCageLst : WsMsg {
@@ -596,7 +596,7 @@ namespace RollsMary.WebAPI.UO.Models {
         }
     }
 
-    public class PenaltySummary {      
+    public class PenaltySummary {
         public string trantype_TT { get; set; }
         public string trantype { get; set; }
         public DateTime? datetime { get; set; }
@@ -734,7 +734,7 @@ namespace RollsMary.WebAPI.UO.Models {
             this.Reset();
         }
         public override void Reset() {
-            base.Reset();            
+            base.Reset();
         }
     }
     // 7.3   Get Agent SMS (SMS 查詢)
@@ -792,7 +792,7 @@ namespace RollsMary.WebAPI.UO.Models {
     }
 
     // 7.5   Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
-    public class AgentSMSByPhoneNoBySequenceLst :WsMsg {
+    public class AgentSMSByPhoneNoBySequenceLst : WsMsg {
         public List<AgentSMSByPhoneNoBySequence> data { get; set; }
 
         public AgentSMSByPhoneNoBySequenceLst() {
@@ -841,7 +841,7 @@ namespace RollsMary.WebAPI.UO.Models {
     public class AgentInfo {
         public string agent_code_uplevel { get; set; }
         public string agent_codein_uplevel { get; set; }
-        public string agent_name_uplevel { get; set; }        
+        public string agent_name_uplevel { get; set; }
         public int? agent_level_uplevel { get; set; }
 
         public string agent_code { get; set; }
@@ -892,7 +892,7 @@ namespace RollsMary.WebAPI.UO.Models {
     }
     // 8.2.1  Get Sub Agent Detail Latest (下線管理列表-各種類型)
     public class SubAgentInfoSummaryLst : WsMsg {
-        public List<SubAgentInfoSummary> data { get; set; }       
+        public List<SubAgentInfoSummary> data { get; set; }
 
         public SubAgentInfoSummaryLst() {
             this.Reset();
@@ -937,8 +937,8 @@ namespace RollsMary.WebAPI.UO.Models {
         public DateTime? create_date { get; set; }
         public string phone_no { get; set; }
         public string sms_no { get; set; }
-        public string sms_no_rolling { get; set; }        
-        
+        public string sms_no_rolling { get; set; }
+
         public AgentInfoDtl() {
             this.Reset();
         }
@@ -966,8 +966,8 @@ namespace RollsMary.WebAPI.UO.Models {
     public class AgentLevelInfo {
         public string agent_code { get; set; }
         public string agent_codein { get; set; }
-        public string agent_name { get; set; }        
-        public int? agent_level { get; set; }        
+        public string agent_name { get; set; }
+        public int? agent_level { get; set; }
     }
 
     // 8.4  Get Sub Agent ID Copy(下線管理 – 下線戶口資料 – 證件副本)
@@ -1046,11 +1046,11 @@ namespace RollsMary.WebAPI.UO.Models {
         public string penalty_type_TT { get; set; }
         public string penalty_type { get; set; }
         public DateTime? datetime { get; set; }
-        public string  borrower { get; set; }
-        public string  reference_no { get; set; }
+        public string borrower { get; set; }
+        public string reference_no { get; set; }
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
-        public string  company_name { get; set; }
+        public string company_name { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
         public decimal amount { get; set; }
@@ -1074,14 +1074,14 @@ namespace RollsMary.WebAPI.UO.Models {
         public DateTime? datetime { get; set; }
         public decimal penalty { get; set; }
         public decimal amount { get; set; }
-      
+
 
     }
     // 9.1   Get Sub Agent Marker (下線管理 - 下線貸款)
     public class AgentMarkerLst : WsMsg {
         public List<AgentMarker> data { get; set; }
         public string currency_code { get; set; }
-        public string marker_total { get; set; } 
+        public string marker_total { get; set; }
 
         public AgentMarkerLst() {
             this.Reset();
@@ -1115,7 +1115,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public int? company_no { get; set; }
         public string company_name { get; set; }
         public string update_by_name { get; set; }
-        public char is_expired { get; set; }       
+        public char is_expired { get; set; }
         public decimal penalty { get; set; }
         public string remark { get; set; }
     }
@@ -1160,7 +1160,7 @@ namespace RollsMary.WebAPI.UO.Models {
     }
     // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
     public class IOUSummaryLst : WsMsg {
-       
+
         public List<IOUSummary> data { get; set; }
         public IOUSummaryLst() {
             this.Reset();
@@ -1174,14 +1174,14 @@ namespace RollsMary.WebAPI.UO.Models {
     public class IOUSummary {
         public string agent_code { get; set; }
         public string agent_codein { get; set; }
-        public string agent_name { get; set; }     
+        public string agent_name { get; set; }
         public decimal iou_amount { get; set; }
         public decimal penalty_amount { get; set; }
-        public string isoverdue { get; set; }        
+        public string isoverdue { get; set; }
     }
     // 9.4  Get Sub Agent IOU Operate List (下線管理-營運單)
     public class AgentSPIOUYLst : WsMsg {
-        
+
         public List<AgentSPIOUY> data { get; set; }
         public AgentSPIOUYLst() {
             this.Reset();
@@ -1222,7 +1222,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public string borrower_cname { get; set; }
         public decimal borrower_iou_amount { get; set; }
         public decimal pending_amount { get; set; }
-        public string siteName { get; set; }        
+        public string siteName { get; set; }
         public string bet_location { get; set; }
         public string refno { get; set; }
         public DateTime? curdatetime { get; set; }
@@ -1245,13 +1245,13 @@ namespace RollsMary.WebAPI.UO.Models {
     public class BorrowerSpecialIOURecY {
         public string borrower_cname { get; set; }
         public decimal borrower_iou_amount { get; set; }
-        public decimal pending_amount  { get; set; }
-        public decimal penalty_amount  { get; set; }
+        public decimal pending_amount { get; set; }
+        public decimal penalty_amount { get; set; }
         public string company_name { get; set; }
-        public DateTime? org_datetime  { get; set; }
+        public DateTime? org_datetime { get; set; }
         public string bet_location { get; set; }
         public string reference_no { get; set; }
-        public int credit_day  { get; set; }
+        public int credit_day { get; set; }
         public int dayspassed { get; set; }
         public string trantype { get; set; }
         public string updbyname { get; set; }
@@ -1310,7 +1310,7 @@ namespace RollsMary.WebAPI.UO.Models {
         public decimal rolling_amount { get; set; }
         public decimal commission_amount { get; set; }
         public decimal drink_share { get; set; }
-        public decimal drink_wynn { get; set; }        
+        public decimal drink_wynn { get; set; }
     }
     // 9.9 Agent Commission by Company (下線帳戶)
     public class AgentCommByCompLst : WsMsg {
@@ -1328,7 +1328,7 @@ namespace RollsMary.WebAPI.UO.Models {
     public class AgentCommByComp {
         public int company_no { get; set; }
         public string company_cname { get; set; }
-        public decimal commission_amount { get; set; }        
+        public decimal commission_amount { get; set; }
     }
 
     //10.1 Get Code Dic

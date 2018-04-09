@@ -197,6 +197,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -341,9 +342,6 @@
     <None Include="Service References\StoreService\StoreService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\StoreService\StoreService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\StoreService\StoreService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -362,27 +360,10 @@
     <None Include="Service References\StoreService\StoreService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\StoreService\StoreService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService72.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService74.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService75.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\StoreService\StoreService8.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

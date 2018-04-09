@@ -67,11 +67,9 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                     LoadData();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc Detail", ParamIn.bActionType.ToString(), ex.Message));
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
             base.Run_SaveCommand();
@@ -139,12 +137,10 @@ namespace RollsMary.Accounting.ViewModel {
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     MiscLst = _u.wLst.ToList();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc Details(Load)", ParamIn.bActionType.ToString(), ex.Message));
                 IsBusy = false;
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
@@ -157,28 +153,27 @@ namespace RollsMary.Accounting.ViewModel {
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     MiscItemLst = _u.wLst.ToList();
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc Item Details(Load)", ParamIn.bActionType.ToString(), ex.Message));
                 IsBusy = false;
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
         }
 
         private void LoadMiscTitle_StaffSalary() {
             AccountingMiscTitle_StaffSalary = new ObservableCollection<MiscRowItemModel>();
-            var _grpLst = MiscLst.ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wSortSeq })
+            var _grpLst = MiscLst.ToList().GroupBy(x => new { x.wCompNo, x.wCompName, x.wCurrCode, x.wRollType, x.wSortSeq })
                           .Select(cl => new {
                               wCompNo = cl.First().wCompNo,
                               wCompName = cl.First().wCompName,
                               wCurrCode = cl.First().wCurrCode,
+                              wRollType = cl.First().wRollType,
                               wSortSeq = cl.First().wSortSeq
                           }).ToList();
             ObservableCollection<MiscColumnItemModel> _titleColumns = new ObservableCollection<MiscColumnItemModel>();
             foreach (var item in _grpLst.OrderBy(s => s.wSortSeq)) {
-                _titleColumns.Add(new MiscColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wSortSeq = item.wSortSeq });
+                _titleColumns.Add(new MiscColumnItemModel() { wCompNo = item.wCompNo, wCompName = item.wCompName, wCurrCode = item.wCurrCode, wRollType = item.wRollType, wSortSeq = item.wSortSeq });
             }
             AccountingMiscTitle_StaffSalary.Add(new MiscRowItemModel() { wItemRid = 0, CompList = _titleColumns });
         }
@@ -192,9 +187,9 @@ namespace RollsMary.Accounting.ViewModel {
                 _titleColumns = new ObservableCollection<MiscColumnItemModel>();
 
                 foreach (var comp in AccountingMiscTitle_StaffSalary[0].CompList.OrderBy(s => s.wSortSeq).ToList()) {
-                    _value = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.wAmt).FirstOrDefault();
-                    _rid = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode).Select(s => s.RowID).FirstOrDefault();
-                    _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingMiscItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wAmt = _value });
+                    _value = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode && q.wRollType == comp.wRollType).Select(s => s.wAmt).FirstOrDefault();
+                    _rid = MiscLst.Where(q => q.wCompNo == comp.wCompNo && q.wAccountingMiscItemRid == item.RowID && q.wCurrCode == comp.wCurrCode && q.wRollType == comp.wRollType).Select(s => s.RowID).FirstOrDefault();
+                    _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = comp.wCompNo, wAccountingMiscItemRid = item.RowID, wCompName = comp.wCompName, wCurrCode = comp.wCurrCode, wRollType = comp.wRollType, wAmt = _value });
                 }
                 AccountingMiscList_StaffSalary.Add(new MiscRowItemModel() { wItemRid = item.RowID, wItemCName = item.wItemCName, CompList = _titleColumns });
             }
@@ -235,14 +230,12 @@ namespace RollsMary.Accounting.ViewModel {
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
-                }
-                else {
+                } else {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Details(Save)", ParamIn.bActionType.ToString(), ex.Message));
                 return false;
             }

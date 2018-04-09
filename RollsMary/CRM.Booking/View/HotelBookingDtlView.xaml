@@ -427,8 +427,8 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wTravelAgencyName}" Header="{x:Static lang:Lang.wSupplier}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonName}" Header="{x:Static lang:Lang.wClientName}" />
                                     <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccountRequest}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding HotelName}" Header="{x:Static lang:Lang.wHotelName}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wBedTypeName}" Header="{x:Static lang:Lang.wBedType}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wHotelName}" Header="{x:Static lang:Lang.wHotelName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wBedType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter=BED_TYPE}" Header="{x:Static lang:Lang.wBedType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCheckInDate}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCheckOutDate}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.wDayOfStay}" />

@@ -302,6 +302,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "Exp") {
                         txtExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -356,6 +359,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtPointTransfer_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtPointTransfer_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtPointTransfer_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtPointTransfer_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtPointTransfer_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtPointTransfer_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpRemain") {
                         txtExpRemain_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemain_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -372,9 +378,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
-                        txtPointTransfer_Camb_HKD.Value = item.wRpt_Camb_HKD;
-                        txtPointTransfer_Camb_CNY.Value = item.wRpt_Camb_CNY;
-                        txtPointTransfer_Camb_USD.Value = item.wRpt_Camb_USD;
+                        txtExpRemain_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpRemain_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpRemain_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpRemainDedByComm") {
                         txtExpRemainDedByComm_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemainDedByComm_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -542,6 +548,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExpCard_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtBFExpCard_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtBFExpCard_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtBFExpCard_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtBFExpCard_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtBFExpCard_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "Exp") {
                         txtExp_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExp_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -596,6 +605,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtPointTransfer_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtPointTransfer_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtPointTransfer_Viet_CNY.Value = item.wRpt_Viet_CNY;
+                        txtPointTransfer_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtPointTransfer_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtPointTransfer_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpRemain") {
                         txtExpRemain_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemain_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;
@@ -612,9 +624,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Korea_CNY.Value = item.wRpt_Korea_CNY;
                         txtExpRemain_Viet_HKD.Value = item.wRpt_Viet_HKD;
                         txtExpRemain_Viet_CNY.Value = item.wRpt_Viet_CNY;
-                        txtPointTransfer_Camb_HKD.Value = item.wRpt_Camb_HKD;
-                        txtPointTransfer_Camb_CNY.Value = item.wRpt_Camb_CNY;
-                        txtPointTransfer_Camb_USD.Value = item.wRpt_Camb_USD;
+                        txtExpRemain_Camb_HKD.Value = item.wRpt_Camb_HKD;
+                        txtExpRemain_Camb_CNY.Value = item.wRpt_Camb_CNY;
+                        txtExpRemain_Camb_USD.Value = item.wRpt_Camb_USD;
                     } else if (item.wRpt_ItemCode == "ExpRemainDedByComm") {
                         txtExpRemainDedByComm_Macau_Share_HKD.Value = item.wRpt_Macau_Share_HKD;
                         txtExpRemainDedByComm_Macau_Share_CNY.Value = item.wRpt_Macau_Share_CNY;

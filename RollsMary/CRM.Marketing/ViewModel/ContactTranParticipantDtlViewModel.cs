@@ -43,6 +43,7 @@ namespace CRM.Marketing.ViewModel {
                 //Load when using control
                 if (_UcAgentVM1 == null) {
                     _UcAgentVM1 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM1.IncludeTerminate = "I";
                     _UcAgentVM1.VisAgentCodeText = Visibility.Collapsed;
                     _UcAgentVM1.PropertyChanged += _UcAgentVM1_PropertyChanged;
                     _UcAgentVM1.IsPopup = false;

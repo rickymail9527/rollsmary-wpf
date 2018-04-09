@@ -97,17 +97,18 @@ namespace CRM.Other.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __agentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __statusKey = __spvm.UcList1VM.Key;
             __UcPagerVM.PageNum = 1;
-            LoadData();
+
             base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = PointsTradingLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.POINTSTRADINGLST };
             CreatePopup(typeof(PointsTradingDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -296,7 +297,12 @@ namespace CRM.Other.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

@@ -45,10 +45,10 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 _ws.Cells["A1"].Value = Lang.typeCOMPSALARYLST_Report;
-                _ws.Cells["C2"].Value = pYearMth;
-                _ws.Cells["C3"].Value = _info.GetRptFnLocationGrpCName(pLocationGrp);
-                _ws.Cells["G2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                _ws.Cells["G3"].Value = __compMainName;
+                _ws.Cells["B2"].Value = pYearMth;
+                _ws.Cells["B3"].Value = _info.GetRptFnLocationGrpCName(pLocationGrp);
+                _ws.Cells["F2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["F3"].Value = __compMainName;
 
                 int _startCurrentRow = 5;
                 int _startCurrentCol = 0;

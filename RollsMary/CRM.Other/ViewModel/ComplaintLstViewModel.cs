@@ -97,6 +97,7 @@ namespace CRM.Other.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __refno = __spvm.wText1;
             __agentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __complainCompNoKey = __spvm.UcList4VM.Key;
@@ -111,7 +112,7 @@ namespace CRM.Other.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ComplaintLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.COMPLAINTLST };
             CreatePopup(typeof(ComplaintDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ExportCommand() {
@@ -454,7 +455,12 @@ namespace CRM.Other.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

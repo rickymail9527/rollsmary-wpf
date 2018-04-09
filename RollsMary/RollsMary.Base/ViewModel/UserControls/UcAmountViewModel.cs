@@ -160,7 +160,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private string _wSourceCurrCode = "HKD";
         public string wSourceCurrCode {
-            get { return _wSourceCurrCode; }
+            get { return _wSourceCurrCode ?? "HKD"; }
             set {
                 Set(() => wSourceCurrCode, ref _wSourceCurrCode, value);
                 RaisePropertyChanged("wSourceAmount");
@@ -199,13 +199,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private Visibility _VisSource = Visibility.Collapsed;
         public Visibility VisSource {
-            get { return wCurrCode != "HKD" && IsMonthRate ? Visibility.Visible : Visibility.Collapsed; }
+            get { return wCurrCode != "HKD" && IsMonthRate && IsEnable_Marker_SourceCurrCode ? Visibility.Visible : Visibility.Collapsed; }
             set { Set(() => VisSource, ref _VisSource, value); }
         }
 
-        public bool VisFxRate { get { return wCurrCode != "HKD" && !IsMonthRate; } }
+        public bool VisFxRate { get { return wCurrCode != "HKD" && (!IsMonthRate || !IsEnable_Marker_SourceCurrCode); } }
 
-        public bool VisAmountHKD { get { return wCurrCode != "HKD" && !IsMonthRate; } }
+        public bool VisAmountHKD { get { return wCurrCode != "HKD" && (!IsMonthRate || !IsEnable_Marker_SourceCurrCode); } }
 
         private bool _IsChgCompNoToChgCurrCode = false;//这个属性是用于改变wCompNo再改变wCurrCode,不需要显示公司
         public bool IsChgCompNoToChgCurrCode { get { return _IsChgCompNoToChgCurrCode; } set { Set(() => IsChgCompNoToChgCurrCode, ref _IsChgCompNoToChgCurrCode, value); } }
@@ -260,19 +260,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private List<CurrencyModel> _SourceCurrCodeResult;
         public List<CurrencyModel> SourceCurrCodeResult {
             get {
-                //if (_SourceCurrCodeResult == null) {
-                //    _SourceCurrCodeResult = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
-                //}
-                //return _SourceCurrCodeResult;
                 List<CurrencyModel> _rtn;
                 _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
 
-                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild,
-                // UcAmountVM.SourceCurrCodeResult = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode).ToList();
-                if (IsKORCNY && SysInfo.RollCombo != null) {
+                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                if (SysInfo.RollCombo != null) {
                     string[] wSettleCurrCode = SysInfo.RollCombo.FirstOrDefault().wSettleCurrCode.Split(',');
                     _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
                     wSourceCurrCode = wSettleCurrCode[0];
+                }
+
+                if (!IsEnable_Marker_SourceCurrCode) {
+                    _rtn = _rtn.Where(x => x.wToCurrCode == "HKD").ToList();
+                    wSourceCurrCode = "HKD";
+
                 }
 
                 return _rtn;
@@ -283,8 +285,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
             }
         }
-        private bool _IsKORCNY = false;
-        public bool IsKORCNY { get { return _IsKORCNY; } set { Set(() => IsKORCNY, ref _IsKORCNY, value); RaisePropertyChanged("SourceCurrCodeResult"); } }
+
+        public bool IsEnable_Marker_SourceCurrCode { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() == "Y"; } }
 
 
         private Brush _BorderColor = Brushes.Transparent;
