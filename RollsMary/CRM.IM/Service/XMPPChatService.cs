@@ -2,6 +2,7 @@
 using CRM.IM.Model;
 using Matrix;
 using Matrix.Xmpp.Client;
+using Matrix.Xmpp.XData;
 using System;
 
 namespace CRM.IM.Service {
@@ -9,11 +10,11 @@ namespace CRM.IM.Service {
         /// <summary>
         /// 收到讯息时，包括群组讯息
         /// </summary>
-        public event Action<User, string> NewMessage;
+        public event Action<User, string, DateTime> NewMessage;
         /// <summary>
         /// 收到群组讯息时
         /// </summary>
-        public event Action<User, string> NewGroupChatMessage;
+        public event Action<User, string, DateTime> NewGroupChatMessage;
         /// <summary>
         /// 新用户进入群组时
         /// </summary>
@@ -78,7 +79,7 @@ namespace CRM.IM.Service {
             __xmppClient.Password = password;
             __xmppClient.SetUsername(jid.User);
             __xmppClient.SetXmppDomain(jid.Server);
-
+            __xmppClient.Port = XMPPHelper.Port;
             __xmppClient.OnLogin += xmppClient_OnLogin;
             __xmppClient.OnAuthError += xmppClient_OnAuthError;
             __xmppClient.OnError += xmppClient_OnError;
@@ -213,11 +214,28 @@ namespace CRM.IM.Service {
         private void PresenceCallback(object sender, PresenceEventArgs e) {
             var mucX = e.Presence.MucUser;
 
-            if (mucX.HasStatus(201)) // 201 =  room is awaiting configuration.
-                __mm.RequestInstantRoom(__roomJid);
+            if (mucX != null && mucX.HasStatus(201))  // 201 =  room is awaiting configuration.
+            {
+                Matrix.Xmpp.XData.Data data = new Matrix.Xmpp.XData.Data();
+                data.Type = Matrix.Xmpp.XData.FormType.Submit;
+                data.AddField("FORM_TYPE", "roomconfig", FieldType.Hidden).SetValue("http://jabber.org/protocol/muc#roomconfig");
+                data.AddField("muc#roomconfig_persistentroom", "persistentroom", FieldType.Boolean).SetValue("1");
+                //data.AddField("muc#roomconfig_roomname", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
+                //data.AddField("muc#roomconfig_roomdesc", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
+
+                __mm.SubmitRoomConfiguration(__roomJid, data, SubmitRoomConfigurationResult);
+
+            }
+
+            //if (mucX.HasStatus(201)) // 201 =  room is awaiting configuration.
+            //    __mm.RequestInstantRoom(__roomJid);
 
             //if (NewUserEnterRoom != null)
             //    NewUserEnterRoom(new User() { UserID = e.Presence.From.User, Name = e.Presence.Nick });
+        }
+
+        private void SubmitRoomConfigurationResult(object sender, IqEventArgs args) {
+            //var s = args.Iq;
         }
 
         private void MessageCallback(object sender, MessageEventArgs e) {
@@ -225,7 +243,7 @@ namespace CRM.IM.Service {
                 NewGroupChatMessage(new User() {
                     Name = e.Message.From.Resource.Substring(e.Message.From.Resource.IndexOf("_") + 1),
                     UserID = e.Message.From.Resource.Substring(0, e.Message.From.Resource.IndexOf("_"))
-                }, e.Message.Body);
+                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp.AddHours(8) : DateTime.Now);
         }
 
         private void xmppClient_OnMessage(object sender, MessageEventArgs e) {
@@ -233,7 +251,7 @@ namespace CRM.IM.Service {
                 NewMessage(new User() {
                     Name = e.Message.From.Resource.Substring(e.Message.From.Resource.IndexOf("_") + 1),
                     UserID = e.Message.From.Resource.Substring(0, e.Message.From.Resource.IndexOf("_"))
-                }, e.Message.Body);
+                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp.AddHours(8) : DateTime.Now);
             }
         }
 

@@ -1,6 +1,7 @@
 ﻿using CRM.IM.Model;
 using CRM.IM.Service;
 using RollsMary.Base.ViewModel;
+using System;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Media;
@@ -48,8 +49,8 @@ namespace CRM.IM.ViewModel {
             //this.MessageLst.Add(new MessageModel("2", MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = "張三", BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")) });
         }
 
-        private void Xmpp_NewGroupChatMessage(User user, string message) {
-            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")) });
+        private void Xmpp_NewGroupChatMessage(User user, string message, DateTime stamp) {
+            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
         }
     }
 }

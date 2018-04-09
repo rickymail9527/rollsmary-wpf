@@ -10,10 +10,14 @@ namespace CRM.IM.Helper {
     public class XMPPHelper {
         private static XmppClient __xmppClient = null;
         private static string __server = "";
+        private static int __port = 0;
         //private static TaskCompletionSource<bool> __tcs;
         private static readonly string __emailDomain = "acs.xmpp.com";
         private static Hashtable _chatForms = new Hashtable();
 
+        public static int Port {
+            get { return __port; }
+        }
 
         public static Hashtable ChatForms {
             get { return _chatForms; }
@@ -39,6 +43,7 @@ namespace CRM.IM.Helper {
         static XMPPHelper() {
             SetLicense();
             __server = GetWebConfigValue("XMPP_Server");
+            __port = System.Convert.ToInt32(GetWebConfigValue("XMPP_Server_Port"));
         }
 
         private static string GetWebConfigValue(string pName) {
@@ -74,7 +79,7 @@ namespace CRM.IM.Helper {
             //__xmppClient.Username = jid.User;
             __xmppClient.SetUsername(jid.User);
             __xmppClient.SetXmppDomain(jid.Server);
-
+            __xmppClient.Port = XMPPHelper.Port;
             __xmppClient.RegisterNewAccount = true;
             // __tcs = new TaskCompletionSource<bool>();
             __xmppClient.Open();
@@ -109,7 +114,7 @@ namespace CRM.IM.Helper {
             //__xmppClient.Username = jid.User;
             __xmppClient.SetUsername(jid.User);
             __xmppClient.SetXmppDomain(jid.Server);
-
+            __xmppClient.Port = XMPPHelper.Port;
             __xmppClient.Open();
 
             return __xmppClient;
@@ -125,6 +130,7 @@ namespace CRM.IM.Helper {
             //__xmppClient.Username = jid.User;
             __xmppClient.SetUsername(jid.User);
             __xmppClient.SetXmppDomain(jid.Server);
+            __xmppClient.Port = XMPPHelper.Port;
             __xmppClient.Open();
 
             return true;
