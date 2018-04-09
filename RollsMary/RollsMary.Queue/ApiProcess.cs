@@ -608,6 +608,26 @@ namespace RollsMary.Queue {
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "INTRODUCEFOLLOWSTAFFSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        string pTemplateType = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pTemplateType")) {
+                                pTemplateType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessIntroduceFollowStaffSMS(pAgentCodeIn,pTemplateType);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
             }
         }
 

@@ -1566,6 +1566,7 @@
     <Compile Include="RequestModels\Agent\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummaryCredit_UpLvl_Dtl_V3Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingLvRt.cs" />
@@ -1627,6 +1628,7 @@
     <Compile Include="RequestModels\Agent\GetRoveIdentity_ByTranNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetRoveDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetSMSAgentFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberListByAgentRt.cs" />
@@ -2096,6 +2098,7 @@
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
