@@ -2878,5 +2878,11 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetCRMBookingSummaryForAgent(pRt);
+            }
+        }
     }
 }

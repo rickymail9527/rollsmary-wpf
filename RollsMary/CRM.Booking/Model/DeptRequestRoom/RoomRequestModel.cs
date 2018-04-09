@@ -12,6 +12,7 @@ namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
         public RoomRequestModel(string dept, long eventRid) {
             this.RequestDeptCd = dept;
+            this.EventRid = eventRid;
 
             this.DeptFollowedCd = LoginInfo.wDept == "ROOM" ? "ROOM" : "DEVELOP";
             this.StaffFollowedRid = LoginInfo.wUserRid;

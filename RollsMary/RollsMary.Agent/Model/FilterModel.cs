@@ -12,11 +12,16 @@ namespace RollsMary.Agent.Model {
             this.Sort = sort;
         }
 
+        // 是否忽略此條件
+        public bool Inorge { get; set; }
+
         // Filter名稱
         public string Name { get; }
+
         // Filter類型
         public FilterType FilterType { get; }
 
+        // 排序
         public int Sort { get; }
 
         // Filter是系統默認，還是Usr自選
@@ -31,6 +36,12 @@ namespace RollsMary.Agent.Model {
         public string Title {
             get { return __title; }
             set { this.SetValue(ref __title, value); }
+        }
+
+        private double __titleWidth = double.NaN;
+        public double TitleWidth {
+            get { return __titleWidth; }
+            set { this.SetValue(ref __titleWidth, value); }
         }
 
         // 是否允許為空
@@ -86,19 +97,8 @@ namespace RollsMary.Agent.Model {
         private ObservableCollection<Option> __itemLst;
         public ObservableCollection<Option> ItemLst {
             get { return __itemLst; }
-            set {
-                this.SetValue(ref __itemLst, value);
-                //this.ItemsProvider = new DeptRequestRoomOptionProvider(value);
-            }
+            set { this.SetValue(ref __itemLst, value); }
         }
-        #endregion
-
-        #region AutoCompleteTextBox
-        //private ISuggestionProvider __itemsProvider;
-        //public ISuggestionProvider ItemsProvider {
-        //    get { return __itemsProvider; }
-        //    private set { this.SetValue(ref __itemsProvider, value); }
-        //}
         #endregion
 
         #region Override ToString
@@ -115,10 +115,10 @@ namespace RollsMary.Agent.Model {
                     break;
                 case FilterType.Date:
                     string dateFormat = "yyyy-MM-dd";
-                    _result = (this.DateType == DateType.Day && this.SelectedDate != null) ? string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat)) : null;
-                    break;
-                case FilterType.AutoCompleteTextBox:
-                    _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+                    if (this.DateType == DateType.Day)
+                        _result = this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat));
+                    else if (this.DateType == DateType.Range)
+                        _result = string.Format(this.StringFormat, this.StartDate?.ToString(dateFormat), this.EndDate?.ToString(dateFormat));
                     break;
                 default:
                     break;
@@ -148,15 +148,11 @@ namespace RollsMary.Agent.Model {
                     this.Text = null;
                     break;
                 case FilterType.Date:
-                    this.DateType = DateType.Day;
                     this.SelectedDate = null;
                     this.StartDate = null;
                     this.EndDate = null;
                     break;
                 case FilterType.ComboBox:
-                    this.SelectedItem = null;
-                    break;
-                case FilterType.AutoCompleteTextBox:
                     this.SelectedItem = null;
                     break;
                 default:
@@ -168,8 +164,7 @@ namespace RollsMary.Agent.Model {
     public enum FilterType : byte {
         TextBox,
         ComboBox,
-        Date,
-        AutoCompleteTextBox
+        Date
     }
 
     public enum DateType : byte {

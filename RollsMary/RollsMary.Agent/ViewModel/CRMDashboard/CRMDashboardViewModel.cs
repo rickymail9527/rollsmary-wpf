@@ -1020,10 +1020,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     IsShowBookingDtl = !IsShowBookingDtl;
                     if (IsShowBookingDtl) {
                         if (__CRMDashboardBookingViewModel == null) {
-                            __CRMDashboardBookingViewModel = new CRMDashboardBookingViewModel(__repository) { TypeKey = TypeKey };
+                            __CRMDashboardBookingViewModel = new CRMDashboardBookingViewModel(__repository, AgentSummaryData.wAgentCodeIn) { TypeKey = TypeKey };
+                            RaisePropertyChanged("CRMDashboardBookingViewModel");
                         }
-                        CRMDashboardBookingViewModel.OnLoaded(AgentSummaryData.wAgentCodeIn);
-                        RaisePropertyChanged("CRMDashboardBookingViewModel");
+
+                        CRMDashboardBookingViewModel.OnSearchCommand();
                     }
 
                     break;

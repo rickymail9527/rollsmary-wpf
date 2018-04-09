@@ -9,42 +9,37 @@ using System.Windows.Media;
 
 namespace RollsMary.Share.Behavior {
     public class SortBehavior : Behavior<ItemsControl> {
-        #region 排序
+        #region 列排序
         private static SortAdorner GetSortAdorner(DependencyObject obj) => (SortAdorner)obj.GetValue(SortAdornerProperty);
         private static void SetSortAdorner(DependencyObject obj, SortAdorner value) => obj.SetValue(SortAdornerProperty, value);
         private static readonly DependencyProperty SortAdornerProperty = DependencyProperty.RegisterAttached("SortAdorner", typeof(SortAdorner), typeof(SortBehavior));
 
         public static string GetSortProperty(DependencyObject obj) => (string)obj.GetValue(SortPropertyProperty);
         public static void SetSortProperty(DependencyObject obj, string value) => obj.SetValue(SortPropertyProperty, value);
-        public static readonly DependencyProperty SortPropertyProperty = DependencyProperty.RegisterAttached("SortProperty", typeof(string), typeof(SortBehavior));
-
-        public static bool GetSortHeader(DependencyObject obj) => (bool)obj.GetValue(SortHeaderProperty);
-        public static void SetSortHeader(DependencyObject obj, bool value) => obj.SetValue(SortHeaderProperty, value);
-        public static readonly DependencyProperty SortHeaderProperty = DependencyProperty.RegisterAttached("SortHeader", typeof(bool), typeof(SortBehavior), new FrameworkPropertyMetadata((sender, e) => {
+        public static readonly DependencyProperty SortPropertyProperty = DependencyProperty.RegisterAttached("SortProperty", typeof(string), typeof(SortBehavior), new FrameworkPropertyMetadata((sender, e) => {
             var header = sender as GridViewColumnHeader;
             if (header != null) {
                 if (header.IsLoaded)
-                    OnSortHeaderPropertyChanged(sender, e);
+                    OnSortPropertyChanged(header, e);
                 else
-                    header.Loaded += (s0, e0) => OnSortHeaderPropertyChanged(sender, e);
+                    header.Loaded += (s0, e0) => OnSortPropertyChanged(header, e);
             }
         }));
 
         public static SortMethod GetSortMethod(DependencyObject obj) => (SortMethod)obj.GetValue(SortMethodProperty);
         public static void SetSortMethod(DependencyObject obj, SortMethod value) => obj.SetValue(SortMethodProperty, value);
-        public static readonly DependencyProperty SortMethodProperty = DependencyProperty.RegisterAttached("SortMethod", typeof(SortMethod), typeof(SortBehavior));
+        public static readonly DependencyProperty SortMethodProperty = DependencyProperty.RegisterAttached("SortMethod", typeof(SortMethod), typeof(SortBehavior), new PropertyMetadata(SortMethod.Default));
 
         public static ICommand GetSortCommand(DependencyObject obj) => (ICommand)obj.GetValue(SortCommandProperty);
         public static void SetSortCommand(DependencyObject obj, ICommand value) => obj.SetValue(SortCommandProperty, value);
         public static readonly DependencyProperty SortCommandProperty = DependencyProperty.RegisterAttached("SortCommand", typeof(ICommand), typeof(SortBehavior));
 
-        private static void OnSortHeaderPropertyChanged(object sender, DependencyPropertyChangedEventArgs e) {
-            var header = (sender as GridViewColumnHeader);
+        private static void OnSortPropertyChanged(GridViewColumnHeader header, DependencyPropertyChangedEventArgs e) {
             var listView = GetParent<ListView>(header);
             if (header != null && listView != null) {
-                var newValue = (bool)e.NewValue;
+                var newValue = e.NewValue?.ToString();
                 var sortAdorner = GetSortAdorner(header);
-                if (newValue && sortAdorner == null) {
+                if (!string.IsNullOrWhiteSpace(newValue) && sortAdorner == null) {
                     var sortDirector = new SortButton();
                     sortAdorner = new SortAdorner(header, sortDirector);
                     SetSortAdorner(header, sortAdorner);
@@ -68,9 +63,6 @@ namespace RollsMary.Share.Behavior {
                             }
                         }
                     };
-                } else {
-                    if (!newValue && sortAdorner != null)
-                        AdornerLayer.GetAdornerLayer(header).Add(sortAdorner);
                 }
             }
         }
@@ -85,6 +77,7 @@ namespace RollsMary.Share.Behavior {
         }
         #endregion
 
+        #region 集合加載默認排序規則
         public static readonly DependencyProperty PropertyNameProperty = DependencyProperty.Register("PropertyName", typeof(string), typeof(SortBehavior));
         public string PropertyName {
             get { return (string)this.GetValue(PropertyNameProperty); }
@@ -116,5 +109,11 @@ namespace RollsMary.Share.Behavior {
                 this.AssociatedObject.Items.SortDescriptions.Add(new SortDescription(propertyName, direction));
             }
         }
+        #endregion
+    }
+
+    public enum SortMethod : byte {
+        Default,
+        Manual
     }
 }

@@ -377,7 +377,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 var _wCountryCode = roomRequest.FollowedStaffTelCountryCd;
 
 
-                this.ClickToDial(_wAgentCodeIn, _wMainCompNo, _wTelExt_In, _wTel, _wTelExt_Out, _wCountryCode);
+                this.ClickToDial(_wAgentCodeIn, _wMainCompNo, _wTelExt_Out, _wTelExt_In, _wTel, _wCountryCode);
             }
         }
 

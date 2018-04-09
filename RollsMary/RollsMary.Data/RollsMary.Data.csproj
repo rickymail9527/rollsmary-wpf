@@ -1539,6 +1539,7 @@
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCRMBookingSummaryForAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetCreditControlAgentRt.cs" />
