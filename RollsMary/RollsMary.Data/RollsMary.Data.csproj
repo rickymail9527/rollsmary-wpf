@@ -527,6 +527,7 @@
     <Compile Include="Extend\Settlement\GetIOUPenaltyDailyDtlResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndInfoSubmitJobModel.cs" />
+    <Compile Include="Extend\Settlement\GetOutLineSettleItemSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCardSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleItemSetResult.cs" />
@@ -2101,6 +2102,7 @@
     <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetOutLineSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
