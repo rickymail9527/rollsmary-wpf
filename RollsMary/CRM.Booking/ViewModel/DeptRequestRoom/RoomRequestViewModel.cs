@@ -262,25 +262,25 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
             // 如果輸入了需求編號，其它Filter全部清空
-            var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
-            if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
-                this.FilterLst.Where(item => item.Name != "RequestNo").Foreach(item => item.Clearup());
+            //var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
+            //if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
+            //    this.FilterLst.Where(item => item.Name != "RequestNo").Foreach(item => item.Clearup());
+            //} else {
+            var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
+            if (dateFilter.DateType == DateType.Day) {
+                this.__eventStartDate = null;
+                if (dateFilter.SelectedDate == null)
+                    dateFilter.SelectedDate = this.SelectedDate;
+                else
+                    this.SelectedDate = dateFilter.SelectedDate ?? DateTime.Now.Date;
             } else {
-                var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
-                if (dateFilter.DateType == DateType.Day) {
-                    this.__eventStartDate = null;
-                    if (dateFilter.SelectedDate == null)
-                        dateFilter.SelectedDate = this.SelectedDate;
-                    else
-                        this.SelectedDate = dateFilter.SelectedDate ?? DateTime.Now.Date;
-                } else {
-                    var startDate = dateFilter.StartDate ?? DateTime.Now.Date;
-                    if (this.__eventStartDate != startDate) {
-                        this.__eventStartDate = startDate;
-                        this.SelectedDate = startDate;
-                    }
+                var startDate = dateFilter.StartDate ?? DateTime.Now.Date;
+                if (this.__eventStartDate != startDate) {
+                    this.__eventStartDate = startDate;
+                    this.SelectedDate = startDate;
                 }
             }
+            //}
 
             this.PageVM.PageNum = 1;
         }
@@ -541,7 +541,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void SetEvent(Option @event) {
             var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
-            if (string.IsNullOrWhiteSpace(@event?.Key)) {
+            if (@event?.Key.TryParse<long>() <= 0) {
                 dateFilter.StartDate = null;
                 dateFilter.EndDate = null;
                 dateFilter.DateType = DateType.Day;
@@ -676,7 +676,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void LoadData() {
-            this.LoadData(this.FilterLst.Select(item => item.ToString()).ToArray());
+            string[] filter = null;
+            var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
+            if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
+                filter = new[] { reqNoFilter.ToString() };
+            } else {
+                filter = this.FilterLst.Select(item => item.ToString()).ToArray();
+            }
+
+            this.LoadData(filter);
         }
 
         private void LoadData(string[] filters) {
@@ -783,7 +791,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private ObservableCollection<Option> LoadEventData() {
-            var _lst = new ObservableCollection<Option> { new Option { Key = string.Empty, Title = Lang.txtNormalTitle } };
+            var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = Lang.txtNormalTitle } };
 
             var _rt = new GetEventCalendarSummaryRt {
                 pDeptCd = this.__deptCd,

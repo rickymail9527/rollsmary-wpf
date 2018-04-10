@@ -106,22 +106,25 @@ namespace RollsMary.Agent.Model {
 
         public override string ToString() {
             string _result = string.Empty;
-            switch (this.FilterType) {
-                case FilterType.TextBox:
-                    _result = string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
-                    break;
-                case FilterType.ComboBox:
-                    _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
-                    break;
-                case FilterType.Date:
-                    string dateFormat = "yyyy-MM-dd";
-                    if (this.DateType == DateType.Day)
-                        _result = this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat));
-                    else if (this.DateType == DateType.Range)
-                        _result = string.Format(this.StringFormat, this.StartDate?.ToString(dateFormat), this.EndDate?.ToString(dateFormat));
-                    break;
-                default:
-                    break;
+
+            if (!Inorge) {
+                switch (this.FilterType) {
+                    case FilterType.TextBox:
+                        _result = string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
+                        break;
+                    case FilterType.ComboBox:
+                        _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+                        break;
+                    case FilterType.Date:
+                        string dateFormat = "yyyy-MM-dd";
+                        if (this.DateType == DateType.Day)
+                            _result = this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat));
+                        else if (this.DateType == DateType.Range)
+                            _result = this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(dateFormat), this.EndDate?.ToString(dateFormat));
+                        break;
+                    default:
+                        break;
+                }
             }
 
             return _result;

@@ -13,8 +13,6 @@
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-    xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
-    xmlns:sortBehavior="clr-namespace:CRM.Share.Behavior;assembly=CRM.Share"
     xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="1920"
@@ -39,12 +37,6 @@
             <converter:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
-
-            <CollectionViewSource x:Key="FilterLst" Source="{Binding FilterLst, Mode=OneWay}">
-                <CollectionViewSource.SortDescriptions>
-                    <sort:SortDescription Direction="Ascending" PropertyName="Sort" />
-                </CollectionViewSource.SortDescriptions>
-            </CollectionViewSource>
 
             <BitmapImage x:Key="Phone_Icon" UriSource="/CRM.Booking;component/Resources/phone-button.png" />
             <BitmapImage x:Key="MD_People_Icon" UriSource="/CRM.Booking;component/Resources/md-people-icon.png" />
@@ -423,232 +415,377 @@
     </UserControl.Resources>
 
     <DockPanel>
-        <!--  Header  -->
-        <DockPanel
-            Height="50"
-            Background="#FFB6C7DA"
-            DockPanel.Dock="Top"
-            LastChildFill="False">
-            <Button
-                Width="90"
-                Height="26"
-                Margin="20,0"
-                Padding="10,0"
-                Background="#FF17B498"
-                HorizontalContentAlignment="Stretch"
-                DockPanel.Dock="Right"
-                Style="{StaticResource StandardButtonStyle}">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="Click">
-                        <ei:CallMethodAction MethodName="FilterButton_Click" TargetObject="{Binding}" />
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-                <DockPanel>
-                    <Path Fill="White" Style="{StaticResource FilterPathStyle}" />
-                    <TextBlock Text="{x:Static lang:Lang.txtFilterTitle}" TextAlignment="Center" />
-                </DockPanel>
-            </Button>
-            <StackPanel DockPanel.Dock="Right" Height="32" Orientation="Horizontal">
-                <TextBlock Foreground="#FF347BCC" VerticalAlignment="Center" Text="{Binding Source={x:Static lang:Lang.txtManualFilterTitle}, StringFormat={}{0}：}" />
-                <ComboBox
-                    Name="ManualFilterLst"
-                    Width="200"
-                    DisplayMemberPath="Title"
-                    ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
-                <Button Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
+        <Grid DockPanel.Dock="Top" Background="#FFB6C7DA">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <!--  Expand  -->
+            <ToggleButton
+                Name="FilterDropDownButton"
+                IsChecked="True"
+                Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
+                Style="{StaticResource DropDownToggleButtonStyle}">
+                <Path Style="{StaticResource DropdownPathStyle}" />
+            </ToggleButton>
+            <!--  Header  -->
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal">
+                <StackPanel DockPanel.Dock="Right" Height="32" Orientation="Horizontal">
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Foreground="#FF347BCC" VerticalAlignment="Center" Text="{Binding Source={x:Static lang:Lang.txtManualFilterTitle}, StringFormat={}{0}：}" />
+                    <ComboBox
+                        Name="ManualFilterLst"
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
+                    <Button Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction MethodName="AddFilter" TargetObject="{Binding}" Parameter="{Binding ElementName=ManualFilterLst, Path=SelectedItem}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <Path Stroke="#FF347BCC" Style="{StaticResource PlusSignPathStyle}" />
+                    </Button>
+                </StackPanel>
+                <Button
+                    Width="90"
+                    Height="26"
+                    Margin="20,0"
+                    Padding="10,0"
+                    Background="#FF17B498"
+                    HorizontalContentAlignment="Stretch"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
-                            <i:CallMethodAction MethodName="AddFilter" TargetObject="{Binding}" Parameter="{Binding ElementName=ManualFilterLst, Path=SelectedItem}" />
+                            <ei:CallMethodAction MethodName="FilterButton_Click" TargetObject="{Binding}" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
-                    <Path Stroke="#FF347BCC" Style="{StaticResource PlusSignPathStyle}" />
+                    <DockPanel>
+                        <Path Fill="White" Style="{StaticResource FilterPathStyle}" />
+                        <TextBlock Text="{x:Static lang:Lang.txtFilterTitle}" TextAlignment="Center" />
+                    </DockPanel>
                 </Button>
             </StackPanel>
-        </DockPanel>
-        <!--  Filter  -->
-        <ListBox
-            DockPanel.Dock="Top"
-            MinHeight="48"
-            BorderBrush="#FFD5D5D6"
-            BorderThickness="0,0,0,2"
-            ItemsSource="{Binding Source={StaticResource FilterLst}}">
-            <ListBox.Style>
-                <Style TargetType="{x:Type ListBox}">
-                    <Setter Property="Padding" Value="16,0" />
-                    <Setter Property="Background" Value="#FFE5E5E5" />
-                    <Setter Property="SnapsToDevicePixels" Value="True" />
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="{x:Type ListBox}">
-                                <Border
-                                    Background="{TemplateBinding Background}"
-                                    Padding="{TemplateBinding Padding}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}">
-                                    <ItemsPresenter Margin="{TemplateBinding Padding}" />
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                    <Setter Property="ItemsPanel">
-                        <Setter.Value>
-                            <ItemsPanelTemplate>
-                                <UniformGrid Columns="5" VirtualizingPanel.IsVirtualizing="True" />
-                            </ItemsPanelTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </ListBox.Style>
-            <ListBox.Resources>
-                <Style x:Key="FilterControlStyle" TargetType="{x:Type Control}">
-                    <Setter Property="Background" Value="White" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="{x:Type Control}">
-                                        <TextBox Background="{TemplateBinding Background}" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="{x:Type Control}">
-                                        <editors:AutoCompleteTextBox
-                                            x:Name="ItemsLst"
+            <!--  Filter  -->
+            <ListBox MinHeight="48" ItemsSource="{Binding FilterLst, Mode=OneWay}">
+                <i:Interaction.Behaviors>
+                    <SortBehavior Direction="Ascending" PropertyName="Sort" />
+                </i:Interaction.Behaviors>
+                <ListBox.Style>
+                    <Style TargetType="{x:Type ListBox}">
+                        <Setter Property="Padding" Value="16,0" />
+                        <Setter Property="Background" Value="#FFE5E5E5" />
+                        <Setter Property="BorderBrush" Value="#FFD5D5D6" />
+                        <Setter Property="BorderThickness" Value="0,0,0,2" />
+                        <Setter Property="SnapsToDevicePixels" Value="True" />
+                        <Setter Property="Grid.Row" Value="1" />
+                        <Setter Property="Grid.ColumnSpan" Value="2" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBox}">
+                                    <Border
+                                        Background="{TemplateBinding Background}"
+                                        Padding="{TemplateBinding Padding}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ItemsPresenter Margin="{TemplateBinding Padding}" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="ItemsPanel">
+                            <Setter.Value>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="5" VirtualizingPanel.IsVirtualizing="True" />
+                                </ItemsPanelTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Background" Value="{x:Null}" />
+                                <Setter Property="BorderBrush" Value="{x:Null}" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="Grid.Row" Value="0" />
+                                <Setter Property="Grid.Column" Value="1" />
+                                <Setter Property="Grid.ColumnSpan" Value="1" />
+                                <Setter Property="ItemsPanel">
+                                    <Setter.Value>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.Style>
+                <ListBox.Resources>
+                    <Style x:Key="FilterControlStyle" TargetType="{x:Type Control}">
+                        <Setter Property="Background" Value="White" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <TextBox Background="{TemplateBinding Background}" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <editors:AutoCompleteTextBox
+                                                x:Name="ItemsLst"
+                                                Height="32"
+                                                ItemTemplate="{StaticResource OptionDataTemplate}"
+                                                DisplayMember="Title"
+                                                Provider="{Binding ItemsProvider, Mode=OneWay}"
+                                                SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostKeyboardFocus">
+                                                        <i:CallMethodAction MethodName="SelectedItemChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=ItemsLst, Path=Text}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </editors:AutoCompleteTextBox>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <ComboBox
+                                                Background="{TemplateBinding Background}"
+                                                DisplayMemberPath="Title"
+                                                SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                                ItemsSource="{Binding ItemLst, Mode=OneWay}"
+                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding FilterType}" Value="Date" />
+                                    <Condition Binding="{Binding DateType}" Value="Day" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <DatePicker
+                                                Background="{TemplateBinding Background}"
+                                                Style="{StaticResource DatePickerStyle}"
+                                                util:CalendarUtils.AllowNull="False"
+                                                SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding FilterType}" Value="Date" />
+                                    <Condition Binding="{Binding DateType}" Value="Range" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <TextBox IsEnabled="False" Background="{TemplateBinding Background}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
+                                                <TextBox.Text>
+                                                    <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1} {2:yyyy-MM-dd}">
+                                                        <Binding Path="StartDate" Mode="OneWay" />
+                                                        <Binding Source="{x:Static lang:Lang.txtDateTo}" Mode="OneWay" />
+                                                        <Binding Path="EndDate" Mode="OneWay" />
+                                                    </MultiBinding>
+                                                </TextBox.Text>
+                                            </TextBox>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+
+                    <Style x:Key="ReadOnlyFilterControlStyle" TargetType="{x:Type Control}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <TextBlock>
+                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
+                                                <Run Text="{Binding Text}" />
+                                            </TextBlock>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <TextBlock>
+                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
+                                                <Run Text="{Binding SelectedItem.Title}" />
+                                            </TextBlock>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <TextBlock>
+                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
+                                                <Run Text="{Binding SelectedItem.Title}" />
+                                            </TextBlock>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding FilterType}" Value="Date" />
+                                    <Condition Binding="{Binding DateType}" Value="Day" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <TextBlock>
+                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
+                                                <Run Text="{Binding SelectedDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                                            </TextBlock>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding FilterType}" Value="Date" />
+                                    <Condition Binding="{Binding DateType}" Value="Range" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Control}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock>
+                                                    <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
+                                                    <Run Text="{Binding StartDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                                                    <Run Text="{x:Static lang:Lang.txtDateTo}" />
+                                                    <Run Text="{Binding EndDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="Height" Value="48" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <DockPanel>
+                                        <Button
+                                            DockPanel.Dock="Right"
+                                            Width="32"
                                             Height="32"
-                                            ItemTemplate="{StaticResource OptionDataTemplate}"
-                                            DisplayMember="Title"
-                                            Provider="{Binding ItemsProvider, Mode=OneWay}"
-                                            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
+                                            Background="Transparent">
                                             <i:Interaction.Triggers>
-                                                <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <i:CallMethodAction MethodName="SelectedItemChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=ItemsLst, Path=Text}" />
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:CallMethodAction MethodName="RemoveFilter" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext}" Parameter="{Binding}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
-                                        </editors:AutoCompleteTextBox>
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="{x:Type Control}">
-                                        <ComboBox
-                                            Background="{TemplateBinding Background}"
-                                            DisplayMemberPath="Title"
-                                            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-                                            ItemsSource="{Binding ItemLst, Mode=OneWay}"
-                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </DataTrigger>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding FilterType}" Value="Date" />
-                                <Condition Binding="{Binding DateType}" Value="Day" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="{x:Type Control}">
-                                        <DatePicker
-                                            Background="{TemplateBinding Background}"
-                                            Style="{StaticResource DatePickerStyle}"
-                                            util:CalendarUtils.AllowNull="False"
-                                            SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </MultiDataTrigger>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding FilterType}" Value="Date" />
-                                <Condition Binding="{Binding DateType}" Value="Range" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="{x:Type Control}">
-                                        <TextBox IsEnabled="False" Background="{TemplateBinding Background}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
-                                            <TextBox.Text>
-                                                <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1} {2:yyyy-MM-dd}">
-                                                    <Binding Path="StartDate" Mode="OneWay" />
-                                                    <Binding Source="{x:Static lang:Lang.txtDateTo}" Mode="OneWay" />
-                                                    <Binding Path="EndDate" Mode="OneWay" />
-                                                </MultiBinding>
-                                            </TextBox.Text>
-                                        </TextBox>
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </MultiDataTrigger>
-                    </Style.Triggers>
-                </Style>
-
-                <Style TargetType="{x:Type ListBoxItem}">
-                    <Setter Property="Height" Value="48" />
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                <DockPanel>
-                                    <Button
-                                        DockPanel.Dock="Right"
-                                        Width="32"
-                                        Height="32"
-                                        Background="Transparent">
-                                        <i:Interaction.Triggers>
-                                            <i:EventTrigger EventName="Click">
-                                                <i:CallMethodAction MethodName="RemoveFilter" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext}" Parameter="{Binding}" />
-                                            </i:EventTrigger>
-                                        </i:Interaction.Triggers>
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
-                                                <Setter Property="Cursor" Value="Hand" />
-                                                <Setter Property="Visibility" Value="Hidden" />
-                                                <Setter Property="Template">
-                                                    <Setter.Value>
-                                                        <ControlTemplate TargetType="{x:Type Button}">
-                                                            <Border Background="{TemplateBinding Background}">
-                                                                <Rectangle
-                                                                    Width="16"
-                                                                    Height="3"
-                                                                    Fill="{StaticResource Faded_Red}"
-                                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                                            </Border>
-                                                        </ControlTemplate>
-                                                    </Setter.Value>
-                                                </Setter>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding IsManual}" Value="True">
-                                                        <Setter Property="Visibility" Value="Visible" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
-                                    <Control
-                                        DockPanel.Dock="Right"
-                                        Width="200"
-                                        Height="32"
-                                        Style="{StaticResource FilterControlStyle}" />
-                                    <TextBlock
-                                        Foreground="#FF347BCC"
-                                        Text="{Binding Title, StringFormat={}{0}：}"
-                                        VerticalAlignment="Center"
-                                        TextAlignment="Right" />
-                                </DockPanel>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </ListBox.Resources>
-        </ListBox>
+                                            <Button.Style>
+                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                                                    <Setter Property="Cursor" Value="Hand" />
+                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                                <Border Background="{TemplateBinding Background}">
+                                                                    <Rectangle
+                                                                        Width="16"
+                                                                        Height="3"
+                                                                        Fill="{StaticResource Faded_Red}"
+                                                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsManual}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                        <Control
+                                            DockPanel.Dock="Right"
+                                            Width="200"
+                                            Height="32"
+                                            Style="{StaticResource FilterControlStyle}" />
+                                        <TextBlock
+                                            Foreground="#FF347BCC"
+                                            Text="{Binding Title, StringFormat={}{0}：}"
+                                            VerticalAlignment="Center"
+                                            TextAlignment="Right" />
+                                    </DockPanel>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False" />
+                                    <Condition Binding="{Binding IsNull}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False" />
+                                    <Condition Binding="{Binding IsNull}" Value="False" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="FontSize" Value="16" />
+                                <Setter Property="Foreground" Value="#FF3A3F4B" />
+                                <Setter Property="Padding" Value="4" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                            <Control VerticalAlignment="Center" Margin="{TemplateBinding Padding}" Style="{StaticResource ReadOnlyFilterControlStyle}" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.Resources>
+            </ListBox>
+        </Grid>
 
         <!--  Grid List  -->
         <AdornerDecorator>
@@ -828,16 +965,13 @@
                                                 <SolidColorBrush x:Key="TitleBackground" Color="#FFDBF0EC" />
                                                 <SolidColorBrush x:Key="BorderBrush" Color="#FFD5D5D6" />
                                                 <SolidColorBrush x:Key="CS_DeptColor" Color="#9D61A9" />
-
-                                                <CollectionViewSource x:Key="RollingLst" Source="{Binding RollingLst, Mode=OneWay, IsAsync=True}">
-                                                    <CollectionViewSource.SortDescriptions>
-                                                        <sort:SortDescription Direction="Descending" PropertyName="Date" />
-                                                    </CollectionViewSource.SortDescriptions>
-                                                </CollectionViewSource>
                                             </DockPanel.Resources>
 
                                             <!--  最近三月轉碼  -->
-                                            <ListBox ItemsSource="{Binding Source={StaticResource RollingLst}}">
+                                            <ListBox ItemsSource="{Binding RollingLst, Mode=OneWay, IsAsync=True}">
+                                                <i:Interaction.Behaviors>
+                                                    <SortBehavior Direction="Descending" PropertyName="Date" />
+                                                </i:Interaction.Behaviors>
                                                 <ListBox.Resources>
                                                     <Style TargetType="{x:Type ListBox}">
                                                         <Setter Property="IsEnabled" Value="False" />
@@ -959,10 +1093,15 @@
                                                 BorderBrush="{StaticResource BorderBrush}"
                                                 SnapsToDevicePixels="True">
                                                 <DockPanel>
-                                                    <Button Width="56" DockPanel.Dock="Left" Style="{StaticResource StandardButtonStyle}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                                                    <Button
+                                                        Width="56"
+                                                        DockPanel.Dock="Left"
+                                                        Style="{StaticResource StandardButtonStyle}"
+                                                        BorderBrush="{StaticResource BorderBrush}"
+                                                        BorderThickness="0,0,1,0">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Click">
-                                                                <i:CallMethodAction MethodName="WeChatButton_Click" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}"/>
+                                                                <i:CallMethodAction MethodName="WeChatButton_Click" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}" />
                                                             </i:EventTrigger>
                                                         </i:Interaction.Triggers>
                                                         <Image
@@ -971,14 +1110,8 @@
                                                             Stretch="Uniform"
                                                             Source="{StaticResource SunChat_icon}" />
                                                     </Button>
-                                                    <TextBlock
-                                                        Padding="8"
-                                                        TextWrapping="Wrap"
-                                                        VerticalAlignment="Center">
-                                                        <TextBlock
-                                                            Background="{StaticResource CS_DeptColor}"
-                                                            Foreground="White"
-                                                            Text="  CS  " />
+                                                    <TextBlock Padding="8" TextWrapping="Wrap" VerticalAlignment="Center">
+                                                        <TextBlock Background="{StaticResource CS_DeptColor}" Foreground="White" Text="  CS  " />
                                                         <Run Text="張三：" />
                                                         <Run Text="我在儘量安排" />
                                                     </TextBlock>
@@ -1744,11 +1877,7 @@
                             </GridViewColumn>
                             <!--  需求編號  -->
                             <GridViewColumn Width="75">
-                                <GridViewColumnHeader
-                                    sortBehavior:SortBehavior.SortHeader="True"
-                                    sortBehavior:SortBehavior.SortProperty="RequestNo"
-                                    sortBehavior:SortBehavior.SortMethod="Manual"
-                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                <GridViewColumnHeader SortBehavior.SortProperty="RequestNo" SortBehavior.SortMethod="Manual" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtRequestNoTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
@@ -1759,11 +1888,7 @@
                             </GridViewColumn>
                             <!--  酒店  -->
                             <GridViewColumn Width="100">
-                                <GridViewColumnHeader
-                                    sortBehavior:SortBehavior.SortHeader="True"
-                                    sortBehavior:SortBehavior.SortProperty="HotelName"
-                                    sortBehavior:SortBehavior.SortMethod="Manual"
-                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                <GridViewColumnHeader SortBehavior.SortProperty="HotelName" SortBehavior.SortMethod="Manual" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtHotelNameTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
@@ -1793,11 +1918,7 @@
                             </GridViewColumn>
                             <!--  房間類型  -->
                             <GridViewColumn Width="100">
-                                <GridViewColumnHeader
-                                    sortBehavior:SortBehavior.SortHeader="True"
-                                    sortBehavior:SortBehavior.SortProperty="HotelRoomName"
-                                    sortBehavior:SortBehavior.SortMethod="Manual"
-                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                <GridViewColumnHeader SortBehavior.SortProperty="HotelRoomName" SortBehavior.SortMethod="Manual" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtRoomTypeTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
@@ -1930,11 +2051,7 @@
                             </GridViewColumn>
                             <!--  跟進部門  -->
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader
-                                    sortBehavior:SortBehavior.SortHeader="True"
-                                    sortBehavior:SortBehavior.SortProperty="DeptFollowedCd"
-                                    sortBehavior:SortBehavior.SortMethod="Manual"
-                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                <GridViewColumnHeader SortBehavior.SortProperty="DeptFollowedCd" SortBehavior.SortMethod="Manual" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtFollowByDeptTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
@@ -1951,11 +2068,7 @@
                             </GridViewColumn>
                             <!--  跟進人  -->
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader
-                                    sortBehavior:SortBehavior.SortHeader="True"
-                                    sortBehavior:SortBehavior.SortProperty="FollowedStaffName"
-                                    sortBehavior:SortBehavior.SortMethod="Manual"
-                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                <GridViewColumnHeader SortBehavior.SortProperty="FollowedStaffName" SortBehavior.SortMethod="Manual" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtFollowByTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
@@ -2014,10 +2127,9 @@
                             <GridViewColumn Width="72">
                                 <GridViewColumnHeader
                                     util:ItemsControlUtils.CanResizeColumn="False"
-                                    sortBehavior:SortBehavior.SortHeader="True"
-                                    sortBehavior:SortBehavior.SortProperty="RequestStatus"
-                                    sortBehavior:SortBehavior.SortMethod="Manual"
-                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    SortBehavior.SortProperty="RequestStatus"
+                                    SortBehavior.SortMethod="Manual"
+                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtStatusTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>

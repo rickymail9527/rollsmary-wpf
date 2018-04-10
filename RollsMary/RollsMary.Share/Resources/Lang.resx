@@ -24799,12 +24799,6 @@
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
     <value>酒店訂房管理</value>
   </data>
-  <data name="txtMDDeptTitle" xml:space="preserve">
-    <value>市場部</value>
-  </data>
-  <data name="txtCSDeptTitle" xml:space="preserve">
-    <value>房務部</value>
-  </data>
   <data name="txtHelpTitle" xml:space="preserve">
     <value>幫助</value>
   </data>

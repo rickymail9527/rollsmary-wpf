@@ -1,8 +1,7 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:editors="http://wpfcontrols.com/"
-    xmlns:util="clr-namespace:CRM.Booking.Helper">
+    xmlns:editors="http://wpfcontrols.com/">
 
     <SolidColorBrush x:Key="Faded_Blue" Color="#FF347BCC" />
     <SolidColorBrush x:Key="Faded_Gray" Color="#FF8F8F8F" />
