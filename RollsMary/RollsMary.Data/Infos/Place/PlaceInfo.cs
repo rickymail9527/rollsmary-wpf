@@ -1848,10 +1848,9 @@ namespace RollsMary.Data.Infos.Place {
                         case "SUNCRM_GetAgentImage":
                             _rtnList.Image = _dc.SUNCRM_GetAgentImage(param[0]).ToList();
                             break;
+                        case "SUNCRM_GetAgentPerformance_Rolling":
                         case "SUNCRM_GetAgentPerformance":
                             _rtnList.Performance = _dc.SUNCRM_GetAgentPerformance(param[0]).ToList();
-                            break;
-                        case "SUNCRM_GetAgentPerformance_Rolling":
                             _rtnList.Performance_Rolling = _dc.SUNCRM_GetAgentPerformance_Rolling(param[0], _rtnList.Performance.FirstOrDefault()?.wAgentTypeAP).ToList();
                             break;
                         case "SUNCRM_GetAgentCredit":

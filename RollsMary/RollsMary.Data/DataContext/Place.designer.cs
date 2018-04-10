@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary_Ipad")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class PlaceDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
     #endregion
 		
 		public PlaceDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMary_IpadConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
