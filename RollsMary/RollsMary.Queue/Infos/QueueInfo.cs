@@ -967,6 +967,8 @@ namespace RollsMary.Queue.Infos {
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
                         SMSIntroduceFollowStaffModel _introduceFollowStaffModel = new SMSIntroduceFollowStaffModel();
                         SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
+                        //OP#16177 生日訊息
+                        SMSBirthDayRemindModel _SMSBirthDayRemind = new SMSBirthDayRemindModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
 
@@ -1386,6 +1388,31 @@ namespace RollsMary.Queue.Infos {
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _introduceFollowStaffModel;
                                 break;
+                            //OP#16177 生日訊息
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_CLIENT:
+                                _SMSBirthDayRemind = _dc.GetSMSBirthDayRemind(pRt.pAgentCodeIn, pRt.pDate, pRt.pTranType).Select(S => S.CastWithPropertyNames<Share.Models.SMS.SMSBirthDayRemindModel>()).FirstOrDefault();
+                                if (pRt.pTranType == "BIRTHDAY_REMIND_BOSSSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_BOSS;
+                                    _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS;
+                                    _smsType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS.ToString();
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                } else if (pRt.pTranType == "BIRTHDAY_REMIND_MANAGESMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE.ToString();
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                } else if (pRt.pTranType == "BIRTHDAY_REMIND_CLIENTSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE.ToString();
+                                    _smsRecipientType = RecipientType.AGENT;
+                                }
+                                _smsEbolaKey = "SMS";
+                                _smsDataObj = _SMSBirthDayRemind;
+                                break;
                                 #endregion
                         }
 
@@ -1416,6 +1443,8 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1742,7 +1771,7 @@ namespace RollsMary.Queue.Infos {
                     wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
                     //wReferRid = agentResult.RowID,
                     wReferRid = pRt.pRowID,
-                    wActionDt = null,
+                    wActionDt = pRt.pActionDt,
                     wUpdBy = pRt.pUpdBy,
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wSendType = pSendType

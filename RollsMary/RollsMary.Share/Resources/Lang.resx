@@ -27041,4 +27041,15 @@
     <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
     <value>介紹助理</value>
   </data>
+
+  <data name="SMS_BIRTHDAY_REMIND_BOSS" xml:space="preserve">
+    <value>生日訊息(系統發送給華哥)</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_CLIENT" xml:space="preserve">
+    <value>生日訊息(公司發送給生日之客戶)</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
+    <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
+  </data>
+
 </root>

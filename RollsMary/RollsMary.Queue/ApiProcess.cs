@@ -628,6 +628,34 @@ namespace RollsMary.Queue {
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "BIRTHDAY_REMIND_BOSSSMS":
+                case "BIRTHDAY_REMIND_MANAGESMS":
+                case "BIRTHDAY_REMIND_CLIENTSMS":
+                    try {
+                        //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        pData.wSpParam = pData.wSpParam.Trim();
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime _sendDateTime = DateTime.MinValue;
+                        string _sendDateTimeStr = "";
+                        string _procsType = pData.wProcsType;
+
+                        foreach (string _spParam in spParamLst) {
+                            if (_spParam.StartsWith("@pSendDateTime")) {
+                                _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            } else if (_spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            }
+                        }
+                        _sendDateTime = Convert.ToDateTime(_sendDateTimeStr);
+                        ProcessBirthDayRemindSMS(pAgentCodeIn, _sendDateTime, _procsType);
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+
             }
         }
 

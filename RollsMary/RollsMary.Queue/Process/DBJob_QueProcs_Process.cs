@@ -911,5 +911,32 @@ namespace RollsMary.Queue {
                 WriteEventLog(_ex.Message);
             }
         }
+
+        //OP#16177 生日訊息
+        public void ProcessBirthDayRemindSMS(string pAgentCodeIn, DateTime pSendDateTime, string pProcsType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            if (pProcsType == "BIRTHDAY_REMIND_BOSSSMS") {
+                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS;
+            } else if (pProcsType == "BIRTHDAY_REMIND_MANAGESMS") {
+                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+            } else if (pProcsType == "BIRTHDAY_REMIND_CLIENTSMS") {
+                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_CLIENT;
+            }
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+
+
+
+        }
     }
 }
