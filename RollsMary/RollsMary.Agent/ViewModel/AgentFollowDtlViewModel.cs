@@ -606,33 +606,34 @@ namespace RollsMary.Agent.ViewModel {
 
                 foreach (var item in AgentFollowDtlListFinal) {
                     var team = AgentFollowList.Concat(AgentFollowListFinal).ToList().Where(m => m.RowID == item.wAgentFollowRid).FirstOrDefault();
+                    if (team.wDepartmentCode == "DEVELOP") {
+                        if (team != null) {
+                            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
 
-                    if (team != null) {
-                        Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+                            _ADAccounts.Add(item.wUsrRid, item.wADAccount ?? "");
 
-                        _ADAccounts.Add(item.wUsrRid, item.wADAccount ?? "");
+                            if (item.RecordState == 'I') {
+                                var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                    wAgentCodeIn = team.wAgentCodeIn,
+                                    wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                                    wDateTime = DateTime.UtcNow.AddHours(8),
+                                    wCompNo = LoginInfo.wCompNo,
+                                    wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
+                                    wADAccounts = _ADAccounts
+                                };
 
-                        if (item.RecordState == 'I') {
-                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                wAgentCodeIn = team.wAgentCodeIn,
-                                wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
-                                wDateTime = DateTime.UtcNow.AddHours(8),
-                                wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
-                                wADAccounts = _ADAccounts
-                            };
+                                _smsfollowUpdLst.Add(_smsfollowUpd);
+                            } else if (item.RecordState == 'D') {
+                                var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                    wAgentCodeIn = team.wAgentCodeIn,
+                                    wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                                    wContent = string.Empty,
+                                    wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
+                                    wADAccounts = _ADAccounts
+                                };
 
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
-                        } else if (item.RecordState == 'D') {
-                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                wAgentCodeIn = team.wAgentCodeIn,
-                                wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
-                                wContent = string.Empty,
-                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
-                                wADAccounts = _ADAccounts
-                            };
-
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                                _smsfollowUpdLst.Add(_smsfollowUpd);
+                            }
                         }
                     }
 
@@ -642,7 +643,8 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
+                    if (_smsfollowUpdLst.Count > 0)
+                        await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
                     base.Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
