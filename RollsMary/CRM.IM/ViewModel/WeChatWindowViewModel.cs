@@ -51,7 +51,7 @@ namespace CRM.IM.ViewModel {
         }
 
         private void Xmpp_NewGroupChatMessage(User user, string message, DateTime stamp) {
-            LoginInfo.wDept = "CS";
+            //LoginInfo.wDept = "CS";
             this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = LoginInfo.wDept, UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{(LoginInfo.wDept ?? "").ToLower()}-people-icon.png", DeptName = LoginInfo.wDept, UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
         }
     }
