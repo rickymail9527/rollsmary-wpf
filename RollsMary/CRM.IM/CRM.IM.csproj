@@ -125,8 +125,8 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Resources\cs-people-icon.png" />
-    <Content Include="Resources\md-people-icon.png" />
+    <Resource Include="Resources\cs-people-icon.png" />
+    <Resource Include="Resources\md-people-icon.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
