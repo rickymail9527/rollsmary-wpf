@@ -1,6 +1,7 @@
 ﻿using CRM.IM.Model;
 using CRM.IM.Service;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -50,7 +51,8 @@ namespace CRM.IM.ViewModel {
         }
 
         private void Xmpp_NewGroupChatMessage(User user, string message, DateTime stamp) {
-            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
+            LoginInfo.wDept = "CS";
+            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = LoginInfo.wDept, UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{(LoginInfo.wDept ?? "").ToLower()}-people-icon.png", DeptName = LoginInfo.wDept, UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
         }
     }
 }
