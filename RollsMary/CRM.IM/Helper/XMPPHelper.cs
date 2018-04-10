@@ -1,4 +1,5 @@
-﻿using Matrix;
+﻿using CRM.IM.Service;
+using Matrix;
 using Matrix.Xmpp.Client;
 using Matrix.Xmpp.Register;
 using System.Collections;
@@ -9,12 +10,18 @@ namespace CRM.IM.Helper {
 
     public class XMPPHelper {
         private static XmppClient __xmppClient = null;
+        private static string __userid = null;
         private static string __server = "";
         private static int __port = 0;
         //private static TaskCompletionSource<bool> __tcs;
         private static readonly string __emailDomain = "acs.xmpp.com";
+
         private static Hashtable _chatForms = new Hashtable();
 
+        /// <summary>
+        /// 默認登錄密碼
+        /// </summary>
+        public static readonly string LoginKey = "123456";
         public static int Port {
             get { return __port; }
         }
@@ -73,7 +80,7 @@ namespace CRM.IM.Helper {
             __xmppClient.OnRegisterInformation += __xmppClient_OnRegisterInformation;
             __xmppClient.OnRegister += __xmppClient_OnRegister;
             __xmppClient.OnRegisterError += __xmppClient_OnRegisterError;
-
+            __userid = userid;
             Jid jid = new Jid(string.Format("{0}@{1}", userid, __server));
             __xmppClient.Password = password;
             //__xmppClient.Username = jid.User;
@@ -104,6 +111,12 @@ namespace CRM.IM.Helper {
 
         private static void __xmppClient_OnRegister(object sender, Matrix.EventArgs e) {
             ReleaseResource();
+            //System.Threading.Thread.Sleep(500);
+            if (__userid != null) {
+                var xmpp = XMPPChatService.GetSingleton();
+                xmpp.Login(__userid, LoginKey);
+                __userid = null;
+            }
             //__tcs.SetResult(true);
         }
 

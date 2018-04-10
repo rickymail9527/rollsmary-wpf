@@ -31,6 +31,7 @@ namespace CRM.IM.Service {
         private Jid __roomJid = null;
         private Jid __currentUser = null;
         private string __nickname = null;
+        private string __userid = null;
         private bool __isInRoom = false;
         private bool __isAuth = false;
         private static XMPPChatService __instance = null;
@@ -87,7 +88,7 @@ namespace CRM.IM.Service {
 
             __xmppClient.OnReceiveXml += __xmppClient_OnReceiveXml;
             __xmppClient.OnSendXml += __xmppClient_OnSendXml;
-
+            __userid = name;
             __xmppClient.Open();
 
             Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
@@ -107,6 +108,8 @@ namespace CRM.IM.Service {
             __xmppClient.OnError -= xmppClient_OnError;
             __xmppClient.OnMessage -= xmppClient_OnMessage;
             __xmppClient.Close();
+            __instance = null;
+
         }
 
         ///// <summary>
@@ -268,8 +271,15 @@ namespace CRM.IM.Service {
         }
 
         void xmppClient_OnAuthError(object sender, Matrix.Xmpp.Sasl.SaslEventArgs e) {
-            //__xmppClient.Close();
+            __xmppClient.Close();
+            __instance = null;
             __isAuth = false;
+            if (__userid != null) {
+                XMPPHelper.CreateUser(__userid, XMPPHelper.LoginKey);
+
+                __userid = null;
+            }
+
             ////if (OnAuthError != null) {
             ////    OnAuthError("Auth failure");
             ////}

@@ -4058,6 +4058,8 @@ namespace RollsMary.Core.ViewModel {
                     }
                 }
             }
+            var xmpp = XMPPChatService.GetSingleton();
+            xmpp.Logout();
 
             LoginInfo.wIsCounter = false;
 
