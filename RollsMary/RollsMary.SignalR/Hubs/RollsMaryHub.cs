@@ -29,7 +29,7 @@ namespace RollsMary.SignalR.Hubs {
         public void Send(int pCount) {
             // Call the addNewMessageToPage method to update clients.
             var context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-            context.Clients.All.updateUsersOnlineCount(pCount);
+            //context.Clients.All.updateUsersOnlineCount(pCount);
             //Log
             //LogUtil.LogHubSend(LogFile.Connect, pCount);
         }
@@ -57,7 +57,7 @@ namespace RollsMary.SignalR.Hubs {
                 }
             }
             // Send the current count of users
-            Send(Users.Count);
+            //Send(Users.Count);
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace RollsMary.SignalR.Hubs {
             }
 
             // Send the current count of users
-            Send(Users.Count);
+            //Send(Users.Count);
             return base.OnDisconnected(stopCall);
         }
 

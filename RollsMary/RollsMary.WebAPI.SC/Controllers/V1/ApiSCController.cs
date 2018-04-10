@@ -785,6 +785,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                       type = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), q.type, true),
                                                       unit = q.unit,
                                                       unitPrice = q.unitPrice,
+                                                      voucherNo = q.voucherNo,
                                                       referenceNo = q.referenceNo,
                                                       debitAmount = q.debitAmount,
                                                       expenseAmount = q.expenseAmount,
