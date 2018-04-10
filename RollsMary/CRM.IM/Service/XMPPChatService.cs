@@ -246,7 +246,7 @@ namespace CRM.IM.Service {
                 NewGroupChatMessage(new User() {
                     Name = e.Message.From.Resource.Substring(e.Message.From.Resource.IndexOf("_") + 1),
                     UserID = e.Message.From.Resource.Substring(0, e.Message.From.Resource.IndexOf("_"))
-                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp.AddHours(8) : DateTime.Now);
+                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp : DateTime.Now);
         }
 
         private void xmppClient_OnMessage(object sender, MessageEventArgs e) {
@@ -254,7 +254,7 @@ namespace CRM.IM.Service {
                 NewMessage(new User() {
                     Name = e.Message.From.Resource.Substring(e.Message.From.Resource.IndexOf("_") + 1),
                     UserID = e.Message.From.Resource.Substring(0, e.Message.From.Resource.IndexOf("_"))
-                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp.AddHours(8) : DateTime.Now);
+                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp : DateTime.Now);
             }
         }
 
