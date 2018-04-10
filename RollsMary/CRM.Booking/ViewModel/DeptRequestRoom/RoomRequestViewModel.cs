@@ -3,6 +3,8 @@ using CRM.Booking.Helper;
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
+using CRM.IM.Service;
+using CRM.IM.View;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
@@ -599,12 +601,23 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private Window wechat = null;
 
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            //if (wechat == null) {
-            //    wechat = new WeChatWindow();
-            //    wechat.Closed += (sender, e) => wechat = null;
-            //    wechat.Show();
+            if (wechat == null) {
+                wechat = new WeChatWindow();
+                wechat.Closed += (sender, e) => {
+                    var _xmpp = XMPPChatService.GetSingleton();
+                    _xmpp.ExitRoom();
+                    wechat = null;
+                };
+                var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
+                Messenger.Default.Send<string>(title, "WeChat_Title");
+                var xmpp = XMPPChatService.GetSingleton();
+                xmpp.EnterRoom(LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
+                //if (LoginInfo.wUserId != "testxmpp") {
+                //    xmpp.Invite("testxmpp", title);
+                //}
 
-            //}
+                wechat.Show();
+            }
         }
         #endregion
 

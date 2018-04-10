@@ -1,8 +1,8 @@
-﻿using Microstar.Navigator.MvvmSharp;
+﻿using RollsMary.Base.ViewModel;
 using System;
 using System.Windows.Media;
 
-namespace CRM.Booking.Model {
+namespace CRM.IM.Model {
     public class MessageModel : MvvmObserver {
         public MessageModel(string userId, MessageType messageType) {
             this.UserId = userId;

@@ -1,7 +1,7 @@
-﻿using CRM.Booking.ViewModel.DeptRequestRoom;
+﻿using CRM.IM.ViewModel;
 using System.Windows;
 
-namespace CRM.Booking.View.DeptRequestRoom {
+namespace CRM.IM.View {
     /// <summary>
     /// Interaction logic for WeChatWindow.xaml
     /// </summary>
