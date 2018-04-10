@@ -2415,6 +2415,18 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
+                                                <!--佣金設定-->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wDetailValue}"
+                                                                />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
                                                 <!--合作內容-->
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCooperateContent}">
 

@@ -21692,6 +21692,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金設定.
+        /// </summary>
+        public static string txtCommissionSetting {
+            get {
+                return ResourceManager.GetString("txtCommissionSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金不足以支付消費.
         /// </summary>
         public static string txtCommNotEnoughPaidExpense {

@@ -26996,5 +26996,8 @@
   <data name="txtHasAgentCode" xml:space="preserve">
       <value>有戶口/無戶口</value>
     </data>
- 
+   <data name="txtCommissionSetting" xml:space="preserve">
+      <value>佣金設定</value>
+    </data>
+
 </root>

@@ -80,9 +80,12 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetAgentMDTelResult> GetAgentMDTel = _Task_MDTel.Result;
                 GetTeamList_BaseResult GetTeamList_Base = _Task_MDTeamList.Result.FirstOrDefault();
                 List<GetUsrSMSTel_ByAgentCodeInResult> CallingLst = _Task_CallingLst.Result;
+                MemoryStream wPhoto = new MemoryStream();
+                try {
+                    wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.RowID), FileCategory.AgentMD.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                } catch (Exception ex) {
 
-
-                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.RowID), FileCategory.AgentMD.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                }
 
                 int _excelSheet = 0;
 
@@ -154,7 +157,8 @@ namespace RollsMary.Data.Infos.Report {
                                             GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wTel).FirstOrDefault();
 
                     string _relate = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
-                    _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
+                    if (!string.IsNullOrEmpty(_relate))
+                        _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
                 }
 
 
@@ -322,7 +326,9 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
                 FormatColumnHeader(_ws, _startRow, 1, 2, "B");
                 _ws.Cells["D" + _startRow].Value = Lang.txtCasinoPartner;
-                FormatColumnHeader(_ws, _startRow, 3, 5, "D");
+                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                _ws.Cells["F" + _startRow].Value = Lang.txtCommissionSetting;
+                FormatColumnHeader(_ws, _startRow, 5, 5, "F");
                 _ws.Cells["G" + _startRow].Value = Lang.txtCooperateContent;
                 FormatColumnHeader(_ws, _startRow, 6, 8, "G");
                 _startRow++;
@@ -332,7 +338,9 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
                     FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
-                    FormatDtl(_ws, _startRow, 3, 5, "D");
+                    FormatDtl(_ws, _startRow, 3, 4, "D");
+                    _ws.Cells["F" + _startRow].Value = item.wDetailValue;
+                    FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = item.wDetailRemark;
                     FormatDtl(_ws, _startRow, 6, 8, "G");
 
@@ -450,7 +458,7 @@ namespace RollsMary.Data.Infos.Report {
                     printOptions.TopMargin = 0;
                     printOptions.BottomMargin = 0;
                     printOptions.PaperType = PaperType.A4;
-
+                    printOptions.UseStartPageNumber = false;
 
                     var ms = new MemoryStream();
                     Font font = new System.Drawing.Font("arial", 40);
@@ -458,16 +466,6 @@ namespace RollsMary.Data.Infos.Report {
                     Image img = DrawText(pUsrID, font, Color.DarkGray, Color.GhostWhite, 400, 600);
 
                     img.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
-
-
-
-                    //SheetHeaderFooter headerFooter = _ws.HeadersFooters;
-
-                    //headerFooter.FirstPage.Header.LeftSection.AppendPicture(ms, ExcelPictureFormat.Jpeg);
-
-                    //headerFooter.DefaultPage.Header.LeftSection = headerFooter.FirstPage.Header.LeftSection;
-
-
 
                     return ExportPDF(__excel, ms.ToArray());
                 }
