@@ -81,7 +81,8 @@ namespace RollsMary.Data.Infos.Report {
                 GetTeamList_BaseResult GetTeamList_Base = _Task_MDTeamList.Result.FirstOrDefault();
                 List<GetUsrSMSTel_ByAgentCodeInResult> CallingLst = _Task_CallingLst.Result;
 
-                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+
+                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.RowID), FileCategory.AgentMD.ToString(), FileType.PHOTO.ToString(), 20, 1);
 
                 int _excelSheet = 0;
 
@@ -198,7 +199,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (wPhoto != null)
                     _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 100000, 25000), 270, 229,
+                    new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
 
                 //公司資訊
