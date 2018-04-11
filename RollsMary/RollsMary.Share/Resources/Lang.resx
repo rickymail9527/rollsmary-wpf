@@ -27043,5 +27043,7 @@
   </data>
   <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
     <value>佣金設定表(外團)</value>
-  </data>
+      <value>佣金設定</value>
+    </data>
+ 
 </root>

@@ -1,6 +1,7 @@
 ﻿using DataDynamics.ActiveReports.Document;
 using DataDynamics.ActiveReports.Export.Pdf;
 using GemBox.Spreadsheet;
+using iTextSharp.text.pdf;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
@@ -490,8 +491,59 @@ namespace RollsMary.Data.Infos.Report {
             saveOptions.SelectionType = SelectionType.EntireFile;
 
             excelFile.Save(ms, saveOptions);
+
             return ms.ToArray();
         }
+
+
+        protected byte[] ExportPDF(ExcelFile excelFile, byte[] watermarkPic) {
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+            MemoryStream ms = new MemoryStream();
+            var saveOptions = new PdfSaveOptions();
+            saveOptions.SelectionType = SelectionType.EntireFile;
+
+
+            excelFile.Save(ms, saveOptions);
+
+
+            var img = iTextSharp.text.Image.GetInstance(watermarkPic);
+            img.SetAbsolutePosition(0, 500);
+            //img.SetAbsolutePosition((iTextSharp.text.PageSize.A4.Width - img.ScaledWidth) / 2, (iTextSharp.text.PageSize.A4.Height - img.ScaledHeight) / 2);
+
+            var img2 = iTextSharp.text.Image.GetInstance(watermarkPic);
+            img2.SetAbsolutePosition(0, 200);
+            //img2.SetAbsolutePosition((iTextSharp.text.PageSize.A4.Width - img2.ScaledWidth) / 2, (iTextSharp.text.PageSize.A4.Height - img2.ScaledHeight) / 2);
+
+            var img3 = iTextSharp.text.Image.GetInstance(watermarkPic);
+            img3.SetAbsolutePosition(0, -100);
+
+            //img3.SetAbsolutePosition((iTextSharp.text.PageSize.A4.Width - img3.ScaledWidth) / 2, (iTextSharp.text.PageSize.A4.Height - img3.ScaledHeight) / 3);
+
+
+            PdfContentByte waterMark;
+
+            byte[] bytes = ms.ToArray();
+
+            using (MemoryStream stream = new MemoryStream()) {
+                PdfReader reader = new PdfReader(bytes);
+                using (PdfStamper stamper = new PdfStamper(reader, stream)) {
+                    int pages = reader.NumberOfPages;
+                    for (int i = 1; i <= pages; i++) {
+                        waterMark = stamper.GetOverContent(i);
+                        waterMark.AddImage(img);
+                        waterMark.AddImage(img2);
+                        waterMark.AddImage(img3);
+                    }
+                }
+
+                ms = stream;
+            }
+
+
+            return ms.ToArray();
+        }
+
+
 
         protected byte[] ExportPDF(Document _document) {
             System.IO.MemoryStream m_stream = new System.IO.MemoryStream();
