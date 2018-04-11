@@ -1516,7 +1516,7 @@ namespace RollsMary.Place.ViewModel {
                 //C=加彩  G=加彩跟進  P=加彩巨額  F=跟進    Y=巨額
                 bool _isPreStatusAddCap = false;
                 CustWinLossData.wUpdBy = this.UpdateUserRid;
-                CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
+                //CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
                 if (CustWinLossData.wIsShareGame != 'Y')
                     CustWinLossData.wIsShareGame = 'N';
                 if (CustWinLossData.wIsGambleTableUp != 'Y')
