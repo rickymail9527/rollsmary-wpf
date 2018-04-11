@@ -414,10 +414,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsTicketEnable, ref __isTicketEnable, value); }
         }
 
-        private bool __isucCounterEnable = true;
-        public bool IsucCounterEnable {
-            get { return __isucCounterEnable; }
-            set { Set(() => IsucCounterEnable, ref __isucCounterEnable, value); }
+        private bool __isCounterViewEnable = true;
+        public bool IsCounterViewEnable {
+            get { return __isCounterViewEnable; }
+            set { Set(() => IsCounterViewEnable, ref __isCounterViewEnable, value); }
         }
 
         private bool __isVoucherEnable = true;
@@ -3278,7 +3278,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsCancelVisible = false;
                 IsAdditionalEnable = true;
             } else if (pBookingStatus.ToLower().Equals("dl")) {
-                IsucCounterEnable = false;
+                IsCounterViewEnable = false;
                 IsBookingEnable = false;
                 IsTicketEnable = false;
                 IsClientEnable = false;

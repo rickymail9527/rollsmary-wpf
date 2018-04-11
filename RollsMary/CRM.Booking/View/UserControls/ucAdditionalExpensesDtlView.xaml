@@ -8,8 +8,6 @@
     xmlns:editors="http://wpfcontrols.com/"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200"
@@ -39,15 +37,15 @@
 
     <DockPanel>
         <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeADDITIONALEXPENSESDTL_Core}" />
-        <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top">
+        <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
             <DockPanel LastChildFill="False">
                 <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
                     <Run Text="{x:Static lang:Lang.wStatus}" />
                     <Run Text="{Binding BookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS', Mode=TwoWay}" />
                 </TextBlock>
-                <TextBlock Padding="0,5,10,5" Style="{StaticResource TextStyle_Data}"  >
-                    <Run Text="{x:Static lang:Lang.wBookingRefNo}"/>
-                    <Run Text="{Binding BookingRefNo}"/>
+                <TextBlock Padding="0,5,10,5" Style="{StaticResource TextStyle_Data}">
+                    <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
+                    <Run Text="{Binding BookingRefNo}" />
                 </TextBlock>
                 <Button Command="{Binding CopyBookingCommand}" ToolTip="{x:Static lang:Lang.global_txtCopy}" Visibility="{Binding IsShowCopy}">
                     <TextBlock Style="{StaticResource FontAwesome}">
@@ -56,8 +54,8 @@
                     </TextBlock>
                 </Button>
             </DockPanel>
-            <StackPanel IsEnabled="{Binding IsucCounterEnable}">
-                <ucShare:UcDebitDateView IsEnabled="{Binding IsEnable}" DataContext="{Binding UcDebitDateVM}" />
+            <StackPanel IsEnabled="{Binding IsCounterViewEnable}">
+                <ucShare:UcDebitDateView IsEnabled="{Binding IsDebitDateViewEnable}" DataContext="{Binding UcDebitDateVM}" />
                 <ucShare:UcStrCounterAndAccountView Margin="0,10" DataContext="{Binding UcStrCounterAndAccountVM}" />
                 <ucShare:UcTravelPackageView DataContext="{Binding UcTravelPackageVM}" />
             </StackPanel>
@@ -75,8 +73,8 @@
                 <ComboBox
                     Width="220"
                     Margin="5,0,0,0"
-                    DisplayMemberPath="Title"
                     IsEditable="True"
+                    DisplayMemberPath="Title"
                     IsEnabled="{Binding IsPaymentMethod_DC}"
                     ItemsSource="{Binding PaymentMethodLst}"
                     SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
@@ -85,7 +83,6 @@
                 <TextBox
                     Width="220"
                     Margin="5,0,0,0"
-                    IsEnabled="True"
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding ReceiptNo, Mode=TwoWay}" />
                 <Button
@@ -114,7 +111,6 @@
                 <TextBox
                     Width="220"
                     Margin="5,0,0,0"
-                    IsEnabled="True"
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding OrderNo, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" />
@@ -145,7 +141,6 @@
                     Height="26"
                     CharacterCasing="Upper"
                     DisplayMember="Title"
-                    IsEnabled="True"
                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                     Provider="{Binding ExpenseTypeProvider, Mode=OneWay, IsAsync=True}"
                     Text="{Binding ExpenseTypeTextName, Mode=TwoWay}">
@@ -165,9 +160,7 @@
                         Height="26"
                         CharacterCasing="Upper"
                         DisplayMember="Title"
-                        IsEnabled="True"
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                        MaxLength="50"
                         Provider="{Binding RestaurantOptionProvider, Mode=OneWay, IsAsync=True}"
                         Text="{Binding RestaurantName, Mode=TwoWay}"
                         Visibility="{Binding IsExpenseTypeRestaurant, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -184,9 +177,7 @@
                         Height="26"
                         CharacterCasing="Upper"
                         DisplayMember="Title"
-                        IsEnabled="True"
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                        MaxLength="50"
                         Provider="{Binding SpaOptionProvider, Mode=OneWay, IsAsync=True}"
                         Text="{Binding SpaName, Mode=TwoWay}"
                         Visibility="{Binding IsExpenseTypeRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
@@ -206,7 +197,6 @@
                     Width="220"
                     Margin="5,0,0,0"
                     DisplayMemberPath="Title"
-                    IsEnabled="True"
                     ItemsSource="{Binding ExpenseSubTypeLst}"
                     SelectedValue="{Binding ExpenseSubTypeId, Mode=TwoWay}"
                     SelectedValuePath="Key" />
@@ -241,11 +231,7 @@
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding ExpAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCardFlag}" />
-                <CheckBox
-                    Margin="5,0,200,0"
-                    VerticalAlignment="Center"
-                    IsChecked="{Binding IsUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                    IsEnabled="True" />
+                <CheckBox Margin="5,0,200,0" VerticalAlignment="Center" IsChecked="{Binding IsUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemarks}" />
@@ -253,7 +239,6 @@
                     Width="220"
                     Margin="5,0,0,0"
                     AcceptsReturn="True"
-                    IsEnabled="True"
                     Style="{StaticResource TextBoxMultiple}"
                     Text="{Binding Remarks, Mode=TwoWay}"
                     TextWrapping="Wrap"

@@ -173,7 +173,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 new Option { Key = "SHOWTICKET", Title = Lang.wShowTicket },
                 new Option { Key = "TOUR", Title = Lang.wTourGuide },
                 new Option { Key = "TRAVEL_PACKAGE", Title = Lang.wTravelPackage },
-                new Option { Key = "Visa", Title = Lang.typeVISA_APPLICATION_Core }
+                new Option { Key = "Visa", Title = Lang.typeVISA_APPLICATION_Core },
+                new Option { Key = "RESTAURANT", Title = Lang.typeBOOKINGRESTAURANT_Core }
             };
         }
 
