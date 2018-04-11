@@ -77,14 +77,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __txt2 = "";
-            __txt3 = "";
-            __statusKey2 = " ";
-            LoadLookUpData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion

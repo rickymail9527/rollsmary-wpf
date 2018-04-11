@@ -211,6 +211,7 @@ namespace CRM.Booking.Model {
 
         public string Status { get; set; } = "A";
 
+
         public RoomResponseModel(long pDeptRequestRoomRid) {
             this.DeptRequestRoomRid = pDeptRequestRoomRid;
         }

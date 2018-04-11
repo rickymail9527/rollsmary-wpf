@@ -452,6 +452,7 @@
     <Compile Include="ResponseModels\Agent\GetCreditControlAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCRMAgentCheckInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCRMAgentSMSPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetCRMBookingSummaryForAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustomerAgentCodeIn_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustomerMemberClubRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustomerWalletInfoRp.cs" />

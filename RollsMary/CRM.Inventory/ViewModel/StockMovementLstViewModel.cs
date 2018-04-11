@@ -132,13 +132,10 @@ namespace CRM.Inventory.ViewModel {
         }
 
         #region Command
-        public async override void Run_ResetCommand() {
-            SearchPanelVM.Reset();
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
             SearchPanelVM.UcList4VM.SelectedValue = "A";
-            GetFilterResult(true);
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

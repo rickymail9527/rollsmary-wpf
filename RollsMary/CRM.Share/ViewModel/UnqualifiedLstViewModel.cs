@@ -215,7 +215,7 @@ namespace CRM.Share.ViewModel {
                 __spvm.Reset();
             }
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

@@ -267,6 +267,9 @@
     <Compile Include="ResponseModels\Booking\SetTravelAgencyRp.cs" />
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />
     <Compile Include="ResponseModels\Global\BaseRp.cs" />
+    <Compile Include="ResponseModels\IM\GetLastMessageInChatRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\GetMessageHistoryInChatRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\GetUserLstForIM_Rp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockAdjustmentRp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockMovementRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemByKeyRp.cs" />
@@ -277,6 +280,7 @@
     <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventorySummaryLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockInventoryTotalLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstByItemRp.cs" />
@@ -606,6 +610,10 @@
     <Compile Include="Services\AgentService.svc.cs">
       <DependentUpon>AgentService.svc</DependentUpon>
     </Compile>
+    <Compile Include="Intefaces\IIMService.cs" />
+    <Compile Include="Services\IMService.svc.cs">
+      <DependentUpon>IMService.svc</DependentUpon>
+    </Compile>
     <Compile Include="Services\InventoryService.svc.cs">
       <DependentUpon>InventoryService.svc</DependentUpon>
     </Compile>
@@ -634,6 +642,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Services\BookingService.svc" />
     <Content Include="Services\AgentService.svc" />
+    <Content Include="Services\IMService.svc" />
     <Content Include="Services\InventoryService.svc" />
     <Content Include="Services\ManagementService.svc" />
     <Content Include="Services\MarketingService.svc" />

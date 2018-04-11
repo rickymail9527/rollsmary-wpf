@@ -124,7 +124,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadVoucherData();
             base.Run_ResetCommand();
         }
         #endregion
