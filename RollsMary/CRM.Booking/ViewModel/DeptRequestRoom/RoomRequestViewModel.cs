@@ -606,12 +606,17 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wechat.Closed += (sender, e) => {
                     var _xmpp = XMPPChatService.GetSingleton();
                     _xmpp.ExitRoom();
+                    roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
                     wechat = null;
                 };
                 var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
                 Messenger.Default.Send<string>(title, "WeChat_Title");
                 var xmpp = XMPPChatService.GetSingleton();
-                xmpp.EnterRoom(LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
+                var dept_crm = SysInfo.Department
+                    .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                    .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+                //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
+                xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
                 //if (LoginInfo.wUserId != "testxmpp") {
                 //    xmpp.Invite("testxmpp", title);
                 //}

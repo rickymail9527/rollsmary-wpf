@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="OpenFire" Class="IM_ServerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql08r2;Initial Catalog=OpenFire;User ID=sa" SettingsObjectName="CRM.Data.Properties.Settings" SettingsPropertyName="OpenFireConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.ofMessageArchive" Member="ofMessageArchives">
+    <Type Name="ofMessageArchive">
+      <Column Name="messageID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="conversationID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="fromJID" Type="System.String" DbType="NVarChar(1024) NOT NULL" CanBeNull="false" />
+      <Column Name="fromJIDResource" Type="System.String" DbType="NVarChar(1024)" CanBeNull="true" />
+      <Column Name="toJID" Type="System.String" DbType="NVarChar(1024) NOT NULL" CanBeNull="false" />
+      <Column Name="toJIDResource" Type="System.String" DbType="NVarChar(1024)" CanBeNull="true" />
+      <Column Name="sentDate" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="stanza" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="body" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </Type>
+  </Table>
+</Database>

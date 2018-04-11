@@ -96,6 +96,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>IM.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\IM_Server.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IM_Server.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Inventory.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -326,6 +331,8 @@
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockMovementRt.cs" />
@@ -785,6 +792,11 @@
       <LastGenOutput>IM.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\IM_Server.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>IM_Server.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\Inventory.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Inventory.designer.cs</LastGenOutput>
@@ -913,6 +925,11 @@
   <ItemGroup>
     <None Include="DataContext\IM.dbml.layout">
       <DependentUpon>IM.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\IM_Server.dbml.layout">
+      <DependentUpon>IM_Server.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

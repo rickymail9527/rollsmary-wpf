@@ -283,7 +283,10 @@
             Background="{StaticResource Window.Background}"
             BorderBrush="LightGray"
             BorderThickness="0,1,0,0">
-            <TextBox Name="MessageContent" FontSize="14">
+            <TextBox
+                Name="MessageContent"
+                FontSize="14"
+                TextWrapping="Wrap">
                 <i:Interaction.Triggers>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
                         <i:CallMethodAction

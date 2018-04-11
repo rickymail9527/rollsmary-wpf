@@ -1,5 +1,6 @@
 ﻿using CRM.Data.Infos.IM;
 using CRM.Data.RequestModels.IM;
+using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.IM;
 using System;
 using System.Linq;
@@ -16,6 +17,38 @@ namespace CRM.Wcf.Services {
             try {
                 IMInfo _info = new IMInfo();
                 _rp.wLst = _info.GetUserLstForIM(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetLastMessageInChatRoomRp GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
+            GetLastMessageInChatRoomRp _rp = new GetLastMessageInChatRoomRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _rp.wResult = _info.GetLastMessageInChatRoom(pRt, ref _msg);
+                //_rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public GetMessageHistoryInChatRoomRp GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt) {
+            GetMessageHistoryInChatRoomRp _rp = new GetMessageHistoryInChatRoomRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _rp.wLst = _info.GetMessageHistoryInChatRoom(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 

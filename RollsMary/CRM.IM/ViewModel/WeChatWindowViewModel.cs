@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 
@@ -41,6 +42,25 @@ namespace CRM.IM.ViewModel {
 
             __xmpp = XMPPChatService.GetSingleton();
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
+
+            LoadMessageHistory();
+        }
+
+        public async void LoadMessageHistory() {
+            var list = await Task.Factory.StartNew(() =>
+                 __xmpp.GetMessageHistoryInChatRoom(String.Format("roomchat_{0}@conference.davidchen-pc", Title.Substring(0, Title.IndexOf("-")).Trim()))
+            );
+
+            System.DateTime dtDateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
+
+            foreach (var msg in list) {
+                var dept = "";
+                var userid = "";
+                var name = "";
+                __xmpp.ProccessMessage(msg.toJIDResource, ref dept, ref userid, ref name);
+
+                Xmpp_NewGroupChatMessage(new User() { UserID = userid, Dept = dept, Name = name }, msg.body, dtDateTime.AddSeconds(msg.sentDate / 1000).ToLocalTime());
+            }
         }
 
         public void SendMessage(string message) {
@@ -51,8 +71,7 @@ namespace CRM.IM.ViewModel {
         }
 
         private void Xmpp_NewGroupChatMessage(User user, string message, DateTime stamp) {
-            //LoginInfo.wDept = "CS";
-            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = LoginInfo.wDept, UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{(LoginInfo.wDept ?? "").ToLower()}-people-icon.png", DeptName = LoginInfo.wDept, UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
+            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = user.Dept, UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{(LoginInfo.wDept ?? "").ToLower()}-people-icon.png", DeptName = user.Dept, UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
         }
     }
 }

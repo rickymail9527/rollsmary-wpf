@@ -111,7 +111,7 @@ namespace CRM.IM.Helper {
 
         private static void __xmppClient_OnRegister(object sender, Matrix.EventArgs e) {
             ReleaseResource();
-            //System.Threading.Thread.Sleep(500);
+            System.Threading.Thread.Sleep(500);
             if (__userid != null) {
                 var xmpp = XMPPChatService.GetSingleton();
                 xmpp.Login(__userid, LoginKey);
