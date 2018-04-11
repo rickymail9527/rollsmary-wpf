@@ -35,7 +35,7 @@ namespace RollsMary.WebAPI.TG.Models {
 
     public class GetPointBalanceRp : SunTripApiResponseBase {
         [JsonProperty(PropertyName = "Points")]
-        public decimal wPoint { get; set; }
+        public string wPoint { get; set; }
     }
 
     public class GetAuthPermissionRp : SunTripApiResponseBase {
