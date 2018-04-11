@@ -1016,7 +1016,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
-         N'女仕'  -- wValue - nvarchar(3000)
+         N'様'  -- wValue - nvarchar(3000)
          ),
 
 		 (NULL, -- wSMSLex3Id - int
@@ -1050,7 +1050,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
-         N'아가씨.'  -- wValue - nvarchar(3000)
+         N'님'  -- wValue - nvarchar(3000)
          ),
 
 		  (NULL, -- wSMSLex3Id - int
@@ -1835,7 +1835,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
-         N'女仕'  -- wValue - nvarchar(3000)
+         N'様'  -- wValue - nvarchar(3000)
          ),
 
 		 (NULL, -- wSMSLex3Id - int
@@ -1869,7 +1869,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
-         N'아가씨.'  -- wValue - nvarchar(3000)
+         N'님'  -- wValue - nvarchar(3000)
          ),
 
 		  (NULL, -- wSMSLex3Id - int
@@ -2441,7 +2441,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
-         N'女仕'  -- wValue - nvarchar(3000)
+         N'様'  -- wValue - nvarchar(3000)
          ),
 
 		 (NULL, -- wSMSLex3Id - int
@@ -2475,7 +2475,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
-         N'아가씨.'  -- wValue - nvarchar(3000)
+         N'님'  -- wValue - nvarchar(3000)
          ),
 
 		  (NULL, -- wSMSLex3Id - int
