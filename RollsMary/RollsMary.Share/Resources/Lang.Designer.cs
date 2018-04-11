@@ -14686,6 +14686,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 介紹助理.
+        /// </summary>
+        public static string SMS_INTRODUCE_FOLLOWSTAFF {
+            get {
+                return ResourceManager.GetString("SMS_INTRODUCE_FOLLOWSTAFF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸過期提示（前一天）.
         /// </summary>
         public static string SMS_IOUWARN_ONEDAYTOOVERDUE {
@@ -62866,6 +62875,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSETTLEMENTRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeSETTLEMENTRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金設定表(外團).
+        /// </summary>
+        public static string typeSETTLEOUTLINEITEMSETLST_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEOUTLINEITEMSETLST_Core", resourceCulture);
             }
         }
         

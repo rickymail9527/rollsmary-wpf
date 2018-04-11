@@ -27038,4 +27038,10 @@
   <data name="txtCAGAYAN_MustVoiceCall" xml:space="preserve">
 	  <value>卡卡灣只支援語音投注</value>
   </data>
+    <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
+    <value>介紹助理</value>
+  </data>
+  <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
+    <value>佣金設定表(外團)</value>
+  </data>
 </root>

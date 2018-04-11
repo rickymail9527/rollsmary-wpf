@@ -107,6 +107,9 @@ namespace RollsMary.Agent.ViewModel {
         private DataList<GetStaffFollowDtlResult> __DelStaffFollowDtlList;
         public DataList<GetStaffFollowDtlResult> DelStaffFollowDtlList { get { return __DelStaffFollowDtlList; } set { Set(() => DelStaffFollowDtlList, ref __DelStaffFollowDtlList, value); } }
 
+        private List<GetStaffFollowDtlResult> __OrgStaffFollowDtlList = new List<GetStaffFollowDtlResult>();
+        public List<GetStaffFollowDtlResult> OrgStaffFollowDtlList { get { return __OrgStaffFollowDtlList; } set { Set(() => OrgStaffFollowDtlList, ref __OrgStaffFollowDtlList, value); } }
+
         private string __wIsCopy;
         public string wIsCopy {
             get { return __wIsCopy; }
@@ -308,9 +311,11 @@ namespace RollsMary.Agent.ViewModel {
                 if (_StaffFollowDtlRp.msg == "OK") {
                     if (_StaffFollowDtlRp.wRecordCount > 0) {
                         StaffFollowDtlList = new DataList<GetStaffFollowDtlResult>(_StaffFollowDtlRp.wLst);
+                        OrgStaffFollowDtlList = new List<GetStaffFollowDtlResult>(_StaffFollowDtlRp.wLst);
                     } else {
                         //_UcPagerVM.RecordCount = 0;
                         StaffFollowDtlList = new DataList<GetStaffFollowDtlResult>();
+                        OrgStaffFollowDtlList = new List<GetStaffFollowDtlResult>();
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _StaffFollowDtlRp.msg);
@@ -457,83 +462,97 @@ namespace RollsMary.Agent.ViewModel {
                 List<GetStaffFollowDtlResult> _SetStaffFollowDtlLst = new List<GetStaffFollowDtlResult>();
                 List<GetStaffFollowDtlResult> _modifiedLst = new List<GetStaffFollowDtlResult>(StaffFollowDtlList.GetChange());
                 List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
-                if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
-                    foreach (GetStaffFollowDtlResult item in _modifiedLst) {
-                        if (item.wTakeOverUsrRid != 0 && item.RowID != 0) {
-                            // Terminate old record
-                            var _org = new GetStaffFollowDtlResult();
+                List<string> _smsIntroduceFollowStaffAgentLst = new List<string>();
 
-                            _org.wUsrRid = item.wUsrRid;
-                            _org.wAgentFollowRid = item.wAgentFollowRid;
-                            _org.wStatus = 'T';
-                            _org.wIsMainInCharge = 'N';
-                            _org.RecordState = "D";
-                            _org.RowID = item.RowID;
+                foreach (GetStaffFollowDtlResult item in _modifiedLst) {
+                    if (item.wTakeOverUsrRid != 0 && item.RowID != 0) {
+                        // Terminate old record
+                        var _org = new GetStaffFollowDtlResult();
 
-                            _SetStaffFollowDtlLst.Add(_org);
+                        _org.wUsrRid = item.wUsrRid;
+                        _org.wAgentFollowRid = item.wAgentFollowRid;
+                        _org.wStatus = 'T';
+                        _org.wIsMainInCharge = 'N';
+                        _org.RecordState = "D";
+                        _org.RowID = item.RowID;
 
-                            // Create new record with diff user, team & dept
-                            item.wUsrRid = item.wTakeOverUsrRid;
-                            item.RecordState = "I";
-                            item.wYearMth = "";
-                            item.RowID = 0;
-                            item.wAgentFollowRid = 0;
+                        _SetStaffFollowDtlLst.Add(_org);
 
-                            _SetStaffFollowDtlLst.Add(item);
+                        // Create new record with diff user, team & dept
+                        item.wUsrRid = item.wTakeOverUsrRid;
+                        item.RecordState = "I";
+                        item.wYearMth = "";
+                        item.RowID = 0;
+                        item.wAgentFollowRid = 0;
 
-                            var _newMD = UcCopyDepartmentVM.AllTeamMemberResult.Where(t => t.wUsrRID == item.wTakeOverUsrRid).FirstOrDefault();
-                            var _oldMD = UcDepartmentVM.SelectedTeamMember;
+                        _SetStaffFollowDtlLst.Add(item);
 
-                            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+                        var _newMD = UcCopyDepartmentVM.AllTeamMemberResult.Where(t => t.wUsrRID == item.wTakeOverUsrRid).FirstOrDefault();
+                        var _oldMD = UcDepartmentVM.SelectedTeamMember;
 
-                            if (!_ADAccounts.ContainsKey(_newMD.wUsrRID ?? 0)) _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount ?? "");
-                            if (!_ADAccounts.ContainsKey(_oldMD.wUsrRID ?? 0)) _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount ?? "");
+                        Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
 
+                        if (!_ADAccounts.ContainsKey(_newMD.wUsrRID ?? 0)) _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount ?? "");
+                        if (!_ADAccounts.ContainsKey(_oldMD.wUsrRID ?? 0)) _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount ?? "");
+
+                        var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            wAgentCodeIn = item.wAgentCodeIn,
+                            wType = Lang.txtSMSAGENTFOLLOWUPD_CHG,
+                            wContent = string.Empty,
+                            wAgentFollow = string.Format("{0}" + Environment.NewLine + "{1}",
+                            "<wtxtNewMDFollow>:" + UcCopyDepartmentVM.AllTeamResult.Where(t => t.RowID == item.wTeamRid).Select(s => s.wName).FirstOrDefault() + "-" + (_newMD != null ? _newMD.wCName : ""),
+                            "<wtxtOrgMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + UcDepartmentVM.SelectedTeamMember.wCName),
+                            wADAccounts = _ADAccounts
+                        };
+                        if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
+                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                        }
+
+                        if ((UcCopyDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcCopyDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                            _smsIntroduceFollowStaffAgentLst.Add(item.wAgentCodeIn);
+                        }
+
+                    } else {
+                        _SetStaffFollowDtlLst.Add(item);
+
+                        var _MD = UcDepartmentVM.SelectedTeamMember;
+                        Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+
+                        if (!_ADAccounts.ContainsKey(_MD.wUsrRID ?? 0)) _ADAccounts.Add(_MD.wUsrRID ?? 0, _MD.wADAccount);
+
+                        if (item.RecordState == "I") {
                             var _smsfollowUpd = new SMSAgentFollowUpdModel() {
                                 wAgentCodeIn = item.wAgentCodeIn,
-                                wType = Lang.txtSMSAGENTFOLLOWUPD_CHG,
-                                wContent = string.Empty,
-                                wAgentFollow = string.Format("{0}" + Environment.NewLine + "{1}",
-                                "<wtxtNewMDFollow>:" + UcCopyDepartmentVM.AllTeamResult.Where(t => t.RowID == item.wTeamRid).Select(s => s.wName).FirstOrDefault() + "-" + (_newMD != null ? _newMD.wCName : ""),
-                                "<wtxtOrgMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + UcDepartmentVM.SelectedTeamMember.wCName),
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                                wDateTime = DateTime.UtcNow.AddHours(8),
+                                wCompNo = LoginInfo.wCompNo,
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
                                 wADAccounts = _ADAccounts
                             };
-
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
-
-                        } else {
-                            _SetStaffFollowDtlLst.Add(item);
-
-                            var _MD = UcDepartmentVM.SelectedTeamMember;
-                            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
-
-                            if (!_ADAccounts.ContainsKey(_MD.wUsrRID ?? 0)) _ADAccounts.Add(_MD.wUsrRID ?? 0, _MD.wADAccount);
-
-                            if (item.RecordState == "I") {
-                                var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                    wAgentCodeIn = item.wAgentCodeIn,
-                                    wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
-                                    wDateTime = DateTime.UtcNow.AddHours(8),
-                                    wCompNo = LoginInfo.wCompNo,
-                                    wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
-                                    wADAccounts = _ADAccounts
-                                };
-
+                            if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
                                 _smsfollowUpdLst.Add(_smsfollowUpd);
-                            } else if (item.RecordState == "D") {
-                                var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                    wAgentCodeIn = item.wAgentCodeIn,
-                                    wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
-                                    wContent = string.Empty,
-                                    wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
-                                    wADAccounts = _ADAccounts
-                                };
-
+                            }
+                        } else if (item.RecordState == "D") {
+                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                                wContent = string.Empty,
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
+                                wADAccounts = _ADAccounts
+                            };
+                            if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
                                 _smsfollowUpdLst.Add(_smsfollowUpd);
+                            }
+                        }
+
+                        if ((UcDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                            if (OrgStaffFollowDtlList.Where(s => s.wAgentCodeIn == item.wAgentCodeIn && s.wIsMainInCharge == 'N').Any()) {
+                                _smsIntroduceFollowStaffAgentLst.Add(item.wAgentCodeIn);
                             }
                         }
                     }
                 }
+
                 SetStaffFollowInfoRt _staffFollowInfoRt = new SetStaffFollowInfoRt();
                 _staffFollowInfoRt.pData = _SetStaffFollowDtlLst.Where(s => s.RecordState != null).ToArray();
                 //_agentFollowInfoRt.pDataDtl = AgentFollowDtlListFinal.ToArray();
@@ -545,6 +564,7 @@ namespace RollsMary.Agent.ViewModel {
                     if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
                         await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
                     }
+                    await Task.Run(() => _smsIntroduceFollowStaffAgentLst.ForEach(e => SendIntroduceFollowStaffSMS(e)));//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                     base.Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -573,6 +593,40 @@ namespace RollsMary.Agent.ViewModel {
                 BaseSetSMS(smsModelList);
             });
 
+        }
+
+        private void SendIntroduceFollowStaffSMS(string pAgentCodeIn) {
+            Task.Run(async () => {
+                await Task.Delay(1);
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF", "") == "Y") {
+                    GetSMSIntroduceFollowStaffTemplateTypeRp _rp = await __repository.GetSMSIntroduceFollowStaffTemplateType(new GetSMSIntroduceFollowStaffTemplateTypeRt() {
+                        pAgentCodeIn = pAgentCodeIn
+                    });
+                    if (_rp.msg == "OK") {
+                        GetSMSIntroduceFollowStaffTemplateTypeResult _result = new GetSMSIntroduceFollowStaffTemplateTypeResult();
+                        if (_rp.wLst.Count() > 0) {
+                            _result = _rp.wLst.FirstOrDefault();
+                        }
+
+                        if (_result.wIsNeedSend == "Y") {
+                            List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                            SetSMSModel _smsModel = new SetSMSModel();
+                            _smsModel.wAgentCodeIn = pAgentCodeIn;
+                            _smsModel.SMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                            _smsModel.pResult = _result.wTemplateType;
+                            smsModelList.Add(_smsModel);
+                            BaseSetSMS(smsModelList);
+                        }
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            });
         }
         #endregion
     }

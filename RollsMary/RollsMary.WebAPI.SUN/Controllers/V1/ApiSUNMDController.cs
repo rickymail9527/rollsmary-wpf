@@ -417,7 +417,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
 
                 //Get Data
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pDate, pRt.pDate).ToList();
 
                     _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
@@ -1190,7 +1190,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     XElement pXML = null;
                     if (pRt.wAgentCodeInLst != null) {
                         string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
@@ -1250,7 +1250,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
                 }
 
@@ -1279,7 +1279,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetManagementCategoryResult> _result = new List<SUNMD_GetManagementCategoryResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.SUNMD_GetManagementCategory().ToList();
                 }
 

@@ -420,6 +420,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCreditTran_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryCredit_UpLvl_V3Rp.cs" />
@@ -492,6 +493,7 @@
     <Compile Include="ResponseModels\Agent\GetRoveDtlListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetSMSAgentFollowRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRoveListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Agent\GetStaffFollowDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetStaffFollowLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetTeamList_AgentRp.cs" />
@@ -1198,6 +1200,7 @@
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\PropsChipFundInRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetQuickTranRequestWithLoginUsrRp.cs" />
@@ -1248,6 +1251,7 @@
     <Compile Include="ResponseModels\Settlement\GetIOUPenaltyRtnListRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndFxRateRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndInfoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetOutLineSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetOutstandingBFPointListByAgent_SettlementRp.cs" />
