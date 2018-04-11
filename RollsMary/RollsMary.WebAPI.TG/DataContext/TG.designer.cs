@@ -116,6 +116,13 @@ namespace RollsMary.WebAPI.TG.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel);
 			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMthEndCurrList")]
+		public ISingleResult<GetMthEndCurrListResult> GetMthEndCurrList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pSettlePeriod)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSettlePeriod);
+			return ((ISingleResult<GetMthEndCurrListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNTrip_GetPointBalanceResult
@@ -1835,6 +1842,158 @@ namespace RollsMary.WebAPI.TG.DataContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMthEndCurrListResult
+	{
+		
+		private string _wYearMth;
+		
+		private string _wType;
+		
+		private string _wCurrCode;
+		
+		private string _wToCurrCode;
+		
+		private System.Nullable<decimal> _wFxRate;
+		
+		private System.Nullable<decimal> _wFxRateDivide;
+		
+		private System.Nullable<decimal> _wFxRateDaily;
+		
+		private System.Nullable<decimal> _wFxRateDivideDaily;
+		
+		public GetMthEndCurrListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToCurrCode", DbType="VarChar(3)")]
+		public string wToCurrCode
+		{
+			get
+			{
+				return this._wToCurrCode;
+			}
+			set
+			{
+				if ((this._wToCurrCode != value))
+				{
+					this._wToCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFxRate", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wFxRate
+		{
+			get
+			{
+				return this._wFxRate;
+			}
+			set
+			{
+				if ((this._wFxRate != value))
+				{
+					this._wFxRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFxRateDivide", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wFxRateDivide
+		{
+			get
+			{
+				return this._wFxRateDivide;
+			}
+			set
+			{
+				if ((this._wFxRateDivide != value))
+				{
+					this._wFxRateDivide = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFxRateDaily", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wFxRateDaily
+		{
+			get
+			{
+				return this._wFxRateDaily;
+			}
+			set
+			{
+				if ((this._wFxRateDaily != value))
+				{
+					this._wFxRateDaily = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFxRateDivideDaily", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wFxRateDivideDaily
+		{
+			get
+			{
+				return this._wFxRateDivideDaily;
+			}
+			set
+			{
+				if ((this._wFxRateDivideDaily != value))
+				{
+					this._wFxRateDivideDaily = value;
 				}
 			}
 		}

@@ -158,23 +158,24 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SC_SetGrpAdviceAndReq" Method="SC_SetGrpAdviceAndReq">
-    <Parameter Name="pAdviceAndReqXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pTaskSheetXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <ElementType Name="SC_SetGrpAdviceAndReqResult">
-      <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SC_SetComplaintAndFollow" Method="SC_SetComplaintAndFollow">
     <Parameter Name="pComplaintXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pFollowXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
     <ElementType Name="SC_SetComplaintAndFollowResult">
+      <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SC_SetGrpAdviceAndReq" Method="SC_SetGrpAdviceAndReq">
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAdviceAndReqXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTaskSheetXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="SC_SetGrpAdviceAndReqResult">
       <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />

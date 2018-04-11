@@ -217,7 +217,7 @@ namespace RollsMary.WebAPI.SC.Service {
                     string _XMLStr_TaskSheet = Transform.ToXML(pRt.TaskSheet_Data).InnerXml;
                     _pXML_TaskSheet = XElement.Parse(_XMLStr_TaskSheet);
 
-                    _rtnList = _dc.SC_SetGrpAdviceAndReq(_pXML_AdviceAndReq, _pXML_TaskSheet, ref pErrCode, ref pMsg).ToList();
+                    _rtnList = _dc.SC_SetGrpAdviceAndReq(pRt.wUpdBy, _pXML_AdviceAndReq, _pXML_TaskSheet, ref pErrCode, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
