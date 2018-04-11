@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNet.SignalR;
-using RollsMary.Share.Global;
 using RollsMary.SignalR.Constants;
+using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
 using System;
 using System.Collections.Generic;
@@ -8,6 +8,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Security.Permissions;
 
 namespace RollsMary.SignalR.Model {

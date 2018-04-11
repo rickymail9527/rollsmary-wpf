@@ -1368,7 +1368,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     List<SC_GetAdviceAndReqResult> _hdrLst = Task1.Result;
                     List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = Task2.Result;
 
-                    if (_hdrLst != null) {
+                    if (_hdrLst != null && _hdrLst.Count > 0) {
                         SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
                         _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
                             RowID = hdr.RowID,
@@ -1878,7 +1878,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         //}
 
         /// <summary>
-        /// 3.3 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+        /// 4.1 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
         /// </summary>
         /// <param name="pData"></param>
         /// <returns></returns>
