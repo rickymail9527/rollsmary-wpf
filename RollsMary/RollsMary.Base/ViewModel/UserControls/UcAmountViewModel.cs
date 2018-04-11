@@ -266,7 +266,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
 
                 if (SysInfo.RollCombo != null) {
-                    string[] wSettleCurrCode = SysInfo.RollCombo.FirstOrDefault().wSettleCurrCode.Split(',');
+                    string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
                     _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
                     wSourceCurrCode = wSettleCurrCode[0];
                 }
@@ -274,7 +274,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (!IsEnable_Marker_SourceCurrCode) {
                     _rtn = _rtn.Where(x => x.wToCurrCode == "HKD").ToList();
                     wSourceCurrCode = "HKD";
-
                 }
 
                 return _rtn;
@@ -286,7 +285,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        public bool IsEnable_Marker_SourceCurrCode { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() == "Y"; } }
+        public bool IsEnable_Marker_SourceCurrCode { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_MARKER_SOURCE_CURRCODE" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() == "Y"; } }
 
 
         private Brush _BorderColor = Brushes.Transparent;
