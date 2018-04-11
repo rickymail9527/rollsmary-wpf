@@ -101,6 +101,10 @@ namespace RollsMary.Rolling.ViewModel {
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
 
+            string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "ALLSELECT_SETTLECURRCODE_COMP" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableNationVM) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            IsEnableSettleCurrCode = _enableSettleCurrCodeList.Any(x => x == LoginInfo.wCompNo.ToString());
+
             //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
@@ -269,6 +273,28 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => RollComboLst, ref _RollComboLst, value);
+            }
+        }
+
+        private List<CurrencyModel> _SettleCurrCodeList;
+        public List<CurrencyModel> SettleCurrCodeList {
+            get {
+                List<CurrencyModel> _rtn;
+                _rtn = SysInfo.CurrencyList;
+
+                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                if (SysInfo.RollCombo != null) {
+                    string[] wSettleCurrCodeList = SysInfo.RollCombo.FirstOrDefault().wSettleCurrCode.Split(',');
+                    _rtn = _rtn.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
+                    this.wSettleCurrCode = wSettleCurrCodeList[0];
+                }
+
+                return _rtn;
+            }
+
+            set {
+                Set(() => SettleCurrCodeList, ref _SettleCurrCodeList, value);
             }
         }
 
@@ -970,6 +996,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private string _wSettleCurrCode = "HKD";
+        public string wSettleCurrCode {
+            get { return _wSettleCurrCode ?? "HKD"; }
+            set {
+                Set(() => wSettleCurrCode, ref _wSettleCurrCode, value);
+            }
+        }
+
         private bool __IsRollingAmountFocus = false;
         public bool IsRollingAmountFocus {
             get { return __IsRollingAmountFocus; }
@@ -1238,6 +1272,14 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _IsNationVMVisibility; }
             set {
                 Set(() => IsNationVMVisibility, ref _IsNationVMVisibility, value);
+            }
+        }
+
+        public bool _IsEnableSettleCurrCode = false;
+        public bool IsEnableSettleCurrCode {
+            get { return _IsEnableSettleCurrCode; }
+            set {
+                Set(() => IsEnableSettleCurrCode, ref _IsEnableSettleCurrCode, value);
             }
         }
         #endregion

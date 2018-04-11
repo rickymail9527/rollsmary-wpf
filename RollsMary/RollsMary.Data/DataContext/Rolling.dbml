@@ -2051,6 +2051,31 @@
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.ActionTelebetMovement" Method="ActionTelebetMovement">
+    <Parameter Name="pAction" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLogType" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pTelbCustId" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTelSMS" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pRtnStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pRtnResponse" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIsVoiceCall" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pRtnCode" Type="System.String" DbType="VarChar(10)" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Parameter Name="pRtnRequestRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pRtnSessionID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
   <Function Name="spq.GetCounterRollingRollTran" Method="GetCounterRollingRollTran">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -2103,31 +2128,7 @@
       <Column Name="wTips" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wIsSkipNation" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
-  </Function>
-  <Function Name="spa.ActionTelebetMovement" Method="ActionTelebetMovement">
-    <Parameter Name="pAction" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLogType" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pTelbCustId" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTelSMS" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pRtnStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pRtnResponse" Type="System.String" DbType="VarChar(MAX)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pIsVoiceCall" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pRtnCode" Type="System.String" DbType="VarChar(10)" Direction="InOut" />
-    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
-    <Parameter Name="pRtnRequestRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pRtnSessionID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
 </Database>

@@ -741,13 +741,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 			return ((ISingleResult<SetAgentNationResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCounterRollingRollTran")]
-		public ISingleResult<GetCounterRollingRollTranResult> GetCounterRollingRollTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLineGrp, pTranNo);
-			return ((ISingleResult<GetCounterRollingRollTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionTelebetMovement")]
 		public int ActionTelebetMovement(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAction, 
@@ -779,6 +772,13 @@ namespace RollsMary.Data.DataContext.RollingContext
 			pRtnRequestRid = ((System.Nullable<long>)(result.GetParameterValue(20)));
 			pRtnSessionID = ((System.Nullable<long>)(result.GetParameterValue(21)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCounterRollingRollTran")]
+		public ISingleResult<GetCounterRollingRollTranResult> GetCounterRollingRollTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLineGrp, pTranNo);
+			return ((ISingleResult<GetCounterRollingRollTranResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -23859,6 +23859,8 @@ namespace RollsMary.Data.DataContext.RollingContext
 		
 		private System.Nullable<char> _wIsSkipNation;
 		
+		private string _wSettleCurrCode;
+		
 		public GetCounterRollingRollTranResult()
 		{
 		}
@@ -24611,6 +24613,22 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wIsSkipNation != value))
 				{
 					this._wIsSkipNation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleCurrCode", DbType="VarChar(3)")]
+		public string wSettleCurrCode
+		{
+			get
+			{
+				return this._wSettleCurrCode;
+			}
+			set
+			{
+				if ((this._wSettleCurrCode != value))
+				{
+					this._wSettleCurrCode = value;
 				}
 			}
 		}

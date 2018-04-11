@@ -78,6 +78,11 @@
                                   IsEnabled="{Binding isEnableChipCode}" SelectedValue="{Binding wChipCode}" SelectedIndex="0"/>
                         <uc:UcCompanyView Margin="0,3,0,0" DataContext="{Binding UcCompanyCurrVM}"/>
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsEnableSettleCurrCode,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="{x:Static lang:Lang.txtSettleCurrCode}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox ItemsSource="{Binding SettleCurrCodeList}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" Width="100" 
+                                  IsEnabled="{Binding IsEnableSettleCurrCode}" SelectedValue="{Binding wSettleCurrCode}" SelectedIndex="0"/>
+                    </StackPanel>
 
                     <StackPanel IsEnabled="{Binding isEnableRef}">
                         <StackPanel x:Name="spOperateRefNo" Margin="0,5,0,0">
