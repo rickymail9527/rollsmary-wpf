@@ -50,7 +50,7 @@ namespace CRM.IM.Helper {
         static XMPPHelper() {
             SetLicense();
             __server = GetWebConfigValue("XMPP_Server");
-            __port = System.Convert.ToInt32(GetWebConfigValue("XMPP_Server_Port"));
+            __port = System.Convert.ToInt32(GetWebConfigValue("XMPP_Server_Port") == "" ? "5222" : GetWebConfigValue("XMPP_Server_Port"));
         }
 
         private static string GetWebConfigValue(string pName) {
@@ -67,6 +67,10 @@ namespace CRM.IM.Helper {
 
         public static Jid GetRoomJid(string roomid) {
             return new Jid(string.Format("{0}@conference.{1}", roomid, __server));
+        }
+
+        public static string GetRoomStr(string roomid) {
+            return string.Format("{0}@conference.{1}", roomid, __server);
         }
 
 
