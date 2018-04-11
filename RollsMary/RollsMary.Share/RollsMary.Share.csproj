@@ -833,6 +833,7 @@
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
+    <Compile Include="Models\SMS\SMSAccountTypeUpDownV2Model.cs" />
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />

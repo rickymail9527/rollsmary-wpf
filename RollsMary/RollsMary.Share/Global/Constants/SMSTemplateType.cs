@@ -43,6 +43,8 @@
         public const string SMS_CUSTWINLOSS_EXIT = "SMS_CUSTWINLOSS_EXIT";
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP = "SMS_CUSTWINLOSS_GAMBLERS_TRIP";//玩家行程訊息（OP#15883）
         public const string SMS_ACCOUNTTYPE = "SMS_ACCOUNTTYPE";
+        public const string SMS_ACCOUNTTYPEUP_V2 = "SMS_ACCOUNTTYPEUP_V2";
+        public const string SMS_ACCOUNTTYPENEARLYDOWN_V2 = "SMS_ACCOUNTTYPENEARLYDOWN_V2";
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
         public const string SMS_BECOMESHAREHOLDER = "SMS_BECOMESHAREHOLDER";

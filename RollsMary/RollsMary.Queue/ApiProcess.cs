@@ -608,6 +608,40 @@ namespace RollsMary.Queue {
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "ACCOUNTTYPE_UPV2SMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long pAgentAccountTypeTranV2Rid = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentAccountTypeTranV2Rid")) {
+                                pAgentAccountTypeTranV2Rid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            } 
+                        }
+                        ProcessAccountTypeUpV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_UPV2SMS");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "ACCOUNTTYPE_NEARLYDOWNV2SMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long pAgentAccountTypeTranV2Rid = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentAccountTypeTranV2Rid")) {
+                                pAgentAccountTypeTranV2Rid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessAccountTypeNearlyDownV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_NEARLYDOWNV2SMS");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
                 case "INTRODUCEFOLLOWSTAFFSMS":
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
