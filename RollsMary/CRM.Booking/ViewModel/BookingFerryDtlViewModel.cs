@@ -2909,7 +2909,7 @@ namespace CRM.Booking.ViewModel {
 
             var result = pRtn.bData as List<GetBookingFerryTicketsAllotmentLstResult>;
             if (result?.Any() == true) {
-                foreach (var item in result.Where(item => !TicketAllotmentLst.Any(x => x.RowID == x.RowID))) {
+                foreach (var item in result.Where(item => !TicketAllotmentLst.Any(x => x.RowID == item.RowID))) {
                     var rt = new SetAllotmentTicketResult {
                         RowID = item.RowID,
                         wTicketNo = item.wTicketNo,
