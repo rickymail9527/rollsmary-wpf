@@ -37,7 +37,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,5">
                         <TextBlock Text="" Style="{StaticResource LabelStyle}" />
-                        <Button x:Name="btnCopy" Content="{x:Static lang:Lang.txtCopyLastMth}" IsEnabled="{Binding IsCopyLastMthEnabled}" Command="{Binding CopyLastMthCommand}" Padding="5" Width="100" Margin="0,0,0,0" HorizontalAlignment="Left" />
+                        <Button x:Name="btnCopy" Content="{x:Static lang:Lang.txtCopyLastMth}" IsEnabled="{Binding IsCopyLastMthEnabled}" Command="{Binding CopyLastMthCommand}" Padding="5" Width="100" Margin="0,0,0,0" HorizontalAlignment="Left"  />
                     </StackPanel>
                 </StackPanel>
                 <!--<StackPanel x:Name="spAction" Margin="10">

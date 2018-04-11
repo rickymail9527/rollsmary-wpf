@@ -27037,6 +27037,7 @@
   </data>
   <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
     <value>佣金設定表(外團)</value>
+<<<<<<< HEAD
   </data>
   <data name="wExpTranDate" xml:space="preserve">
     <value>入數日期</value>
@@ -27044,4 +27045,9 @@
   <data name="txtStockProcess" xml:space="preserve">
     <value>貨品流程</value>
   </data>
+=======
+      <value>佣金設定</value>
+    </data>
+ 
+>>>>>>> ac441e9c67fd5f3ed8e16b28ff1fd8005e67f1ef
 </root>
