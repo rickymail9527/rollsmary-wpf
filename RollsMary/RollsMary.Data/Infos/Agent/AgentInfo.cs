@@ -4445,5 +4445,61 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public List<ProcessAgentTypeImportResult> ProcessAgentTypeImport(ProcessAgentTypeImportRt pRt) {
+
+            List<ProcessAgentTypeImportResult> _result = null;
+            int? _errCode = 0;
+            string _msg = string.Empty;
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _result = _dc.ProcessAgentTypeImport(pXML, pRt.bMainCompNo, pRt.pTryRun, ref _errCode, ref _msg).ToList();
+                    //if (AcsUtils.IsOutputMessageOK(_msg, _errCode)) {
+                    //    //_msg = "OK";
+
+                    //}
+                }
+            } catch (Exception _ex) {
+                _msg = _ex.Message;
+                AcsUtils.WriteEvtLog("ProcessAgentTypeImport", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _result;
+        }
+
+        public List<GetAgentTypeImportListResult> GetAgentTypeImportList(GetAgentTypeImportListRt pRt) {
+            List<GetAgentTypeImportListResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetAgentTypeImportList(pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentAccountTypeTranV2Lst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public List<GetAgentTypeImportDtlResult> GetAgentTypeImportDtl(GetAgentTypeImportDtlRt pRt) {
+            List<GetAgentTypeImportDtlResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetAgentTypeImportDtl(pRt.pBatchNo, pRt.pAgentCodeIn, pRt.pAgentType_New, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentTypeImportDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
     }
 }

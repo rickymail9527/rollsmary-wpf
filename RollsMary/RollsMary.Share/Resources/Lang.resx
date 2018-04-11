@@ -27038,12 +27038,46 @@
   <data name="txtCAGAYAN_MustVoiceCall" xml:space="preserve">
 	  <value>卡卡灣只支援語音投注</value>
   </data>
-    <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
+  <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
     <value>介紹助理</value>
   </data>
   <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
     <value>佣金設定表(外團)</value>
+    </data>
+  <data name="txtCommissionSetting" xml:space="preserve">
       <value>佣金設定</value>
     </data>
- 
+  <data name="typeAGENTSYSIDENTIFYLST_Core" xml:space="preserve">
+    <value>戶口身份批量管理</value>
+  </data>
+  <data name="txtAgentType_Org" xml:space="preserve">
+    <value>戶口原身份</value>
+  </data>
+  <data name="txtAgentType_New" xml:space="preserve">
+    <value>戶口新身份</value>
+  </data>
+  <data name="txtValidImport" xml:space="preserve">
+    <value>可上載</value>
+  </data>
+  <data name="txtNotValidImport" xml:space="preserve">
+    <value>不可上載</value>
+  </data>
+  <data name="txtDuplicateAgentCodeIn" xml:space="preserve">
+    <value>戶口號碼重覆</value>
+  </data>
+  <data name="txtAgentCodeInNotMatch" xml:space="preserve">
+    <value>戶口號碼與戶口編號不符合</value>
+  </data>
+  <data name="txtAgentIdentifyNotMatch" xml:space="preserve">
+    <value>原跟進身份不符合資料庫</value>
+  </data>
+  <data name="txtMsgPleaseUploadAgain" xml:space="preserve">
+    <value>請先修正資料後重新上載</value>
+  </data>
+  <data name="typeAGENTSYSIDENTIFYDTL_Core" xml:space="preserve">
+    <value>戶口身份批量詳細</value>
+  </data>
+  <data name="txtClearFilter" xml:space="preserve">
+    <value>清除過濾器</value>
+  </data>
 </root>

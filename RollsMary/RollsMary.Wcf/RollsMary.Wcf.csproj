@@ -345,6 +345,7 @@
     <Content Include="ExcelTemplate\AgentMDContactNoteRPT.xlsx" />
     <Content Include="ExcelTemplate\RptMaxRollingKey.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDINFO_TEMPLATE.xlsx" />
+    <Content Include="ExcelTemplate\ExAGENTTYPEIMPORTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -444,6 +445,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentSummary_ExpTranRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentTypeImportDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentTypeRatioV2Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentWinLossByYearsRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgent_ByFollowRp.cs" />
@@ -500,6 +502,7 @@
     <Compile Include="ResponseModels\Agent\GetTeamMemberListByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetTeamMemberList_AgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsrSMSTel_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Agent\ProcessAgentTypeImportRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentContactMethodRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentFollowInfoRp.cs" />
     <Compile Include="ResponseModels\Agent\MergeRoveTranRp.cs" />
@@ -852,6 +855,7 @@
     <Compile Include="ResponseModels\Foreign\SetForeignSettleRp.cs" />
     <Compile Include="ResponseModels\Foreign\SetForeignSettleV2Rp.cs" />
     <Compile Include="ResponseModels\Foreign\SetForeignV2Rp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentTypeImportListRp.cs" />
     <Compile Include="ResponseModels\Global\BoolRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayCommRp.cs" />
     <Compile Include="ResponseModels\Global\CountRp.cs" />

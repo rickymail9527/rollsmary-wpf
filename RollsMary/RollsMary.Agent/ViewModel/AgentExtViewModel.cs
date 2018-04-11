@@ -320,7 +320,9 @@ namespace RollsMary.Agent.ViewModel {
                             wIsPatron = 'N',
                             wIsManualAgentType = 'N',
                             wMDAdjust = 100,
-                            wAgentTypeRemark = "EMPTY"
+                            wAgentTypeRemark = "EMPTY",
+                            
+
 
                         };
 
@@ -602,6 +604,7 @@ namespace RollsMary.Agent.ViewModel {
                             _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             _smsModel.pAgnetUpdateModel = _smsTmp;
                             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
                             smsModelList.Add(_smsModel);
                             BaseSetSMS(smsModelList);
                         }
