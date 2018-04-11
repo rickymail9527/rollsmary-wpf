@@ -8,7 +8,7 @@ using System.Linq;
 namespace CRM.Data.Infos.IM {
     public class IMInfo {
         private string crmConnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
-        private string openfireConnectionString = CRM.Data.Properties.Settings.Default.OpenFireConnectionString;
+        private string imConnectionString = CRM.Data.Properties.Settings.Default.IMConnectionString;
         public List<GetUserLstForIMResult> GetUserLstForIM(GetUserLstForIM_Rt pRt, ref string pMsg) {
             List<GetUserLstForIMResult> _rtnList = null;
             try {
@@ -30,7 +30,7 @@ namespace CRM.Data.Infos.IM {
             ofMessageArchive _rtn;
 
             try {
-                using (IM_ServerDataContext _dc = new IM_ServerDataContext(openfireConnectionString)) {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId).OrderByDescending(x => x.sentDate).FirstOrDefault();
                 }
@@ -47,7 +47,7 @@ namespace CRM.Data.Infos.IM {
             List<ofMessageArchive> _rtn;
 
             try {
-                using (IM_ServerDataContext _dc = new IM_ServerDataContext(openfireConnectionString)) {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId).OrderBy(x => x.sentDate).ToList();
                 }

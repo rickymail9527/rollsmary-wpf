@@ -33,7 +33,7 @@ namespace CRM.Data.DataContext
     #endregion
 		
 		public IM_ServerDataContext() : 
-				base(global::CRM.Data.Properties.Settings.Default.OpenFireConnectionString, mappingSource)
+				base(global::CRM.Data.Properties.Settings.Default.IMConnectionString, mappingSource)
 		{
 			OnCreated();
 		}

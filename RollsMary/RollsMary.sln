@@ -336,6 +336,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebApi.OpAPIPage", "RollsMary.WebApi.OpAPIPage\RollsMary.WebApi.OpAPIPage.csproj", "{3098C1E4-7ECB-438F-BD26-5EB38B39A608}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CRM.IM", "CRM.IM\CRM.IM.csproj", "{915C4DFA-AAE0-4A5A-B5A7-398FECF60F69}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C4107FA0-3B87-4B37-AC1E-D297801E9558} = {C4107FA0-3B87-4B37-AC1E-D297801E9558}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
