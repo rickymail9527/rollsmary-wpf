@@ -1,4 +1,5 @@
-﻿using CRM.IM.Model;
+﻿using CRM.IM.Helper;
+using CRM.IM.Model;
 using CRM.IM.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -48,18 +49,20 @@ namespace CRM.IM.ViewModel {
 
         public async void LoadMessageHistory() {
             var list = await Task.Factory.StartNew(() =>
-                 __xmpp.GetMessageHistoryInChatRoom(String.Format("roomchat_{0}@conference.davidchen-pc", Title.Substring(0, Title.IndexOf("-")).Trim()))
+                 __xmpp.GetMessageHistoryInChatRoom(XMPPHelper.GetRoomJid("roomchat_" + Title.Substring(0, Title.IndexOf("-")).Trim()))
             );
 
-            System.DateTime dtDateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
+            if (list != null) {
+                System.DateTime dtDateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
 
-            foreach (var msg in list) {
-                var dept = "";
-                var userid = "";
-                var name = "";
-                __xmpp.ProccessMessage(msg.toJIDResource, ref dept, ref userid, ref name);
+                foreach (var msg in list) {
+                    var dept = "";
+                    var userid = "";
+                    var name = "";
+                    __xmpp.ProccessMessage(msg.toJIDResource, ref dept, ref userid, ref name);
 
-                Xmpp_NewGroupChatMessage(new User() { UserID = userid, Dept = dept, Name = name }, msg.body, dtDateTime.AddSeconds(msg.sentDate / 1000).ToLocalTime());
+                    Xmpp_NewGroupChatMessage(new User() { UserID = userid, Dept = dept, Name = name }, msg.body, dtDateTime.AddSeconds(msg.sentDate / 1000).ToLocalTime());
+                }
             }
         }
 
