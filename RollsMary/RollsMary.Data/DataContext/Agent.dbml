@@ -6608,4 +6608,30 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCRMBookingSummaryForAgent" Method="GetCRMBookingSummaryForAgent">
+    <Parameter Name="pFilterXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetCRMBookingSummaryForAgentResult">
+      <Column Name="wBookingSource" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBookingRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wBookingType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wBookingTypeName" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wDebitDate" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wExpTranDate" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDebitCounter" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDebitAgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDebitAgentCodeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPaymentMethod" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wBookingStatus" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCurrency" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUnitPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

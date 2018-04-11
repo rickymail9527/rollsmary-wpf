@@ -19047,6 +19047,26 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingSummaryForAgentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMBookingSummaryForAgentRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFilterXMLField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFilterXML {
+            get {
+                return this.pFilterXMLField;
+            }
+            set {
+                this.pFilterXMLField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustWinLossTranListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetCustWinLossTranListRt : RollsMary.Base.BaseService.BaseListRt {
@@ -26543,6 +26563,343 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingSummaryForAgentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMBookingSummaryForAgentRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingSummaryForAgentResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMBookingSummaryForAgentResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wBookingRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingSourceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingTypeNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDebitAgentCodeDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDebitAgentCodeNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDebitCounterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDebitDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpTranDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPaymentMethodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wQuantityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wUnitPriceField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingRefNo {
+            get {
+                return this.wBookingRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingRefNoField, value) != true)) {
+                    this.wBookingRefNoField = value;
+                    this.RaisePropertyChanged("wBookingRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wBookingRid {
+            get {
+                return this.wBookingRidField;
+            }
+            set {
+                if ((this.wBookingRidField.Equals(value) != true)) {
+                    this.wBookingRidField = value;
+                    this.RaisePropertyChanged("wBookingRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingSource {
+            get {
+                return this.wBookingSourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingSourceField, value) != true)) {
+                    this.wBookingSourceField = value;
+                    this.RaisePropertyChanged("wBookingSource");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingStatus {
+            get {
+                return this.wBookingStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingStatusField, value) != true)) {
+                    this.wBookingStatusField = value;
+                    this.RaisePropertyChanged("wBookingStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingType {
+            get {
+                return this.wBookingTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingTypeField, value) != true)) {
+                    this.wBookingTypeField = value;
+                    this.RaisePropertyChanged("wBookingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingTypeName {
+            get {
+                return this.wBookingTypeNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingTypeNameField, value) != true)) {
+                    this.wBookingTypeNameField = value;
+                    this.RaisePropertyChanged("wBookingTypeName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrency {
+            get {
+                return this.wCurrencyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrencyField, value) != true)) {
+                    this.wCurrencyField = value;
+                    this.RaisePropertyChanged("wCurrency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDebitAgentCodeDisplay {
+            get {
+                return this.wDebitAgentCodeDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDebitAgentCodeDisplayField, value) != true)) {
+                    this.wDebitAgentCodeDisplayField = value;
+                    this.RaisePropertyChanged("wDebitAgentCodeDisplay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDebitAgentCodeName {
+            get {
+                return this.wDebitAgentCodeNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDebitAgentCodeNameField, value) != true)) {
+                    this.wDebitAgentCodeNameField = value;
+                    this.RaisePropertyChanged("wDebitAgentCodeName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDebitCounter {
+            get {
+                return this.wDebitCounterField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDebitCounterField, value) != true)) {
+                    this.wDebitCounterField = value;
+                    this.RaisePropertyChanged("wDebitCounter");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDebitDate {
+            get {
+                return this.wDebitDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDebitDateField, value) != true)) {
+                    this.wDebitDateField = value;
+                    this.RaisePropertyChanged("wDebitDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpTranDate {
+            get {
+                return this.wExpTranDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpTranDateField, value) != true)) {
+                    this.wExpTranDateField = value;
+                    this.RaisePropertyChanged("wExpTranDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPaymentMethod {
+            get {
+                return this.wPaymentMethodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPaymentMethodField, value) != true)) {
+                    this.wPaymentMethodField = value;
+                    this.RaisePropertyChanged("wPaymentMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wQuantity {
+            get {
+                return this.wQuantityField;
+            }
+            set {
+                if ((this.wQuantityField.Equals(value) != true)) {
+                    this.wQuantityField = value;
+                    this.RaisePropertyChanged("wQuantity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotalAmt {
+            get {
+                return this.wTotalAmtField;
+            }
+            set {
+                if ((this.wTotalAmtField.Equals(value) != true)) {
+                    this.wTotalAmtField = value;
+                    this.RaisePropertyChanged("wTotalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wUnitPrice {
+            get {
+                return this.wUnitPriceField;
+            }
+            set {
+                if ((this.wUnitPriceField.Equals(value) != true)) {
+                    this.wUnitPriceField = value;
+                    this.RaisePropertyChanged("wUnitPrice");
                 }
             }
         }
@@ -92887,6 +93244,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentTypeImportDtl", ReplyAction="http://tempuri.org/IAgentService/GetAgentTypeImportDtlResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentTypeImportDtlRp> GetAgentTypeImportDtlAsync(RollsMary.Agent.AgentService.GetAgentTypeImportDtlRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetCRMBookingSummaryForAgent", ReplyAction="http://tempuri.org/IAgentService/GetCRMBookingSummaryForAgentResponse")]
+        RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetCRMBookingSummaryForAgent", ReplyAction="http://tempuri.org/IAgentService/GetCRMBookingSummaryForAgentResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRp> GetCRMBookingSummaryForAgentAsync(RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Exist", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_ExistResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_ExistRp GetAgentSummary_Exist(RollsMary.Agent.AgentService.GetAgentSummaryRt pRt);
         
@@ -94287,6 +94650,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentTypeImportDtlRp> GetAgentTypeImportDtlAsync(RollsMary.Agent.AgentService.GetAgentTypeImportDtlRt pRt) {
             return base.Channel.GetAgentTypeImportDtlAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRt pRt) {
+            return base.Channel.GetCRMBookingSummaryForAgent(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRp> GetCRMBookingSummaryForAgentAsync(RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRt pRt) {
+            return base.Channel.GetCRMBookingSummaryForAgentAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_ExistRp GetAgentSummary_Exist(RollsMary.Agent.AgentService.GetAgentSummaryRt pRt) {

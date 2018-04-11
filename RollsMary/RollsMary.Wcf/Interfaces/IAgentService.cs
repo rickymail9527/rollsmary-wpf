@@ -1112,5 +1112,7 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeImportDtl")]
         GetAgentTypeImportDtlRp GetAgentTypeImportDtl(GetAgentTypeImportDtlRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMBookingSummaryForAgent")]
+        GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt);
     }
 }

@@ -4413,7 +4413,7 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _rtn;
         }
-		
+
         public List<GetSMSIntroduceFollowStaffTemplateTypeResult> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt, ref string pMsg) {
             List<GetSMSIntroduceFollowStaffTemplateTypeResult> _rtnList = null;
             try {
@@ -4499,6 +4499,22 @@ namespace RollsMary.Data.Infos.Agent {
                 AcsUtils.WriteEvtLog("GetAgentTypeImportDtl", _ex);
                 throw new Exception(_ex.Message);
             }
+            return _result;
+        }
+
+        public List<GetCRMBookingSummaryForAgentResult> GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt, ref string pMsg) {
+            List<GetCRMBookingSummaryForAgentResult> _result = null;
+            try {
+                using (var _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetCRMBookingSummaryForAgent(XElement.Parse(pRt.pFilterXML), pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("RollsMary.AgentInfo.GetDeptRequestRoomLst", e);
+            }
+
             return _result;
         }
     }

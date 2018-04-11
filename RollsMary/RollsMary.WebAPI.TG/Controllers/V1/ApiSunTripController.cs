@@ -29,7 +29,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
             } else {
                 try {
-                    using (TGDataContext _dc = new TGDataContext(__cs)) {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
                         SUNTrip_GetPointBalanceResult s = _dc.SUNTrip_GetPointBalance(pRt.pAgentCodeIn).ToList().FirstOrDefault();
 
                         List<GetAgentPointExp_V2Result> pLst = _dc.GetAgentPointExp_V2(s.wYearMth, s.wAgentCodeIn, "", ref _errCode, ref _msg).ToList();

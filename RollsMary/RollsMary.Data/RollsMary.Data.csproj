@@ -134,9 +134,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>AccountingDepartment.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Agent.cs">
-      <DependentUpon>Agent.dbml</DependentUpon>
-    </Compile>
     <Compile Include="DataContext\Agent.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1589,6 +1586,7 @@
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCRMBookingSummaryForAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetCreditControlAgentRt.cs" />

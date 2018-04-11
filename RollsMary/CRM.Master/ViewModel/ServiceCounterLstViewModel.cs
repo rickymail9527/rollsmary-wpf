@@ -453,15 +453,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __key2 = "";
-            __txt1 = "";
-            __statusKey3 = " ";
-
-            LoadServiceCounterData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
