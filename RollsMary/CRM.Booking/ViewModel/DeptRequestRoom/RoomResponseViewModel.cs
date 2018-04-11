@@ -2,6 +2,7 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
+using CRM.IM.Helper;
 using CRM.IM.Service;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
@@ -321,7 +322,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public async void LoadLastMessage(string requestno) {
             var xmpp = XMPPChatService.GetSingleton();
-            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(String.Format("roomchat_{0}@conference.davidchen-pc", requestno)));
+            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(XMPPHelper.GetRoomStr("roomchat_" + requestno)));
             if (msg != null) {
                 var dept = "";
                 var userid = "";
