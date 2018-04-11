@@ -146,15 +146,6 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			return ((ISingleResult<SC_GetComplaintFollowByComplaintRidResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetGrpAdviceAndReq")]
-		public ISingleResult<SC_SetGrpAdviceAndReqResult> SC_SetGrpAdviceAndReq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAdviceAndReqXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdviceAndReqXML, pTaskSheetXML, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((ISingleResult<SC_SetGrpAdviceAndReqResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetComplaintAndFollow")]
 		public ISingleResult<SC_SetComplaintAndFollowResult> SC_SetComplaintAndFollow([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pComplaintXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFollowXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
 		{
@@ -162,6 +153,15 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SC_SetComplaintAndFollowResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetGrpAdviceAndReq")]
+		public ISingleResult<SC_SetGrpAdviceAndReqResult> SC_SetGrpAdviceAndReq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAdviceAndReqXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUpdBy, pAdviceAndReqXML, pTaskSheetXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SC_SetGrpAdviceAndReqResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1757,7 +1757,7 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		}
 	}
 	
-	public partial class SC_SetGrpAdviceAndReqResult
+	public partial class SC_SetComplaintAndFollowResult
 	{
 		
 		private string _wDataSetName;
@@ -1766,7 +1766,7 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		
 		private string _wResponseType;
 		
-		public SC_SetGrpAdviceAndReqResult()
+		public SC_SetComplaintAndFollowResult()
 		{
 		}
 		
@@ -1819,7 +1819,7 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		}
 	}
 	
-	public partial class SC_SetComplaintAndFollowResult
+	public partial class SC_SetGrpAdviceAndReqResult
 	{
 		
 		private string _wDataSetName;
@@ -1828,7 +1828,7 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		
 		private string _wResponseType;
 		
-		public SC_SetComplaintAndFollowResult()
+		public SC_SetGrpAdviceAndReqResult()
 		{
 		}
 		
