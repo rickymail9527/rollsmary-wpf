@@ -2196,16 +2196,17 @@ namespace CRM.Booking.ViewModel {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "ALLOTMENTOFFERRYRECORDLST");
                 try {
                     var _rt = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
-                    _rt.pBookingFerryResult = SetBookingFerryResult(BookingFerryResult.wBookingStatus);
+                    // 刪除船票記錄，不需要保存大單，也不能影響到其他船票記錄， 只能刪除船票記錄本身
+                    //_rt.pBookingFerryResult = SetBookingFerryResult(BookingFerryResult.wBookingStatus);
                     if (TicketAllotmentLst != null) {
-                        if (new[] { "CL", "UQ", "RF" }.Contains(_rt.pBookingFerryResult.wBookingStatus.ToUpper())) {
-                            TicketAllotmentLst.Foreach(x => x.wTicketStatus = "N");
-                        }
+                        //    if (new[] { "CL", "UQ", "RF" }.Contains(_rt.pBookingFerryResult.wBookingStatus.ToUpper())) {
+                        //        TicketAllotmentLst.Foreach(x => x.wTicketStatus = "N");
+                        //    }
 
                         _rt.pAllotmentTicketResult = TicketAllotmentLst.ToArray();
                     }
 
-                    _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
+                    _rt.bActionType = ParamIn.bActionType.ToString()[0];
                     _rt.bNonceToken = __nonceGuid;
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rt.bIp = LoginInfo.wCurrentIp;
