@@ -414,10 +414,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsTicketEnable, ref __isTicketEnable, value); }
         }
 
-        private bool __isucCounterEnable = true;
-        public bool IsucCounterEnable {
-            get { return __isucCounterEnable; }
-            set { Set(() => IsucCounterEnable, ref __isucCounterEnable, value); }
+        private bool __isCounterViewEnable = true;
+        public bool IsCounterViewEnable {
+            get { return __isCounterViewEnable; }
+            set { Set(() => IsCounterViewEnable, ref __isCounterViewEnable, value); }
         }
 
         private bool __isVoucherEnable = true;
@@ -2196,16 +2196,17 @@ namespace CRM.Booking.ViewModel {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "ALLOTMENTOFFERRYRECORDLST");
                 try {
                     var _rt = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
-                    _rt.pBookingFerryResult = SetBookingFerryResult(BookingFerryResult.wBookingStatus);
+                    // 刪除船票記錄，不需要保存大單，也不能影響到其他船票記錄， 只能刪除船票記錄本身
+                    //_rt.pBookingFerryResult = SetBookingFerryResult(BookingFerryResult.wBookingStatus);
                     if (TicketAllotmentLst != null) {
-                        if (new[] { "CL", "UQ", "RF" }.Contains(_rt.pBookingFerryResult.wBookingStatus.ToUpper())) {
-                            TicketAllotmentLst.Foreach(x => x.wTicketStatus = "N");
-                        }
+                        //    if (new[] { "CL", "UQ", "RF" }.Contains(_rt.pBookingFerryResult.wBookingStatus.ToUpper())) {
+                        //        TicketAllotmentLst.Foreach(x => x.wTicketStatus = "N");
+                        //    }
 
                         _rt.pAllotmentTicketResult = TicketAllotmentLst.ToArray();
                     }
 
-                    _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
+                    _rt.bActionType = ParamIn.bActionType.ToString()[0];
                     _rt.bNonceToken = __nonceGuid;
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rt.bIp = LoginInfo.wCurrentIp;
@@ -2909,7 +2910,7 @@ namespace CRM.Booking.ViewModel {
 
             var result = pRtn.bData as List<GetBookingFerryTicketsAllotmentLstResult>;
             if (result?.Any() == true) {
-                foreach (var item in result.Where(item => !TicketAllotmentLst.Any(x => x.RowID == x.RowID))) {
+                foreach (var item in result.Where(item => !TicketAllotmentLst.Any(x => x.RowID == item.RowID))) {
                     var rt = new SetAllotmentTicketResult {
                         RowID = item.RowID,
                         wTicketNo = item.wTicketNo,
@@ -3278,7 +3279,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsCancelVisible = false;
                 IsAdditionalEnable = true;
             } else if (pBookingStatus.ToLower().Equals("dl")) {
-                IsucCounterEnable = false;
+                IsCounterViewEnable = false;
                 IsBookingEnable = false;
                 IsTicketEnable = false;
                 IsClientEnable = false;

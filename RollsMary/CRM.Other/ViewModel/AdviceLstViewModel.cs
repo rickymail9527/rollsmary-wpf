@@ -80,13 +80,8 @@ namespace CRM.Other.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __statusKey = "";
-            __typeKey = "";
-            __deptKey = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

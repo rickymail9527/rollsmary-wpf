@@ -458,7 +458,7 @@ namespace RollsMary.Agent.ViewModel {
                     wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
                     wAgentCode_Display = UcAgentCodeVM.wAgentCode_DisPlay,
                     wDeptRid = DeptRid,
-                    wDepartmentCode = Share.Global.OptionLst.DepartmentLst.Options.Where(s=>s.KeyID == DeptRid).Select(e=>e.Key).FirstOrDefault(),
+                    wDepartmentCode = Share.Global.OptionLst.DepartmentLst.Options.Where(s => s.KeyID == DeptRid).Select(e => e.Key).FirstOrDefault(),
                     wTeamRid = _NonTeamData.RowId,
                     wTeamName = _NonTeamData.wName,
                     wUpdBy = 0
@@ -622,8 +622,9 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
                                 wADAccounts = _ADAccounts
                             };
-
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                            if (team.wDepartmentCode == "DEVELOP") {
+                                _smsfollowUpdLst.Add(_smsfollowUpd);
+                            }
 
                             if ((team.wDepartmentCode == "DEVELOP" || team.wDepartmentCode == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y' && _isSendIntroduceFollowStaffSMS == false) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                                 _isSendIntroduceFollowStaffSMS = true;
@@ -636,8 +637,9 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
                                 wADAccounts = _ADAccounts
                             };
-
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                            if (team.wDepartmentCode == "DEVELOP") {
+                                _smsfollowUpdLst.Add(_smsfollowUpd);
+                            }
                         }
                     }
 
@@ -647,7 +649,9 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
+                    if (_smsfollowUpdLst.Count > 0) {
+                        await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
+                    }
                     if (_isSendIntroduceFollowStaffSMS) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                         await Task.Run(() => SendIntroduceFollowStaffSMS(UcAgentCodeVM.wAgentCodeIn));
                     }

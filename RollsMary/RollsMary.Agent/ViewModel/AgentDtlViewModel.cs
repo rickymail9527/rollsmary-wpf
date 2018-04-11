@@ -4275,7 +4275,7 @@ namespace RollsMary.Agent.ViewModel {
                                     pSmsType = "SMS_AGENT_FOLLOW_UPD",
                                     pReferRid = 0,
                                     pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                    pDepartment = "",
+                                    pDepartment = "DEVELOP",
                                     pIsMainInCharge = "N"
                                 });
 
@@ -4284,26 +4284,26 @@ namespace RollsMary.Agent.ViewModel {
                                         _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
                                         _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
                                     }
+                                    
+                                        if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
+                                            _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+											SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                                        } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
+                                            _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
+                                        }
 
-                                    if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
-                                        _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
-                                        SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
-                                    } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
-                                        _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
+                                        var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                            wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                            wType = _type,
+                                            wContent = string.Empty,
+                                            wAgentFollow = _agentFollow,
+                                            wADAccounts = _ADAccounts
+                                        };
+
+                                        //_smsfollowUpdLst.Add(_smsfollowUpd);
+									if (_ADAccounts.Count > 0) {
+                                        SendAgentFollowUpdSMS(_smsfollowUpd);
                                     }
-
-                                    var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                        wType = _type,
-                                        wContent = string.Empty,
-                                        wAgentFollow = _agentFollow,
-                                        wADAccounts = _ADAccounts
-                                    };
-
-                                    //_smsfollowUpdLst.Add(_smsfollowUpd);
-
-                                    SendAgentFollowUpdSMS(_smsfollowUpd);
-
                                 }
                             }
 

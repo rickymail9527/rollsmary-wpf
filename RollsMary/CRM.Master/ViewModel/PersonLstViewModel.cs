@@ -181,7 +181,7 @@ namespace CRM.Master.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             #region Custom Query
@@ -192,11 +192,9 @@ namespace CRM.Master.ViewModel {
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
-            #endregion
 
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
+            #endregion
         }
 
         public override void Run_SearchCommand() {
@@ -208,7 +206,7 @@ namespace CRM.Master.ViewModel {
             base.Run_SearchCommand();
         }
 
-        public override  void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = PersonData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PERSONDTL };
 
             if (IsClientSettingInfo)

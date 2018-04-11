@@ -504,10 +504,11 @@ namespace RollsMary.Agent.ViewModel {
                             "<wtxtOrgMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + UcDepartmentVM.SelectedTeamMember.wCName),
                             wADAccounts = _ADAccounts
                         };
+                        if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
+                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                        }
 
-                        _smsfollowUpdLst.Add(_smsfollowUpd);
-
-                        if((UcCopyDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcCopyDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                        if ((UcCopyDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcCopyDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                             _smsIntroduceFollowStaffAgentLst.Add(item.wAgentCodeIn);
                         }
 
@@ -528,8 +529,9 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
                                 wADAccounts = _ADAccounts
                             };
-
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                            if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
+                                _smsfollowUpdLst.Add(_smsfollowUpd);
+                            }
                         } else if (item.RecordState == "D") {
                             var _smsfollowUpd = new SMSAgentFollowUpdModel() {
                                 wAgentCodeIn = item.wAgentCodeIn,
@@ -538,12 +540,13 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
                                 wADAccounts = _ADAccounts
                             };
-
-                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                            if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
+                                _smsfollowUpdLst.Add(_smsfollowUpd);
+                            }
                         }
 
                         if ((UcDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
-                            if (OrgStaffFollowDtlList.Where(s=>s.wAgentCodeIn == item.wAgentCodeIn && s.wIsMainInCharge == 'N').Any()) {
+                            if (OrgStaffFollowDtlList.Where(s => s.wAgentCodeIn == item.wAgentCodeIn && s.wIsMainInCharge == 'N').Any()) {
                                 _smsIntroduceFollowStaffAgentLst.Add(item.wAgentCodeIn);
                             }
                         }
@@ -558,7 +561,9 @@ namespace RollsMary.Agent.ViewModel {
 
                 SetStaffFollowInfoRp _rp = await __repository.SetStaffAgentFollow(_staffFollowInfoRt);
                 if (_rp.msg == "OK") {
-                    await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
+                    if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
+                        await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
+                    }
                     await Task.Run(() => _smsIntroduceFollowStaffAgentLst.ForEach(e => SendIntroduceFollowStaffSMS(e)));//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                     base.Run_CloseCommand();
                 } else {

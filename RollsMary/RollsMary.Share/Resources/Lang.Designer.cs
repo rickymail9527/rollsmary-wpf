@@ -21755,6 +21755,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金設定.
+        /// </summary>
+        public static string txtCommissionSetting {
+            get {
+                return ResourceManager.GetString("txtCommissionSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金不足以支付消費.
         /// </summary>
         public static string txtCommNotEnoughPaidExpense {
@@ -24019,15 +24028,6 @@ namespace RollsMary.Share.Resources {
         public static string txtCRMWinLossRatio {
             get {
                 return ResourceManager.GetString("txtCRMWinLossRatio", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 房務部.
-        /// </summary>
-        public static string txtCSDeptTitle {
-            get {
-                return ResourceManager.GetString("txtCSDeptTitle", resourceCulture);
             }
         }
         
@@ -33203,15 +33203,6 @@ namespace RollsMary.Share.Resources {
         public static string txtMDDelete {
             get {
                 return ResourceManager.GetString("txtMDDelete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 市場部.
-        /// </summary>
-        public static string txtMDDeptTitle {
-            get {
-                return ResourceManager.GetString("txtMDDeptTitle", resourceCulture);
             }
         }
         
@@ -47651,6 +47642,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStockOutDepartment {
             get {
                 return ResourceManager.GetString("txtStockOutDepartment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貨品流程.
+        /// </summary>
+        public static string txtStockProcess {
+            get {
+                return ResourceManager.GetString("txtStockProcess", resourceCulture);
             }
         }
         
@@ -70185,6 +70185,15 @@ namespace RollsMary.Share.Resources {
         public static string wExpSubCode {
             get {
                 return ResourceManager.GetString("wExpSubCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入數日期.
+        /// </summary>
+        public static string wExpTranDate {
+            get {
+                return ResourceManager.GetString("wExpTranDate", resourceCulture);
             }
         }
         

@@ -24802,12 +24802,6 @@
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
     <value>酒店訂房管理</value>
   </data>
-  <data name="txtMDDeptTitle" xml:space="preserve">
-    <value>市場部</value>
-  </data>
-  <data name="txtCSDeptTitle" xml:space="preserve">
-    <value>房務部</value>
-  </data>
   <data name="txtHelpTitle" xml:space="preserve">
     <value>幫助</value>
   </data>
@@ -27036,12 +27030,21 @@
     <value>市場部系數</value>
   </data>
   <data name="txtCAGAYAN_MustVoiceCall" xml:space="preserve">
-	  <value>卡卡灣只支援語音投注</value>
+    <value>卡卡灣只支援語音投注</value>
   </data>
     <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
     <value>介紹助理</value>
   </data>
   <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
     <value>佣金設定表(外團)</value>
+  </data>  
+  <data name="txtCommissionSetting" xml:space="preserve">
+      <value>佣金設定</value>
+  </data>
+  <data name="wExpTranDate" xml:space="preserve">
+    <value>入數日期</value>
+  </data>
+  <data name="txtStockProcess" xml:space="preserve">
+    <value>貨品流程</value>
   </data>
 </root>
