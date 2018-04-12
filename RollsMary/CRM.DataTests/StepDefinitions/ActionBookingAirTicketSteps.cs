@@ -702,7 +702,7 @@ namespace CRM.DataTests.StepDefinitions {
             __ucPassengerInfoModel.GetPassengerDetailsResult.wEName = __clientData.wEName;
             __ucPassengerInfoModel.GetPassengerDetailsResult.wBirthdate = __clientData.wBirthdate;
             __ucPassengerInfoModel.GetPassengerDetailsResult.wNickname = __clientData.wNickname;
-            __ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRole = __clientData.wRoleName;
+            __ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRole = __clientData.wRole;
             __ucPassengerInfoModel.GetPassengerDetailsResult.wGender = __clientData.wGender;
             __ucPassengerInfoModel.GetPassengerDetailsResult.wExpiryDt = RollsMary.Share.Utils.Now.AddYears(3);
             // Keep original action for air ticket / heli identification
@@ -904,12 +904,12 @@ namespace CRM.DataTests.StepDefinitions {
 
         private List<GetPerson_BookingResult> LoadPerson(string wAgentCodeIn) {
             var _rt = new GetPersonRt {
-                pwAgentCodeIn = wAgentCodeIn,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = 'A',
-                pwLangCd = LoginInfo.wUsrSysLang,
-                pwIsCompanyAgentCode = false,
+                pAgentCodeIn = wAgentCodeIn,
+                pCName = null,
+                pRole = null,
+                pStatus = 'A',
+                //pLangCd = LoginInfo.wUsrSysLang,
+                //pIsCompanyAgentCode = false,
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp

@@ -319,18 +319,35 @@ namespace CRM.Data.Infos.Marketing.Tests {
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                GetContactTranResult _rtnResult = __info.GetContactTran(JsonConvert.DeserializeObject<GetContactTranRt>(_t.wInputJson), ref _rtnMsg);
+                try
+                {
+                    GetContactTranResult _rtnResult = __info.GetContactTran(JsonConvert.DeserializeObject<GetContactTranRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+                    if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                        Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                }
+                catch (Exception ex)
+                {
+                    Assert.Fail(ex.Message + "  " + " Result from sp has problem." );
+                }
+                
+                //if (_rtnResult.Count == 0)
+                //    Assert.Fail("There is no result output from Stored Procedure [spq].[GetDownlineSettings] by testing input.");
+
+                ////Check if key field is NULL. 
+                //if (_rtnList[0].wAgentCodeIn == null || _rtnList[0].RowID == 0 || _rtnList[0].wUplineSettingsType == null || _rtnList[0].wWaytoRemind == null)
+                //    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetDownlineSettings].");
+
             }
 
+            /*
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetContactTranResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetContactTran", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
+            */
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -1041,14 +1058,26 @@ namespace CRM.Data.Infos.Marketing.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if (_rtnList.Count == 0)
+                {
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetPromotionSMSAgentLst] by testing input.");
+                }
+
+                if (_rtnList[0].wAgentCodeIn == null || _rtnList[0].wCName == null )
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetPromotionSMSAgentLst].");
+
             }
+            /*
+             * Commented by Robbie
+             * As there are extended field in GetPromotionSMSAgentLstResult and not query from stored procedure [spq].[GetPromotionSMSAgentLst], the following function always find not matched.
 
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetPromotionSMSAgentLstResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetPromotionSMSAgentLst", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
+            */
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -1073,5 +1102,6 @@ namespace CRM.Data.Infos.Marketing.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
     }
 }

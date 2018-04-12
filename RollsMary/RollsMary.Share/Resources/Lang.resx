@@ -27080,4 +27080,7 @@
   <data name="txtStockProcess" xml:space="preserve">
     <value>貨品流程</value>
   </data>
+  <data name="action_DELPASSENGER_type" xml:space="preserve">
+    <value>刪除客户資料</value>
+  </data>
 </root>

@@ -7,6 +7,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace CRM.Booking.ViewModel {
     public class BookingBase : ViewModelBase {
@@ -145,7 +146,21 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ParentBookingType, ref __parentBookingType, value); }
         }
 
+        // Copy Button
+        private Visibility __isShowCopy = Visibility.Hidden;
+        public Visibility IsShowCopy {
+            get { return __isShowCopy; }
+            private set { Set(() => IsShowCopy, ref __isShowCopy, value); }
+        }
         #endregion
+
+        protected void SetCopyButtonVisible() {
+            //暂时隐藏
+            if (LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "COPY") && string.Compare(BookingStatus, "dl", true) != 0)
+                IsShowCopy = Visibility.Visible;
+            else
+                IsShowCopy = Visibility.Hidden;
+        }
 
         /// <summary>
         /// Function to show and hide Add, Edit and Delete grid buttons
