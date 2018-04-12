@@ -6673,7 +6673,13 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wFxRateDailyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wFxRateDivideField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wFxRateDivideDailyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTableTypeField;
@@ -6718,6 +6724,19 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wFxRateDaily {
+            get {
+                return this.wFxRateDailyField;
+            }
+            set {
+                if ((this.wFxRateDailyField.Equals(value) != true)) {
+                    this.wFxRateDailyField = value;
+                    this.RaisePropertyChanged("wFxRateDaily");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wFxRateDivide {
             get {
                 return this.wFxRateDivideField;
@@ -6726,6 +6745,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wFxRateDivideField.Equals(value) != true)) {
                     this.wFxRateDivideField = value;
                     this.RaisePropertyChanged("wFxRateDivide");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wFxRateDivideDaily {
+            get {
+                return this.wFxRateDivideDailyField;
+            }
+            set {
+                if ((this.wFxRateDivideDailyField.Equals(value) != true)) {
+                    this.wFxRateDivideDailyField = value;
+                    this.RaisePropertyChanged("wFxRateDivideDaily");
                 }
             }
         }

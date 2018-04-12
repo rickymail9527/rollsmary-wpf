@@ -769,12 +769,12 @@ namespace RollsMary.Settlement.ViewModel {
                 string _hideCol = "";
                 if (_data.wIsEnableDrinkRate != 'Y') {
                     VisSpEliteMemberMsg = Visibility.Collapsed;
-                    _hideCol = "11";
+                    _hideCol = "12";
                 } else {
                     _hideCol = "";
                     VisSpEliteMemberMsg = Visibility.Visible;
                 }
-                HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "12";
+                HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "13";
             }
 
             LoadCurrFxRate();
@@ -960,12 +960,12 @@ namespace RollsMary.Settlement.ViewModel {
             string _hideCol = "";
             if (string.IsNullOrEmpty(__eliteMember)) {
                 VisSpEliteMemberMsg = Visibility.Collapsed;
-                _hideCol = "11";
+                _hideCol = "12";
             } else {
                 _hideCol = "";
                 VisSpEliteMemberMsg = Visibility.Visible;
             }
-            HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "12";
+            HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "13";
 
         }
 
@@ -1203,8 +1203,10 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new SettlementCurrList() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily.ToString(),
-                    wFxRateDivide = _data.wFxRateDivideDaily.ToString(),
+                    wFxRate = _data.wFxRate.ToString(),
+                    wFxRateDivide = _data.wFxRateDivide.ToString(),
+                    wFxRateDaily = _data.wFxRateDaily.ToString(),
+                    wFxRateDivideDaily = _data.wFxRateDivideDaily.ToString(),
                     wToCurr = _data.wToCurrCode
                 });
             }
@@ -1253,8 +1255,10 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new eCurrLst() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
-                    wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRate = _data.wFxRate,
+                    wFxRateDivide = _data.wFxRateDivide,
+                    wFxRateDaily = _data.wFxRateDaily,
+                    wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
                 });
             }
