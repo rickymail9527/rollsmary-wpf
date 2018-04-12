@@ -76,10 +76,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            LoadRoomAllotmentNameData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -91,6 +89,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadRoomAllotmentNameData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -100,8 +99,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = RoomAllotmentResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTNAMEDTL };
             CreatePopup(typeof(RoomAllotmentNameDtlView), "", _param, true, ActionType.UPDATE);
-            LoadRoomAllotmentNameData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
 
@@ -351,7 +349,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadRoomAllotmentNameData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadRoomAllotmentNameData();
+                    }
+
                     break;
             }
         }

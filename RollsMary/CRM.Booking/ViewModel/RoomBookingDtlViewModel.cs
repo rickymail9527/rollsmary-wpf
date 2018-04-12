@@ -1183,17 +1183,19 @@ namespace CRM.Booking.ViewModel {
 
         protected override void PreCheckUpdateActionBar() {
             /*------- Status Management Comman Code Started ----*/
-            if (!string.IsNullOrEmpty(Status)) {
-                TypeOfBooking = BookingType.ROOM;
-                BookingStatus = Status;
-                if (RoomBookingDetailsResultData != null) {
-                    wHasClientGetKey = RoomBookingDetailsResultData.wHasClientGetKey;
-                    wHasStaffGetKey = RoomBookingDetailsResultData.wHasStaffGetKey;
-                    if (wHasStaffGetKey == 'Y' && wHasClientGetKey == 'N') {
-                        IsCounterKeyVisible = false;
+            if (!string.IsNullOrWhiteSpace(RoomBookingDetailsResultData?.wRefNo)) {
+                if (!string.IsNullOrEmpty(Status)) {
+                    TypeOfBooking = BookingType.ROOM;
+                    BookingStatus = Status;
+                    if (RoomBookingDetailsResultData != null) {
+                        wHasClientGetKey = RoomBookingDetailsResultData.wHasClientGetKey;
+                        wHasStaffGetKey = RoomBookingDetailsResultData.wHasStaffGetKey;
+                        if (wHasStaffGetKey == 'Y' && wHasClientGetKey == 'N') {
+                            IsCounterKeyVisible = false;
+                        }
                     }
+                    UpdateActionBarStausButtonHandler();
                 }
-                UpdateActionBarStausButtonHandler();
             }
             /*------- Status Management Comman Code Ended ----*/
 
@@ -1297,7 +1299,7 @@ namespace CRM.Booking.ViewModel {
                     OnDeleteAdditionalExpenseData(pParam.bData as AdditionalExpensesDetails);
                     break;
 
-                case "BOOKINGCHECKINPASSENGERLST":
+                case "ROOMBOOKINGDETAILS":
                     OnDeletePassengerInfoData(pParam.bData as GetPassengerDetailsByBookingId_BookingResult);
                     break;
             }
@@ -3357,7 +3359,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void DeletePassengerInfo(object pRecord) {
-            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "BOOKINGCHECKINPASSENGERLST");
+            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = pRecord }, "ROOMBOOKINGDETAILS");
         }
 
         private async void EditAdditonalExpenseDetails(object pRecord) {

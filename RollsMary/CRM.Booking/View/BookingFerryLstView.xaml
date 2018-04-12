@@ -91,7 +91,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Width="300" Text="{Binding wRemark}" TextWrapping="Wrap" />
+                                    <TextBlock Width="300" TextWrapping="Wrap" Text="{Binding wRemark}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -101,7 +101,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCollected}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsCollected}" IsEnabled="False" />
+                                    <CheckBox IsEnabled="False" IsChecked="{Binding wIsCollected}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -123,7 +123,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryWaived}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wWaived, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                    <CheckBox  IsEnabled="False" IsChecked="{Binding wWaived, Converter={convert:BoolYNConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

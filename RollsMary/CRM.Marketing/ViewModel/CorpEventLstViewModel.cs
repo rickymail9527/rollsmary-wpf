@@ -74,12 +74,8 @@ namespace CRM.Marketing.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __corpEventTypeKey = "";
-            __statusKey = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -91,17 +87,18 @@ namespace CRM.Marketing.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __corpEventTypeKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
             __UcPagerVM.PageNum = 1;
-            LoadData();
+
             base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = CorpEventLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CORPEVENTLST };
             CreatePopup(typeof(CorpEventDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -319,7 +316,12 @@ namespace CRM.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

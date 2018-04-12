@@ -24799,12 +24799,6 @@
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
     <value>酒店訂房管理</value>
   </data>
-  <data name="txtMDDeptTitle" xml:space="preserve">
-    <value>市場部</value>
-  </data>
-  <data name="txtCSDeptTitle" xml:space="preserve">
-    <value>房務部</value>
-  </data>
   <data name="txtHelpTitle" xml:space="preserve">
     <value>幫助</value>
   </data>
@@ -26367,5 +26361,23 @@
   </data>
   <data name="txtQueryRefNoAndSeqNo" xml:space="preserve">
     <value>乘客編號</value>
+  </data>
+  <data name="txtBooking" xml:space="preserve">
+    <value>服務預訂</value>
+  </data>
+  <data name="typeCRMDASH_BOOKING_Core" xml:space="preserve">
+    <value>服務預訂</value>
+  </data>
+  <data name="msgSMSRoomIDtPositiveNumber" xml:space="preserve">
+    <value>SMS Room ID 必須為正數</value>
+  </data>
+  <data name="wExpTranDate" xml:space="preserve">
+    <value>入數日期</value>
+  </data>
+  <data name="txtStockProcess" xml:space="preserve">
+    <value>貨品流程</value>
+  </data>
+  <data name="action_DELPASSENGER_type" xml:space="preserve">
+    <value>刪除客户資料</value>
   </data>
 </root>

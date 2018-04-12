@@ -103,12 +103,9 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadAirportData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -118,6 +115,7 @@ namespace CRM.Master.ViewModel {
             SearchStr = __spvm.GetSearchStr();
 
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadAirportData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -126,9 +124,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = AirportData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.AIRPORTDTL };
             CreatePopup(typeof(AirportDtlView), "", _param, true, ActionType.UPDATE);
-            LoadAirportData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -417,7 +413,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAirportData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadAirportData();
+                    }
+
                     break;
             }
         }

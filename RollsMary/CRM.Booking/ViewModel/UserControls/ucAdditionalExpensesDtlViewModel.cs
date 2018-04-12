@@ -78,7 +78,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 }
                 return __additionalExpensesModel;
             }
-            set { Set(() => AdditionalExpensesModel, ref __additionalExpensesModel, value); }
+            private set { Set(() => AdditionalExpensesModel, ref __additionalExpensesModel, value); }
         }
 
         private UcBookingRelatedExpTranLstViewModel __ucBookingRelatedExpTranLstVM;
@@ -187,7 +187,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => RelatedPassengerLst, ref __relatedPassengerLst, value); }
         }
 
-        private bool __isFirstLoad;
+        private bool __isFirstLoad = true;
         public bool IsFirstLoad {
             get { return __isFirstLoad; }
             set { Set(() => IsFirstLoad, ref __isFirstLoad, value); }
@@ -217,10 +217,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => IsCashTransferEnable, ref __isCashTransferEnable, value); }
         }
 
-        private bool __isEnable;
-        public bool IsEnable {
-            get { return __isEnable; }
-            set { Set(() => IsEnable, ref __isEnable, value); }
+        private bool __isDebitDateViewEnable;
+        public bool IsDebitDateViewEnable {
+            get { return __isDebitDateViewEnable; }
+            set { Set(() => IsDebitDateViewEnable, ref __isDebitDateViewEnable, value); }
         }
 
         private bool __isEnableVoucherGrid = true;
@@ -239,12 +239,6 @@ namespace CRM.Booking.ViewModel.UserControls {
         public bool IsNotCancelled {
             get { return __isNotCancelled; }
             set { Set(() => IsNotCancelled, ref __isNotCancelled, value); }
-        }
-
-        private bool __isOrderEnable;
-        public bool IsOrderEnable {
-            get { return __isOrderEnable; }
-            set { Set(() => IsOrderEnable, ref __isOrderEnable, value); }
         }
 
         private bool __isPaymentInProgress;
@@ -289,10 +283,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => IsShowRoomBookingRelatedSection, ref __isShowRoomBookingRelatedSection, value); }
         }
 
-        private bool __isucCounterEnable = true;
-        public bool IsucCounterEnable {
-            get { return __isucCounterEnable; }
-            set { Set(() => IsucCounterEnable, ref __isucCounterEnable, value); }
+        private bool __isCounterViewEnable = true;
+        public bool IsCounterViewEnable {
+            get { return __isCounterViewEnable; }
+            set { Set(() => IsCounterViewEnable, ref __isCounterViewEnable, value); }
         }
 
         private bool __isVoucherAddVisibility = true;
@@ -435,6 +429,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => SpaOptionProvider, ref __spaOptionProvider, value); }
         }
 
+        private ObservableCollection<GetSpaListResult> __spaAllLst;
+        public ObservableCollection<GetSpaListResult> SpaAllLst {
+            get { return __spaAllLst; }
+            set {
+                Set(() => SpaAllLst, ref __spaAllLst, value);
+            }
+        }
         private ObservableCollection<GetSpaListResult> __spaLst;
         public ObservableCollection<GetSpaListResult> SpaLst {
             get { return __spaLst; }
@@ -512,7 +513,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     if (IsExpenseTypeRestaurant)
                         RestaurantOption = this.RestaurantOptionProvider.RestaurantTypeLst.FirstOrDefault(item => item.Key == value.ToString());
                     else if (!IsExpenseTypeRestaurant)
-                        SpaOption = SpaOptionProvider.SpaTypeList.FirstOrDefault(item => item.Key == value.ToString());
+                        SpaOption = SpaAllLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).FirstOrDefault(obj => obj.Key == value.ToString());
                 }
             }
         }
@@ -767,65 +768,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             base.Set_ViewModel();
         }
 
-        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pRtnType != PopupResultType.Cancel) {
-                switch (pFunctionCd?.ToUpper()) {
-                    case "VOUCHERLST":
-                        ;
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             OnDeleteVoucher(pParam.bData as VoucherDetails);
-        }
-
-        private void AddVoucher(ModelBase pRtn) {
-            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
-
-            if (_voucherLst?.Count > 0) {
-                foreach (var item in _voucherLst) {
-                    var _rt = new VoucherDetails {
-                        wVoucherRid = item.RowID,
-                        wVoucherNo = item.wVoucherRefNo.ToString(),
-                        wBookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid == 0 ? AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId : AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid,
-                        wVoucherType = item.wVoucherType,
-                        wAmount = item.wVoucherValue,
-                        wServiceCounterName = item.wCounterCName,
-                        wServiceCounterRid = item.wCounterRID,
-                        wLineGrp = item.wCorporateCName ?? string.Empty,
-                        wCurrCode = item.wVoucherCurrCode,
-                        wRemark = item.wRemark,
-                        wTicketType = "ADDITIONALEXPENSES",
-                        wSeqNo = 1,
-                        wStatus = "I",
-                        wCrtDt = RollsMary.Share.Utils.Now,
-                        wCrtBy = base.UpdateUserRid ?? 0,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = RollsMary.Share.Utils.Now,
-                    };
-
-
-                    if (VoucherLst.FirstOrDefault(x => x.wVoucherRid == item.RowID) == null)
-                        VoucherLst.Add(_rt);
-                }
-
-                AdditionalExpensesModel.pVoucherLst = VoucherLst.ToList();
-            }
-        }
-
-        private void OnDeleteVoucher(VoucherDetails pVoucher) {
-            if (VoucherLst != null && pVoucher != null) {
-                VoucherLst.Remove(pVoucher);
-
-                AdditionalExpensesModel.pVoucherLst = VoucherLst.ToList();
-
-                if (ParamIn != null)
-                    ParamIn.IsDirty = true;
-            }
         }
         #endregion
 
@@ -911,6 +855,51 @@ namespace CRM.Booking.ViewModel.UserControls {
                 AddVoucher(_param);
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveAdditionalExpensesBookingFirst);
+            }
+        }
+
+        private void AddVoucher(ModelBase pRtn) {
+            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
+
+            if (_voucherLst?.Count > 0) {
+                foreach (var item in _voucherLst) {
+                    var _rt = new VoucherDetails {
+                        wVoucherRid = item.RowID,
+                        wVoucherNo = item.wVoucherRefNo.ToString(),
+                        wBookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid == 0 ? AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId : AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid,
+                        wVoucherType = item.wVoucherType,
+                        wAmount = item.wVoucherValue,
+                        wServiceCounterName = item.wCounterCName,
+                        wServiceCounterRid = item.wCounterRID,
+                        wLineGrp = item.wCorporateCName ?? string.Empty,
+                        wCurrCode = item.wVoucherCurrCode,
+                        wRemark = item.wRemark,
+                        wTicketType = "ADDITIONALEXPENSES",
+                        wSeqNo = 1,
+                        wStatus = "I",
+                        wCrtDt = RollsMary.Share.Utils.Now,
+                        wCrtBy = base.UpdateUserRid ?? 0,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wUpdDt = RollsMary.Share.Utils.Now,
+                    };
+
+
+                    if (VoucherLst.FirstOrDefault(x => x.wVoucherRid == item.RowID) == null)
+                        VoucherLst.Add(_rt);
+                }
+
+                AdditionalExpensesModel.pVoucherLst = VoucherLst.ToList();
+            }
+        }
+
+        private void OnDeleteVoucher(VoucherDetails pVoucher) {
+            if (VoucherLst != null && pVoucher != null) {
+                VoucherLst.Remove(pVoucher);
+
+                AdditionalExpensesModel.pVoucherLst = VoucherLst.ToList();
+
+                if (ParamIn != null)
+                    ParamIn.IsDirty = true;
             }
         }
 
@@ -1006,7 +995,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 StatusLst = _statusLst;
                 PaymentMethodLst = _paymentMethodLst;
                 ExpenseTypeLst = _expenseTypeLst;
-                SpaLst = _spaLst;
+                SpaAllLst = _spaLst;
+                SpaLst = new ObservableCollection<GetSpaListResult>(_spaLst.Where(obj => obj.wStatus == 'A'));
                 RestaurantSettingsLst = _restaurantSettingsLst;
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _travelAgencyList;

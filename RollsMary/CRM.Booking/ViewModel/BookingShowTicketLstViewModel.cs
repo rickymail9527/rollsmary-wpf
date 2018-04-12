@@ -230,7 +230,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM.Reset();
 
             #region Custom Query
@@ -241,11 +241,9 @@ namespace CRM.Booking.ViewModel {
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
-            #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
+            #endregion Custom Query
         }
 
         public override void Run_SearchCommand() {

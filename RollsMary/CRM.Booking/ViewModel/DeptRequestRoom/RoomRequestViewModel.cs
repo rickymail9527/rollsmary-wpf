@@ -3,7 +3,8 @@ using CRM.Booking.Helper;
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.Booking.View.DeptRequestRoom;
+using CRM.IM.Service;
+using CRM.IM.View;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
@@ -263,25 +264,25 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
             // 如果輸入了需求編號，其它Filter全部清空
-            var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
-            if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
-                this.FilterLst.Where(item => item.Name != "RequestNo").Foreach(item => item.Clearup());
+            //var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
+            //if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
+            //    this.FilterLst.Where(item => item.Name != "RequestNo").Foreach(item => item.Clearup());
+            //} else {
+            var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
+            if (dateFilter.DateType == DateType.Day) {
+                this.__eventStartDate = null;
+                if (dateFilter.SelectedDate == null)
+                    dateFilter.SelectedDate = this.SelectedDate;
+                else
+                    this.SelectedDate = dateFilter.SelectedDate ?? DateTime.Now.Date;
             } else {
-                var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
-                if (dateFilter.DateType == DateType.Day) {
-                    this.__eventStartDate = null;
-                    if (dateFilter.SelectedDate == null)
-                        dateFilter.SelectedDate = this.SelectedDate;
-                    else
-                        this.SelectedDate = dateFilter.SelectedDate ?? DateTime.Now.Date;
-                } else {
-                    var startDate = dateFilter.StartDate ?? DateTime.Now.Date;
-                    if (this.__eventStartDate != startDate) {
-                        this.__eventStartDate = startDate;
-                        this.SelectedDate = startDate;
-                    }
+                var startDate = dateFilter.StartDate ?? DateTime.Now.Date;
+                if (this.__eventStartDate != startDate) {
+                    this.__eventStartDate = startDate;
+                    this.SelectedDate = startDate;
                 }
             }
+            //}
 
             this.PageVM.PageNum = 1;
         }
@@ -378,7 +379,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 var _wCountryCode = roomRequest.FollowedStaffTelCountryCd;
 
 
-                this.ClickToDial(_wAgentCodeIn, _wMainCompNo, _wTelExt_In, _wTel, _wTelExt_Out, _wCountryCode);
+                this.ClickToDial(_wAgentCodeIn, _wMainCompNo, _wTelExt_Out, _wTelExt_In, _wTel, _wCountryCode);
             }
         }
 
@@ -409,11 +410,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         if (string.IsNullOrEmpty(pCountryCode)) {
                             if (_wTel.Contains("-")) {
                                 pCountryCode = _wTel.Substring(0, _wTel.IndexOf('-'));
-
-                                if (pCountryCode != null)
-                                    pCountryCode = pCountryCode.Replace("+", "");
                             }
                         }
+
+                        if (pCountryCode != null)
+                            pCountryCode = pCountryCode.Replace("+", "").Trim();
 
                         var _oldGuid = (pAgentCodeIn == __dailAgentCodeIn ? __dailGuid : string.Empty) ?? string.Empty;
                         var _repository = new IVRRepository();
@@ -426,7 +427,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 pTelExt_Out = pTelExt_Out,
                                 pTelExt_In = pTelExt_In,
                                 pCountryCode = pCountryCode,
-                                pTel = pTel
+                                pTel = pTel,
+                                bIp = LoginInfo.wCurrentIp
                             };
 
                             _rp = _repository.SetAPIClickToDial(_rt);
@@ -438,13 +440,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 pTelExt_Out = pTelExt_Out,
                                 pTelExt_In = pTelExt_In,
                                 pCountryCode = pCountryCode,
-                                pTel = pTel
+                                pTel = pTel,
+                                bIp = LoginInfo.wCurrentIp
                             };
 
                             _rp = _repository.SetAPIRedial(_rt);
                         }
 
-                        if (_rp?.data?.status?.ToUpper() == "OK") {
+                        if (string.Compare(_rp?.data?.status, "OK", true) == 0) {
 
                         } else {
                             string _errMsg = "";
@@ -455,7 +458,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             if (!string.IsNullOrWhiteSpace(_rp?.data?.error))
                                 _errMsg += "\r\n" + _rp.data.error;
 
-                            MessageBox.Show(Lang.txtDial + Lang.msgErrFail + "(" + _wTel + ")" + _errMsg);
+                            _errorMsg = Lang.txtDial + Lang.msgErrFail + "(" + _wTel + ")" + _errMsg;
                         }
                     }
                 },
@@ -463,7 +466,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     if (!string.IsNullOrWhiteSpace(_errorMsg)) {
                         ShowMessage(DialogType.Caution, _errorMsg);
                     } else {
-
+                        ShowMessage(DialogType.Information, Lang.txtDialing);
                     }
                 },
                 e => {
@@ -478,6 +481,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 switch (filter.Name) {
                     case "Region":
                         filter.SelectedItem = null;
+                        break;
+                    case "Hotel":
+                        this.RemoveFilter(this.FilterLst.FirstOrDefault(item => item.Name == "HotelRoom"));
                         break;
                     default:
                         break;
@@ -504,6 +510,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         filter.ItemLst = Helper.OptionLst.HotelLst.Get(regionFilter?.SelectedItem?.Key);
                         break;
                     case "HotelRoom":
+                        this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "Hotel"));
                         var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
                         filter.ItemLst = HotelRoomLst.Get(hotelFilter?.SelectedItem?.KeyID ?? 0);
                         break;
@@ -536,7 +543,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void SetEvent(Option @event) {
             var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
-            if (string.IsNullOrWhiteSpace(@event?.Key)) {
+            if (@event?.Key.TryParse<long>() <= 0) {
                 dateFilter.StartDate = null;
                 dateFilter.EndDate = null;
                 dateFilter.DateType = DateType.Day;
@@ -596,9 +603,25 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             if (wechat == null) {
                 wechat = new WeChatWindow();
-                wechat.Closed += (sender, e) => wechat = null;
-                wechat.Show();
+                wechat.Closed += (sender, e) => {
+                    var _xmpp = XMPPChatService.GetSingleton();
+                    _xmpp.ExitRoom();
+                    roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
+                    wechat = null;
+                };
+                var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
+                Messenger.Default.Send<string>(title, "WeChat_Title");
+                var xmpp = XMPPChatService.GetSingleton();
+                var dept_crm = SysInfo.Department
+                    .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                    .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+                //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
+                xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
+                //if (LoginInfo.wUserId != "testxmpp") {
+                //    xmpp.Invite("testxmpp", title);
+                //}
 
+                wechat.Show();
             }
         }
         #endregion
@@ -636,10 +659,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private async void LoadData(RoomRequestModel<RoomResponseViewModel> roomRequest, long pDeptRequestRid, char? pActionType = null) {
-            var _drp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid));
-            if (_drp?.msg == "OK") {
-                if (_drp.wLst?.Length > 0) {
-                    this.ConvertToRoomRequestModel(ref roomRequest, _drp.wLst.First());
+            var _rp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid));
+            if (_rp?.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    this.ConvertToRoomRequestModel(ref roomRequest, _rp.wLst.First());
 
                     // 如果是 Add, 自動打開Response，否則保存原來的狀態
                     if (pActionType == 'I')
@@ -648,7 +671,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _drp.msg));
+                ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _rp.msg));
             }
         }
 
@@ -671,7 +694,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void LoadData() {
-            this.LoadData(this.FilterLst.Select(item => item.ToString()).ToArray());
+            string[] filter = null;
+            var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
+            if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
+                filter = new[] { reqNoFilter.ToString() };
+            } else {
+                filter = this.FilterLst.Select(item => item.ToString()).ToArray();
+            }
+
+            this.LoadData(filter);
         }
 
         private void LoadData(string[] filters) {
@@ -778,7 +809,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private ObservableCollection<Option> LoadEventData() {
-            var _lst = new ObservableCollection<Option> { new Option { Key = string.Empty, Title = Lang.txtNormalTitle } };
+            var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = Lang.txtNormalTitle } };
 
             var _rt = new GetEventCalendarSummaryRt {
                 pDeptCd = this.__deptCd,

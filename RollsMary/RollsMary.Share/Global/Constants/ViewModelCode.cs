@@ -119,7 +119,7 @@
         public const string BOOKINGRESTAURANTDETAIL = "BOOKINGRESTAURANTDETAIL";
         public const string BOOKINGRESTAURANTLIST = "BOOKINGRESTAURANTLIST";
 
-        public const string SERVICEBOOKINGLST = "SERVICEBOOKINGLST";
+        public const string BOOKINGLST = "BOOKINGLST";
 
         public const string AIRTICKETPASSENGERINFOLST = "AIRTICKETPASSENGERINFOLST";
         public const string AIRTICKETPASSENGERINFODTL = "AIRTICKETPASSENGERINFODTL";
@@ -1084,6 +1084,8 @@
 
         //Stock Inventory Query
         public const string STOCKINVENTORYLST = "STOCKINVENTORYLST";
+
+        public const string STOCKINVENTORYDETAILLST = "STOCKINVENTORYDETAILLST";
 
         public const string UCIMAGE = "UCIMAGE";
 

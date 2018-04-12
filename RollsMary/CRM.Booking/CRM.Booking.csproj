@@ -31,6 +31,14 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CRM_git\RollsMary\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CRM_git\RollsMary\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.WPF">
       <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
     </Reference>
@@ -120,7 +128,6 @@
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
     <Compile Include="Model\DeptRequestRoom\CalendarModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
-    <Compile Include="Model\DeptRequestRoom\MessageModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RoomRequestModel.cs" />
@@ -192,7 +199,6 @@
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomResponseViewModel.cs" />
-    <Compile Include="ViewModel\DeptRequestRoom\WeChatWindowViewModel.cs" />
     <Compile Include="ViewModel\TravelAgencyInvoiceLstViewModel.cs" />
     <Compile Include="ViewModel\BookingRestaurantDtlViewModel.cs" />
     <Compile Include="ViewModel\BookingRestaurantLstViewModel.cs" />
@@ -244,7 +250,6 @@
     <Compile Include="ViewModel\RoomAllotmentDailyRecordLstViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostDtlViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostLstViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\ServiceBookingLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAdditionalExpensesDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAirTicketRouteDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCashTransferViewModel.cs" />
@@ -290,9 +295,6 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestView.xaml.cs">
       <DependentUpon>RoomRequestView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\DeptRequestRoom\WeChatWindow.xaml.cs">
-      <DependentUpon>WeChatWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TravelAgencyInvoiceLstView.xaml.cs">
       <DependentUpon>TravelAgencyInvoiceLstView.xaml</DependentUpon>
@@ -441,9 +443,6 @@
     <Compile Include="View\UpdateFerryHelicopterTicketsCostLstView.xaml.cs">
       <DependentUpon>UpdateFerryHelicopterTicketsCostLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\ServiceBookingLstView.xaml.cs">
-      <DependentUpon>ServiceBookingLstView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\UserControls\UcAdditionalExpensesDtlView.xaml.cs">
       <DependentUpon>UcAdditionalExpensesDtlView.xaml</DependentUpon>
     </Compile>
@@ -474,6 +473,10 @@
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
       <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CRM.IM\CRM.IM.csproj">
+      <Project>{915c4dfa-aae0-4a5a-b5a7-398fecf60f69}</Project>
+      <Name>CRM.IM</Name>
     </ProjectReference>
     <ProjectReference Include="..\CRM.Share\CRM.Share.csproj">
       <Project>{87098CEB-7031-4009-B15C-97F1E3640D3C}</Project>
@@ -550,10 +553,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\DeptRequestRoom\ShareSkin.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\DeptRequestRoom\WeChatWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -752,10 +751,6 @@
     <Page Include="View\UpdateFerryHelicopterTicketsCostLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\UserControls\ServiceBookingLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcAdditionalExpensesDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>

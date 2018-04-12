@@ -3648,8 +3648,8 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-		
-		public GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+
+        public GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
             GetAgentAccountTypeTranV2LstRp _rp = new GetAgentAccountTypeTranV2LstRp();
 
             string _msg = String.Empty;
@@ -3662,6 +3662,22 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt) {
+            var _rp = new GetCRMBookingSummaryForAgentRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new AgentInfo();
+                _rp.wLst = _info.GetCRMBookingSummaryForAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.wLst = null;
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
             }
 
             return _rp;

@@ -100,6 +100,7 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, PublicKeyToken=null" />
     <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
@@ -147,6 +148,7 @@
     <Compile Include="Model\Extend\GetGroupMarkerSetResult.cs" />
     <Compile Include="Model\Extend\GetRoveListResult.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
+    <Compile Include="Model\FilterModel.cs" />
     <Compile Include="Model\GetAgentAuthByCodeInResult.cs" />
     <Compile Include="Model\GetCustomerAgentCodeInResult.cs" />
     <Compile Include="Model\IDataService.cs" />
@@ -190,6 +192,7 @@
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentCommentViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentHabitViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentMeetUpViewModel.cs" />
+    <Compile Include="ViewModel\CRMDashboard\CRMDashboardBookingViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardViewModel.cs" />
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
@@ -290,6 +293,9 @@
     </Compile>
     <Compile Include="View\CRMDashboard\CRMDashboardAgentMeetUpView.xaml.cs">
       <DependentUpon>CRMDashboardAgentMeetUpView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CRMDashboard\CRMDashboardBookingView.xaml.cs">
+      <DependentUpon>CRMDashboardBookingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CRMDashboard\CRMDashboardView.xaml.cs">
       <DependentUpon>CRMDashboardView.xaml</DependentUpon>
@@ -491,6 +497,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\CRMDashboard\CRMDashboardBookingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\CRMDashboard\CRMDashboardView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -673,30 +683,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1119.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1120.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1123.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService12.xsd">
@@ -1063,6 +1049,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCRMAgentSMSPreferenceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCRMBookingSummaryForAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCustBlackListListRp.datasource">

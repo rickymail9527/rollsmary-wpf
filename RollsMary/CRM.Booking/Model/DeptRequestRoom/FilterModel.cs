@@ -14,6 +14,11 @@ namespace CRM.Booking.Model {
             this.Sort = sort;
         }
 
+        public bool IsNull => string.IsNullOrWhiteSpace(this.ToString());
+
+        // 是否忽略此條件
+        public bool Inorge { get; set; }
+
         // Filter名稱
         public string Name { get; }
         // Filter類型
@@ -108,22 +113,27 @@ namespace CRM.Booking.Model {
 
         public override string ToString() {
             string _result = string.Empty;
-            switch (this.FilterType) {
-                case FilterType.TextBox:
-                    _result = string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
-                    break;
-                case FilterType.ComboBox:
-                    _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
-                    break;
-                case FilterType.Date:
-                    string dateFormat = "yyyy-MM-dd";
-                    _result = (this.DateType == DateType.Day && this.SelectedDate != null) ? string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat)) : null;
-                    break;
-                case FilterType.AutoCompleteTextBox:
-                    _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
-                    break;
-                default:
-                    break;
+            if (!Inorge) {
+                switch (this.FilterType) {
+                    case FilterType.TextBox:
+                        _result = string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
+                        break;
+                    case FilterType.ComboBox:
+                        _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+                        break;
+                    case FilterType.Date:
+                        string dateFormat = "yyyy-MM-dd";
+                        if (this.DateType == DateType.Day)
+                            _result = this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat));
+                        else if (this.DateType == DateType.Range)
+                            _result = this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(dateFormat), this.EndDate?.ToString(dateFormat));
+                        break;
+                    case FilterType.AutoCompleteTextBox:
+                        _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+                        break;
+                    default:
+                        break;
+                }
             }
 
             return _result;

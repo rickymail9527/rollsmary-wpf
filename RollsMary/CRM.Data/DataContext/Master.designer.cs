@@ -217,13 +217,6 @@ namespace CRM.Data.DataContext.MasterDataContext
 			return ((ISingleResult<GetNonTeamMemberListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetShiftPeriodByDepartment")]
-		public ISingleResult<GetShiftPeriodByDepartmentResult> GetShiftPeriodByDepartment([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pwDepartment)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwDepartment);
-			return ((ISingleResult<GetShiftPeriodByDepartmentResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="CRMspq.GetTeamMemberList")]
 		public ISingleResult<GetTeamMemberListResult> GetTeamMemberList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTeamRid)
 		{
@@ -1069,6 +1062,13 @@ namespace CRM.Data.DataContext.MasterDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SetEventResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetShiftPeriodByDepartment")]
+		public ISingleResult<GetShiftPeriodByDepartmentResult> GetShiftPeriodByDepartment([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pwDepartment)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwDepartment);
+			return ((ISingleResult<GetShiftPeriodByDepartmentResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5553,68 +5553,6 @@ namespace CRM.Data.DataContext.MasterDataContext
 				if ((this._wDept != value))
 				{
 					this._wDept = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetShiftPeriodByDepartmentResult
-	{
-		
-		private long _RowID;
-		
-		private string _wDepartmentCd;
-		
-		private string _wName;
-		
-		public GetShiftPeriodByDepartmentResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartmentCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wDepartmentCd
-		{
-			get
-			{
-				return this._wDepartmentCd;
-			}
-			set
-			{
-				if ((this._wDepartmentCd != value))
-				{
-					this._wDepartmentCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
 				}
 			}
 		}
@@ -34681,6 +34619,86 @@ namespace CRM.Data.DataContext.MasterDataContext
 				if ((this._wBookingEndDate != value))
 				{
 					this._wBookingEndDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetShiftPeriodByDepartmentResult
+	{
+		
+		private long _RowID;
+		
+		private string _wDepartmentCd;
+		
+		private string _wName;
+		
+		private char _wStatus;
+		
+		public GetShiftPeriodByDepartmentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartmentCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDepartmentCd
+		{
+			get
+			{
+				return this._wDepartmentCd;
+			}
+			set
+			{
+				if ((this._wDepartmentCd != value))
+				{
+					this._wDepartmentCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
 				}
 			}
 		}

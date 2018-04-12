@@ -88,13 +88,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __txt1 = "";
-            __txt2 = "";
-            __statusKey1 = " ";
-            LoadTicketCollectionPointData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -109,6 +104,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
             __statusKey1 = __spvm.UcList1VM.Key;
@@ -123,9 +119,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(TicketCollectionPointDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadTicketCollectionPointData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -406,7 +400,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadTicketCollectionPointData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadTicketCollectionPointData();
+                    }
+
                     break;
             }
         }

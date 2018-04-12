@@ -82,6 +82,7 @@ namespace CRM.Booking.ViewModel {
         private GetTicketCollectionResult __oldTicketCollectionResult;
         private ObservableCollection<SeteVoucherResult> __oldVoucherLst;
         private GetShow_BookingResult[] __shows;
+        private ObservableCollection<Option> __allShowLst;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -1064,16 +1065,6 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
 
-            if (ActionBookingShowTicketResultData?.pBookingShowTicketResult != null) {
-                /*------- Status Management Comman Code Started ----*/
-                IsCollected = ActionBookingShowTicketResultData.pTicketCollectionResult?.wIsCollected?.ToLower() == "true";
-
-                TypeOfBooking = BookingType.SHOWTICKET;
-                BookingStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
-                UpdateActionBarStausButtonHandler();
-                /*------- Status Management Comman Code Ended ----*/
-            }
-
             if (ActionBookingShowTicketResultData?.pBookingShowTicketResult?.wTravelAgencyRid > 0) {
                 var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicTravelAgencyLst(isIncludeTerminate: true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == ActionBookingShowTicketResultData.pBookingShowTicketResult.wTravelAgencyRid.ToString());
@@ -1089,6 +1080,8 @@ namespace CRM.Booking.ViewModel {
 
             base.Preload();
 
+            this.PreCheckUpdateActionBar();
+
             UcStrCounterAndAccountVM.IsInitState = false;
             this.IsFirstLoad = false;
             this.IsInitState = false;
@@ -1096,22 +1089,19 @@ namespace CRM.Booking.ViewModel {
         }
 
         protected override void PreCheckUpdateActionBar() {
+            if (!string.IsNullOrWhiteSpace(BookingResultData?.wRefNo)) {
+                if (ActionBookingShowTicketResultData.pTicketCollectionResult != null) {
+                    /*------- Status Management Comman Code Started ----*/
+                    IsCollected = ActionBookingShowTicketResultData.pTicketCollectionResult?.wIsCollected?.ToLower() == "true";
 
-            if (ActionBookingShowTicketResultData.pTicketCollectionResult != null) {
-                /*------- Status Management Comman Code Started ----*/
-                if (TicketCollectionResultData?.wIsCollected == null)
-                    IsCollected = false;
-                else
-                    IsCollected = true;
-
-                TypeOfBooking = BookingType.SHOWTICKET;
-                BookingStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
-                /*------- Status Management Comman Code Ended ----*/
+                    TypeOfBooking = BookingType.SHOWTICKET;
+                    BookingStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
+                    UpdateActionBarStausButtonHandler();
+                    /*------- Status Management Comman Code Ended ----*/
+                }
             }
 
             base.PreCheckUpdateActionBar();
-            base.Set_CommandEnable();
-            base.Set_CommandVisibilty();
         }
 
         public override bool Before_CloseCommand() {
@@ -1537,6 +1527,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadShows() {
             var _showLst = new ObservableCollection<Option>();
+            __allShowLst = new ObservableCollection<Option>();
 
             var _rt = new GetShowRt() {
                 pwName = "",
@@ -1550,7 +1541,8 @@ namespace CRM.Booking.ViewModel {
             var _rp = __repository.GetShow(_rt);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 this.__shows = _rp.wLst;
-                _showLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+                _showLst.AddRange(_rp.wLst.Where(obj => obj.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+                __allShowLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
             }
 
             return _showLst;
@@ -2555,8 +2547,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.RowID = pBookingShowTicketResult.RowID;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingRid = pBookingShowTicketResult.wBookingRid;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowRid = pBookingShowTicketResult.wShowRid;
-                if (ShowLst != null && ShowLst.Count > 0 && pBookingShowTicketResult.wShowRid > 0) {
-                    SelectedShow = ShowLst.Where(obj => obj.Key == pBookingShowTicketResult.wShowRid.ToString()).FirstOrDefault();
+                if (__allShowLst?.Count > 0 && pBookingShowTicketResult.wShowRid > 0) {
+                    SelectedShow = __allShowLst.Where(obj => obj.Key == pBookingShowTicketResult.wShowRid.ToString()).FirstOrDefault();
                 }
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo = pBookingShowTicketResult.wOrderNo;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wSupplier = string.IsNullOrWhiteSpace(pBookingShowTicketResult.wSupplier) ? string.Empty : pBookingShowTicketResult.wSupplier;

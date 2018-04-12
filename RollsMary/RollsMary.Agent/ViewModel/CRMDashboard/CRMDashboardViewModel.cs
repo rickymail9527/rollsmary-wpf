@@ -64,6 +64,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 __CRMDashboardAgentDocumentViewModel.Cleanup();
             }
 
+            if (__CRMDashboardBookingViewModel != null) {
+                __CRMDashboardBookingViewModel.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CRMDashboardViewModel>(TypeKey);
@@ -299,6 +303,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool _IsShowAgentCalendarDtl = false;
         public bool IsShowAgentCalendarDtl { get { return _IsShowAgentCalendarDtl; } set { Set(() => IsShowAgentCalendarDtl, ref _IsShowAgentCalendarDtl, value); } }
 
+        private bool __IsShowBooking;
+        public bool IsShowBooking { get { return __IsShowBooking; } set { Set(() => IsShowBooking, ref __IsShowBooking, value); } }
+
+        private bool __IsShowBookingDtl = false;
+        public bool IsShowBookingDtl { get { return __IsShowBookingDtl; } set { Set(() => IsShowBookingDtl, ref __IsShowBookingDtl, value); } }
+
         private CRMDashboardAgentIdentityViewModel __CRMDashboardAgentIdentityViewModel;
         public CRMDashboardAgentIdentityViewModel CRMDashboardAgentIdentityViewModel {
             get {
@@ -311,6 +321,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             get {
                 return __CRMDashboardAgentCalendarViewModel;
             }
+        }
+
+        private CRMDashboardBookingViewModel __CRMDashboardBookingViewModel;
+        public CRMDashboardBookingViewModel CRMDashboardBookingViewModel {
+            get { return __CRMDashboardBookingViewModel; }
         }
 
         private CRMDashboardAgentAchieveViewModel __CRMDashboardAgentAchieveViewModel;
@@ -677,6 +692,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case "CRMDASH_AGENTCUSTOMER":
                 case "CRMDASH_AGENTDOCUMENT":
                 case "CRMDASH_AGENTCALENDAR":
+                case "CRMDASH_BOOKING":
 
                     __Authorized = Authorized;
 
@@ -767,6 +783,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsShowAgentCustomer = Check_RoleFunction("VIEW", "CRMDASH_AGENTCUSTOMER");
             IsShowAgentDocument = Check_RoleFunction("VIEW", "CRMDASH_AGENTDOCUMENT");
             IsShowAgentCalendar = Check_RoleFunction("VIEW", "CRMDASH_AGENTCALENDAR");
+            IsShowBooking = Check_RoleFunction("VIEW", "CRMDASH_BOOKING");
 
         }
         private void Check_Detail(string DetailTitle) {
@@ -829,6 +846,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     break;
                 case "CRMDASH_AGENTCALENDAR":
                     result = IsShowAgentCalendarDtl;
+                    break;
+                case "CRMDASH_BOOKING":
+                    result = IsShowBookingDtl;
                     break;
 
             }
@@ -995,6 +1015,18 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         CRMDashboardAgentCalendarViewModel.Load_Agent_Calendar();
                         RaisePropertyChanged("CRMDashboardAgentCalendarViewModel");
                     }
+                    break;
+                case "CRMDASH_BOOKING":
+                    IsShowBookingDtl = !IsShowBookingDtl;
+                    if (IsShowBookingDtl) {
+                        if (__CRMDashboardBookingViewModel == null) {
+                            __CRMDashboardBookingViewModel = new CRMDashboardBookingViewModel(__repository, AgentSummaryData.wAgentCodeIn) { TypeKey = TypeKey };
+                            RaisePropertyChanged("CRMDashboardBookingViewModel");
+                        }
+
+                        CRMDashboardBookingViewModel.OnSearchCommand();
+                    }
+
                     break;
 
             }
