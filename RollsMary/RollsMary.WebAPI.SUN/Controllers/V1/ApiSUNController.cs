@@ -784,7 +784,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             switch (type) {
                 case "NETPOINT":
                     _sharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare).Value;
+                    _nonSharePoints = list.Where(r => r.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).Value;
                     break;
                 case "POINT":
                     _sharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_Share).Value;
@@ -1065,7 +1065,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
                         List<AgentNetPointInHKD> _result = (from o in _resultLst
                                                             group o by new { o.wType, o.wAgentCodeIn, o.wCurrCode } into g
-                                                            where g.Key.wType == "SHARE_POINT_REMAIN"
+                                                            where g.Key.wType == "SHARE_POINT_REMAIN" || g.Key.wType == "NON_SHARE_REMAIN"
                                                             select new AgentNetPointInHKD() {
                                                                 agent_codein = g.Key.wAgentCodeIn,
                                                                 currency_code = "HKD",
