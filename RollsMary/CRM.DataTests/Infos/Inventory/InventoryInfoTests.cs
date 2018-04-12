@@ -471,13 +471,25 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-            }
 
+                if (_rtnList.Count == 0)
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetPurchase] by testing input.");
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].RowID == 0 || _rtnList[0].RecordState == null || _rtnList[0].wAgentCodeIn == null || _rtnList[0].wCurrCode == null || _rtnList[0].wType == null || _rtnList[0].wPurchaseStatus == null)
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetPurchase].");
+
+
+            }
+            /*
+             * Commented by Robbie.
+             * There are extended class in GetPurchaseRt. Those fields will be field by C# after sp result.
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetPurchaseResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetPurchase", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+                */
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
@@ -495,12 +507,16 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }
 
+            /*
+             * Commented by Robbie.
+             * There are extended class in GetPurchaseDtlResult. Those fields will be field by C# after sp result.
+             * 
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetPurchaseDtlResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetPurchaseDtl", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
+            */
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -628,14 +644,25 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if (_rtnList.Count == 0)
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetStockAdjustmentDtlLst] by testing input.");
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].RecordState == null || _rtnList[0].RowID == 0 || _rtnList[0].wItemRid == 0 || _rtnList[0].wStockAdjustmentRid == 0 || _rtnList[0].wItemRid == 0)
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetStockAdjustmentDtlLst].");
+
             }
 
+            /*
+             * Commented by Robbie.
+             * There are extended class in GetStockAdjustmentDtlLstResult. Those fields will be field by C# after sp result.
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockAdjustmentDtlLstResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockAdjustmentDtlLst", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
+            */
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -745,14 +772,24 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if (_rtnList.Count == 0)
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetStockAdjustmentItemLst] by testing input.");
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].RecordState == null || _rtnList[0].RowID == 0 || _rtnList[0].wBatchNo == null || _rtnList[0].wStockAdjustmentDtlRid == 0)
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetStockAdjustmentItemLst].");
+
+
             }
 
+            /*
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockAdjustmentItemLstResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockAdjustmentItemLst", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
+            */
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -1030,11 +1067,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }
 
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockMovementDtlLstResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementDtlLst", "CRM"), new List<string>());
-
-            if (_mismatchColList.Count() > 0)
-                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
@@ -1050,13 +1082,23 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if (_rtnList.Count == 0)
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetStockMovementItem] by testing input.");
+
+                //Check if key field is NULL.
+                if (_rtnList[0].RowID == 0 || _rtnList[0].RecordState == null || _rtnList[0].wStockMovementDtlRid == 0 || _rtnList[0].wPurchaseRid == 0 )
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetStockMovementItem].");
+
             }
 
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockMovementItemResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementItem", "CRM"), new List<string>());
+            List<string> _mismatchColList = Func.CompareStoredProcedureResultSetToType(RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementItem", "CRM"), Func.GetModelTypeStringList(typeof(GetStockMovementItemResult)));
+
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockMovementItemResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementItem", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
-                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+                Assert.Fail("Stored procedure excessing: " + String.Join(", ", _mismatchColList.ToArray()));
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
@@ -1072,10 +1114,21 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+
+                if (_rtnList.Count == 0)
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetStockMovementItemLst] by testing input.");
+
+                //Check if key field is NULL.
+                if (_rtnList[0].RowID == 0 || _rtnList[0].RecordState == null || _rtnList[0].wStockMovementDtlRid == 0 || _rtnList[0].wPurchaseRid == 0)
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetStockMovementItemLst] by testing input.");
+
             }
 
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockMovementItemLstResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementItemLst", "CRM"), new List<string>());
+            List<string> _mismatchColList = Func.CompareStoredProcedureResultSetToType(RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementItemLst", "CRM"),
+                Func.GetModelTypeStringList(typeof(GetStockMovementItemLstResult)));
+
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockMovementItemLstResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockMovementItemLst", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));

@@ -39,14 +39,22 @@ namespace CRM.Data.Infos.Agent.Tests {
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-            }
 
+                if (_rtnList.Count == 0)
+                    Assert.Fail("There is no result output from Stored Procedure [spq].[GetDownlineSettings] by testing input.");
+
+                //Check if key field is NULL. 
+                if (_rtnList[0].wAgentCodeIn == null || _rtnList[0].RowID == 0 || _rtnList[0].wUplineSettingsType == null || _rtnList[0].wWaytoRemind == null )
+                    Assert.Fail("There are some key field(s) in the output result from Stored Procedure [spq].[GetDownlineSettings].");
+
+            }
+            /*
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetDownlineSettingsResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetDownlineSettings", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
+            */
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
