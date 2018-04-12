@@ -354,6 +354,7 @@ namespace CRM.Share.ViewModel {
             try {
                 bool isNoError = SaveResults();
                 if (isNoError) {
+                    ParamIn.bData = UnqualifiedResultData;
                     Run_CloseCommand();
                 }
             } catch (Exception ex) {

@@ -497,6 +497,29 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt) {
+            var response = new GetRptPointsTradingRp();
+            try {
+                string msg;
+                var info = new OtherInfo();
+                response.pData = info.GetRptPointsTrading(pRt, out msg);
+                response.msg = msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptPointsTrading", _re, _exParam);
+                response.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptPointsTrading", _ex, _exParam);
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return response;
+        }
+
         #endregion
 
         #region Process List

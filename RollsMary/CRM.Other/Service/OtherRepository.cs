@@ -252,6 +252,12 @@ namespace CRM.Other.Service {
             return _rtn;
         }
 
+        public GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRptPointsTrading(pRt);
+            }
+        }
+
         #endregion
 
         #region Process List
