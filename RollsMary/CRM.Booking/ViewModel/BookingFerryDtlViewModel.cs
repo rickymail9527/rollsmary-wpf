@@ -1213,7 +1213,7 @@ namespace CRM.Booking.ViewModel {
                     OnDeleteAdditionalExpense(pParam.bData as AdditionalExpensesDetails);
                     break;
 
-                case "BOOKINGCHECKINPASSENGERLST":
+                case "BOOKINGFERRYDTL":
                     OnDeletePassenger(pParam.bData as GetPassengerDetailsByBookingId_BookingResult);
                     break;
 
@@ -2250,7 +2250,7 @@ namespace CRM.Booking.ViewModel {
         //}
 
         private void DeletePassenger(object pRecord) {
-            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "BOOKINGCHECKINPASSENGERLST");
+            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = pRecord }, "BOOKINGFERRYDTL");
         }
 
         private void OnDeletePassenger(GetPassengerDetailsByBookingId_BookingResult result) {
