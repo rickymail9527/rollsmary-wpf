@@ -135,6 +135,7 @@ namespace RollsMary.Core.ViewModel {
             _CoreSysInfoService.GetSysTableType();
             _CoreSysInfoService.GetLineGrpUsr();
             //Start SignalR connection after init data ready
+            __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
             ShowTelbDet = false;
