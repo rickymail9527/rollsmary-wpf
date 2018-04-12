@@ -38,6 +38,7 @@ namespace RollsMary.Rolling.ViewModel {
         private string __currCode;
         private string __chipCode;
         private string __playType;
+        private string __settleCurrCode;
         private decimal __telbOrgRolling = 0;
         private string __BPlayRefNo = "";
         private decimal? __wCashAmt = null;
@@ -89,6 +90,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     IsEnableRollCombo = true;
+                    IsEnableSettleCurrCode = true;
                     LoadData();
                 } else if (ParamIn.bData is GetRollTranDtlForUpdateResult) {
                     var __obj = ParamIn.bData as GetRollTranDtlForUpdateResult;
@@ -104,6 +106,7 @@ namespace RollsMary.Rolling.ViewModel {
                     __currCode = __obj.wCurrCode;
                     __chipCode = __obj.wChipCode;
                     __playType = __obj.wPlayType;
+                    __settleCurrCode = __obj.wSettleCurrCode;
 
                     UcAgentCodeVM.wAgentCode = __obj.wAgentCode;
                     UcAgentCodeVM.wCardCode = __obj.wCardCode;
@@ -112,6 +115,7 @@ namespace RollsMary.Rolling.ViewModel {
                     //UcAgentCodeVM.GetAgentCommand.Execute(null);//will LoadData();
                     UcAgentCodeVM.wIsEnabled = false;
                     IsEnableRollCombo = false;
+                    IsEnableSettleCurrCode = false;
                     CanReset = false;
                 } else if (ParamIn.bData == null) {
                     //Back Date Rolling
@@ -120,6 +124,7 @@ namespace RollsMary.Rolling.ViewModel {
                     __shift = '3';
                     wSetType = true;
                     IsEnableRollCombo = true;
+                    IsEnableSettleCurrCode = true;
                     LoadData();
                 }
             }
@@ -128,6 +133,9 @@ namespace RollsMary.Rolling.ViewModel {
 
 
             PanelPlayTypeVisibility = SysInfo.IsAllSelectRollModeComp() ? Visibility.Visible : Visibility.Collapsed;
+            string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            VisSettleCurrCode = !_enableSettleCurrCodeList.Any(x => x == LoginInfo.wLocation.ToString()) ? Visibility.Visible : Visibility.Collapsed;
             //PanelRollChipOptVisibility = SysInfo.IsManilaComp() ? Visibility.Visible : Visibility.Collapsed;
             //ChipCodeEnabled = SysInfo.IsManilaComp() ? false : true;
             //CurrCodeEnabled = SysInfo.IsManilaComp() ? false : true;
@@ -171,6 +179,7 @@ namespace RollsMary.Rolling.ViewModel {
             RollTranDtl.wRolling = RollTranDtl.wSetType == "KEY" ? RollTranDtl.wCapitalAmt ?? 0 + RollTranDtl.wCashAmt ?? 0 + RollTranDtl.wIOUAmt ?? 0 + RollTranDtl.wCIOUAmt ?? 0 + RollTranDtl.wMIOAmt ?? 0 : RollTranDtl.wRolling;
             RollTranDtl.wSetType = wSetType ? "KEY" : "NORM";
             RollTranDtl.wRollSource = wRollSource ?? "";
+            RollTranDtl.wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? RollTranDtl.wSettleCurrCode : RollTranDtl.wCurrCode;
 
             //RollTranDtl.wCurrCode = ((UcAgentCodeVM.wCardCode??"").ToUpper().Contains("R")) ? "CNY" :
             //                           (LoginInfo.wIsOverseaLocation == "Y") ? RollTranDtl.wCurrCode : LoginInfo.wCurrCode;
@@ -309,9 +318,21 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 Set(() => SelectedIOUTranForRollingRef, ref __SelectedIOUTranForRollingRef, value);
                 if (SelectedIOUTranForRollingRef != null) {
-                    wRollSource = SelectedIOUTranForRollingRef.wRollSource;
+                    if (!SettleCurrCodeList.Any(x => x.wCurrCode == SelectedIOUTranForRollingRef.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                        SelectedIOUTranForRollingRef.wIsSelected = false;
+                        SelectedIOUTranForRollingRef = null;
+                        ShowMessage(DialogType.Caution, Lang.txtSettleCurrCodeNotMatch);
+                    } else {
+                        wRollSource = SelectedIOUTranForRollingRef.wRollSource;
+                        if (VisSettleCurrCode == Visibility.Visible && IsEnableSettleCurrCode) {
+                            RollTranDtl.wSettleCurrCode = SelectedIOUTranForRollingRef.wSourceCurrCode;
+                        }
+                    }
                 } else {
                     wRollSource = "";
+                    if (VisSettleCurrCode == Visibility.Visible && IsEnableSettleCurrCode) {
+                        RollTranDtl.wSettleCurrCode = "";
+                    }
                 }
             }
         }
@@ -339,6 +360,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => RollComboLst, ref _RollComboLst, value);
+            }
+        }
+
+        private List<CurrencyModel> _SettleCurrCodeList;
+        public List<CurrencyModel> SettleCurrCodeList {
+            get {
+                return _SettleCurrCodeList;
+            }
+
+            set {
+                Set(() => SettleCurrCodeList, ref _SettleCurrCodeList, value);
             }
         }
 
@@ -418,6 +450,13 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        public bool _IsEnableSettleCurrCode = true;
+        public bool IsEnableSettleCurrCode {
+            get { return _IsEnableSettleCurrCode; }
+            set {
+                Set(() => IsEnableSettleCurrCode, ref _IsEnableSettleCurrCode, value);
+            }
+        }
         //spPlayType
         private Visibility __PanelPlayTypeVisibility = Visibility.Visible;
         public Visibility PanelPlayTypeVisibility { get { return __PanelPlayTypeVisibility; } set { Set(() => PanelPlayTypeVisibility, ref __PanelPlayTypeVisibility, value); } }
@@ -427,6 +466,12 @@ namespace RollsMary.Rolling.ViewModel {
         //chkCustType
         private Visibility __CustTypeVisibility = Visibility.Visible;
         public Visibility CustTypeVisibility { get { return __CustTypeVisibility; } set { Set(() => CustTypeVisibility, ref __CustTypeVisibility, value); } }
+
+        private Visibility _VisSettleCurrCode = Visibility.Collapsed;
+        public Visibility VisSettleCurrCode {
+            get { return _VisSettleCurrCode; }
+            set { Set(() => VisSettleCurrCode, ref _VisSettleCurrCode, value); }
+        }
 
         protected bool __CanReset = true;
         public bool CanReset { get { return __CanReset; } set { Set(() => CanReset, ref __CanReset, value); } }
@@ -547,6 +592,11 @@ namespace RollsMary.Rolling.ViewModel {
                 RollTranDtl.wChipCode = values[0];
                 RollTranDtl.wCurrCode = values[1];
 
+                string[] wSettleCurrCodeList = SysInfo.RollCombo.Where(r => r.wRollCombo == wRollCombo).FirstOrDefault().wSettleCurrCode.Split(',');
+                SettleCurrCodeList = SysInfo.CurrencyList.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
+                RollTranDtl.wSettleCurrCode = RollTranDtl.wCurrCode;
+
+                RaisePropertyChanged("SettleCurrCodeList");
                 if (UcAgentCodeVM.AgentData != null) {
                     IOUTranForRollingRefData(LoginInfo.wCompNo, UcAgentCodeVM.wAgentCodeIn, string.IsNullOrEmpty(UcAgentCodeVM.wCardCode) ? string.Empty : UcAgentCodeVM.wCardCode, RollTranDtl.wCurrCode);
                 }
@@ -590,6 +640,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
         private void ClearIOURefNo() {
+            SelectedIOUTranForRollingRef.wIsSelected = false;
             SelectedIOUTranForRollingRef = null;
             RollTranDtl.wIsMthInterestRoll = 'N';
         }
@@ -634,17 +685,23 @@ namespace RollsMary.Rolling.ViewModel {
         }
         private void IOURefNoSelectionChanged(GetIOUTranForRollingRefResult obj) {
             if (obj != null) {
-                RollTranDtl.wAgentStaffName = obj.wBorrower;
-                string _iouTypeRemark = string.Empty;
-                if (obj.wTranType == "SO")
-                    _iouTypeRemark = "M";
-                else if (obj.wTranType == "IO")
-                    _iouTypeRemark = "U";
-                else if (obj.wTranType == "CIO")
-                    _iouTypeRemark = Lang.global_txtRollTypeCodeCIOU;
-                RollTranDtl.wRemark = _iouTypeRemark + "#" + obj.wRefNo;
-                if (RollTranDtl.wCashAmt != 0) {
-                    RollTranDtl.wIsMthInterestRoll = 'Y';
+                if (!SettleCurrCodeList.Any(x => x.wCurrCode == obj.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                    ClearIOURefNo();
+                    ShowMessage(DialogType.Caution, Lang.txtSettleCurrCodeNotMatch);
+                    RaisePropertyChanged("IOURecordSelected");
+                } else {
+                    RollTranDtl.wAgentStaffName = obj.wBorrower;
+                    string _iouTypeRemark = string.Empty;
+                    if (obj.wTranType == "SO")
+                        _iouTypeRemark = "M";
+                    else if (obj.wTranType == "IO")
+                        _iouTypeRemark = "U";
+                    else if (obj.wTranType == "CIO")
+                        _iouTypeRemark = Lang.global_txtRollTypeCodeCIOU;
+                    RollTranDtl.wRemark = _iouTypeRemark + "#" + obj.wRefNo;
+                    if (RollTranDtl.wCashAmt != 0) {
+                        RollTranDtl.wIsMthInterestRoll = 'Y';
+                    }
                 }
             }
         }
@@ -732,7 +789,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wSettleInstantTranNo = "",
                 wUpdBy = LoginInfo.wUserRid,
                 wUpdDt = DateTime.UtcNow.AddHours(8),
-                wAuthBy = 0
+                wAuthBy = 0,
+                wSettleCurrCode = __settleCurrCode
             };
 
             ImportData(__presetData);
