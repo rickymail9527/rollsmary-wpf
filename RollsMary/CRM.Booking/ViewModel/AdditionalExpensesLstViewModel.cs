@@ -481,23 +481,29 @@ namespace CRM.Booking.ViewModel {
         private async void OnDeleteAdditionalExpense(GetAdditionalExpenseLstResult result) {
             if (result?.RowID > 0 && result.wBookingRefRid > 0) {
                 try {
-                    this.IsBusy = true;
-
-                    var _rt = new ActionBookingAdditionalExpensesRt() {
-                        bActionType = 'D',
-                        bNonceToken = __nonceGuid,
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pBookingResult = SetBookingResult(result);
-                    _rt.pAdditionalExpenseResult = SetAdditionalExpensesResult(result);
-                    _rt.pVoucherLst = null;
-
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0) {
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
                     } else {
-                        await this.LoadData();
+                        this.IsBusy = true;
+
+                        var _rt = new ActionBookingAdditionalExpensesRt() {
+                            bActionType = 'D',
+                            bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+                        _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                        _rt.pAdditionalExpenseResult = SetAdditionalExpensesResult(result, _wUpdBy);
+                        _rt.pVoucherLst = null;
+
+                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                        } else {
+                            await this.LoadData();
+                        }
                     }
                 } catch (Exception e) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Additional Expenses Booking Delete", e.Message));
@@ -507,22 +513,22 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private SetBookingResult SetBookingResult(GetAdditionalExpenseLstResult result) {
+        private SetBookingResult SetBookingResult(GetAdditionalExpenseLstResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRefRid,
-                wCancelBy = base.UpdateUserRid ?? 0,
-                wUpdBy = base.UpdateUserRid ?? 0
+                wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy
             };
         }
 
-        private GetAdditionalExpenseResult SetAdditionalExpensesResult(GetAdditionalExpenseLstResult result) {
+        private GetAdditionalExpenseResult SetAdditionalExpensesResult(GetAdditionalExpenseLstResult result, long pUpdBy) {
             return result == null ? null : new GetAdditionalExpenseResult {
                 RowID = result.RowID,
                 wBookingRefRid = result.wBookingRefRid,
                 wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
                 wOldBookingStatus = result.wBookingStatus,
                 wStatus = 'T',
-                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now
             };
         }

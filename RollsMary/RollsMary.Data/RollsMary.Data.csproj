@@ -343,6 +343,7 @@
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_AgentAuthResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgent_ByKeyResult.cs" />
     <Compile Include="Extend\Agent\GetCRMAgentSMSPreferenceResult.cs" />
     <Compile Include="Extend\Agent\GetCustomerMemberClubResult.cs" />
@@ -615,6 +616,7 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSupportComp.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExAgentTypeImportDtl_Template.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveCODReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRollingCardPrintOutReport.cs" />
@@ -1579,6 +1581,8 @@
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
@@ -1635,6 +1639,7 @@
     <Compile Include="RequestModels\Agent\GetRoveListRt .cs" />
     <Compile Include="RequestModels\Agent\GetTeamList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberList_AgentRt.cs" />
+    <Compile Include="RequestModels\Agent\ProcessAgentTypeImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactMethodRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />

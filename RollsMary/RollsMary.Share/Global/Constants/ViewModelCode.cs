@@ -31,6 +31,8 @@
         public const string AGENTEXT = "AGENTEXT";
         public const string APPLICATIONFORM = "APPLICATIONFORM";
         public const string AGENTEXTMEMBERSHIPDTL = "AGENTEXTMEMBERSHIPDTL";
+        public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
+        public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
 
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";

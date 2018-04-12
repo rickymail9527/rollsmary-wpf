@@ -406,6 +406,7 @@
     <Compile Include="ResponseModels\Other\GetProcessLstRp.cs" />
     <Compile Include="ResponseModels\Other\GetRptAdviceRp.cs" />
     <Compile Include="ResponseModels\Other\GetRptComplaintRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptPointsTradingRp.cs" />
     <Compile Include="ResponseModels\Other\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Report\GetAccessTokenRp.cs" />
     <Compile Include="ResponseModels\Report\GetCRMReportLstRp.cs" />

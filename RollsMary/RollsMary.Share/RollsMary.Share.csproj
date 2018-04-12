@@ -726,6 +726,7 @@
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
+    <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />

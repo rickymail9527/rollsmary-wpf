@@ -58,6 +58,8 @@ namespace RollsMary.Core {
 
             if (__connection != null) {
                 __connection.Stop();
+                __connection.StateChanged -= __connection_StateChanged;
+                __connection.Error -= __connection_Error;
                 __connection.Dispose();
                 __connection = null;
             }
@@ -462,6 +464,8 @@ namespace RollsMary.Core {
             if (!__disposed) {
                 if (disposing) {
                     __connection.Stop();
+                    __connection.StateChanged -= __connection_StateChanged;
+                    __connection.Error -= __connection_Error;
                     __connection.Dispose();
                     __connection = null;
 

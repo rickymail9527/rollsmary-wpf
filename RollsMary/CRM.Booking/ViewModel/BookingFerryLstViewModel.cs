@@ -578,28 +578,31 @@ namespace CRM.Booking.ViewModel {
         private async void OnDeleteBookingFerry(GetBookingFerryLstResult result) {
             if (result?.RowID > 0 && result?.wBookingRid > 0) {
                 try {
-                    this.IsBusy = true;
-
-                    var _allotmentRp = await Task.Factory.StartNew(() => this.LoadAllotment(result));
-                    var _allotmentLst = LoadAllotmentCallback(_allotmentRp);
-
-                    var _rt = new ActionBookingFerryRt() {
-                        bActionType = 'D',
-                        bNonceToken = __nonceGuid,
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pBookingResult = SetBookingResult(result);
-                    _rt.pBookingFerryResult = SetBookingFerryResult(result);
-                    _rt.pAllotmentTicketResult = _allotmentLst;
-                    _rt.pVoucherResult = null; // 傳空值，刪除所有使用的消費券
-                    _rt.pAdditionalExpenses = null; // 大單不影響小單，【其他消費】不需要傳值
-
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Ferry Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0) {
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
                     } else {
-                        await this.LoadData();
+                        this.IsBusy = true;
+
+                        var _rt = new ActionBookingFerryRt() {
+                            bActionType = 'D',
+                            bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+                        _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                        _rt.pBookingFerryResult = SetBookingFerryResult(result, _wUpdBy);
+                        _rt.pAllotmentTicketResult = await this.LoadAllotmentTicket(result, _wUpdBy);
+                        _rt.pVoucherResult = null; // 傳空值，刪除所有使用的消費券
+                        _rt.pAdditionalExpenses = null; // 大單不影響小單，【其他消費】不需要傳值
+
+                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Ferry Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                        } else {
+                            await this.LoadData();
+                        }
                     }
                 } catch (Exception e) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", e.Message));
@@ -609,27 +612,15 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetAllotmentTicketRp LoadAllotment(GetBookingFerryLstResult pResult) {
-            var _rt = new GetAllotmentTicketRt() {
-                pwBookingRid = pResult.wBookingRid,
-                pwLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
+        private SetBookingResult SetBookingResult(GetBookingFerryLstResult result, long pUpdBy) {
+            return result == null ? null : new SetBookingResult {
+                RowID = result.wBookingRid,
+                wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy
             };
-
-            return __repository.GetAllotmentTicket(_rt);
         }
 
-        private SetAllotmentTicketResult[] LoadAllotmentCallback(GetAllotmentTicketRp _rp) {
-            return _rp?.wLst?.Select(item => new SetAllotmentTicketResult {
-                RowID = item.RowID,
-                wBookingRid = item.wBookingRid,
-                wTicketStatus = "N",
-                wUpdDt = item.wUpdDt,
-                wUpdBy = base.UpdateUserRid ?? 0
-            }).ToArray();
-        }
-
-        private GetBookingFerryResult SetBookingFerryResult(GetBookingFerryLstResult result) {
+        private GetBookingFerryResult SetBookingFerryResult(GetBookingFerryLstResult result, long pUpdBy) {
             return result == null ? null : new GetBookingFerryResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
@@ -638,16 +629,26 @@ namespace CRM.Booking.ViewModel {
                 wStatus = 'T',
                 wWaived = 'N',
                 wUseBlackCard = 'N',
-                wUpdBy = base.UpdateUserRid ?? 0
+                wUpdBy = pUpdBy
             };
         }
 
-        private SetBookingResult SetBookingResult(GetBookingFerryLstResult result) {
-            return result == null ? null : new SetBookingResult {
-                RowID = result.wBookingRid,
-                wCancelBy = base.UpdateUserRid ?? 0,
-                wUpdBy = base.UpdateUserRid ?? 0
+        private async Task<SetAllotmentTicketResult[]> LoadAllotmentTicket(GetBookingFerryLstResult pResult, long pUpdBy) {
+            var _rt = new GetAllotmentTicketRt() {
+                pwBookingRid = pResult.wBookingRid,
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
+
+            var _rp = await Task.Factory.StartNew(() => __repository.GetAllotmentTicket(_rt));
+
+            return _rp?.wLst?.Select(item => new SetAllotmentTicketResult {
+                RowID = item.RowID,
+                wBookingRid = item.wBookingRid,
+                wTicketStatus = "N",
+                wUpdDt = item.wUpdDt,
+                wUpdBy = pUpdBy
+            }).ToArray();
         }
 
         private void SendSMS(GetBookingFerryLstResult result) {

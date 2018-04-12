@@ -1127,7 +1127,7 @@ namespace CRM.Booking.ViewModel {
                     OnDeleteAdditionalExpenseData(pParam.bData as AdditionalExpensesDetails);
                     break;
 
-                case "BOOKINGCHECKINPASSENGERLST":
+                case "VISAAPPLICATIONBOOKINGDTL":
                     OnDeletePassengerInfoData(pParam.bData as GetPassengerDetailsByBookingId_BookingResult);
                     break;
 
@@ -1236,7 +1236,7 @@ namespace CRM.Booking.ViewModel {
             //    Quantity = PassengerInfoListData.Where(obj => obj.wPassengerBookingStatus == "P" || obj.wPassengerBookingStatus == "C").Count();
 
             //case :先Click取票，未Save，再Click退款，此时应该把取票的相关信息（「已取票」、「取票日期」、「經手人」）都清空，如果已经取票并Save，不清空
-            if (!IsCollected) {
+            if (!IsCollected && VisaCollectionResultData != null) {
                 VisaCollectionResultData.wTicCollPoint = null;
                 VisaCollectionResultData.wIsCollected = null;
                 VisaCollectionResultData.wCollDate = null;
@@ -2360,7 +2360,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void DeletePassengerInfo(object pRecord) {
-            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "BOOKINGCHECKINPASSENGERLST");
+            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = pRecord }, "VISAAPPLICATIONBOOKINGDTL");
         }
 
         private void DisableAllAccountAndServiceCounter() {
