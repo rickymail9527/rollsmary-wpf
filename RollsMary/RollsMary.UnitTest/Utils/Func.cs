@@ -5,8 +5,6 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RollsMary.UnitTest {
     public static class Func {
@@ -109,7 +107,7 @@ namespace RollsMary.UnitTest {
                 using (StreamWriter _streamWriter = new StreamWriter(_path + "\\TestSteps.txt", currStepType != FLOW_STEP_TYPE.BEGIN)) {
                     if (_streamWriter.BaseStream.Length == 0) {
                         _streamWriter.WriteLine("<div class=\"mermaid\">");
-                        _streamWriter.WriteLine("graph TD");                        
+                        _streamWriter.WriteLine("graph TD");
                     }
 
                     string _route = preStep + ((preStepType == FLOW_STEP_TYPE.BEGIN || preStepType == FLOW_STEP_TYPE.END) ? "(" : (preStepType == FLOW_STEP_TYPE.DECISION) ? "{" : "[")
