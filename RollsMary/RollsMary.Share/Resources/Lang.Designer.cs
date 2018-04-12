@@ -45414,6 +45414,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 借貸單結算貨幣與轉碼結算貨幣不符.
+        /// </summary>
+        public static string txtSettleCurrCodeNotMatch {
+            get {
+                return ResourceManager.GetString("txtSettleCurrCodeNotMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 交易貨幣.
         /// </summary>
         public static string txtSettleCurrency {
