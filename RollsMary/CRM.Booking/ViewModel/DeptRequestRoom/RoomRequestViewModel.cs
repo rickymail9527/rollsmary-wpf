@@ -410,11 +410,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         if (string.IsNullOrEmpty(pCountryCode)) {
                             if (_wTel.Contains("-")) {
                                 pCountryCode = _wTel.Substring(0, _wTel.IndexOf('-'));
-
-                                if (pCountryCode != null)
-                                    pCountryCode = pCountryCode.Replace("+", "");
                             }
                         }
+
+                        if (pCountryCode != null)
+                            pCountryCode = pCountryCode.Replace("+", "").Trim();
 
                         var _oldGuid = (pAgentCodeIn == __dailAgentCodeIn ? __dailGuid : string.Empty) ?? string.Empty;
                         var _repository = new IVRRepository();

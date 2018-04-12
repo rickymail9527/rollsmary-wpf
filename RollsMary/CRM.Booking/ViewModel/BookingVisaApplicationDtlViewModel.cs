@@ -1236,7 +1236,7 @@ namespace CRM.Booking.ViewModel {
             //    Quantity = PassengerInfoListData.Where(obj => obj.wPassengerBookingStatus == "P" || obj.wPassengerBookingStatus == "C").Count();
 
             //case :先Click取票，未Save，再Click退款，此时应该把取票的相关信息（「已取票」、「取票日期」、「經手人」）都清空，如果已经取票并Save，不清空
-            if (!IsCollected) {
+            if (!IsCollected && VisaCollectionResultData != null) {
                 VisaCollectionResultData.wTicCollPoint = null;
                 VisaCollectionResultData.wIsCollected = null;
                 VisaCollectionResultData.wCollDate = null;
