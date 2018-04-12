@@ -44162,6 +44162,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wRtnStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowType_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -44709,6 +44712,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wRtnStatusField, value) != true)) {
                     this.wRtnStatusField = value;
                     this.RaisePropertyChanged("wRtnStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }

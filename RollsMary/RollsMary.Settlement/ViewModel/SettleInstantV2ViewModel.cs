@@ -808,7 +808,7 @@ namespace RollsMary.Settlement.ViewModel {
                     //wYear = YearMonthVM.YearMth.Substring(0, 4),
                     //wMonth = YearMonthVM.YearMth.Substring(4, 2),
                     wCurrCode = "",
-                    HideColumns = "2,3",
+                    //HideColumns = "2,3",
                     ListViewHeight = 200,
                     VisYearMth = Visibility.Collapsed,
                     VisComboCurrency = Visibility.Collapsed,
