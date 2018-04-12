@@ -1344,10 +1344,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion GetAgentComment
 
         #region 1.15 GetAgentMeetUp
+
+        public List<SUNCRM_GetAgentMeetUpV2Result> SUNCRM_GetAgentMeetUpV2(string agent_codein) {
+            List<SUNCRM_GetAgentMeetUpV2Result> result = null;
+            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api)) {
+                result = _dc.SUNCRM_GetAgentMeetUpV2(agent_codein).ToList();
+            }
+            return result;
+        }
+
+        public List<SUNCRM_GetCRMContactResult> SUNCRM_GetCRMContact(string agent_codein) {
+            List<SUNCRM_GetCRMContactResult> result = null;
+            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api)) {
+                result = _dc.SUNCRM_GetCRMContact(agent_codein).ToList();
+            }
+            return result;
+        }
+
         [HttpPost, HttpGet]//1.15 GetAgentMeetUp       
         public AgentMeetUpModel GetAgentMeetUp(string token, string user_id, string agent_codein) {
             AgentMeetUpModel _rtn = new AgentMeetUpModel();
-            //Please replace SUNCRM_GetAgentMeetUp later
+
             List<SUNCRM_GetAgentMeetUpV2Result> _list = new List<SUNCRM_GetAgentMeetUpV2Result>();
             List<MeetUpComment_ColdCall> _coldCallList = new List<MeetUpComment_ColdCall>();
             List<MeetUpComment_Comp> _compList = new List<MeetUpComment_Comp>();
@@ -1370,18 +1387,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
-                    //Please replace SUNCRM_GetAgentMeetUp later
 
-                    var task_SUNCRM_GetAgentMeetUpV2 = new Task<List<SUNCRM_GetAgentMeetUpV2Result>>(() => _dc_api.SUNCRM_GetAgentMeetUpV2(agent_codein).ToList());
-                    //Please replace SUNCRM_GetAgentMeetUp later
-                    task_SUNCRM_GetAgentMeetUpV2.Start();
+                    var task_SUNCRM_GetAgentMeetUpV2 = new Task<List<SUNCRM_GetAgentMeetUpV2Result>>(() => SUNCRM_GetAgentMeetUpV2(agent_codein).ToList());
+                    var task_SUNCRM_GetCRMContact = new Task<List<SUNCRM_GetCRMContactResult>>(() => SUNCRM_GetCRMContact(agent_codein).ToList());
+
 
                     //OP#17630 加新dataset:dating_dataset 20180330 branch: UAT_MDV2
-                    var task_SUNCRM_GetCRMContact = new Task<List<SUNCRM_GetCRMContactResult>>(() => _dc_api.SUNCRM_GetCRMContact(agent_codein).ToList());
 
-                    //Please replace SUNCRM_GetAgentMeetUp later
+                    task_SUNCRM_GetAgentMeetUpV2.Start();
                     task_SUNCRM_GetCRMContact.Start();
-                    //Please replace SUNCRM_GetAgentMeetUp later
+
+
+                    Task.WhenAll(task_SUNCRM_GetAgentMeetUpV2, task_SUNCRM_GetCRMContact);
+
+
                     _list = task_SUNCRM_GetAgentMeetUpV2.Result;
                     _conLst = task_SUNCRM_GetCRMContact.Result;
                     if ((_list == null || _list.Count() == 0) && (_conLst == null || _conLst.Count() == 0)) {
@@ -1403,7 +1422,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
-            //Please replace SUNCRM_GetAgentMeetUp later
             SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentMeetUpV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
                 , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
