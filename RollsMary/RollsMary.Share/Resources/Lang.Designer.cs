@@ -421,6 +421,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 刪除客户資料.
+        /// </summary>
+        public static string action_DELPASSENGER_type {
+            get {
+                return ResourceManager.GetString("action_DELPASSENGER_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 詳情.
         /// </summary>
         public static string action_DETAIL_type {

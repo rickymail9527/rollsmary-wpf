@@ -7,12 +7,14 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Other.ViewModel {
@@ -46,20 +48,14 @@ namespace CRM.Other.ViewModel {
             ModuleTitle = "POINTSTRADINGLST";
             TitleName = Lang.typePOINTSTRADINGLST_Core;
             base.Set_ViewModel();
-
         }
 
 
         public override void Preload() {
 
-            //Set_CommandEnable(CommandLst.AddCommand, true);
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-
             __statusKey = "INPROGRESS";
             __spvm.UcList1VM.SelectedValue = __statusKey;
             Run_Base_Command(CommandLst.SearchCommand);
-            //LoadData();
 
             base.Preload();
         }
@@ -106,6 +102,39 @@ namespace CRM.Other.ViewModel {
             CreatePopup(typeof(PointsTradingDtlView), "", _param, true, ActionType.INSERT);
             Run_Base_Command(CommandLst.SearchCommand);
         }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                GetRptPointsTradingRt _rt = new GetRptPointsTradingRt() {
+                    pAgentCodeIn = (__agentCodeIn == null) ? "" : __agentCodeIn,
+                    pTradingStatus = __statusKey,
+                    pFromDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
+                    pToDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    pStatus = 'A',
+                    pPageSize = __UcPagerVM.PageSize,
+                    pPageNum = __UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
+
+                };
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRptPointsTrading(_rt));
+                if (_rp.msg == "OK") {
+                    if (_rp.pData == null || _rp.pData.Length == 0) {
+                        throw new CustomException(Lang.global_msgNoRecord);
+                    }
+                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
         #endregion
 
         private bool __isReturnBusy = false;
@@ -118,6 +147,7 @@ namespace CRM.Other.ViewModel {
 
 
         #endregion
+
         #region Edit Command
 
         private ICommand __editGrid;

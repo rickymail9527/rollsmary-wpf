@@ -37,6 +37,7 @@ namespace CRM.Other.Service {
         Task<GetPointsTradingHistoryLstRp> GetPointsTradingHistoryLstAsync(GetPointsTradingHistoryLstRt pRt);
         SetPointsTradingRemarksRp SetPointsTradingRemarks(SetPointsTradingRemarksRt pRt, ActionType pType);
         SetPointsTradingHistoryRp SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType pType);
+        GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt);
 
         #endregion
 

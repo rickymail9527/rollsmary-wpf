@@ -213,6 +213,7 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\Other\ExcelReport\AdviceReport.cs" />
     <Compile Include="Infos\Other\ExcelReport\ComplaintReport.cs" />
+    <Compile Include="Infos\Other\ExcelReport\PointsTrandingReport.cs" />
     <Compile Include="Infos\Other\OtherInfo.cs" />
     <Compile Include="Infos\Report\ExcelReport\AdditionalExpensesReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingAirTicketReport.cs" />
@@ -590,6 +591,7 @@
     <Compile Include="RequestModels\Other\GetProcessLstRt.cs" />
     <Compile Include="RequestModels\Other\GetRptAdviceRt.cs" />
     <Compile Include="RequestModels\Other\GetRptComplaintRt.cs" />
+    <Compile Include="RequestModels\Other\GetRptPointsTradingRt.cs" />
     <Compile Include="RequestModels\Other\GetUsers_ByDeptRt.cs" />
     <Compile Include="RequestModels\Report\GetAccessTokenRt.cs" />
     <Compile Include="RequestModels\Report\GetRptAdditionalExpensesRt.cs" />
