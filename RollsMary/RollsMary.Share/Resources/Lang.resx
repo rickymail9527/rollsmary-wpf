@@ -27083,4 +27083,13 @@
   <data name="action_DELPASSENGER_type" xml:space="preserve">
     <value>刪除客户資料</value>
   </data>
+  <data name="txtNoMDOrVipFollowUsr" xml:space="preserve">
+    <value>沒有MD、VIP-R跟進人</value>
+  </data>
+  <data name="txtNullADAccount" xml:space="preserve">
+    <value>跟進人沒有SunPeople賬號。</value>
+  </data>
+  <data name="txtPatialNullADAccount" xml:space="preserve">
+    <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
+  </data>
 </root>
