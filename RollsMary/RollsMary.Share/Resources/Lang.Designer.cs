@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -13971,6 +13971,33 @@ namespace RollsMary.Share.Resources {
         public static string SMS_AGENTUPD {
             get {
                 return ResourceManager.GetString("SMS_AGENTUPD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 生日訊息(系統發送給華哥).
+        /// </summary>
+        public static string SMS_BIRTHDAY_REMIND_BOSS {
+            get {
+                return ResourceManager.GetString("SMS_BIRTHDAY_REMIND_BOSS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 生日訊息(公司發送給生日之客戶).
+        /// </summary>
+        public static string SMS_BIRTHDAY_REMIND_CLIENT {
+            get {
+                return ResourceManager.GetString("SMS_BIRTHDAY_REMIND_CLIENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 生日訊息(系統發送給華哥及太陽城集團高層).
+        /// </summary>
+        public static string SMS_BIRTHDAY_REMIND_MANAGE {
+            get {
+                return ResourceManager.GetString("SMS_BIRTHDAY_REMIND_MANAGE", resourceCulture);
             }
         }
         

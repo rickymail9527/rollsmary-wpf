@@ -170,5 +170,8 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModel { get; set; }
+
+        [DataMember]
+        public DateTime? pActionDt { get; set; }
     }
 }

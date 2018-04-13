@@ -1016,7 +1016,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
-         N'女仕'  -- wValue - nvarchar(3000)
+         N'様'  -- wValue - nvarchar(3000)
          ),
 
 		 (NULL, -- wSMSLex3Id - int
@@ -1050,7 +1050,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
-         N'아가씨.'  -- wValue - nvarchar(3000)
+         N'님'  -- wValue - nvarchar(3000)
          ),
 
 		  (NULL, -- wSMSLex3Id - int
@@ -1835,7 +1835,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
-         N'女仕'  -- wValue - nvarchar(3000)
+         N'様'  -- wValue - nvarchar(3000)
          ),
 
 		 (NULL, -- wSMSLex3Id - int
@@ -1869,7 +1869,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
-         N'아가씨.'  -- wValue - nvarchar(3000)
+         N'님'  -- wValue - nvarchar(3000)
          ),
 
 		  (NULL, -- wSMSLex3Id - int
@@ -1906,14 +1906,18 @@ VALUES  (NULL, -- wSMSLex1Id - int
 			'en-US', -- wLang - varchar(10)
 			6, -- wRecipientType - int
 			N'SMS Template - Introduce Follow Staff To Gamblers Level 3', -- wTemplateDesc - nvarchar(100)
-			N'暂时没有多Lang Template'  -- wTemplateValue - nvarchar(4000)
+			N'Dear <w2Sex> <wAgentCName>: We have arranged a Dedicated Assistant for you to provide global quality services and diversified products of Suncity Group. Your Dedicated Assistant will be in contact with you shortly. For inquiries, please call <wMDFollowStaffCName>, Market Development Department (<wMDFollowStaffTel>) anytime around the clock.'  -- wTemplateValue - nvarchar(4000)
 			),
 		(NULL, -- wSMSLex1Id - int
 			'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3', -- wTemplateType - varchar(50)
 			'jp-JP', -- wLang - varchar(10)
 			6, -- wRecipientType - int
 			N'SMS Template - Introduce Follow Staff To Gamblers Level 3', -- wTemplateDesc - nvarchar(100)
-			N'暂时没有多Lang Template'  -- wTemplateValue - nvarchar(4000)
+			N'<wAgentCName>様 
+
+当社は<wAgentCName>様に行き届いたサービスを提供するために、専属アシスタントを手配いたしました。
+グローバルな質の高いサービスをお楽しみいただき、Suncityグループの多様な製品をご紹介させていただくために、専属スタッフが後ほど、ご連絡いたします。
+お問い合わせにつきましては、お電話にて市場開発部<wMDFollowStaffCName>(<wMDFollowStaffTel>)までご連絡ください。24時間対応いたします。'  -- wTemplateValue - nvarchar(4000)
 			),
 		(NULL, -- wSMSLex1Id - int
 			'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3', -- wTemplateType - varchar(50)
@@ -1927,14 +1931,17 @@ VALUES  (NULL, -- wSMSLex1Id - int
 			'ko-KO', -- wLang - varchar(10)
 			6, -- wRecipientType - int
 			N'SMS Template - Introduce Follow Staff To Gamblers Level 3', -- wTemplateDesc - nvarchar(100)
-			N'暂时没有多Lang Template'  -- wTemplateValue - nvarchar(4000)
+			N'선시티 <wAgentCName> 님, 저희는 전속 담당 직원을 배정해 세심한 서비스로 글로벌 고품격 서비스를 즐기게 해 드리며 선시티 그룹의 다양한 제품을 소개해 드리고자 합니다. 전속 담당 직원이 곧 연락드리겠습니다.
+문의 사항이 있으시면 시장부 24시 핫라인으로 전화하십시오. <wMDFollowStaffCName>(<wMDFollowStaffTel>)'  -- wTemplateValue - nvarchar(4000)
 			),
 		(NULL, -- wSMSLex1Id - int
 			'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3', -- wTemplateType - varchar(50)
 			'th-TH', -- wLang - varchar(10)
 			6, -- wRecipientType - int
 			N'SMS Template - Introduce Follow Staff To Gamblers Level 3', -- wTemplateDesc - nvarchar(100)
-			N'暂时没有多Lang Template'  -- wTemplateValue - nvarchar(4000)
+			N'เรียนคุณ <wAgentCName> 
+เราได้จัดเตรียมผู้ช่วยพิเศษไว้คอยบริการท่านอย่างใกล้ชิด เพลิดเพลินกับการบริการคุณภาพระดับสากล พร้อมทั้งแนะนำผลิตภัณฑ์อันหลากหลายของซันซิตี้กรุ๊ป  สักครู่จะมีพนักงานเฉพาะกิจติดต่อมายังท่าน
+สายบริการ 24 ชม. โปรดติดต่อฝ่ายขยายการตลาด <wMDFollowStaffCName>(<wMDFollowStaffTel>)'  -- wTemplateValue - nvarchar(4000)
 			)
 
 END
@@ -2434,7 +2441,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
-         N'女仕'  -- wValue - nvarchar(3000)
+         N'様'  -- wValue - nvarchar(3000)
          ),
 
 		 (NULL, -- wSMSLex3Id - int
@@ -2468,7 +2475,7 @@ VALUES  (NULL, -- wSMSLex3Id - int
          1, -- wRecipientType - int
          N'txtMiss', -- wTemplateName - nvarchar(40)
          N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
-         N'아가씨.'  -- wValue - nvarchar(3000)
+         N'님'  -- wValue - nvarchar(3000)
          ),
 
 		  (NULL, -- wSMSLex3Id - int

@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Rollsmary" EntityNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" ContextNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" Class="ApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=192.201.200.20,49530;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=acssupport" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" ContextNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" Class="ApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SC_GetAgentIVR" Method="SC_GetAgentIVR">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SC_GetAgentIVRResult">
@@ -557,6 +557,7 @@
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pDebitDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pUnit" Type="System.Int32" DbType="Int" />

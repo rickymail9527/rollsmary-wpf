@@ -363,7 +363,8 @@ namespace RollsMary.Data.Infos.SMS {
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_CREDIT.ToString(), SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString(),
-                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString()
+                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
+                                                SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString()
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(),
                                                 SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(),
@@ -411,6 +412,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_isEnable_SMS_BecomeShareHolder_V2 == "Y") {//R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
                                     _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER_V2;
                                     _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER_V2;
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString());//新的版本需要發給VIP主跟進人，所以需要加到管理層
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//新的版本需要發給VIP主跟進人
                                 } else {
                                     _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER;
                                     _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
@@ -2325,7 +2328,7 @@ namespace RollsMary.Data.Infos.SMS {
                         }
                         #endregion
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP&&
-                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF)
+                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF&&pRt.pSMSType!= SMSTemplateType.SMS_BECOMESHAREHOLDER)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {
