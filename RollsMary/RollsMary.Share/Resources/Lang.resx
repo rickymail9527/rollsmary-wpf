@@ -27083,4 +27083,7 @@
   <data name="action_DELPASSENGER_type" xml:space="preserve">
     <value>刪除客户資料</value>
   </data>
+  <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
+	  <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
+  </data>
 </root>

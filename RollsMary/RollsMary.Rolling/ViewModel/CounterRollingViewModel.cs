@@ -101,6 +101,12 @@ namespace RollsMary.Rolling.ViewModel {
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
 
+            string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            IsEnableSettleCurrCode = !_enableSettleCurrCodeList.Any(x => x == LoginInfo.wLocation.ToString());
+            VisSettleCurrCode = IsEnableSettleCurrCode ? Visibility.Visible : Visibility.Collapsed;
+            HideColumns = IsEnableSettleCurrCode ? "" : "7";
+
             //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
@@ -272,35 +278,60 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private List<CurrencyModel> _SettleCurrCodeList;
+        public List<CurrencyModel> SettleCurrCodeList {
+            get {
+                return _SettleCurrCodeList;
+            }
+
+            set {
+                Set(() => SettleCurrCodeList, ref _SettleCurrCodeList, value);
+            }
+        }
+
         private GetIOUTranForRollingRefResult _IOURecordSelected;
         public GetIOUTranForRollingRefResult IOURecordSelected {
             get { return _IOURecordSelected; }
             set {
                 Set(() => IOURecordSelected, ref _IOURecordSelected, value);
                 if (IOURecordSelected != null) {
-                    wIOURefNo = IOURecordSelected.wRefNo;
+                    if (!SettleCurrCodeList.Any(x => x.wCurrCode == IOURecordSelected.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                        IOURecordSelected.wIsSelected = false;
+                        OnClearIOURefNoCommand();
+                        ShowMessage(DialogType.Caution, Lang.txtSettleCurrCodeNotMatch);
+                    } else {
+                        wIOURefNo = IOURecordSelected.wRefNo;
 
-                    string _iouTypeRemark = string.Empty;
-                    if (IOURecordSelected.wTranType == "SO")
-                        _iouTypeRemark = "M";
-                    else if (IOURecordSelected.wTranType == "IO")
-                        _iouTypeRemark = "U";
-                    else if (IOURecordSelected.wTranType == "CIO")
-                        _iouTypeRemark = Lang.RollTypeCodeCIOU;
+                        string _iouTypeRemark = string.Empty;
+                        if (IOURecordSelected.wTranType == "SO")
+                            _iouTypeRemark = "M";
+                        else if (IOURecordSelected.wTranType == "IO")
+                            _iouTypeRemark = "U";
+                        else if (IOURecordSelected.wTranType == "CIO")
+                            _iouTypeRemark = Lang.RollTypeCodeCIOU;
 
-                    wRollSource = IOURecordSelected.wRollSource;
+                        wRollSource = IOURecordSelected.wRollSource;
 
-                    wRemark = _iouTypeRemark + "#" + wIOURefNo;
+                        if (VisSettleCurrCode == Visibility.Visible && IsEnableSettleCurrCode) {
+                            wSettleCurrCode = IOURecordSelected.wSourceCurrCode;
+                        }
 
-                    if ((wCashAmount ?? 0) != 0) {
-                        wIsMthInterestRoll = 'Y';
+                        wRemark = _iouTypeRemark + "#" + wIOURefNo;
+
+                        if ((wCashAmount ?? 0) != 0) {
+                            wIsMthInterestRoll = 'Y';
+                        }
+
+                        agentStaffName = IOURecordSelected.wBorrower;
                     }
-
-                    agentStaffName = IOURecordSelected.wBorrower;
                 } else {
                     wRemark = "";
                     agentStaffName = "";
                     wRollSource = "";
+                    if (VisSettleCurrCode == Visibility.Visible && IsEnableSettleCurrCode) {
+                        wSettleCurrCode = "";
+                    }
+                    RaisePropertyChanged("IOURecordSelected");
                 }
             }
         }
@@ -366,6 +397,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wShowType = selectedRollTran.wShowType;
                     wIsLocalCapital = selectedRollTran.wIsLocalCapital ?? 'N';
                     wIsSkipNation = (selectedRollTran.wIsSkipNation ?? 'N').ToString();
+                    wSettleCurrCode = selectedRollTran.wSettleCurrCode;
                     // Replaced by rolltran one, so that can read dtl async
                     //if (RollingTranDtlData != null) {
                     //    if (RollingTranDtlData.Count > 0) {
@@ -919,6 +951,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (value != null) {
                     UcCompanyCurrVM.wCurrCode = value.wCurrCode;
                     wChipCode = value.wChipCode;
+                    wSettleCurrCode = value.wCurrCode;
                 }
 
                 LogFatal(
@@ -945,13 +978,26 @@ namespace RollsMary.Rolling.ViewModel {
                 if (RollComboLst.Where(q => q.wRollCombo == wRollCombo).Any()) {
                     SelectedRollCombo = RollComboLst.Where(q => q.wRollCombo == wRollCombo && q.wPlayType == (wPlayType ?? "")).FirstOrDefault();
 
+                    List<CurrencyModel> _rtn = new List<CurrencyModel>();
+
+                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                    if (SysInfo.RollCombo != null && !string.IsNullOrEmpty(wRollCombo)) {
+                        string[] wSettleCurrCodeList = SysInfo.RollCombo.Where(r => r.wRollCombo == wRollCombo).FirstOrDefault().wSettleCurrCode.Split(',');
+                        SettleCurrCodeList = SysInfo.CurrencyList.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
+                    }
+
                     RaisePropertyChanged("UcCompanyCurrVM");
                     RaisePropertyChanged("wChipCode");
+                    RaisePropertyChanged("SettleCurrCodeList");
                     if (SelectedRollCombo == null) {
                         GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, UcCompanyCurrVM.wCurrCode);
                     } else {
                         GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
                     }
+
+                    wSettleCurrCode = _UcCompanyCurrVM.wCurrCode;
+                    RaisePropertyChanged("wSettleCurrCode");
 
                 }
 
@@ -967,6 +1013,14 @@ namespace RollsMary.Rolling.ViewModel {
                 string.Concat("\r\n Log RollCombo : ", wRollCombo) +
                 "\r\n"
                 );
+            }
+        }
+
+        private string _wSettleCurrCode = "";
+        public string wSettleCurrCode {
+            get { return _wSettleCurrCode; }
+            set {
+                Set(() => wSettleCurrCode, ref _wSettleCurrCode, value);
             }
         }
 
@@ -1162,6 +1216,11 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => wIsSkipNation, ref _wIsSkipNation, value);
             }
         }
+
+
+        private string __HideColumns = "";
+
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
         #endregion
 
         #region Set enable
@@ -1238,6 +1297,14 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _IsNationVMVisibility; }
             set {
                 Set(() => IsNationVMVisibility, ref _IsNationVMVisibility, value);
+            }
+        }
+
+        public bool _IsEnableSettleCurrCode = false;
+        public bool IsEnableSettleCurrCode {
+            get { return _IsEnableSettleCurrCode; }
+            set {
+                Set(() => IsEnableSettleCurrCode, ref _IsEnableSettleCurrCode, value);
             }
         }
         #endregion
@@ -1334,9 +1401,11 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnClearIOURefNoCommand() {
             if (IOURecordSelected != null) {
+                IOURecordSelected.wIsSelected = false;
                 IOURecordSelected = null;
                 wIOURefNo = "";
                 wIsMthInterestRoll = 'N';
+                RaisePropertyChanged("wIOURefNo");
             }
         }
 
@@ -1446,6 +1515,12 @@ namespace RollsMary.Rolling.ViewModel {
         public Visibility VisCustType {
             get { return _VisCustType; }
             set { Set(() => VisCustType, ref _VisCustType, value); }
+        }
+
+        private Visibility _VisSettleCurrCode = Visibility.Collapsed;
+        public Visibility VisSettleCurrCode {
+            get { return _VisSettleCurrCode; }
+            set { Set(() => VisSettleCurrCode, ref _VisSettleCurrCode, value); }
         }
 
         private string _DockPanelDock = "Right";
@@ -2127,7 +2202,8 @@ namespace RollsMary.Rolling.ViewModel {
                     wShowType = wShowType,
                     wPassShowTypeCheck = wPassShowTypeCheck,
                     wRollTranRolling = _ttlRolling + ((wSetType) ? ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0)) : (wAmount ?? 0)),
-                    wIsSkipNation = Convert.ToChar(wIsSkipNation)
+                    wIsSkipNation = Convert.ToChar(wIsSkipNation),
+                    wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? wSettleCurrCode == null ? "" : wSettleCurrCode : _currCode
                 };
 
                 LogFatal(
@@ -2515,7 +2591,8 @@ namespace RollsMary.Rolling.ViewModel {
                     wShowType = wShowType,
                     wPassShowTypeCheck = wPassShowTypeCheck,
                     wRollTranRolling = _ttlRolling + ((wSetType) ? ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0)) : (wAmount ?? 0)),
-                    wIsSkipNation = Convert.ToChar(wIsSkipNation)
+                    wIsSkipNation = Convert.ToChar(wIsSkipNation),
+                    wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? wSettleCurrCode == null ? _currCode : wSettleCurrCode : _currCode
                 };
 
                 decimal _CapitalKey = ((wCashAmount ?? 0) + (wShareCreditAmount ?? 0) + (wIOUAmount ?? 0) + (wCIOUAmount ?? 0) + (wMTHINTAmount ?? 0));
@@ -3252,11 +3329,13 @@ namespace RollsMary.Rolling.ViewModel {
                     wIsLocalCapital = _tmpselectedRollTran.wIsLocalCapital ?? 'N';
 
                     wRollCombo = _tmpselectedRollTran.wChipCode + "|" + _tmpselectedRollTran.wCurrCode;
+                    wSettleCurrCode = _tmpselectedRollTran.wSettleCurrCode;
                     ResetDetail();
                 }
 
                 IsEnablePlayType = false;
                 IsEnableRollCombo = false;
+                IsEnableSettleCurrCode = false;
 
                 isEnableRef = false;
             } else {
@@ -3264,6 +3343,7 @@ namespace RollsMary.Rolling.ViewModel {
                 isEnableRef = true;
                 IsEnablePlayType = true;
                 IsEnableRollCombo = true;
+                IsEnableSettleCurrCode = true;
                 wShowType = (string.IsNullOrEmpty(wBPlayRefNo) ? "" : "B");
 
                 if (ParamIn is Model.RollingModel) {
