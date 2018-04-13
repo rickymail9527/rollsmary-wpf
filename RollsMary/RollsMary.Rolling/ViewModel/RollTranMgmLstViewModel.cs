@@ -440,8 +440,6 @@ namespace RollsMary.Rolling.ViewModel {
                     string[] wSettleCurrCodeList = SysInfo.RollCombo.Where(r => r.wRollCombo == wRollCombo).FirstOrDefault().wSettleCurrCode.Split(',');
                     SettleCurrCodeList = SysInfo.CurrencyList.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
                     RaisePropertyChanged("SettleCurrCodeList");
-
-                    SelectedRollTranDtl.wSettleCurrCode = SelectedRollTranDtl.wCurrCode;
                 }
 
             }

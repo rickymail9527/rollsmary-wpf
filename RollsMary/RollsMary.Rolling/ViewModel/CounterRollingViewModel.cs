@@ -295,7 +295,8 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 Set(() => IOURecordSelected, ref _IOURecordSelected, value);
                 if (IOURecordSelected != null) {
-                    if (!SettleCurrCodeList.Any(x => x.wCurrCode == IOURecordSelected.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                    if ((IsEnableSettleCurrCode && !SettleCurrCodeList.Any(x => x.wCurrCode == IOURecordSelected.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) ||
+                        (!IsEnableSettleCurrCode && wSettleCurrCode != IOURecordSelected.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
                         IOURecordSelected.wIsSelected = false;
                         OnClearIOURefNoCommand();
                         ShowMessage(DialogType.Caution, Lang.txtSettleCurrCodeNotMatch);
@@ -951,7 +952,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (value != null) {
                     UcCompanyCurrVM.wCurrCode = value.wCurrCode;
                     wChipCode = value.wChipCode;
-                    wSettleCurrCode = value.wCurrCode;
+                    //wSettleCurrCode = value.wCurrCode;
                 }
 
                 LogFatal(
@@ -996,7 +997,9 @@ namespace RollsMary.Rolling.ViewModel {
                         GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
                     }
 
-                    wSettleCurrCode = _UcCompanyCurrVM.wCurrCode;
+                    if (IsEnableSettleCurrCode) {
+                        wSettleCurrCode = _UcCompanyCurrVM.wCurrCode;
+                    }
                     RaisePropertyChanged("wSettleCurrCode");
 
                 }
