@@ -26432,4 +26432,18 @@
   <data name="txtInvalidEntryContact" xml:space="preserve">
     <value>無效入場接觸</value>
   </data>
+  <data name="txtMDSystem" xml:space="preserve">
+    <value>市場部系統</value>
+  </data>
+  <data name="action_MDDETAIL_type" xml:space="preserve">
+    <value>市場部系統</value>
+  </data>
+  <data name="wIsMDCount" xml:space="preserve">
+    <value>數據統計(連下線)</value>
+  </data>
+  <data name="wMDAdjust" xml:space="preserve">
+    <value>市場部系數</value>
+  </data>
+
+
 </root>

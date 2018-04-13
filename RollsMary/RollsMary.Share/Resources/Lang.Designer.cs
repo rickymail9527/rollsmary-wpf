@@ -556,6 +556,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 市場部系統.
+        /// </summary>
+        public static string action_MDDETAIL_type {
+            get {
+                return ResourceManager.GetString("action_MDDETAIL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 幕後老闆修改.
         /// </summary>
         public static string action_MDEDIT_type {
@@ -33617,6 +33626,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMDSearch {
             get {
                 return ResourceManager.GetString("txtMDSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 市場部系統.
+        /// </summary>
+        public static string txtMDSystem {
+            get {
+                return ResourceManager.GetString("txtMDSystem", resourceCulture);
             }
         }
         
@@ -70756,6 +70774,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數據統計(連下線).
+        /// </summary>
+        public static string wIsMDCount {
+            get {
+                return ResourceManager.GetString("wIsMDCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to M現金.
         /// </summary>
         public static string wIsMthInterestRoll {
@@ -71616,6 +71643,15 @@ namespace RollsMary.Share.Resources {
         public static string wMaxIOULoanDay {
             get {
                 return ResourceManager.GetString("wMaxIOULoanDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 市場部系數.
+        /// </summary>
+        public static string wMDAdjust {
+            get {
+                return ResourceManager.GetString("wMDAdjust", resourceCulture);
             }
         }
         

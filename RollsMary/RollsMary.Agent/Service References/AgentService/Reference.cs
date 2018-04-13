@@ -22476,6 +22476,12 @@ namespace RollsMary.Agent.AgentService {
         private string wMDBossCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wMDBossSexField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMarketLevelTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -23083,6 +23089,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wMDBossCNameField, value) != true)) {
                     this.wMDBossCNameField = value;
                     this.RaisePropertyChanged("wMDBossCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossNickName {
+            get {
+                return this.wMDBossNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossNickNameField, value) != true)) {
+                    this.wMDBossNickNameField = value;
+                    this.RaisePropertyChanged("wMDBossNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wMDBossSex {
+            get {
+                return this.wMDBossSexField;
+            }
+            set {
+                if ((this.wMDBossSexField.Equals(value) != true)) {
+                    this.wMDBossSexField = value;
+                    this.RaisePropertyChanged("wMDBossSex");
                 }
             }
         }
