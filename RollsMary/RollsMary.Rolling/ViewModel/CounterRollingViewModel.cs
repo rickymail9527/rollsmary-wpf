@@ -2268,6 +2268,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _nationModel.wUpdDt = DateTime.UtcNow.AddHours(8);
                     _nationModel.wAuthBy = base.UpdateAuthRid ?? 0;
                     _nationModel.wActionType = _action;
+                    _nationModel.wNationality = UcAgentVM.AgentData.wNationality;
                 }
 
 
@@ -2382,7 +2383,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wADAccounts = _ADAccount
                             });
 
-                            if(!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                                 SendIntroduceFollowStaffSMS(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault());
                             }
                         }
