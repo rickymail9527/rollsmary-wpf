@@ -1,6 +1,7 @@
-﻿1.sp: [RollsMary].[spq].[GetCreditTranCapitalAmt]
+﻿--1.sp: [RollsMary].[spq].[GetCreditTranCapitalAmt]
+-- [RollsMary].[spq].[GetSMSBecomeShareholder]
 
-2. Insert data to mSysTable
+--2. Insert data to mSysTable
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_BECOMESHAREHOLDER_V2')
 BEGIN
 	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
@@ -14,7 +15,14 @@ BEGIN
 			 )
 END
 
-3. Insert data into sms template
+--3. Insert data into mUsrSMSGroup
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_BECOMESHAREHOLDER' AND wType = 'MANAGE')
+BEGIN
+ INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_ACCOUNT' , 'SMS_BECOMESHAREHOLDER' ,'MANAGE' ,N'成為股東' ,1)
+END
+
+--4. Insert data into sms template
 IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_BECOMESHAREHOLDER_V2')
 BEGIN
 INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)

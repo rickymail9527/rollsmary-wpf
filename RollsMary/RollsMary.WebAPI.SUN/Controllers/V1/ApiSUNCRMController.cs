@@ -821,6 +821,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wAmountHKD_tran = _m.wAmountHKD_tran ?? 0;
                         _rtn.wAvgExpAmtHKD = _m.wAvgExpAmtHKD ?? 0;
                         _rtn.wSuggestRefuneAmtHKD = _m.wSuggestRefuneAmtHKD ?? 0;
+                        _rtn.wThisMonthSuggestRefuneAmtHKD = _m.wThisMonthSuggestRefuneAmtHKD ?? 0;
 
                     }
                 }

@@ -832,12 +832,14 @@
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
+    <Compile Include="Models\SMS\SMSAccountTypeUpDownV2Model.cs" />
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
     <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeLvl4To9Model.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
+    <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />

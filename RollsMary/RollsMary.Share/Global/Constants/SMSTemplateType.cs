@@ -43,6 +43,8 @@
         public const string SMS_CUSTWINLOSS_EXIT = "SMS_CUSTWINLOSS_EXIT";
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP = "SMS_CUSTWINLOSS_GAMBLERS_TRIP";//玩家行程訊息（OP#15883）
         public const string SMS_ACCOUNTTYPE = "SMS_ACCOUNTTYPE";
+        public const string SMS_ACCOUNTTYPEUP_V2 = "SMS_ACCOUNTTYPEUP_V2";
+        public const string SMS_ACCOUNTTYPENEARLYDOWN_V2 = "SMS_ACCOUNTTYPENEARLYDOWN_V2";
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
         public const string SMS_BECOMESHAREHOLDER = "SMS_BECOMESHAREHOLDER";
@@ -264,5 +266,13 @@
         public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3";
         public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9";
         public const string SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3";
+
+        //OP#16177 生日訊息(系統發送給華哥)
+        public const string SMS_BIRTHDAY_REMIND_BOSS = "SMS_BIRTHDAY_REMIND_BOSS";
+        //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
+        public const string SMS_BIRTHDAY_REMIND_MANAGE = "SMS_BIRTHDAY_REMIND_MANAGE";
+        //OP#16177 生日訊息(公司發送給生日之客戶)
+        public const string SMS_BIRTHDAY_REMIND_CLIENT = "SMS_BIRTHDAY_REMIND_CLIENT";
+
     }
 }

@@ -51,15 +51,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["F" + _rowNumStr].Value = item.wAgentTypeTitle;
                         _tempWS.Cells["G" + _rowNumStr].Value = item.wMarkerLevelTypeTitle;
                         _tempWS.Cells["H" + _rowNumStr].Value = item.wInDateTime == null ? null : ((DateTime)item.wInDateTime).ToString("yyyy/MM/dd hh:mm");
-                        _tempWS.Cells["I" + _rowNumStr].Value = item.wCapitalAmount;
-                        _tempWS.Cells["J" + _rowNumStr].Value = item.wCompCName;
-                        _tempWS.Cells["K" + _rowNumStr].Value = item.wLocationGrpName;
-                        _tempWS.Cells["L" + _rowNumStr].Value = item.wHasOnSiteContactBy;
-                        _tempWS.Cells["M" + _rowNumStr].Value = item.wHasFollowBy;
-                        _tempWS.Cells["N" + _rowNumStr].Value = item.wOnSiteContactByCName;
-                        _tempWS.Cells["O" + _rowNumStr].Value = item.wMDTranFollowTitle;
-                        _tempWS.Cells["P" + _rowNumStr].Value = item.wFollowByTeamName;
-                        _tempWS.Cells["Q" + _rowNumStr].Value = item.wFollowByCName;
+
+                        //OP#17936 [ MD戶口接觸綜合記錄 ] 報表中增加戶口的 離場日期/時間 及 時長(分鐘) 欄  20180410  [GZ-LittleTask]
+                        _tempWS.Cells["I" + _rowNumStr].Value = item.wOutDateTime;
+                        _tempWS.Cells["J" + _rowNumStr].Value = item.wDuration;
+                        _tempWS.Cells["K" + _rowNumStr].Value = item.wCapitalAmount;
+                        _tempWS.Cells["L" + _rowNumStr].Value = item.wCompCName;
+                        _tempWS.Cells["M" + _rowNumStr].Value = item.wLocationGrpName;
+                        _tempWS.Cells["N" + _rowNumStr].Value = item.wHasOnSiteContactBy;
+                        _tempWS.Cells["O" + _rowNumStr].Value = item.wHasFollowBy;
+                        _tempWS.Cells["P" + _rowNumStr].Value = item.wOnSiteContactByCName;
+                        _tempWS.Cells["Q" + _rowNumStr].Value = item.wMDTranFollowTitle;
+                        _tempWS.Cells["R" + _rowNumStr].Value = item.wFollowByTeamName;
+                        _tempWS.Cells["S" + _rowNumStr].Value = item.wFollowByCName;
 
                         //Set Font Color
                         _tempWS.Cells["A" + _rowNumStr].Style.Font.Color = _normalColor;
@@ -73,28 +77,30 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["I" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["J" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["K" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["L" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["M" + _rowNumStr].Style.Font.Color = _normalColor;
 
                         if (item.wHasOnSiteContactBy == "YES") {
-                            _tempWS.Cells["L" + _rowNumStr].Style.Font.Color = Color.FromArgb(0, 112, 192);
+                            _tempWS.Cells["N" + _rowNumStr].Style.Font.Color = Color.FromArgb(0, 112, 192);
                         } else {
-                            _tempWS.Cells["L" + _rowNumStr].Style.Font.Color = _normalColor;
+                            _tempWS.Cells["N" + _rowNumStr].Style.Font.Color = _normalColor;
                         }
 
                         if (item.wHasFollowBy == "YES") {
-                            _tempWS.Cells["M" + _rowNumStr].Style.Font.Color = Color.FromArgb(0, 112, 192);
+                            _tempWS.Cells["O" + _rowNumStr].Style.Font.Color = Color.FromArgb(0, 112, 192);
                         } else {
-                            _tempWS.Cells["M" + _rowNumStr].Style.Font.Color = _normalColor;
+                            _tempWS.Cells["O" + _rowNumStr].Style.Font.Color = _normalColor;
                         }
 
-                        _tempWS.Cells["N" + _rowNumStr].Style.Font.Color = _normalColor;
-                        _tempWS.Cells["O" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["P" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["Q" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["R" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["S" + _rowNumStr].Style.Font.Color = _normalColor;
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }
 
-                    _tempWS.Columns["O"].AutoFit();
+                    _tempWS.Columns["Q"].AutoFit();
                 } else {
                     _tempWS.Cells["A" + _tempStartRow.ToString()].Value = Lang.global_msgNoRecord;
                 }
