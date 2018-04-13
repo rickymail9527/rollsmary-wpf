@@ -606,6 +606,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     var _xmpp = XMPPChatService.GetSingleton();
                     _xmpp.ExitRoom();
                     roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
+                    roomRequest.RoomResponse.IsWeChatOpened = false;
                     wechat = null;
                 };
                 var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
