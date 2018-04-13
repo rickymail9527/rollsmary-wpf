@@ -27095,4 +27095,10 @@
   <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
     <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
   </data>
+    <data name="global_msgMissingCapitalAmt" xml:space="preserve">
+	  <value>必須填上本金備註</value>
+  </data>
+  <data name="global_msgMissingCustWinLossOpen" xml:space="preserve">
+	  <value>必須先完成開場紀錄</value>
+  </data>
 </root>

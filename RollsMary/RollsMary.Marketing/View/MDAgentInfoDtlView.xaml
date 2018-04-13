@@ -2234,7 +2234,9 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBox
-                                                                Style="{StaticResource TextBoxStyle}"/>
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wAgentCode, Mode=TwoWay}"
+                                                                />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
