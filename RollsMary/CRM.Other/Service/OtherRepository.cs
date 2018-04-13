@@ -216,6 +216,18 @@ namespace CRM.Other.Service {
             }
             return _rtn;
         }
+        public GetPointsTradingRemarksRp GetPointsTradingRemarks(GetPointsTradingRemarksRt GetPointsTradingRemarksRt) {
+            GetPointsTradingRemarksRp _rtn = new GetPointsTradingRemarksRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTradingRemarks(GetPointsTradingRemarksRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetPointsTradingRemarksLstRp> GetPointsTradingRemarksLstAsync(GetPointsTradingRemarksLstRt GetPointsTradingRemarksLstRt) {
             GetPointsTradingRemarksLstRp _rtn = new GetPointsTradingRemarksLstRp();
             using (var _client = CreateClient()) {
