@@ -29,12 +29,17 @@ namespace CRM.Other.Service {
         //#endregion
         #region 積分買賣管理
         Task<GetPointsTradingLstRp> GetPointsTradingLstAsync(GetPointsTradingLstRt pRt);
+        GetPointsTradingLstRp GetPointsTradingLst(GetPointsTradingLstRt pRt);
         Task<GetPointsTradingRp> GetPointsTradingAsync(GetPointsTradingRt pRt);
+        GetPointsTradingRp GetPointsTrading(GetPointsTradingRt pRt);
         SetPointsTradingRp SetPointsTrading(SetPointsTradingRt pRt, ActionType pType);
         Task<GetPointsTradingRemarksRp> GetPointsTradingRemarksAsync(GetPointsTradingRemarksRt pRt);
         Task<GetPointsTradingRemarksLstRp> GetPointsTradingRemarksLstAsync(GetPointsTradingRemarksLstRt pRt);
+        GetPointsTradingRemarksLstRp GetPointsTradingRemarksLst(GetPointsTradingRemarksLstRt pRt);
         Task<GetPointsTradingHistoryRp> GetPointsTradingHistoryAsync(GetPointsTradingHistoryRt pRt);
+        GetPointsTradingHistoryRp GetPointsTradingHistory(GetPointsTradingHistoryRt pRt);
         Task<GetPointsTradingHistoryLstRp> GetPointsTradingHistoryLstAsync(GetPointsTradingHistoryLstRt pRt);
+        GetPointsTradingHistoryLstRp GetPointsTradingHistoryLst(GetPointsTradingHistoryLstRt pRt);
         SetPointsTradingRemarksRp SetPointsTradingRemarks(SetPointsTradingRemarksRt pRt, ActionType pType);
         SetPointsTradingHistoryRp SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType pType);
         GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt);
