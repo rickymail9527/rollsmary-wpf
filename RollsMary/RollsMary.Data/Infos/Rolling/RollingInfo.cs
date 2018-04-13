@@ -732,21 +732,32 @@ namespace RollsMary.Data.Infos.Rolling {
                     XElement pXML = null;
                     string _str = string.Empty;
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    if (IsOperateNewDbFlow() && pRt.pData != null && pRt.pData.Count > 0) {
-                        string _refno = "";
-                        string _msg = "";
-                        string _wRefNoOperate = string.Empty;
-                        int? _pNewTran = 0;
-                        string _queryStr = string.Empty;
-                        var obj = pRt.pData[0];
-                        _dc.GetRefNoOperate_eRollTranRecordInsertXML(obj.wTranNo, obj.wCompNo, obj.wAgentCodeIn, obj.wCardCode, obj.wSettleInstantTranNo, obj.wCurrCode, obj.wChipCode, obj.wPlayType, obj.wRefNoBPlay, ref _refno);
-                        if (!String.IsNullOrWhiteSpace(_refno)) {
-                            if (String.IsNullOrWhiteSpace(obj.wRefNoOperate)) {
-                                obj.wRefNoOperate = _refno;
-                            } else {
-                                obj.wRefNoOperate = obj.wRefNoOperate + "," + _refno;
+
+                    GetRollTranDtlByTranNoResult TranNoResultData = pRt.pData.FirstOrDefault();
+                    NationModel NationData = pRt.pNationModel;
+                    if (NationData.wProvinceCode == "" && // 無入
+                        NationData.wNationality == "CHN" && // 要係中國先check
+                        TranNoResultData.wRefNoOperate == "" && // 唔係營運數
+                        TranNoResultData.wRefNoForeign == "" && // 唔係海外數
+                        TranNoResultData.wTelbSessionID == null && // 唔係電投數
+                        TranNoResultData.wIsSkipNation == 'N') {
+                        pMsg = Lang.txtMissingNationErrMsg;
+                    } else {
+                        if (IsOperateNewDbFlow() && pRt.pData != null && pRt.pData.Count > 0) {
+                            string _refno = "";
+                            string _msg = "";
+                            string _wRefNoOperate = string.Empty;
+                            int? _pNewTran = 0;
+                            string _queryStr = string.Empty;
+                            var obj = pRt.pData[0];
+                            _dc.GetRefNoOperate_eRollTranRecordInsertXML(obj.wTranNo, obj.wCompNo, obj.wAgentCodeIn, obj.wCardCode, obj.wSettleInstantTranNo, obj.wCurrCode, obj.wChipCode, obj.wPlayType, obj.wRefNoBPlay, ref _refno);
+                            if (!String.IsNullOrWhiteSpace(_refno)) {
+                                if (String.IsNullOrWhiteSpace(obj.wRefNoOperate)) {
+                                    obj.wRefNoOperate = _refno;
+                                } else {
+                                    obj.wRefNoOperate = obj.wRefNoOperate + "," + _refno;
+                                }
                             }
-                        }
 
                         if (!string.IsNullOrEmpty(obj.wRefNoOperate)) {
                             //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
@@ -793,7 +804,8 @@ namespace RollsMary.Data.Infos.Rolling {
                         pRt.pNationModel.wRollCompNo = pRt.pCompNo;
                         pRt.pNationModel.wRollTranDtlRID = pRollTranDtlRID ?? 0;
 
-                        UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pAgentMsg);
+                            UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pAgentMsg);
+                        }
                     }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

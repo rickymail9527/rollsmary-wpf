@@ -2192,6 +2192,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _nationModel.wUpdDt = DateTime.UtcNow.AddHours(8);
                     _nationModel.wAuthBy = base.UpdateAuthRid ?? 0;
                     _nationModel.wActionType = _action;
+                    _nationModel.wNationality = UcAgentVM.AgentData.wNationality;
                 }
 
 
