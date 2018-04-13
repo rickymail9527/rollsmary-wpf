@@ -496,7 +496,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUNCRM_GetAgentCreditResult> SUNCRM_GetAgentCredit(string pAgentCodeIn) {
             List<SUNCRM_GetAgentCreditResult> result = null;
             using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api)) {
-                result = _dc_api.SUNCRM_GetAgentCredit(pAgentCodeIn).ToList();
+                result = dc.SUNCRM_GetAgentCredit(pAgentCodeIn).ToList();
             }
             return result;
         }
@@ -504,7 +504,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUNCRM_GetAgentCredit_tagsResult> SUNCRM_GetAgentCredit_tags(string pAgentCodeIn) {
             List<SUNCRM_GetAgentCredit_tagsResult> result = null;
             using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api)) {
-                result = _dc_api.SUNCRM_GetAgentCredit_tags(pAgentCodeIn).ToList();
+                result = dc.SUNCRM_GetAgentCredit_tags(pAgentCodeIn).ToList();
             }
             return result;
         }
