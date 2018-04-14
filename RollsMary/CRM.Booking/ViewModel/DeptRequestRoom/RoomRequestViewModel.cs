@@ -609,29 +609,38 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private Window wechat = null;
 
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            if (wechat == null) {
-                wechat = new WeChatWindow();
-                wechat.Closed += (sender, e) => {
-                    var _xmpp = XMPPChatService.GetSingleton();
-                    _xmpp.ExitRoom();
-                    roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
-                    roomRequest.RoomResponse.IsWeChatOpened = false;
-                    wechat = null;
-                };
-                var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
-                Messenger.Default.Send<string>(title, "WeChat_Title");
-                var xmpp = XMPPChatService.GetSingleton();
-                var dept_crm = SysInfo.Department
-                    .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
-                    .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-                //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
-                xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
-                //if (LoginInfo.wUserId != "testxmpp") {
-                //    xmpp.Invite("testxmpp", title);
-                //}
+            var _wechat = this.wechat;
 
-                wechat.Show();
-            }
+            this.wechat?.Close();
+            this.wechat = new WeChatWindow();
+            this.wechat.Closed += (sender, e) => {
+                var _xmpp = XMPPChatService.GetSingleton();
+                _xmpp.ExitRoom();
+                roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
+                roomRequest.RoomResponse.IsWeChatOpened = false;
+                this.wechat = null;
+            };
+            this.wechat.Loaded += (sender, e) => {
+                if (_wechat != null) {
+                    var window = sender as Window;
+                    window.Top = _wechat.Top;
+                    window.Left = _wechat.Left;
+                    _wechat = null;
+                }
+            };
+            var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
+            Messenger.Default.Send<string>(title, "WeChat_Title");
+            var xmpp = XMPPChatService.GetSingleton();
+            var dept_crm = SysInfo.Department
+                .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+            //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
+            xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
+            //if (LoginInfo.wUserId != "testxmpp") {
+            //    xmpp.Invite("testxmpp", title);
+            //}
+
+            this.wechat.Show();
         }
         #endregion
 
