@@ -33,7 +33,7 @@ namespace CRM.Data.DataContext.BookingDataContext
     #endregion
 		
 		public BookingDataContext() : 
-				base(global::CRM.Data.Properties.Settings.Default.CRMConnectionString1, mappingSource)
+				base(global::CRM.Data.Properties.Settings.Default.CRMConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
