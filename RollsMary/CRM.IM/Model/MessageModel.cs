@@ -15,6 +15,8 @@ namespace CRM.IM.Model {
 
         public string UserIcon { get; set; }
 
+        public string DeptColor { get; set; }
+
         public string DeptCd { get; set; }
 
         public string DeptName { get; set; }

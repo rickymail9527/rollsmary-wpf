@@ -90,9 +90,15 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestVM.IsBusy):
                                 this.SetIsBusy();
                                 break;
+                            case nameof(__roomRequestVM.SelectedEventRid):
+                                var _eventRid = __roomRequestVM.SelectedEventRid;
+                                this.CalendarVM.SetEvent(_eventRid);
+                                this.RoomRequestSummaryVM.SetEvent(_eventRid);
+                                break;
                             case nameof(__roomRequestVM.SelectedDate):
-                                var startDate = __roomRequestVM.SelectedDate;
-                                this.CalendarVM.SetYearMonth(startDate.Year, startDate.Month, startDate);
+                                var _startDate = __roomRequestVM.SelectedDate;
+                                this.CalendarVM.SetYearMonth(_startDate.Year, _startDate.Month, _startDate);
+                                this.RoomRequestSummaryVM.SetRequestDate(_startDate);
                                 break;
                             default:
                                 break;

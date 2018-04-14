@@ -91,6 +91,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             private set { this.SetValue(ref __selectedDate, value); }
         }
 
+        private long __oldSelectedEventRid;
+        private long __selectedEventRid;
+        public long SelectedEventRid {
+            get { return __selectedEventRid; }
+            private set { this.SetValue(ref __selectedEventRid, value); }
+        }
+
         private Option __selectedRegion;
         public Option SelectedRegigon {
             get { return __selectedRegion; }
@@ -162,6 +169,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        public void SetEvent(long eventRid) {
+            this.SelectedEventRid = eventRid;
+        }
+
         public void SetHotelRegion(Option region) {
             this.SelectedRegigon = region;
         }
@@ -171,7 +182,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetRequestHotelRoom(Option hotel, Option roomType) {
-            if (hotel != null && this.SelectedHotel != hotel) {
+            if (hotel != null && this.SelectedHotel?.KeyID != hotel.KeyID) {
                 this.SelectedHotel = hotel;
                 this.SelectedRoom = roomType;
                 // 首次加載
@@ -217,6 +228,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetYearMonth(int year, int month, DateTime? defaultDate = null) {
+            bool _shouldUpdateData = this.SelectedEventRid != this.__oldSelectedEventRid;
+
             if (year < this.MinYearMonth.Year || year > this.MaxYearMonth.Year)
                 throw new ArgumentOutOfRangeException($"Invalid year which must between {this.MinYearMonth.Year} and {this.MaxYearMonth.Year}.");
 
@@ -230,12 +243,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.SelectedDate = defaultDate;
                     this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
 
-                    if (!this.__isInitial)
-                        this.LoadData();
+                    _shouldUpdateData = true;
                 } else {
                     this.SelectedScheduleDate = this.Dates.FirstOrDefault(item => item.Date == defaultDate?.Date);
                 }
             }
+
+            this.__oldSelectedEventRid = this.SelectedEventRid;
+            if (!this.__isInitial && _shouldUpdateData)
+                this.LoadData();
         }
 
         private void UpdateCalendar(DateTime yearMonth, CalendarMode displayMode) {
@@ -327,7 +343,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker = BgWorker.DoWork(
                 () => {
                     Parallel.Invoke(
-                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotelType?.Key, this.SelectedHotel?.KeyID, this.SelectedRoom?.KeyID, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
+                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotelType?.Key, this.SelectedHotel?.KeyID, this.SelectedRoom?.KeyID, this.SelectedEventRid, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
                         () => _eventSummaryRp = this.LoadEventLstForCalendar()
                     );
                 },
@@ -368,15 +384,20 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(string pDeptCd, string pRegionCd, string pHotelType, long? pHotelRid, long? pRoomRid, DateTime pStartDate, DateTime pEndDate) {
+        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(string pDeptCd, string pRegionCd, string pHotelType, long? pHotelRid, long? pRoomRid, long? pEventRid, DateTime pStartDate, DateTime pEndDate) {
+            var _filterParams = string.Empty;
+            _filterParams += string.IsNullOrWhiteSpace(pDeptCd) ? string.Empty : $"pDeptCd=\"{pDeptCd}\" ";
+            _filterParams += string.IsNullOrWhiteSpace(pRegionCd) ? string.Empty : $"pRegionCd=\"{pRegionCd}\" ";
+            _filterParams += string.IsNullOrWhiteSpace(pHotelType) ? string.Empty : $"pHotelType=\"{pHotelType}\" ";
+            _filterParams += pHotelRid.GetValueOrDefault(0) <= 0 ? string.Empty : $"pHotelRid=\"{pHotelRid}\" ";
+            _filterParams += pRoomRid.GetValueOrDefault(0) <= 0 ? string.Empty : $"pRoomRid=\"{pRoomRid}\" ";
+            _filterParams += pEventRid.GetValueOrDefault(0) <= 0 ? string.Empty : $"pEventRid=\"{pEventRid}\" ";
+            _filterParams += $"pStartDate=\"{pStartDate.ToString("yyyy-MM-dd")}\" ";
+            _filterParams += $"pEndDate=\"{pEndDate.ToString("yyyy-MM-dd")}\" ";
+
             var _rt = new GetDeptRoomCalendarSummaryRt {
-                pDeptCd = pDeptCd,
-                pRegionCd = pRegionCd,
-                pHotelType = pHotelType,
-                pHotelRid = pHotelRid,
-                pRoomRid = pRoomRid,
-                pStartDate = pStartDate,
-                pEndDate = pEndDate,
+                pFilterXML = $"<Filter {_filterParams} />",
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

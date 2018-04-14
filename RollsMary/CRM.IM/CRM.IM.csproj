@@ -90,6 +90,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\DeptLst.cs" />
     <Compile Include="Helper\XMPPHelper.cs" />
     <Compile Include="Model\MessageModel.cs" />
     <Compile Include="Model\User.cs" />
