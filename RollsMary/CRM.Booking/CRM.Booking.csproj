@@ -193,7 +193,7 @@
     <Compile Include="ViewModel\BookingFerryTicketsAllotmentViewModel.cs" />
     <Compile Include="ViewModel\CashTransferDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferLstViewModel.cs" />
-    <Compile Include="ViewModel\DeptRequestRoomViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\DeptRequestRoomViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\CalendarViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />

@@ -34,7 +34,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private BackgroundWorker __dailWorker; // 撥號線程
 
         private string __deptCd;
-        private string __eventRid;
         private bool __isInitial = true;
         private DateTime? __eventStartDate;
         private IBookingRepository __repositoty;
@@ -80,11 +79,17 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        private long __selectedEventRid;
+        public long SelectedEventRid {
+            get { return __selectedEventRid; }
+            set { this.SetValue(ref __selectedEventRid, value); }
+        }
+
         private DateTime __selectedDate = DateTime.Now.Date;
         public DateTime SelectedDate {
             get { return __selectedDate; }
             private set {
-                if (this.SetValue(ref __selectedDate, value == DateTime.MinValue ? DateTime.Now.Date : value.Date)) {
+                if (this.SetValue(ref __selectedDate, value == DateTime.MinValue ? DateTime.Now.Date : value.Date, false)) {
                     var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
                     dateFilter.SelectedDate = __selectedDate;
                 }
@@ -245,7 +250,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void SetCheckInDate(DateTime reqDate) {
             if (this.SelectedDate != reqDate) {
                 this.SelectedDate = reqDate.Date;
-                if (string.IsNullOrWhiteSpace(this.__eventRid)) {
+                if (this.SelectedEventRid <= 0) {
                     this.PageVM.PageNum = 1;
                 }
             }
@@ -285,10 +290,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             //}
 
             this.PageVM.PageNum = 1;
+            this.NotifyPropertyChanged(nameof(this.SelectedDate));
         }
 
         public void CreateRoomRequest() {
-            var _eventRid = this.__eventRid.TryParse<long>();
+            var _eventRid = this.SelectedEventRid;
             var _event = this.__eventLst.FirstOrDefault(item => item.RowID == _eventRid);
             var _bookingStartDate = _event?.wBookingStartDate?.Date ?? DateTime.MinValue;
             var _bookingEndDate = _event?.wBookingEndDate?.Date ?? DateTime.MaxValue;
@@ -447,7 +453,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         }
 
                         if (string.Compare(_rp?.data?.status, "OK", true) == 0) {
-
+                            this.__dailGuid = _rp.guid;
+                            this.__dailAgentCodeIn = pAgentCodeIn;
                         } else {
                             string _errMsg = "";
 
@@ -541,23 +548,25 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void SetEvent(Option @event) {
-            var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
-            if (@event?.Key.TryParse<long>() <= 0) {
-                dateFilter.StartDate = null;
-                dateFilter.EndDate = null;
-                dateFilter.DateType = DateType.Day;
+            if (@event != null) {
+                var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
+                if (@event.Key.TryParse<long>() <= 0) {
+                    dateFilter.StartDate = null;
+                    dateFilter.EndDate = null;
+                    dateFilter.DateType = DateType.Day;
 
-                this.__eventRid = null;
-            } else {
-                var filterLst = HttpUtility.ParseQueryString(@event.wDescr ?? string.Empty);
-                var startDate = filterLst.Get("wStartDate").TryParse<DateTime>();
-                var endDate = filterLst.Get("wEndDate").TryParse<DateTime>();
+                    this.SelectedEventRid = 0;
+                } else {
+                    var filterLst = HttpUtility.ParseQueryString(@event.wDescr ?? string.Empty);
+                    var startDate = filterLst.Get("wStartDate").TryParse<DateTime>();
+                    var endDate = filterLst.Get("wEndDate").TryParse<DateTime>();
 
-                dateFilter.StartDate = startDate;
-                dateFilter.EndDate = endDate;
-                dateFilter.DateType = DateType.Range;
+                    dateFilter.StartDate = startDate;
+                    dateFilter.EndDate = endDate;
+                    dateFilter.DateType = DateType.Range;
 
-                this.__eventRid = @event.Key;
+                    this.SelectedEventRid = @event.Key.TryParse<long>();
+                }
             }
         }
 
@@ -626,6 +635,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
         #endregion
 
+        #region Sort Lst
         private void Sort(object param) {
             if (param != null) {
                 var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
@@ -649,6 +659,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 }
             }
         }
+        #endregion
 
         #region Load Data
         private void LoadData(long roomReqRid) {
