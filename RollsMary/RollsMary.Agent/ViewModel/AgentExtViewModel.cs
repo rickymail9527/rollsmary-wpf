@@ -321,7 +321,7 @@ namespace RollsMary.Agent.ViewModel {
                             wIsManualAgentType = 'N',
                             wMDAdjust = 100,
                             wAgentTypeRemark = "EMPTY",
-                            
+
 
 
                         };
@@ -670,7 +670,10 @@ namespace RollsMary.Agent.ViewModel {
         private bool CheckRoleFunctionByActionType(string actionType) {
             bool b = false;
             if (LoginInfo.RoleFunctionList != null) {
-                b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).Any()) {
+                    b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+                }
+
             }
             return b;
         }
