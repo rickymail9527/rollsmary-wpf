@@ -6076,6 +6076,10 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private string _wSubCategoryName;
 		
+		private string _wTypeName;
+		
+		private string _wMDContactCategoryName;
+		
 		private string _wType;
 		
 		private string _wMDContactCategory;
@@ -6148,7 +6152,39 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTypeName", DbType="NVarChar(50)")]
+		public string wTypeName
+		{
+			get
+			{
+				return this._wTypeName;
+			}
+			set
+			{
+				if ((this._wTypeName != value))
+				{
+					this._wTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDContactCategoryName", DbType="NVarChar(50)")]
+		public string wMDContactCategoryName
+		{
+			get
+			{
+				return this._wMDContactCategoryName;
+			}
+			set
+			{
+				if ((this._wMDContactCategoryName != value))
+				{
+					this._wMDContactCategoryName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
 		public string wType
 		{
 			get
@@ -6164,7 +6200,7 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDContactCategory", DbType="NVarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDContactCategory", DbType="VarChar(50)")]
 		public string wMDContactCategory
 		{
 			get

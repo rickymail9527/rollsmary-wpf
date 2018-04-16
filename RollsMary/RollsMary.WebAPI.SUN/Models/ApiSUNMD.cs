@@ -1649,6 +1649,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wType { get; set; }
         [JsonProperty(PropertyName = "mdContactCategory")]
         public string wMDContactCategory { get; set; }
+        [JsonProperty(PropertyName = "typeName")]
+        public string wTypeName { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategoryName")]
+        public string wMDContactCategoryName { get; set; }
 
     }
 
