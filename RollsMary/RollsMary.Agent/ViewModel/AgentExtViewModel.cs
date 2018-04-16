@@ -430,6 +430,9 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 return false;
             }
+            if (AgentDtlResult == null) {
+                return false;
+            }
 
             //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
             // if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
