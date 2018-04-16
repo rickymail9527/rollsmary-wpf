@@ -68,13 +68,22 @@ namespace CRM.IM.ViewModel {
 
         public void SendMessage(string message) {
             __xmpp.SendGroupChatMessage(message);
-
+            //this.Xmpp_NewGroupChatMessage(new User { Dept = LoginInfo.wDept, Name = LoginInfo.wUserId, UserID = LoginInfo.wUserId }, message, DateTime.Now);
             //this.MessageLst.Add(new MessageModel(LoginInfo.wUserId, MessageType.Text) { Message = message, DeptCd = "CS", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/cs-people-icon.png", DeptName = "CS", UserName = LoginInfo.wUserId, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#bee2f8")) });
             //this.MessageLst.Add(new MessageModel("2", MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = "張三", BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")) });
         }
 
         private void Xmpp_NewGroupChatMessage(User user, string message, DateTime stamp) {
-            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) { Message = message, DeptCd = user.Dept, UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{(LoginInfo.wDept ?? "").ToLower()}-people-icon.png", DeptName = user.Dept, UserName = user.Name, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")), MessageDateTime = stamp });
+            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) {
+                Message = message,
+                DeptCd = user.Dept,
+                UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
+                DeptName = user.Dept,
+                DeptColor = DeptLst.GetDeptColor(user.Dept),
+                UserName = user.Name,
+                BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
+                MessageDateTime = stamp
+            });
         }
     }
 }

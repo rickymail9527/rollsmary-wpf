@@ -6101,6 +6101,7 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 部門酒店訂房管理
+        // 酒店 RoomRequestSummary Filter Lst Result
         public List<GetDeptRoomRequestHotelLstResult> GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt, ref string pMsg) {
             List<GetDeptRoomRequestHotelLstResult> list = null;
             try {
@@ -6122,7 +6123,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRoomRequestSummaryLst(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelType, pRt.pHotelRid, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetDeptRoomRequestSummaryLst(XElement.Parse(pRt.pFilterXML), pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -6232,7 +6233,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRoomCalendarSummary(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelType, pRt.pHotelRid, pRt.pRoomRid, pRt.pStartDate, pRt.pEndDate).ToList();
+                    list = dc.GetDeptRoomCalendarSummary(XElement.Parse(pRt.pFilterXML), pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -6293,6 +6294,7 @@ namespace CRM.Data.Infos.Booking {
             return list;
         }
 
+        // Get每日房間配置計算總值
         public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
             List<GetDeptReqRoomHotelDailyLstResult> list = null;
 

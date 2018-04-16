@@ -2096,6 +2096,9 @@ namespace RollsMary.Rolling.ViewModel {
             string.Concat("\r\n Log wCIOUAmount : ", wCIOUAmount) +
             string.Concat("\r\n Log wIOUAmount : ", wIOUAmount) +
             string.Concat("\r\n Log wMTHINTAmount : ", wMTHINTAmount) +
+            string.Concat("\r\n Log wNationality : ", UcAgentVM.AgentData.wNationality) +
+            string.Concat("\r\n Log wProvinceCode : ", UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "") +
+            string.Concat("\r\n Log wIsSkipNation : ", wIsSkipNation) +
             "\r\n"
             );
 
@@ -2230,6 +2233,9 @@ namespace RollsMary.Rolling.ViewModel {
                 string.Concat("\r\n Log wCIOUAmount : ", wCIOUAmount) +
                 string.Concat("\r\n Log wIOUAmount : ", wIOUAmount) +
                 string.Concat("\r\n Log wMTHINTAmount : ", wMTHINTAmount) +
+                string.Concat("\r\n Log wNationality : ", UcAgentVM.AgentData.wNationality) +
+                string.Concat("\r\n Log wProvinceCode : ", UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "") +
+                string.Concat("\r\n Log wIsSkipNation : ", wIsSkipNation) +
                 "\r\n"
                 );
 
@@ -2341,6 +2347,9 @@ namespace RollsMary.Rolling.ViewModel {
                     string.Concat("\r\n Log wCIOUAmount : ", wCIOUAmount) +
                     string.Concat("\r\n Log wIOUAmount : ", wIOUAmount) +
                     string.Concat("\r\n Log wMTHINTAmount : ", wMTHINTAmount) +
+                    string.Concat("\r\n Log wNationality : ", _nationModel.wNationality) +
+                    string.Concat("\r\n Log wProvinceCode : ", _nationModel.wProvinceCode) +
+                    string.Concat("\r\n Log wIsSkipNation : ", _RollTranDtl.wIsSkipNation) +
                     "\r\n"
                     );
 

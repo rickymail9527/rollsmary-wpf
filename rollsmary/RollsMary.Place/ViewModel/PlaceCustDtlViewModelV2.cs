@@ -1365,6 +1365,16 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (_capitalRemarkAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissingCapitalAmt);
+                return false;
+            }
+
+            if (CustWinLossData.wStatus == 'C' && CustWinLossData.RowID == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissingCustWinLossOpen);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 

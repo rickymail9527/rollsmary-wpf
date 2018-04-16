@@ -707,6 +707,22 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt) {
+            var _rp = new GetSMSSendToSunPeopleForInventoryRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSSendToSunPeopleForInventory(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
         #region Event Code

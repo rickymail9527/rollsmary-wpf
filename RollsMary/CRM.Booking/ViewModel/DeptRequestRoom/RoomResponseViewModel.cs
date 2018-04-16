@@ -70,11 +70,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         }
 
+        private bool __isWeChatOpened;
+        public bool IsWeChatOpened {
+            get { return __isWeChatOpened; }
+            set { this.SetValue(ref __isWeChatOpened, value); }
+        }
+
+        public string IMChatDeptColor => DeptLst.GetDeptColor(this.IMChatDept);
 
         private string __imChatDept;
         public string IMChatDept {
-            get { return __imChatDept; }
-            set { this.SetValue(ref __imChatDept, value); }
+            get { return __imChatDept?.Trim(); }
+            set {
+                this.SetValue(ref __imChatDept, value);
+                this.NotifyPropertyChanged(nameof(IMChatDeptColor));
+            }
         }
 
         private string __imChatNickName;

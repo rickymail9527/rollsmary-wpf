@@ -27084,7 +27084,7 @@
     <value>刪除客户資料</value>
   </data>
   <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
-	  <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
+    <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
   </data>
   <data name="SMS_BIRTHDAY_REMIND_BOSS" xml:space="preserve">
     <value>生日訊息(系統發送給華哥)</value>
@@ -27094,5 +27094,20 @@
   </data>
   <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
     <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
+  </data>
+  <data name="global_msgMissingCapitalAmt" xml:space="preserve">
+    <value>必須填上本金備註</value>
+  </data>
+  <data name="global_msgMissingCustWinLossOpen" xml:space="preserve">
+    <value>必須先完成開場紀錄</value>
+  </data>
+  <data name="txtNoMDOrVipFollowUsr" xml:space="preserve">
+    <value>沒有MD、VIP-R跟進人</value>
+  </data>
+  <data name="txtNullADAccount" xml:space="preserve">
+    <value>跟進人沒有SunPeople賬號。</value>
+  </data>
+  <data name="txtPatialNullADAccount" xml:space="preserve">
+    <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
 </root>

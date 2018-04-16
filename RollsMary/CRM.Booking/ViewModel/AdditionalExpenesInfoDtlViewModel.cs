@@ -334,6 +334,9 @@ namespace CRM.Booking.ViewModel {
                         Set_CommandVisibilty(CommandLst.Ext3Command);
                     }
                 }
+
+                Set_CommandEnable();
+                ReinitializeCommandBarState();
             }
 
             LockUnLockFields(UcAdditionalExpensesDtlVM.BookingStatus);

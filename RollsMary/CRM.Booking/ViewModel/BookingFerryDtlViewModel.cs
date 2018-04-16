@@ -956,7 +956,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
 
             //即使被T掉的数据也能显示出来
-            SelectedRoute = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(true)?.FirstOrDefault(item => item.Key == BookingFerryResult?.wRouteRid.ToString());
+            SelectedRoute = Share.Global.OptionLst.RouteLst.GetFerryRoute(BookingFerryResult.wRouteRid);
 
             KeepOldBookingResult();
             KeepOldBookingFerryResult();

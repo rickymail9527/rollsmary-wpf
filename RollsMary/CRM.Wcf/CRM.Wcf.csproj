@@ -446,6 +446,7 @@
     <Compile Include="ResponseModels\Share\GetServiceCounter_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetShiftDetails_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentSMSPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleForInventoryRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSHistory_ShareRp.cs" />
@@ -710,6 +711,7 @@
     <Content Include="ExcelTemplate\ComplaintRpt.xlsx" />
     <Content Include="ExcelTemplate\TaskSheetRpt.xlsx" />
     <Content Include="ExcelTemplate\GiftRpt.xlsx" />
+    <Content Include="ExcelTemplate\PointsTrandingRpt.xlsx" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
   <ItemGroup>

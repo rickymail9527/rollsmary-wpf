@@ -264,6 +264,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptMembershipComplexResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _db.CommandTimeout = 10 * 60;
                     _return = _db.GetRptMembershipComplex(pAgentCodeIn, pYearMth, pLineGrp).ToList();
                 }
                 return _return;
