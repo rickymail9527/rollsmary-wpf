@@ -1,0 +1,109 @@
+﻿<base:BaseCore x:Class="RollsMary.Core.View.ShiftCutView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore"
+        Height="520"
+        DataContext="{Binding ViewModelName, Source={StaticResource Locator}}">
+    <base:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <bv:UcBusyCtrl x:Key="BusyCtrl" />
+    </base:BaseCore.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.global_txtShiftCut}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+        <!--<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,5,0,5" Height="30">
+            <bv:UcCompanyView  DataContext="{Binding UcCompanyVM}" />
+            <Button Content="{x:Static lang:Lang.global_btnSearch}" Margin="70,0,0,0" Padding="5"
+                        MinWidth="100"  HorizontalAlignment="Center"  Command="{Binding LoadShiftCutCommand}" Style="{StaticResource ButtonStyle_Global}" />
+            <Button Content="{x:Static lang:Lang.global_btnCancel}" Margin="20,0,0,0" Padding="5"
+                        MinWidth="100"  HorizontalAlignment="Center" Command="{Binding CancelCommand}" Style="{StaticResource ButtonStyle_Global}" />
+        </StackPanel>
+        <Border DockPanel.Dock="Top" BorderThickness="1" Margin="0,5,0,5" BorderBrush="Black" Height="50">
+            <StackPanel x:Name="spChgShift" Orientation="Horizontal" Margin="0,5,0,5" VerticalAlignment="Center">
+                <TextBlock x:Name="tbCurrentShift" Text="{Binding CurrentShiftStr}" Margin="40,0,0,0" VerticalAlignment="Center" TextAlignment="Left" Width="175" Foreground="Red" Height="35" Visibility="Collapsed" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.global_txtUpdBy}" VerticalAlignment="Center" TextAlignment="Right" Width="80" />
+                    <PasswordBox x:Name="pbActionCode" Width="100" Margin="5,0,0,0" />
+                </StackPanel>
+                <Button Content="{x:Static lang:Lang.global_txtShiftCut}" Margin="25,0,0,0"
+                            IsEnabled="True" Padding="5" MinWidth="100" HorizontalAlignment="Center"
+                            Command="{Binding Path=ShiftCutCommand}"
+                            CommandParameter="{Binding ElementName=pbActionCode}" Style="{StaticResource ButtonStyle_Global}" />
+            </StackPanel>
+        </Border>-->
+        <StackPanel HorizontalAlignment="Left" DockPanel.Dock="Top">
+            <base:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
+        </StackPanel>
+        <bv:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" DockPanel.Dock="Bottom"></bv:UcPagerView>
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="lvCurrencyRate" ItemsSource="{Binding CompShiftDataList}"
+                              SelectionMode="Single" VerticalAlignment="Stretch"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              ContextMenu="{StaticResource Template_ContextMenu_All}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvCurrencyRate}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCompCName}"
+                                                    Header="{x:Static lang:Lang.global_txtComp}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"
+                                                    Header="{x:Static lang:Lang.global_txtCage}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                                    Header="{x:Static lang:Lang.global_txtInputDate}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtInputDate}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Foreground="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Shift}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wShift}"
+                                                    Header="{x:Static lang:Lang.global_txtShiftNo}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtShiftNo}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wShift}" Foreground="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Shift}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                                    Header="{x:Static lang:Lang.global_txtStartTime}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wEndDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                                    Header="{x:Static lang:Lang.global_txtCutDateTime}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wComplete}"
+                                                    Header="{x:Static lang:Lang.global_txtComplete}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtComplete}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wComplete,Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" IsEnabled="False" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}"
+                                                    Header="{x:Static lang:Lang.global_txtUpdBy}" />
+                    </GridView>
+                </b:ListViewEx.View>
+             
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</base:BaseCore>

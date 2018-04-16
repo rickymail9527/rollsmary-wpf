@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="IM_Server">
+  <DataContextMoniker Name="/IM_ServerDataContext" />
+  <nestedChildShapes>
+    <classShape Id="557747bc-0fee-49ac-af07-a99440ce185e" absoluteBounds="5, 3.125, 2, 2.4612756347656251">
+      <DataClassMoniker Name="/IM_ServerDataContext/ofMessageArchive" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ce15d7b8-a592-4fa8-b9c7-bcb60ed0b28d" absoluteBounds="5.015, 3.585, 1.9700000000000002, 1.901275634765625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

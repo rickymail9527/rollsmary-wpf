@@ -1,0 +1,52 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:elysiumConverters="clr-namespace:Elysium.Converters;assembly=Elysium"
+                    xmlns:local="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
+
+    <!-- Elysium Converters -->
+    <elysiumConverters:DoubleToGridLengthConverter x:Key="DoubleToGridLengthConverter" />
+    <elysiumConverters:DoubleToThicknessConverter x:Key="DoubleToThicknessConverter" />
+    <elysiumConverters:GridLengthToDoubleConverter x:Key="GridLengthToDoubleConverter" />
+    <elysiumConverters:ThicknessToDoubleConverter x:Key="ThicknessToDoubleConverter" />
+    <elysiumConverters:PercentToAngleConverter x:Key="PercentToAngleConverter" />
+    <elysiumConverters:AngleToCoordinateConverter x:Key="AngleToCoordinateConverter" />
+    <elysiumConverters:NumberPositiveToNegativeConverter x:Key="NumberPositiveToNegativeConverter" />
+    <elysiumConverters:ThicknessPositiveToNegativeConverter x:Key="ThicknessPositiveToNegativeConverter" />
+    <elysiumConverters:ThicknessConverter x:Key="ThicknessConverter" />
+    <elysiumConverters:IsGreaterThanConverter x:Key="IsGreaterThanConverter" />
+
+    <!-- Converters -->
+    <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+    <local:MenuItemStateConverter x:Key="MenuItemStateConverter" />
+    <local:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
+    <local:HideEmptyOrNullStrConverter x:Key="HideEmptyOrNullStrConverter" />
+    <local:StatusToStrConverter x:Key="StatusToStrConverter" />
+    <local:StatusToColorConverter x:Key="StatusToColorConverter" />
+    <local:MatchedInBlueElseRedConverter x:Key="MatchedInBlueElseRedConverter" />
+    <local:ValueToLabelConverter x:Key="ValueToLabelConverter" />
+    <local:YesNoToStringConverter x:Key="YesNoToStringConverter" />
+    <local:Amount10kConvertor x:Key="Amount10kConvertor" />
+    <local:CheckBoxYNValConverter x:Key="CheckBoxYNValConverter" />
+    <local:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+    <local:DateTimeToLocalConverter x:Key="DateTimeToLocalConverter" />
+    <local:HideEmptyStrConverter x:Key="HideEmptyStrConverter" />
+    <local:IsTextNotMatchedConverter x:Key="IsTextNotMatchedConverter" />
+    <local:DateTimeConverter x:Key="DateTimeConverter" />
+    <local:ShiftColourConverter x:Key="ShiftColourConverter" />
+    <local:TrueFalseFullNameConverter x:Key="TrueFalseFullNameConverter" />
+    <local:InverseBoolConverter x:Key="InverseBoolConverter" />
+    <local:LangFunctionCdToCultureStrConverter x:Key="LangFunctionCdToCultureStrConverter" />
+    <local:LeftMarginConverter x:Key="LeftMarginConverter" />
+    <local:SumValue10KConverter x:Key="SumValue10KConverter" />
+    <local:ParamMatchToVisibilityConverter x:Key="ParamMatchToVisibilityConverter"/>
+    <local:ParamNotMatchToVisibilityConverter x:Key="ParamNotMatchToVisibilityConverter"/>
+    <local:MoreThanEqualToVisibilityConverter x:Key="MoreThanEqualToVisibilityConverter"/>
+    <local:ShowMatchedStr x:Key="ShowMatchedStr"/>
+    <local:SmallerThanHiddenConverter x:Key="SmallerThanHiddenConverter"/>
+    <local:LargerThanHiddenConverter x:Key="LargerThanHiddenConverter"/>
+    <local:SmallerRedElseGreenConverter x:Key="SmallerRedElseGreenConverter"/>
+    <local:BracketsConverter x:Key="BracketsConverter"/>
+    <local:IsStrNullNotMatchedConverter x:Key="IsStrNullNotMatchedConverter"/>
+    <local:InverseVisibilityConverter x:Key="InverseVisibilityConverter"/>
+</ResourceDictionary>
