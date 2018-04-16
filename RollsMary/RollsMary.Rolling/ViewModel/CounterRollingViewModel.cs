@@ -398,7 +398,6 @@ namespace RollsMary.Rolling.ViewModel {
                     wShowType = selectedRollTran.wShowType;
                     wIsLocalCapital = selectedRollTran.wIsLocalCapital ?? 'N';
                     wIsSkipNation = (selectedRollTran.wIsSkipNation ?? 'N').ToString();
-                    wSettleCurrCode = selectedRollTran.wSettleCurrCode;
                     // Replaced by rolltran one, so that can read dtl async
                     //if (RollingTranDtlData != null) {
                     //    if (RollingTranDtlData.Count > 0) {
@@ -407,6 +406,7 @@ namespace RollsMary.Rolling.ViewModel {
                     //}
 
                     wRollCombo = selectedRollTran.wChipCode + "|" + selectedRollTran.wCurrCode;
+                    wSettleCurrCode = selectedRollTran.wSettleCurrCode;
                     ResetDetail();
                 }
             }
