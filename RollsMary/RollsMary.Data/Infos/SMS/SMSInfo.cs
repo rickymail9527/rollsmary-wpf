@@ -2297,11 +2297,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
                                         break;
                                 }
-                                
+
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _introduceFollowStaffModel;
                                 break;
-                            #endregion
+                                #endregion
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);
@@ -2327,8 +2327,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wEnquiryTel += "+63 2299 1988";
                         }
                         #endregion
-                        if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP&&
-                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF&&pRt.pSMSType!= SMSTemplateType.SMS_BECOMESHAREHOLDER)
+                        if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
+                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF && pRt.pSMSType != SMSTemplateType.SMS_BECOMESHAREHOLDER)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {
@@ -3335,6 +3335,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _ChipTranStore = _dc.GetSMSChip(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         smsCentreModel.wAgentCode = _ChipTranStore.wAgentCode;
+                                        smsCentreModel.wAgentCodeIn = _ChipTranStore.wAgentCodeIn;
                                         smsCentreModel.wAgentLine = _ChipTranStore.wAgentLine;
                                         smsCentreModel.wAgentCName = _ChipTranStore.wAgentCName;
                                         smsCentreModel.wAgentEName = _ChipTranStore.wAgentEName;
@@ -3372,6 +3373,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         _SMSCapitalTran = _dc.GetSMSCapital(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCapitalTranModel>()).FirstOrDefault();
                                         smsCentreModel.wAgentCode = _SMSCapitalTran.wAgentCode;
+                                        smsCentreModel.wAgentCodeIn = _SMSCapitalTran.wAgentCodeIn;
                                         smsCentreModel.wAgentLine = _SMSCapitalTran.wAgentLine;
                                         smsCentreModel.wAgentCName = _SMSCapitalTran.wAgentCName;
                                         smsCentreModel.wAgentEName = _SMSCapitalTran.wAgentEName;
@@ -3717,6 +3719,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 TemplateType = _smsEbolaTemplateType,//(TemplateType)Enum.Parse(typeof(TemplateType), pRt.bTemplateType),
                                                 RecipientType = RecipientType.MANAGEMENT//(RecipientType)Enum.Parse(typeof(RecipientType), pRt.bRecipientType.ToString())
                                             };
+                                            _ReturnSMSEbola.Data.Add("centre", smsCentreModel);
                                             foreach (string dataKey in smsDataObjDict.Keys) {
                                                 _ReturnSMSEbola.Data.Add(dataKey, smsDataObjDict[dataKey]);
                                             }
@@ -3773,6 +3776,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 _ReturnSMSEbola.Data.Add(dataKey, smsDataObjDict[dataKey]);
                                             }
                                             _ReturnSMSEbola.Data.Add("upiou", _trm);
+                                            _ReturnSMSEbola.Data.Add("centre", smsCentreModel);
                                             _ReturnSMSEbola = _se.SMSEngineProcess(
                                                _ReturnSMSEbola
                                                , null);
@@ -3786,7 +3790,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             List<string> TeamFollowLst = new List<string>();
                                             //OP#11497
                                             //if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
-                                            _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                            _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
                                             //else
                                             //    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "", "N").ToList();
 
