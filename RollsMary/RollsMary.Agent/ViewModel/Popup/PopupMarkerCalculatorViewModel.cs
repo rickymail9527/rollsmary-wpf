@@ -1302,6 +1302,15 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         }
                     }
 
+                    //2400-0800 如果要CALL 信貸部轉為CALL 市場
+                    TimeSpan start = new TimeSpan(00, 0, 0);
+                    TimeSpan end = new TimeSpan(08, 0, 0);
+                    TimeSpan now = DateTime.UtcNow.AddHours(8).TimeOfDay;
+                    if (_CallCredit && start <= now && now <= end) {
+                        _CallCredit = false;
+                        _CallMD = true;
+                    }
+
                     if (_CallMD) {
 
                         var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == "MAKER_IVR_MD_TEL" && x.wType == "SYS").Select(s => s.wValue);
