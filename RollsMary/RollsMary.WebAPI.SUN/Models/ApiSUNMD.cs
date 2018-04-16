@@ -1628,6 +1628,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wReferRid { get; set; }
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategory")]
+        public string wMDContactCategory { get; set; }
+        [JsonProperty(PropertyName = "typeName")]
+        public string wTypeName { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategoryName")]
+        public string wMDContactCategoryName { get; set; }
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "statusName")]
+        public string wStatusName { get; set; }
         [JsonProperty(PropertyName = "updDatetime")]
         public DateTime? wUpdDt { get; set; }
         [JsonProperty(PropertyName = "updUsrId")]
