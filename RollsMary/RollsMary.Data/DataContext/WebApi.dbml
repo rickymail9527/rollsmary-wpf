@@ -9689,43 +9689,6 @@
       <Column Name="wExtNoMappingURL" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCustomerTelebetLog" Method="GetCustomerTelebetLog">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pRequestStatus" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetCustomerTelebetLogResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRollTranID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wRollingStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wResponse" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wExtNo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wOperateType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCallBackStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wInProgress" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.TG_GetRequestIDRemainTime" Method="TG_GetRequestIDRemainTime">
     <Parameter Name="pRequestID" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
@@ -10206,46 +10169,6 @@
       <Column Name="wAgentWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetTelebetReserveRollingLst" Method="GetTelebetReserveRollingLst">
-    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pPlatform" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pPageNumber" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetTelebetReserveRollingLstResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wTotRec" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="wTelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetTelebetReserveRollingLstById" Method="GetTelebetReserveRollingLstById">
-    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pPlatform" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="GetTelebetReserveRollingLstByIdResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="wTelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SC_GetRequestIDRemainTime" Method="SC_GetRequestIDRemainTime">
     <Parameter Name="pRequestID" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
@@ -10360,44 +10283,6 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wPlatform" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
-  </Function>
-  <Function Name="spa.WriteCustTelebetLog" Method="WriteCustTelebetLog">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
-    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pRequestStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pRollingStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pExtNo" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCallBackStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTelSMS" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pInProgress" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pActivationDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="sTelbCreditAvaliable" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="sTelbCreditType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="sTelbCashType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="sTelbNotifyAgent" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="sTelbBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="sRemark" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="sIsAddCapital" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pRtnCode" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
   <Function Name="spq.GetRptMDWinLossInfo" Method="GetRptMDWinLossInfo">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -10847,23 +10732,6 @@
       <Column Name="wTime" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wAction" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentComment" Method="SUNCRM_GetAgentComment">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="SUNCRM_GetAgentCommentResult">
-      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wSubject" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUNCRM_GetAgentCredit_tags" Method="SUNCRM_GetAgentCredit_tags">
@@ -11522,78 +11390,6 @@
       <Column Name="wLabel" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentListForSMS_Credit" Method="SUNCRM_GetAgentListForSMS_Credit">
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pSearchKeyword" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pIsAllowWildcardSearch" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="SUNCRM_GetAgentListForSMS_CreditResult">
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wMDBOSS_CName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDBOSS_NickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCreditTotalinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerTotalinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditRemaininHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerOverdueinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerNonSettleinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTempStoreinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerCreditShareinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerUinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerPersonalinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerOperationinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMarkerOverseainHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalSavingAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentPerformanceV2" Method="SUNCRM_GetAgentPerformanceV2">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUNCRM_GetAgentPerformanceV2Result">
-      <Column Name="wType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wThisMonthWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wThisMonthWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wLastMonthWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wLastMonthWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPastSixMonthsWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPastSixMonthsWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPastTwelveMonthsWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPastTwelveMonthsWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAvgPastSixMonthsRollingAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAvgPastSixMonthsCheckInCount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAvgPastSixMonthsCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAvgPastSixMonthsRollingAndCreditRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wHasCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasLargeDeposit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasSpecialApprovedCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasCreditExpired" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsSeniorAccount" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wActivePeriodInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wHasMacau" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasAustralia" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasManila" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasKorea" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasVietnam" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasForeign" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHasCNY" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wRollingAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCheckInCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTotalCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAvgCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wHighestCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMonthEndCreditAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetVLineAgentLoan" Method="GetVLineAgentLoan">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -12033,15 +11829,6 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.SUN_SetBindingSunAppTel" Method="SUN_SetBindingSunAppTel">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pBindingSunAppTel" Type="System.String" DbType="NVarChar(300)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SUN_SetBindingSunAppTelResult">
-      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCompPerformanceInfo" Method="GetCompPerformanceInfo">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <ElementType Name="GetCompPerformanceInfoResult">
@@ -12206,6 +11993,36 @@
       <Column Name="wExpType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentListForSMS_Credit" Method="SUNCRM_GetAgentListForSMS_Credit">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pSearchKeyword" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pIsAllowWildcardSearch" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="SUNCRM_GetAgentListForSMS_CreditResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBOSS_CName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBOSS_NickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCreditTotalinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerTotalinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditRemaininHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerOverdueinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerNonSettleinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTempStoreinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerCreditShareinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerUinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerPersonalinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerOperationinHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerOverseainHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalSavingAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalSavingAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.UO_GetAgentBFSummary" Method="UO_GetAgentBFSummary">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pItemType" Type="System.String" DbType="VarChar(10)" />
@@ -12231,6 +12048,257 @@
       <Column Name="wDrinkGrp" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wExpireType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wExpType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUN_SetBindingSunAppTel" Method="SUN_SetBindingSunAppTel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pBindingSunAppTel" Type="System.String" DbType="NVarChar(300)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUN_SetBindingSunAppTelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCustomerTelebetLog" Method="GetCustomerTelebetLog">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRequestStatus" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetCustomerTelebetLogResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRollTranID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRollingStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wResponse" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExtNo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wOperateType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCallBackStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCreditType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wInProgress" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wReservedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsVoiceCall" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTelebetReserveRollingLstById" Method="GetTelebetReserveRollingLstById">
+    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pPlatform" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="GetTelebetReserveRollingLstByIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsVoiceCall" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTelebetReserveRollingLst" Method="GetTelebetReserveRollingLst">
+    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pPlatform" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pPageNumber" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetTelebetReserveRollingLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTotRec" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCustomerID" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelbCustomerNumID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wActivationDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsVoiceCall" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPerformanceV2" Method="SUNCRM_GetAgentPerformanceV2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentPerformanceV2Result">
+      <Column Name="wType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wThisMonthWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wThisMonthWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastMonthWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastMonthWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPastSixMonthsWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPastSixMonthsWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPastTwelveMonthsWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPastTwelveMonthsWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAvgPastSixMonthsRollingAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAvgPastSixMonthsCheckInCount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAvgPastSixMonthsCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAvgPastSixMonthsRollingAndCreditRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHasCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasLargeDeposit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasSpecialApprovedCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasCreditExpired" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsSeniorAccount" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wActivePeriodInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wHasMacau" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasAustralia" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasManila" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasKorea" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasVietnam" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasCambodia" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasForeign" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasCNY" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wRollingAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCheckInCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotalCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAvgCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHighestCheckInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditWinLossAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMonthEndCreditAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentComment" Method="SUNCRM_GetAgentComment">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SUNCRM_GetAgentCommentResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSubject" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetCRMContact" Method="SUNCRM_GetCRMContact">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetCRMContactResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCategoryCd" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDateFrom" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDateTo" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wContactStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRegionName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteCustTelebetLog" Method="WriteCustTelebetLog">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustomerID" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRequestStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pRollingStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRolling" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pExtNo" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pOperateType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCallBackStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTelSMS" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pInProgress" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pActivationDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pReservationRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="sTelbCreditAvaliable" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="sTelbCreditType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sTelbCashType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sTelbNotifyAgent" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sTelbBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="sRemark" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="sIsAddCapital" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="sIsVoiceCall" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pRtnCode" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetRptMDLastCheckIn" Method="GetRptMDLastCheckIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDLastCheckInResult">
+      <Column Name="wLastCheckinDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wHasComp" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDWinLossRate" Method="GetRptMDWinLossRate">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDWinLossRateResult">
+      <Column Name="wLastMonthWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDLastCheckInRemark" Method="GetRptMDLastCheckInRemark">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDLastCheckInRemarkResult">
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(999)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentLastActivity" Method="SUNCRM_GetAgentLastActivity1" IsComposable="true">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Return Type="object" />
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentLastEntryGift" Method="SUNCRM_GetAgentLastEntryGift">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentLastEntryGiftResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsReceived" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

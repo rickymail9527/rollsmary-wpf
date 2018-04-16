@@ -1,5 +1,4 @@
 ﻿namespace RollsMary.Share.Helper.Report {
-    using DevExpress.Xpf.Grid;
     using GalaSoft.MvvmLight.Messaging;
     using Global;
     using Microsoft.CSharp.RuntimeBinder;
@@ -400,57 +399,7 @@
             }
         }
 
-        public static void ExportFromGridControl<T>(GridControl pList, object pItemsSource) where T : class {
-            ReportExport<T, List<T>> _s = new ReportExport<T, List<T>>();
 
-            if (pItemsSource == null && pList != null)
-                pItemsSource = pList.ItemsSource;
-
-            if (pItemsSource == null || _s.DataToExport == null || _s.DataToExport.Count() == 0) {
-                if (pItemsSource is IEnumerable<T>)
-                    _s.DataToExport = (pItemsSource as IEnumerable<T>).ToList();
-                else if (pItemsSource is List<T>)
-                    _s.DataToExport = pItemsSource as List<T>;
-                else if (pItemsSource is ListCollectionView && (pItemsSource as ListCollectionView).OfType<T>() != null)
-                    _s.DataToExport = (pItemsSource as ListCollectionView).OfType<T>().ToList();
-                else if (pItemsSource is ObservableCollection<T>)
-                    _s.DataToExport = (pItemsSource as ObservableCollection<T>).ToList();
-
-                else
-                    return;
-            }
-
-            _s.ShowAll = false;
-            Dictionary<string, BindingData> _bindingDataDict;
-            _bindingDataDict = new Dictionary<string, BindingData>();
-            _s.ListViewHeaderList = new List<string>();
-
-            foreach (GridColumn _vc in pList.Columns) {
-                string _bindingFieldName = "";
-                IValueConverter _converter = null;
-                object _converterParam = null;
-                string _header = _vc.Header.ToString();
-
-                Binding _binding = _vc.Binding as Binding;
-                if (_binding != null) {
-                    _bindingFieldName = _binding.Path.Path.Replace("RowData.Row.", "");
-                    _converter = _binding.Converter;
-                    _converterParam = _binding.ConverterParameter;
-                }
-
-                if (!string.IsNullOrEmpty(_bindingFieldName) && !string.IsNullOrEmpty(_header)) {
-                    _s.ListViewHeaderList.Add(_header);
-                    _bindingDataDict[_bindingFieldName] = new BindingData() { Header = _header, Converter = _converter, ConverterParam = _converterParam };
-                }
-            }
-
-            if (_bindingDataDict.Count() > 0) {
-                _s.CreateExcelRef();
-                _s.GenerateReport(_bindingDataDict);
-            } else {
-                MessageBox.Show(Lang.global_msgInfoExportColumnsZero);
-            }
-        }
 
 
     }

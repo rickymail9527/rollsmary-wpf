@@ -116,7 +116,22 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         }
 
                         _ws.Cells["K" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
-                        _ws.Cells["L" + _currRow].Value = item.wGroupLstYearMthMultiple;
+
+                        ////OP#15915  股東轉碼報表加入欄位 20180307
+                        _ws.Cells["L" + _currRow].Value = item.wOrgDividendsRate;
+                        _ws.Cells["L" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["M" + _currRow].Value = item.wDividendsRate;
+                        _ws.Cells["M" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["N" + _currRow].Value = item.wExtraBonusRate;
+                        _ws.Cells["N" + _currRow].Style.NumberFormat = "##0.00%";
+
+
+                        _ws.Cells["O" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["O" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["P" + _currRow].Value = item.wGroupLstYearMthMultiple;
                         //if ((item.wManilaLstTwoMthRanking ?? 0) > 100) {
                         //    _ws.Cells["L" + _currRow].Style.Font.Color = Color.Red;
                         //}
@@ -330,7 +345,21 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         }
 
                         _ws.Cells["N" + _currRow].Value = item.wMacauLstTwoMthRanking ?? 0;
-                        _ws.Cells["O" + _currRow].Value = item.wMacauLstYearMthMultiple;
+
+                        ////OP#15915  股東轉碼報表加入欄位 20180307
+                        _ws.Cells["O" + _currRow].Value = item.wOrgDividendsRate;
+                        _ws.Cells["O" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["P" + _currRow].Value = item.wDividendsRate;
+                        _ws.Cells["P" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["Q" + _currRow].Value = item.wExtraBonusRate;
+                        _ws.Cells["Q" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["R" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["R" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["S" + _currRow].Value = item.wMacauLstYearMthMultiple;
                         //if ((item.wMacauLstTwoMthRanking ?? 0) > 100) {
                         //    _ws.Cells["N" + _currRow].Style.Font.Color = Color.Red;
                         //}

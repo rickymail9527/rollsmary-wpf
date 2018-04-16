@@ -1497,4 +1497,13 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSSendToSunPeopleForInventory" Method="GetSMSSendToSunPeopleForInventory">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSSendToSunPeopleForInventoryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

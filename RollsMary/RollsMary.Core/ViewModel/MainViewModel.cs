@@ -135,6 +135,7 @@ namespace RollsMary.Core.ViewModel {
             _CoreSysInfoService.GetSysTableType();
             _CoreSysInfoService.GetLineGrpUsr();
             //Start SignalR connection after init data ready
+            __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
             ShowTelbDet = false;
@@ -257,10 +258,12 @@ namespace RollsMary.Core.ViewModel {
                     _xmpp.ExitRoom();
                     wechat = null;
                 };
-
+                var dept_crm = SysInfo.Department
+                    .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                    .Select(x => x.wDeptCode_CRM).FirstOrDefault();
                 Messenger.Default.Send<string>(subject, "WeChat_Title");
                 var xmpp = XMPPChatService.GetSingleton();
-                xmpp.EnterRoom(LoginInfo.wUserId + "_" + LoginInfo.wCName);
+                xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName);
                 wechat.Show();
             }
         }
@@ -2789,7 +2792,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnUpdateCurrencyPeriodMessage(UpdateCurrencyPeriodMessage pMessage) {
-            GetCurrListRp _rp = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "HKD",
@@ -2803,7 +2806,7 @@ namespace RollsMary.Core.ViewModel {
 
             SysInfo.CurrencyList = _lst;
 
-            GetCurrListRp _rpAll = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rpAll = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "",

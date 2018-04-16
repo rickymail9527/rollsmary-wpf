@@ -73,6 +73,7 @@ namespace RollsMary.Share.Global.OptionLst {
 			__lst.Add(new Option() { Key = "SMS_TELB_BUYCHIP", Title = "SMS_TELB_BUYCHIP" });
             __lst.Add(new Option() { Key = "SMS_TELB_EXIT", Title = "SMS_TELB_EXIT" });
             __lst.Add(new Option() { Key = "SMS_TELB_OTBUYCHIP", Title = "SMS_TELB_OTBUYCHIP" });
+            __lst.Add(new Option() { Key = "SMS_INTRODUCE_FOLLOWSTAFF", Title = "SMS_INTRODUCE_FOLLOWSTAFF" });
         }
 
         public static List<Option> Options { get { return __lst; } }

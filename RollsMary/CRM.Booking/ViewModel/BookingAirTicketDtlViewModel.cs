@@ -4261,7 +4261,6 @@ namespace CRM.Booking.ViewModel {
 
         private void UpdatePassengerStatus(string pBookingStatus) {
             var passengerBookingStatus = pBookingStatus == "UQ" ? "CL" : pBookingStatus;
-
             PassengerLst.Where(item => item.wPassengerBookingStatus != "DL" && item.wStatus == "A").Foreach(item => item.wPassengerBookingStatus = passengerBookingStatus);
         }
 

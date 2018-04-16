@@ -492,7 +492,7 @@ namespace CRM.Master.ViewModel {
                 int temSmsRoomID = 0;
                 bool _flag = int.TryParse(SmsRoomID, out temSmsRoomID);
                 if (!_flag || temSmsRoomID <= 0) {
-                    ShowMessage(DialogType.Caution, Lang.msgNotPositiveNumber);
+                    ShowMessage(DialogType.Caution, Lang.msgSMSRoomIDtPositiveNumber);
                     return false;
                 }
 

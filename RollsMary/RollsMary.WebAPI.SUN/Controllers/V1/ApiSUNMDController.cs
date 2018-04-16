@@ -1,7 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Share;
 using RollsMary.Share.Global.OptionLst;
-using RollsMary.WebAPI.SUN.DataContext;
+using RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using System;
 using System.Collections.Generic;
@@ -402,6 +402,106 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        [HttpPost]
+        public JsonResult<GetAgentActivityByDateRp> GetAgentActivityByDateV2([FromBody] GetAgentActivityByDateRt pRt) {
+            GetAgentActivityByDateRp _rp = new GetAgentActivityByDateRp();
+            _rp.wAgentActivityByDateLst = new List<GetAgentActivityByDateDataModel>();
+            try {
+                List<SUNMD_GetAgentActivityByDateResult> _lstOrg = new List<SUNMD_GetAgentActivityByDateResult>();
+                List<TripRidModel> _tripRidlst = new List<TripRidModel>();
+                List<SUNMD_GetAgentActivityInfoByAgentResult> _agentInfoLst = new List<SUNMD_GetAgentActivityInfoByAgentResult>();
+                List<SUNMD_GetAgentTripLstByRowIDResult> _tripInfolst = new List<SUNMD_GetAgentTripLstByRowIDResult>();
+
+                XElement pXMLAgentCodeIn = null;
+                string _pXMLAgentCodeInStr = Transform.ToXML<AgentModel>(pRt.pAgentList).InnerXml;
+                pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
+
+                //Get Data
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pDate, pRt.pDate).ToList();
+
+                    _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
+
+                    _lstOrg.ForEach(e => _tripRidlst.Add(e.CastWithPropertyNames<TripRidModel>()));
+                    XElement pXMLTripRid = null;
+                    string _pXMLTripRidStr = Transform.ToXML<TripRidModel>(_tripRidlst).InnerXml;
+                    pXMLTripRid = XElement.Parse(_pXMLTripRidStr);
+
+                    _tripInfolst = _dc.SUNMD_GetAgentTripLstByRowID(pXMLTripRid).ToList();
+                }
+
+                //Data Binding
+                foreach (var _agent in pRt.pAgentList) {
+                    GetAgentActivityByDateDataModel _data = new GetAgentActivityByDateDataModel();
+                    SUNMD_GetAgentActivityInfoByAgentResult _agentInfo = new SUNMD_GetAgentActivityInfoByAgentResult();
+                    _agentInfo = _agentInfoLst.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).FirstOrDefault();
+                    _data.wAgentCodeIn = _agentInfo.wAgentCodeIn;
+                    _data.wAgentCode_Display = _agentInfo.wAgentCode_Display;
+                    _data.wAgentCName = _agentInfo.wAgentCName;
+                    _data.wAgentMDBossCName = _agentInfo.wMDBossCName;
+                    _data.wIsOnfloor = _agentInfo.wIsOnFloor;
+
+                    // TripList
+                    List<SUNMD_GetAgentTripLstByRowIDResult> _curAgentTripInfoLst = new List<SUNMD_GetAgentTripLstByRowIDResult>();
+                    _curAgentTripInfoLst = _tripInfolst.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+
+                    List<TripModel> _tripList = new List<TripModel>();
+                    foreach (var _agentTripInfo in _curAgentTripInfoLst) {
+                        _tripList.Add(new TripModel() {
+                            RowID = _agentTripInfo.RowID,
+                            wStartDatetime = _agentTripInfo.wStartDateTime,
+                            wEndDatetime = _agentTripInfo.wEndDateTime,
+                            wTripTitle = _agentTripInfo.wTripTitle,
+                            wTripType = _agentTripInfo.wTripType,
+                            wLocation = _agentTripInfo.wLocation,
+                            wCreateByCName = _agentTripInfo.wCreateByCName
+                        });
+                    }
+                    _data.wTripList = _tripList;
+
+                    // Task List
+                    List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+
+                    List<ActivityModel> _activityList = new List<ActivityModel>();
+                    foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {
+                        List<RegionModel> regionLst = new List<RegionModel>();
+                        string[] _regions = _agentActivityByDate.wRegionCDLstStr.Split(',');
+                        foreach (string region in _regions) {
+                            regionLst.Add(new RegionModel { wRegion = region });
+                        }
+
+                        _activityList.Add(new ActivityModel() {
+                            wActivityRowId = _agentActivityByDate.wActivityRid,
+                            wIsFullControlBySunpeople = _agentActivityByDate.wIsFullControlBySunpeople,
+                            wReminder = _agentActivityByDate.wReminder,
+                            wReminderDt = _agentActivityByDate.wReminderDatetime,
+                            wCategoryType = _agentActivityByDate.wCategoryType,
+                            wCategoryDetailType = _agentActivityByDate.wCategoryDetailType,
+                            wDate = _agentActivityByDate.wDate,
+                            wStartDatetime = _agentActivityByDate.wStartDateTime,
+                            wEndDatetime = _agentActivityByDate.wEndDateTime,
+                            wWholeDay = _agentActivityByDate.wWholeDay,
+                            wRegionList = regionLst,
+                            wCategoryName = _agentActivityByDate.wCategoryName,
+                            wLocationName = _agentActivityByDate.wLocationName,
+                            wShortRemark = _agentActivityByDate.wShortRemark,
+                            wRemark = _agentActivityByDate.wRemark,
+                            wStatus = _agentActivityByDate.wStatus,
+                            wTripRowID = _agentActivityByDate.wTripRid,
+                            wTripName = _agentActivityByDate.wTripTitle
+                        });
+                    }
+
+                    _data.wActivityLst = _activityList;
+
+                    _rp.wAgentActivityByDateLst.Add(_data);
+                }
+            } catch (Exception _ex) {
+            }
+            return Json(_rp);
+        }
+
         // 1.9
         [HttpPost]
         public JsonResult<SetCustomEventRp> SetCustomEvent([FromBody] SetCustomEventRt pRt) {
@@ -718,7 +818,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _t.wCategoryCd = string.Join(",", _t.wCategory.Select(obj => obj.wCategoryCd));
                     _t.wCategory = null;
                 }
-
             }
 
             List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();
@@ -1091,7 +1190,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     XElement pXML = null;
                     if (pRt.wAgentCodeInLst != null) {
                         string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
@@ -1151,7 +1250,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
                 }
 
@@ -1180,7 +1279,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetManagementCategoryResult> _result = new List<SUNMD_GetManagementCategoryResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.SUNMD_GetManagementCategory().ToList();
                 }
 

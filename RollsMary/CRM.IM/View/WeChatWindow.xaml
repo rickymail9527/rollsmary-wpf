@@ -82,10 +82,7 @@
             <RowDefinition Height="40" />
             <RowDefinition Height="*" />
             <RowDefinition Height="2" />
-            <RowDefinition
-                Height="Auto"
-                MinHeight="80"
-                MaxHeight="200" />
+            <RowDefinition Height="Auto" MinHeight="80" MaxHeight="200" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!--  Header  -->
@@ -143,94 +140,67 @@
                         </Setter>
                     </Style>
 
-                    <Style x:Key="MessageStyle" TargetType="{x:Type Control}">
-                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="{x:Type Control}">
-                                    <Border
-                                        MinHeight="40"
-                                        Padding="4"
-                                        Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
-                                        CornerRadius="4">
-                                        <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-
                     <ControlTemplate x:Key="MyMessageTemplate" TargetType="{x:Type ListBoxItem}">
-                        <DockPanel LastChildFill="False">
-                            <Ellipse
-                                Width="32"
-                                Height="32"
-                                Margin="4"
-                                VerticalAlignment="Top"
-                                DockPanel.Dock="Right">
-                                <Ellipse.Fill>
-                                    <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
-                                </Ellipse.Fill>
-                            </Ellipse>
-                            <Border
-                                Height="32"
-                                Margin="2,4"
-                                VerticalAlignment="Top"
-                                DockPanel.Dock="Right">
-                                <TextBlock
-                                    VerticalAlignment="Center"
-                                    FontSize="12"
-                                    TextAlignment="Right">
+                        <DockPanel HorizontalAlignment="Right" Margin="32,4,4,4">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                                <TextBlock VerticalAlignment="Center" FontSize="14">
                                     <Run Text="{Binding UserName}" />
-                                    <Run Text="[" />
-                                    <Run Text="{Binding DeptCd}" />
-                                    <Run Text="]" />
-                                    <LineBreak />
-                                    <TextBlock Text="{Binding MessageDateTime, StringFormat={}{0:HH:mm:ss}}" />
+                                    <TextBlock Foreground="White" Padding="4,2" Text="{Binding DeptCd}" Background="{Binding DeptColor}"/>
                                 </TextBlock>
+                                <Ellipse Width="32" Height="32" Margin="4">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </StackPanel>
+                            <Border
+                                MinHeight="40"
+                                Padding="4"
+                                Margin="0,0,8,0"
+                                CornerRadius="4"
+                                Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}">
+                                <StackPanel>
+                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
+                                    <TextBlock
+                                        Foreground="#FF4B515F"
+                                        TextAlignment="Right"
+                                        Padding="0,4"
+                                        FontSize="10"
+                                        Text="{Binding MessageDateTime, StringFormat='{}{0:MM/dd HH:mm}'}" />
+                                </StackPanel>
                             </Border>
-                            <Control
-                                MinHeight="32"
-                                Margin="4"
-                                DockPanel.Dock="Right"
-                                Style="{StaticResource MessageStyle}" />
                         </DockPanel>
                     </ControlTemplate>
 
                     <ControlTemplate x:Key="OtherMessageTemplate" TargetType="{x:Type ListBoxItem}">
-                        <DockPanel LastChildFill="False">
-                            <Ellipse
-                                Width="32"
-                                Height="32"
-                                Margin="4"
-                                VerticalAlignment="Top"
-                                DockPanel.Dock="Left">
-                                <Ellipse.Fill>
-                                    <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
-                                </Ellipse.Fill>
-                            </Ellipse>
-                            <Border
-                                Height="32"
-                                Margin="2,4"
-                                VerticalAlignment="Top"
-                                DockPanel.Dock="Left">
-                                <TextBlock
-                                    VerticalAlignment="Center"
-                                    FontSize="12"
-                                    TextAlignment="Left">
-                                    <Run Text="[" />
-                                    <Run Text="{Binding DeptCd}" />
-                                    <Run Text="]" />
+                        <DockPanel HorizontalAlignment="Left" Margin="4,4,32,4">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                                <Ellipse Width="32" Height="32" Margin="4">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <TextBlock VerticalAlignment="Center" FontSize="14">
+                                    <TextBlock Foreground="White" Padding="4,2" Text="{Binding DeptCd}" Background="{Binding DeptColor}"/>
                                     <Run Text="{Binding UserName}" />
-                                    <LineBreak />
-                                    <Run Text="{Binding MessageDateTime, StringFormat={}{0:HH:mm:ss}}" />
                                 </TextBlock>
+                            </StackPanel>
+                            <Border
+                                MinHeight="40"
+                                Padding="4"
+                                Margin="8,0,0,0"
+                                CornerRadius="4"
+                                Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}">
+                                <StackPanel>
+                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
+                                    <TextBlock
+                                        Foreground="#FF4B515F"
+                                        TextAlignment="Right"
+                                        Padding="0,4"
+                                        FontSize="10"
+                                        Text="{Binding MessageDateTime, StringFormat='{}{0:MM/dd HH:mm}'}" />
+                                </StackPanel>
                             </Border>
-                            <Control
-                                MinHeight="32"
-                                Margin="4"
-                                DockPanel.Dock="Left"
-                                Style="{StaticResource MessageStyle}" />
                         </DockPanel>
                     </ControlTemplate>
 
@@ -272,10 +242,7 @@
                 </ListBox.Resources>
             </ListBox>
         </ScrollViewer>
-        <GridSplitter
-            Grid.Row="2"
-            HorizontalAlignment="Stretch"
-            VerticalAlignment="Stretch" />
+        <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
         <!--  Message Input  -->
         <Border
             Grid.Row="3"
@@ -283,13 +250,10 @@
             Background="{StaticResource Window.Background}"
             BorderBrush="LightGray"
             BorderThickness="0,1,0,0">
-            <TextBox Name="MessageContent" FontSize="14">
+            <TextBox Name="MessageContent" FontSize="14" TextWrapping="Wrap">
                 <i:Interaction.Triggers>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
-                        <i:CallMethodAction
-                            MethodName="SendMessage"
-                            Parameter="{Binding ElementName=MessageContent, Path=Text}"
-                            TargetObject="{Binding}" />
+                        <i:CallMethodAction MethodName="SendMessage" Parameter="{Binding ElementName=MessageContent, Path=Text}" TargetObject="{Binding}" />
                     </ei:KeyTrigger>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
                         <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
@@ -312,10 +276,7 @@
             </TextBox>
         </Border>
         <!--  Send Control  -->
-        <Border
-            Grid.Row="4"
-            Background="{StaticResource Window.Background}"
-            CornerRadius="0,0,4,4">
+        <Border Grid.Row="4" Background="{StaticResource Window.Background}" CornerRadius="0,0,4,4">
             <Button
                 Width="80"
                 Height="32"
@@ -327,10 +288,7 @@
                 Style="{StaticResource StandardButtonStyle}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Click">
-                        <i:CallMethodAction
-                            MethodName="SendMessage"
-                            Parameter="{Binding ElementName=MessageContent, Path=Text}"
-                            TargetObject="{Binding}" />
+                        <i:CallMethodAction MethodName="SendMessage" Parameter="{Binding ElementName=MessageContent, Path=Text}" TargetObject="{Binding}" />
                     </i:EventTrigger>
                     <i:EventTrigger EventName="Click">
                         <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />

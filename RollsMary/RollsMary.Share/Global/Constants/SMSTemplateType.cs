@@ -20,6 +20,8 @@
         public const string SMS_WELCOMEUNDER = "SMS_WELCOMEUNDER";
         public const string SMS_WELCOMEUNDERXZ = "SMS_WELCOMEUNDERXZ";
         public const string SMS_WELCOME_UPAGENT_NOTICE = "SMS_WELCOME_UPAGENT_NOTICE";
+        public const string SMS_WELCOME_V2 = "SMS_WELCOME_V2";
+        public const string SMS_WELCOME_LVL4TO9 = "SMS_WELCOME_LVL4TO9";
         public const string SMS_EXP = "SMS_EXP";
         public const string SMS_MONTHLYINT = "SMS_MONTHLYINT";
         public const string SMS_IOUWARN = "SMS_IOUWARN";
@@ -44,6 +46,7 @@
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
         public const string SMS_BECOMESHAREHOLDER = "SMS_BECOMESHAREHOLDER";
+        public const string SMS_BECOMESHAREHOLDER_V2 = "SMS_BECOMESHAREHOLDER_V2";
         public const string SMS_MONTH_END_SETTLE = "SMS_MONTH_END_SETTLE"; //出糧管理 > 出佣SMS
         public const string SMS_MONTH_END_SETTLE_CANCEL = "SMS_MONTH_END_SETTLE_CANCEL"; //出糧管理 > 取消出佣SMS
         public const string SMS_BONUSPOINTS = "SMS_BONUSPOINTS"; //贈送積分批核後出SMS
@@ -146,6 +149,8 @@
         public const string SMS_PLACE_POTENTIAL_FOREIGN_AGENT = "SMS_PLACE_POTENTIAL_FOREIGN_AGENT";
         public const string SMS_PLACE_POTENTIAL_GAMBLERS = "SMS_PLACE_POTENTIAL_GAMBLERS";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS = "SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS";
+
+        public const string SMS_SPECIAL_AGENT_CATEGORY = "SMS_SPECIAL_AGENT_CATEGORY";
 
         // CRM
         public const string SMS_CRM_RESTAURANTBOOKING = "SMS_CRM_RESTAURANTBOOKING";
@@ -253,5 +258,11 @@
         //越南禮遇金
         public const string SMS_MONTH_END_SETTLE_REWARDS = "SMS_MONTH_END_SETTLE_REWARDS";
         public const string SMS_MONTH_END_SETTLE_CANCEL_REWARDS = "SMS_MONTH_END_SETTLE_CANCEL_REWARDS";
+
+        //2018-03-22 R#45990,OP#16177,Feature 新開戶及新會籍SMS， 介紹助理部分
+        public const string SMS_INTRODUCE_FOLLOWSTAFF = "SMS_INTRODUCE_FOLLOWSTAFF";
+        public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3";
+        public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9";
+        public const string SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3";
     }
 }

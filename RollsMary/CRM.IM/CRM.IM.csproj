@@ -90,10 +90,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\DeptLst.cs" />
     <Compile Include="Helper\XMPPHelper.cs" />
     <Compile Include="Model\MessageModel.cs" />
     <Compile Include="Model\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\IMChatService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IIMChatRepository.cs" />
+    <Compile Include="Service\IMChatRepository.cs" />
     <Compile Include="Service\XMPPChatService.cs" />
     <Compile Include="ViewModel\WeChatWindowViewModel.cs" />
     <Compile Include="View\WeChatWindow.xaml.cs">
@@ -131,9 +139,61 @@
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
+    <None Include="Service References\IMChatService\CRM.IM.IMChatService.GetLastMessageInChatRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\CRM.IM.IMChatService.GetMessageHistoryInChatRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\CRM.IM.IMChatService.GetUserLstForIM_Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\IMService.wsdl" />
+    <None Include="Service References\IMChatService\IMService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\IMChatService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\IMService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

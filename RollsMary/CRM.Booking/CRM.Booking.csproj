@@ -31,6 +31,14 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CRM_git\RollsMary\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CRM_git\RollsMary\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.WPF">
       <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
     </Reference>
@@ -185,7 +193,7 @@
     <Compile Include="ViewModel\BookingFerryTicketsAllotmentViewModel.cs" />
     <Compile Include="ViewModel\CashTransferDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferLstViewModel.cs" />
-    <Compile Include="ViewModel\DeptRequestRoomViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\DeptRequestRoomViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\CalendarViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
@@ -242,7 +250,6 @@
     <Compile Include="ViewModel\RoomAllotmentDailyRecordLstViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostDtlViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostLstViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\ServiceBookingLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAdditionalExpensesDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAirTicketRouteDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCashTransferViewModel.cs" />
@@ -435,9 +442,6 @@
     </Compile>
     <Compile Include="View\UpdateFerryHelicopterTicketsCostLstView.xaml.cs">
       <DependentUpon>UpdateFerryHelicopterTicketsCostLstView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\UserControls\ServiceBookingLstView.xaml.cs">
-      <DependentUpon>ServiceBookingLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcAdditionalExpensesDtlView.xaml.cs">
       <DependentUpon>UcAdditionalExpensesDtlView.xaml</DependentUpon>
@@ -747,10 +751,6 @@
     <Page Include="View\UpdateFerryHelicopterTicketsCostLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\UserControls\ServiceBookingLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcAdditionalExpensesDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>

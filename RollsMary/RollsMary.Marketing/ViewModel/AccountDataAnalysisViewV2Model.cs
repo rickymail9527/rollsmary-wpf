@@ -424,7 +424,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UCMDAgentListVM == null) {
                     _UCMDAgentListVM = new UCMDAgentListV2ViewModel() {
-                        VisSearchPanel = System.Windows.Visibility.Collapsed
+                        VisSearchPanel = System.Windows.Visibility.Visible
                     };
                     _UCMDAgentListVM.PropertyChanged += UCMDAgentListVM_PropertyChanged;
                 }
@@ -720,6 +720,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             SetOriginalInfo();
 
+            UCMDAgentListVM.SearchPanelVM.AddControl("UC_AGENT", "");
 
             base.Preload();
 
@@ -758,7 +759,8 @@ namespace RollsMary.Marketing.ViewModel {
                 pUsrRid = UsrRID,
                 pYearMonth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                 pLineGrp = LoginInfo.wLineGrp,
-                pRole = Role
+                pRole = Role,
+                pTeamRID = TeamRID
             };
 
 
@@ -790,14 +792,18 @@ namespace RollsMary.Marketing.ViewModel {
                     }
 
                     //top bar count
-                    this.UcMDChartTopInfoVM.wMeeting_Complete = _u.wLst.ToList()
-                                                                     .Where(x => x.wSecondGroupCode == "Y")
-                                                                     .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
-                    this.UcMDChartTopInfoVM.wMeeting_Incomplete = _u.wLst.ToList()
-                                                                     .Where(x => x.wSecondGroupCode == "N")
-                                                                     .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
+                    //this.UcMDChartTopInfoVM.wMeeting_Complete = _u.wLst.ToList()
+                    //                                                 .Where(x => x.wSecondGroupCode == "Y")
+                    //                                                 .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
+                    //this.UcMDChartTopInfoVM.wMeeting_Incomplete = _u.wLst.ToList()
+                    //                                                 .Where(x => x.wSecondGroupCode == "N")
+                    //                                                 .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
 
+                    string _completeStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "Y" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
+                    string _incompleteStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "N" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
 
+                    this.UcMDChartTopInfoVM.wMeeting_Complete = _completeStr.Split(',').ToList().ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
+                    this.UcMDChartTopInfoVM.wMeeting_Incomplete = _incompleteStr.Split(',').ToList().ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
 
                 }
             } catch (System.Exception _ex) {
@@ -812,7 +818,8 @@ namespace RollsMary.Marketing.ViewModel {
                 pUsrRid = UsrRID,
                 pYearMonth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                 pLineGrp = LoginInfo.wLineGrp,
-                pRole = Role
+                pRole = Role,
+                pTeamRID = TeamRID
             };
 
 
@@ -843,12 +850,18 @@ namespace RollsMary.Marketing.ViewModel {
                     }
 
                     //Top Bar Data
-                    this.UcMDChartTopInfoVM.wDinner_Complete = _u.wLst.ToList()
-                                                                     .Where(x => x.wSecondGroupCode == "Y")
-                                                                     .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
-                    this.UcMDChartTopInfoVM.wDinner_Incomplete = _u.wLst.ToList()
-                                                                     .Where(x => x.wSecondGroupCode == "N")
-                                                                     .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
+                    //this.UcMDChartTopInfoVM.wDinner_Complete = _u.wLst.ToList()
+                    //                                                 .Where(x => x.wSecondGroupCode == "Y")
+                    //                                                 .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
+                    //this.UcMDChartTopInfoVM.wDinner_Incomplete = _u.wLst.ToList()
+                    //                                                 .Where(x => x.wSecondGroupCode == "N")
+                    //                                                 .Select(x => x.wGroupAgentCnt).Sum() ?? 0;
+
+                    string _completeStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "Y" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
+                    string _incompleteStr = string.Join(",", _u.wLst.ToList().Where(x => x.wSecondGroupCode == "N" && !string.IsNullOrEmpty(x.wGroupAgentList)).Select(x => x.wGroupAgentList).ToList());
+
+                    this.UcMDChartTopInfoVM.wDinner_Complete = _completeStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
+                    this.UcMDChartTopInfoVM.wDinner_Incomplete = _incompleteStr.Split(',').ToList().Where(x => !string.IsNullOrEmpty(x)).Distinct().Count();
 
                 }
             } catch (System.Exception _ex) {
@@ -906,6 +919,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             UCMDAgentListVM.SearchPanelVM.ClearControl();
+            UCMDAgentListVM.SearchPanelVM.AddControl("UC_AGENT", "");
             UCMDAgentListVM.UsrID = UsrRID.ToString();
             UCMDAgentListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UCMDAgentListVM.Role = Role;
@@ -913,7 +927,7 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentListVM.Sort = _sort;
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UCMDAgentListVM.SearchLstCommand.Execute(null); });
             //UCMDAgentListVM.SearchLstCommand.Execute(null);
-            UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
+            // UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
         }
 
         void LoadTeamList() {
@@ -1994,6 +2008,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
                     UCMDAgentListVM.AgentListForMeetingAndDinner = _agentList;
+                    UCMDAgentListVM.AgentListStr = _agentList;
                 }
 
             } catch (System.Exception _ex) {
@@ -2057,6 +2072,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
                     UCMDAgentListVM.AgentListForMeetingAndDinner = _agentList;
+                    UCMDAgentListVM.AgentListStr = _agentList;
                 }
 
             } catch (System.Exception _ex) {
@@ -2115,6 +2131,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 CleanupChart();
             //Clear Agent List Filter
+            UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
             UCMDAgentListVM.AgentListStr = string.Empty;
             switch (pParam.ToString()) {
                 case "MAINCHART":

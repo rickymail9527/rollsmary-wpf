@@ -4281,7 +4281,7 @@ namespace RollsMary.Data.Infos.WebApi {
                                             pRt.pCallBackStatus, pRt.pCreditType, pRt.pCustomerRid, pRt.pTelSMS,
                                             pRt.pCurrCode, pRt.pUpdBy, pRt.pInProgress, pRt.pActivationDt, pRt.pReservationRid,
                                             pRt.pTelbCreditAvaliable, pRt.pTelbCreditType, pRt.pTelbCashType, pRt.pTelbNotifyAgent,
-                                            pRt.pTelbBPlayRatio, pRt.pRemark, pRt.pIsAddCapital,
+                                            pRt.pTelbBPlayRatio, pRt.pRemark, pRt.pIsAddCapital, pRt.pIsVoiceCall,
                                             ref pRtnCode, ref pMsg);
                 }
             } catch (Exception _ex) {
@@ -8579,6 +8579,58 @@ namespace RollsMary.Data.Infos.WebApi {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetAgentContactDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDLastCheckInResult> GetRptMDLastCheckIn(string pAgentCodeIn) {
+            List<GetRptMDLastCheckInResult> _rtnList = new List<GetRptMDLastCheckInResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDLastCheckIn(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDLastCheckIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDWinLossRateResult> GetRptMDWinLossRate(string pAgentCodeIn) {
+            List<GetRptMDWinLossRateResult> _rtnList = new List<GetRptMDWinLossRateResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDWinLossRate(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDWinLossRate", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDLastCheckInRemarkResult> GetRptMDLastCheckInRemark(string pAgentCodeIn) {
+            List<GetRptMDLastCheckInRemarkResult> _rtnList = new List<GetRptMDLastCheckInRemarkResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDLastCheckInRemark(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDLastCheckInRemark", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentLastEntryGiftResult> SUNCRM_GetAgentLastEntryGift(string pAgentCodeIn) {
+            List<SUNCRM_GetAgentLastEntryGiftResult> _rtnList = new List<SUNCRM_GetAgentLastEntryGiftResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.SUNCRM_GetAgentLastEntryGift(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentLastEntryGift", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

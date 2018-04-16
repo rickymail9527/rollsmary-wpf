@@ -172,6 +172,7 @@ namespace RollsMary.Master.ViewModel {
                         wBTMCardNo = "",
                         wIDNo = "",
                         wSex = ' ',
+                        wSysLang = "zh-TW",
                         wPrivateTelCountryCode = ""
                     };
                 }

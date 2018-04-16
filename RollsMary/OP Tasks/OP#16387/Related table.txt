@@ -1,0 +1,34 @@
+﻿INSERT INTO dbo.mFunction
+        ( wFunctionCd ,
+          wParentCd ,
+          wNamespace ,
+          wActionType ,
+          wStatus ,
+          wDllName ,
+          wSort ,
+          wChkStaffCard ,
+          wChkActionCode ,
+          wChkAuthStaffCard ,
+          wChkAuthActionCode ,
+          wChkIVR ,
+          wIsKeepLog ,
+          wReqAgentLock ,
+          wDesc
+        )
+VALUES  ( 'AGENTEXT' , -- wFunctionCd - varchar(40)
+          'AGENT' , -- wParentCd - varchar(40)
+          'RollsMary.Agent.View.AgentExtView.xaml' , -- wNamespace - varchar(100)
+          'NOTSENDSMS' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Agent.dll' , -- wDllName - varchar(30)
+          1 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+
+        )

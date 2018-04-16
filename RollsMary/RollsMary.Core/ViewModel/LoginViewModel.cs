@@ -1073,7 +1073,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetCurrList_All() {
-            GetCurrListRp _rp = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "",

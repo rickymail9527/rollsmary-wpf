@@ -96,6 +96,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>IM.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\IM_Server.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IM_Server.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Inventory.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -208,6 +213,7 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\Other\ExcelReport\AdviceReport.cs" />
     <Compile Include="Infos\Other\ExcelReport\ComplaintReport.cs" />
+    <Compile Include="Infos\Other\ExcelReport\PointsTrandingReport.cs" />
     <Compile Include="Infos\Other\OtherInfo.cs" />
     <Compile Include="Infos\Report\ExcelReport\AdditionalExpensesReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingAirTicketReport.cs" />
@@ -326,12 +332,15 @@
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockMovementRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomNoRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventorySummaryLstRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetStockInventoryTotalLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />
@@ -582,6 +591,7 @@
     <Compile Include="RequestModels\Other\GetProcessLstRt.cs" />
     <Compile Include="RequestModels\Other\GetRptAdviceRt.cs" />
     <Compile Include="RequestModels\Other\GetRptComplaintRt.cs" />
+    <Compile Include="RequestModels\Other\GetRptPointsTradingRt.cs" />
     <Compile Include="RequestModels\Other\GetUsers_ByDeptRt.cs" />
     <Compile Include="RequestModels\Report\GetAccessTokenRt.cs" />
     <Compile Include="RequestModels\Report\GetRptAdditionalExpensesRt.cs" />
@@ -632,6 +642,7 @@
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Share\GetEventCodeList_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleForInventoryRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetType_ShareRt.cs" />
@@ -784,6 +795,11 @@
       <LastGenOutput>IM.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\IM_Server.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>IM_Server.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\Inventory.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Inventory.designer.cs</LastGenOutput>
@@ -912,6 +928,11 @@
   <ItemGroup>
     <None Include="DataContext\IM.dbml.layout">
       <DependentUpon>IM.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\IM_Server.dbml.layout">
+      <DependentUpon>IM_Server.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Messaging;
+﻿using DevExpress.Xpf.Grid;
+using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model.Messages;
@@ -6,16 +7,19 @@ using RollsMary.Base.View.Popup;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace RollsMary.Base.ViewModel {
 
@@ -725,18 +729,85 @@ namespace RollsMary.Base.ViewModel {
             return _rtn;
         }
 
+        public void ExportFromGridControl<T>(GridControl pList, object pItemsSource) where T : class {
+            ReportExport<T, List<T>> _s = new ReportExport<T, List<T>>();
+
+            if (pItemsSource == null && pList != null)
+                pItemsSource = pList.ItemsSource;
+
+            if (pItemsSource == null || _s.DataToExport == null || _s.DataToExport.Count() == 0) {
+                if (pItemsSource is IEnumerable<T>)
+                    _s.DataToExport = (pItemsSource as IEnumerable<T>).ToList();
+                else if (pItemsSource is List<T>)
+                    _s.DataToExport = pItemsSource as List<T>;
+                else if (pItemsSource is ListCollectionView && (pItemsSource as ListCollectionView).OfType<T>() != null)
+                    _s.DataToExport = (pItemsSource as ListCollectionView).OfType<T>().ToList();
+                else if (pItemsSource is ObservableCollection<T>)
+                    _s.DataToExport = (pItemsSource as ObservableCollection<T>).ToList();
+                else
+                    return;
+            }
+
+            _s.ShowAll = false;
+            Dictionary<string, BindingData> _bindingDataDict;
+            _bindingDataDict = new Dictionary<string, BindingData>();
+            _s.ListViewHeaderList = new List<string>();
+
+            foreach (GridColumn _vc in pList.Columns) {
+                string _bindingFieldName = "";
+                IValueConverter _converter = null;
+                object _converterParam = null;
+                string _header = _vc.Header.ToString();
+
+                Binding _binding = _vc.Binding as Binding;
+                if (_binding != null) {
+                    _bindingFieldName = _binding.Path.Path.Replace("RowData.Row.", "");
+                    _converter = _binding.Converter;
+                    _converterParam = _binding.ConverterParameter;
+                }
+
+                if (!string.IsNullOrEmpty(_bindingFieldName) && !string.IsNullOrEmpty(_header)) {
+                    _s.ListViewHeaderList.Add(_header);
+                    _bindingDataDict[_bindingFieldName] = new BindingData() { Header = _header, Converter = _converter, ConverterParam = _converterParam };
+                }
+            }
+
+            if (_bindingDataDict.Count() > 0) {
+                _s.CreateExcelRef();
+                _s.GenerateReport(_bindingDataDict);
+            } else {
+                ShowMessage(DialogType.Information, Lang.global_msgInfoExportColumnsZero);
+
+            }
+        }
+
         #region Credit Summary
 
         public async Task<GetAgentSummaryCredit_UpLvl_V2Rp> GetAgentSummaryCredit_UpLvl_V2Async(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt) {
             return await _repository.GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
         }
 
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
+        {
+            return await _repository.GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
+        }
+
         public GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
+        {
+            return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3(_pRt);
+        }
+
         public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt) {
             return _repository.GetAgentSummaryCredit_Dtl_V2(_pRt);
+        }
+
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
+        {
+            return _repository.GetAgentSummaryCredit_Dtl_V3(_pRt);
         }
 
         public GetAgentSummaryCredit_FreezeDtlRp GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt _pRt) {

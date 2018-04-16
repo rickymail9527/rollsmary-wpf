@@ -1,9 +1,12 @@
 ﻿using CRM.IM.Helper;
+using CRM.IM.IMChatService;
 using CRM.IM.Model;
 using Matrix;
 using Matrix.Xmpp.Client;
 using Matrix.Xmpp.XData;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace CRM.IM.Service {
     public class XMPPChatService {
@@ -166,7 +169,7 @@ namespace CRM.IM.Service {
                 __xmppClient.MessageFilter.Add(__roomJid, new BareJidComparer(), new EventHandler<MessageEventArgs>(MessageCallback));
                 __xmppClient.PresenceFilter.Add(__roomJid, new BareJidComparer(), new EventHandler<PresenceEventArgs>(PresenceCallback));
 
-                __mm.EnterRoom(__roomJid, nickname);
+                __mm.EnterRoom(__roomJid, nickname, true);
 
                 __isInRoom = true;
             }
@@ -242,19 +245,45 @@ namespace CRM.IM.Service {
         }
 
         private void MessageCallback(object sender, MessageEventArgs e) {
-            if (__isInRoom && NewGroupChatMessage != null && e.Message.Type == Matrix.Xmpp.MessageType.GroupChat)
+            if (__isInRoom && NewGroupChatMessage != null && e.Message.Type == Matrix.Xmpp.MessageType.GroupChat) {
+                var dept = "";
+                var userid = "";
+                var name = "";
+                ProccessMessage(e.Message.From.Resource, ref dept, ref userid, ref name);
                 NewGroupChatMessage(new User() {
-                    Name = e.Message.From.Resource.Substring(e.Message.From.Resource.IndexOf("_") + 1),
-                    UserID = e.Message.From.Resource.Substring(0, e.Message.From.Resource.IndexOf("_"))
+                    Name = name,
+                    UserID = userid,
+                    Dept = dept
                 }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp : DateTime.Now);
+            }
         }
 
         private void xmppClient_OnMessage(object sender, MessageEventArgs e) {
             if (!__isInRoom && NewMessage != null) {
+                var dept = "";
+                var userid = "";
+                var name = "";
+                ProccessMessage(e.Message.From.Resource, ref dept, ref userid, ref name);
                 NewMessage(new User() {
-                    Name = e.Message.From.Resource.Substring(e.Message.From.Resource.IndexOf("_") + 1),
-                    UserID = e.Message.From.Resource.Substring(0, e.Message.From.Resource.IndexOf("_"))
+                    Name = name,
+                    UserID = userid,
+                    Dept = dept
                 }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp : DateTime.Now);
+            }
+        }
+
+        public void ProccessMessage(string resource, ref string dept, ref string userid, ref string name) {
+            var array = resource.Split('_');
+            dept = "";
+            userid = "";
+            name = "";
+            if (array.Length == 2) {
+                userid = array[0];
+                name = array[1];
+            } else if (array.Length == 3) {
+                dept = array[0];
+                userid = array[1];
+                name = array[2];
             }
         }
 
@@ -288,6 +317,25 @@ namespace CRM.IM.Service {
 
         void xmppClient_OnLogin(object sender, Matrix.EventArgs e) {
             __isAuth = true;
+        }
+
+        IMChatRepository repository = new IMChatRepository();
+        public ofMessageArchive GetLastMessageInChatRoom(string roomid) {
+            var rtn = repository.GetLastMessageInChatRoom(new IMChatService.GetLastMessageInChatRoomRt() { pRoomId = roomid });
+            if (rtn.msg == "OK") {
+                return rtn.wResult;
+            } else {
+                return null;
+            }
+        }
+
+        public List<ofMessageArchive> GetMessageHistoryInChatRoom(string roomid) {
+            var rtn = repository.GetMessageHistoryInChatRoom(new IMChatService.GetMessageHistoryInChatRoomRt() { pRoomId = roomid });
+            if (rtn.msg == "OK") {
+                return rtn.wLst.ToList();
+            } else {
+                return null;
+            }
         }
 
         //public Task SendUnicastMessageAsync(string recepient, string msg) {

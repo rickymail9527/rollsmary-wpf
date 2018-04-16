@@ -119,8 +119,11 @@
     </Compile>
     <Compile Include="Models\ApiSunTripModels.cs" />
     <Compile Include="Models\ApiTGModels.cs" />
+    <Compile Include="Models\ApiTGRtModels.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\AcsUtils.cs" />
+    <Compile Include="Service\WebApiInfo.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -96,5 +96,7 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public string pRemark { get; set; }
         [DataMember]
         public string pIsAddCapital { get; set; }
+        [DataMember]
+        public string pIsVoiceCall { get; set; }
     }
 }

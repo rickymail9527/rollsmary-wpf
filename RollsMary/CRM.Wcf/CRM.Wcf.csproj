@@ -267,6 +267,8 @@
     <Compile Include="ResponseModels\Booking\SetTravelAgencyRp.cs" />
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />
     <Compile Include="ResponseModels\Global\BaseRp.cs" />
+    <Compile Include="ResponseModels\IM\GetLastMessageInChatRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\GetMessageHistoryInChatRoomRp.cs" />
     <Compile Include="ResponseModels\IM\GetUserLstForIM_Rp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockAdjustmentRp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockMovementRp.cs" />
@@ -278,6 +280,7 @@
     <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventorySummaryLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockInventoryTotalLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstByItemRp.cs" />
@@ -403,6 +406,7 @@
     <Compile Include="ResponseModels\Other\GetProcessLstRp.cs" />
     <Compile Include="ResponseModels\Other\GetRptAdviceRp.cs" />
     <Compile Include="ResponseModels\Other\GetRptComplaintRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptPointsTradingRp.cs" />
     <Compile Include="ResponseModels\Other\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Report\GetAccessTokenRp.cs" />
     <Compile Include="ResponseModels\Report\GetCRMReportLstRp.cs" />
@@ -442,6 +446,7 @@
     <Compile Include="ResponseModels\Share\GetServiceCounter_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetShiftDetails_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentSMSPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleForInventoryRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSHistory_ShareRp.cs" />
@@ -706,6 +711,7 @@
     <Content Include="ExcelTemplate\ComplaintRpt.xlsx" />
     <Content Include="ExcelTemplate\TaskSheetRpt.xlsx" />
     <Content Include="ExcelTemplate\GiftRpt.xlsx" />
+    <Content Include="ExcelTemplate\PointsTrandingRpt.xlsx" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
   <ItemGroup>

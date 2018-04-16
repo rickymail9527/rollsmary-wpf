@@ -79,14 +79,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __statusKey2 = ' ';
-            __txt1 = "";
-            __txt2 = "";
-            LoadExpenseTypeData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -101,6 +95,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __key1 = __spvm.UcList1VM.Key;
             __statusKey2 = char.Parse(__spvm.UcList2VM.Key);
             __txt1 = __spvm.wText1;
@@ -116,9 +111,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ExpenseTypeDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadExpenseTypeData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -412,7 +405,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadExpenseTypeData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadExpenseTypeData();
+                    }
+
                     break;
             }
         }
