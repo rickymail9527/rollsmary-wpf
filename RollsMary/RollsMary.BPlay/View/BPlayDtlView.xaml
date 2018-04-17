@@ -362,13 +362,13 @@
                                 <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC" Grid.Column="0" Grid.Row="9" Grid.ColumnSpan="6" />
 
                                 <!--Row 10-->
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="10" Grid.ColumnSpan="6">
+                                <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="10" Grid.ColumnSpan="6">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <Button Content="{x:Static lang:Lang.btnShowCapitalFxRate}" Style="{StaticResource ButtonStyle_Default}" Width="Auto"
                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='btnShowCapitalFxRate'}"
                                             Command="{Binding ShowSecondCurrCommand}"/>
                                     </Border>
-                                </Border>
+                                </Border>-->
 
                                 <!--Row 11-->
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="11" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
