@@ -26444,6 +26444,8 @@
   <data name="wMDAdjust" xml:space="preserve">
     <value>市場部系數</value>
   </data>
-
+  <data name="action_BASICINFO_type" xml:space="preserve">
+    <value>資本資料</value>
+  </data>
 
 </root>

@@ -576,7 +576,7 @@
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                             <StackPanel>
-                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ValueToVisibilityConverter IsInverse=N}}">
+                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ValueToVisibilityConverter IsInverse=False}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Color="#2798d0" Offset="0" />
@@ -585,7 +585,7 @@
                                                 <TextBlock Text="{x:Static lang:Lang.global_IsMDCount_Y}" FontSize="12"/>
                                             </Border>
 
-                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ValueToVisibilityConverter IsInverse=Y}}">
+                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Color="#ce6161" Offset="0" />
