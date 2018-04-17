@@ -1105,7 +1105,7 @@ namespace CRM.Booking.ViewModel {
                     OnDeleteAdditionalExpenseData(pParam.bData as AdditionalExpensesDetails);
                     break;
 
-                case "BOOKINGCHECKINPASSENGERLST":
+                case "HELICOPTERTICKETBOOKINGDTL":
                     OnDeletePassengerInfoData(pParam.bData as GetPassengerDetailsByBookingId_BookingResult);
                     break;
 
@@ -2600,7 +2600,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void DeletePassengerInfo(object pRecord) {
-            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "BOOKINGCHECKINPASSENGERLST");
+            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = pRecord }, "HELICOPTERTICKETBOOKINGDTL");
         }
 
         private UcPassengerInfoModel DoSetupPassengerInfoDetails(UcPassengerInfoModel pUcPassengerInfoModel,

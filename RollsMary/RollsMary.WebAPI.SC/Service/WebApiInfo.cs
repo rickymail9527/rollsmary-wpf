@@ -22,7 +22,6 @@ namespace RollsMary.WebAPI.SC.Service {
         }
 
         private string connectionString = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
-        private string connectionString_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         private string CRMConnectionString = ConfigurationManager.ConnectionStrings["CRMConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["CRMConnectionString"].ConnectionString;
         private string connectionString_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
@@ -217,7 +216,7 @@ namespace RollsMary.WebAPI.SC.Service {
                     string _XMLStr_TaskSheet = Transform.ToXML(pRt.TaskSheet_Data).InnerXml;
                     _pXML_TaskSheet = XElement.Parse(_XMLStr_TaskSheet);
 
-                    _rtnList = _dc.SC_SetGrpAdviceAndReq(_pXML_AdviceAndReq, _pXML_TaskSheet, ref pErrCode, ref pMsg).ToList();
+                    _rtnList = _dc.SC_SetGrpAdviceAndReq(pRt.wUpdBy, _pXML_AdviceAndReq, _pXML_TaskSheet, ref pErrCode, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;

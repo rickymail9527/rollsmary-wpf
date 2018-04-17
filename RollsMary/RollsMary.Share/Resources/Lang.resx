@@ -12712,10 +12712,10 @@
     <value>送禮報表</value>
   </data>
   <data name="typeBONUSPOINTSAPPROVE_Core" xml:space="preserve">
-    <value>贈送積分批核</value>
+    <value>贈送積分批核-批核確認</value>
   </data>
   <data name="typeBONUSPOINTSDTL_Core" xml:space="preserve">
-    <value>贈送積分管理</value>
+    <value>贈送積分管理-修改</value>
   </data>
   <data name="typeBONUSPOINTSLOGDTL_Core" xml:space="preserve">
     <value>贈送積分管理</value>
@@ -24802,12 +24802,6 @@
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
     <value>酒店訂房管理</value>
   </data>
-  <data name="txtMDDeptTitle" xml:space="preserve">
-    <value>市場部</value>
-  </data>
-  <data name="txtCSDeptTitle" xml:space="preserve">
-    <value>房務部</value>
-  </data>
   <data name="txtHelpTitle" xml:space="preserve">
     <value>幫助</value>
   </data>
@@ -27035,7 +27029,85 @@
   <data name="wMDAdjust" xml:space="preserve">
     <value>市場部系數</value>
   </data>
-
-
- 
+  <data name="txtCAGAYAN_MustVoiceCall" xml:space="preserve">
+    <value>卡卡灣只支援語音投注</value>
+  </data>
+  <data name="SMS_INTRODUCE_FOLLOWSTAFF" xml:space="preserve">
+    <value>介紹助理</value>
+  </data>
+  <data name="typeSETTLEOUTLINEITEMSETLST_Core" xml:space="preserve">
+    <value>佣金設定表(外團)</value>
+    </data>
+  <data name="txtCommissionSetting" xml:space="preserve">
+      <value>佣金設定</value>
+    </data>
+  <data name="typeAGENTSYSIDENTIFYLST_Core" xml:space="preserve">
+    <value>戶口身份批量管理</value>
+  </data>
+  <data name="txtAgentType_Org" xml:space="preserve">
+    <value>戶口原身份</value>
+  </data>
+  <data name="txtAgentType_New" xml:space="preserve">
+    <value>戶口新身份</value>
+  </data>
+  <data name="txtValidImport" xml:space="preserve">
+    <value>可上載</value>
+  </data>
+  <data name="txtNotValidImport" xml:space="preserve">
+    <value>不可上載</value>
+  </data>
+  <data name="txtDuplicateAgentCodeIn" xml:space="preserve">
+    <value>戶口號碼重覆</value>
+  </data>
+  <data name="txtAgentCodeInNotMatch" xml:space="preserve">
+    <value>戶口號碼與戶口編號不符合</value>
+  </data>
+  <data name="txtAgentIdentifyNotMatch" xml:space="preserve">
+    <value>原跟進身份不符合資料庫</value>
+  </data>
+  <data name="txtMsgPleaseUploadAgain" xml:space="preserve">
+    <value>請先修正資料後重新上載</value>
+  </data>
+  <data name="typeAGENTSYSIDENTIFYDTL_Core" xml:space="preserve">
+    <value>戶口身份批量詳細</value>
+  </data>
+  <data name="txtClearFilter" xml:space="preserve">
+    <value>清除過濾器</value>
+  </data>
+  <data name="wExpTranDate" xml:space="preserve">
+    <value>入數日期</value>
+  </data>
+  <data name="txtStockProcess" xml:space="preserve">
+    <value>貨品流程</value>
+  </data>
+  <data name="action_DELPASSENGER_type" xml:space="preserve">
+    <value>刪除客户資料</value>
+  </data>
+  <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
+    <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_BOSS" xml:space="preserve">
+    <value>生日訊息(系統發送給華哥)</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_CLIENT" xml:space="preserve">
+    <value>生日訊息(公司發送給生日之客戶)</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
+    <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
+  </data>
+  <data name="global_msgMissingCapitalAmt" xml:space="preserve">
+    <value>必須填上本金備註</value>
+  </data>
+  <data name="global_msgMissingCustWinLossOpen" xml:space="preserve">
+    <value>必須先完成開場紀錄</value>
+  </data>
+  <data name="txtNoMDOrVipFollowUsr" xml:space="preserve">
+    <value>沒有MD、VIP-R跟進人</value>
+  </data>
+  <data name="txtNullADAccount" xml:space="preserve">
+    <value>跟進人沒有SunPeople賬號。</value>
+  </data>
+  <data name="txtPatialNullADAccount" xml:space="preserve">
+    <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
+  </data>
 </root>

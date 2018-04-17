@@ -3718,6 +3718,114 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSMSIntroduceFollowStaffTemplateTypeRp GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rp = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetSMSIntroduceFollowStaffTemplateType(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt) {
+            GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp _rp = new GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt) {
+            var _rp = new GetCRMBookingSummaryForAgentRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new AgentInfo();
+                _rp.wLst = _info.GetCRMBookingSummaryForAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.wLst = null;
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public ProcessAgentTypeImportRp ProcessAgentTypeImport(ProcessAgentTypeImportRt pRt) {
+            ProcessAgentTypeImportRp _rp = new ProcessAgentTypeImportRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.ProcessAgentTypeImport(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentTypeImportListRp GetAgentTypeImportList(GetAgentTypeImportListRt pRt) {
+            GetAgentTypeImportListRp _rp = new GetAgentTypeImportListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentTypeImportList(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentTypeImportDtlRp GetAgentTypeImportDtl(GetAgentTypeImportDtlRt pRt) {
+            GetAgentTypeImportDtlRp _rp = new GetAgentTypeImportDtlRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentTypeImportDtl(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
+
 
 
     }

@@ -2234,7 +2234,9 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBox
-                                                                Style="{StaticResource TextBoxStyle}"/>
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wAgentCode, Mode=TwoWay}"
+                                                                />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -2412,6 +2414,18 @@
                                                                 SelectedValue="{Binding wOtherComp}"
                                                                 SelectedValuePath="Key" />
 
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <!--佣金設定-->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wDetailValue}"
+                                                                />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>

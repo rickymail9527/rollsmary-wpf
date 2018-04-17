@@ -24724,67 +24724,15 @@ namespace CRM.Booking.BookingService {
     public partial class GetDeptRoomRequestSummaryLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pDeptCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pHotelRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pHotelTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRegionCdField;
+        private string pFilterXMLField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pDate {
+        public string pFilterXML {
             get {
-                return this.pDateField;
+                return this.pFilterXMLField;
             }
             set {
-                this.pDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pDeptCd {
-            get {
-                return this.pDeptCdField;
-            }
-            set {
-                this.pDeptCdField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pHotelRid {
-            get {
-                return this.pHotelRidField;
-            }
-            set {
-                this.pHotelRidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pHotelType {
-            get {
-                return this.pHotelTypeField;
-            }
-            set {
-                this.pHotelTypeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRegionCd {
-            get {
-                return this.pRegionCdField;
-            }
-            set {
-                this.pRegionCdField = value;
+                this.pFilterXMLField = value;
             }
         }
     }
@@ -25212,9 +25160,6 @@ namespace CRM.Booking.BookingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pFilterXMLField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSortField;
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pFilterXML {
             get {
@@ -25222,16 +25167,6 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.pFilterXMLField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSort {
-            get {
-                return this.pSortField;
-            }
-            set {
-                this.pSortField = value;
             }
         }
     }
@@ -25283,93 +25218,15 @@ namespace CRM.Booking.BookingService {
     public partial class GetDeptRoomCalendarSummaryRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pDeptCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime pEndDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pHotelRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pHotelTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRegionCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRoomRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime pStartDateField;
+        private string pFilterXMLField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pDeptCd {
+        public string pFilterXML {
             get {
-                return this.pDeptCdField;
+                return this.pFilterXMLField;
             }
             set {
-                this.pDeptCdField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime pEndDate {
-            get {
-                return this.pEndDateField;
-            }
-            set {
-                this.pEndDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pHotelRid {
-            get {
-                return this.pHotelRidField;
-            }
-            set {
-                this.pHotelRidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pHotelType {
-            get {
-                return this.pHotelTypeField;
-            }
-            set {
-                this.pHotelTypeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRegionCd {
-            get {
-                return this.pRegionCdField;
-            }
-            set {
-                this.pRegionCdField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRoomRid {
-            get {
-                return this.pRoomRidField;
-            }
-            set {
-                this.pRoomRidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime pStartDate {
-            get {
-                return this.pStartDateField;
-            }
-            set {
-                this.pStartDateField = value;
+                this.pFilterXMLField = value;
             }
         }
     }
@@ -52549,6 +52406,9 @@ namespace CRM.Booking.BookingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -52581,6 +52441,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
                 }
             }
         }

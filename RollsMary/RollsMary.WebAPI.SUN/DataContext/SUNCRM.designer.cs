@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
     #endregion
 		
 		public SUNCRMDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -174,13 +174,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetAgentWinLossDtlResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentExpenses")]
-		public ISingleResult<SUNCRM_GetAgentExpensesResult> SUNCRM_GetAgentExpenses([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUNCRM_GetAgentExpensesResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentLastActivity")]
@@ -332,6 +325,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetCRMContactResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentExpenses")]
+		public ISingleResult<SUNCRM_GetAgentExpensesResult> SUNCRM_GetAgentExpenses([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetAgentExpensesResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2654,158 +2654,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wWinLossRatio_LastMth != value))
 				{
 					this._wWinLossRatio_LastMth = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNCRM_GetAgentExpensesResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<decimal> _wAvgExpAmtHKD;
-		
-		private System.Nullable<decimal> _wAmountHKD_eat;
-		
-		private System.Nullable<decimal> _wAmountHKD_stay;
-		
-		private System.Nullable<decimal> _wAmountHKD_tran;
-		
-		private System.Nullable<decimal> _wAmountHKD_shop;
-		
-		private System.Nullable<decimal> _wAmountHKD_entertain;
-		
-		private System.Nullable<decimal> _wSuggestRefuneAmtHKD;
-		
-		public SUNCRM_GetAgentExpensesResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAvgExpAmtHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAvgExpAmtHKD
-		{
-			get
-			{
-				return this._wAvgExpAmtHKD;
-			}
-			set
-			{
-				if ((this._wAvgExpAmtHKD != value))
-				{
-					this._wAvgExpAmtHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_eat", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmountHKD_eat
-		{
-			get
-			{
-				return this._wAmountHKD_eat;
-			}
-			set
-			{
-				if ((this._wAmountHKD_eat != value))
-				{
-					this._wAmountHKD_eat = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_stay", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmountHKD_stay
-		{
-			get
-			{
-				return this._wAmountHKD_stay;
-			}
-			set
-			{
-				if ((this._wAmountHKD_stay != value))
-				{
-					this._wAmountHKD_stay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_tran", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmountHKD_tran
-		{
-			get
-			{
-				return this._wAmountHKD_tran;
-			}
-			set
-			{
-				if ((this._wAmountHKD_tran != value))
-				{
-					this._wAmountHKD_tran = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_shop", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmountHKD_shop
-		{
-			get
-			{
-				return this._wAmountHKD_shop;
-			}
-			set
-			{
-				if ((this._wAmountHKD_shop != value))
-				{
-					this._wAmountHKD_shop = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_entertain", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmountHKD_entertain
-		{
-			get
-			{
-				return this._wAmountHKD_entertain;
-			}
-			set
-			{
-				if ((this._wAmountHKD_entertain != value))
-				{
-					this._wAmountHKD_entertain = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSuggestRefuneAmtHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wSuggestRefuneAmtHKD
-		{
-			get
-			{
-				return this._wSuggestRefuneAmtHKD;
-			}
-			set
-			{
-				if ((this._wSuggestRefuneAmtHKD != value))
-				{
-					this._wSuggestRefuneAmtHKD = value;
 				}
 			}
 		}
@@ -7024,6 +6872,176 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wUpdByCName != value))
 				{
 					this._wUpdByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentExpensesResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<decimal> _wAvgExpAmtHKD;
+		
+		private System.Nullable<decimal> _wAmountHKD_eat;
+		
+		private System.Nullable<decimal> _wAmountHKD_stay;
+		
+		private System.Nullable<decimal> _wAmountHKD_tran;
+		
+		private System.Nullable<decimal> _wAmountHKD_shop;
+		
+		private System.Nullable<decimal> _wAmountHKD_entertain;
+		
+		private System.Nullable<decimal> _wSuggestRefuneAmtHKD;
+		
+		private System.Nullable<decimal> _wThisMonthSuggestRefuneAmtHKD;
+		
+		public SUNCRM_GetAgentExpensesResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAvgExpAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAvgExpAmtHKD
+		{
+			get
+			{
+				return this._wAvgExpAmtHKD;
+			}
+			set
+			{
+				if ((this._wAvgExpAmtHKD != value))
+				{
+					this._wAvgExpAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_eat", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountHKD_eat
+		{
+			get
+			{
+				return this._wAmountHKD_eat;
+			}
+			set
+			{
+				if ((this._wAmountHKD_eat != value))
+				{
+					this._wAmountHKD_eat = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_stay", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountHKD_stay
+		{
+			get
+			{
+				return this._wAmountHKD_stay;
+			}
+			set
+			{
+				if ((this._wAmountHKD_stay != value))
+				{
+					this._wAmountHKD_stay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_tran", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountHKD_tran
+		{
+			get
+			{
+				return this._wAmountHKD_tran;
+			}
+			set
+			{
+				if ((this._wAmountHKD_tran != value))
+				{
+					this._wAmountHKD_tran = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_shop", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountHKD_shop
+		{
+			get
+			{
+				return this._wAmountHKD_shop;
+			}
+			set
+			{
+				if ((this._wAmountHKD_shop != value))
+				{
+					this._wAmountHKD_shop = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD_entertain", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountHKD_entertain
+		{
+			get
+			{
+				return this._wAmountHKD_entertain;
+			}
+			set
+			{
+				if ((this._wAmountHKD_entertain != value))
+				{
+					this._wAmountHKD_entertain = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSuggestRefuneAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSuggestRefuneAmtHKD
+		{
+			get
+			{
+				return this._wSuggestRefuneAmtHKD;
+			}
+			set
+			{
+				if ((this._wSuggestRefuneAmtHKD != value))
+				{
+					this._wSuggestRefuneAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThisMonthSuggestRefuneAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wThisMonthSuggestRefuneAmtHKD
+		{
+			get
+			{
+				return this._wThisMonthSuggestRefuneAmtHKD;
+			}
+			set
+			{
+				if ((this._wThisMonthSuggestRefuneAmtHKD != value))
+				{
+					this._wThisMonthSuggestRefuneAmtHKD = value;
 				}
 			}
 		}

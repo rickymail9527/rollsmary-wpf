@@ -75,7 +75,6 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadData();
             base.Run_ResetCommand();
         }
 

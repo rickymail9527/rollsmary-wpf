@@ -225,7 +225,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM.Reset();
 
             SearchPanelVM.UcDateVM.wDate = DateTime.Now.Date;
@@ -242,13 +242,6 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
-
-
-            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
-                this.IsBusy = true;
-                await this.LoadData();
-                this.IsBusy = false;
-            }
 
             base.Run_ResetCommand();
         }

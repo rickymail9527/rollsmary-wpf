@@ -3827,6 +3827,117 @@ namespace CRM.Other.OtherService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptPointsTradingRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Other")]
+    [System.SerializableAttribute()]
+    public partial class GetRptPointsTradingRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFromDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTradingStatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFromDateTime {
+            get {
+                return this.pFromDateTimeField;
+            }
+            set {
+                this.pFromDateTimeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                this.pLangCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pPageNum {
+            get {
+                return this.pPageNumField;
+            }
+            set {
+                this.pPageNumField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pPageSize {
+            get {
+                return this.pPageSizeField;
+            }
+            set {
+                this.pPageSizeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDateTime {
+            get {
+                return this.pToDateTimeField;
+            }
+            set {
+                this.pToDateTimeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTradingStatus {
+            get {
+                return this.pTradingStatusField;
+            }
+            set {
+                this.pTradingStatusField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetProcessLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Other")]
     [System.SerializableAttribute()]
     public partial class GetProcessLstRt : CRM.Share.ShareService.BaseListRt {
@@ -4351,6 +4462,26 @@ namespace CRM.Other.OtherService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRptAdviceRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Other")]
     [System.SerializableAttribute()]
     public partial class GetRptAdviceRp : CRM.Share.ShareService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptPointsTradingRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Other")]
+    [System.SerializableAttribute()]
+    public partial class GetRptPointsTradingRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private byte[] pDataField;
@@ -7534,6 +7665,9 @@ namespace CRM.Other.OtherService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wTradingDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7749,6 +7883,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
                 }
             }
         }
@@ -8737,6 +8884,12 @@ namespace CRM.Other.OtherService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/SetPointsTradingHistory", ReplyAction="http://tempuri.org/IOtherService/SetPointsTradingHistoryResponse")]
         System.Threading.Tasks.Task<CRM.Other.OtherService.SetPointsTradingHistoryRp> SetPointsTradingHistoryAsync(CRM.Other.OtherService.SetPointsTradingHistoryRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetRptPointsTrading", ReplyAction="http://tempuri.org/IOtherService/GetRptPointsTradingResponse")]
+        CRM.Other.OtherService.GetRptPointsTradingRp GetRptPointsTrading(CRM.Other.OtherService.GetRptPointsTradingRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetRptPointsTrading", ReplyAction="http://tempuri.org/IOtherService/GetRptPointsTradingResponse")]
+        System.Threading.Tasks.Task<CRM.Other.OtherService.GetRptPointsTradingRp> GetRptPointsTradingAsync(CRM.Other.OtherService.GetRptPointsTradingRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetProcessLst", ReplyAction="http://tempuri.org/IOtherService/GetProcessLstResponse")]
         CRM.Other.OtherService.GetProcessLstRp GetProcessLst(CRM.Other.OtherService.GetProcessLstRt pRt);
         
@@ -9015,6 +9168,14 @@ namespace CRM.Other.OtherService {
         
         public System.Threading.Tasks.Task<CRM.Other.OtherService.SetPointsTradingHistoryRp> SetPointsTradingHistoryAsync(CRM.Other.OtherService.SetPointsTradingHistoryRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
             return base.Channel.SetPointsTradingHistoryAsync(pRt, type);
+        }
+        
+        public CRM.Other.OtherService.GetRptPointsTradingRp GetRptPointsTrading(CRM.Other.OtherService.GetRptPointsTradingRt pRt) {
+            return base.Channel.GetRptPointsTrading(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Other.OtherService.GetRptPointsTradingRp> GetRptPointsTradingAsync(CRM.Other.OtherService.GetRptPointsTradingRt pRt) {
+            return base.Channel.GetRptPointsTradingAsync(pRt);
         }
         
         public CRM.Other.OtherService.GetProcessLstRp GetProcessLst(CRM.Other.OtherService.GetProcessLstRt pRt) {

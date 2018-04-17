@@ -5,8 +5,8 @@ UPDATE dbo.mSMSLexL1
 SET wTemplateValue = N'<w2IsUpdate><w2IsNewAccount><w2TripUpdate><w2WinLossStatus>：<wCompName>
 [<wAgentCode_Display>](rollsmary://<wAgentCodeIn>) <wAgentCName><w2BPlayRefNo><wAuthBoss><wStayArea>
 <w2SysIdentity>
-<w2TripType>
 入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+<w2TripType>
 客人名稱：<wCustCName><w2CustRemark><w2LikeRemark>
 <w2AgentComment>
 

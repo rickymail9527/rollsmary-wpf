@@ -965,7 +965,11 @@ namespace RollsMary.Queue.Infos {
                         SMSAgentTranLogModel _SMSAgentTranLog = new SMSAgentTranLogModel();
                         List<SMSEasyBetAgentDaily_CustModel> _EasyBetCust = new List<SMSEasyBetAgentDaily_CustModel>();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
+                        SMSIntroduceFollowStaffModel _introduceFollowStaffModel = new SMSIntroduceFollowStaffModel();
+                        SMSAccountTypeUpDownV2Model _AccountTypeUpDownV2Model = new SMSAccountTypeUpDownV2Model();
                         SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
+                        //OP#16177 生日訊息
+                        SMSBirthDayRemindModel _SMSBirthDayRemind = new SMSBirthDayRemindModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
 
@@ -1358,6 +1362,92 @@ namespace RollsMary.Queue.Infos {
                                     _smsDataObj = _SMSIOUWarnOneDayToOverdue;
                                 }
                                 break;
+                            case SMSTemplateType.SMS_ACCOUNTTYPE:
+                                if(pRt.pResult == "ACCOUNTTYPE_UPV2SMS") {//戶口升級
+                                    if (pRt.pData == null){//發給Agent
+                                        _AccountTypeUpDownV2Model = _dc.GetSMSAccountTypeUpV2(pRt.pRowID,0).Select(s => s.CastWithPropertyNames<SMSAccountTypeUpDownV2Model>()).FirstOrDefault();
+                                        _smsEbolaTemplateType = TemplateType.SMS_ACCOUNTTYPEUP_V2;
+                                        _smsTemplateType = SMSTemplateType.SMS_ACCOUNTTYPEUP_V2;
+                                        _smsRecipientType = RecipientType.AGENT;
+                                    } else {//發給跟進人
+                                        GetSMSAgentFollowResult _agentFollowResult = pRt.pData.CastWithPropertyNames<GetSMSAgentFollowResult>();
+                                        _SMSAgentFollow.Add(_agentFollowResult);
+                                        _AccountTypeUpDownV2Model = _dc.GetSMSAccountTypeUpV2(pRt.pRowID, _agentFollowResult.wUsrRid).Select(s => s.CastWithPropertyNames<SMSAccountTypeUpDownV2Model>()).FirstOrDefault();
+                                        _smsEbolaTemplateType = TemplateType.SMS_ACCOUNTTYPEUP_V2;
+                                        _smsTemplateType = SMSTemplateType.SMS_ACCOUNTTYPEUP_V2;
+                                        _smsRecipientType = RecipientType.MANAGEMENT;
+                                    }
+                                } else if(pRt.pResult == "ACCOUNTTYPE_NEARLYDOWNV2SMS") {//戶口即將降級
+                                    _AccountTypeUpDownV2Model = _dc.GetSMSAccountTypeNearlyDownV2(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSAccountTypeUpDownV2Model>()).FirstOrDefault();
+                                    _smsEbolaTemplateType = TemplateType.SMS_ACCOUNTTYPENEARLYDOWN_V2;
+                                    _smsTemplateType = SMSTemplateType.SMS_ACCOUNTTYPENEARLYDOWN_V2;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                }
+
+                                pRt.pActionDt = _AccountTypeUpDownV2Model.wActionDt;//需要定時發送
+                                _agent = _dc.GetAgent_ByKey(_AccountTypeUpDownV2Model.wAgentCodeIn).FirstOrDefault();
+                                if(_smsRecipientType == RecipientType.AGENT) {
+                                    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                    _AccountTypeUpDownV2Model.wWrittenLang = _lang;
+                                } else {//目前的跟進人都是只用zh-TW
+                                    _lang = "zh-TW";
+                                    _AccountTypeUpDownV2Model.wWrittenLang = "zh-TW";
+                                }
+                                _smsEbolaKey = "AgentAccountType";
+                                _smsDataObj = _AccountTypeUpDownV2Model;
+                                break;
+                            case SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF:
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _introduceFollowStaffModel = _dc.GetSMSIntroduceFollowStaff(pRt.pAgentCodeIn).Select(s => s.CastWithPropertyNames<SMSIntroduceFollowStaffModel>()).FirstOrDefault();
+
+                                _smsEbolaKey = "IntroduceFollowStaff";
+                                switch (pRt.pResult) {
+                                    case "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3":
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3;
+                                        break;
+                                    case "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9":
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        break;
+                                    case "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3":
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3;
+                                        break;
+                                    default://大部分情況下應該都是4-9層的，所以用於默認
+                                        _smsEbolaTemplateType = TemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
+                                        break;
+                                }
+
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = _introduceFollowStaffModel;
+                                break;
+                            //OP#16177 生日訊息
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_CLIENT:
+                                _SMSBirthDayRemind = _dc.GetSMSBirthDayRemind(pRt.pAgentCodeIn, pRt.pDate, pRt.pTranType).Select(S => S.CastWithPropertyNames<Share.Models.SMS.SMSBirthDayRemindModel>()).FirstOrDefault();
+                                if (pRt.pTranType == "BIRTHDAY_REMIND_BOSSSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_BOSS;
+                                    _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS;
+                                    _smsType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS.ToString();
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                } else if (pRt.pTranType == "BIRTHDAY_REMIND_MANAGESMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE.ToString();
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                } else if (pRt.pTranType == "BIRTHDAY_REMIND_CLIENTSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsTemplateType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+                                    _smsType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE.ToString();
+                                    _smsRecipientType = RecipientType.AGENT;
+                                }
+                                _smsEbolaKey = "SMS";
+                                _smsDataObj = _SMSBirthDayRemind;
+                                break;
                                 #endregion
                         }
 
@@ -1388,6 +1478,8 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS:
+                            case SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1474,7 +1566,9 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN&&pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE) {
+                            //2018-04-10 戶口升級比較特殊，當發給跟進人的時候，GetUsrSMSTel會Get到Agent的信息，再發一次，所以特殊處理
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN&&pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE&&
+                                (pRt.pSMSType != SMSTemplateType.SMS_ACCOUNTTYPE || _smsRecipientType == RecipientType.AGENT)) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -1564,7 +1658,8 @@ namespace RollsMary.Queue.Infos {
                             #endregion 管理層 SMS
 
                             #region MD Follow SMS OP#11497
-                            if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
+                            if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD ||
+                                (pRt.pSMSType.ToString() == SMSTemplateType.SMS_ACCOUNTTYPE && _smsRecipientType == RecipientType.MANAGEMENT)) {
                                 #region 管理層 Template
                                 GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                 _se.SetRules(_l1List, _l2List, _l3List);
@@ -1587,18 +1682,23 @@ namespace RollsMary.Queue.Infos {
                                 _SMSTelDtl = new List<eSMSTelDtl>();
                                 AgentFollowLst = new List<GetSMSAgentFollowResult>();
                                 TeamFollowLst = new List<string>();
-                                //OP#11497
-                                if (_MDStaffFollowSMSLst_MainInCharge.Contains(pRt.pSMSType.ToString()))
-                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
-                                else if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
-                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "N").ToList();
-                                else
-                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "", "N").ToList();
+                                if (_SMSAgentFollow.Count > 0) {
+                                    AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
+                                    TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
+                                } else {
+                                    //OP#11497
+                                    if (_MDStaffFollowSMSLst_MainInCharge.Contains(pRt.pSMSType.ToString()))
+                                        _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                    else if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
+                                        _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "N").ToList();
+                                    else
+                                        _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "", "N").ToList();
 
-                                AgentFollowLst = _SMSAgentFollow;
-                                TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
+                                    AgentFollowLst = _SMSAgentFollow;
+                                    TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
+                                }
 
-                                if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
+                                if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || (pRt.pSMSType.ToString() == SMSTemplateType.SMS_ACCOUNTTYPE && _smsRecipientType == RecipientType.MANAGEMENT)) {
 
                                     foreach (GetSMSAgentFollowResult _followRecord in AgentFollowLst) {
                                         _SMSTelDtl.Add(new eSMSTelDtl {
@@ -1714,7 +1814,7 @@ namespace RollsMary.Queue.Infos {
                     wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
                     //wReferRid = agentResult.RowID,
                     wReferRid = pRt.pRowID,
-                    wActionDt = null,
+                    wActionDt = pRt.pActionDt,
                     wUpdBy = pRt.pUpdBy,
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wSendType = pSendType
@@ -2438,6 +2538,20 @@ namespace RollsMary.Queue.Infos {
                 LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetSMSAgentFollow_AccountTypeUpV2Result> GetSMSAgentFollow_AccountTypeUpV2(long? pAgentAccountTypeTranV2Rid) {
+            List<GetSMSAgentFollow_AccountTypeUpV2Result> _rtnList = new List<GetSMSAgentFollow_AccountTypeUpV2Result>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetSMSAgentFollow_AccountTypeUpV2(pAgentAccountTypeTranV2Rid).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 }

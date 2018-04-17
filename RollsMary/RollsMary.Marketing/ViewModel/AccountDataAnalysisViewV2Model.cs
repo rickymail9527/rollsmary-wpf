@@ -424,7 +424,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UCMDAgentListVM == null) {
                     _UCMDAgentListVM = new UCMDAgentListV2ViewModel() {
-                        VisSearchPanel = System.Windows.Visibility.Collapsed
+                        VisSearchPanel = System.Windows.Visibility.Visible
                     };
                     _UCMDAgentListVM.PropertyChanged += UCMDAgentListVM_PropertyChanged;
                 }
@@ -720,6 +720,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             SetOriginalInfo();
 
+            UCMDAgentListVM.SearchPanelVM.AddControl("UC_AGENT", "");
 
             base.Preload();
 
@@ -918,6 +919,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             UCMDAgentListVM.SearchPanelVM.ClearControl();
+            UCMDAgentListVM.SearchPanelVM.AddControl("UC_AGENT", "");
             UCMDAgentListVM.UsrID = UsrRID.ToString();
             UCMDAgentListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UCMDAgentListVM.Role = Role;

@@ -76,16 +76,8 @@ namespace CRM.Other.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __refno = "";
-            __agentCodeIn = "";
-            __statusKey = "";
-            __complaintStatusKey = "";
-            __complainCompNoKey = "";
-            __complainDeptCdKey = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -105,7 +97,6 @@ namespace CRM.Other.ViewModel {
             __complaintStatusKey = __spvm.UcList2VM.Key;
             __statusKey = __spvm.UcList3VM.Key;
             __UcPagerVM.PageNum = 1;
-            LoadData();
             base.Run_SearchCommand();
         }
 

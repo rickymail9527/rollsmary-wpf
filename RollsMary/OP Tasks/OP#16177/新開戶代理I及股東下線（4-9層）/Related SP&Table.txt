@@ -1,4 +1,5 @@
 ﻿1. sp:[RollsMary].[spq].[GetSMSWELCOME_LVL4TO9]
+      [RollsMary].[spq].[GetAgentFollowDtl_SMS_WELCOME_LVL4TO9]
 
 2. Insert data to mSysTable
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_WELCOME_LVL4TO9')

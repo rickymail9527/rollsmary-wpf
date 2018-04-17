@@ -625,6 +625,36 @@ namespace RollsMary.Agent.ViewModel {
                 tb.Text = String.Empty;
         }
 
+        // fix bug OP#17327 修改戶口記錄里的會籍部搬到查數易
+        public override bool Before_SaveCommand() {
+
+            if (AgentDtlResult == null || OverseasAreaList == null) {
+                return false;
+            }
+            if (string.IsNullOrEmpty(AgentDtlResult.wAgentCode) || string.IsNullOrEmpty(AgentDtlResult.wCName)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.wAgentCode + ", " + Lang.wCName);
+                return false;
+            }
+
+            if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+                ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(AgentDtlResult.wAccountType)) {
+                ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
+                return false;
+            }
+
+
+            if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
+            return base.Before_SaveCommand();
+        }
+
         private async void SaveData() {
             string _msg = "";
 

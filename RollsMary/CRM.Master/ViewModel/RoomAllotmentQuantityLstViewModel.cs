@@ -212,7 +212,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadRoomAllotmentQuantity();
             base.Run_ResetCommand();
         }
 

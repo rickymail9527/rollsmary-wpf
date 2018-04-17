@@ -264,6 +264,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptMembershipComplexResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _db.CommandTimeout = 10 * 60;
                     _return = _db.GetRptMembershipComplex(pAgentCodeIn, pYearMth, pLineGrp).ToList();
                 }
                 return _return;
@@ -1445,6 +1446,26 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp)
+        {
+            List<GetRptMonthlyIntDtlSumResult> _rtnList = new List<GetRptMonthlyIntDtlSumResult>();
+            try
+            {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt))
+                {
+                    _rtnList = _dc.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp).ToList();
+                }
+            }
+            catch (Exception _ex)
+            {
+                AcsUtils.WriteEvtLog("GetRptPointTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+
         public List<GetSettleTranRewardsSummary_ReportResult> GetSettleTranRewardsSummary_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
             try {
                 List<GetSettleTranRewardsSummary_ReportResult> _return = null;
@@ -1564,11 +1585,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pRefNo, string pAgentCodeIn, long pTeamRid, long pUsrRid, string pIDNo) {
+        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pRefNo, string pAgentCodeIn, long pTeamRid, long pUsrRid, string pIDNo, string pIsAgent) {
             List<GetEAgentMDLstResult> _rtnList = new List<GetEAgentMDLstResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pTeamRid, pUsrRid, pIDNo).ToList();
+                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetEAgentMDLst", _ex);

@@ -320,7 +320,9 @@ namespace RollsMary.Agent.ViewModel {
                             wIsPatron = 'N',
                             wIsManualAgentType = 'N',
                             wMDAdjust = 100,
-                            wAgentTypeRemark = "EMPTY"
+                            wAgentTypeRemark = "EMPTY",
+
+
 
                         };
 
@@ -426,6 +428,9 @@ namespace RollsMary.Agent.ViewModel {
         public override bool Before_SaveCommand() {
             if (!Check_AgentNickname(AgentSummaryData.wNickName)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+            if (AgentDtlResult == null) {
                 return false;
             }
 
@@ -602,6 +607,7 @@ namespace RollsMary.Agent.ViewModel {
                             _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             _smsModel.pAgnetUpdateModel = _smsTmp;
                             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
                             smsModelList.Add(_smsModel);
                             BaseSetSMS(smsModelList);
                         }
@@ -667,7 +673,10 @@ namespace RollsMary.Agent.ViewModel {
         private bool CheckRoleFunctionByActionType(string actionType) {
             bool b = false;
             if (LoginInfo.RoleFunctionList != null) {
-                b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).Any()) {
+                    b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+                }
+
             }
             return b;
         }

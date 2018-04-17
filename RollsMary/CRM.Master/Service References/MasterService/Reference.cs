@@ -27343,6 +27343,9 @@ namespace CRM.Master.MasterService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -27388,6 +27391,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
                 }
             }
         }

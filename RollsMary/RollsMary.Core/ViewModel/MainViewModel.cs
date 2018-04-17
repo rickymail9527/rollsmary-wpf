@@ -1,4 +1,7 @@
 ﻿using ApplicationInstance.Messaging;
+using CRM.IM.Model;
+using CRM.IM.Service;
+using CRM.IM.View;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Ioc;
 using GalaSoft.MvvmLight.Messaging;
@@ -132,6 +135,7 @@ namespace RollsMary.Core.ViewModel {
             _CoreSysInfoService.GetSysTableType();
             _CoreSysInfoService.GetLineGrpUsr();
             //Start SignalR connection after init data ready
+            __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
             ShowTelbDet = false;
@@ -220,6 +224,52 @@ namespace RollsMary.Core.ViewModel {
 
                 //StartListenQRNamedPipeServerStream();
             }
+            var xmpp = XMPPChatService.GetSingleton();
+            //xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
+            xmpp.NewInvitation += Xmpp_NewInvitation;
+            //xmpp.NewMessage += Xmpp_NewMessage;
+            //xmpp.OnAuthError += Xmpp_OnAuthError;
+            //xmpp.CreateRoom("", "test1_nickname");
+            //xmpp.Invite("testxmpp");
+
+            Task.Run(() => {
+                if (!xmpp.IsAuth) {
+                    ShowMessage(DialogType.Error, "IM Service Auth failure");
+                }
+            });
+        }
+
+        private void Xmpp_NewMessage(User arg1, string arg2) {
+            //CreatePopup(typeof(ProfileView),
+            //    "",
+            //    new ModelBase() { bFunctionCd = ViewModelCode.PROFILE },
+            //    true,
+            //    ActionType.EDIT,
+            //    true
+            //    );
+        }
+        private WeChatWindow wechat;
+        private void Xmpp_NewInvitation(string subject) {
+            if (wechat == null) {
+                wechat = new WeChatWindow();
+
+                wechat.Closed += (sender, e) => {
+                    var _xmpp = XMPPChatService.GetSingleton();
+                    _xmpp.ExitRoom();
+                    wechat = null;
+                };
+                var dept_crm = SysInfo.Department
+                    .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                    .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+                Messenger.Default.Send<string>(subject, "WeChat_Title");
+                var xmpp = XMPPChatService.GetSingleton();
+                xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName);
+                wechat.Show();
+            }
+        }
+
+        private void Xmpp_NewGroupChatMessage(User user, string message) {
+            //throw new NotImplementedException();
         }
 
         private List<DynamicUC> __agentsummarypool = new List<DynamicUC>();
@@ -4011,6 +4061,8 @@ namespace RollsMary.Core.ViewModel {
                     }
                 }
             }
+            var xmpp = XMPPChatService.GetSingleton();
+            xmpp.Logout();
 
             LoginInfo.wIsCounter = false;
 

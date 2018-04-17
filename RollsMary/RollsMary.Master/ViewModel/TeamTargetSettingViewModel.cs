@@ -133,6 +133,16 @@ namespace RollsMary.Master.ViewModel {
             base.Run_SaveCommand();
         }
 
+        private ICommand __CopyLastMthCommand;
+        public ICommand CopyLastMthCommand {
+            get {
+                if (__CopyLastMthCommand == null) {
+                    __CopyLastMthCommand = new RelayCommand(() => OnCopyLastMthCommand());
+                }
+                return __CopyLastMthCommand;
+            }
+        }
+
         #endregion
 
         #region private Function
@@ -212,6 +222,67 @@ namespace RollsMary.Master.ViewModel {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
 
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void OnCopyLastMthCommand() {
+
+            if (_spvm.UcDepartmentVM.wTeamRid == 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.global_txtTeam));
+                return;
+            }
+
+            string _year = _spvm.UcDateVM.wYearMth.ToString().Substring(0, 4);
+            string _Month = _spvm.UcDateVM.wYearMth.ToString().Substring(4, 2);
+
+            string _LastYearMth = new DateTime(Int16.Parse(_year), Int16.Parse(_Month), 1).AddMonths(-1).ToString(ConstantString.STR_DATE_YEARMTH);
+
+            try {
+                IsBusy = true;
+
+
+                GetTeamTargetSetRp _u = await __repository.GetTeamTargetSetAsync(new GetTeamTargetSetRt() {
+                    pTeamName = "",
+                    pDeptRid = _spvm.UcDepartmentVM.wDepartmentRid,
+                    pDeptCode = "",
+                    pLineGrp = "",
+                    pTeamRid = _spvm.UcDepartmentVM.wTeamRid,
+                    pYearMth = _LastYearMth
+                });
+
+                if (_u.wRecordCount > 0) {
+
+                    _u.wLst.Where(x => (x.wDeptRid == _spvm.UcDepartmentVM.wDepartmentRid || _spvm.UcDepartmentVM.wDepartmentRid == 0)
+                        && (x.wTeamRid == _spvm.UcDepartmentVM.wTeamRid || _spvm.UcDepartmentVM.wTeamRid == 0)
+                    ).ToList().ForEach(x => {
+                        x.RowID = 0;
+                        x.wUpdBy = LoginInfo.wUserRid ?? 0;
+                        x.wUpdByCName = LoginInfo.wCName;
+                        x.wUpdDt = DateTime.Now;
+                        x.wYearMth = _spvm.UcDateVM.wYearMth;
+                        x.RecordState = "I";
+
+
+                    });
+
+                    TeamTargetSetData = new DataList<GetTeamTargetSetResult>(_u.wLst.OrderBy(o => o.RowID).ThenBy(o => o.wTeamRid).ThenBy(o => o.wTeamName));
+
+                    Set_CommandEnable(CommandLst.AddCommand, true, false);
+                    Set_CommandEnable(CommandLst.SaveCommand, true, false);
+
+                    if (SearchPanelVM != null)
+                        SearchPanelVM.ShowShortSearchPanel();
+                } else {
+                    TeamTargetSetData = new DataList<GetTeamTargetSetResult>();
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+
+
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             } finally {
                 IsBusy = false;
             }

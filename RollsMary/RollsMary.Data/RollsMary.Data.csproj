@@ -134,9 +134,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>AccountingDepartment.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Agent.cs">
-      <DependentUpon>Agent.dbml</DependentUpon>
-    </Compile>
     <Compile Include="DataContext\Agent.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -346,6 +343,7 @@
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_AgentAuthResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgent_ByKeyResult.cs" />
     <Compile Include="Extend\Agent\GetCRMAgentSMSPreferenceResult.cs" />
     <Compile Include="Extend\Agent\GetCustomerMemberClubResult.cs" />
@@ -527,6 +525,7 @@
     <Compile Include="Extend\Settlement\GetIOUPenaltyDailyDtlResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndInfoSubmitJobModel.cs" />
+    <Compile Include="Extend\Settlement\GetOutLineSettleItemSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCardSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleItemSetResult.cs" />
@@ -617,6 +616,7 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSupportComp.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExAgentTypeImportDtl_Template.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveCODReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRollingCardPrintOutReport.cs" />
@@ -1566,6 +1566,7 @@
     <Compile Include="RequestModels\Agent\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummaryCredit_UpLvl_Dtl_V3Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingLvRt.cs" />
@@ -1580,9 +1581,12 @@
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCRMBookingSummaryForAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetCreditControlAgentRt.cs" />
@@ -1627,6 +1631,7 @@
     <Compile Include="RequestModels\Agent\GetRoveIdentity_ByTranNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetRoveDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetSMSAgentFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberListByAgentRt.cs" />
@@ -1634,6 +1639,7 @@
     <Compile Include="RequestModels\Agent\GetRoveListRt .cs" />
     <Compile Include="RequestModels\Agent\GetTeamList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberList_AgentRt.cs" />
+    <Compile Include="RequestModels\Agent\ProcessAgentTypeImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactMethodRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
@@ -2096,8 +2102,10 @@
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetOutLineSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />

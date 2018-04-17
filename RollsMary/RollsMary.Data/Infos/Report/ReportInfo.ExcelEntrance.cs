@@ -1265,7 +1265,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
                     break;
                 #endregion
+                #region 戶口身份批量管理 Template
+                // 戶口身份批量管理 Template
+                case "ExAGENTTYPEIMPORTDTL_Template":
+                    _rpt = new ExAgentTypeImportDtl_Template(__valCollect);
 
+                    break;
+
+                #endregion
 
 
                 default:

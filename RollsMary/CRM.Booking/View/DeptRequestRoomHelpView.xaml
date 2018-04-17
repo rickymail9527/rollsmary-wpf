@@ -12,11 +12,11 @@
     x:Name="HelpView"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
+    mc:Ignorable="d"
     Background="sc#0.8, 1, 1, 1"
     TextBlock.FontFamily="PingFangTC"
     TextBlock.FontSize="14"
-    TextOptions.TextRenderingMode="ClearType"
-    mc:Ignorable="d">
+    TextOptions.TextRenderingMode="ClearType">
     <UserControl.Resources>
         <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
     </UserControl.Resources>
@@ -28,10 +28,7 @@
         <i:Interaction.Behaviors>
             <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
         </i:Interaction.Behaviors>
-        <Rectangle
-            RadiusX="8"
-            RadiusY="8"
-            SnapsToDevicePixels="True">
+        <Rectangle RadiusX="8" RadiusY="8" SnapsToDevicePixels="True">
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                     <GradientStop Color="#FF347BCC" />
@@ -39,18 +36,12 @@
                 </LinearGradientBrush>
             </Rectangle.Fill>
             <Rectangle.Effect>
-                <DropShadowEffect
-                    BlurRadius="15"
-                    Opacity="0.5"
-                    ShadowDepth="0" />
+                <DropShadowEffect BlurRadius="15" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
         <DockPanel>
             <Grid Height="46" DockPanel.Dock="Top">
-                <Button
-                    Margin="10,0"
-                    HorizontalAlignment="Right"
-                    Style="{StaticResource ColseButtonStyle}">
+                <Button Margin="10,0" HorizontalAlignment="Right" Style="{StaticResource ColseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRequestRoomHelpView}}" />

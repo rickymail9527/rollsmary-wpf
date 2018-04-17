@@ -6121,6 +6121,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 		
 		private string _wType;
 		
+		private string _wMDContactCategory;
+		
 		public SUNMD_GetManagementCategoryResult()
 		{
 		}
@@ -6201,6 +6203,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._wType != value))
 				{
 					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDContactCategory", DbType="NVarChar(50)")]
+		public string wMDContactCategory
+		{
+			get
+			{
+				return this._wMDContactCategory;
+			}
+			set
+			{
+				if ((this._wMDContactCategory != value))
+				{
+					this._wMDContactCategory = value;
 				}
 			}
 		}

@@ -121,9 +121,9 @@ namespace RollsMary.Web.Api_For_UO {
                             pProductDetail = pProductDetail ?? ""
                         };
                         ApiUOResult _result = _webApiInfo.Process_AgentCard(_rt);
-                        SysUtil.XmlResponse(_result);
+                        string _xmlResponse = SysUtil.XmlResponse(_result); // 2018-04-11 Fix Api_For_UO/AgentCard.aspx有2組XML OUTPUT 的Bug
 
-                        _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, SysUtil.XmlResponse(_result));
+                        _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, _xmlResponse);
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }

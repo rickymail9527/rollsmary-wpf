@@ -418,14 +418,6 @@
       <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetShiftPeriodByDepartment" Method="GetShiftPeriodByDepartment">
-    <Parameter Name="pwDepartment" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetShiftPeriodByDepartmentResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wDepartmentCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="CRMspq.GetTeamMemberList" Method="GetTeamMemberList">
     <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetTeamMemberListResult">
@@ -3084,6 +3076,15 @@
       <Column Name="wCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wBookingEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetShiftPeriodByDepartment" Method="GetShiftPeriodByDepartment">
+    <Parameter Name="pwDepartment" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetShiftPeriodByDepartmentResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDepartmentCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

@@ -904,7 +904,7 @@ namespace RollsMary.Foreign.ViewModel {
 
         private void Add_Ratio() {
             if (UcAgentVM.wAgentCodeIn != null) {
-                CreatePopup(typeof(View.Popup.ForeignRatioView), "", new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bData = ForeignTranRatioData.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).ToList() }, false);
+                CreatePopup(typeof(View.Popup.ForeignRatioView), "Foreign_AddRatioView", new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bData = ForeignTranRatioData.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).ToList() }, false);
             }
         }
 

@@ -31,6 +31,8 @@
         public const string AGENTEXT = "AGENTEXT";
         public const string APPLICATIONFORM = "APPLICATIONFORM";
         public const string AGENTEXTMEMBERSHIPDTL = "AGENTEXTMEMBERSHIPDTL";
+        public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
+        public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
 
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
@@ -120,7 +122,7 @@
         public const string BOOKINGRESTAURANTDETAIL = "BOOKINGRESTAURANTDETAIL";
         public const string BOOKINGRESTAURANTLIST = "BOOKINGRESTAURANTLIST";
 
-        public const string SERVICEBOOKINGLST = "SERVICEBOOKINGLST";
+        public const string BOOKINGLST = "BOOKINGLST";
 
         public const string AIRTICKETPASSENGERINFOLST = "AIRTICKETPASSENGERINFOLST";
         public const string AIRTICKETPASSENGERINFODTL = "AIRTICKETPASSENGERINFODTL";
@@ -553,6 +555,7 @@
 
         public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
+        public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -1095,6 +1098,8 @@
 
         //Stock Inventory Query
         public const string STOCKINVENTORYLST = "STOCKINVENTORYLST";
+
+        public const string STOCKINVENTORYDETAILLST = "STOCKINVENTORYDETAILLST";
 
         public const string UCIMAGE = "UCIMAGE";
 
