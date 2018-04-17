@@ -251,7 +251,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
         public bool IsShowHavePoint { get { return _IsShowHavePoint; } set { Set(() => IsShowHavePoint, ref _IsShowHavePoint, value); } }
 
         private bool _IsRefSettingEnable = true;
-        public bool IsRefSettingEnable { get { return _IsRefSettingEnable && IsShowAgentUc; } set { Set(() => IsRefSettingEnable, ref _IsRefSettingEnable, value); } }
+        public bool IsRefSettingEnable { get { return _IsRefSettingEnable && IsShowAgentUc && (SettleInstantCommSet != null && SettleInstantCommSet.wType == "I"); } set { Set(() => IsRefSettingEnable, ref _IsRefSettingEnable, value); } }
 
         #endregion
 
