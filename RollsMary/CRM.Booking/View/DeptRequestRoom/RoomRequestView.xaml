@@ -2230,6 +2230,11 @@
                                                     DataContext="{Binding RoomResponse}"
                                                     Background="{Binding IMChatDeptColor}"
                                                     Text="{Binding IMChatDept}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Loaded">
+                                                            <i:CallMethodAction MethodName="LoadLastMessage" TargetObject="{Binding}" Parameter="{Binding RequestNo}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
                                                             <Style.Triggers>

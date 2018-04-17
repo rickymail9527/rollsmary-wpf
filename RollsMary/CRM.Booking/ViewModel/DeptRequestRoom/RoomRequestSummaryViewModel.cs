@@ -196,7 +196,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (deptCd != this.__deptCd) {
                 this.__deptCd = deptCd;
                 if (!this.__isInitial) {
-                    this.PageVM.PageNum = 1;
+                    //this.PageVM.PageNum = 1;
                     this.LoadHotelData();
                 }
             }
@@ -255,6 +255,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void LoadHotelData(Action<GetDeptRoomRequestHotelLstRp> callback = null) {
+            this.IsBusy = true;
+
             GetDeptRoomRequestHotelLstRp _rp = null;
             BgWorker.DoWork(
                 () => _rp = this.LoadHotelData(this.__deptCd, this.SelectedRegion?.Key, this.SelectedHotelType?.Key, this.SelectedDate),
