@@ -12094,6 +12094,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 類型選連下線時,必需入戶口.
+        /// </summary>
+        public static string msgErrMustInputAgentIfTypeSelected {
+            get {
+                return ResourceManager.GetString("msgErrMustInputAgentIfTypeSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不足夠.
         /// </summary>
         public static string msgErrNotSufficient {
