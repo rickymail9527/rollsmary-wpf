@@ -2617,7 +2617,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <!--過期(天數)-->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtOverPeriodDayCount}">
+                                                <!--<GridViewColumn Header="{x:Static lang:Lang.txtOverPeriodDayCount}">
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2627,7 +2627,7 @@
                                                                 />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
+                                                </GridViewColumn>-->
 
                                                 <!--貨幣-->
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}" >

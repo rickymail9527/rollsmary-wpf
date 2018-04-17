@@ -365,21 +365,26 @@ namespace RollsMary.Data.Infos.SMS {
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_CREDIT.ToString(), SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString(),
                                                 SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
-                                                SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString()
+                                                SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString(),
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(),
                                                 SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(),
                                                 SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
-                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString()
+                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()
                                                 };
                         string[] _MDStaffFollowSMSLst = {
-                                                SMSTemplateType.SMS_CREDIT.ToString()};
+                                                SMSTemplateType.SMS_CREDIT.ToString(),
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()};
 
                         string[] _FollowLevel3Lst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()};
+
+                        string[] _FollowNoUpLevelLst = { SMSTemplateType.SMS_ROLLING_CASH.ToString() };
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
@@ -3162,7 +3167,10 @@ namespace RollsMary.Data.Infos.SMS {
 
                                     #region MD Follow SMS OP#11497
                                     if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
-                                        if ((_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && _agent.wAgentLevel == 3) || (!_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()))) {
+                                        if ((_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && _agent.wAgentLevel == 3) ||
+                                            (_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()) && _IOU.wAgentCodeIn == pRt.pAgentCodeIn) ||
+                                            (!_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && !_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()))
+                                            ) {
                                             #region 管理層 Template
                                             GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                             _se.SetRules(_l1List, _l2List, _l3List);

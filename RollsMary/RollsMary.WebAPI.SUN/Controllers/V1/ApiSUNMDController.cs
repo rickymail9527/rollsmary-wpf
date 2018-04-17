@@ -1248,10 +1248,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetManagementMonitorListRp _rp = new GetManagementMonitorListRp();
 
             try {
-                List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
+                List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
-                    _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
                 }
 
                 if (_result != null) {

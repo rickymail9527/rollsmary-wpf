@@ -27125,4 +27125,7 @@
   <data name="txtTelbAgentWallet" xml:space="preserve">
     <value>好E投錢包</value>
   </data>
+  <data name="action_BASICINFO_type" xml:space="preserve">
+    <value>資本資料</value>
+  </data>
 </root>
