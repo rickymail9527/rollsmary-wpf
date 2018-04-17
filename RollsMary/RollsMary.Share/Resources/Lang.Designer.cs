@@ -54176,7 +54176,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 贈送積分批核.
+        ///   Looks up a localized string similar to 贈送積分批核-批核確認.
         /// </summary>
         public static string typeBONUSPOINTSAPPROVE_Core {
             get {
@@ -54185,7 +54185,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 贈送積分管理.
+        ///   Looks up a localized string similar to 贈送積分管理-修改.
         /// </summary>
         public static string typeBONUSPOINTSDTL_Core {
             get {
