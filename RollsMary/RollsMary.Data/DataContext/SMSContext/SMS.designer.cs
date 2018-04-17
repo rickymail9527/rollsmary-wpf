@@ -33816,6 +33816,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private string _wDaysAfterLastCheckInComp;
 		
+		private System.Nullable<System.DateTime> _wDaysAfterLastCheckInDate;
+		
 		private string _wCompStaffTel;
 		
 		private string _wUpdByCName;
@@ -34654,6 +34656,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wDaysAfterLastCheckInComp != value))
 				{
 					this._wDaysAfterLastCheckInComp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDaysAfterLastCheckInDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDaysAfterLastCheckInDate
+		{
+			get
+			{
+				return this._wDaysAfterLastCheckInDate;
+			}
+			set
+			{
+				if ((this._wDaysAfterLastCheckInDate != value))
+				{
+					this._wDaysAfterLastCheckInDate = value;
 				}
 			}
 		}

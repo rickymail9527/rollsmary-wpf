@@ -2323,6 +2323,7 @@
       <Column Name="wOtherCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wDaysAfterLastCheckIn" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wDaysAfterLastCheckInComp" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDaysAfterLastCheckInDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wCompStaffTel" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
