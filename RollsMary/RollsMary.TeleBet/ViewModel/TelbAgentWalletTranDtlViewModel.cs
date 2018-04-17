@@ -193,8 +193,10 @@ namespace RollsMary.TeleBet.ViewModel {
 
 
         public override void Run_CloseCommand(PopupResultType pResult) {
-            if (TelebetAgentWalletTranByRowID != null && TelebetAgentWalletTranByRowID.wStatus != "C" && TelebetAgentWalletTranByRowID.wTranType != "CR") {
+            if (TelebetAgentWalletTranByRowID != null && TelebetAgentWalletTranByRowID.wStatus == "O" && TelebetAgentWalletTranByRowID.wTranType != "CR") {
                 CallFlow();
+            } else {
+                CallFlow(true);
             }
             base.Run_CloseCommand(pResult);
         }
@@ -264,6 +266,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 bMainCompNo = LoginInfo.wCompMainNo
             };
             try {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
                 SetProcessTelebetAgentWalletTranRp _rp = await _repository.SetProcessTelebetAgentWalletTranAsync(_rt);
                 if (_rp.msg == "OK") {
@@ -278,14 +281,19 @@ namespace RollsMary.TeleBet.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
             } finally {
                 IsBusy = false;
+                Set_CommandEnable(CommandLst.SaveCommand, true);
             }
         }
 
-        private void CallFlow() {
+        private void CallFlow(bool pIsClosed = false) {
             int _SpNextSeq = 2;
             if (TelebetAgentWalletTranByRowID.wCapitalType == "CHIPB") {
                 _SpNextSeq = 3;
             }
+            if (pIsClosed) {
+                _SpNextSeq = 999;
+            }
+            
             if (IsFlow) {
                 Set_FlowPage(new FlowModel() {
                     bFunctionCd = FunctionCd,
@@ -299,7 +307,8 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private async void WithdrawData(GetTelebetAgentWalletTranByRowIDResult pData) {
             try {
-
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                IsBusy = true;
                 SetTelebetAgentWalletCashoutRt _rt = new SetTelebetAgentWalletCashoutRt() {
                     pData = new GetTelebetAgentWalletTranByRowIDResult[] { pData },
                     pAuthBy = base.UpdateAuthRid ?? 0,
@@ -311,7 +320,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 };
 
-                IsBusy = true;
+                
                 SetTelebetAgentWalletCashoutRp _rp = await _repository.SetTelebetAgentWalletCashoutAsync(_rt);
 
                 if (_rp.ErrCode == 0) {
@@ -354,7 +363,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
             } finally {
                 IsBusy = false;
-
+                Set_CommandEnable(CommandLst.SaveCommand, true);
             }
         }
 
