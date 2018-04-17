@@ -12712,10 +12712,10 @@
     <value>送禮報表</value>
   </data>
   <data name="typeBONUSPOINTSAPPROVE_Core" xml:space="preserve">
-    <value>贈送積分批核</value>
+    <value>贈送積分批核-批核確認</value>
   </data>
   <data name="typeBONUSPOINTSDTL_Core" xml:space="preserve">
-    <value>贈送積分管理</value>
+    <value>贈送積分管理-修改</value>
   </data>
   <data name="typeBONUSPOINTSLOGDTL_Core" xml:space="preserve">
     <value>贈送積分管理</value>

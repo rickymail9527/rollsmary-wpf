@@ -109,6 +109,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<int> wDaysAfterLastCheckIn { get; set; }
 
+        public string wDaysAfterLastCheckInComp { get; set; }
+
         public string wCompStaffTel { get; set; }
 
         public string wUpdBy { get; set; }
