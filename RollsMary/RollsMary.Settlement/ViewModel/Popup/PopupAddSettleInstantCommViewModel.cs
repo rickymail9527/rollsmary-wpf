@@ -131,7 +131,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             if (SettleInstantCommSet == null) {
                 return false;
             }
-            if ((SettleInstantCommSet.wType == "D1" || SettleInstantCommSet.wType == "I") && string.IsNullOrEmpty(SettleInstantCommSet.wAgentCodeIn)) {
+            if ((SettleInstantCommSet.wType == "D1" || SettleInstantCommSet.wType == "I") && string.IsNullOrEmpty(SettleInstantCommSet.wAgentCodeIn) && string.IsNullOrEmpty(UcAgentCodeVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wAgentCode);
                 return false;
             }
