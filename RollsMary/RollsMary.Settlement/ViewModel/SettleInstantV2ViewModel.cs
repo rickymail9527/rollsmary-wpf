@@ -1341,7 +1341,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wCurrCode = _data.wCurrCode,
                         wCommRate = _data.wCommRate,
                         wCommRate_MI = _data.wCommRate_MI,
-                        wDrinkRate = _data.wDrinkRate
+                        wDrinkRate = _data.wDrinkRate,
+                        wSettleCurrCode = _data.wSettleCurrCode
                     });
                 }
             }
@@ -1361,7 +1362,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wCurrCode = _data.wCurrCode,
                         wCommRate = _data.wCommRate,
                         wCommRate_MI = _data.wCommRate_MI,
-                        wDrinkRate = _data.wDrinkRate
+                        wDrinkRate = _data.wDrinkRate,
+                        wSettleCurrCode = _data.wSettleCurrCode
                     });
                 }
             }
