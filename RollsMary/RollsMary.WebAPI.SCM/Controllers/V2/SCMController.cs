@@ -871,6 +871,18 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         _rp.msg = GetErrMessage(_rp.code);
                     }
 
+                    // API Log
+                    Dictionary<string, string> _dictInt = new Dictionary<string, string>();
+                    _dictInt.Add("pSessionID", pRt.pSessionID.ToString());
+                    _dictInt.Add("pAgentCodeIn", pRt.pAgentCodeIn);
+                    _dictInt.Add("pCustomerRid", pRt.pCustomerRid.ToString());
+                    _dictInt.Add("pCurrCode", pRt.pCurrCode);
+                    _dictInt.Add("pRatio", pRt.pRatio.ToString());
+                    _dictInt.Add("pAmount", pRt.pAmount.ToString());
+                    _dictInt.Add("pFundInRid", pRt.pFundInRid.ToString());
+
+                    string _paramIn = Utils.CreateFormattedPostRequest(_dictInt);
+                    WriteApiLog(33, "telebet_agent_assign_point", "", _paramIn, "O", "Rollex", String.Empty, pRt.pFundInRid, "C", DateTime.UtcNow.AddHours(8), "");
                 }
 
                 return Json(_rp);

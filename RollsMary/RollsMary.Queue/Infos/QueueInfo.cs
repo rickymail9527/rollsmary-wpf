@@ -1568,7 +1568,7 @@ namespace RollsMary.Queue.Infos {
                             //發送給AGNET 及 CUSTOMER
                             //2018-04-10 戶口升級比較特殊，當發給跟進人的時候，GetUsrSMSTel會Get到Agent的信息，再發一次，所以特殊處理
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN&&pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE&&
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                                (pRt.pSMSType != SMSTemplateType.SMS_ACCOUNTTYPE || _smsRecipientType == RecipientType.AGENT)) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -2539,6 +2539,7 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
         public List<GetSMSAgentFollow_AccountTypeUpV2Result> GetSMSAgentFollow_AccountTypeUpV2(long? pAgentAccountTypeTranV2Rid) {
             List<GetSMSAgentFollow_AccountTypeUpV2Result> _rtnList = new List<GetSMSAgentFollow_AccountTypeUpV2Result>();
 
