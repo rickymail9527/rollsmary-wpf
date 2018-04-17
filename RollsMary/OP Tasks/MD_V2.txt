@@ -1,4 +1,16 @@
 ﻿==============================================================================================
+OP#18039, API : ApiSUNMD/v1/GetManagementMonitorList 加入相關記錄的status
+OP#18042, API : ApiSUNMD/v1/GetManagementMonitorList 的內容要改成by date 的staging table, David, 16/04/2018
+SP: 
+util.GenManagementMonitorList
+spq.GetManagementMonitorListV4
+Table:
+dbo.mMDManagementMonitorList
+==============================================================================================
+OP#18037, API : ApiSUNMD/v1/GetManagementCategory 加新分類資料, Add Category Code, David, 16/04/2018
+SP: 
+apiGet.SUNMD_GetManagementCategory
+==============================================================================================
 OP#18037, API : ApiSUNMD/v1/GetManagementCategory 加新分類資料, David, 13/04/2018
 SP: 
 apiGet.SUNMD_GetManagementCategory

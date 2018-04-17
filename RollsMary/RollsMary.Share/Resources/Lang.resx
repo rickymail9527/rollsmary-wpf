@@ -27110,4 +27110,7 @@
   <data name="txtPatialNullADAccount" xml:space="preserve">
     <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
+  <data name="action_BASICINFO_type" xml:space="preserve">
+    <value>資本資料</value>
+  </data>
 </root>
