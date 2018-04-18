@@ -121,7 +121,6 @@ namespace RollsMary.Core {
                     _channelStr = "&device=CISCO_" + _channelName;
                 }
 
-
                 __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + _channelStr);
 
                 //__connection = new HubConnection("http://202.181.199.242:8900", "group=" + pCompNo);
@@ -153,8 +152,8 @@ namespace RollsMary.Core {
                     Thread.Sleep(100);
                 }
 
-                __connection.StateChanged -= __connection_StateChanged;
-                __connection.Error -= __connection_Error;
+                //__connection.StateChanged -= __connection_StateChanged;
+                //__connection.Error -= __connection_Error;
 
                 if (!__active) {
                     //Inactive
