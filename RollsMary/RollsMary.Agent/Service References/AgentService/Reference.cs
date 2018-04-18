@@ -20245,6 +20245,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> pEndCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20362,6 +20365,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pEndCreateDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIDNo {
+            get {
+                return this.pIDNoField;
+            }
+            set {
+                this.pIDNoField = value;
             }
         }
         
