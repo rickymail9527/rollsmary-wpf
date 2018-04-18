@@ -770,7 +770,14 @@ namespace RollsMary.BPlay.ViewModel {
                 this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCode == "HKD" && q.wToCurrCode == "HKD").ToList();
                 BPlayTranDtlData.wSourceCurrCode = "HKD";
             } else {
-                this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == LoginInfo.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
+                this.CompCurrCodeSource = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).ToList();
+
+                if (SysInfo.RollCombo != null) {
+                    string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
+                    this.CompCurrCodeSource = CompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
+                    BPlayTranDtlData.wSourceCurrCode = wSettleCurrCode[0];
+                }
+
                 BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
             }
 

@@ -558,7 +558,9 @@ namespace RollsMary.Marker.ViewModel {
                 switch (e.PropertyName) {
                     case "wSourceCurrCode":
                     case "wCurrCode":
+                        UcAmountVM_Hold.MonthRateHoldCurrCode = UcAmountVM.wCurrCode;
                         Cal_wHoldStoreRate();
+
 
                         if (AmountTrigger) {
                             AmountTrigger = false;
@@ -769,7 +771,7 @@ namespace RollsMary.Marker.ViewModel {
             set {
                 Set(() => wRateType, ref __wRateType, value);
                 UcAmountVM.IsMonthRate = (value == 'M');
-                //UcAmountVM_Hold.IsMonthRate = (value == 'M');
+                UcAmountVM_Hold.IsMonthRateHold = (value == 'M');
 
                 Cal_wHoldStoreRate();
                 UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
