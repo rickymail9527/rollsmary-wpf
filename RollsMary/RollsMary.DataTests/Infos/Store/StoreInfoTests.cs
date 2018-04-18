@@ -153,12 +153,12 @@ namespace RollsMary.Data.Infos.Store.Tests {
 
         [Test()]
         public void GetCapitalTran_Store_RefNoTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCapitalTran_Store_RowID").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCapitalTran_Store_RefNo").ToList();
 
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                GetCapitalTran_Store_RowIDResult _rtnList = __info.GetCapitalTran_Store_RowID(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                GetCapitalTran_Store_RefNoResult _rtnList = __info.GetCapitalTran_Store_RefNo(JsonConvert.DeserializeObject<RollsMary.Data.RequestModels.GetCapitalTran_Store_RefNoRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
