@@ -262,7 +262,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     if (SysInfo.RollCombo != null) {
                         string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == MonthRateHoldCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
                         _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wCurrCode)).ToList();
-                        wSourceCurrCode = wSettleCurrCode[0];
                     }
 
 
@@ -307,7 +306,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (SysInfo.RollCombo != null) {
                     string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
                     _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
-                    wSourceCurrCode = wSettleCurrCode[0];
                 }
 
                 if (!IsEnable_Marker_SourceCurrCode) {

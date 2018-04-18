@@ -20685,6 +20685,9 @@
   <data name="wURemarkOptPause" xml:space="preserve">
     <value>停Ｍ</value>
   </data>
+  <data name="wURemarkOptPAUSE,CIOU" xml:space="preserve">
+    <value>公U,停M</value>
+  </data>
   <data name="wUsagedStatus" xml:space="preserve">
     <value>使用狀態</value>
   </data>

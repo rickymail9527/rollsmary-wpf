@@ -22,35 +22,102 @@
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical">
 
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="{x:Static lang:Lang.txtEmail}"  Style="{StaticResource LabelStyle}"/>
-                    <TextBox Style="{StaticResource TextContentStyle}" Width="183" Text="{Binding AgentDtlResult.wEmail ,Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" Height="22"></TextBox>
-                </StackPanel>
 
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="{x:Static lang:Lang.wQQ}"  Style="{StaticResource LabelStyle}"/>
-                    <TextBox Style="{StaticResource TextContentStyle}" Width="183" Text="{Binding AgentDtlResult.wQQ,Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" Height="22"></TextBox>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />
+                    <TextBox
+                                    x:Name="tbEmail"
+                                    MaxLength="30"
+                                    IsReadOnly="True"
+                                    Style="{StaticResource TextBoxStyle}">
+                        <TextBox.Text>
+                            <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wEmail"
+                                            ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>
                 </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="{x:Static lang:Lang.wWeChat}"  Style="{StaticResource LabelStyle}"/>
-                    <TextBox Style="{StaticResource TextContentStyle}" Width="183" Text="{Binding AgentDtlResult.wWeChat,Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" Height="22"></TextBox>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQQ}" />
+                    <TextBox
+                                    x:Name="tbQQ"
+                                    MaxLength="30"
+                                    IsReadOnly="True"
+                                    Style="{StaticResource TextBoxStyle}">
+                        <TextBox.Text>
+                            <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wQQ"
+                                            ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>
                 </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="{x:Static lang:Lang.wWhatsapp}"  Style="{StaticResource LabelStyle}"/>
-                    <TextBox Style="{StaticResource TextContentStyle}" Width="143" Text="{Binding AgentDtlResult.wWhatsapp, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" Height="22" />
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wWeChat}" />
+                    <TextBox
+                                    x:Name="tbWeChat"
+                                    MaxLength="30"
+                                    IsReadOnly="True"
+                                    Style="{StaticResource TextBoxStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <TextBox.Text>
+                            <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wWeChat"
+                                            ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>
                 </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="{x:Static lang:Lang.wLine}"  Style="{StaticResource LabelStyle}"/>
-                    <TextBox Style="{StaticResource TextContentStyle}" Width="183" Text="{Binding AgentDtlResult.wLine ,Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" Height="22"></TextBox>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wWhatsapp}" />
+                    <TextBox
+                                    x:Name="tbWhatsapp"
+                                    MaxLength="20"
+                                    IsReadOnly="True"
+                                    Style="{StaticResource TextBoxStyle}">
+                        <TextBox.Text>
+                            <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wWhatsapp"
+                                            ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLine}" />
+                    <TextBox
+                                    x:Name="tbLine"
+                                    MaxLength="20"
+                                    IsReadOnly="True"
+                                    Style="{StaticResource TextBoxStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <TextBox.Text>
+                            <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wLine"
+                                            ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>
                 </StackPanel>
 
             </StackPanel>
 
-           
-            
+
+
         </ScrollViewer>
     </DockPanel>
 </local:BaseCore>
