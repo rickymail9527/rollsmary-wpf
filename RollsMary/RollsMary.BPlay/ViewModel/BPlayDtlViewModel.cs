@@ -766,15 +766,15 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
 
-            if (BPlayTranDtlData.wRateType == 'D' || SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() != "Y") {
+            if (BPlayTranDtlData.wRateType == 'D') {
                 this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCode == "HKD" && q.wToCurrCode == "HKD").ToList();
                 BPlayTranDtlData.wSourceCurrCode = "HKD";
             } else {
-                this.CompCurrCodeSource = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).ToList();
+                this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
 
                 if (SysInfo.RollCombo != null) {
                     string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
-                    this.CompCurrCodeSource = CompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
+                    this.CompCurrCodeSource = CompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wCurrCode)).ToList();
                     BPlayTranDtlData.wSourceCurrCode = wSettleCurrCode[0];
                 }
 
