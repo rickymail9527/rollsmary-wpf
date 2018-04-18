@@ -32,6 +32,10 @@ namespace RollsMary.Share.Class {
                 MaxNameTableCharCount = size,
                 MaxStringContentLength = size
             };
+            //Fix 壓縮ZIP后,  頁面Client  Call Wcf連接超1 Min時 TimeOut的Error 2018-04-17
+            SendTimeout = new System.TimeSpan(0, 10, 0);
+            OpenTimeout = new System.TimeSpan(0, 10, 0);
+            CloseTimeout = new System.TimeSpan(0, 10, 0);
 
             //MaxMessageSize = size;// 65536 * 64;
         }
