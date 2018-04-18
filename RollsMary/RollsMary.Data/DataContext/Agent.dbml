@@ -5337,64 +5337,6 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentList" Method="GetAgentList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowLevel" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pStype" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(150)" />
-    <Parameter Name="pCName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pNickName" Type="System.String" DbType="NVarChar(40)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pStatus" Type="System.String" DbType="NVarChar(2)" />
-    <Parameter Name="pBeginCreateDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pEndCreateDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pBeginBirthDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pEndBirthDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pSort" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetAgentListResult">
-      <Column Name="wRowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wSearchAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCompEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuthByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPopAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCRMAgentSMSPreference" Method="GetCRMAgentSMSPreference">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetCRMAgentSMSPreferenceResult">
@@ -6537,6 +6479,65 @@
       <Column Name="wStreetDesc" Type="System.String" DbType="NVarChar(110) NOT NULL" CanBeNull="false" />
       <Column Name="wIsCompRelate" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn_CompRelate" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentList" Method="GetAgentList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowLevel" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pStype" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="pCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pNickName" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="NVarChar(2)" />
+    <Parameter Name="pBeginCreateDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pEndCreateDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pBeginBirthDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pEndBirthDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIDNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAgentListResult">
+      <Column Name="wRowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wSearchAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCompEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPopAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSMSIntroduceFollowStaffTemplateType" Method="GetSMSIntroduceFollowStaffTemplateType">
