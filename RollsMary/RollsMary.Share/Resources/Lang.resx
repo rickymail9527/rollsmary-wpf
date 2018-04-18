@@ -13668,9 +13668,6 @@
   <data name="typeEVENTLST_Core" xml:space="preserve">
     <value>活動管理</value>
   </data>
-  <data name="typeEVENT_MANAGEMENT_Core" xml:space="preserve">
-    <value>活動管理</value>
-  </data>
   <data name="typeEXPENDCARDINOROUTSIDE_Core" xml:space="preserve">
     <value>詳情</value>
   </data>
