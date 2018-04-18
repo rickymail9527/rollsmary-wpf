@@ -57,6 +57,20 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        <GridViewColumn>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        x:Name="btnDetail"
+                                        Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static lang:Lang.txtDetailInfo}"
+                                        DataContext="{Binding}"
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                        Visibility="{Binding wIsShowDetail, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wCurDateTime"
                             DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"

@@ -88,6 +88,17 @@ namespace RollsMary.TeleBet.ViewModel {
                 return _EditGrid;
             }
         }
+
+        private ICommand _PopDetail;
+        public ICommand PopDetail {
+            get {
+                if (_PopDetail == null) {
+                    _PopDetail = new RelayCommand<object>((param) => OnPopDetail(param));
+                }
+                return _PopDetail;
+            }
+        }
+
         #endregion
 
 
@@ -137,7 +148,9 @@ namespace RollsMary.TeleBet.ViewModel {
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            Run_SearchCommand();
+            if (pRtnType == PopupResultType.Success) {
+                Run_SearchCommand();
+            }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
         #endregion
@@ -158,11 +171,12 @@ namespace RollsMary.TeleBet.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wLst.Count() > 0) {
                         TelebetAgentWalletTranList = new ObservableCollection<GetTelebetAgentWalletTranListResult>(_rp.wLst);
+                        TelebetAgentWalletTranList.Where(r => (r.wActionType == "CASH_IN" && !string.IsNullOrEmpty(r.wChipGuid)) || (r.wActionType == "CASH_OUT" && !string.IsNullOrEmpty(r.wGuid))).ToList().ForEach(r => r.wIsShowDetail = true);
                         UcPagerVM.RecordCount = _rp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
                         UcPagerVM.RecordCount = 0;
                         if (TelebetAgentWalletTranList != null) {
-                            TelebetAgentWalletTranList.Clear();                         
+                            TelebetAgentWalletTranList.Clear();
                         }
 
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -222,6 +236,15 @@ namespace RollsMary.TeleBet.ViewModel {
                 ModelBase _param = new ModelBase() { bRowID = param.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
                 Check_ActionCodeProcess("EDIT", _param);
             }
+        }
+
+        private void OnPopDetail(object pRecord) {
+            if (pRecord != null && pRecord is GetTelebetAgentWalletTranListResult) {
+                GetTelebetAgentWalletTranListResult _model = (GetTelebetAgentWalletTranListResult)pRecord;
+                string _guid = _model.wActionType == "CASH_IN" ? _model.wChipGuid : _model.wGuid;
+                CreatePopup_TransferAllTran(_guid);
+            }
+
         }
 
         #endregion
