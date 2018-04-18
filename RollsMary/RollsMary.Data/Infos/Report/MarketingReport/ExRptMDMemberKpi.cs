@@ -60,6 +60,17 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     _ws.Cells["S" + _rowNum].Value = item.wActiveNoBookingAgent;//開工未有效預約數
                     _ws.Cells["T" + _rowNum].Value = item.wCreditNoContactAgent;//批額未接觸戶口數
                     _ws.Cells["U" + _rowNum].Value = item.wStarNoContactAgent;//星級未接觸戶口數
+
+                    _ws.Cells["V" + _rowNum].Value = item.wAgentLossRatio;
+                    _ws.Cells["W" + _rowNum].Value = item.wKPIAgentLossRatio;
+                    _ws.Cells["X" + _rowNum].Value = item.wDinnerMeetingInCompleteRatio;
+                    _ws.Cells["Y" + _rowNum].Value = item.wKPIDinnerMeetingInCompleteRatio;
+                    _ws.Cells["Z" + _rowNum].Value = item.wCreditUsageRatio;
+                    _ws.Cells["AA" + _rowNum].Value = item.wKPICreditUsageRatio;
+                    _ws.Cells["AB" + _rowNum].Value = item.wNonFollowBookingRatio;
+                    _ws.Cells["AC" + _rowNum].Value = item.wKPINonFollowBookingRatio;
+                    _ws.Cells["AD" + _rowNum].Value = item.wActiveAgentInfoCompleteRatio;
+                    _ws.Cells["AE" + _rowNum].Value = item.wKPIActiveAgentInfoCompleteRatio;
                     _rowNum++;
                 }
 
