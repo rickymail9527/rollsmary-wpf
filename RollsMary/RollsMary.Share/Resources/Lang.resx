@@ -26957,6 +26957,12 @@
   <data name="txtIncludeDecimal" xml:space="preserve">
     <value>包括小數</value>
   </data>
+  <data name="wtxtECommunication" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
+  <data name="typeAGENT_ECOMMUNICATION_Core" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
   <data name="wIntro" xml:space="preserve">
     <value>簡介</value>
   </data>
