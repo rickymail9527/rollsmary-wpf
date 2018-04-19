@@ -504,13 +504,13 @@
                                     </Border>
                                 </Border>
 
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="14" Visibility="{Binding IsRateTypeEnable, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="14" Visibility="{Binding IsSourceCurrCodeEnable, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_Label}" >
                                         <TextBlock Text="{x:Static lang:Lang.txtCompRateCurrCode}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
 
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="14" Visibility="{Binding IsRateTypeEnable, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="14" Visibility="{Binding IsSourceCurrCodeEnable, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
                                         <ComboBox ItemsSource="{Binding CompCurrCodeSource}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" SelectedValue="{Binding BPlayTranDtlData.wSourceCurrCode}"
                                                   IsEnabled="{Binding AllowMType}"

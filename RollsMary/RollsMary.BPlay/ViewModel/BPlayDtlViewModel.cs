@@ -527,6 +527,16 @@ namespace RollsMary.BPlay.ViewModel {
                 return !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
             }
         }
+
+        public bool IsSourceCurrCodeEnable {
+            get {
+                if (BPlayTranDtlData != null) {
+                    return BPlayTranDtlData.wRateType == 'M' && IsRateTypeEnable;
+                } else {
+                    return false;
+                }
+            }
+        }
         #endregion
 
         #region Ratio
@@ -746,6 +756,7 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wRateType":
                     ResetRateType("wRateType");
+                    RaisePropertyChanged("IsSourceCurrCodeEnable");
                     break;
                 case "wIsStoreLocal":
                 case "wSourceCurrCode":
@@ -1333,7 +1344,7 @@ namespace RollsMary.BPlay.ViewModel {
             BPlayTranDtlData.wCapLimit = (BPlayTranDtlData.wCapLimitAmt > 0 ? 'Y' : 'N');
             BPlayTranDtlData.wIsDiffRate = BPlayTranDtlData.wIsDiffRate == char.MinValue ? 'N' : BPlayTranDtlData.wIsDiffRate;
 
-
+            BPlayTranDtlData.wSourceCurrCode = BPlayTranDtlData.wRateType == 'D' ? BPlayTranDtlData.wCurrCode : BPlayTranDtlData.wSourceCurrCode;
 
 
             if (BPlayTranDtlData.wRollAmount == 0 || BPlayTranDtlData.wCapitalTemp > 0) {
