@@ -2017,9 +2017,14 @@ namespace RollsMary.Store.ViewModel {
         public decimal? ChipRtnRate {
             get { return __ChipRtnRate; }
             set {
+                if (__ChipRtnRate != value) {
+                    __UcAmountVM_To.wAmount_Win = 0;
+                }
                 Set(() => ChipRtnRate, ref __ChipRtnRate, value);
                 Load_IOUOutstandingByAgent();
                 Reset_ExchangeRate();
+
+
             }
         }
 

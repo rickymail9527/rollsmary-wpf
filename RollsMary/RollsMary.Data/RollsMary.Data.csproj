@@ -606,6 +606,7 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
+    <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptCompSalaryReport.cs" />
@@ -842,13 +843,12 @@
     <Compile Include="Infos\Report\VIPReport\ExRptRemoteOperation.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTopVIPRollTree.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptVIPInOutTime.cs" />
+    <Compile Include="Infos\Rolling\RollingInfo.cs" />
     <Compile Include="Infos\SMSOperateDb\SMSOperateDbInfo.cs" />
     <Compile Include="Infos\Operate\OperateInfo.cs" />
     <Compile Include="Infos\OpWSDb\OpWSDbInfo.cs" />
     <Compile Include="Infos\Others\OthersInfo.cs" />
     <Compile Include="Infos\Place\PlaceInfo.cs" />
-    <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
-    <Compile Include="Infos\Rolling\RollingInfo.cs" />
     <Compile Include="Infos\Settlement\SettlementInfo.cs" />
     <Compile Include="Infos\SMS\SMSInfo.cs" />
     <Compile Include="Infos\StaticSysInfo.cs" />
@@ -2679,6 +2679,7 @@
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
+    <Compile Include="RequestModels\WebApi\WebAPITestModel.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerByTelbCustId_WebApiRt.cs" />

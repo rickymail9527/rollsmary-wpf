@@ -2792,19 +2792,19 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnUpdateCurrencyPeriodMessage(UpdateCurrencyPeriodMessage pMessage) {
-            GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
-                pCurrCode = "",
-                pLineGrp = "",
-                pToCurrCode = "HKD",
-                pYearMth = ""
-            });
+            //GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
+            //    pCurrCode = "",
+            //    pLineGrp = "",
+            //    pToCurrCode = "HKD",
+            //    pYearMth = ""
+            //});
 
-            List<Share.Models.CurrencyModel> _lst = new List<Share.Models.CurrencyModel>();
+            //List<Share.Models.CurrencyModel> _lst = new List<Share.Models.CurrencyModel>();
 
-            if (_rp.wLst != null)
-                _rp.wLst.ToList().ForEach(e => _lst.Add(e.CastWithPropertyNames<Share.Models.CurrencyModel>()));
+            //if (_rp.wLst != null)
+            //    _rp.wLst.ToList().ForEach(e => _lst.Add(e.CastWithPropertyNames<Share.Models.CurrencyModel>()));
 
-            SysInfo.CurrencyList = _lst;
+            //SysInfo.CurrencyList = _lst;
 
             GetCurrListToCurrRp _rpAll = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
@@ -2819,6 +2819,7 @@ namespace RollsMary.Core.ViewModel {
                 _rpAll.wLst.ToList().ForEach(e => _lstAll.Add(e.CastWithPropertyNames<CurrencyModel>()));
 
             SysInfo.CurrencyList_All = _lstAll;
+            SysInfo.CurrencyList = _lstAll.Where(q => q.wToCurrCode == "HKD").ToList();
         }
 
         private void OnUpdateFunctionMessage(UpdateFunctionMessage pMessage) {

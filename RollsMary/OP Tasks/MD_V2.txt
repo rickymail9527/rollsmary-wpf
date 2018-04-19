@@ -1,4 +1,9 @@
 ﻿==============================================================================================
+OP#17507: [市場部系統] MD KPI管理報表/MD KPI組員報表 - 加入5個新KPI, David, 17/04/2018
+SP: 
+spq.GetRptMDKPI
+spq.GetRptMDKPI_Manage
+==============================================================================================
 OP#18039, API : ApiSUNMD/v1/GetManagementMonitorList 加入相關記錄的status
 OP#18042, API : ApiSUNMD/v1/GetManagementMonitorList 的內容要改成by date 的staging table, David, 16/04/2018
 SP: 

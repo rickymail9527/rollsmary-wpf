@@ -3962,10 +3962,10 @@
       <Column Name="wMDAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
       <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wIsMDCount" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMDAdjust" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wPhotoGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wPhotoSizeType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsMDCount" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMDAdjust" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

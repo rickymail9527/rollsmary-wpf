@@ -13668,9 +13668,6 @@
   <data name="typeEVENTLST_Core" xml:space="preserve">
     <value>活動管理</value>
   </data>
-  <data name="typeEVENT_MANAGEMENT_Core" xml:space="preserve">
-    <value>活動管理</value>
-  </data>
   <data name="typeEXPENDCARDINOROUTSIDE_Core" xml:space="preserve">
     <value>詳情</value>
   </data>
@@ -20688,6 +20685,9 @@
   <data name="wURemarkOptPause" xml:space="preserve">
     <value>停Ｍ</value>
   </data>
+  <data name="wURemarkOptPAUSE,CIOU" xml:space="preserve">
+    <value>公U,停M</value>
+  </data>
   <data name="wUsagedStatus" xml:space="preserve">
     <value>使用狀態</value>
   </data>
@@ -26959,6 +26959,12 @@
   </data>
   <data name="txtIncludeDecimal" xml:space="preserve">
     <value>包括小數</value>
+  </data>
+  <data name="wtxtECommunication" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
+  <data name="typeAGENT_ECOMMUNICATION_Core" xml:space="preserve">
+    <value>數碼通訊</value>
   </data>
   <data name="wIntro" xml:space="preserve">
     <value>簡介</value>
