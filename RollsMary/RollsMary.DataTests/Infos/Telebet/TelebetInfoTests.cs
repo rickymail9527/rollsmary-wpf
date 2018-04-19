@@ -624,5 +624,82 @@ namespace RollsMary.Data.Infos.Telebet.Tests {
         //public void Add_ApiLogTest() {
         //    Assert.Fail();
         //}
+
+        //20180413
+
+        [Test()]
+        public void GetTelebetTranDtlLst_ByRowIDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTelebetTranDtlLst_ByRowID").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetTelebetTranDtlLst_ByRowIDResult> _rtnList = __info.GetTelebetTranDtlLst_ByRowID(JsonConvert.DeserializeObject<GetTelebetTranDtlLst_ByRowIDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetBPlayCommTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBPlayComm").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBPlayCommResult> _rtnList = __info.GetBPlayComm(JsonConvert.DeserializeObject<GetBPlayCommRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetEasyBetGameHistBySessionIDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEasyBetGameHistBySessionID").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetEasyBetGameHistBySessionIDResult> _rtnList = __info.GetEasyBetGameHistBySessionID(JsonConvert.DeserializeObject<GetEasyBetGameHistBySessionIDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void GetEasyBetGameRollingHistBySessionIDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEasyBetGameRollingHistBySessionID").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetEasyBetGameRollingHistBySessionIDResult> _rtnList = __info.GetEasyBetGameRollingHistBySessionID(JsonConvert.DeserializeObject<GetEasyBetGameRollingHistBySessionIDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
     }
 }

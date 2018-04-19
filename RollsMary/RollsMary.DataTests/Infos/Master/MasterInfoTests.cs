@@ -988,5 +988,88 @@ namespace RollsMary.Data.Infos.Master.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
+
+        [Test()]
+        public void GetTeamLst_ByUsrTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamLst_ByUsr").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetTeamLst_ByUsrResult> _rtnList = __info.GetTeamLst_ByUsr(JsonConvert.DeserializeObject<GetTeamLst_ByUsrRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void GetTeamMemberLst_ByUsrTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamMemberLst_ByUsr").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetTeamMemberLst_ByUsrResult> _rtnList = __info.GetTeamMemberLst_ByUsr(JsonConvert.DeserializeObject<GetTeamMemberLst_ByUsrRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetAgentCategoryLst_ByAgentCodeInTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentCategoryLst_ByAgentCodeIn").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentCategoryLst_ByAgentCodeInResult> _rtnList = __info.GetAgentCategoryLst_ByAgentCodeIn(JsonConvert.DeserializeObject<GetAgentCategoryLst_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetCompanyPublicIPLst()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCompanyPublicIPLst").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCompanyPublicIPResult> _rtnList = __info.GetCompanyPublicIPLst(JsonConvert.DeserializeObject<GetCompanyPublicIPRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+      
+
+
+
     }
 }

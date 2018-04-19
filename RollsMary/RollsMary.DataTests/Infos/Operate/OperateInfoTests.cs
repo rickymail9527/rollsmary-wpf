@@ -44,12 +44,12 @@ namespace RollsMary.Data.Infos.Operate.Tests {
 
         [Test()]
         public void GetOperateCompDtlTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCompDtl").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOperateCompDtlByAgentCodeIn").ToList();
 
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetOperateCompLstResult> _rtnList = __info.GetOperateCompLst(JsonConvert.DeserializeObject<GetOperateCompLstRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetOperateCompDtlResult> _rtnList = __info.GetOperateCompDtl(JsonConvert.DeserializeObject<GetOperateCompDtlRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
