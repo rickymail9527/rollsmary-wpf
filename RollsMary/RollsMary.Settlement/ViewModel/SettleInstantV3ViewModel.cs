@@ -573,7 +573,7 @@ namespace RollsMary.Settlement.ViewModel {
                 UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                     wType = MthEndFxRateType.INSTANT_SETTLE.ToString(),
                     wCurrCode = "",
-                    HideColumns = "2,3",
+                    // HideColumns = "2,3",  OP#17554 V3加入結算貨幣(公司匯率) 2018-04-19
                     ListViewHeight = 200,
                     VisYearMth = Visibility.Collapsed,
                     VisComboCurrency = Visibility.Collapsed,
