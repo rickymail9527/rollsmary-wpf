@@ -1304,6 +1304,9 @@ namespace RollsMary.SMS.SMSService {
     public partial class SetTransferSMSRt : RollsMary.SMS.SMSService.BaseSMSRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pActionDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1464,6 +1467,19 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wWinLossAmtField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pActionDt {
+            get {
+                return this.pActionDtField;
+            }
+            set {
+                if ((this.pActionDtField.Equals(value) != true)) {
+                    this.pActionDtField = value;
+                    this.RaisePropertyChanged("pActionDt");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
