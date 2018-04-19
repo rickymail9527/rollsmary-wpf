@@ -248,12 +248,6 @@ namespace RollsMary.Agent.ViewModel {
 
                 DataList<GetAgentIdentityLstResult> UpdateData = AgentIdentityLstData.GetChange();
 
-                foreach (var item in UpdateData.Where(x => DelAgentIdentityLstData.Select(z => z.RowID).Contains(x.RowID))) {
-                    item.RecordState = "D";
-                }
-
-
-
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                 }
