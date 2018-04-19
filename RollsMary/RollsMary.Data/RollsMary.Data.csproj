@@ -416,6 +416,7 @@
     <Compile Include="Extend\Place\GetCustWinLossReadingResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossStaffResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossTranByCompV2Result.cs" />
+    <Compile Include="Extend\Place\GetCustWinLoss_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRemark_InReading_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />

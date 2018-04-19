@@ -38,6 +38,9 @@ namespace RollsMary.Place.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceCustDtlViewModel>(TypeKey);
         }
 
+        private string __GuidType = "CWL";
+        private string __Guid = "";
+
         #region private properties
 
         private IPlaceRepository __repository;
@@ -796,6 +799,8 @@ namespace RollsMary.Place.ViewModel {
             ShowOperateType = LoginInfo.wLineGrp == "";
             CurrCode = LoginInfo.wCurrCode;
             ShowOperateType = LoginInfo.wLineGrp == "" ? true : false;
+            __GuidType = "CWL";
+            __Guid = "";
 
             if (ParamIn.bData is GetCustWinLoss_PLACEResult) {
                 CustWinLossData = ParamIn.bData as GetCustWinLoss_PLACEResult;
@@ -1108,6 +1113,7 @@ namespace RollsMary.Place.ViewModel {
                             string _rollNum = (CustWinLossData.wRollTranNo == "-1") ? "" : CustWinLossData.wRollTranNo;
                             LoadCustomer(CustWinLossData.wAgentCodeIn, _rollNum, CustWinLossData.wCustName);
                         }
+                        __Guid = GenGuid(__GuidType);
                     } else {
                         TitleName = Lang.global_btnEdit;
                     }
@@ -1395,6 +1401,7 @@ namespace RollsMary.Place.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            CustWinLossData.wGuid = __Guid;
             if (pParam.bActionType.HasFlag(ActionType.INSERT)) {
                 CustWinLossData.wCompNo = LoginInfo.wCompNo;
                 CustWinLossData.wCageCodeIn = LoginInfo.wCageCodeIn;
