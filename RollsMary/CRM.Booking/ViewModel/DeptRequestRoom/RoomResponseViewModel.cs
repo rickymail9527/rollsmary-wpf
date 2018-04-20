@@ -2,13 +2,13 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.IM.Helper;
-using CRM.IM.Service;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
