@@ -1299,4 +1299,22 @@
       <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetMD_AgentDataAnalysis_V2_Manage_Contact" Method="GetMD_AgentDataAnalysis_V2_Manage_Contact">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMD_AgentDataAnalysis_V2_Manage_ContactResult">
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="wHasContact" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMDContactCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wMDContactCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAgentList" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

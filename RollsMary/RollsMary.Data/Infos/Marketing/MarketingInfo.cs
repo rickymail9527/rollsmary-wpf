@@ -954,7 +954,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 return _rtnLst;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_Meeting", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -970,7 +970,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 return _rtnLst;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_TeamCompare", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -986,7 +986,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 return _rtnLst;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_Dinner", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1154,6 +1154,22 @@ namespace RollsMary.Data.Infos.Marketing {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCRMContactTranLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_ContactResult> GetMD_AgentDataAnalysis_V2_Manage_Contact(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_ContactResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Contact(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_Contact", _ex);
                 throw new Exception(_ex.Message);
             }
         }

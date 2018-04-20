@@ -1834,7 +1834,39 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 組員比較
         /// </summary>
-        TeamMemberCompare
+        TeamMemberCompare,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 業績優異接觸 - DINNER
+        /// </summary>
+        ExcelPerfContact_DINNER,
+        /// <summary>
+        /// 業績優異接觸 - MEETING
+        /// </summary>
+        ExcelPerfContact_MEETING,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact,
+        /// <summary>
+        /// 不達標約見 - MEETING
+        /// </summary>
+        NotStandardContact_MEETING,
+        /// <summary>
+        /// 不達標約見 - ENTERTAIN
+        /// </summary>
+        NotStandardContact_ENTERTAIN,
+        /// <summary>
+        /// 業績優異接觸 (概況)
+        /// </summary>
+        ExcelPerfContactSummary,
+        /// <summary>
+        /// 不達標約見 (概況)
+        /// </summary>
+        NotStandardContactSummary
     }
 
     /// <summary>
@@ -2337,6 +2369,14 @@ namespace RollsMary.Share.Global.Constants {
         TotalDinnerCnt,
         TotalDatingCnt,
         TotalEntertainCnt,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact
     }
 
     /// <summary>

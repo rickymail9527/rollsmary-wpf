@@ -35,6 +35,7 @@
                 <uc:UcBusyCtrl x:Key="Manager2BusyCtrl" />
                 <uc:UcBusyCtrl x:Key="Manager3BusyCtrl" />
                 <uc:UcBusyCtrl x:Key="Manager4BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="Manager5BusyCtrl" />
                 <uc:UcBusyCtrl x:Key="MarkerBusyCtrl" />
                 <uc:UcBusyCtrl x:Key="MarkerBusy2Ctrl" />
                 <uc:UcBusyCtrl x:Key="MarkerBusy3Ctrl" />
@@ -1235,13 +1236,13 @@
                             Width="150"
                             Margin="1"
                             b:AdornerBehaviour.Control="{StaticResource Manager3BusyCtrl}"
-                            b:AdornerBehaviour.ShowAdorner="{Binding MeetingBusy}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding ManageContactBusy}"
                             Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.typeTASK_MEETING_Core}" />
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtExcelPerfContact}" TextWrapping="WrapWithOverflow" Width="50" />
 
                                 <StackPanel>
                                     <TextBlock
@@ -1254,7 +1255,7 @@
                                         FontSize="16"
                                         Foreground="#7fedcd"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                        Text="{Binding wMeeting_Complete}"
+                                        Text="{Binding wExcelPerformance_Complete}"
                                         TextDecorations="Underline" />
                                 </StackPanel>
 
@@ -1277,7 +1278,7 @@
                                         FontSize="16"
                                         Foreground="#c15113"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                        Text="{Binding wMeeting_Incomplete}"
+                                        Text="{Binding wExcelPerformance_Incomplete}"
                                         TextDecorations="Underline" />
                                 </StackPanel>
 
@@ -1285,7 +1286,7 @@
                             <Border.InputBindings>
                                 <MouseBinding
                                     Command="{Binding SelectGroupTabCommand}"
-                                    CommandParameter="DATING"
+                                    CommandParameter="EXCELPERFCONTACT"
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>
@@ -1295,13 +1296,13 @@
                             Width="150"
                             Margin="1"
                             b:AdornerBehaviour.Control="{StaticResource Manager4BusyCtrl}"
-                            b:AdornerBehaviour.ShowAdorner="{Binding DinningBusy}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding ManageContactBusy}"
                             Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtDinner}" />
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtNotStandardContact}" TextWrapping="WrapWithOverflow" Width="60"/>
 
                                 <StackPanel>
                                     <TextBlock
@@ -1314,7 +1315,7 @@
                                         FontSize="16"
                                         Foreground="#7fedcd"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                        Text="{Binding wDinner_Complete}"
+                                        Text="{Binding wNotStandard_Complete}"
                                         TextDecorations="Underline" />
 
 
@@ -1338,7 +1339,7 @@
                                         FontSize="16"
                                         Foreground="#c15113"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                        Text="{Binding wDinner_Incomplete}"
+                                        Text="{Binding wNotStandard_Incomplete}"
                                         TextDecorations="Underline" />
 
 
@@ -1348,7 +1349,7 @@
                             <Border.InputBindings>
                                 <MouseBinding
                                     Command="{Binding SelectGroupTabCommand}"
-                                    CommandParameter="DINING"
+                                    CommandParameter="NOTSTANDARDCONTACT"
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>

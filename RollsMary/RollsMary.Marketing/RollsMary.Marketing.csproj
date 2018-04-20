@@ -167,6 +167,8 @@
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
     <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
     <Compile Include="View\RoleTargetDtlView.xaml.cs">
@@ -245,6 +247,12 @@
     </Compile>
     <Compile Include="View\TripLstView.xaml.cs">
       <DependentUpon>TripLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartNotStandardView.xaml.cs">
+      <DependentUpon>UcMDChartNotStandardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartExcelPerformanceView.xaml.cs">
+      <DependentUpon>UcMDChartExcelPerformanceView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml.cs">
       <DependentUpon>UcMDChartTeamMemberCompareView.xaml</DependentUpon>
@@ -340,7 +348,7 @@
     </None>
     <None Include="Service References\MarketingService\MarketingService101.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -495,6 +503,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_ContactRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
@@ -690,6 +701,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TripLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartNotStandardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartExcelPerformanceView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

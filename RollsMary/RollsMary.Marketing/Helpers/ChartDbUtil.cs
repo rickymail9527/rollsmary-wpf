@@ -534,6 +534,46 @@ namespace RollsMary.Marketing.Helpers {
 
                         break;
 
+                    case MDChartGroupType.ExcelPerfContactSummary:
+                    case MDChartGroupType.NotStandardContactSummary:
+                        _totalValue = _dataList.Sum(x => x.wGroupAgentCnt) ?? 0;
+                        foreach (var item in _dataList) {
+
+                            _pieList.Add(new ChartPieModel() {
+                                wPercent = _totalValue > 0 ? item.wGroupPercent : 0,
+                                wPointName = item.wGroupName,
+                                wSubDesc = string.Format("{0}{1} , {2}", item.wGroupPercent,
+                                    "%",
+                                    item.wGroupAgentCnt),
+                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupAgentList = item.wGroupAgentList ?? string.Empty
+                            });
+
+                        }
+                        break;
+                    case MDChartGroupType.ExcelPerfContact:
+                    case MDChartGroupType.ExcelPerfContact_DINNER:
+                    case MDChartGroupType.ExcelPerfContact_MEETING:
+                    case MDChartGroupType.NotStandardContact:
+                    case MDChartGroupType.NotStandardContact_MEETING:
+                    case MDChartGroupType.NotStandardContact_ENTERTAIN:
+                        _totalValue = _dataList.Sum(x => x.wGroupAgentCnt) ?? 0;
+                        foreach (var item in _dataList) {
+
+                            _pieList.Add(new ChartPieModel() {
+                                wPercent = _totalValue > 0 ? item.wGroupPercent : 0,
+                                wPointName = item.wGroupName,
+                                wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
+                                    "%",
+                                    item.wGroupAgentCnt,
+                                    Lang.wGroupAgentCnt),
+                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupAgentList = item.wGroupAgentList ?? string.Empty
+                            });
+
+                        }
+                        break;
+
 
                     default:
                         switch (pPercentBy) {
@@ -730,6 +770,21 @@ namespace RollsMary.Marketing.Helpers {
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = s.wGroupCode + "_" + MDChartGroupType.MemberSpread.ToString(),
                             wGroupAgentList = (s.wGroupCode ?? "")
+                        }));
+                        break;
+
+                    case MDChartGroupType.ExcelPerfContact:
+                    case MDChartGroupType.ExcelPerfContact_DINNER:
+                    case MDChartGroupType.ExcelPerfContact_MEETING:
+                    case MDChartGroupType.NotStandardContact:
+                    case MDChartGroupType.NotStandardContact_MEETING:
+                    case MDChartGroupType.NotStandardContact_ENTERTAIN:
+                        _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
+                            wBarValue = Convert.ToInt32(s.wGroupAgentCnt ?? 0),
+                            wBarDesc = string.Format("{0}{1}", Convert.ToInt32(s.wGroupAgentCnt ?? 0).ToString(), Lang.txtMDChartGroupOtherCnt_AgentCnt),
+                            wArgumentDesc = string.Format("{0}", s.wGroupName),
+                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
 

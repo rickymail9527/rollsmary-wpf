@@ -25749,7 +25749,7 @@
   </data>
   <data name="txtDatingType" xml:space="preserve">
     <value>約會類型</value>
-  </data>
+  </data>  
   <data name="txtDatingTypeOverview" xml:space="preserve">
     <value>約會類型概況</value>
   </data>
@@ -26447,5 +26447,34 @@
   <data name="action_BASICINFO_type" xml:space="preserve">
     <value>資本資料</value>
   </data>
-
+  <data name="txtExcelPerfContact" xml:space="preserve">
+    <value>業績優異</value>
+  </data>
+  <data name="txtNotStandardContact" xml:space="preserve">
+    <value>不達標約見</value>
+  </data>
+  <data name="txtMeetingType" xml:space="preserve">
+    <value>約見類型</value>
+  </data>
+  <data name="txtEntertainType" xml:space="preserve">
+    <value>應酬類型</value>
+  </data>
+  <data name="txtAppointmentValidRatio_Percent" xml:space="preserve">
+    <value>有效預約率(%)</value>
+  </data>
+  <data name="txtDinnerMeetingInCompleteRatio_Percent" xml:space="preserve">
+    <value>約見/飯局 /不達標 完成度(%)</value>
+  </data>
+  <data name="txtAgentLossRatio_Percent" xml:space="preserve">
+    <value>戶口流失率(%)</value>
+  </data>
+  <data name="txtCreditUsageRatio_Percent" xml:space="preserve">
+    <value>戶口批額使用率(%)</value>
+  </data>
+  <data name="txtNonFollowBookingRatio_Percent" xml:space="preserve">
+    <value>戶口自助訂務比例(%)</value>
+  </data>
+  <data name="txtActiveAgentInfoCompleteRatio_Percent" xml:space="preserve">
+    <value>開工戶口資料完成度(%)</value>
+  </data>
 </root>
