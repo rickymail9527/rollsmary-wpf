@@ -2448,9 +2448,6 @@ namespace CRM.Booking.ViewModel {
                 if (string.IsNullOrWhiteSpace(BookingFerryResult.wBookingStatus))
                     BookingFerryResult.wBookingStatus = "P";
 
-                //获取扣數櫃台的貨幣
-                BookingFerryResult.wCurrCode = this.GetDebitCounterCurrrCode(BookingResult.wDebitCounterRid);
-
                 var _rt = new ActionBookingFerryRt { bIp = LoginInfo.wCurrentIp };
                 _rt.pBookingResult = this.SetBookingResult(BookingFerryResult.wBookingStatus, pUpdBy);
                 _rt.pBookingFerryResult = this.SetBookingFerryResult(BookingFerryResult.wBookingStatus, pUpdBy);
@@ -2459,6 +2456,9 @@ namespace CRM.Booking.ViewModel {
                 _rt.pVoucherResult = this.SetVoucherResult(_rt.pBookingFerryResult.wBookingStatus, pUpdBy);
                 _rt.pPassengerDetailsResult = this.SetPassengerResult(pUpdBy);
                 _rt.pSetPassengerTravelDocResult = this.SetPassengerTravelDocResult(pUpdBy);
+
+                //获取扣數櫃台的貨幣
+                _rt.pBookingFerryResult.wCurrCode = this.GetDebitCounterCurrrCode(_rt.pBookingResult.wDebitCounterRid);
 
                 //datime 转string 转到WCF 解决时区
                 _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
