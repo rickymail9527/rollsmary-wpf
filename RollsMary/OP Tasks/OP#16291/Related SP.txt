@@ -1,0 +1,9 @@
+﻿
+[spa].[SetAgentContact]
+[spa].[SetProcessTripActionFlow]
+[spa].[SetApiLogProcessCRMAgentActivities]
+[util].[Sync_Update_AgentActivies_CRM_LocationGrp]
+[util].[Sync_TripRelated_Data_To_AgentActivies]
+
+要sync mLookUp的Data
+--SELECT *  FROM [dbo].[mLookUp] WHERE wType = 'CRM_REGION_MAP'

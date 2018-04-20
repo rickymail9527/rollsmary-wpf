@@ -1,0 +1,586 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{87098CEB-7031-4009-B15C-97F1E3640D3C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CRM.Share</RootNamespace>
+    <AssemblyName>CRM.Share</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ChineseConverter">
+      <HintPath>..\Libs\ChineseConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="FontAwesome.WPF">
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=e7570ab207bcb616, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=669f0b5e8f868abf, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform, Version=5.2.0.37226, Culture=neutral, PublicKeyToken=5f873c45e98af8a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Spreadsheet">
+      <HintPath>..\Libs\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls\Margin.cs" />
+    <Compile Include="Controls\TreeListView\IndentConverter.cs" />
+    <Compile Include="Controls\TreeListView\TreeListView.xaml.cs">
+      <DependentUpon>TreeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TreeListView\TreeListViewItem.xaml.cs">
+      <DependentUpon>TreeListViewItem.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Global\Constants\ConstantString.cs" />
+    <Compile Include="Global\Constants\CRMConstant.cs" />
+    <Compile Include="Global\Constants\CRMEnum.cs" />
+    <Compile Include="Global\OptionLst\AirportLst.cs" />
+    <Compile Include="Global\OptionLst\EventCodeLst.cs" />
+    <Compile Include="Global\OptionLst\UserLst.cs" />
+    <Compile Include="Global\OptionLst\HotelLst.cs" />
+    <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
+    <Compile Include="Global\OptionLst\RouteLst.cs" />
+    <Compile Include="Global\OptionLst\ServiceCounterLst.cs" />
+    <Compile Include="Global\OptionLst\TicketCollectionPointLst.cs" />
+    <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
+    <Compile Include="Helper\ExportExcel.cs" />
+    <Compile Include="Helper\IEnumerableUtil.cs" />
+    <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Helper\CustomQueryView.cs" />
+    <Compile Include="Helper\ValueTypeUtils.cs" />
+    <Compile Include="Helper\WindowHelper.cs" />
+    <Compile Include="Model\AdditionalExpensesDetails.cs" />
+    <Compile Include="Model\AdditionalExpensesModel.cs" />
+    <Compile Include="Model\AdditionalExpenseServiceCounter.cs" />
+    <Compile Include="Model\ClientDetails.cs" />
+    <Compile Include="Model\ClientInfo.cs" />
+    <Compile Include="Model\Extend\GetTaskSheetLst_BaseResult.cs" />
+    <Compile Include="Model\GridStatusHandler.cs" />
+    <Compile Include="Model\ImageExtension.cs" />
+    <Compile Include="Model\PassengerInfoModel.cs" />
+    <Compile Include="Model\RouteModel.cs" />
+    <Compile Include="Model\SetPersonInfoResult.cs" />
+    <Compile Include="Model\SetPersonTravelDocInfoResult.cs" />
+    <Compile Include="Model\TaskSheetModel.cs" />
+    <Compile Include="Model\TaskSheetRelatedBookingModel.cs" />
+    <Compile Include="Model\UcStrCounterAndAccountModel.cs" />
+    <Compile Include="Model\UnqualifiedRelatedBookingModel.cs" />
+    <Compile Include="Model\VoucherDetails.cs" />
+    <Compile Include="Helper\PathUtils.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Global\Common.cs" />
+    <Compile Include="Provider\StaffSuggestionProvider.cs" />
+    <Compile Include="Provider\TypeChangeSuggestionProvider.cs" />
+    <Compile Include="Provider\UnqualifiedReasonSuggestionProvider.cs" />
+    <Compile Include="Provider\EventCodeSuggestionProvider.cs" />
+    <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
+    <Compile Include="Provider\DepartmentSuggestionProvider.cs" />
+    <Compile Include="Service References\ShareService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IShareRepository.cs" />
+    <Compile Include="Service\ShareRepository.cs" />
+    <Compile Include="ViewModel\Popup\PopupCRMSMSPreviewViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupTaskSheetViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupUploadFileViewModel.cs" />
+    <Compile Include="ViewModel\TaskSheetDtlViewModel.cs" />
+    <Compile Include="ViewModel\TaskSheetFollowDtlViewModel.cs" />
+    <Compile Include="ViewModel\UnqualifiedDtlViewModel.cs" />
+    <Compile Include="ViewModel\UnqualifiedLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcBookingRelatedExpTranLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMAgentListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDocumentLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcTravelPackageViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcTaskSheetLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcTicketCollectionViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDebitDateViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcUpdatedbyViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAdditionalExpensesLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcStrCounterAndAccountViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="ViewModel\eVoucherLstViewModel.cs" />
+    <Compile Include="View\Popup\PopupCRMSMSPreviewView.xaml.cs">
+      <DependentUpon>PopupCRMSMSPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupTaskSheetView.xaml.cs">
+      <DependentUpon>PopupTaskSheetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupUploadFileView.xaml.cs">
+      <DependentUpon>PopupUploadFileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TaskSheetDtlView.xaml.cs">
+      <DependentUpon>TaskSheetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\eVoucherLstView.xaml.cs">
+      <DependentUpon>eVoucherLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TaskSheetFollowDtlView.xaml.cs">
+      <DependentUpon>TaskSheetFollowDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UnqualifiedDtlView.xaml.cs">
+      <DependentUpon>UnqualifiedDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UnqualifiedLstView.xaml.cs">
+      <DependentUpon>UnqualifiedLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcBookingRelatedExpTranLstView.xaml.cs">
+      <DependentUpon>UcBookingRelatedExpTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentListView.xaml.cs">
+      <DependentUpon>UcCRMAgentListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDocumentLstView.xaml.cs">
+      <DependentUpon>UcDocumentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTravelPackageView.xaml.cs">
+      <DependentUpon>UcTravelPackageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTaskSheetLstView.xaml.cs">
+      <DependentUpon>UcTaskSheetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTicketCollectionView.xaml.cs">
+      <DependentUpon>UcTicketCollectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDebitDateView.xaml.cs">
+      <DependentUpon>UcDebitDateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcUpdatedbyView.xaml.cs">
+      <DependentUpon>UcUpdatedbyView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAdditionalExpensesLstView.xaml.cs">
+      <DependentUpon>UcAdditionalExpensesLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcStrCounterAndAccountView.xaml.cs">
+      <DependentUpon>UcStrCounterAndAccountView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthLists_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentSMSPreferenceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAirportListForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetBookingRelatedExpTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetBooking_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCmpLineGrp_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCompByUser_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetComplaintForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryColumnLst_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryColumn_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryFilterLst_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryFilter_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryLst_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQuery_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDeptFollowUser_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDocumentByRefTable_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDocumentByRowId_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetEventCodeList_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRoom_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotel_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetMUsr_ById_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPassengerDetailListByType_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPassengerDetailsByBookingId_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonTravelDoc_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomAllotment_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounter_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetShiftDetails_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetShow_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetType_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsrLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsr_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheet_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelAgencyList_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelPackageList_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUnqualifiedLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUnqualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUserByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUsers_ByDept_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetVoucher_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetCustomQueryColumn_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetCustomQueryFilter_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetCustomQuery_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetDocument_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetTaskSheet_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetUnqualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetVoucher_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\ShareService.wsdl" />
+    <None Include="Service References\ShareService\ShareService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Controls\TreeListView\TreeListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\TreeListView\TreeListViewItem.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCRMSMSPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupTaskSheetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupUploadFileView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TaskSheetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\eVoucherLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TaskSheetFollowDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UnqualifiedDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UnqualifiedLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcBookingRelatedExpTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDocumentLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcTravelPackageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcTaskSheetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcTicketCollectionView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDebitDateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcUpdatedbyView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAdditionalExpensesLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcStrCounterAndAccountView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ShareService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ShareService\ShareService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ShareService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ShareService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ShareService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

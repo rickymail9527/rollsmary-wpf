@@ -1,0 +1,57 @@
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.CompSalaryLstView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+                xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <StackPanel Orientation="Vertical">
+            <AdornerDecorator>
+                <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"                          
+                          SelectionMode="Single" ItemsSource="{Binding MiscLst,Mode=TwoWay}"
+                          VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                                            CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wLocationName}" Header="{x:Static lang:Lang.txtLocation}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </StackPanel>
+    </DockPanel>
+</local:BaseCore>

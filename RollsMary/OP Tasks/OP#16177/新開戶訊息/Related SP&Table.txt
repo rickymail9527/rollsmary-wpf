@@ -1,0 +1,728 @@
+﻿--1. Insert data to mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_WELCOME_V2')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_SMS_WELCOME_V2', -- wItemCode - varchar(50)
+			 N'新開戶訊息用新的內容', -- wDesc - nvarchar(100)
+			 N'N', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+
+--2. Insert data into sms template
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_WELCOME_V2')
+BEGIN
+INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+VALUES  (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'新開戶SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'歡迎<wAgentCName><w2Title>(<wAgentCode>)成為太陽城集團尊貴的客戶。本集團在澳門及世界各地為您提供多選擇的貴賓會娛樂設施。您也可享受到本集團帶給您的全球多元化優質服務，包括海陸空交通預訂、酒店預訂、各類活動門票代訂、各國簽證服務、多國行程安排、消費及積分管理、戶口賬目管理等。本集團開發的資訊科技產品也方便您隨時查詢戶口資訊及集團動態。
+詳情請致電 :
+太陽城集團總機 +853-8891 1000 / +86-153 4488 6600
+太陽城查數易: http://apps.suncity-group.com/public
+太陽城集團微信訂閱號: Suncity_Group_wechat'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'新開戶SMS - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Welcome, <w2Title> <wAgentCName> (<wAgentCode_Old>)! You have become a valued customer of Suncity Group. Our Group offers you a wide range of VIP entertainment in Macau and around the world. What’s more, you can also enjoy the global and diversified services we bring to you, including hotel booking, land, sea and air transport booking, ticket booking for all sorts of events, visa services for all countries, travel arrangements for different destinations, consumption and reward point management, account management, and more. Our Group has also developed a range of IT products to help you check your account information and stay abreast of all the happenings at any time.
+
+For details, please call: 
+SunCity Group Main Line +853-8891 1000 / +86-153 4488 6600
+SunFinance App: http://apps.suncity-group.com/public
+Subscribe to Suncity Group WeChat: Suncity_Group_wechat'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'新開戶SMS - 日文', -- wTemplateDesc - nvarchar(100)
+         N'ようこそ、<wAgentCName><w2Title> (<wAgentCode_Old>)！あなたはサンシティ・グループのお得意様になられました。当グループは、幅広いVIPエンターテイメントをマカオをはじめ世界中に展開しております。また、ホテルの予約、鉄道・船・飛行機の予約、各種イベントチケットの予約、各国のビザ取得サービス、異なる目的地への旅行の手配、消費およびリワードポイント管理、アカウント管理などを含む、グローバルで多様な当社のサービスをご利用いただけます。また当グループは、お客様のアカウント情報の確認や、全ての状況を常に把握できるよう、一連のIT製品の開発も行っております。
+
+詳しくはこちらのまで：
+サンシティ・グループ代表電話番号 +853-8891 1000 / +86-153 4488 6600
+
+サンファイナンス・アプリ： http://apps.suncity-group.com/public
+サンシティ・グループWeChatの購読：Suncity_Group_wechat'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'新開戶SMS - 簡體中文', -- wTemplateDesc - nvarchar(100)
+         N'欢迎<wAgentCName><w2Title>(<wAgentCode>)成为太阳城集团尊贵的客户。本集团在澳门及世界各地为您提供多选择的贵宾会娱乐设施。您也可享受到本集团带给您的全球多元化优质服务，包括海陆空交通预定、酒店预定、各类活动门票代订、各国签证服务、多国行程安排、消费及积分管理、户口账目管理等。本集团开发的资讯科技产品也方便您随时查询户口资讯及集团动态。
+
+详情请致电：
+太阳城集团总机 +853-8891 1000 / +86-153 4488 6600 
+太阳城查数易：http://apps.suncity-group.com/PUBLIC
+太阳城集团微信订阅号: Suncity_Group_wechat'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'新開戶SMS - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'<wAgentCName> <w2Title>(<wAgentCode_Old>)! 귀하는 선시티 그룹의 귀중한 고객이 된 것을 진심으로 환영합니다 . 선시티 그룹은 마카오와 세계 곳곳에서 다양한 종류의 VIP 엔터테인먼트 시설을 귀하에게 제공합니다.  그뿐만 아니라, 귀하는 당사가 귀하에게 제공하는 광범위하고 다양한 서비스도 (호텔예약, 육상, 해상 및 항공교통수단 예약, 모든 종류의 행사 입장권 예약, 모든 국가의 비자 서비스, 다국 여행 주선, 소비 및 리워드 포인트 관리 등을 포함) 즐길 수 있습니다. 선시티 그룹이 개발한 정보기술 상품은 귀하가 언제든지 계정 정보를 확인하고 모든 행사 내용을 바로 파악하도록  
+도와 드립니다.
+상세 사항을 알아보시려면, 다음 연락처로 전화하십시오 
+선시티 그룹 교환대 +853-8891 1000 / +86-153 4488 6600
+선시티 이지체크:  
+선시티 그룹 위챗 가입번호: 선시티 그룹 위챗'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         N'新開戶SMS - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'<w2Title> <wAgentCName> (<wAgentCode_Old>)! ท่านถือเป็นลูกค้าผู้ทรงเกียรติของ Suncity Group ทางกลุ่มบริษัทของเรามีความยินดีที่จะมอบความบันเทิงระดับวีไอพีให้แก่ท่าน ทั้งในมาเก๊าและประเทศอื่นๆ ทั่วโลก นอกจากนี้เรายังได้จัดเตรียมบริการระดับโลกอันหลากหลาย ทั้งการจองห้องพัก การจองยานพาหนะทางบก ทางเรือ และทางอากาศ การจองบัตรเข้าชมงานแสดงทุกประเภท บริการยื่นวีซ่าสำหรับทุกประเทศ การจัดเตรียมแผนเดินทางสำหรับจุดหมายปลายทางต่างๆ การจัดการและแลกคะแนนสะสม การบริหารบัญชี ฯลฯ นอกจากนี้กลุ่มบริษัทของเรายังมีบริการด้านไอทีเพื่อให้ท่านสามารถตรวจสอบข้อมูลบัญชีของท่าน และรับทราบความเคลื่อนไหวได้ตลอดเวลาด้วย
+
+สำหรับข้อมูลเพิ่มเติม กรุณาติดต่อ: 
+Sun City Group Switchboard เบอร์หลัก +853-8891 1000 / +86-153 4488 6600
+แอป SunFinance: http://apps.suncity-group.com/public
+ติดตาม Suncity Group WeChat: Suncity_Group_wechat'  -- wTemplateValue - nvarchar(4000)
+         ),
+		 (NULL, -- wSMSLex1Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         N'新開戶SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'歡迎<wAgentCName><w2Title>(<wAgentCode>)成為太陽城集團尊貴的客戶。本集團在澳門及世界各地為您提供多選擇的貴賓會娛樂設施。您也可享受到本集團帶給您的全球多元化優質服務，包括海陸空交通預訂、酒店預訂、各類活動門票代訂、各國簽證服務、多國行程安排、消費及積分管理、戶口賬目管理等。本集團開發的資訊科技產品也方便您隨時查詢戶口資訊及集團動態。
+詳情請致電 :
+太陽城集團總機 +853-8891 1000 / +86-153 4488 6600
+太陽城查數易: http://apps.suncity-group.com/public
+太陽城集團微信訂閱號: Suncity_Group_wechat'  -- wTemplateValue - nvarchar(4000)
+         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_WELCOME_V2')
+BEGIN
+INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+VALUES  (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode_Old', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode_Old', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode_Old', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		 (NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCode_Old', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         6, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentCode', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCode', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'wAgentCName', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         NULL, -- wIfCondition - nvarchar(1000)
+         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+         N'AGENT.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'w2Title', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "F"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMiss>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'<w2MTitle>', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         ),
+		(NULL, -- wSMSLex2Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         5, -- wRecipientType - int
+         'w2MTitle', -- wTemplateName - varchar(50)
+         NULL, -- wPreCondition - nvarchar(1000)
+         N'AGENT.wSex == "M"', -- wIfCondition - nvarchar(1000)
+         N'<wtxtMister>', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'', -- wIfFalseTemplateValue - nvarchar(1000)
+         N'', -- wL2FunctionCall - nvarchar(500)
+         NULL, -- wL3FormatCode - nvarchar(100)
+         NULL, -- wPostPrependText - nvarchar(50)
+         NULL, -- wPostAppendText - nvarchar(50)
+         NULL, -- wRemarks - nvarchar(200)
+         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+         )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_WELCOME_V2')
+BEGIN
+INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+VALUES  (NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'先生'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'小姐'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Mr.'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'Ms.'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'様'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'女仕'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 簡體中文', -- wTemplateDesc - nvarchar(100)
+         N'先生'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'zh-CN', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 簡體中文', -- wTemplateDesc - nvarchar(100)
+         N'小姐'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'님'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'아가씨.'  -- wValue - nvarchar(3000)
+         ),
+
+		  (NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMister', -- wTemplateName - nvarchar(40)
+         N'先生 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'เรียนคุณ'  -- wValue - nvarchar(3000)
+         ),
+		(NULL, -- wSMSLex3Id - int
+         'SMS_WELCOME_V2', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtMiss', -- wTemplateName - nvarchar(40)
+         N'小姐 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'เรียนคุณ'  -- wValue - nvarchar(3000)
+         )
+END

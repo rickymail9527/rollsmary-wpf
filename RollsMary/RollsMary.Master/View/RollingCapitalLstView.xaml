@@ -1,0 +1,54 @@
+﻿<local:BaseCore x:Class="RollsMary.Master.View.RollingCapitalLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore">
+
+    <DockPanel Height="{Binding ElementName=CurrentPresenter, Path=ActualHeight}">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock FontSize="30" Text="{x:Static lang:Lang.typeCOUNTERROLLING_Core}" Style="{StaticResource Header1Style}"></TextBlock>
+        </StackPanel>
+        <StackPanel>
+            <StackPanel ScrollViewer.CanContentScroll="True">
+                <ListView ItemsSource="{Binding RollingCapitalData}" ScrollViewer.CanContentScroll="True" Height="500">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="" DisplayMemberBinding="{Binding wTranType}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wIsMthInterestRoll}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wIsMthInterestRoll, Converter={StaticResource CheckBoxYNValConverter}}" IsEnabled="False"></CheckBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wIsLocalCapital}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wIsLocalCapital, Converter={StaticResource CheckBoxYNValConverter}}" IsEnabled="False"></CheckBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRollTranTenk}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"/>
+                            <!--Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"-->
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}" DisplayMemberBinding="{Binding wRefNo, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtLaonTenk}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"/> <!--StringFormat='yy-MM-dd HH:mm'}"-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRtnAmt10K}" DisplayMemberBinding="{Binding wTotSetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRollTranTime}" DisplayMemberBinding="{Binding wrollDateTime,StringFormat='yy-MM-dd HH:mm'}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" DisplayMemberBinding="{Binding wRemark}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </StackPanel>
+            <StackPanel>
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</local:BaseCore>
