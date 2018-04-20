@@ -160536,9 +160536,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private string _wDnAgentCodeIn;
 		
 		private string _wCurrCode;
-		
-		private string _wSettleCurrCode;
-		
+				
 		private System.Nullable<decimal> _w_TotalRoll;
 		
 		private System.Nullable<decimal> _wC_Roll;
@@ -160963,21 +160961,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleCurrCode", DbType="VarChar(3)")]
-		public string wSettleCurrCode
-		{
-			get
-			{
-				return this._wSettleCurrCode;
-			}
-			set
-			{
-				if ((this._wSettleCurrCode != value))
-				{
-					this._wSettleCurrCode = value;
-				}
-			}
-		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_w_TotalRoll", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> w_TotalRoll
