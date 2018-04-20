@@ -1386,6 +1386,19 @@ namespace RollsMary.Queue.Infos {
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _introduceFollowStaffModel;
                                 break;
+                            case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
+                                _smsEbolaTemplateType = TemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+                                _smsTemplateType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+                                _smsType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN.ToString();
+
+                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                                    _lang = "zh-TW";
+                                    _smsEbolaKey = "SMS";
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _smsDataObj = pRt.pData;
+                                }
+
+                                break;
                                 #endregion
                         }
 
@@ -1416,6 +1429,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
+                            case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1502,7 +1516,7 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN&&pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE) {
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE && pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -2233,7 +2247,18 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtn;
         }
-
+        public List<GetSMSCustwinlossOpenResult> GetSMSCustwinlossOpen(string pAgentCodeIn, string pCompNo, string pLangCd) {
+            try {
+                List<GetSMSCustwinlossOpenResult> _result = new List<GetSMSCustwinlossOpenResult>();
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _result = _dc.GetSMSCustwinlossOpen(pAgentCodeIn, pCompNo, pLangCd).ToList();
+                }
+                return _result;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         public void SetMDTripSMS() {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {

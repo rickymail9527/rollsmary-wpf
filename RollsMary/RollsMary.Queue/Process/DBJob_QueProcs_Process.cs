@@ -186,6 +186,36 @@ namespace RollsMary.Queue {
 
         }
 
+        public void ProcessCustwinlossOpenSMSCRM(string pAgentCodeIn, string pCompNo, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSCustwinlossOpenResult> _rtnList = __info.GetSMSCustwinlossOpen(pAgentCodeIn, pCompNo, pLangCd);
+                SMSInfo _smsInfo = new SMSInfo();
+                if (_rtnList != null) {
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    GetSMSCustwinlossOpenResult _smsDataSet = _rtnList.FirstOrDefault();
+
+                    pRt.pCompNo = Convert.ToInt16(pCompNo);
+                    pRt.pAgentCodeIn = pAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsDataSet;
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                //throw;
+            }
+
+        }
+
         public void ProcessRoomBooking_ReminderSMSCRM(string pAgentCodeIn, string pBookingRoomRidXML, string pGuid, string pLangCd) {
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();

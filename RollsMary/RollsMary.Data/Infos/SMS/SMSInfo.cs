@@ -2294,11 +2294,11 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTemplateType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9;
                                         break;
                                 }
-                                
+
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _introduceFollowStaffModel;
                                 break;
-                            #endregion
+                                #endregion
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);
@@ -2324,7 +2324,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wEnquiryTel += "+63 2299 1988";
                         }
                         #endregion
-                        if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP&&
+                        if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                             pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF)
                             ManageSMSTypeList.Add(_smsType);
 
@@ -5789,6 +5789,23 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 }
                                 break;
+                            case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
+                                List<GetSMSCustwinlossOpenResult> _smsDataList = GetSMSCustwinlossOpen(new GetSMSCustwinlossOpenRt() {
+                                    pAgentCodeIn = pRt.pAgentCodeIn,
+                                    pCompNo = pRt.pCompNo.ToString(),
+                                    pLangCd = pRt.bLang
+                                });
+                                if (_smsDataList != null) {
+                                    GetSMSCustwinlossOpenResult _smsData = _smsDataList.FirstOrDefault();
+                                    //_agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                    _smsEbolaKey = "SMS";
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _smsDataObj = _smsData;
+                                }
+                                break;
                         }
 
                         // May be SP return null 
@@ -6389,6 +6406,18 @@ namespace RollsMary.Data.Infos.SMS {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetSMSHeliChange", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+        private List<GetSMSCustwinlossOpenResult> GetSMSCustwinlossOpen(GetSMSCustwinlossOpenRt pRt) {
+            List<GetSMSCustwinlossOpenResult> _result = new List<GetSMSCustwinlossOpenResult>();
+            try {
+                using (CRMSMSDataContext _dc = new CRMSMSDataContext(crmDbConnectionString)) {
+                    _result = _dc.GetSMSCustwinlossOpen(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLangCd).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSCustwinlossOpen", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

@@ -220,6 +220,7 @@
 
         //庫存
         public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+        public const string SMS_CRM_INV_CUSTWINLOSS_OPEN = "SMS_CRM_INV_CUSTWINLOSS_OPEN";
 
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
