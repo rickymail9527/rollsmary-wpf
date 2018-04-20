@@ -329,9 +329,6 @@ namespace RollsMary.Rolling.ViewModel {
                     wRemark = "";
                     agentStaffName = "";
                     wRollSource = "";
-                    if (VisSettleCurrCode == Visibility.Visible && IsEnableSettleCurrCode) {
-                        wSettleCurrCode = "";
-                    }
                     RaisePropertyChanged("IOURecordSelected");
                 }
             }
@@ -952,7 +949,6 @@ namespace RollsMary.Rolling.ViewModel {
                 if (value != null) {
                     UcCompanyCurrVM.wCurrCode = value.wCurrCode;
                     wChipCode = value.wChipCode;
-                    //wSettleCurrCode = value.wCurrCode;
                 }
 
                 LogFatal(
@@ -1988,6 +1984,12 @@ namespace RollsMary.Rolling.ViewModel {
 
             if (string.IsNullOrEmpty(wRollCombo)) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtRollChipOpt + ")");
+                __isSaveRolling = false;
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(wSettleCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtSettleCurrCode + ")");
                 __isSaveRolling = false;
                 return false;
             }

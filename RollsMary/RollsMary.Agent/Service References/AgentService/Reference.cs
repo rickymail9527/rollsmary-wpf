@@ -83085,6 +83085,9 @@ namespace RollsMary.Agent.AgentService {
         private string wSetTypeDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -83375,6 +83378,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wSetTypeDescField, value) != true)) {
                     this.wSetTypeDescField = value;
                     this.RaisePropertyChanged("wSetTypeDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
