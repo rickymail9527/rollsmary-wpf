@@ -75,6 +75,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
             pLocation = __valCollect["pLocation"];
 
+            pIncludeDecimal = __valCollect["pIncludeDecimal"];
+
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV2.xlsx";
             int StartYear = DateTime.Now.Year;
             int EndYear = DateTime.Now.Year;
@@ -188,7 +190,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B14"].Value = LstMDInfo[0].wTeamFollow.ToString();
             _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wNickName.ToString();
             _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
-            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString();
+            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString() ?? "";
 
             CurrRow = 14;
             int _labelRow = 0;
@@ -710,6 +712,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+            _dtlStyle.WrapText = true;//R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
 
             //標題
             CellStyle _titleStyle = new CellStyle {
@@ -778,12 +781,25 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["D" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
             ws.Cells["E" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
 
+            //R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
+            ws.Cells["F" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["G" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["H" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["I" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+
+
             //Detail Cell Style
             ws.Cells["A" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["B" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["D" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["E" + RelativeCurrRow].Style = _dtlStyle;
+
+            //R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
+            ws.Cells["F" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["G" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["H" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["I" + RelativeCurrRow].Style = _dtlStyle;
         }
 
         private void FormatContactDtl(ExcelWorksheet ws, int _contactDtlFirstRow) {
@@ -1444,14 +1460,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     case "ReturnM":
                     case "Cash":
                     case "Marker":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                        if(pIncludeDecimal == "Y")
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                        else
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "PlaceCnt":
                     case "ExpireDue":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "MaxCustCapital":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
                         break;
                     case "WinLossPercert":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";

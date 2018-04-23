@@ -120,6 +120,46 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new OptionList() { Title = "KPI" + Lang.txtRTRETENTION_RATIO + "T6", Type = MDRoleTargetCategory.RETENTION_RATIO.ToString(), Key = "KPI_RETENTION_RATIO_T6", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             #endregion
 
+            #region 戶口流失率
+
+            __lst.Add(new OptionList() { Key = "KPI_AGENTLOSS_RATIO_T1", Title = "KPI" + Lang.txtAgentLossRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.AGENTLOSS_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_AGENTLOSS_RATIO_T2", Title = "KPI" + Lang.txtAgentLossRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.AGENTLOSS_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_AGENTLOSS_RATIO_T3", Title = "KPI" + Lang.txtAgentLossRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.AGENTLOSS_RATIO.ToString() });
+
+            #endregion
+
+            #region 約見/飯局 /不達標 完成度
+
+            __lst.Add(new OptionList() { Key = "KPI_DINMEETINCOMP_RATIO_T1", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.DINMEETINCOMP_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_DINMEETINCOMP_RATIO_T2", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.DINMEETINCOMP_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_DINMEETINCOMP_RATIO_T3", Title = "KPI" + Lang.txtDinnerMeetingInCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.DINMEETINCOMP_RATIO.ToString() });
+
+            #endregion
+
+            #region 戶口批額使用率
+
+            __lst.Add(new OptionList() { Key = "KPI_CREDITUSAGE_RATIO_T1", Title = "KPI" + Lang.txtCreditUsageRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.CREDITUSAGE_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_CREDITUSAGE_RATIO_T2", Title = "KPI" + Lang.txtCreditUsageRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.CREDITUSAGE_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_CREDITUSAGE_RATIO_T3", Title = "KPI" + Lang.txtCreditUsageRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.CREDITUSAGE_RATIO.ToString() });
+
+            #endregion
+
+            #region 戶口自助訂務比例
+
+            __lst.Add(new OptionList() { Key = "KPI_NONFOLLOWBKING_RATIO_T1", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.NONFOLLOWBKING_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_NONFOLLOWBKING_RATIO_T2", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.NONFOLLOWBKING_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_NONFOLLOWBKING_RATIO_T3", Title = "KPI" + Lang.txtNonFollowBookingRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.NONFOLLOWBKING_RATIO.ToString() });
+
+            #endregion
+
+            #region 開工戶口資料完成度
+
+            __lst.Add(new OptionList() { Key = "KPI_ACTAGINFOCOMP_RATIO_T1", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.ACTAGINFOCOMP_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_ACTAGINFOCOMP_RATIO_T2", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.ACTAGINFOCOMP_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_ACTAGINFOCOMP_RATIO_T3", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.ACTAGINFOCOMP_RATIO.ToString() });
+
+            #endregion
+
         }
 
         public static List<OptionList> AllOptions { get { return __lst; } }

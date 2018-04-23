@@ -11,3 +11,10 @@
     CONSTRAINT [PK_eContactTranParticipant] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eContactTranParticipant_01]
+    ON [dbo].[eContactTranParticipant]([wAgentCodeIn] ASC);
+

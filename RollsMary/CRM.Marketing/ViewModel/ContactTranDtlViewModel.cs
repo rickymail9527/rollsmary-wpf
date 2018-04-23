@@ -1,7 +1,6 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
 using CRM.Marketing.View;
-using CRM.Share.Global;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -49,7 +48,8 @@ namespace CRM.Marketing.ViewModel {
         private GetContactTranResult __contactTranResultData;
         private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
-
+        private string _oldApproverName;
+        private long _oldApproverID;
         #endregion
 
         #region "getter / setter"
@@ -159,17 +159,15 @@ namespace CRM.Marketing.ViewModel {
                                                         });
             }
         }
+
+        private ObservableCollection<Option> __periodLst;
         public ObservableCollection<Option> PeriodLst {
-            get {
-                return new ObservableCollection<Option>(from q in SysInfo.mCRMDBLookup
-                                                        where q.wType == "CONTACT_PERIOD" && q.wStatus == 'A'
-                                                        orderby q.wSeqNo
-                                                        select new Option() {
-                                                            Key = q.wCode,
-                                                            Title = q.wTitle
-                                                        });
+            get { return this.__periodLst; }
+            set {
+                Set(() => PeriodLst, ref __periodLst, value);
             }
         }
+
         private ObservableCollection<Option> __approverLst;
         public ObservableCollection<Option> ApproverLst {
             get { return this.__approverLst; }
@@ -421,22 +419,22 @@ namespace CRM.Marketing.ViewModel {
             //3.午餐 = 11:00:00 ~15:00:00
             //4.晚餐 = 18:00:00 ~23:00:00
             var _period = ContactTranResultData?.wPeriod.ToUpper();
-            if (!string.IsNullOrEmpty(_period)) {
-                if (_period == "FULL") {
-                    ContactTranResultData.wDateFrom = DateTime.Now.Date;
-                    ContactTranResultData.wDateTo = DateTime.Now.Date.AddDays(1).AddSeconds(-1);
-                } else if (_period == "BREAKFAST") {
-                    ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(7);
-                    ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(11);
-                } else if (_period == "LUNCH") {
-                    ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(11);
-                    ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(15);
-                } else if (_period == "DINNER") {
-                    ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(18);
-                    ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(23);
-                }
+            if (_period == "FULL") {
+                ContactTranResultData.wDateFrom = DateTime.Now.Date;
+                ContactTranResultData.wDateTo = DateTime.Now.Date.AddDays(1).AddSeconds(-1);
+            } else if (_period == "BREAKFAST") {
+                ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(7);
+                ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(11);
+            } else if (_period == "LUNCH") {
+                ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(11);
+                ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(15);
+            } else if (_period == "DINNER") {
+                ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(18);
+                ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(23);
+            } else {
+                ContactTranResultData.wDateFrom = DateTime.Now;
+                ContactTranResultData.wDateTo = DateTime.Now;
             }
-
         }
 
         private Option __selectedDeparture;
@@ -446,9 +444,9 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => SelectedDeparture, ref __selectedDeparture, value);
                 if (ContactTranResultData != null) { ContactTranResultData.wDeptCd = value != null ? value.Key : string.Empty; }
                 if (!string.IsNullOrEmpty(value?.Key)) {
-                    var tempAllUsersLists = Common.GetUsers_ByDept(value.Key, "", LoginInfo.wUsrSysLang);
+                    var tempAllUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(value.Key, "", LoginInfo.wUsrSysLang);
                     if (tempAllUsersLists?.Count() > 0) {
-                        ApproverLst = new ObservableCollection<Option>(tempAllUsersLists.Select(lst => new Option { Key = lst.RowID.ToString(), Title = lst.wCName }));
+                        ApproverLst = new ObservableCollection<Option>(tempAllUsersLists.Where(x => x.wStatus == "ACTIVE").Select(lst => new Option { Key = lst.RowID.ToString(), Title = lst.wCName }));
                     }
                 }
             }
@@ -466,7 +464,9 @@ namespace CRM.Marketing.ViewModel {
             get { return this.__selectedApprover; }
             set {
                 Set(() => SelectedApprover, ref __selectedApprover, value);
-                if (ContactTranResultData != null) { ContactTranResultData.wApprover = value != null ? Convert.ToInt64(value.Key) : 0; }
+                if (ContactTranResultData != null) {
+                    ContactTranResultData.wApprover = value != null ? Convert.ToInt64(value.Key) : 0;
+                }
             }
         }
         private Option __selectedRegion;
@@ -573,30 +573,33 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadParticipantData() {
             try {
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
-                        GetContactTranParticipantLstRt _rt = new GetContactTranParticipantLstRt() {
-                            pContactTranRid = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            pStatus = 'A',
-                            bPageSize = 99999,
-                            bPageNum = 1,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        GetContactTranParticipantLstRp _u = await _repository.GetContactTranParticipantLstAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
 
-                                GetContactTranParticipantLstResult[] _lst = _u.wLst;
-                                ParticipantLstResultData = new ObservableCollection<GetContactTranParticipantLstResult>(_lst);
-                            } else {
-                                if (ParticipantLstResultData != null)
-                                    ParticipantLstResultData.Clear();
-                                //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                            }
+                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+                    //if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
+
+                    GetContactTranParticipantLstRt _rt = new GetContactTranParticipantLstRt() {
+                        pContactTranRid = ContactTranResultData == null ? ParamIn.bRowID : ContactTranResultData.RowID,
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pStatus = 'A',
+                        bPageSize = int.MaxValue,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    GetContactTranParticipantLstRp _u = await _repository.GetContactTranParticipantLstAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
+
+                            GetContactTranParticipantLstResult[] _lst = _u.wLst;
+                            ParticipantLstResultData = new ObservableCollection<GetContactTranParticipantLstResult>(_lst);
                         } else {
-                            //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                            if (ParticipantLstResultData != null)
+                                ParticipantLstResultData.Clear();
+                            //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
+                    } else {
+                        //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     }
+                    //}
                 }
 
             } catch (Exception ex) {
@@ -609,31 +612,33 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadUsrData() {
             try {
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
-                        GetContactTranUsrLstRt _rt = new GetContactTranUsrLstRt() {
-                            pContactTranRid = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            pStatus = 'A',
-                            bPageSize = 99999,
-                            bPageNum = 1,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        GetContactTranUsrLstRp _u = await _repository.GetContactTranUsrLstAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
 
-                                GetContactTranUsrLstResult[] _lst = _u.wLst;
-                                UsrLstResultData = new ObservableCollection<GetContactTranUsrLstResult>(_lst);
-                            } else {
-                                if (UsrLstResultData != null)
-                                    UsrLstResultData.Clear();
-                                //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                            }
+                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+                    //if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
+                    GetContactTranUsrLstRt _rt = new GetContactTranUsrLstRt() {
+                        pContactTranRid = ContactTranResultData == null ? ParamIn.bRowID : ContactTranResultData.RowID,
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pStatus = 'A',
+                        bPageSize = int.MaxValue,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    GetContactTranUsrLstRp _u = await _repository.GetContactTranUsrLstAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
+
+                            GetContactTranUsrLstResult[] _lst = _u.wLst;
+                            UsrLstResultData = new ObservableCollection<GetContactTranUsrLstResult>(_lst);
                         } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                            if (UsrLstResultData != null)
+                                UsrLstResultData.Clear();
+                            //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     }
                 }
+                //}
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -645,30 +650,31 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadDocumentData() {
             try {
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
-                        MarketingService.GetDocumentByRefTableRt _rt = new MarketingService.GetDocumentByRefTableRt() {
-                            pRefRID = ContactTranResultData == null ? (ParamIn.bData as GetContactTranLstResult).RowID : ContactTranResultData.RowID,
-                            pRefTable = "eContactTran",
-                            pType = "",
-                            bPageSize = 99999,
-                            bPageNum = 1,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        MarketingService.GetDocumentByRefTableRp _u = await _repository.GetDocumentByRefTableAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
+                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+                    //if ((ParamIn.bData as GetContactTranLstResult) != null || ContactTranResultData != null) {
+                    MarketingService.GetDocumentByRefTableRt _rt = new MarketingService.GetDocumentByRefTableRt() {
+                        pRefRID = ContactTranResultData == null ? ParamIn.bRowID : ContactTranResultData.RowID,
+                        pRefTable = "eContactTran",
+                        pType = "",
+                        bPageSize = int.MaxValue,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    MarketingService.GetDocumentByRefTableRp _u = await _repository.GetDocumentByRefTableAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
 
-                                MarketingService.GetDocumentByRefTable_MarketingResult[] _lst = _u.pLst;
-                                DocumentLstResultData = new ObservableCollection<MarketingService.GetDocumentByRefTable_MarketingResult>(_lst);
-                            } else {
-                                if (DocumentLstResultData != null)
-                                    DocumentLstResultData.Clear();
-                                //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                            }
+                            MarketingService.GetDocumentByRefTable_MarketingResult[] _lst = _u.pLst;
+                            DocumentLstResultData = new ObservableCollection<MarketingService.GetDocumentByRefTable_MarketingResult>(_lst);
                         } else {
-                            //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                            if (DocumentLstResultData != null)
+                                DocumentLstResultData.Clear();
+                            //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
+                    } else {
+                        //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     }
+                    //}
                 }
 
             } catch (Exception ex) {
@@ -696,6 +702,7 @@ namespace CRM.Marketing.ViewModel {
             LoadAdviceRefNoLst();
             LoadRegionLst();
             LoadCategoryLst();
+            LoadPeriodLst();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsVisAddMode = Visibility.Visible;
@@ -714,7 +721,7 @@ namespace CRM.Marketing.ViewModel {
                     wExpAmountCurrCode = LoginInfo.wCurrCode,
                     wExpAmount = 0,
                     wContactStatus = "PENDING",
-                    wCancelRemark = "",
+                    wRemark = "",
                     wIsFullDay = 'N',
                     wStatus = 'A'
                 };
@@ -795,7 +802,7 @@ namespace CRM.Marketing.ViewModel {
                 }
             }
             //批准經理
-            if (SelectedApprover == null) {
+            if (SelectedApprover == null && (ApproverName != _oldApproverName)) {
                 if (!string.IsNullOrWhiteSpace(ApproverName) && ApproverLst?.Count > 0) {
                     if (ApproverLst.Count(obj => obj.Title == ApproverName) == 0) {
                         ApproverName = string.Empty;
@@ -828,6 +835,21 @@ namespace CRM.Marketing.ViewModel {
             }
             if (string.IsNullOrEmpty(ContactTranResultData.wContactTypeName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wContactTypeName)));
+                return false;
+            } else if (string.IsNullOrEmpty(ContactTranResultData.wLocation)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wLocation)));
+                return false;
+            } else if (string.IsNullOrEmpty(ContactTranResultData.wDeptCd)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDepartment)));
+                return false;
+            } else if (SelectedCategoryItems == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtType)));
+                return false;
+            } else if (string.IsNullOrEmpty(ContactTranResultData.wRegion)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtArea)));
+                return false;
+            } else if (string.IsNullOrEmpty(ContactTranResultData.wContactStatus)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wContactTranStatus)));
                 return false;
             } else if (ContactTranResultData.wDateFrom.ToString() == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtStartDate)));
@@ -933,8 +955,8 @@ namespace CRM.Marketing.ViewModel {
                 foreach (var item in pRt.wLst) {
                     item.wFromDt = item.wDateFrom.ToString(ConstantString.STR_DATETIME);
                     item.wToDt = item.wDateTo.ToString(ConstantString.STR_DATETIME);
-                    item.wAssistantDate = item.wAssistantDt?.ToString(ConstantString.STR_DATETIME);
-                    item.wApproverDate = item.wApproverDt?.ToString(ConstantString.STR_DATETIME);
+                    item.wAssistantDate = item.wAssistantDt.ToString(ConstantString.STR_DATETIME);
+                    item.wApproverDate = item.wApproverDt.ToString(ConstantString.STR_DATETIME);
                 }
                 SetContactTranRp _rp = await _repository.SetContactTranAsync(pRt);
 
@@ -979,6 +1001,8 @@ namespace CRM.Marketing.ViewModel {
                     ContactTranResultData.wAssistantDt = Convert.ToDateTime(ContactTranResultData.wAssistantDate);
                 if (!string.IsNullOrEmpty(ContactTranResultData.wApproverDate))
                     ContactTranResultData.wApproverDt = Convert.ToDateTime(ContactTranResultData.wApproverDate);
+                if (ContactTranResultData.wApprover > 0)
+                    _oldApproverID = ContactTranResultData.wApprover;
 
                 __contactTranResultData.PropertyChanged += __contactTranResultData_PropertyChanged;
                 if (DepartmentLst?.Count > 0 && ContactTranResultData.wDeptCd != null) {
@@ -999,6 +1023,13 @@ namespace CRM.Marketing.ViewModel {
                 if (ContactTranResultData.wStatus == 'T') {
                     IsActive = false;
                 }
+                if (SelectedApprover == null && _oldApproverID > 0) {
+                    ApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
+                }
+                if (SelectedApprover == null && _oldApproverID > 0) {
+                    ContactTranResultData.wApprover = _oldApproverID;
+                }
+                _oldApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
                 //給類型賦值 
                 if (!string.IsNullOrEmpty(ContactTranResultData?.wCategoryCd) && CategoryLst?.Count > 0) {
                     string[] arrTemp = ContactTranResultData.wCategoryCd.Split(',');
@@ -1022,7 +1053,7 @@ namespace CRM.Marketing.ViewModel {
                 //_contactTranStatusLst.Add(new Option { Title = string.Empty, Key = "" });
                 if (SysInfo.mCRMDBLookup?.Count > 0) {
                     foreach (var result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CONTACT_TRAN_STATUS"))
-                        _contactTranStatusLst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                        _contactTranStatusLst.Add(new Option { Title = result.wTitle, Key = result.wCode });
                 }
                 ContactTranStatusLst = _contactTranStatusLst;
 
@@ -1032,6 +1063,20 @@ namespace CRM.Marketing.ViewModel {
                 IsBusy = false;
             }
 
+        }
+        private void LoadPeriodLst() {
+            try {
+                ObservableCollection<Option> _periodLst = new ObservableCollection<Option>();
+                _periodLst.Add(new Option { Title = string.Empty, Key = "" });
+                if (SysInfo.mCRMDBLookup?.Count > 0) {
+                    foreach (var result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CONTACT_PERIOD" && obj.wStatus == 'A'))
+                        _periodLst.Add(new Option { Title = result.wTitle, Key = result.wCode });
+                }
+                PeriodLst = _periodLst;
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
         }
         private void LoadAdviceRefNoLst() {
             ObservableCollection<Option> _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
@@ -1081,23 +1126,42 @@ namespace CRM.Marketing.ViewModel {
             if (ContactTranResultData.wIsFullDay == default(char)) {
                 ContactTranResultData.wIsFullDay = ' ';
             }
-            if (string.IsNullOrEmpty(ContactTranResultData.wContent)) {
-                ContactTranResultData.wContent = "";
-            }
             if (string.IsNullOrEmpty(ContactTranResultData.wContactStatus)) {
                 ContactTranResultData.wContactStatus = "";
             }
             if (ContactTranResultData.wStatus == default(char)) {
                 ContactTranResultData.wStatus = 'A';
             }
-            if (string.IsNullOrEmpty(ContactTranResultData.wCancelRemark)) {
-                ContactTranResultData.wCancelRemark = "";
+            if (string.IsNullOrEmpty(ContactTranResultData.wRemark)) {
+                ContactTranResultData.wRemark = "";
             }
             if (ContactTranResultData.wDateFrom == null) {
                 ContactTranResultData.wDateFrom = new DateTime(1900, 1, 1);
             }
             if (ContactTranResultData.wDateTo == null) {
                 ContactTranResultData.wDateTo = new DateTime(2099, 12, 31);
+            }
+            if (string.IsNullOrEmpty(ContactTranResultData.wReason)) {
+                ContactTranResultData.wReason = "";
+            }
+            if (string.IsNullOrEmpty(ContactTranResultData.wPurpose)) {
+                ContactTranResultData.wPurpose = "";
+            }
+            if (string.IsNullOrEmpty(ContactTranResultData.wPeriod)) {
+                ContactTranResultData.wPeriod = "";
+            }
+            if (SelectedAdviceRefNo == null) {
+                ContactTranResultData.wAdviceRid = 0;
+            }
+            if (SelectedApprover == null && (ApproverName != _oldApproverName)) {
+                ContactTranResultData.wApprover = 0;
+            }
+
+            if (ContactTranResultData.wAssistantDt == null) {
+                ContactTranResultData.wAssistantDt = DateTime.MinValue;
+            }
+            if (ContactTranResultData.wApproverDt == null) {
+                ContactTranResultData.wApproverDt = DateTime.MinValue;
             }
 
             if (ContactTranResultData.wExpAmountCurrCode == null) {
@@ -1112,16 +1176,13 @@ namespace CRM.Marketing.ViewModel {
 
             if (SelectedCategoryItems?.Count > 0) {
                 ContactTranResultData.wCategoryCd = string.Empty;
-                foreach (var item in SelectedCategoryItems) {
-                    ContactTranResultData.wCategoryCd += item.Value + ",";
-                }
+                ContactTranResultData.wCategoryCd = string.Join(",", SelectedCategoryItems.Select(obj => obj.Value));
             }
         }
         private void __contactTranResultData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wContactStatus":
                     IsVisCancelRemark = ContactTranResultData.wContactStatus == "CANCELLED" ? Visibility.Visible : Visibility.Collapsed;
-                    ContactTranResultData.wCancelRemark = ContactTranResultData.wContactStatus == "CANCELLED" ? ContactTranResultData.wCancelRemark : "";
                     break;
                 case "wIsFullDay":
                     if (ContactTranResultData.wIsFullDay == 'Y') {

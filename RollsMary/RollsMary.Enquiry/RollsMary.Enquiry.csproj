@@ -161,9 +161,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="app.config" />
     <None Include="Service References\EnquiryService\EnquiryService.wsdl" />
     <None Include="Service References\EnquiryService\EnquiryService.xsd">
       <SubType>Designer</SubType>

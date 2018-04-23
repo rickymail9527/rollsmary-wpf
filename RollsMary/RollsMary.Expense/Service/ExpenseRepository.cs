@@ -1,19 +1,17 @@
 ﻿using RollsMary.Expense.ExpenseService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Expense.Service {
     public class ExpenseRepository : IExpenseRepository {
 
         private ExpenseServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             ExpenseServiceClient _client = new ExpenseServiceClient(_certBaseBinding, ConnectionSet.ExpenseEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<ExpenseService.IExpenseService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IExpenseService>(_client);
             return _client;
         }
 

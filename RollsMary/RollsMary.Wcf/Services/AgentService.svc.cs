@@ -3648,8 +3648,8 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-		
-		public GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+
+        public GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
             GetAgentAccountTypeTranV2LstRp _rp = new GetAgentAccountTypeTranV2LstRp();
 
             string _msg = String.Empty;
@@ -3666,5 +3666,94 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetIOUTran_ByGuidRp GetIOUTran_ByGuid(GetIOUTran_ByGuidRt pRt) {
+            GetIOUTran_ByGuidRp _rp = new GetIOUTran_ByGuidRp();
+            string _msg = string.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetIOUTran_ByGuid(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentSummaryCredit_UpLvl_V3Rp GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
+            GetAgentSummaryCredit_UpLvl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_V3Rp();
+            string _msg = string.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentSummaryCredit_UpLvl_V3(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetIOUContractNoRp GetIOUContractNo(GetIOUContractNoRt pRt) {
+            GetIOUContractNoRp _rp = new GetIOUContractNoRp();
+            string _msg = string.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetIOUContractNo(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetSMSIntroduceFollowStaffTemplateTypeRp GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rp = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetSMSIntroduceFollowStaffTemplateType(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt) {
+            GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp _rp = new GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }
+
+

@@ -223,6 +223,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadRoomAllotmentQuantityData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -231,8 +232,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = RoomAllotmentQuantityResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTQTYDTL };
             CreatePopup(typeof(RoomAllotmentQuantityDtlView), "", _param, true, ActionType.UPDATE);
-            LoadRoomAllotmentQuantity();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ListViewExportCommand(object pListView) {
@@ -454,7 +454,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadRoomAllotmentQuantity();
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadRoomAllotmentQuantity();
+                    }
+
                     break;
             }
         }
@@ -715,9 +720,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

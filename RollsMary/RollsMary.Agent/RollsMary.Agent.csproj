@@ -100,6 +100,7 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, PublicKeyToken=null" />
     <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
@@ -147,9 +148,11 @@
     <Compile Include="Model\Extend\GetGroupMarkerSetResult.cs" />
     <Compile Include="Model\Extend\GetRoveListResult.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
+    <Compile Include="Model\FilterModel.cs" />
     <Compile Include="Model\GetAgentAuthByCodeInResult.cs" />
     <Compile Include="Model\GetCustomerAgentCodeInResult.cs" />
     <Compile Include="Model\IDataService.cs" />
+    <Compile Include="Model\IOUSplitModel.cs" />
     <Compile Include="Model\MarkerModel.cs" />
     <Compile Include="Model\Messages\MthCalendarSelectedMessage.cs" />
     <Compile Include="Model\Messages\EditAgentManagerMessage.cs" />
@@ -190,11 +193,13 @@
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentCommentViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentHabitViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentMeetUpViewModel.cs" />
+    <Compile Include="ViewModel\CRMDashboard\CRMDashboardBookingViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardViewModel.cs" />
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowLstViewModel.cs" />
@@ -291,6 +296,9 @@
     <Compile Include="View\CRMDashboard\CRMDashboardAgentMeetUpView.xaml.cs">
       <DependentUpon>CRMDashboardAgentMeetUpView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CRMDashboard\CRMDashboardBookingView.xaml.cs">
+      <DependentUpon>CRMDashboardBookingView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CRMDashboard\CRMDashboardView.xaml.cs">
       <DependentUpon>CRMDashboardView.xaml</DependentUpon>
     </Compile>
@@ -305,6 +313,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupAgentContactListView.xaml.cs">
       <DependentUpon>PopupAgentContactListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupMarkerCalculatorView.xaml.cs">
+      <DependentUpon>PopupMarkerCalculatorView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\StaffFollowDtlView.xaml.cs">
       <DependentUpon>StaffFollowDtlView.xaml</DependentUpon>
@@ -491,6 +502,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\CRMDashboard\CRMDashboardBookingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\CRMDashboard\CRMDashboardView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -510,6 +525,10 @@
     <Page Include="View\Popup\PopupAgentContactListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupMarkerCalculatorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\StaffFollowDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -662,6 +681,9 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GenAccessTokenRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GetExcelExportRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.SetBaseRp.datasource" />
     <None Include="Service References\AgentService\AgentService.wsdl" />
     <None Include="Service References\AgentService\AgentService.xsd">
       <SubType>Designer</SubType>
@@ -843,6 +865,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowDtl_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowGroupDetailRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -922,6 +947,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryCredit_UpLvl_V3Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummaryRp.datasource">
@@ -1149,6 +1177,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetImagesWithoutThumbRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUContractNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUPenalty_ByMTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1156,6 +1187,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUPenalty_Grp_AgentTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUTran_ByGuidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetJunketLstRp.datasource">
@@ -1216,6 +1250,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSMSAgentFollowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSMSIntroduceFollowStaffTemplateTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetStaffFollowDtlRp.datasource">

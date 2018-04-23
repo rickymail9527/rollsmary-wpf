@@ -2192,20 +2192,6 @@
       <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSCustWinLoss_Gamblers_Trip" Method="GetSMSCustWinLoss_Gamblers_Trip">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSMSCustWinLoss_Gamblers_TripResult">
-      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wTripTypeStr" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
-      <Column Name="wTripDateTimeFrameStr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTripUpdateStr" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCommentStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wBookingTripInfo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wPreTripMsg" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wCurTripMsg" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wMDAgentFollowStr" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetComplexCommSummaryByGuid" Method="GetComplexCommSummaryByGuid">
     <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="GetComplexCommSummaryByGuidResult">
@@ -2319,6 +2305,50 @@
       <Column Name="wTerminateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSCustWinLoss_Gamblers_Trip" Method="GetSMSCustWinLoss_Gamblers_Trip">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSCustWinLoss_Gamblers_TripResult">
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTripTypeStr" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wTripDateTimeFrameStr" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTripUpdateStr" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCommentStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wBookingTripInfo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wPreTripMsg" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wCurTripMsg" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wMDAgentFollowStr" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSWELCOME_LVL4TO9" Method="GetSMSWELCOME_LVL4TO9">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSWELCOME_LVL4TO9Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUpLvlVIPAgentFollowStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSIntroduceFollowStaff" Method="GetSMSIntroduceFollowStaff">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSIntroduceFollowStaffResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDFollowStaffRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wMDFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

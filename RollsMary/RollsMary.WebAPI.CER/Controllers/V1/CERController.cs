@@ -1,5 +1,5 @@
-﻿using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Infos.WebApi;
+﻿//using RollsMary.Data.DataContext.WebApiContext;
+//using RollsMary.Data.Infos.WebApi;
 using RollsMary.WebAPI.CER.Models;
 using System;
 using System.Collections.Generic;
@@ -7,10 +7,11 @@ using System.Linq;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
+using RollsMary.WebAPI.CER.DataContext;
 
 namespace RollsMary.WebAPI.CER.Controllers.V1 {
 	public class CERController : ApiController {
-		WebApiInfo __webApiInfo = new WebApiInfo();
+        RollsMary.WebAPI.BNU.Service.CerWebApiInfo __webApiInfo = new RollsMary.WebAPI.BNU.Service.CerWebApiInfo();
 		string __licenseKey = "39574982-6f5f-4660-b380-9a687aa36200";
 
 		[ActionName("get_version")]
@@ -25,7 +26,7 @@ namespace RollsMary.WebAPI.CER.Controllers.V1 {
 
 		[ActionName("cust_buy_chip")]
 		[HttpPost]
-		public JsonResult<CustBuyChipRp> CustBuyChip([FromBody]CustBuyChipRt pRt) {
+		public JsonResult<CustBuyChipRp> CustBuyChip([FromBody]Models.CustBuyChipRt pRt) {
 			if (pRt.license_key == __licenseKey) {
 				CustBuyChipRp _rp = new CustBuyChipRp();
 				if (pRt.customer_id == "" || pRt.cust_cname == "" || pRt.comp_no == 0 || pRt.amount == 0) {
@@ -40,7 +41,7 @@ namespace RollsMary.WebAPI.CER.Controllers.V1 {
 					int? _ErrCode = 0;
 					string _ErrMsg = "";
 
-					_lst = __webApiInfo.SetProcessCustExternalRoll(new Data.RequestModels.WebApi.SetProcessCustExternalRollRt {
+					_lst = __webApiInfo.SetProcessCustExternalRoll(new SetProcessCustExternalRollRt {
 						wLst = new List<Share.Models.SetProcessCustExternalRollModel> { new Share.Models.SetProcessCustExternalRollModel {
 											wCompNo = pRt.comp_no,
 											wCompType = "BOOKCOINS",
@@ -74,5 +75,7 @@ namespace RollsMary.WebAPI.CER.Controllers.V1 {
 				return Json(new CustBuyChipRp { code = "999", msg = "INVALID_TOKEN", customer_rid = 0, session_id = 0 });
 			}
 		}
+
+
 	}
 }

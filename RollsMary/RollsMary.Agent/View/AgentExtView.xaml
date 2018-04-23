@@ -20,6 +20,7 @@
     mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <converter:RoleFunctionToBoolConverter x:Key="RoleFunctionToBoolConverter" />
             <!--  授權人 List  -->
@@ -143,38 +144,33 @@
                                     MaxLength="30"
                                     Style="{StaticResource TextBoxStyle}"
                                     Text="{Binding AgentExtByAgentCodeIn.wMDBossCName}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
 
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_IsMDCount}" />
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtNickName}" />
+                                <TextBox
+                                    
+                                    Margin="5,0,0,0"
+                                    MaxLength="30"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding AgentExtByAgentCodeIn.wMDBossNickName}" />
+
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.wSex}" />
                                 <b:ListBoxEx
-                                    HorizontalAlignment="Left"
+                                    Margin="5,0,0,0"
+                                    Width="120"
                                     DisplayMemberPath="Title"
-                                    ItemsSource="{x:Static opt:AgentExtIsMDCountLst.Options}"
-                                    SelectedValue="{Binding AgentExtByAgentCodeIn.wIsMDCount}"
+                                    ItemsSource="{x:Static opt:SexOptLst.Options}"
+                                    SelectedItem="{Binding Path=AgentExtByAgentCodeIn.wMDBossSex, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                     SelectedValuePath="Key" />
-                                <ListBox>
-                                    <ListBox.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <WrapPanel IsItemsHost="True" Orientation="Horizontal" />
-                                        </ItemsPanelTemplate>
-                                    </ListBox.ItemsPanel>
-                                </ListBox>
-
+                                
+                              
                             </StackPanel>
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMDAdjust}" />
-
-                                <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
-                                    <TextBox.Text>
-                                        <Binding
-                                            Path="AgentExtByAgentCodeIn.wMDAdjust"
-                                            StringFormat="{x:Static const:ConstantString.STR_TWO_FORMAT}"
-                                            TargetNullValue="" />
-                                    </TextBox.Text>
-                                </b:TextBoxEx>
-                                <TextBlock Style="{StaticResource FooterStyle}" Text="(%)" />
-                            </StackPanel>
+                            
 
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTypeRemark}" />
@@ -291,6 +287,47 @@
                             <StackPanel Margin="0,0,0,5">
                                 <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}" />
                             </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--  市場部系統  -->
+                    <StackPanel Margin="0,10,0,10" Visibility="{Binding IsVisMDDetail, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtMDSystem}" />
+                        </Border>
+                        <StackPanel>
+                            <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
+
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_IsMDCount}"  />
+                                <b:ListBoxEx
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:AgentExtIsMDCountLst.Options}"
+                                    SelectedValue="{Binding AgentExtByAgentCodeIn.wIsMDCount}"
+                                    SelectedValuePath="Key" />
+                                <ListBox>
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel IsItemsHost="True" Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                </ListBox>
+
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMDAdjust}" />
+
+                                <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Path="AgentExtByAgentCodeIn.wMDAdjust"
+                                            StringFormat="{x:Static const:ConstantString.STR_TWO_FORMAT}"
+                                            TargetNullValue="" />
+                                    </TextBox.Text>
+                                </b:TextBoxEx>
+                                <TextBlock Style="{StaticResource FooterStyle}" Text="(%)" />
+                            </StackPanel>
+                         
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>

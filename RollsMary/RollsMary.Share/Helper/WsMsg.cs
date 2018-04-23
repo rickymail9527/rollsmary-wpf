@@ -6,6 +6,8 @@ namespace RollsMary.Share.Helper {
 
         public bool wSuccess { get; set; }
 
+        public int wMsgNo { get; set; }
+
         public string wMsg { get; set; }
 
         private string __wMachineName = System.Environment.MachineName;
@@ -33,7 +35,7 @@ namespace RollsMary.Share.Helper {
 
             return false;
         }
-    }  
+    }
     public class WsOpMsg : WsMsg {
 
         public Int64 wRID { get; set; }

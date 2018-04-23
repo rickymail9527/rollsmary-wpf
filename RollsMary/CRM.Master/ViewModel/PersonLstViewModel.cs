@@ -202,12 +202,13 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadPersonAuthData(); This command is run inside UcPagerVM property changed
             base.Run_SearchCommand();
         }
 
-        public override async void Run_AddCommand() {
+        public override  void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = PersonData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PERSONDTL };
 
             if (IsClientSettingInfo)
@@ -215,9 +216,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(PersonDtlView), "", _param, true, ActionType.UPDATE);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -231,9 +230,13 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -580,9 +583,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadPersonAuthData(); This command is run inside UcPagerVM property changed
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

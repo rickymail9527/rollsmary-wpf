@@ -219,6 +219,11 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        public bool IsVisMDDetail {
+            get { return Check_RoleFunction("MDDETAIL", ViewModelCode.AGENTEXT); }
+
+        }
+
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
 
@@ -369,7 +374,6 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (AgentDtlResult.wNationality == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
                     prevNationality = AgentDtlResult.wNationality;
-
                     prevEmail = AgentDtlResult.wEmail;
                     prevQQ = AgentDtlResult.wQQ;
                     prevWeChat = AgentDtlResult.wWeChat;
@@ -425,7 +429,9 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+            //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
+            // if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
+            if ((AgentDtlResult.wStatus == 'I' && !CheckRoleFunctionByActionType("NOTSENDSMS")) || AgentDtlResult.wStatus == 'T') {
                 ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
                 return false;
             }
@@ -449,7 +455,6 @@ namespace RollsMary.Agent.ViewModel {
         #region private functions
         private async void SaveData() {
             prevPhotoGUID = UcPhotoVM.wPhotoGuid ?? "";
-
             if (UcPhotoVM.NewPhoto && !string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossAgentCodeIn)) {
                 //UcPhotoVM.wRefRID = Convert.ToInt64(AgentExtByAgentCodeIn.wMDBossAgentCodeIn);
                 _NewPhoto = true;
@@ -472,16 +477,18 @@ namespace RollsMary.Agent.ViewModel {
             List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
             _tempResult.Add(AgentExtByAgentCodeIn);
 
-            if (_tempResult.Count > 0) {
-                foreach (var item in _tempResult) {
-                    item.wUpdBy = base.UpdateUserRid ?? 0;
-                    item.wUpdDt = DateTime.UtcNow.AddHours(8);
+            try {
+                if (_tempResult.Count > 0) {
+                    foreach (var item in _tempResult) {
+                        item.wUpdBy = base.UpdateUserRid ?? 0;
+                        item.wUpdDt = DateTime.UtcNow.AddHours(8);
 
-                    foreach (var _col in item.GetType().GetProperties()) {
-                        // Check char column and value is null, set default value for Transform XML
-                        if (_col.PropertyType.Equals(typeof(char)) &&
-                            _col.GetValue(item).Equals(char.MinValue)) {
-                            _col.SetValue(item, 'N');
+                        foreach (var _col in item.GetType().GetProperties()) {
+                            // Check char column and value is null, set default value for Transform XML
+                            if (_col.PropertyType.Equals(typeof(char)) &&
+                                _col.GetValue(item).Equals(char.MinValue)) {
+                                _col.SetValue(item, 'N');
+                            }
                         }
                     }
                 }
@@ -493,6 +500,8 @@ namespace RollsMary.Agent.ViewModel {
                 string _contentChangeStr = "";
                 _contentChangeStr += Environment.NewLine;
                 bool isSendSMS = false;
+
+                IsBusy = true;
 
                 Share.Models.SMS.SMSAgentUpdateChangeModel _org = new Share.Models.SMS.SMSAgentUpdateChangeModel {
                     wAgentType = AgentDtlResult.wAgentType,
@@ -509,6 +518,7 @@ namespace RollsMary.Agent.ViewModel {
                     wWhatsApp = prevWhatsApp,
                     wLINE = prevLINE
                 };
+
 
                 Share.Models.SMS.SMSAgentUpdateChangeModel _new = new Share.Models.SMS.SMSAgentUpdateChangeModel {
                     wAgentType = AgentSummaryData.wAgentType,
@@ -527,6 +537,7 @@ namespace RollsMary.Agent.ViewModel {
                 };
 
                 _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
 
                 if (_msg == "OK") {
                     //OP#12731 - 代理,玩家及股東級別
@@ -550,6 +561,7 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wAgentType = AgentSummaryData.wAgentType;
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
                     AgentDtlResult.wNickName = AgentSummaryData.wNickName;
+                    AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
                     if (UcNationVM.EnteredCountry != null) {
                         AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
                         AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
@@ -559,14 +571,18 @@ namespace RollsMary.Agent.ViewModel {
                      new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                      _usrSMSTelChangeList,
                      new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
-             new List<GetAgentAccountTypeTranV2LstResult>() { },
+                     new List<GetAgentAccountTypeTranV2LstResult>() { },
                      //new List<GetAgentAccountTypeTranV2LstResult>() { _AgentAccountTypeLog },
                      'U');
                     if (_rtn.msg == "OK") {
 
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
                         //SMS
-                        if (isSendSMS) {
+
+                        //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料 20180315 
+                        //  if (isSendSMS) {
+                        if (isSendSMS && ((!CheckRoleFunctionByActionType("NOTSENDSMS") && AgentDtlResult.wStatus == 'I') || AgentDtlResult.wStatus == 'A')) {
                             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
@@ -601,6 +617,9 @@ namespace RollsMary.Agent.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
                 }
+
+            } finally {
+                IsBusy = false;
             }
         }
 
@@ -642,6 +661,15 @@ namespace RollsMary.Agent.ViewModel {
             //if (!AccountTypeLst.Any(x => x.Key == AgentSummaryData.wAccountType)) {
             //    AgentSummaryData.wAccountType = string.Empty;
             //}
+        }
+
+        //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
+        private bool CheckRoleFunctionByActionType(string actionType) {
+            bool b = false;
+            if (LoginInfo.RoleFunctionList != null) {
+                b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+            }
+            return b;
         }
 
         #endregion

@@ -153,10 +153,8 @@
             <ScrollViewer
                 DockPanel.Dock="Left"
                 HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto"
-                
-                >
-                
+                VerticalScrollBarVisibility="Auto">
+
                 <StackPanel>
 
                     <!--  Main Chart & Tracking  -->
@@ -252,7 +250,7 @@
                         HorizontalScrollBarVisibility="Auto"
                         VerticalScrollBarVisibility="Auto"
                         Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" HorizontalAlignment="Center"/>
+                        <ucCRM:UCMDAgentTripListView HorizontalAlignment="Center" DataContext="{Binding UCMDAgentTripListVM}" />
 
                     </ScrollViewer>
                 </StackPanel>

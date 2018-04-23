@@ -33,7 +33,7 @@ namespace RollsMary.Queue.DataContext
     #endregion
 		
 		public RollsMaryDataContext() : 
-				base(global::RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
+				base(global::RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -671,6 +671,13 @@ namespace RollsMary.Queue.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo);
 			return ((ISingleResult<GetSMSIOUWarnOneDayToOverdueResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSIntroduceFollowStaff")]
+		public ISingleResult<GetSMSIntroduceFollowStaffResult> GetSMSIntroduceFollowStaff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetSMSIntroduceFollowStaffResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -42671,6 +42678,212 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wAgentFollowStr != value))
 				{
 					this._wAgentFollowStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSIntroduceFollowStaffResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCName;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Old;
+		
+		private char _wSex;
+		
+		private System.Nullable<long> _wMDFollowStaffRid;
+		
+		private string _wMDFollowStaffCName;
+		
+		private string _wMDFollowStaffTel;
+		
+		private System.Nullable<long> _wVIPFollowStaffRid;
+		
+		private string _wVIPFollowStaffCName;
+		
+		private string _wVIPFollowStaffTel;
+		
+		public GetSMSIntroduceFollowStaffResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
+		public char wSex
+		{
+			get
+			{
+				return this._wSex;
+			}
+			set
+			{
+				if ((this._wSex != value))
+				{
+					this._wSex = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDFollowStaffRid", DbType="BigInt")]
+		public System.Nullable<long> wMDFollowStaffRid
+		{
+			get
+			{
+				return this._wMDFollowStaffRid;
+			}
+			set
+			{
+				if ((this._wMDFollowStaffRid != value))
+				{
+					this._wMDFollowStaffRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDFollowStaffCName", DbType="NVarChar(30)")]
+		public string wMDFollowStaffCName
+		{
+			get
+			{
+				return this._wMDFollowStaffCName;
+			}
+			set
+			{
+				if ((this._wMDFollowStaffCName != value))
+				{
+					this._wMDFollowStaffCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDFollowStaffTel", DbType="VarChar(20)")]
+		public string wMDFollowStaffTel
+		{
+			get
+			{
+				return this._wMDFollowStaffTel;
+			}
+			set
+			{
+				if ((this._wMDFollowStaffTel != value))
+				{
+					this._wMDFollowStaffTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPFollowStaffRid", DbType="BigInt")]
+		public System.Nullable<long> wVIPFollowStaffRid
+		{
+			get
+			{
+				return this._wVIPFollowStaffRid;
+			}
+			set
+			{
+				if ((this._wVIPFollowStaffRid != value))
+				{
+					this._wVIPFollowStaffRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPFollowStaffCName", DbType="NVarChar(30)")]
+		public string wVIPFollowStaffCName
+		{
+			get
+			{
+				return this._wVIPFollowStaffCName;
+			}
+			set
+			{
+				if ((this._wVIPFollowStaffCName != value))
+				{
+					this._wVIPFollowStaffCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPFollowStaffTel", DbType="VarChar(20)")]
+		public string wVIPFollowStaffTel
+		{
+			get
+			{
+				return this._wVIPFollowStaffTel;
+			}
+			set
+			{
+				if ((this._wVIPFollowStaffTel != value))
+				{
+					this._wVIPFollowStaffTel = value;
 				}
 			}
 		}

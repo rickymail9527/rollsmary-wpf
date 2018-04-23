@@ -216,8 +216,8 @@ namespace CRM.Master.ViewModel {
                          wCName = string.IsNullOrWhiteSpace(EventCodeResultData.wCName) ? string.Empty : EventCodeResultData.wCName,
                          wEName = string.IsNullOrWhiteSpace(EventCodeResultData.wEName) ? string.Empty : EventCodeResultData.wEName,
                          wRegion = string.IsNullOrWhiteSpace(EventCodeResultData.wRegion) ? string.Empty : EventCodeResultData.wRegion,
-                         wStartDt = ((DateTime)EventCodeResultData.wStartDt).Date,
-                         wEndDt = ((DateTime)EventCodeResultData.wEndDt).Date,
+                         wStartDt = (EventCodeResultData.wStartDt)?.Date,
+                         wEndDt = (EventCodeResultData.wEndDt)?.Date,
                          wRemark = string.IsNullOrWhiteSpace(EventCodeResultData.wRemark) ? string.Empty : EventCodeResultData.wRemark,
                          wYear = string.IsNullOrWhiteSpace(EventCodeResultData.wYear) ? string.Empty : EventCodeResultData.wYear,
                          wStatus = EventCodeResultData.wStatus,
@@ -237,6 +237,7 @@ namespace CRM.Master.ViewModel {
                     string _msg = rp.msg.Replace("(50001)", "");
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ParamIn.bActionType.ToString(), _msg));
                 } else {
+                    CRM.Share.Global.OptionLst.EventCodeLst.ClearEventCodeLst();
                     ShowMessage(DialogType.Information, string.Format("{0}{1}", Lang.wEventCode, Lang.Msg_SaveSuccess));
                     Run_CloseCommand();
                 }

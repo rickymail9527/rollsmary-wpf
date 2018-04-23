@@ -13,6 +13,8 @@
     [wUpdBy]         BIGINT         NOT NULL,
     [wRefRID]        BIGINT         DEFAULT ((-1)) NOT NULL,
     [wEnglishPinyin] NVARCHAR (100) CONSTRAINT [DF_mPersonTravelDoc_wEnglishPinyin] DEFAULT ('') NOT NULL,
+    [wSource]       VARCHAR(30)    DEFAULT ('ROLLSMARY') NOT NULL,
+    [wSouceId]      VARCHAR(64)    DEFAULT('') NOT NULL,
     CONSTRAINT [PK_mPersonTravelDoc] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 

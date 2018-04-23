@@ -55,5 +55,13 @@ namespace CRM.Data.RequestModels.Booking {
         public string pStatus { get; set; }
         [DataMember]
         public string pTaskType { get; set; }
+        [DataMember]
+        public string pCrtDate { get; set; }
+        [DataMember]
+        public string pStartDt { get; set; }
+        [DataMember]
+        public string pFromStartDt { get; set; }
+        [DataMember]
+        public string pToStartDt { get; set; }
     }
 }

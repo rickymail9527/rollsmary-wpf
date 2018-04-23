@@ -780,6 +780,13 @@ namespace RollsMary.Data.DataContext.RollingContext
 			pRtnSessionID = ((System.Nullable<long>)(result.GetParameterValue(21)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSIntroduceFollowStaffTemplateType")]
+		public ISingleResult<GetSMSIntroduceFollowStaffTemplateTypeResult> GetSMSIntroduceFollowStaffTemplateType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetSMSIntroduceFollowStaffTemplateTypeResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCounterBalResult
@@ -24611,6 +24618,50 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wIsSkipNation != value))
 				{
 					this._wIsSkipNation = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSIntroduceFollowStaffTemplateTypeResult
+	{
+		
+		private string _wTemplateType;
+		
+		private string _wIsNeedSend;
+		
+		public GetSMSIntroduceFollowStaffTemplateTypeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTemplateType", DbType="VarChar(50)")]
+		public string wTemplateType
+		{
+			get
+			{
+				return this._wTemplateType;
+			}
+			set
+			{
+				if ((this._wTemplateType != value))
+				{
+					this._wTemplateType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNeedSend", DbType="VarChar(1)")]
+		public string wIsNeedSend
+		{
+			get
+			{
+				return this._wIsNeedSend;
+			}
+			set
+			{
+				if ((this._wIsNeedSend != value))
+				{
+					this._wIsNeedSend = value;
 				}
 			}
 		}

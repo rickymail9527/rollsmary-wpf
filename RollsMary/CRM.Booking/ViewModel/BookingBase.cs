@@ -7,7 +7,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace CRM.Booking.ViewModel {
     public class BookingBase : ViewModelBase {

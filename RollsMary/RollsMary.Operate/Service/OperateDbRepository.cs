@@ -1,19 +1,17 @@
 ﻿using RollsMary.Operate.OperateDbService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Data.Linq;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Operate.Service {
     public class OperateDbRepository : IOperateDbRepository {
         private OperateDbServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             OperateDbServiceClient _client = new OperateDbServiceClient(_certBaseBinding, ConnectionSet.OperateDb_EndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<OperateDbService.IOperateDbService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IOperateDbService>(_client);
             return _client;
         }
 

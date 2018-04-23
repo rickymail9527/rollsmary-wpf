@@ -1,9 +1,27 @@
-﻿using RollsMary.Share.Helper;
+﻿using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Linq;
+using RollsMary.Share.Global.OptionLst;
 
 namespace RollsMary.WebAPI.SUN.Models {
+
+
+
+    public class GetAgentSummaryRt
+    {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string pAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "yearmth")]
+        public string pYearMth { get; set; }
+    }
+
+
+
+
+
     // 1.1   Get Agent(戶口信息)
     public class AgentInfoLst : WsMsg {
         public List<AgentInfo> data { get; set; }
@@ -1625,7 +1643,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<DataSet_RelationAccount> DataSet_RelatedAccount { get; set; }
         public List<DataSet_ContactCount> DataSet_ContactCount { get; set; }
         public List<DataSet_ContactDtl> DataSet_ContactDtl { get; set; }
-
+        public string LASTCHECKIN_REMARK { get; set; }
+        public List<LASTCHECKIN_DATA> LASTCHECKIN_DATA { get; set; }
+        public decimal LASTCHECKIN_COMPAMOUNTINHKD { get; set; }
+        public List<LASTCHECKIN_COMPDATA> LASTCHECKIN_COMPDATA { get; set; }
+        public decimal? LTD_WINLOSSRATE { get; set; }
 
         public AgentWinLossLstV2() {
             this.Reset();
@@ -1763,6 +1785,25 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wContent { get; set; }
         public string wFollowCName { get; set; }
 
+    }
+
+    public class LASTCHECKIN_DATA {
+        public DateTime? LASTECHECKIN_DATE { get; set; }
+        public string LASTCHECKIN_CURRENCY { get; set; }
+        public decimal? LASTCHECKIN_CAPITAL { get; set; }
+        public decimal? LASTCHECKIN_WINLOSS { get; set; }
+        public int LASTCHECKIN_HASCOMP { get; set; }
+    }
+
+    public class LASTCHECKIN_COMPDATA {
+        public long LASTCHECKIN_COMPROWID { get; set; }
+        public string LASTCHECKIN_COMPCATEGORY { get; set; }
+        public string LASTCHECKIN_COMPSUBCATEGORY { get; set; }
+        public DateTime? LASTCHECKIN_COMPDATETIME { get; set; }
+        public string LASTCHECKIN_COMPBY { get; set; }
+        public string LASTCHECKIN_COMPCONTENT { get; set; }
+        public char LASTCHECKIN_COMPRECEIVED { get; set; }
+        public char LASTCHECKIN_COMPSTATUS { get; set; }
     }
 
     #endregion

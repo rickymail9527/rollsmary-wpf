@@ -425,7 +425,7 @@
                         <b:ListViewEx
                             x:Name="lvClient"
                             b:GridViewSort.DataSort="True"
-                            ItemsSource="{Binding PassengerInfoListData, Mode=OneWay, IsAsync=True}"
+                            ItemsSource="{Binding PassengerLst, Mode=OneWay, IsAsync=True}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                             SelectionMode="Single"

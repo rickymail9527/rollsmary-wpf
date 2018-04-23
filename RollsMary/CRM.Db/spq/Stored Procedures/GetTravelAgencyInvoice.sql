@@ -1,4 +1,5 @@
-﻿CREATE PROCEDURE [spq].[GetTravelAgencyInvoice]--'1000033257','','',-1,''
+﻿CREATE PROCEDURE spq.GetTravelAgencyInvoice--'1000033257','','',-1,''
+(
     @pAgentCodeIn VARCHAR(14) ,
     @pStatus CHAR(1) ,
     @pHotelRid BIGINT = -1 ,
@@ -7,102 +8,87 @@
     @pTravelAgencyInvoiceRid BIGINT = NULL ,
     @pStartDateFrom DATETIME2 = NULL ,
     @pEndDateFrom DATETIME2 = NULL ,
-    @pLangCd VARCHAR(10) = 'en-gb' ,
+    @pLangCd VARCHAR(10) = 'en-GB' ,
     @pPageSize INT = 999 ,
     @pPageNum INT = 1
+)
 AS
     BEGIN  
-	-- SET NOCOUNT ON added to prevent extra result sets from  
-	-- interfering with SELECT statements.  
-        SET NOCOUNT ON;  
+        -- SET NOCOUNT ON added to prevent extra result sets from  
+        -- interfering with SELECT statements.  
+        SET NOCOUNT ON;
+
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;       
-	-- Insert statements for procedure here  
-        WITH    tResult
-                  AS ( SELECT   TA.[RowID] ,
-                                TA.[wHotelBookingRid] ,
-                                HT.wBookingRid ,
-                                TA.[wInvoiceNo] ,
-                                daAgent.[wAgentCode_Display] ,
-                                TA.[wTravelAgencyRid] ,
-                                TA.[wHotelRid] ,
-                                TA.[wStartDate] ,
-                                TA.[wEndDate] ,
-                                TA.[wDayOfStay] ,
-                                TA.[wNumberOfRoom] ,
-                                TA.[wRemark] ,
-                                TA.[wBedType] ,
-                                TA.[wPersonName] ,
-                                MH.wName AS HotelName ,
-                                TA.[wAgentCode] ,
-                                EB.wRefNo ,
-                                TA.[wStatus] ,
-                                TA.[wCrtBy] ,
-                                TA.[wCrtDt] ,
-                                TA.[wUpdDt] ,
-                                TA.[wUpdBy] ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
-                                     ELSE usr.wCName
-                                END AS wUpdByName ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
-                                     ELSE crusr.wCName
-                                END AS wCrtByName ,
-                                lubt.wTitle AS wBedTypeName ,
-                                mta.wName AS wTravelAgencyName ,
-                                HT.wRegion ,
-                                HT.[wRequestRid] AS wHotelRequestRid ,
-                                HT.wQuantity ,
-                                lhbs.wTitle AS wHotelRequestStatus
-                       FROM     [dbo].[eTravelAgencyInvoice] TA
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = TA.wUpdBy
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = TA.wCrtBy
-                                INNER JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = TA.wAgentCode
-                                INNER JOIN dbo.eBookingHotel HT ON HT.RowID = TA.wHotelBookingRid
-                                INNER JOIN dbo.eBooking EB ON EB.RowID = HT.wBookingRid
-                                LEFT JOIN eHotelRequest hr ON hr.RowID = HT.wRequestRid
-                                LEFT JOIN dbo.mHotel MH ON MH.RowID = TA.wHotelRid
-                                LEFT JOIN dbo.mTravelAgency mta ON mta.RowID = TA.wTravelAgencyRid
-                                LEFT JOIN dbo.mLookUp lhbs ON lhbs.wCode = hr.wStatus
-                                                              AND lhbs.wLangCd = @pLangCd
-                                                              AND lhbs.wType = 'HOTEL_BOOKING_STATUS'
-                                LEFT JOIN dbo.mLookUp lubt ON lubt.wCode = TA.wBedType
-                                                              AND lubt.wLangCd = @pLangCd
-                                                              AND lubt.wType = 'BED_TYPE'
-                       WHERE    ( ISNULL(@pStatus, '') = ''
-                                  OR @pStatus = TA.wStatus
-                                )
-                                AND ( ISNULL(@pTravelAgencyInvoiceRid, 0) < 1
-                                      OR @pTravelAgencyInvoiceRid = TA.RowID
-                                    )
-                                AND ( ISNULL(@pHotelBookingRid, 0) < 1
-                                      OR @pHotelBookingRid = TA.wHotelBookingRid
-                                    )
-                                AND ( ISNULL(@pAgentCodeIn, '') = ''
-                                      OR @pAgentCodeIn = TA.wAgentCode
-                                    )
-                                AND ( ISNULL(@pHotelRid, -1) = -1
-                                      OR @pHotelRid = TA.wHotelRid
-                                    )
-                                AND ( ISNULL(@pTravelAgencyInvoiceRefNo, '') = ''
-                                      OR @pTravelAgencyInvoiceRefNo = TA.wInvoiceNo
-                                    )
-                                AND ( @pStartDateFrom IS NULL
-                                      OR TA.wStartDate >= @pStartDateFrom
-                                    )
-                                AND ( @pEndDateFrom IS NULL
-                                      OR TA.wEndDate >= @pEndDateFrom
-                                    )
-                     ),
-                tCount
-                  AS ( SELECT   wRecordCount = COUNT(1)
-                       FROM     tResult
-                     )
-            SELECT  tResult.* ,
-                    wRecordCount
-            FROM    tResult ,
-                    tCount
-            ORDER BY wCrtDt DESC
-                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
-	FETCH NEXT @pPageSize ROWS ONLY
-        OPTION  ( RECOMPILE );  
+        
+        SET @pAgentCodeIn = NULLIF(@pAgentCodeIn, '');
+        SET @pStatus = NULLIF(@pStatus, '');
+        SET @pHotelRid = IIF(@pHotelRid <= 0, NULL, @pHotelRid);
+        SET @pTravelAgencyInvoiceRefNo = NULLIF(@pTravelAgencyInvoiceRefNo, '');
+        SET @pHotelBookingRid = IIF(@pHotelBookingRid <= 0, NULL, @pHotelBookingRid);
+        SET @pTravelAgencyInvoiceRid = IIF(@pTravelAgencyInvoiceRid <= 0, NULL, @pTravelAgencyInvoiceRid);
+        SET @pLangCd = ISNULL(NULLIF(@pLangCd, ''), 'en-GB');
+        SET @pPageSize = ISNULL(IIF(@pPageSize <= 0, NULL, @pPageSize), 999);
+        SET @pPageNum = ISNULL(IIF(@pPageNum <= 0, NULL, @pPageNum), 1);
+
+        WITH tResult AS (
+            SELECT
+                ta.RowID ,
+                ta.wHotelBookingRid ,
+                ta.wInvoiceNo ,
+                ta.wTravelAgencyRid ,
+                ta.wHotelRid ,
+                ta.wStartDate ,
+                ta.wEndDate ,
+                ta.wDayOfStay ,
+                ta.wNumberOfRoom ,
+                ta.wRemark ,
+                ta.wBedType ,
+                ta.wPersonName ,
+                ta.wAgentCode ,
+                ta.wStatus ,
+                ta.wCrtBy ,
+                ta.wCrtDt ,
+                ta.wUpdDt ,
+                ta.wUpdBy ,
+                bh.wBookingRid ,
+                bh.wQuantity,
+                bh.wRegion,
+                eb.wRefNo ,
+                ma.wAgentCode_Display ,
+                wHotelName = h.wName ,
+                wHotelRequestRid = bh.wRequestRid,
+                wTravelAgencyName = mta.wName ,
+                wUpdByName = IIF( @pLangCd = 'en-GB', usr.wName, usr.wCName) ,
+                wCrtByName = IIF( @pLangCd = 'en-GB', crusr.wName, crusr.wCName) 
+            FROM dbo.eTravelAgencyInvoice ta
+            INNER JOIN dbo.eBookingHotel bh ON bh.RowID = ta.wHotelBookingRid
+            INNER JOIN dbo.eBooking eb ON eb.RowID = bh.wBookingRid
+            INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ta.wAgentCode
+            LEFT JOIN RollsMary.dbo.mUsr usr ON usr.RowID = ta.wUpdBy
+            LEFT JOIN RollsMary.dbo.mUsr crusr ON crusr.RowID = ta.wCrtBy
+            LEFT JOIN dbo.eHotelRequest hr ON hr.RowID = bh.wRequestRid
+            LEFT JOIN dbo.mHotel h ON h.RowID = ta.wHotelRid
+            LEFT JOIN dbo.mTravelAgency mta ON mta.RowID = ta.wTravelAgencyRid
+            WHERE ( @pStatus IS NULL OR @pStatus = ta.wStatus )
+                AND ( @pTravelAgencyInvoiceRid IS NULL OR @pTravelAgencyInvoiceRid = ta.RowID )
+                AND ( @pHotelBookingRid IS NULL OR @pHotelBookingRid = ta.wHotelBookingRid )
+                AND ( @pAgentCodeIn IS NULL OR @pAgentCodeIn = ta.wAgentCode )
+                AND ( @pHotelRid IS NULL OR @pHotelRid = ta.wHotelRid )
+                AND ( @pTravelAgencyInvoiceRefNo IS NULL OR @pTravelAgencyInvoiceRefNo = ta.wInvoiceNo )
+                AND ( @pStartDateFrom IS NULL OR ta.wStartDate >= @pStartDateFrom )
+                AND ( @pEndDateFrom IS NULL OR ta.wEndDate >= @pEndDateFrom )
+        ),
+        tCount AS (
+            SELECT wRecordCount = COUNT(1) FROM tResult
+        )
+
+        SELECT
+            tResult.* ,
+            wRecordCount
+        FROM tResult , tCount
+        ORDER BY wCrtDt DESC
+        OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
+        FETCH NEXT @pPageSize ROWS ONLY
+        OPTION ( RECOMPILE );  
     END;

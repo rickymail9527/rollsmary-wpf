@@ -1252,6 +1252,22 @@ namespace RollsMary.Data.Infos {
                     _rpt = new AgentMDContactNoteRPT(__valCollect);
                     break;
                 #endregion
+
+                #region 客戶背景資料報告
+                //MDAGENTINFO
+                case "MDAGENTINFO":
+                    _rpt = new ExRptMDAgentInfo(__valCollect);
+                    break;
+                #endregion
+                #region MD戶口批量編輯Sample
+                //MDAGENTINFO
+                case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
+                    _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
+                    break;
+                #endregion
+
+
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

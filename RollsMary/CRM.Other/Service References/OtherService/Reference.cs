@@ -1351,6 +1351,9 @@ namespace CRM.Other.OtherService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIntroductionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wPersonRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1594,6 +1597,19 @@ namespace CRM.Other.OtherService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIntroduction {
+            get {
+                return this.wIntroductionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIntroductionField, value) != true)) {
+                    this.wIntroductionField = value;
+                    this.RaisePropertyChanged("wIntroduction");
                 }
             }
         }

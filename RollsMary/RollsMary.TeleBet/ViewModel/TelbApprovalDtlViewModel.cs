@@ -605,7 +605,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                         pExtNo = _Result.wExtNo,
                                         pTel = _Result.wTelSMS,
                                         pUpdBy = base.UpdateUserRid ?? 0,
-                                        pReservationRid = _Result.wReservationRid
+                                        pReservationRid = _Result.wReservationRid,
+                                        pIsVoiceCall = _Result.wIsVoiceCall
                                     });
 
                         ShowMessage(DialogType.Information, Lang.msgSystemBusy);

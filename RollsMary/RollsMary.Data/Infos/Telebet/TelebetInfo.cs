@@ -110,7 +110,8 @@ namespace RollsMary.Data.Infos.Telebet {
                                 pExtNo = _extNo.ToString(),
                                 pTel = pRt.pTelSMS,
                                 pUpdBy = pRt.pUpdBy,
-                                pReservationRid = pRt.pReservationRid
+                                pReservationRid = pRt.pReservationRid,
+                                pIsVoiceCall = pRt.pIsVoiceCall
 
                             }, ref pCode, ref _errMessage);
                         }

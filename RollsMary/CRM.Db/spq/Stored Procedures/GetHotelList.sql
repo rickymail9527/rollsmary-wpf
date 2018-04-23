@@ -114,7 +114,7 @@ AS
                             tCount
                     ORDER BY wSeqNo
                             OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY;
+	FETCH NEXT @pPageSize ROWS ONLY OPTION (RECOMPILE);
             END;
         ELSE
             BEGIN
@@ -168,6 +168,6 @@ AS
                             tCount
                     ORDER BY wUpdDt DESC
                             OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY;
+	FETCH NEXT @pPageSize ROWS ONLY OPTION(RECOMPILE);
             END;
     END;
