@@ -217,11 +217,6 @@ namespace CRM.Booking.ViewModel {
             this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
-            SearchPanelVM.UcDateVM.wDate = DateTime.Now.Date;
-            SearchPanelVM.UcDate2VM.wDate = DateTime.Now.Date;
-            __roomEndDateKey = DateTime.Now.Date;
-            __roomStartDateKey = DateTime.Now.Date;
-
             this.IsBusy = false;
             Run_Base_Command(CommandLst.SearchCommand);
         }
