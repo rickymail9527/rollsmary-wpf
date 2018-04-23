@@ -611,6 +611,8 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptCompSalaryReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeDividendReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptLineGrpRollingReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptShareholderProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSharedItem.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptGAccountRateDiff.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeReport.cs" />
@@ -1515,6 +1517,7 @@
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingConditionLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstRt.cs" />

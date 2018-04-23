@@ -26313,6 +26313,9 @@
     <value>支援各館分配表</value>
   </data>
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
+    <value>股東分紅比例設定記錄</value>
+  </data>
+  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
   </data>
   <data name="wExpiryYearMth" xml:space="preserve">
@@ -26380,6 +26383,108 @@
   </data>
   <data name="txtExpenseByComm" xml:space="preserve">
     <value>包佣數</value>
+  </data>
+  <data name="typeRSHAREHOLDERPROFITANDLOSSREPORT_Core" xml:space="preserve">
+    <value>股東盈虧報表</value>
+  </data>
+  <data name="typeRSHAREHOLDERPROFITANDLOSSREPORT_Report" xml:space="preserve">
+    <value>股東盈虧報表</value>
+  </data>
+  <data name="txtBasicSalary" xml:space="preserve">
+    <value>底薪</value>
+  </data>
+  <data name="txtOrgDividendsAmt" xml:space="preserve">
+    <value>原股數</value>
+  </data>
+  <data name="typeBONUSACHIEVEMENTRATESETDTL_Core" xml:space="preserve">
+    <value>股東分紅業績獎賞比例設定記錄</value>
+  </data>
+  <data name="typeBONUSACHIEVEMENTRATESETLST_Core" xml:space="preserve">
+    <value>股東分紅業績獎賞比例設定</value>
+  </data>
+  <data name="txtBonusAchievementRate" xml:space="preserve">
+    <value>業績獎賞比例</value>
+  </data>
+  <data name="txtBonusAchievementRateInPercent" xml:space="preserve">
+    <value>業績獎賞比例%</value>
+  </data>
+  <data name="txtAccountingShareholderProfitAndLossRemark1" xml:space="preserve">
+    <value>***當股東欠之過期利息大於分紅數, 即扣曬成份分紅後都係欠過期息者, 就不用考慮倍數問題, 所以 "原可得" 及 "實可得" 分紅百分比都以 "100%" 表示***</value>
+  </data>
+  <data name="txtAccountingShareholderProfitAndLossRemark2" xml:space="preserve">
+    <value>***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比為100%者, 就直接分紅數減利息數就可***</value>
+  </data>
+  <data name="txtAccountingShareholderProfitAndLossRemark3" xml:space="preserve">
+    <value>***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比小於100%者, 就要先用分紅數扣減左利息數後得出之數再作倍數% 計算***</value>
+  </data>
+  <data name="txtAchievementDividends" xml:space="preserve">
+    <value>分紅業績獎賞股數</value>
+  </data>
+  <data name="typeRLINEGRPROLLINGREPORT_Core" xml:space="preserve">
+    <value>各線轉碼報表</value>
+  </data>
+  <data name="typeRLINEGRPROLLINGREPORT_Report" xml:space="preserve">
+    <value>各線轉碼報表</value>
+  </data>
+  <data name="txtAccountingPeriod" xml:space="preserve">
+    <value>會計周期</value>
+  </data>
+  <data name="txtPeriod" xml:space="preserve">
+    <value>周期</value>
+  </data>
+  <data name="txtGrpShareholder" xml:space="preserve">
+    <value>集團股東線</value>
+  </data>
+  <data name="txtSuncity" xml:space="preserve">
+    <value>太陽城</value>
+  </data>
+  <data name="txtABRollingByComp" xml:space="preserve">
+    <value>各館A+B轉</value>
+  </data>
+  <data name="txtABPlayByComp" xml:space="preserve">
+    <value>各館A+B數</value>
+  </data>
+  <data name="txtAPlayByComp" xml:space="preserve">
+    <value>各館A數</value>
+  </data>
+  <data name="txtAPlayRollingByComp" xml:space="preserve">
+    <value>各館A轉</value>
+  </data>
+  <data name="txtBPlayByComp" xml:space="preserve">
+    <value>各館B數</value>
+  </data>
+  <data name="txtBPlayRollingByComp" xml:space="preserve">
+    <value>各館B轉</value>
+  </data>
+  <data name="txtCurrentDateBuyChip" xml:space="preserve">
+    <value>當日買碼數</value>
+  </data>
+  <data name="txtCurrentDateRolling" xml:space="preserve">
+    <value>當日轉碼</value>
+  </data>
+  <data name="txtCurrentDateWinLoss" xml:space="preserve">
+    <value>當日上下數</value>
+  </data>
+  <data name="txtCurrentMthBuyChipBal" xml:space="preserve">
+    <value>本月累計買碼數</value>
+  </data>
+  <data name="txtCurrentMthRollingBal" xml:space="preserve">
+    <value>本月累計轉碼</value>
+  </data>
+  <data name="txtCurrentMthWinLossBal" xml:space="preserve">
+    <value>本月累計上下數</value>
+  </data>
+  <data name="txtCustCheckIn" xml:space="preserve">
+    <value>到訪人次</value>
+  </data>
+  <data name="txtCustCompBuyChip" xml:space="preserve">
+    <value>場面/公務買碼數</value>
+  </data>
+  <data name="txtCustCompWinLoss" xml:space="preserve">
+    <value>場面/公務上下數</value>
+  </data>
+  <data name="txtGroupTotal" xml:space="preserve">
+    <value>集團總計</value>
   </data>
   <data name="typeAGENTMDCONTACTNOTERPT_Report" xml:space="preserve">
     <value>原跟進入場拍卡/行動碼記錄報表</value>
