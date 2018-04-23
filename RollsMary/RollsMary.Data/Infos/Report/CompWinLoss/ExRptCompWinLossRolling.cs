@@ -1621,7 +1621,7 @@ namespace RollsMary.Data.Infos.Report {
                         wDate = cl.First().wDate
                     }).ToList();
                     foreach (var _compRec in _grpCheckLastMthLst.OrderBy(o => o.wDate)) {
-                        headerCol = 2;
+                        headerCol = 3;
                         _checkinStartRowNum++;
                         _ws.Cells[_checkinStartRowNum, headerCol].Value = _compRec.wDate.Value.ToString("dd/MM/yyyy");
                         _ws.Cells[_checkinStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
