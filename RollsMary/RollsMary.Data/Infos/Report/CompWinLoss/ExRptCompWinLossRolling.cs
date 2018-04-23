@@ -97,14 +97,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region WinLoss Detail - Header
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場面/公務上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCustCompWinLoss;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -114,7 +114,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateWinLoss;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -124,7 +124,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthWinLossBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -220,7 +220,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     _tempStartRowNum++;
                     headerCol = 0;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "集團總計";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtGroupTotal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -262,14 +262,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region WinLoss Detail - Header
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場面/公務買碼數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCustCompBuyChip;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -279,7 +279,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日買碼數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateBuyChip;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -289,7 +289,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計買碼數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthBuyChipBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -429,14 +429,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region header WinLoss A
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "各館A數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtAPlayByComp;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -446,7 +446,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateWinLoss;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -456,7 +456,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthWinLossBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -587,14 +587,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region header WinLoss B
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "各館B數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtBPlayByComp;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -604,7 +604,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateWinLoss;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -614,7 +614,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthWinLossBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -745,14 +745,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region header WinLoss A+B
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "各館A+B數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtABPlayByComp;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -762,7 +762,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateWinLoss;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -772,7 +772,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計上下數";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthWinLossBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -903,14 +903,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region header Rolling A
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "各館A轉";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtAPlayRollingByComp;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateWinLoss;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -920,7 +920,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日轉碼";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateRolling;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -930,7 +930,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計轉碼";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthRollingBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1061,14 +1061,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region header Rolling A
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "各館B轉";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtBPlayRollingByComp;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1078,7 +1078,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日轉碼";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateRolling;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1088,7 +1088,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計轉碼";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthRollingBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1219,14 +1219,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region header Rolling A+B
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "各館A+B轉";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtABRollingByComp;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1236,7 +1236,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "當日轉碼";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentDateRolling;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1246,7 +1246,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "本月累計轉碼";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrentMthRollingBal;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -1370,37 +1370,37 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region WinLoss Ratio
 
-                    _tempStartRowNum+=2;
+                    _tempStartRowNum += 2;
                     headerCol = 0;
                     _tempbackColor = Color.LightYellow;
                     _tempcolBcolCbackColor = Color.LightGreen;
 
                     #region WinLoss Detail - Header
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "佔成比率%";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.global_txtPercentageSign;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
 
 
                     _tempStartRowNum++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "場館";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtQueryCounterCName;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
 
                     headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "比率%";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.global_txtPercentageSign;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
 
@@ -1422,8 +1422,9 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Value = _compRec.wName;
                         _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                         _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+
 
                         headerCol++;
                         if (_allLst.Where(x => x.wType == "WL_RATIO" && x.wCompNo == _compRec.wCompNo).Any()) {
@@ -1434,16 +1435,92 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                         _ws.Cells[_tempStartRowNum, headerCol].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
                         _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
-
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                     }
-
+                    if (_grpRatioCompLst.Any()) {
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol - 1].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    }
                     _tempStartRowNum++;
                     #endregion Details Ratio - Data
 
                     #endregion WinLoss Ratio
 
+                    #region Currency - Used
+
+                    _tempStartRowNum += 2;
+                    headerCol = 0;
+                    _tempbackColor = Color.LightYellow;
+                    _tempcolBcolCbackColor = Color.LightGreen;
+
+                    #region Currency - Header
+                    _tempStartSectionRowNum = _tempStartRowNum;
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCurrency;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
+
+
+                    _tempStartRowNum++;
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.global_txtCurrCode;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
+
+                    headerCol++;
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtHKDFxRate;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
+
+                    #endregion Currency - Header
+
+                    #region Currency - Data
+
+                    foreach (GetRptCompWinLossRollingTranResult _rec in _allLst.Where(x => x.wType == "CURRENCY").ToList().OrderBy(o => o.wCode)) {
+                        headerCol = 0;
+                        _tempStartRowNum++;
+
+                        _ws.Cells[_tempStartRowNum, headerCol].Value = _rec.wCode;
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        //_ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+
+                        headerCol++;
+                        _ws.Cells[_tempStartRowNum, headerCol].Value = _rec.wAmount;
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.NumberFormat = "_(* #,##0.0#####_);_(* (#,##0.0#####);_(* -_);_(@_)";
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                        //_ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+
+                        headerCol++;
+                        _ws.Cells[_tempStartRowNum, headerCol].Value = !string.IsNullOrEmpty(_rec.wName) ? ("(" + _rec.wName + ")") : "";
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        // _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
+                        // _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
+                        // _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+
+                    }
+                    _ws.Cells[_tempStartRowNum, headerCol - 1].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol - 2].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+
+                    _tempStartRowNum++;
+                    #endregion Currency - Data
+
+                    #endregion Currency
 
                     #region Check In 
 
@@ -1454,7 +1531,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     #region Check In - Header
                     _tempStartSectionRowNum = _tempStartRowNum;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "入埸人次";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.txtCustCheckIn;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Yellow);
@@ -1462,43 +1539,43 @@ namespace RollsMary.Data.Infos.Report {
 
                     _tempStartRowNum++;
 
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "日期";
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
-
-                    headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "人次";
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.wDate;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
+
+                    headerCol++;
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.wNumberOfPeople;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
-                    headerCol +=2;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "日期";
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
-
-                    headerCol++;
-                    _ws.Cells[_tempStartRowNum, headerCol].Value = "人次";
+                    headerCol += 2;
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.wDate;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
+
+                    headerCol++;
+                    _ws.Cells[_tempStartRowNum, headerCol].Value = Lang.wNumberOfPeople;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                    _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
                     _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
 
 
@@ -1508,18 +1585,18 @@ namespace RollsMary.Data.Infos.Report {
 
                     var _grpCheckCurMthLst = _allLst.Where(x => x.wType == "CHECKIN_CURRENTMTH").ToList().GroupBy(x => new { x.wDate })
                     .Select(cl => new {
-                        wDate = cl.First().wDate                        
+                        wDate = cl.First().wDate
                     }).ToList();
 
-                    int _checkinStartRowNum= _tempStartRowNum;
+                    int _checkinStartRowNum = _tempStartRowNum;
                     foreach (var _compRec in _grpCheckCurMthLst.OrderBy(o => o.wDate)) {
                         headerCol = 0;
                         _tempStartRowNum++;
                         _ws.Cells[_tempStartRowNum, headerCol].Value = _compRec.wDate.Value.ToString("dd/MM/yyyy");
                         _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);                    
 
                         headerCol++;
                         if (_allLst.Where(x => x.wType == "CHECKIN_CURRENTMTH" && x.wDate == _compRec.wDate).Any()) {
@@ -1530,9 +1607,13 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                         _ws.Cells[_tempStartRowNum, headerCol].Style.NumberFormat = "_(* #,##0_);_(* (#,##0);_(* -_);_(@_)";
                         _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
 
+                    }
+                    if (_grpCheckCurMthLst.Any()) {
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol - 1].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                     }
 
                     var _grpCheckLastMthLst = _allLst.Where(x => x.wType == "CHECKIN_LASTMTH").ToList().GroupBy(x => new { x.wDate })
@@ -1545,8 +1626,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_checkinStartRowNum, headerCol].Value = _compRec.wDate.Value.ToString("dd/MM/yyyy");
                         _ws.Cells[_checkinStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells[_checkinStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
-                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
 
                         headerCol++;
                         if (_allLst.Where(x => x.wType == "CHECKIN_LASTMTH" && x.wDate == _compRec.wDate).Any()) {
@@ -1557,15 +1638,22 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_checkinStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                         _ws.Cells[_checkinStartRowNum, headerCol].Style.NumberFormat = "_(* #,##0_);_(* (#,##0);_(* -_);_(@_)";
                         _ws.Cells[_checkinStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempcolBcolCbackColor, _tempcolBcolCbackColor);
-                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Dotted);
-                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
+                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
 
+                    }
+                    if (_grpCheckLastMthLst.Any()) {
+                        _ws.Cells[_checkinStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_checkinStartRowNum, headerCol - 1].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                     }
 
                     _tempStartRowNum++;
                     #endregion Check In - Data
 
                     #endregion Check In
+
+
+
 
 
                     __excel.Worksheets[0].Delete();

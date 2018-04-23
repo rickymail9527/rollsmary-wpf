@@ -26323,4 +26323,52 @@
   <data name="txtSuncity" xml:space="preserve">
     <value>太陽城</value>
   </data>
+  <data name="txtABRollingByComp" xml:space="preserve">
+    <value>各館A+B轉</value>
+  </data>
+  <data name="txtABPlayByComp" xml:space="preserve">
+    <value>各館A+B數</value>
+  </data>
+  <data name="txtAPlayByComp" xml:space="preserve">
+    <value>各館A數</value>
+  </data>
+  <data name="txtAPlayRollingByComp" xml:space="preserve">
+    <value>各館A轉</value>
+  </data>
+  <data name="txtBPlayByComp" xml:space="preserve">
+    <value>各館B數</value>
+  </data>
+  <data name="txtBPlayRollingByComp" xml:space="preserve">
+    <value>各館B轉</value>
+  </data>
+  <data name="txtCurrentDateBuyChip" xml:space="preserve">
+    <value>當日買碼數</value>
+  </data>
+  <data name="txtCurrentDateRolling" xml:space="preserve">
+    <value>當日轉碼</value>
+  </data>
+  <data name="txtCurrentDateWinLoss" xml:space="preserve">
+    <value>當日上下數</value>
+  </data>
+  <data name="txtCurrentMthBuyChipBal" xml:space="preserve">
+    <value>本月累計買碼數</value>
+  </data>
+  <data name="txtCurrentMthRollingBal" xml:space="preserve">
+    <value>本月累計轉碼</value>
+  </data>
+  <data name="txtCurrentMthWinLossBal" xml:space="preserve">
+    <value>本月累計上下數</value>
+  </data>
+  <data name="txtCustCheckIn" xml:space="preserve">
+    <value>到訪人次</value>
+  </data>
+  <data name="txtCustCompBuyChip" xml:space="preserve">
+    <value>場面/公務買碼數</value>
+  </data>
+  <data name="txtCustCompWinLoss" xml:space="preserve">
+    <value>場面/公務上下數</value>
+  </data>
+  <data name="txtGroupTotal" xml:space="preserve">
+    <value>集團總計</value>
+  </data>
 </root>
