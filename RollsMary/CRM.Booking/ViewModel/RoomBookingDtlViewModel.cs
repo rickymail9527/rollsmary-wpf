@@ -1403,13 +1403,15 @@ namespace CRM.Booking.ViewModel {
                     RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
                     LoginInfo.wCName, LoginInfo.wUserId);
 
+                ModelBase _param = new ModelBase() {
+                    bActionType = ActionType.INSERT,
+                    bData = _taskSheet
+                };
+
                 flag = CreatePopup("CRM.Share.dll",
                                     "CRM.Share.View.Popup.PopupTaskSheetView",
                                     "",
-                                    new ModelBase() {
-                                        bActionType = ActionType.INSERT,
-                                        bData = _taskSheet
-                                    },
+                                    _param,
                                     false,
                                     ActionType.INSERT);
                 if (flag) {
@@ -1417,47 +1419,53 @@ namespace CRM.Booking.ViewModel {
                     IsCounterKeyVisible = false;
                     wHasStaffGetKey = RoomBookingDetailsResultData.wHasStaffGetKey = 'Y';
 
-                    Run_SaveCommand();
+                    var _result = _param.bData as GetTaskSheetResult;
+                    if (_result?.wUpdBy > 0) {
+                        // Update this.BookingResult
+                        this.SetRoomBookingDetailObject();
+                        // Save RF Result
+                        this.SaveRoomBookingResults(_result.wUpdBy, () => {
+                            //Send sms
+                            List<RollsMary.Share.Models.SMS.SetSMSModel> smsModelList = new List<RollsMary.Share.Models.SMS.SetSMSModel>();
+                            RollsMary.Share.Models.SMS.SetSMSModel _smsModel = new RollsMary.Share.Models.SMS.SetSMSModel();
+                            _smsModel.RowID = RoomBookingDetailsResultData.RowID;                  // Must be a key
+                                                                                                   /*
+                                                                                                   _smsModel.SMSType = (RoomBookingDetailsResultData.wGetKeyMethodCode == "1" && (RoomBookingDetailsResultData.IsExtension ?? false)) ? SMSTemplateType.SMS_CRM_ROOMBOOKING_EXTCOUNTERCOLLECTKEY :
+                                                                                                                       (RoomBookingDetailsResultData.wGetKeyMethodCode == "2" && (RoomBookingDetailsResultData.IsExtension ?? false)) ? SMSTemplateType.SMS_CRM_ROOMBOOKING_EXTHOTELCOLLECTKEY :
+                                                                                                                       RoomBookingDetailsResultData.wGetKeyMethodCode == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY :
+                                                                                                                       RoomBookingDetailsResultData.wGetKeyMethodCode == "2" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY :
+                                                                                                                       (RoomBookingDetailsResultData.wGetKeyMethodCode == "" && (RoomBookingDetailsResultData.IsExtension ?? false)) ? SMSTemplateType.SMS_CRM_ROOMBOOKING_EXTCOUNTERCOLLECTKEY :
+                                                                                                                       SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY;
+                                                                                                   */
+                                                                                                   //_smsModel.SMSType = RoomBookingDetailsResultData.wGetKeyMethodCode == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY : SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY;
+                            _smsModel.SMSType = SMSTemplateType.SMS_CRM_ROOMBOOKING_COLLECTKEY;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+                            //_smsModel.pUpdBy = LoginInfo.wUserRid;
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                            _smsModel.pNotSendSMS = true;
+                            _smsModel.pPreviewMode = true;
+                            _smsModel.pRowIDList = (new List<long>() { RoomBookingDetailsResultData.RowID });
 
-                    //Send sms
-                    List<RollsMary.Share.Models.SMS.SetSMSModel> smsModelList = new List<RollsMary.Share.Models.SMS.SetSMSModel>();
-                    RollsMary.Share.Models.SMS.SetSMSModel _smsModel = new RollsMary.Share.Models.SMS.SetSMSModel();
-                    _smsModel.RowID = RoomBookingDetailsResultData.RowID;                  // Must be a key
-                                                                                           /*
-                                                                                           _smsModel.SMSType = (RoomBookingDetailsResultData.wGetKeyMethodCode == "1" && (RoomBookingDetailsResultData.IsExtension ?? false)) ? SMSTemplateType.SMS_CRM_ROOMBOOKING_EXTCOUNTERCOLLECTKEY :
-                                                                                                               (RoomBookingDetailsResultData.wGetKeyMethodCode == "2" && (RoomBookingDetailsResultData.IsExtension ?? false)) ? SMSTemplateType.SMS_CRM_ROOMBOOKING_EXTHOTELCOLLECTKEY :
-                                                                                                               RoomBookingDetailsResultData.wGetKeyMethodCode == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY :
-                                                                                                               RoomBookingDetailsResultData.wGetKeyMethodCode == "2" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY :
-                                                                                                               (RoomBookingDetailsResultData.wGetKeyMethodCode == "" && (RoomBookingDetailsResultData.IsExtension ?? false)) ? SMSTemplateType.SMS_CRM_ROOMBOOKING_EXTCOUNTERCOLLECTKEY :
-                                                                                                               SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY;
-                                                                                           */
-                                                                                           //_smsModel.SMSType = RoomBookingDetailsResultData.wGetKeyMethodCode == "1" ? SMSTemplateType.SMS_CRM_ROOMBOOKING_COUNTERCOLLECTKEY : SMSTemplateType.SMS_CRM_ROOMBOOKING_HOTELCOLLECTKEY;
-                    _smsModel.SMSType = SMSTemplateType.SMS_CRM_ROOMBOOKING_COLLECTKEY;
-                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                    _smsModel.ActionType = 'I';
-                    //_smsModel.pUpdBy = LoginInfo.wUserRid;
-                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                    _smsModel.pNotSendSMS = true;
-                    _smsModel.pPreviewMode = true;
-                    _smsModel.pRowIDList = (new List<long>() { RoomBookingDetailsResultData.RowID });
+                            // ┬ 放纳矗ボ
+                            try {
+                                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                                    //bData = _smsModel,
+                                    bPageActionType = _smsModel.SMSType,
+                                    bRowID = RoomBookingDetailsResultData.RowID,
+                                    bRefNo = "SMS_CRM_ROOMBOOKING",
+                                    bGuid = __nonceGuid
+                                }, true);
+                            } catch (Exception ex) {
+                                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
+                            }
 
-                    // ┬ 放纳矗ボ
-                    try {
-                        CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                            //bData = _smsModel,
-                            bPageActionType = _smsModel.SMSType,
-                            bRowID = RoomBookingDetailsResultData.RowID,
-                            bRefNo = "SMS_CRM_ROOMBOOKING",
-                            bGuid = __nonceGuid
-                        }, true);
-                    } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
+                            //load uc tasksheet
+                            TaskSheetLstRt.pRelatedRid = 0;
+                            TaskSheetLstRt.pRelatedRid = RoomBookingDetailsResultData.RowID;
+                            TaskSheetLstRt.pRelatedType = "eBookingRoom";
+                        });
                     }
-
-                    //load uc tasksheet
-                    TaskSheetLstRt.pRelatedRid = 0;
-                    TaskSheetLstRt.pRelatedRid = RoomBookingDetailsResultData.RowID;
-                    TaskSheetLstRt.pRelatedType = "eBookingRoom";
                 }
             }
 
@@ -1488,16 +1496,19 @@ namespace CRM.Booking.ViewModel {
                    Lang.txtClientCollectKeyRemark,
                    RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
                    LoginInfo.wCName, LoginInfo.wUserId);
+
+                ModelBase _param = new ModelBase() {
+                    bActionType = ActionType.INSERT,
+                    bData = _taskSheet,
+                    bPageActionType = "CLIENT"
+                };
+
                 flag = CreatePopup("CRM.Share.dll",
-                                    "CRM.Share.View.Popup.PopupTaskSheetView",
-                                    "",
-                                    new ModelBase() {
-                                        bActionType = ActionType.INSERT,
-                                        bData = _taskSheet,
-                                        bPageActionType = "CLIENT"
-                                    },
-                                    false,
-                                    ActionType.INSERT);
+                                      "CRM.Share.View.Popup.PopupTaskSheetView",
+                                      "",
+                                      _param,
+                                      false,
+                                      ActionType.INSERT);
                 if (flag) {
                     IsCounterKeyVisible = true;
                     wHasClientGetKey = RoomBookingDetailsResultData.wHasClientGetKey = 'Y';
@@ -1505,12 +1516,18 @@ namespace CRM.Booking.ViewModel {
                         Status = "CI";
                     RoomBookingDetailsResultData.wBookingStatus = Status;
 
-                    Run_SaveCommand();
-
-                    //load uc tasksheet
-                    TaskSheetLstRt.pRelatedRid = 0;
-                    TaskSheetLstRt.pRelatedRid = RoomBookingDetailsResultData.RowID;
-                    TaskSheetLstRt.pRelatedType = "eBookingRoom";
+                    var _result = _param.bData as GetTaskSheetResult;
+                    if (_result?.wUpdBy > 0) {
+                        // Update this.BookingResult
+                        this.SetRoomBookingDetailObject();
+                        // Save RF Result
+                        this.SaveRoomBookingResults(_result.wUpdBy, () => {
+                            //load uc tasksheet
+                            TaskSheetLstRt.pRelatedRid = 0;
+                            TaskSheetLstRt.pRelatedRid = RoomBookingDetailsResultData.RowID;
+                            TaskSheetLstRt.pRelatedType = "eBookingRoom";
+                        });
+                    }
                 }
             }
             return flag;
@@ -1543,7 +1560,6 @@ namespace CRM.Booking.ViewModel {
                     if (result?.wUpdBy > 0) {
                         // Update this.BookingResult
                         this.SetRoomBookingDetailObject();
-
                         // Save RF Result
                         this.SaveRoomBookingResults(result.wUpdBy);
                     }
@@ -2196,11 +2212,10 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async void SaveRoomBookingResults(long pUpdBy) {
+        private async void SaveRoomBookingResults(long pUpdBy, Action callback = null) {
             try {
-
                 // 如果沒有經手人，拋出異常
-                if (pUpdBy <= 0)
+                if (pUpdBy < 0)
                     throw new ArgumentException(Lang.global_msgMissActionCode);
 
                 this.IsBusy = true;
@@ -2208,6 +2223,7 @@ namespace CRM.Booking.ViewModel {
                     return;
                 // 获取扣數櫃台的貨幣
                 string _currCode = this.GetDebitCounterCurrrCode(BookingResultData.wDebitCounterRid);
+
                 RoomBookingDetailsResultData.wCurrCode = _currCode;
                 HotelCheckInListData.Foreach(item => {
                     item.wCurrCode = _currCode;
@@ -2317,7 +2333,6 @@ namespace CRM.Booking.ViewModel {
                                     }
                                 }
                             }
-
                             base.Run_CloseCommand();
                         } else {
                             ParamIn.bActionType = ActionType.UPDATE;
@@ -2460,8 +2475,12 @@ namespace CRM.Booking.ViewModel {
                     }
 
                     this.IsBookingInProcess = (RoomBookingDetailsResultData?.wBookingStatus ?? "P") == "P";
+
+                    callback?.Invoke();
+
                 }
             } catch (Exception ex) {
+                string s = ex.Message;
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Room Details", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 this.IsDirty = false;
