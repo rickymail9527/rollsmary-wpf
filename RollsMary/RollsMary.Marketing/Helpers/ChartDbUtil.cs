@@ -784,6 +784,7 @@ namespace RollsMary.Marketing.Helpers {
                             wBarDesc = string.Format("{0}{1}", Convert.ToInt32(s.wGroupAgentCnt ?? 0).ToString(), Lang.txtMDChartGroupOtherCnt_AgentCnt),
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            wGroupTypeCode2 = (s.wGroupCode ?? "").ToUpper(),
                             wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
