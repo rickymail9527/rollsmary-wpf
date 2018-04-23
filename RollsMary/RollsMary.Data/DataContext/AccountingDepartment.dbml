@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="AccountingDepartmentDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spa.SetAccountingIncome" Method="SetAccountingIncome">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetAccountingIncomeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetAccountingCondition" Method="SetAccountingCondition">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetAccountingConditionResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingAgentShare" Method="GetAccountingAgentShare">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAccountingAgentShareResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingCondition" Method="GetAccountingCondition">
+    <Parameter Name="pQueryType" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pEffectYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pExpiryYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAccountingConditionResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wQueryType" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wQueryCase" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wQueryValue" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wQueryDataType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wResultParamName" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wResultValue" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wResultDataType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpiryYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingConditionLst" Method="GetAccountingConditionLst">
+    <Parameter Name="pQueryType" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pEffectYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pExpiryYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAccountingConditionLstResult">
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpiryYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingIncome" Method="GetAccountingIncome">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pIsReport" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAccountingIncomeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wSortSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingIncomeItemRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingIncomeItemCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingIncomeItemType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingIncomeItemGroup" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(18,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingIncomeItem" Method="GetAccountingIncomeItem">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAccountingIncomeItemResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wGroup" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingIncomeLst" Method="GetAccountingIncomeLst">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAccountingIncomeLstResult">
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingMiscItem" Method="GetAccountingMiscItem">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAccountingMiscItemResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingMiscLst" Method="GetAccountingMiscLst">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAccountingMiscLstResult">
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingMiscLstByGrp" Method="GetAccountingMiscLstByGrp">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAccountingMiscLstByGrpResult">
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetAccountingMisc" Method="SetAccountingMisc">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetAccountingMiscResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingMisc" Method="GetAccountingMisc">
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pIsReport" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAccountingMiscResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(105)" CanBeNull="true" />
+      <Column Name="wSortSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingMiscItemRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingMiscItemCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingMiscItemCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountingMiscItemType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(18,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAccountingIncomeLstByGrp" Method="GetAccountingIncomeLstByGrp">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pGroup" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAccountingIncomeLstByGrpResult">
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
