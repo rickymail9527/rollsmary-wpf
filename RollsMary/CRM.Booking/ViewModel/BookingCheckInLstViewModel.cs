@@ -221,6 +221,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -240,6 +241,7 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
+            this.SetDateCustomQuery();
 
         }
 
@@ -587,6 +589,20 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGCHECKINLST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGCHECKINLST_TODAY") {
+                SearchPanelVM.UcDate2VM.wDate = DateTime.Now;
+            }
+        }
 
         private SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
@@ -844,8 +860,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

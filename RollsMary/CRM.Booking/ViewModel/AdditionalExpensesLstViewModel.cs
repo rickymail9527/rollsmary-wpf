@@ -204,6 +204,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -219,6 +220,7 @@ namespace CRM.Booking.ViewModel {
             SearchPanelVM?.Reset();
 
             this.ResetCustomQuery();
+            this.SetDateCustomQuery();
         }
 
         public override void Run_SearchCommand() {
@@ -729,10 +731,6 @@ namespace CRM.Booking.ViewModel {
             __toDebitDtKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "ADDITIONALEXPENSESLST_TODAY") {
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-                }
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
                 __expenseSubTypeKey = long.Parse(SearchPanelVM.UcList5VM.Key ?? "0");
                 __expenseTypeKey = long.Parse(SearchPanelVM.UcList4VM.Key ?? "0");
@@ -751,6 +749,12 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList1VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }); });
 
                 SearchPanelVM.UcList6VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = item.Key }); });
+            }
+        }
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "ADDITIONALEXPENSESLST_TODAY") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
             }
         }
 
@@ -814,8 +818,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

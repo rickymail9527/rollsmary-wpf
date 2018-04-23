@@ -241,6 +241,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -259,6 +260,7 @@ namespace CRM.Booking.ViewModel {
             SearchPanelVM.Reset();
 
             this.ResetCustomQuery();
+            this.SetDateCustomQuery();
         }
 
         public override void Run_SearchCommand() {
@@ -931,10 +933,6 @@ namespace CRM.Booking.ViewModel {
             __waivedKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-                }
                 __classCdKey = SearchPanelVM.UcList7VM.Key;
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
                 __followUpDeptCodeKey = SearchPanelVM.UcList4VM.Key;
@@ -981,7 +979,12 @@ namespace CRM.Booking.ViewModel {
                     __isTicketCollectedKey = "false";
             }
         }
-
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
+        }
         #region Custom Query
         private void SetCustomQuery() {
             CustomQueryData.VisibleColumn = new Option();
@@ -1043,8 +1046,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }

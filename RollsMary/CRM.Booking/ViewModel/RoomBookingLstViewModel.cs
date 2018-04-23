@@ -237,6 +237,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -257,6 +258,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
+            this.SetDateCustomQuery();
         }
 
         public override bool Before_SearchCommand() {
@@ -596,12 +598,6 @@ namespace CRM.Booking.ViewModel {
             __warmReminderSMS = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYCHECKIN" || SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_KEYNOTDELIVERED" || SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_KEYNOTDELIVEREDTOCUSTOMER") {
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-                }
-                if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYDUEOUT")
-                    SearchPanelVM.UcDateVM.wDate = DateTime.Now;
                 __refNoKey = SearchPanelVM.wText1;
                 __assBookerTel = SearchPanelVM.wText2;
                 __confirmationNo = SearchPanelVM.wText4;
@@ -648,6 +644,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYCHECKIN" || SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_KEYNOTDELIVERED" || SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_KEYNOTDELIVEREDTOCUSTOMER") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYDUEOUT")
+                SearchPanelVM.UcDateVM.wDate = DateTime.Now;
+        }
         private SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
                 SearchPanelModel = new List<SearchPanelModel>(),
@@ -961,8 +965,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

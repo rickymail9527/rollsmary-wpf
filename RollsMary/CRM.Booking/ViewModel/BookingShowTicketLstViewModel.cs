@@ -223,6 +223,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -242,6 +243,7 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
 
+            this.SetDateCustomQuery();
             Run_Base_Command(CommandLst.SearchCommand);
             #endregion Custom Query
         }
@@ -550,14 +552,6 @@ namespace CRM.Booking.ViewModel {
             __toShowDtKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGSHOWTICKETLST_TODAYBOOKING") {
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-                }
-                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGSHOWTICKETLST_NOTICKET") {
-                    SearchPanelVM.UcDateTimePeriod2VM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriod2VM.wToDate = DateTime.Now;
-                }
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
                 __followUpDeptCodeKey = SearchPanelVM.UcList6VM.Key;
                 __haveTicketKey = char.Parse(SearchPanelVM.UcList1VM.Key == "" ? " " : SearchPanelVM.UcList1VM.Key);
@@ -597,6 +591,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGSHOWTICKETLST_TODAYBOOKING") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGSHOWTICKETLST_NOTICKET") {
+                SearchPanelVM.UcDateTimePeriod2VM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriod2VM.wToDate = DateTime.Now;
+            }
+        }
         private async Task LoadVoucher(long pBookingRid) {
             var _rt = new GeteVoucherRt() {
                 pwBookingRid = pBookingRid,
@@ -932,8 +936,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

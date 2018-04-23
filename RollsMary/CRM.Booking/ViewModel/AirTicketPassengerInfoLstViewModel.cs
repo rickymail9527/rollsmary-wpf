@@ -223,6 +223,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -241,6 +242,7 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion
+            SetDateCustomQuery();
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
@@ -331,8 +333,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -420,18 +423,6 @@ namespace CRM.Booking.ViewModel {
             __toDebitDtKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_CURRENTMONTH") {
-                    double _tmpDoubleVal, _tmpDoubleVal2;
-                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
-                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
-                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
-
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
-                }
-                if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_TOMORROWSETOFF") {
-                    SearchPanelVM.UcDate3VM.wDate = DateTime.Now.AddDays(1);
-                }
                 __arrivalAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB1?.Key ?? "0");
                 __arrivalnDepartAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB3?.Key ?? "0");
                 __classCdKey = SearchPanelVM.UcList6VM.Key;
@@ -478,6 +469,20 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 SearchPanelVM.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).Foreach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+            }
+        }
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_TOMORROWSETOFF") {
+                SearchPanelVM.UcDate3VM.wDate = DateTime.Now.AddDays(1);
             }
         }
 

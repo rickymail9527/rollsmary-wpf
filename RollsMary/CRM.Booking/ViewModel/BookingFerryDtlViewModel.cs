@@ -2155,7 +2155,8 @@ namespace CRM.Booking.ViewModel {
                     }
 
                     var _setPassengerTravelDocLst = new List<SetPassengerTravelDocResult>();
-                    _setPassengerTravelDocLst.AddRange(this.__setPassengerTravelDocLst?.Where(item => item.wSeqNo == pResult.wPassengerSeqNo));
+                    if (__setPassengerTravelDocLst != null)
+                        _setPassengerTravelDocLst.AddRange(this.__setPassengerTravelDocLst?.Where(item => item.wSeqNo == pResult.wPassengerSeqNo));
 
                     _ucPassengerInfo.SetPassengerTravelDocResult = _setPassengerTravelDocLst;
                 }
