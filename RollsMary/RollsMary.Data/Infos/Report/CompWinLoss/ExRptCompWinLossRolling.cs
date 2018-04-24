@@ -1289,7 +1289,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
 
                         headerCol++;
-                        if (_allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode =="AB" && x.wCompNo == _compRec.wCompNo).Any()) {
+                        if (_allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "AB" && x.wCompNo == _compRec.wCompNo).Any()) {
                             _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "AB" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
                         } else {
                             _ws.Cells[_tempStartRowNum, headerCol].Value = 0;
@@ -1514,8 +1514,10 @@ namespace RollsMary.Data.Infos.Report {
                         // _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
 
                     }
-                    _ws.Cells[_tempStartRowNum, headerCol - 1].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
-                    _ws.Cells[_tempStartRowNum, headerCol - 2].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    if (_allLst.Where(x => x.wType == "CURRENCY").Any()) {
+                        _ws.Cells[_tempStartRowNum, headerCol - 1].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                        _ws.Cells[_tempStartRowNum, headerCol - 2].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
+                    }
 
                     _tempStartRowNum++;
                     #endregion Currency - Data
@@ -1596,7 +1598,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells[_tempStartRowNum, headerCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _tempbackColor, _tempbackColor);
                         _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
-                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);                    
+                        _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Thin);
 
                         headerCol++;
                         if (_allLst.Where(x => x.wType == "CHECKIN_CURRENTMTH" && x.wDate == _compRec.wDate).Any()) {
