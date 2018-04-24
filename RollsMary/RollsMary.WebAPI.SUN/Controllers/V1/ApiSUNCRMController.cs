@@ -1,25 +1,27 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using RollsMary.Data.Infos.WebApi;
+﻿using Newtonsoft.Json;
+//using RollsMary.Data.DataContext.WebApiContext;
+//using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Configuration;
 using System.Data.Linq;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
-using System.Xml.Linq;
+using RollsMary.WebAPI.SUN.Service;
+using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
+using RollsMary.WebAPI.SUN.Models.RequestModels;
 
-namespace RollsMary.WebAPI.SUN.Controllers.V1 {
-    public class ApiSUNCRMController : ApiController {
+namespace RollsMary.WebAPI.SUN.Controllers.V1
+{
+    public class ApiSUNCRMController : ApiController
+    {
         WebApiInfo _webApiInfo = new WebApiInfo();
         private string __errMsg = string.Empty;
         private int? __errNo = 0;
@@ -30,15 +32,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         private string Success = "SUCCESS";
         private string Error = "ERROR";
         private string __logStringFormat = "Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_codein: {4}";
-        public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
-        public SUNCRMDataContext _dc = new SUNCRMDataContext(__cs);
-        public SUNCRMDataContext _dc1 = new SUNCRMDataContext(__cs);
-        public SUNCRMDataContext _dc2 = new SUNCRMDataContext(__cs);
-        public SUNCRMDataContext _dc3 = new SUNCRMDataContext(__cs);
-
 
         [HttpPost]
-        public string GetVersion() {
+        public string GetVersion()
+        {
 
             return "V1";
 
@@ -47,7 +44,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.0 GetUsr
 
         [HttpPost]//1.0 GetUsr
-        public GetUsrModel GetUsr(string wActionCode, string wADAccount) {
+        public GetUsrModel GetUsr(string wActionCode, string wADAccount)
+        {
 
             GetUsrModel _rtn = new GetUsrModel() { wResult = "false" };
             List<SUNCRM_GetUsrResult> _list = new List<SUNCRM_GetUsrResult>();
@@ -60,29 +58,35 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
             _symCrpt.Salt = Share.Resources.DbLang.wSalt;
 
-            try {
+            try
+            {
                 //checking parameters
-                if (string.IsNullOrEmpty(wActionCode)) {
+                if (string.IsNullOrEmpty(wActionCode))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: wActionCode; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetUsr(_symCrpt.Encrypt(wActionCode)).ToList();
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetUsr(_symCrpt.Encrypt(wActionCode), ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wCName = _list.FirstOrDefault().wCName;
                         _rtn.wUsrId = _list.FirstOrDefault().wUsrId;
                         _rtn.wResult = _list.FirstOrDefault().has_permission;
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -99,7 +103,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.1 GetAgentcodein
 
         [HttpPost]//1.1 GetAgentcodein
-        public AgentcodeInLstModel GetAgentcodein(string token, string user_id, string agent_query_key) {
+        public AgentcodeInLstModel GetAgentcodein(string token, string user_id, string agent_query_key)
+        {
 
             AgentcodeInLstModel _rtn = new AgentcodeInLstModel();
             List<SUNCRM_GetAgentCodeInResult> _list = new List<SUNCRM_GetAgentCodeInResult>();
@@ -108,26 +113,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_query_key)) {
+                if (String.IsNullOrEmpty(agent_query_key))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_query_key; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentCodeIn(agent_query_key, user_id, "Y").ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentCodeIn(agent_query_key, user_id, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    foreach (SUNCRM_GetAgentCodeInResult _m in _list) {
-                        _rtn.agent_list.Add(new AgentcodeInLst() {
+                    foreach (SUNCRM_GetAgentCodeInResult _m in _list)
+                    {
+                        _rtn.agent_list.Add(new AgentcodeInLst()
+                        {
                             wAgentCodeIn = _m.wAgentCodeIn,
                             wAgentCode_Display = _m.wAgentCode_Display,
                             wCName = _m.wCName,
@@ -138,7 +146,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -152,7 +162,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.2 GetAgentProfile
         [HttpPost]//1.2 GetAgentProfile
-        public GetAgentProfileModel GetAgentProfile(string token, string user_id, string agent_codein) {
+        public GetAgentProfileModel GetAgentProfile(string token, string user_id, string agent_codein)
+        {
             GetAgentProfileModel _rtn = new GetAgentProfileModel();
             List<SUNCRM_GetAgentProfileResult> SUNCRM_GetAgentProfileResultLst = new List<SUNCRM_GetAgentProfileResult>();
 
@@ -160,27 +171,30 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
 
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    SUNCRM_GetAgentProfileResultLst = _dc.SUNCRM_GetAgentProfile(agent_codein).ToList();
-
-
-                    if (SUNCRM_GetAgentProfileResultLst == null || SUNCRM_GetAgentProfileResultLst.Count() == 0) {
+                if (_isValid)
+                {
+                    SUNCRM_GetAgentProfileResultLst = _webApiInfo.SUNCRM_GetAgentProfile(agent_codein, ref __errMsg);
+                    if (SUNCRM_GetAgentProfileResultLst == null || SUNCRM_GetAgentProfileResultLst.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    foreach (SUNCRM_GetAgentProfileResult _m in SUNCRM_GetAgentProfileResultLst) {
+                    foreach (SUNCRM_GetAgentProfileResult _m in SUNCRM_GetAgentProfileResultLst)
+                    {
                         byte[] wBossPhoto = null;
-                        if (!string.IsNullOrEmpty(_m.wMDBossCodeIn)) {
+                        if (!string.IsNullOrEmpty(_m.wMDBossCodeIn))
+                        {
                             wBossPhoto = GetPhoto(Convert.ToInt64(_m.wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
                         }
 
@@ -196,11 +210,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wAgentTypeAp = _m.wAgentTypeAP == "AGENT" ? "A" : "P";
                         _rtn.wagent_type_tag = Getagent_type_tag(agent_codein);
                         _rtn.wIsDirectCreditAcc = _m.wIsDirectCreditAcc;
-                        _rtn.wSex = (char)_m.wSex;
+                        _rtn.wSex = _m.wSex.GetValueOrDefault();
                         _rtn.wlang1 = _m.wLang1;
                         _rtn.wNationality = _m.wNationality;
                         _rtn.wBirthDate = _m.wBirthDate;
-                        _rtn.wCreateDate = (DateTime)_m.wCreateDate;
+                        _rtn.wCreateDate = _m.wCreateDate.GetValueOrDefault();
                         _rtn.wIsNewRegistered = _m.wIsNewRegistered.ToString();
                         _rtn.wRelationAc = _m.wRelationAc;
                         _rtn.wLastHLDate = _m.wLastHLDate;
@@ -211,8 +225,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wIOUContractNo = _m.wIOUContractNo;
                         _rtn.wHiddenBossPhoto = wBossPhoto;
                     }
+
                 }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -223,20 +240,26 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        private byte[] GetPhoto(long pRefID, string pCatgory, string pType, int? pPageSize, int? pPageNum) {
+        private byte[] GetPhoto(long pRefID, string pCatgory, string pType, int? pPageSize, int? pPageNum)
+        {
             List<byte[]> wByteFileLst;
             byte[] wBytePhoto;
             string __errMsg = String.Empty;
-
-            List<GetDocumentByCategoryTypeResult> LstDCTR = new List<GetDocumentByCategoryTypeResult>();
-
-
-            LstDCTR = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum).ToList();
-
+            List<RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetDocumentByCategoryTypeResult> LstDCTR = _webApiInfo.GetDocumentByCategoryType(
+                new GetDocumentByCategoryTypeRt()
+                {
+                    pCategory = pCatgory,
+                    pRefRID = pRefID,
+                    pType = pType,
+                    bPageNum = pPageNum ?? 1,
+                    bPageSize = pPageSize ?? 20
+                }, ref __errMsg);
 
             wByteFileLst = new System.Collections.Generic.List<byte[]>();
-            if (LstDCTR.Count() > 0) {
-                foreach (GetDocumentByCategoryTypeResult wResult in LstDCTR) {
+            if (LstDCTR.Count() > 0)
+            {
+                foreach (RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetDocumentByCategoryTypeResult wResult in LstDCTR)
+                {
                     Binary bin = wResult.wFileData;
                     wByteFileLst.Add(bin.ToArray());
                 }
@@ -249,7 +272,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return null;
         }
 
-        private agent_level_name_tag Getagent_level_name_tag(string pAccountType) {
+        private agent_level_name_tag Getagent_level_name_tag(string pAccountType)
+        {
 
             agent_level_name_tag rtn = new agent_level_name_tag();
 
@@ -260,16 +284,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return rtn;
         }
 
-        private List<agent_type_tag> Getagent_type_tag(string pAgentCodeIn) {
+        private List<agent_type_tag> Getagent_type_tag(string pAgentCodeIn)
+        {
+            string msg = "";
             List<agent_type_tag> list = new List<Models.agent_type_tag>();
             List<SUNCRM_GetAgentType_tagsResult> rst = new List<SUNCRM_GetAgentType_tagsResult>();
+            rst = _webApiInfo.SUNCRM_GetAgentType_tags(pAgentCodeIn, ref msg).ToList();
 
-
-            rst = _dc.SUNCRM_GetAgentType_tags(pAgentCodeIn).ToList();
-
-
-            foreach (SUNCRM_GetAgentType_tagsResult _m in rst) {
-                list.Add(new agent_type_tag() {
+            foreach (SUNCRM_GetAgentType_tagsResult _m in rst)
+            {
+                list.Add(new agent_type_tag()
+                {
                     wTitle = _m.wTitle,
                     wbg_color = _m.wBGColor,
                     wtxt_color = _m.wTextColor
@@ -281,7 +306,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        private agent_identity_tag Getagent_identity_tag(string pAgentIdentity) {
+        private agent_identity_tag Getagent_identity_tag(string pAgentIdentity)
+        {
             agent_identity_tag rtn = new agent_identity_tag();
             rtn.wAccountTypeName = AgentIdentifyLst.Options.Where(w => w.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
             rtn.wbg_color = AgentIdentifyLst.ColorOptions.Where(x => x.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
@@ -290,7 +316,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        private agent_identity_detail_tag Getagent_identity_detail_tag(string pAgent_identity_dtl) {
+        private agent_identity_detail_tag Getagent_identity_detail_tag(string pAgent_identity_dtl)
+        {
             agent_identity_detail_tag rtn = new agent_identity_detail_tag();
             rtn.wAccountTypeName = AgentIdentityDtlLst.Options.Where(w => w.Key == pAgent_identity_dtl).Select(s => s.Title).FirstOrDefault() ?? "";
             rtn.wbg_color = AgentIdentityDtlLst.Options.Where(x => x.Key == pAgent_identity_dtl).Select(s => s.wDescr).FirstOrDefault() ?? "";
@@ -300,34 +327,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        private List<agent_representative_list> Getagent_representative_list(string pAgentCodeIn) {
+        private List<agent_representative_list> Getagent_representative_list(string pAgentCodeIn)
+        {
             string msg = "";
             List<agent_representative_list> list = new List<agent_representative_list>();
             List<SUNCRM_GetAgentFollowResult> rst = new List<SUNCRM_GetAgentFollowResult>();
 
 
-            rst = _dc.SUNCRM_GetAgentFollow(pAgentCodeIn).ToList();
-
-
-
-            if (rst.Count > 0) {
+            rst = _webApiInfo.SUNCRM_GetAgentFollow(pAgentCodeIn, ref msg).ToList();
+            if (rst.Count > 0)
+            {
                 var TeamDeptList = (from x in rst
-                                    select new {
+                                    select new
+                                    {
                                         wDeptRid = x.wDeptRid,
                                         wDeptName = x.wDeptName,
                                         wTeamRid = x.wTeamRid,
                                         wTeamName = x.wTeamName
                                     }).Distinct().OrderBy(x => x.wDeptRid).ThenBy(y => y.wDeptRid);
 
-                foreach (var TeamDeptitem in TeamDeptList) {
+                foreach (var TeamDeptitem in TeamDeptList)
+                {
                     List<members> memberlst = new List<members>();
                     //load member
                     foreach (SUNCRM_GetAgentFollowResult rstItem
                         in rst.Where(x => x.wDeptRid.Equals(TeamDeptitem.wDeptRid) && x.wTeamRid.Equals(TeamDeptitem.wTeamRid))
-                        ) {
+                        )
+                    {
 
 
-                        memberlst.Add(new members() {
+                        memberlst.Add(new members()
+                        {
                             wUsrCName = rstItem.wUsrCName,
                             wPhone = rstItem.wPhone,
                             wIsMainInCharge = rstItem.wIsMainInCharge,
@@ -336,7 +366,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         });
                     }
                     //Add to List
-                    list.Add(new agent_representative_list() {
+                    list.Add(new agent_representative_list()
+                    {
                         wDeptName = TeamDeptitem.wDeptName,
                         wTeamName = TeamDeptitem.wTeamName,
                         wMembers = memberlst
@@ -347,13 +378,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             return list;
+
+
+
         }
         #endregion GetAgentProfile
 
         #region 1.3 GetAgentImage
 
         [HttpPost]//1.3 GetAgentImage
-        public AgentImageModel GetAgentImage(string token, string user_id, string agent_codein) {
+        public AgentImageModel GetAgentImage(string token, string user_id, string agent_codein)
+        {
 
             AgentImageModel _rtn = new AgentImageModel();
             List<SUNCRM_GetAgentImageResult> _list = new List<SUNCRM_GetAgentImageResult>();
@@ -362,28 +397,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codeIn; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-
-                    _list = _dc.SUNCRM_GetAgentImage(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentImage(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
 
 
-                    foreach (SUNCRM_GetAgentImageResult _m in _list) {
+                    foreach (SUNCRM_GetAgentImageResult _m in _list)
+                    {
                         //_rtn.image_list.Add(new AgentImageLst() {
                         _rtn.wDocName = _m.wDocName;
                         _rtn.wFileData = _m.wFileData;
@@ -393,7 +429,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -406,7 +444,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.4 GetAgentPerformance
         [HttpPost]//1.4 GetAgentPerformance
-        public AgentPerformanceModel GetAgentPerformance(string token, string user_id, string agent_codein) {
+        public AgentPerformanceModel GetAgentPerformance(string token, string user_id, string agent_codein)
+        {
 
             AgentPerformanceModel _rtn = new AgentPerformanceModel();
             List<SUNCRM_GetAgentPerformanceResult> _list = new List<SUNCRM_GetAgentPerformanceResult>();
@@ -415,29 +454,30 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_query_key; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
+                if (_isValid)
+                {
 
-
-                    _list = _dc.SUNCRM_GetAgentPerformance(agent_codein).ToList();
-
-
-
-                    if (_list == null || _list.Count() == 0) {
+                    _list = _webApiInfo.SUNCRM_GetAgentPerformance(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
 
 
-                    foreach (SUNCRM_GetAgentPerformanceResult _m in _list) {
+                    foreach (SUNCRM_GetAgentPerformanceResult _m in _list)
+                    {
                         //_rtn.AgentPerformanceLst.Add(new AgentPerformanceLst() {
                         _rtn.wAgentCodeIn = _m.wAgentCodeIn;
                         _rtn.wmonthly_rolling_list = Getmonthly_rolling_list(agent_codein, _m.wAgentTypeAP);
@@ -457,7 +497,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -467,18 +509,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public List<monthly_rolling_list> Getmonthly_rolling_list(string pAgentCodeIn, string pAgentTypeAP) {
+        public List<monthly_rolling_list> Getmonthly_rolling_list(string pAgentCodeIn, string pAgentTypeAP)
+        {
 
             string msg = "";
             List<monthly_rolling_list> list = new List<monthly_rolling_list>();
             List<SUNCRM_GetAgentPerformance_RollingResult> rst = new List<SUNCRM_GetAgentPerformance_RollingResult>();
+            rst = _webApiInfo.SUNCRM_GetAgentPerformance_Rolling(pAgentCodeIn, pAgentTypeAP, ref msg).ToList();
 
-
-            //_list = _dc.SUNCRM_GetAgentPerformance(agent_codein).ToList();
-            rst = _dc.SUNCRM_GetAgentPerformance_Rolling(pAgentCodeIn, pAgentTypeAP).ToList();
-
-            foreach (SUNCRM_GetAgentPerformance_RollingResult _m in rst) {
-                list.Add(new monthly_rolling_list() {
+            foreach (SUNCRM_GetAgentPerformance_RollingResult _m in rst)
+            {
+                list.Add(new monthly_rolling_list()
+                {
                     wRollingHKD = _m.wRollingHKD ?? 0,
                     wYearMth = _m.wYearMth
 
@@ -492,29 +534,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion GetAgentPerformance
 
-
-
         #region 1.5 GetAgentCredit
-
-        public List<SUNCRM_GetAgentCreditResult> SUNCRM_GetAgentCredit(string pAgentCodeIn) {
-            List<SUNCRM_GetAgentCreditResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext()) {
-                result = _dc.SUNCRM_GetAgentCredit(pAgentCodeIn).ToList();
-            }
-            return result;
-        }
-
-        public List<SUNCRM_GetAgentCredit_tagsResult> SUNCRM_GetAgentCredit_tags(string pAgentCodeIn) {
-            List<SUNCRM_GetAgentCredit_tagsResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext()) {
-                result = _dc.SUNCRM_GetAgentCredit_tags(pAgentCodeIn).ToList();
-            }
-            return result;
-        }
-
-
         [HttpPost]//1.5 GetAgentCredit
-        public AgentCreditModel GetAgentCredit(string token, string user_id, string agent_codein) {
+        public AgentCreditModel GetAgentCredit(string token, string user_id, string agent_codein)
+        {
 
             AgentCreditModel _rtn = new AgentCreditModel();
             List<SUNCRM_GetAgentCreditResult> _list = new List<SUNCRM_GetAgentCreditResult>();
@@ -523,47 +546,54 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            List<SUNCRM_GetAgentCredit_tagsResult> task_SUNCRM_GetAgentCredit_tags_Result = new List<SUNCRM_GetAgentCredit_tagsResult>();
-
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-                    var task_SUNCRM_GetAgentCredit = new Task<List<SUNCRM_GetAgentCreditResult>>(() => SUNCRM_GetAgentCredit(agent_codein));
-                    var task_SUNCRM_GetAgentCredit_tags = new Task<List<SUNCRM_GetAgentCredit_tagsResult>>(() => SUNCRM_GetAgentCredit_tags(agent_codein));
+                if (_isValid)
+                {
+
+
+                    var task_SUNCRM_GetAgentCredit = new Task<List<SUNCRM_GetAgentCreditResult>>(() => _webApiInfo.SUNCRM_GetAgentCredit(agent_codein, ref __errMsg));
+                    var task_SUNCRM_GetAgentCredit_tags = new Task<List<SUNCRM_GetAgentCredit_tagsResult>>(() => _webApiInfo.SUNCRM_GetAgentCredit_tags(agent_codein, ref __errMsg));
 
                     task_SUNCRM_GetAgentCredit.Start();
                     task_SUNCRM_GetAgentCredit_tags.Start();
                     Task.WaitAll(task_SUNCRM_GetAgentCredit, task_SUNCRM_GetAgentCredit_tags);
+
                     _list = task_SUNCRM_GetAgentCredit.Result;
 
-                    task_SUNCRM_GetAgentCredit_tags_Result = task_SUNCRM_GetAgentCredit_tags.Result;
+                    if (_list == null || _list.Count() == 0)
+                    {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    foreach (SUNCRM_GetAgentCreditResult _m in _list)
+                    {
+                        _rtn.wAgentCodeIn = _m.wAgentCodeIn;
+                        _rtn.wIsHighDeposit = _m.wIsHighDeposit.ToString();
+                        _rtn.wcommission_condition_tags = Getcommission_condition_tags(_m.wCommCondition);
+                        _rtn.wTtlRealOutStanding = _m.wTtlRealOutStanding ?? 0;
+                        _rtn.wTtlRealOutStanding_N = _m.wTtlRealOutStanding_N ?? 0;
+                        _rtn.wTtlRealOutStanding_OD = _m.wTtlRealOutStanding_OD ?? 0;
+                        _rtn.wcredit_tags = Getcredit_tags(task_SUNCRM_GetAgentCredit_tags.Result);
+                        _rtn.preset_credit_amount_HKD = _m.wCreditCapitalAmt ?? 0;
+
+                    }
+
                 }
 
 
-
-                if (_list == null || _list.Count() == 0) {
-                    _rtn.Code = ErrorCode;
-                    _rtn.Message = ", Record Not Found";
-                }
-
-                foreach (SUNCRM_GetAgentCreditResult _m in _list) {
-                    _rtn.wAgentCodeIn = _m.wAgentCodeIn;
-                    _rtn.wIsHighDeposit = _m.wIsHighDeposit.ToString();
-                    _rtn.wcommission_condition_tags = Getcommission_condition_tags(_m.wCommCondition);
-                    _rtn.wTtlRealOutStanding = _m.wTtlRealOutStanding ?? 0;
-                    _rtn.wTtlRealOutStanding_N = _m.wTtlRealOutStanding_N ?? 0;
-                    _rtn.wTtlRealOutStanding_OD = _m.wTtlRealOutStanding_OD ?? 0;
-                    _rtn.wcredit_tags = Getcredit_tags(task_SUNCRM_GetAgentCredit_tags_Result);
-                    _rtn.preset_credit_amount_HKD = _m.wCreditCapitalAmt ?? 0;
-
-                }
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -573,7 +603,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public commission_condition_tags Getcommission_condition_tags(string pCommCondition) {
+        public commission_condition_tags Getcommission_condition_tags(string pCommCondition)
+        {
             commission_condition_tags lst = new commission_condition_tags();
             lst.wCommCondition = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.Title).FirstOrDefault() ?? "";
             lst.wbg_color = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.wDescr).FirstOrDefault() ?? "";
@@ -583,7 +614,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        public commission_condition_tags_v2 Getcommission_condition_tags_V2(string pCommCondition) {
+        public commission_condition_tags_v2 Getcommission_condition_tags_V2(string pCommCondition)
+        {
             commission_condition_tags_v2 lst = new commission_condition_tags_v2();
             lst.wCommCondition = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.Title).FirstOrDefault() ?? "";
             lst.wbg_color = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.wDescr).FirstOrDefault() ?? "";
@@ -593,12 +625,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        public List<credit_tags> Getcredit_tags(List<SUNCRM_GetAgentCredit_tagsResult> pRst) {
+        public List<credit_tags> Getcredit_tags(List<SUNCRM_GetAgentCredit_tagsResult> pRst)
+        {
 
             List<credit_tags> lst = new List<credit_tags>();
 
-            foreach (SUNCRM_GetAgentCredit_tagsResult _m in pRst) {
-                lst.Add(new credit_tags() {
+            foreach (SUNCRM_GetAgentCredit_tagsResult _m in pRst)
+            {
+                lst.Add(new credit_tags()
+                {
                     wTitle = _m.wTitle,
                     wbg_color = _m.wBGColor,
                     wtxt_color = _m.wTextColor
@@ -615,7 +650,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.6 GetAgentCheckin
 
         [HttpPost]//1.6 GetAgentCheckin
-        public AgentCheckinModel GetAgentCheckin(string token, string user_id, string agent_codein) {
+        public AgentCheckinModel GetAgentCheckin(string token, string user_id, string agent_codein)
+        {
 
             AgentCheckinModel _rtn = new AgentCheckinModel();
             List<SUNCRM_GetAgentCheckInResult> _list = new List<SUNCRM_GetAgentCheckInResult>();
@@ -624,26 +660,28 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentCheckIn(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentCheckIn(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
 
-                    foreach (SUNCRM_GetAgentCheckInResult _m in _list) {
+                    foreach (SUNCRM_GetAgentCheckInResult _m in _list)
+                    {
 
                         _rtn.wAgentCodeIn = _m.wAgentCodeIn;
                         _rtn.wActivePeriodInDays = _m.wActivePeriodInDays ?? 0;
@@ -655,7 +693,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -665,17 +705,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public List<checkin_status_tags> Getcheckin_status_tags(string pAgentCodeIn) {
+        public List<checkin_status_tags> Getcheckin_status_tags(string pAgentCodeIn)
+        {
             string msg = "";
             List<checkin_status_tags> lst = new List<checkin_status_tags>();
             List<SUNCRM_GetAgentCheckIn_tagsResult> rst = new List<SUNCRM_GetAgentCheckIn_tagsResult>();
+            rst = _webApiInfo.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn, ref msg).ToList();
 
-            rst = _dc.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn).ToList();
+            foreach (SUNCRM_GetAgentCheckIn_tagsResult _m in rst)
+            {
 
-
-            foreach (SUNCRM_GetAgentCheckIn_tagsResult _m in rst) {
-
-                lst.Add(new checkin_status_tags() {
+                lst.Add(new checkin_status_tags()
+                {
                     wTitle = _m.wTitle,
                     wBGColor = _m.wBGColor,
                     wTextColor = _m.wTextColor
@@ -693,7 +734,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.7 GetAgentGamingProducts
 
         [HttpPost]//1.7 GetAgentGamingProducts
-        public GetAgentGamingProductsModel GetAgentGamingProducts(string token, string user_id, string agent_codein) {
+        public GetAgentGamingProductsModel GetAgentGamingProducts(string token, string user_id, string agent_codein)
+        {
 
             GetAgentGamingProductsModel _rtn = new GetAgentGamingProductsModel();
             List<SUNCRM_GetAgentGamingProductsResult> _list = new List<SUNCRM_GetAgentGamingProductsResult>();
@@ -702,23 +744,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentGamingProducts(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentGamingProducts(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
+
+
+
 
                     _rtn.wAgentCodeIn = agent_codein;
                     _rtn.wproduct_dataset = Getproduct_dataset(_list);
@@ -726,7 +772,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -735,14 +783,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
-
-        public List<product_dataset> Getproduct_dataset(List<SUNCRM_GetAgentGamingProductsResult> rst) {
+        public List<product_dataset> Getproduct_dataset(List<SUNCRM_GetAgentGamingProductsResult> rst)
+        {
             string msg = "";
             List<product_dataset> lst = new List<product_dataset>();
 
-            foreach (SUNCRM_GetAgentGamingProductsResult _m in rst) {
+            foreach (SUNCRM_GetAgentGamingProductsResult _m in rst)
+            {
 
-                lst.Add(new product_dataset() {
+                lst.Add(new product_dataset()
+                {
                     wHasAPlay = _m.wHasAPlay ?? ' ',
                     wHasBPlay = _m.wHasBPlay ?? ' ',
                     wHasCNY = _m.wHasCNY ?? ' ',
@@ -757,17 +807,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
 
-        public List<product_detail_dataset> Getproduct_detail_dataset(string pAgentCodeIn) {
+        public List<product_detail_dataset> Getproduct_detail_dataset(string pAgentCodeIn)
+        {
             string msg = "";
             List<product_detail_dataset> lst = new List<product_detail_dataset>();
             List<SUNCRM_GetAgentWinLossDtlResult> rst = new List<SUNCRM_GetAgentWinLossDtlResult>();
+            rst = _webApiInfo.SUNCRM_GetAgentWinLossDtl(pAgentCodeIn, ref msg).ToList();
 
-            rst = _dc.SUNCRM_GetAgentWinLossDtl(pAgentCodeIn).ToList();
+            foreach (SUNCRM_GetAgentWinLossDtlResult _m in rst)
+            {
 
-
-            foreach (SUNCRM_GetAgentWinLossDtlResult _m in rst) {
-
-                lst.Add(new product_detail_dataset() {
+                lst.Add(new product_detail_dataset()
+                {
                     wCurrCode = _m.wCurrCode,
                     wLocation = _m.wLocation,
                     wType = _m.wType,
@@ -781,13 +832,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return lst;
         }
-
         #endregion GetAgentGamingProducts
 
         #region 1.8 GetAgentExpenses
 
         [HttpPost]//1.8 GetAgentExpenses
-        public AgentExpensesModel GetAgentExpenses(string token, string user_id, string agent_codein) {
+        public AgentExpensesModel GetAgentExpenses(string token, string user_id, string agent_codein)
+        {
 
             AgentExpensesModel _rtn = new AgentExpensesModel();
             List<SUNCRM_GetAgentExpensesResult> _list = new List<SUNCRM_GetAgentExpensesResult>();
@@ -796,25 +847,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentExpenses(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentExpenses(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    foreach (SUNCRM_GetAgentExpensesResult _m in _list) {
+                    foreach (SUNCRM_GetAgentExpensesResult _m in _list)
+                    {
 
                         _rtn.wAgentCodeIn = agent_codein;
                         _rtn.wAmountHKD_eat = _m.wAmountHKD_eat ?? 0;
@@ -828,7 +881,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -843,7 +898,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.9 GetAgentLastActivity
 
         [HttpPost]//1.9 GetAgentLastActivity
-        public AgentLastActivityModel GetAgentLastActivity(string token, string user_id, string agent_codein) {
+        public AgentLastActivityModel GetAgentLastActivity(string token, string user_id, string agent_codein)
+        {
 
             AgentLastActivityModel _rtn = new AgentLastActivityModel();
             List<SUNCRM_GetAgentLastActivityResult> _list = new List<SUNCRM_GetAgentLastActivityResult>();
@@ -852,27 +908,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentLastActivity(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentLastActivity(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     };
 
 
 
-                    foreach (SUNCRM_GetAgentLastActivityResult _m in _list) {
+                    foreach (SUNCRM_GetAgentLastActivityResult _m in _list)
+                    {
 
                         _rtn.wAgentCodeIn = _m.wAgentCodeIn;
                         _rtn.wCheckinTimesAll = _m.wCheckinTimesAll ?? 0;
@@ -883,7 +941,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wLastCheckinDays = _m.wLastCheckinDays ?? 0;
                         _rtn.wLastCheckinAmtHKD = _m.wLastCheckinAmtHKD ?? 0;
                         _rtn.wLastCheckinDt = _m.wLastCheckinDt;
-                        _rtn.wlast_transaction_action_tag = new last_transaction_action_tag() {
+                        _rtn.wlast_transaction_action_tag = new last_transaction_action_tag()
+                        {
                             wLastTranAction_BGColor = _m.wLastTranAction_BGColor,
                             wLastTranAction_TextColor = _m.wLastTranAction_TextColor,
                             wLastTranAction_Title = _m.wLastTranAction_Title
@@ -900,7 +959,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -914,24 +975,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.10 GetAgentCheckinActivities
 
-        public List<SUNCRM_GetAgentCheckinActivitiesResult> SUNCRM_GetAgentCheckinActivities(string pAgentCodeIn) {
-            List<SUNCRM_GetAgentCheckinActivitiesResult> task_SUNCRM_GetAgentCheckinActivities = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext()) {
-                task_SUNCRM_GetAgentCheckinActivities = _dc.SUNCRM_GetAgentCheckinActivities(pAgentCodeIn).ToList();
-            }
-            return task_SUNCRM_GetAgentCheckinActivities;
-        }
-
-        public List<SUNCRM_GetAgentCheckinActivitiesDtlResult> SUNCRM_GetAgentCheckinActivitiesDtl(string pAgentCodeIn) {
-            List<SUNCRM_GetAgentCheckinActivitiesDtlResult> task_SUNCRM_GetAgentCheckinActivitiesDtl = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext()) {
-                task_SUNCRM_GetAgentCheckinActivitiesDtl = _dc.SUNCRM_GetAgentCheckinActivitiesDtl(pAgentCodeIn).ToList();
-            }
-            return task_SUNCRM_GetAgentCheckinActivitiesDtl;
-        }
-
         [HttpPost]//1.10 GetAgentCheckinActivities
-        public AgentCheckinActivitiesModel GetAgentCheckinActivities(string token, string user_id, string agent_codein) {
+        public AgentCheckinActivitiesModel GetAgentCheckinActivities(string token, string user_id, string agent_codein)
+        {
 
             AgentCheckinActivitiesModel _rtn = new AgentCheckinActivitiesModel();
             List<SUNCRM_GetAgentCheckinActivitiesResult> _list = new List<SUNCRM_GetAgentCheckinActivitiesResult>();
@@ -941,19 +987,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-                    var task_SUNCRM_GetAgentCheckinActivities = new Task<List<SUNCRM_GetAgentCheckinActivitiesResult>>(() => SUNCRM_GetAgentCheckinActivities(agent_codein));
-                    task_SUNCRM_GetAgentCheckinActivities.Start();
+                if (_isValid)
+                {
 
-                    var task_SUNCRM_GetAgentCheckinActivitiesDtl = new Task<List<SUNCRM_GetAgentCheckinActivitiesDtlResult>>(() => SUNCRM_GetAgentCheckinActivitiesDtl(agent_codein));
+                    var task_SUNCRM_GetAgentCheckinActivities = new Task<List<SUNCRM_GetAgentCheckinActivitiesResult>>(() => _webApiInfo.SUNCRM_GetAgentCheckinActivities(agent_codein, ref __errMsg));
+                    var task_SUNCRM_GetAgentCheckinActivitiesDtl = new Task<List<SUNCRM_GetAgentCheckinActivitiesDtlResult>>(() => _webApiInfo.SUNCRM_GetAgentCheckinActivitiesDtl(agent_codein, ref __errMsg));
+
+                    task_SUNCRM_GetAgentCheckinActivities.Start();
                     task_SUNCRM_GetAgentCheckinActivitiesDtl.Start();
 
                     Task.WaitAll(task_SUNCRM_GetAgentCheckinActivities, task_SUNCRM_GetAgentCheckinActivitiesDtl);
@@ -961,17 +1011,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _list = task_SUNCRM_GetAgentCheckinActivities.Result;
                     _list2 = task_SUNCRM_GetAgentCheckinActivitiesDtl.Result;
 
-                    if (_list == null || _list.Count() == 0) {
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
                     _rtn.wAgentCodeIn = agent_codein;
                     _rtn.wactivities = Getactivitiestag(_list, _list2);
-
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -982,13 +1034,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        public List<activitiestag> Getactivitiestag(List<SUNCRM_GetAgentCheckinActivitiesResult> rst, List<SUNCRM_GetAgentCheckinActivitiesDtlResult> rst2) {
+        public List<activitiestag> Getactivitiestag(List<SUNCRM_GetAgentCheckinActivitiesResult> rst, List<SUNCRM_GetAgentCheckinActivitiesDtlResult> rst2)
+        {
 
             List<activitiestag> lst = new List<activitiestag>();
 
-            foreach (SUNCRM_GetAgentCheckinActivitiesResult _m in rst) {
+            foreach (SUNCRM_GetAgentCheckinActivitiesResult _m in rst)
+            {
 
-                lst.Add(new activitiestag() {
+                lst.Add(new activitiestag()
+                {
 
                     wAgentCName = _m.wAgentCName,
                     wAgentCodeIn = _m.wAgentCodeIn,
@@ -1018,13 +1073,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        public List<capital_remark> Getcapital_remark(List<SUNCRM_GetAgentCheckinActivitiesDtlResult> rst2, long pCustWinLossTranRID) {
+        public List<capital_remark> Getcapital_remark(List<SUNCRM_GetAgentCheckinActivitiesDtlResult> rst2, long pCustWinLossTranRID)
+        {
 
             List<capital_remark> lst = new List<capital_remark>();
 
-            foreach (SUNCRM_GetAgentCheckinActivitiesDtlResult _m in rst2.Where(q => q.wCustWinLossTranRID == pCustWinLossTranRID)) {
+            foreach (SUNCRM_GetAgentCheckinActivitiesDtlResult _m in rst2.Where(q => q.wCustWinLossTranRID == pCustWinLossTranRID))
+            {
 
-                lst.Add(new capital_remark() {
+                lst.Add(new capital_remark()
+                {
 
                     wAction = _m.wAction,
                     wDate = _m.wDate,
@@ -1043,7 +1101,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.11 GetAgentFavoriteVIPHotel
 
         [HttpPost] //1.11 GetAgentFavoriteVIPHotel
-        public AgentFavoriteVIPHotelModel GetAgentFavoriteVIPHotel(string token, string user_id, string agent_codein) {
+        public AgentFavoriteVIPHotelModel GetAgentFavoriteVIPHotel(string token, string user_id, string agent_codein)
+        {
 
             AgentFavoriteVIPHotelModel _rtn = new AgentFavoriteVIPHotelModel();
             List<SUNCRM_GetAgentFavoriteVIPHotelResult> _list = new List<SUNCRM_GetAgentFavoriteVIPHotelResult>();
@@ -1052,25 +1111,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentFavoriteVIPHotel(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentFavoriteVIPHotel(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    foreach (SUNCRM_GetAgentFavoriteVIPHotelResult _m in _list) {
+
+
+                    foreach (SUNCRM_GetAgentFavoriteVIPHotelResult _m in _list)
+                    {
 
                         _rtn.wAgentCodeIn = agent_codein;
                         _rtn.wCheckin_R1 = _m.wCheckin_R1 ?? 0;
@@ -1094,8 +1157,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wHotelName_R4 = _m.wHotelName_R4;
                         _rtn.wHotelName_R5 = _m.wHotelName_R5;
                     }
+
                 }
-            } catch (Exception ex) {
+
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1108,7 +1175,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.12 GetAgentSchedule
         [HttpPost]//1.12 GetAgentSchedule
-        public AgentScheduleModel GetAgentSchedule(string token, string user_id, string agent_codein) {
+        public AgentScheduleModel GetAgentSchedule(string token, string user_id, string agent_codein)
+        {
 
             AgentScheduleModel _rtn = new AgentScheduleModel();
             List<SUNCRM_GetAgentScheduleResult> _list = new List<SUNCRM_GetAgentScheduleResult>();
@@ -1117,20 +1185,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentSchedule(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentSchedule(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1141,7 +1210,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1151,14 +1222,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<task_list> Gettask_list(List<SUNCRM_GetAgentScheduleResult> rst) {
+        private List<task_list> Gettask_list(List<SUNCRM_GetAgentScheduleResult> rst)
+        {
 
             string msg = "";
             List<task_list> lst = new List<task_list>();
 
-            foreach (SUNCRM_GetAgentScheduleResult _m in rst) {
+            foreach (SUNCRM_GetAgentScheduleResult _m in rst)
+            {
 
-                lst.Add(new task_list() {
+                lst.Add(new task_list()
+                {
 
                     wDatetime = _m.wDatetime,
                     wEndDatetime = _m.wEndDatetime,
@@ -1197,7 +1271,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.13 GetAgentTreeView
         [HttpPost]//1.13 GetAgentTreeView
-        public AgentTreeViewModel GetAgentTreeView(string token, string user_id, string agent_codein) {
+        public AgentTreeViewModel GetAgentTreeView(string token, string user_id, string agent_codein)
+        {
 
             AgentTreeViewModel _rtn = new AgentTreeViewModel();
             List<SUNCRM_GetAgentTreeViewResult> _list = new List<SUNCRM_GetAgentTreeViewResult>();
@@ -1206,19 +1281,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentTreeView(agent_codein).ToList();
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentTreeView(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1229,7 +1306,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1239,14 +1318,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<sub_agent_list> Getsub_agent_list(List<SUNCRM_GetAgentTreeViewResult> rst) {
+        private List<sub_agent_list> Getsub_agent_list(List<SUNCRM_GetAgentTreeViewResult> rst)
+        {
 
             string msg = "";
             List<sub_agent_list> lst = new List<sub_agent_list>();
 
-            foreach (SUNCRM_GetAgentTreeViewResult _m in rst) {
+            foreach (SUNCRM_GetAgentTreeViewResult _m in rst)
+            {
 
-                lst.Add(new sub_agent_list() {
+                lst.Add(new sub_agent_list()
+                {
 
                     wAgentCodeIn = _m.wAgentCodeIn,
                     wAgentCode_Display = _m.wAgentCode_Display,
@@ -1270,7 +1352,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.14 GetAgentComment
         [HttpPost]//1.14 GetAgentComment
-        public AgentCommentModel GetAgentComment(string token, string user_id, string agent_codein, string type) {
+        public AgentCommentModel GetAgentComment(string token, string user_id, string agent_codein, string type)
+        {
 
             AgentCommentModel _rtn = new AgentCommentModel();
             List<SUNCRM_GetAgentCommentResult> _list = new List<SUNCRM_GetAgentCommentResult>();
@@ -1279,26 +1362,28 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (String.IsNullOrEmpty(type)) {
+                if (String.IsNullOrEmpty(type))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: type; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentComment(agent_codein, type).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentComment(agent_codein, type, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1310,7 +1395,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1320,14 +1407,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<comment_list> Getcomment_list(List<SUNCRM_GetAgentCommentResult> rst, string pType) {
+        private List<comment_list> Getcomment_list(List<SUNCRM_GetAgentCommentResult> rst, string pType)
+        {
 
             string msg = "";
             List<comment_list> lst = new List<comment_list>();
 
-            foreach (SUNCRM_GetAgentCommentResult _m in rst) {
+            foreach (SUNCRM_GetAgentCommentResult _m in rst)
+            {
 
-                lst.Add(new comment_list() {
+                lst.Add(new comment_list()
+                {
                     wRefNo = _m.wRefNo,
                     wStatus = _m.wStatus,
                     wContent = _m.wContent,
@@ -1348,7 +1438,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.15 GetAgentMeetUp
         [HttpPost, HttpGet]//1.15 GetAgentMeetUp       
-        public AgentMeetUpModel GetAgentMeetUp(string token, string user_id, string agent_codein) {
+        public AgentMeetUpModel GetAgentMeetUp(string token, string user_id, string agent_codein)
+        {
             AgentMeetUpModel _rtn = new AgentMeetUpModel();
             //Please replace SUNCRM_GetAgentMeetUp later
             List<SUNCRM_GetAgentMeetUpV2Result> _list = new List<SUNCRM_GetAgentMeetUpV2Result>();
@@ -1363,31 +1454,35 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
 
-                if (_isValid) {
+                if (_isValid)
+                {
                     //Please replace SUNCRM_GetAgentMeetUp later
+                    var task_SUNCRM_GetAgentMeetUpV2 = new Task<List<SUNCRM_GetAgentMeetUpV2Result>>(() => _webApiInfo.SUNCRM_GetAgentMeetUpV2(agent_codein, ref __errMsg));
 
-                    var task_SUNCRM_GetAgentMeetUpV2 = new Task<List<SUNCRM_GetAgentMeetUpV2Result>>(() => _dc.SUNCRM_GetAgentMeetUpV2(agent_codein).ToList());
                     //Please replace SUNCRM_GetAgentMeetUp later
                     task_SUNCRM_GetAgentMeetUpV2.Start();
 
                     //OP#17630 加新dataset:dating_dataset 20180330 branch: UAT_MDV2
-                    var task_SUNCRM_GetCRMContact = new Task<List<SUNCRM_GetCRMContactResult>>(() => _dc.SUNCRM_GetCRMContact(agent_codein).ToList());
+                    var task_SUNCRM_GetCRMContact = new Task<List<SUNCRM_GetCRMContactResult>>(() => _webApiInfo.SUNCRM_GetCRMContact(agent_codein, ref __errMsg));
 
                     //Please replace SUNCRM_GetAgentMeetUp later
                     task_SUNCRM_GetCRMContact.Start();
                     //Please replace SUNCRM_GetAgentMeetUp later
                     _list = task_SUNCRM_GetAgentMeetUpV2.Result;
                     _conLst = task_SUNCRM_GetCRMContact.Result;
-                    if ((_list == null || _list.Count() == 0) && (_conLst == null || _conLst.Count() == 0)) {
+                    if ((_list == null || _list.Count() == 0) && (_conLst == null || _conLst.Count() == 0))
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1401,7 +1496,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.wCRM_ContactDataset = _conDataLst;
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1414,7 +1511,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //string pAgentCodeIn, string pCategory, string pSubject
         //Please replace SUNCRM_GetAgentMeetUp later
-        private void GetMeetUpCommentlist(List<SUNCRM_GetAgentMeetUpV2Result> rst, out List<MeetUpComment_ColdCall> pColdCallLst, out List<MeetUpComment_Comp> pCompLst, out List<MeetUpComment_MD_Contact> pMDContactLst) {
+        private void GetMeetUpCommentlist(List<SUNCRM_GetAgentMeetUpV2Result> rst, out List<MeetUpComment_ColdCall> pColdCallLst, out List<MeetUpComment_Comp> pCompLst, out List<MeetUpComment_MD_Contact> pMDContactLst)
+        {
             pColdCallLst = new List<MeetUpComment_ColdCall>();
             pCompLst = new List<MeetUpComment_Comp>();
             pMDContactLst = new List<MeetUpComment_MD_Contact>();
@@ -1435,10 +1533,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 x.wStatus
             }).Distinct().ToList();
 
-            foreach (var _item in _mainMeetupLst) {
-                switch (_item.wType) {
+            foreach (var _item in _mainMeetupLst)
+            {
+                switch (_item.wType)
+                {
                     case "COLD_CALL":
-                        pColdCallLst.Add(new MeetUpComment_ColdCall() {
+                        pColdCallLst.Add(new MeetUpComment_ColdCall()
+                        {
                             RowID = _item.RowID,
                             wCategory = _item.wCategory,
                             wUpdDt = _item.wUpdDt,
@@ -1448,7 +1549,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         break;
 
                     case "COMP":
-                        pCompLst.Add(new MeetUpComment_Comp() {
+                        pCompLst.Add(new MeetUpComment_Comp()
+                        {
                             RowID = _item.RowID,
                             wCategory = _item.wCategory,
                             wSubCategory = _item.wSubCategory,
@@ -1461,7 +1563,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         break;
 
                     case "MD_CONTACT":
-                        pMDContactLst.Add(new MeetUpComment_MD_Contact() {
+                        pMDContactLst.Add(new MeetUpComment_MD_Contact()
+                        {
                             RowID = _item.RowID,
                             wAgentType = _item.wAgentType,
                             wContactRemark = _item.wContactRemark,
@@ -1477,18 +1580,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
         }
 
-        private void GetCRMContactList(List<SUNCRM_GetCRMContactResult> rst, out List<MeetUpComment_CRM_Contact> pCRMContact) {
+        private void GetCRMContactList(List<SUNCRM_GetCRMContactResult> rst, out List<MeetUpComment_CRM_Contact> pCRMContact)
+        {
             pCRMContact = new List<MeetUpComment_CRM_Contact>();
             List<Option> _optLst = (from o in rst
                                     where o.wType == "O"
-                                    select new Option() {
+                                    select new Option()
+                                    {
                                         Key = o.wCategoryCd,
                                         Title = o.wCategoryName
                                     }).ToList();
 
             pCRMContact = (from o in rst
                            where o.wType == "D"
-                           select new MeetUpComment_CRM_Contact {
+                           select new MeetUpComment_CRM_Contact
+                           {
                                RowID = o.RowID,
                                wCategoryLst = GetCategoryLst(o.wCategoryCd, _optLst),
                                wContactStatus = o.wContactStatus,
@@ -1506,7 +1612,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         //Please replace SUNCRM_GetAgentMeetUp later
-        private List<MeetUpComment_MD_Contact_Option> GetMeetUpComment_MD_Contact_Option(List<SUNCRM_GetAgentMeetUpV2Result> rst) {
+        private List<MeetUpComment_MD_Contact_Option> GetMeetUpComment_MD_Contact_Option(List<SUNCRM_GetAgentMeetUpV2Result> rst)
+        {
             List<MeetUpComment_MD_Contact_Option> _lst = new List<MeetUpComment_MD_Contact_Option>();
 
             var _subList = rst.Select(x => new {
@@ -1515,8 +1622,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 x.wMDContactValue
             });
 
-            foreach (var _item in _subList) {
-                _lst.Add(new MeetUpComment_MD_Contact_Option() {
+            foreach (var _item in _subList)
+            {
+                _lst.Add(new MeetUpComment_MD_Contact_Option()
+                {
                     wMDContactCategory = _item.wMDContactCategory,
                     wMDContactOptionName = _item.wMDContactOptionName,
                     wMDContactValue = _item.wMDContactValue
@@ -1526,12 +1635,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _lst;
         }
 
-        private List<MeetUpComment_CRM_Contact_Category> GetCategoryLst(string categoryStrLst, List<Option> categoryOptionLst) {
+        private List<MeetUpComment_CRM_Contact_Category> GetCategoryLst(string categoryStrLst, List<Option> categoryOptionLst)
+        {
             List<MeetUpComment_CRM_Contact_Category> _rtnlst = new List<MeetUpComment_CRM_Contact_Category>();
             List<string> codeStrLst = Regex.Split(categoryStrLst, ",").ToList();
 
-            foreach (var item in codeStrLst) {
-                if (!string.IsNullOrEmpty(item)) {
+            foreach (var item in codeStrLst)
+            {
+                if (!string.IsNullOrEmpty(item))
+                {
                     _rtnlst.Add(new MeetUpComment_CRM_Contact_Category() { wCategoryName = categoryOptionLst.Where(r => r.Key == item).Select(s => s.Title).FirstOrDefault() });
                 }
 
@@ -1543,7 +1655,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.16 GetAgentPreferenceAndInterest
 
         [HttpPost] //1.16 GetAgentPreferenceAndInterest
-        public AgentPreferenceAndInterestModel GetAgentPreferenceAndInterest(string token, string user_id, string agent_codein) {
+        public AgentPreferenceAndInterestModel GetAgentPreferenceAndInterest(string token, string user_id, string agent_codein)
+        {
 
             AgentPreferenceAndInterestModel _rtn = new AgentPreferenceAndInterestModel();
             List<SUNCRM_GetAgentPreferenceAndInterestResult> _list = new List<SUNCRM_GetAgentPreferenceAndInterestResult>();
@@ -1552,20 +1665,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentPreferenceAndInterest(agent_codein).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentPreferenceAndInterest(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1576,7 +1690,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1586,7 +1702,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<AgentPreferenceAndInterestdataset> Getdataset(List<SUNCRM_GetAgentPreferenceAndInterestResult> rst) {
+        private List<AgentPreferenceAndInterestdataset> Getdataset(List<SUNCRM_GetAgentPreferenceAndInterestResult> rst)
+        {
 
             string msg = "";
             List<AgentPreferenceAndInterestdataset> lst = new List<AgentPreferenceAndInterestdataset>();
@@ -1599,10 +1716,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }).Distinct().ToList();
 
 
-            foreach (var item in wMainCatLst) {
+            foreach (var item in wMainCatLst)
+            {
 
 
-                lst.Add(new AgentPreferenceAndInterestdataset() {
+                lst.Add(new AgentPreferenceAndInterestdataset()
+                {
 
                     wMainCat = item.wCategory,
                     wMainCatName = item.wCategoryName,
@@ -1616,7 +1735,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
 
-        private List<AgentPreferenceAndInterestcatgorySet> GetcatgorySet(List<SUNCRM_GetAgentPreferenceAndInterestResult> rst) {
+        private List<AgentPreferenceAndInterestcatgorySet> GetcatgorySet(List<SUNCRM_GetAgentPreferenceAndInterestResult> rst)
+        {
 
             List<AgentPreferenceAndInterestcatgorySet> lst = new List<AgentPreferenceAndInterestcatgorySet>();
 
@@ -1628,9 +1748,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }).Distinct().OrderBy(o => o.wSeqNo).ToList();
 
 
-            foreach (var item in SubList) {
+            foreach (var item in SubList)
+            {
 
-                lst.Add(new AgentPreferenceAndInterestcatgorySet() {
+                lst.Add(new AgentPreferenceAndInterestcatgorySet()
+                {
                     wItemCode = item.wItemType,
                     wItemName = item.wItemName,
                     wSeqNo = item.wSeqNo
@@ -1649,7 +1771,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.17 GetAgentShoppingRecord
 
         [HttpPost] //1.17 GetAgentShoppingRecord
-        public AgentShoppingRecordModel GetAgentShoppingRecord(string token, string user_id, string agent_codein) {
+        public AgentShoppingRecordModel GetAgentShoppingRecord(string token, string user_id, string agent_codein)
+        {
 
             AgentShoppingRecordModel _rtn = new AgentShoppingRecordModel();
             List<SUNCRM_GetAgentShoppingRecordResult> _list = new List<SUNCRM_GetAgentShoppingRecordResult>();
@@ -1658,20 +1781,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentShoppingRecord(agent_codein, "zh-TW").ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentShoppingRecord(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1682,7 +1806,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -1692,7 +1818,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<AgentShoppingRecordDataset> GetAgentShoppingdataset(List<SUNCRM_GetAgentShoppingRecordResult> rst) {
+        private List<AgentShoppingRecordDataset> GetAgentShoppingdataset(List<SUNCRM_GetAgentShoppingRecordResult> rst)
+        {
 
             string msg = "";
             List<AgentShoppingRecordDataset> lst = new List<AgentShoppingRecordDataset>();
@@ -1708,10 +1835,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }).Distinct().ToList();
 
 
-            foreach (var item in wMainCatLst) {
+            foreach (var item in wMainCatLst)
+            {
 
 
-                lst.Add(new AgentShoppingRecordDataset() {
+                lst.Add(new AgentShoppingRecordDataset()
+                {
 
                     wOrderDateTime = item.wPurchaseDateTime,
                     wWarehouseName = item.wWarehouseName,
@@ -1733,15 +1862,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
 
-        private List<AgentShoppingRecordItemList> GetAgentShoppingRecordItemList(List<SUNCRM_GetAgentShoppingRecordResult> rst) {
+        private List<AgentShoppingRecordItemList> GetAgentShoppingRecordItemList(List<SUNCRM_GetAgentShoppingRecordResult> rst)
+        {
 
             string msg = "";
             List<AgentShoppingRecordItemList> lst = new List<AgentShoppingRecordItemList>();
 
-            foreach (var item in rst) {
+            foreach (var item in rst)
+            {
 
 
-                lst.Add(new AgentShoppingRecordItemList() {
+                lst.Add(new AgentShoppingRecordItemList()
+                {
 
                     wItemName = item.wItemName,
                     wQty = item.wQty
@@ -1757,26 +1889,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 1.18 GetAgentPreferenceAndInterestV2
-
-        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> SUNCRM_GetAgentPreferenceAndInterestV2_Master() {
-            List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> result = null;
-            using (SUNCRMDataContext _dc1 = new SUNCRMDataContext()) {
-                result = _dc1.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
-            }
-            return result;
-        }
-
-        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> SUNCRM_GetAgentPreferenceAndInterestV2_Details(string pAgentCodeIn) {
-            List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> result = null;
-            using (SUNCRMDataContext _dc2 = new SUNCRMDataContext()) {
-                result = _dc2.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn).ToList();
-            }
-            return result;
-        }
-
-
         [HttpPost]//1.18 GetAgentPreferenceAndInterestV2
-        public AgentPreferenceAndInterestV2Model GetAgentPreferenceAndInterestV2(string token, string user_id, string agent_codein) {
+        public AgentPreferenceAndInterestV2Model GetAgentPreferenceAndInterestV2(string token, string user_id, string agent_codein)
+        {
             AgentPreferenceAndInterestV2Model _rtn = new AgentPreferenceAndInterestV2Model();
             List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _list = new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>();
             List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _dtlList = new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>();
@@ -1785,17 +1900,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Master = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>>(() => SUNCRM_GetAgentPreferenceAndInterestV2_Master());
-                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Details = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>>(() => SUNCRM_GetAgentPreferenceAndInterestV2_Details(agent_codein));
+                if (_isValid)
+                {
+                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Master = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>>(() => _webApiInfo.SUNCRM_GetAgentPreferenceAndInterestV2_Master(ref __errMsg));
+                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Details = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>>(() => _webApiInfo.SUNCRM_GetAgentPreferenceAndInterestV2_Details(agent_codein, ref __errMsg));
 
                     task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Start();
                     task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Start();
@@ -1805,8 +1923,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _list = task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Result;
                     _dtlList = task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Result;
 
-
-                    if (_list == null || _list.Count == 0 || _dtlList == null || _dtlList.Count == 0) {
+                    if (_list == null || _list.Count == 0 || _dtlList == null || _dtlList.Count == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -1814,7 +1932,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.wAgentCodeIn = agent_codein;
                     _rtn.wdataset = GetAgentPreferenceAndInterestV2(_list, _dtlList);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
@@ -1824,10 +1944,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<List<AgentPreferenceAndInterestV2datasetModel>> GetAgentPreferenceAndInterestV2(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> pDetailLst) {
+        private List<List<AgentPreferenceAndInterestV2datasetModel>> GetAgentPreferenceAndInterestV2(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> pDetailLst)
+        {
             List<List<AgentPreferenceAndInterestV2datasetModel>> _datasetList = new List<List<AgentPreferenceAndInterestV2datasetModel>>();
 
-            foreach (SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult _item in pDetailLst) {
+            foreach (SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult _item in pDetailLst)
+            {
                 int _layer = 1;
                 List<AgentPreferenceAndInterestV2datasetModel> _itemList = new List<AgentPreferenceAndInterestV2datasetModel>();
 
@@ -1839,11 +1961,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _datasetList;
         }
 
-        private List<AgentPreferenceAndInterestV2datasetModel> GetAgentPreferenceAndInterestV2ItemList(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, string pPreferenceCd, ref int pLayer) {
+        private List<AgentPreferenceAndInterestV2datasetModel> GetAgentPreferenceAndInterestV2ItemList(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, string pPreferenceCd, ref int pLayer)
+        {
             List<AgentPreferenceAndInterestV2datasetModel> _itemLst = new List<AgentPreferenceAndInterestV2datasetModel>();
 
             SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult _item = pMasterLst.Where(q => q.wPreferenceCd == pPreferenceCd).FirstOrDefault();
-            if (!string.IsNullOrEmpty(_item?.wParentCd)) {
+            if (!string.IsNullOrEmpty(_item?.wParentCd))
+            {
                 //if (_item != null && !string.IsNullOrEmpty(_item.wParentCd))
                 _itemLst.AddRange(GetAgentPreferenceAndInterestV2ItemList(pMasterLst, _item.wParentCd, ref pLayer));
                 pLayer += 1;
@@ -1854,8 +1978,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _itemLst;
         }
 
-        private AgentPreferenceAndInterestV2datasetModel GetAgentPreferenceAndInterestV2Item(SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult pItem, int pLayer) {
-            return new AgentPreferenceAndInterestV2datasetModel() {
+        private AgentPreferenceAndInterestV2datasetModel GetAgentPreferenceAndInterestV2Item(SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult pItem, int pLayer)
+        {
+            return new AgentPreferenceAndInterestV2datasetModel()
+            {
                 wLayer = pLayer,
                 wCode = pItem.wPreferenceCd,
                 wCName = pItem.wCName,
@@ -1868,7 +1994,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.19 SUNCRM_GetAgentScheduleByDate
         [HttpPost]//1.19 GetAgentScheduleByDate
-        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
+        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date)
+        {
             AgentScheduleByDateModel _rtn = new AgentScheduleByDateModel();
             List<SUNCRM_GetAgentScheduleByDateResult> _list = new List<SUNCRM_GetAgentScheduleByDateResult>();
 
@@ -1878,34 +2005,40 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int? pErrCode = 0;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _list = _dc.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg).ToList();
-
-
-                    if (_list == null || _list.Count() == 0) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg);
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
 
                     _rtn.wAgentCodeIn = agent_codein;
-                    if (!_list.Any()) {
+                    if (!_list.Any())
+                    {
                         _rtn.wIsOnFloor = null;
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wIsOnFloor = char.Parse(_list.Select(s => s.wIsOnFloor).FirstOrDefault().ToString());
                     }
                     _rtn.wdataset = Get_category_list(_list);
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
@@ -1915,17 +2048,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<AgentScheduleByDatedatasetModel> Get_category_list(List<SUNCRM_GetAgentScheduleByDateResult> rst) {
+        private List<AgentScheduleByDatedatasetModel> Get_category_list(List<SUNCRM_GetAgentScheduleByDateResult> rst)
+        {
             List<AgentScheduleByDatedatasetModel> lst = new List<AgentScheduleByDatedatasetModel>();
 
-            foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
+            foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst)
+            {
                 List<RegionModel> regionLst = new List<RegionModel>();
                 string[] _regions = _m.wRegionCDLstStr.Split(',');
-                foreach (string region in _regions) {
+                foreach (string region in _regions)
+                {
                     regionLst.Add(new RegionModel { wRegion = region });
                 }
 
-                lst.Add(new AgentScheduleByDatedatasetModel() {
+                lst.Add(new AgentScheduleByDatedatasetModel()
+                {
 
                     wCategoryType = _m.wCategoryType,
                     wCategoryDetailType = _m.wCategoryDetailType,
@@ -1948,7 +2085,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.20 SUNCRM_GetIsAgentFollow
         [HttpPost]//1.20 GetAgentScheduleByDate
-        public IsAgentFollowModel GetIsAgentFollow(string token, string user_id, string wADAccount, string wAgentCodeIn) {
+        public IsAgentFollowModel GetIsAgentFollow(string token, string user_id, string wADAccount, string wAgentCodeIn)
+        {
             IsAgentFollowModel _rtn = new IsAgentFollowModel();
             SUNCRM_GetIsAgentFollowResult _result = new SUNCRM_GetIsAgentFollowResult();
 
@@ -1956,31 +2094,35 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(wAgentCodeIn)) {
+                if (String.IsNullOrEmpty(wAgentCodeIn))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: wAgentCodeIn; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _result = _dc.SUNCRM_GetIsAgentFollow(wADAccount, wAgentCodeIn).FirstOrDefault();
-
-
-                    _rtn.wInput = new IsAgentFollowInputModel() {
+                if (_isValid)
+                {
+                    _result = _webApiInfo.SUNCRM_GetIsAgentFollow(wADAccount, wAgentCodeIn, ref __errMsg);
+                    _rtn.wInput = new IsAgentFollowInputModel()
+                    {
                         wADAccount = wADAccount,
                         wAgentCodeIn = wAgentCodeIn
                     };
 
-                    _rtn.wOutput = new IsAgentFollowOutputModel() {
+                    _rtn.wOutput = new IsAgentFollowOutputModel()
+                    {
                         wResult = (_result?.wMainInCharge != null).ToString().ToLower(),
                         wIsMainIncharge = _result?.wMainInCharge ?? 'N'
                     };
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
@@ -1995,7 +2137,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.21 SUNCRM_GetAgentCreditHistory
 
         [HttpPost]//1.21 GetAgentCreditHistory
-        public GetAgentCreditHistoryModel GetAgentCreditHistory(string token, string user_id, string agent_codein) {
+        public GetAgentCreditHistoryModel GetAgentCreditHistory(string token, string user_id, string agent_codein)
+        {
 
             GetAgentCreditHistoryModel _rtn = new GetAgentCreditHistoryModel();
             List<SUNCRM_GetAgentCreditHistoryPresetResult> _list = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
@@ -2005,21 +2148,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             bool _isValid = true;
 
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
+                if (_isValid)
+                {
+                    _list = _webApiInfo.SUNCRM_GetAgentCreditHistoryPreset(agent_codein, ref __errMsg);
 
-                    _list = _dc.SUNCRM_GetAgentCreditHistoryPreset(agent_codein).ToList();
-
-
-
-                    if (_list == null || _list.Count() == 0) {
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -2029,7 +2173,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.wDataSet_CreditV2 = Get_credit_dataset(agent_codein);
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -2039,13 +2185,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public List<credit_preset_dataset> Get_credit_preset_dataset(List<SUNCRM_GetAgentCreditHistoryPresetResult> rst) {
+        public List<credit_preset_dataset> Get_credit_preset_dataset(List<SUNCRM_GetAgentCreditHistoryPresetResult> rst)
+        {
             string msg = "";
             List<credit_preset_dataset> lst = new List<credit_preset_dataset>();
 
-            foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst) {
+            foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst)
+            {
 
-                lst.Add(new credit_preset_dataset() {
+                lst.Add(new credit_preset_dataset()
+                {
                     RowNum = _m.RowNum ?? 0,
                     wCurrCode = _m.wCurrCode,
                     wCreditStartDate = _m.wCreditStartDate,
@@ -2058,18 +2207,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
 
-        public List<credit_dataset> Get_credit_dataset(string pAgentCodeIn) {
+        public List<credit_dataset> Get_credit_dataset(string pAgentCodeIn)
+        {
             string msg = "";
             List<credit_dataset> _lst = new List<credit_dataset>();
 
             List<SUNCRM_GetAgentCreditHistoryResult> rst = new List<SUNCRM_GetAgentCreditHistoryResult>();
+            rst = _webApiInfo.SUNCRM_GetAgentCreditHistory(pAgentCodeIn, ref msg).ToList();
 
-            rst = _dc.SUNCRM_GetAgentCreditHistory(pAgentCodeIn).ToList();
+            foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst)
+            {
 
-
-            foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst) {
-
-                _lst.Add(new credit_dataset() {
+                _lst.Add(new credit_dataset()
+                {
                     wCreditAmt = _m.wCreditAmt ?? 0,
                     wCashLoanAmt = _m.wCashLoanAmt ?? 0,
                     wCapitalAmt = _m.wCapitalAmt ?? 0,
@@ -2092,7 +2242,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.22 GetAgentActivityDate
         [HttpPost]//1.22 GetAgentActivityDate
-        public AgentActivityDateModel GetAgentActivityDate(string token, string user_id, string agent_codein, DateTime date) {
+        public AgentActivityDateModel GetAgentActivityDate(string token, string user_id, string agent_codein, DateTime date)
+        {
             AgentActivityDateModel _rtn = new AgentActivityDateModel();
             SUNCRM_GetAgentActivityDateResult _data = new SUNCRM_GetAgentActivityDateResult();
 
@@ -2102,23 +2253,26 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int? pErrCode = 0;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
-
-                    _data = _dc.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
-
-
-                    if (_data == null) {
+                if (_isValid)
+                {
+                    _data = _webApiInfo.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
+                    if (_data == null)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wLastGamingStartDate = _data.wLastGamingStartDate;
                         _rtn.wLastContactStartDate = _data.wLastContactStartDate;
                         _rtn.wLastBookingStartDate = _data.wLastBookingStartDate;
@@ -2129,7 +2283,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wNextComplainStartDate = _data.wNextComplainStartDate;
                     }
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
@@ -2145,7 +2301,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         [HttpPost] //1.23 GetAgetnListForSMS
-        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword, string type = "DETAIL", string isAllowWildcardSearch = "Y") {
+        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword, string type = "DETAIL", string isAllowWildcardSearch = "Y")
+        {
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
 
             _rtn.Code = SuccessCode;
@@ -2153,9 +2310,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             bool _isValid = true;
 
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(searchKeyword)) {
+                if (String.IsNullOrEmpty(searchKeyword))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_query_key; ";
                     _isValid = false;
@@ -2166,31 +2325,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     - "type":"SAVING"
                     - "type":"DETAIL" <-- (目前API 只做了這一種, 由於不想影響目前API的運作, 請把 "type":null 視為 "type":"DETAIL" 來處理)
                  */
-                if (string.IsNullOrEmpty(type)) {
+                if (string.IsNullOrEmpty(type))
+                {
                     type = "DETAIL";
                 }
 
-                if (_isValid) {
-                    SUNCRMDataContext _dc = new SUNCRMDataContext(__cs);
+                if (_isValid)
+                {
 
-                    if (type == "CREDIT") {
+                    if (type == "CREDIT")
+                    {
 
                         var _agentListForSMS_Credit = _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg);
-                        if (_agentListForSMS_Credit == null) {
+                        if (_agentListForSMS_Credit == null)
+                        {
                             _rtn.Code = ErrorCode;
                             _rtn.Message = ", Record Not Found";
                         }
                         _rtn.wProfile = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit).wProfile;
 
 
-                    } else if (type == "SAVING") {
-                        var task_SUNCRM_GetAgentListForSMS = new Task<List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
-                        var task__SUNCRM_GetAgentListForSMS_Credit = new Task<List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_CreditResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                    }
+                    else if (type == "SAVING")
+                    {
+                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task__SUNCRM_GetAgentListForSMS_Credit = new Task<List<SUNCRM_GetAgentListForSMS_CreditResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
 
                         task_SUNCRM_GetAgentListForSMS.Start();
                         task__SUNCRM_GetAgentListForSMS_Credit.Start();
                         Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task__SUNCRM_GetAgentListForSMS_Credit);
-                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
+                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0)
+                        {
                             _rtn.Code = ErrorCode;
                             _rtn.Message = ", Record Not Found";
                         }
@@ -2198,17 +2363,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wProfile = GetAgentListForSMSModel_SAVING(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task__SUNCRM_GetAgentListForSMS_Credit.Result).wProfile;
 
 
-                    } else {
-                        var task_SUNCRM_GetAgentListForSMS = new Task<List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
-                        var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
-                        var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                    }
+                    else
+                    {
+                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
 
                         task_SUNCRM_GetAgentListForSMS.Start();
                         task_SUNCRM_GetAgentListForSMS_Follow.Start();
                         task_SUNCRM_GetAgentListForSMS_Label.Start();
                         Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task_SUNCRM_GetAgentListForSMS_Follow, task_SUNCRM_GetAgentListForSMS_Label);
 
-                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
+                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0)
+                        {
                             _rtn.Code = ErrorCode;
                             _rtn.Message = ", Record Not Found";
                         }
@@ -2216,9 +2384,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wProfile = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result).wProfile;
                     }
 
-                    _dc.Dispose();
+
                 }
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
@@ -2229,14 +2399,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public AgentListForSMSModel GetAgentListForSMSModel(string pSearchKeyWord, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
+        public AgentListForSMSModel GetAgentListForSMSModel(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label)
+        {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
 
             pListSUNCRM_GetAgentListForSMS.ForEach(s => {
-                AgentListForSMSCommentModel _commentObj = new AgentListForSMSCommentModel() {
+                AgentListForSMSCommentModel _commentObj = new AgentListForSMSCommentModel()
+                {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
@@ -2253,7 +2425,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
 
-                _rtn.wProfile.Add(new AgentListForSMSProfileModel() {
+                _rtn.wProfile.Add(new AgentListForSMSProfileModel()
+                {
                     wAgentCodeIn = s.wAgentCodeIn,
                     wComment = _comment
                 });
@@ -2263,14 +2436,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        public AgentListForSMSModel GetAgentListForSMSModel_CREDIT(string pSearchKeyWord, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
+        public AgentListForSMSModel GetAgentListForSMSModel_CREDIT(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit)
+        {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
             string _amtFmt = "{0:###0.####} HKD" + Lang.txt10K;
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
             pListAgentListForSMS_Credit.ForEach(s => {
-                AgentListForSMS_CREDITCommentModel _commentObj = new AgentListForSMS_CREDITCommentModel {
+                AgentListForSMS_CREDITCommentModel _commentObj = new AgentListForSMS_CREDITCommentModel
+                {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCodeIn_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
@@ -2291,7 +2466,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
 
-                _rtn.wProfile.Add(new AgentListForSMSProfileModel() {
+                _rtn.wProfile.Add(new AgentListForSMSProfileModel()
+                {
                     wAgentCodeIn = s.wAgentCodeIn,
                     wComment = _comment
                 });
@@ -2301,23 +2477,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
+        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit)
+        {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
             pListSUNCRM_GetAgentListForSMS.ForEach(s => {
-                AgentListForSMS_SAVINGCommentModel _commentObj = new AgentListForSMS_SAVINGCommentModel {
+                AgentListForSMS_SAVINGCommentModel _commentObj = new AgentListForSMS_SAVINGCommentModel
+                {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
-                    wTotalSavingAmountHKD = GetAgentListForSMSTotalSavingAmountHKD(s.wAgentCodeIn, pListAgentListForSMS_Credit),
-                    wTotalSavingAmount = GetAgentListForSMSTotalSavingAmount(s.wAgentCodeIn, pListAgentListForSMS_Credit),
+                    wTotalSavingAmount = GetAgentListForSMSTotalSavingAmount(s.wAgentCodeIn, pListAgentListForSMS_Credit)
                 };
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
 
-                _rtn.wProfile.Add(new AgentListForSMSProfileModel() {
+                _rtn.wProfile.Add(new AgentListForSMSProfileModel()
+                {
                     wAgentCodeIn = s.wAgentCodeIn,
                     wComment = _comment
                 });
@@ -2325,13 +2503,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             });
             return _rtn;
         }
-        public string GetAgentListForSMSLabel(string pAgentCodeIn, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
+        public string GetAgentListForSMSLabel(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label)
+        {
             string _labelStr = string.Empty;
 
-            if (pListSUNCRM_GetAgentListForSMS_Label != null && pListSUNCRM_GetAgentListForSMS_Label.Count > 0) {
+            if (pListSUNCRM_GetAgentListForSMS_Label != null && pListSUNCRM_GetAgentListForSMS_Label.Count > 0)
+            {
                 pListSUNCRM_GetAgentListForSMS_Label.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
                     _labelStr += "[";
-                    switch (s.wLabel) {
+                    switch (s.wLabel)
+                    {
                         case "ISDIRECTCREDITACC":
                             _labelStr += Lang.txtIsDirectCreditAcc;
                             break;
@@ -2352,13 +2533,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _labelStr;
         }
 
-        public string GetAgentListForSMSFollowUser(string pAgentCodeIn, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow) {
+        public string GetAgentListForSMSFollowUser(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow)
+        {
             const string _fmt1 = "{0} - {1}";
             const string _fmt2 = "- {0} ({1}):{2}";
             List<string> _followUser = new List<string>();
             string _rtnStr = string.Empty;
 
-            if (pListSUNCRM_GetAgentListForSMS_Follow != null && pListSUNCRM_GetAgentListForSMS_Follow.Count > 0) {
+            if (pListSUNCRM_GetAgentListForSMS_Follow != null && pListSUNCRM_GetAgentListForSMS_Follow.Count > 0)
+            {
                 pListSUNCRM_GetAgentListForSMS_Follow.Where(s => s.wAgentCodeIn == pAgentCodeIn).Select(s => new { s.wDeptRID, s.wDeptCName, s.wTeamRID, s.wTeamCName }).Distinct().ToList().ForEach(s => {
                     _followUser.Add(string.Format(_fmt1, s.wDeptCName, s.wTeamCName));
                     pListSUNCRM_GetAgentListForSMS_Follow.Where(q => q.wAgentCodeIn == pAgentCodeIn && q.wDeptRID == s.wDeptRID && q.wTeamRID == s.wTeamRID).ToList().ForEach(q => {
@@ -2374,16 +2557,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtnStr;
         }
 
-        public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
+        public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit)
+        {
             //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
             string _fmt1 = "{0:###0.####}";
             string _fmt2 = "{0}{1}" + Lang.txt10K;
             List<string> _totalSavingAmount = new List<string>();
             string _rtnStr = string.Empty;
-            if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
+            if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0)
+            {
                 pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
                     string _amtStr = string.Format(_fmt1, s.wTotalSavingAmount / __amtBase);
-                    if (_amtStr != "0.0000" && _amtStr != "0") {
+                    if (_amtStr != "0.0000" && _amtStr != "0")
+                    {
                         _totalSavingAmount.Add(string.Format(_fmt2, _amtStr, s.wCurrCode));
                     }
 
@@ -2398,49 +2584,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtnStr;
         }
-
-        public string GetAgentListForSMSTotalSavingAmountHKD(string pAgentCodeIn, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
-            //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
-            string _fmt1 = "{0:###0.####}";
-            string _fmt2 = "{0}{1}" + Lang.txt10K;
-            decimal? _totalSavingAmountHKD = 0;
-            string _rtnStr = string.Empty;
-            if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
-                _totalSavingAmountHKD = pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().Sum(s => s.wTotalSavingAmountHKD ?? 0);
-
-                string _amtStr = string.Format(_fmt1, (_totalSavingAmountHKD ?? 0) / __amtBase);
-                _rtnStr = "," + string.Format(_fmt2, _amtStr, "HKD");
-            }
-
-            return _rtnStr;
-        }
         #endregion
 
         #region 1.24 GetAgentCreditV2
         [HttpPost] //GetAgentCreditV2
-        public AgentCreditV2Model GetAgentCreditV2(string token, string user_id, string agent_codein) {
+        public AgentCreditV2Model GetAgentCreditV2(string token, string user_id, string agent_codein)
+        {
 
             AgentCreditV2Model _rtn = new AgentCreditV2Model();
-            Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2Result _header = new Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2Result();
-            List<Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2MthDtlResult> _dtlList = new List<Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2MthDtlResult>();
+            SUNCRM_GetAgentCreditV2Result _header = new SUNCRM_GetAgentCreditV2Result();
+            List<SUNCRM_GetAgentCreditV2MthDtlResult> _dtlList = new List<SUNCRM_GetAgentCreditV2MthDtlResult>();
 
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
+                if (_isValid)
+                {
 
 
-                    var task_SUNCRM_GetAgentCreditV2 = new Task<Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2Result>(() => _webApiInfo.SUNCRM_GetAgentCreditV2(agent_codein, ref __errMsg));
-                    var task_SUNCRM_GetAgentCreditV2MthDtl = new Task<List<Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2MthDtlResult>>(() => _webApiInfo.SUNCRM_GetAgentCreditV2MthDtl(agent_codein, ref __errMsg));
+                    var task_SUNCRM_GetAgentCreditV2 = new Task<SUNCRM_GetAgentCreditV2Result>(() => _webApiInfo.SUNCRM_GetAgentCreditV2(agent_codein, ref __errMsg));
+                    var task_SUNCRM_GetAgentCreditV2MthDtl = new Task<List<SUNCRM_GetAgentCreditV2MthDtlResult>>(() => _webApiInfo.SUNCRM_GetAgentCreditV2MthDtl(agent_codein, ref __errMsg));
 
                     task_SUNCRM_GetAgentCreditV2.Start();
                     task_SUNCRM_GetAgentCreditV2MthDtl.Start();
@@ -2449,10 +2623,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _header = task_SUNCRM_GetAgentCreditV2.Result;
                     _dtlList = task_SUNCRM_GetAgentCreditV2MthDtl.Result;
 
-                    if (_header == null || _dtlList == null || _dtlList.Count() == 0) {
+                    if (_header == null || _dtlList == null || _dtlList.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                    } else {
+                    }
+                    else
+                    {
                         _rtn.wAgentCodeIn = _header.wAgentCodein;
                         _rtn.wIOUContractNo = _header.wIOUContractNo;
                         _rtn.wCommission_condition_tags = Getcommission_condition_tags_V2(_header.wCommissionConditionType);
@@ -2461,33 +2638,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wTotalCreditAmountHKD = _header.wTotalCreditAmountHKD ?? 0;
                         _rtn.wPresetCreditAmountHKD = _header.wPresetCreditAmountHKD ?? 0;
 
-                        _rtn.wMasterExpiredMarker = new AgentCreditV2MarkerModel {
+                        _rtn.wMasterExpiredMarker = new AgentCreditV2MarkerModel
+                        {
                             wMarkerAmonutHKD = _header.wAgentExpiredMarkerAmonutHKD ?? 0,
                             wOperationMarkerAmountHKD = _header.wAgentExpiredOperationMarkerAmountHKD ?? 0,
                             wOverseaMarkerAmountHKD = _header.wAgentExpiredOverseaMarkerAmountHKD ?? 0
                         };
 
-                        _rtn.wMasterNonExpiredMarker = new AgentCreditV2MarkerModel {
+                        _rtn.wMasterNonExpiredMarker = new AgentCreditV2MarkerModel
+                        {
                             wMarkerAmonutHKD = _header.wAgentNonExpiredMarkerAmonutHKD ?? 0,
                             wOperationMarkerAmountHKD = _header.wAgentNonExpiredOperationMarkerAmountHKD ?? 0,
                             wOverseaMarkerAmountHKD = _header.wAgentNonExpiredOverseaMarkerAmountHKD ?? 0
                         };
 
-                        _rtn.wSubExpiredMarker = new AgentCreditV2MarkerModel {
+                        _rtn.wSubExpiredMarker = new AgentCreditV2MarkerModel
+                        {
                             wMarkerAmonutHKD = _header.wAgentDnExpiredMarkerAmonutHKD ?? 0,
                             wOperationMarkerAmountHKD = _header.wAgentDnExpiredOperationMarkerAmountHKD ?? 0,
                             wOverseaMarkerAmountHKD = _header.wAgentDnExpiredOverseaMarkerAmountHKD ?? 0
                         };
 
-                        _rtn.wSubNonExpiredMarker = new AgentCreditV2MarkerModel {
+                        _rtn.wSubNonExpiredMarker = new AgentCreditV2MarkerModel
+                        {
                             wMarkerAmonutHKD = _header.wAgentDnNonExpiredMarkerAmonutHKD ?? 0,
                             wOperationMarkerAmountHKD = _header.wAgentDnNonExpiredOperationMarkerAmountHKD ?? 0,
                             wOverseaMarkerAmountHKD = _header.wAgentDnNonExpiredOverseaMarkerAmountHKD ?? 0
                         };
 
-                        foreach (Data.DataContext.WebApiContext.SUNCRM_GetAgentCreditV2MthDtlResult _dtl in _dtlList) {
+                        foreach (SUNCRM_GetAgentCreditV2MthDtlResult _dtl in _dtlList)
+                        {
                             if (_rtn.wPastSixMonthsCreditDetail == null) _rtn.wPastSixMonthsCreditDetail = new List<AgentCreditV2MonthDtl>();
-                            _rtn.wPastSixMonthsCreditDetail.Add(new AgentCreditV2MonthDtl {
+                            _rtn.wPastSixMonthsCreditDetail.Add(new AgentCreditV2MonthDtl
+                            {
                                 wYear = _dtl.wYearMth.Substring(0, 4),
                                 wMonth = _dtl.wYearMth.Substring(4, 2),
                                 wHighestCreditSetAmountHKD = _dtl.wHighestCreditSetAmountHKD ?? 0,
@@ -2506,7 +2689,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -2519,38 +2704,44 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.25 GetAgentPerformanceV2
         [HttpPost] //1.25 GetAgentPerformanceV2
-        public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
+        public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein)
+        {
             AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
-            List<Data.DataContext.WebApiContext.SUNCRM_GetAgentPerformanceV2Result> _lstAllData;
+            List<SUNCRM_GetAgentPerformanceV2Result> _lstAllData;
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
 
             int? pErrCode = 0;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
+                if (_isValid)
+                {
 
 
                     _lstAllData = _webApiInfo.SUNCRM_GetAgentPerformanceV2(agent_codein, ref __errMsg);
 
-                    if (_lstAllData == null || _lstAllData.Count() == 0) {
+                    if (_lstAllData == null || _lstAllData.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
                     /*wType VARCHAR(15), --Value有 LST, ROLLING_DTL, CREDIT_DTL, LST代表本身的數據， DTL代表最近6個月的轉碼詳情， DTL代表最近6個月的批額詳情*/
-                    Data.DataContext.WebApiContext.SUNCRM_GetAgentPerformanceV2Result _mainResult = _lstAllData.Where(s => s.wType == "LST").FirstOrDefault();
+                    SUNCRM_GetAgentPerformanceV2Result _mainResult = _lstAllData.Where(s => s.wType == "LST").FirstOrDefault();
 
-                    List<Data.DataContext.WebApiContext.SUNCRM_GetAgentPerformanceV2Result> _lstRollingDtl = _lstAllData.Where(s => s.wType == "ROLLING_DTL").ToList();
-                    List<Data.DataContext.WebApiContext.SUNCRM_GetAgentPerformanceV2Result> _lstCreditDtl = _lstAllData.Where(s => s.wType == "CREDIT_DTL").ToList();
-                    if (_mainResult != null) {
+                    List<SUNCRM_GetAgentPerformanceV2Result> _lstRollingDtl = _lstAllData.Where(s => s.wType == "ROLLING_DTL").ToList();
+                    List<SUNCRM_GetAgentPerformanceV2Result> _lstCreditDtl = _lstAllData.Where(s => s.wType == "CREDIT_DTL").ToList();
+                    if (_mainResult != null)
+                    {
                         _rtn.wThisMonthWinLossRatio = _mainResult.wThisMonthWinLossRatio ?? 0;
                         _rtn.wThisMonthWinLossAmountHKD = _mainResult.wThisMonthWinLossAmountHKD ?? 0;
                         _rtn.wLastMonthWinLossRatio = _mainResult.wLastMonthWinLossRatio ?? 0;
@@ -2585,9 +2776,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wPastSixMonthsRollingDetail = new List<PastSixMonthsRollingDetailModel>();
                         _rtn.wPastSixMonthsCreditDetail = new List<PastSixMonthsCreditDetailModel>();
 
-                        if (_lstRollingDtl != null && _lstRollingDtl.Count() > 0) {
-                            foreach (var _rolling in _lstRollingDtl) {
-                                _rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel() {
+                        if (_lstRollingDtl != null && _lstRollingDtl.Count() > 0)
+                        {
+                            foreach (var _rolling in _lstRollingDtl)
+                            {
+                                _rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel()
+                                {
                                     wLocation = _rolling.wLocation,
                                     wYear = _rolling.wYear,
                                     wMonth = _rolling.wMonth,
@@ -2600,10 +2794,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             }
                         }
 
-                        if (_lstCreditDtl != null && _lstCreditDtl.Count() > 0) {
-                            foreach (var _credit in _lstCreditDtl) {
+                        if (_lstCreditDtl != null && _lstCreditDtl.Count() > 0)
+                        {
+                            foreach (var _credit in _lstCreditDtl)
+                            {
                                 _rtn.wPastSixMonthsCreditDetail.Add(
-                                    new PastSixMonthsCreditDetailModel() {
+                                    new PastSixMonthsCreditDetailModel()
+                                    {
                                         wYear = _credit.wYear,
                                         wMonth = _credit.wMonth,
                                         wMonthEndCreditAmount = _credit.wMonthEndCreditAmount ?? 0
@@ -2621,7 +2818,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception _ex) {
+            }
+            catch (Exception _ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
@@ -2634,26 +2833,31 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region GetAgentGamingProductsV2
         [HttpPost]//1.26 GetAgentGamingProductsV2
-        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein) {
+        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein)
+        {
 
             GetAgentGamingProductsV2Model _rtn = new GetAgentGamingProductsV2Model();
-            List<Data.DataContext.WebApiContext.SUNCRM_GetAgentRollingDtlResult> _list = new List<Data.DataContext.WebApiContext.SUNCRM_GetAgentRollingDtlResult>();
+            List<SUNCRM_GetAgentRollingDtlResult> _list = new List<SUNCRM_GetAgentRollingDtlResult>();
 
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
+                if (_isValid)
+                {
                     _list = _webApiInfo.SUNCRM_GetAgentRollingDtl(agent_codein, ref __errMsg);
-                    if (_list == null || _list.Count() == 0) {
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -2690,7 +2894,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -2700,13 +2906,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public List<lastSixMonthsProductDetail> GetLastSixMonthsProductDetail(List<Data.DataContext.WebApiContext.SUNCRM_GetAgentRollingDtlResult> rst) {
+        public List<lastSixMonthsProductDetail> GetLastSixMonthsProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst)
+        {
             string msg = "";
             List<lastSixMonthsProductDetail> lst = new List<lastSixMonthsProductDetail>();
 
-            foreach (Data.DataContext.WebApiContext.SUNCRM_GetAgentRollingDtlResult _m in rst) {
+            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst)
+            {
 
-                lst.Add(new lastSixMonthsProductDetail() {
+                lst.Add(new lastSixMonthsProductDetail()
+                {
                     wLocation = _m.wLocation,
                     wYear = _m.wYearMth.Substring(0, 4),
                     wMonth = _m.wYearMth.Substring(4, 2),
@@ -2729,13 +2938,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
 
-        public List<pastProductDetail> GetPastProductDetail(List<Data.DataContext.WebApiContext.SUNCRM_GetAgentRollingDtlResult> rst) {
+        public List<pastProductDetail> GetPastProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst)
+        {
             string msg = "";
             List<pastProductDetail> lst = new List<pastProductDetail>();
 
-            foreach (Data.DataContext.WebApiContext.SUNCRM_GetAgentRollingDtlResult _m in rst) {
+            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst)
+            {
 
-                lst.Add(new pastProductDetail() {
+                lst.Add(new pastProductDetail()
+                {
                     wLocation = _m.wLocation,
                     wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
                     wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
@@ -2760,27 +2972,32 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.27 GetAgentSavingHistory
         [HttpPost] //1.27 GetAgentSavingHistory
-        public AgentSavingHistoryModel GetAgentSavingHistory(string token, string user_id, string agent_codein) {
+        public AgentSavingHistoryModel GetAgentSavingHistory(string token, string user_id, string agent_codein)
+        {
 
             AgentSavingHistoryModel _rtn = new AgentSavingHistoryModel();
-            List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryResult> _list = new List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryResult>();
+            List<SUNCRM_GetAgentSavingHistoryResult> _list = new List<SUNCRM_GetAgentSavingHistoryResult>();
 
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
 
             bool _isValid = true;
-            try {
+            try
+            {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
+                if (String.IsNullOrEmpty(agent_codein))
+                {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_codein; ";
                     _isValid = false;
                 }
 
-                if (_isValid) {
+                if (_isValid)
+                {
 
                     _list = _webApiInfo.SUNCRM_GetAgentSavingHistory(agent_codein, 50, ref __errMsg);
-                    if (_list == null || _list.Count() == 0) {
+                    if (_list == null || _list.Count() == 0)
+                    {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
@@ -2793,7 +3010,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
@@ -2803,14 +3022,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        private List<AgentSavingHistoryList> GetAgentSavingHistorydataset(List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryResult> list) {
+        private List<AgentSavingHistoryList> GetAgentSavingHistorydataset(List<SUNCRM_GetAgentSavingHistoryResult> list)
+        {
 
             List<AgentSavingHistoryList> _rtnLst = new List<AgentSavingHistoryList>();
-            if (list != null && list.Count() > 0) {
+            if (list != null && list.Count() > 0)
+            {
 
                 _rtnLst = (from o in list
                            where o.wRecordType == "RECORD"
-                           select new AgentSavingHistoryList() {
+                           select new AgentSavingHistoryList()
+                           {
                                wRowNum = o.wRowNum,
                                wAmount = o.wAmount,
                                wCurrencyCode = o.wCurrCode,
@@ -2819,10 +3041,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                wType = o.wType
                            }).ToList();
 
-                foreach (AgentSavingHistoryList item in _rtnLst) {
+                foreach (AgentSavingHistoryList item in _rtnLst)
+                {
                     item.wBalanceDetailList = (from o in list
                                                where o.wRecordType == "BALANCE" && o.wRowNum == item.wRowNum
-                                               select new BalanceDetailModel() {
+                                               select new BalanceDetailModel()
+                                               {
                                                    wAmount = o.wAmount,
                                                    wCurrencyCode = o.wCurrCode,
                                                }).ToList();
@@ -2834,20 +3058,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtnLst;
         }
 
-        private decimal GetAgentSavingHistory_TotalAmount(string pType, List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryResult> list) {
-            Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryResult _result = list.Where(s => s.wRecordType == pType).FirstOrDefault();
+        private decimal GetAgentSavingHistory_TotalAmount(string pType, List<SUNCRM_GetAgentSavingHistoryResult> list)
+        {
+            SUNCRM_GetAgentSavingHistoryResult _result = list.Where(s => s.wRecordType == pType).FirstOrDefault();
             return (_result == null) ? 0 : (_result.wAmount ?? 0);
         }
 
         #endregion
 
         #region Api Log
-        public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
+        public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc)
+        {
             string pMsg = string.Empty;
             int? pErrCode = 0;
 
-            try {
-                List<SetUserEnquiryLogResult> _rtn = SetUserEnquiryLog(new List<Share.Models.UserEnquiryLogModel>() {
+            try
+            {
+                List<SetUserEnquiryLogResult> _rtn = _webApiInfo.SetUserEnquiryLog(new List<Share.Models.UserEnquiryLogModel>() {
                     new Share.Models.UserEnquiryLogModel() {
                         wRecordType = pUserEnquiryType.ToString()
                         ,wComputerName = Share.Global.LoginInfo.wMachineName
@@ -2864,47 +3091,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }.ToList(), 'I', Share.Global.LoginInfo.wCompMainNo, "", ref pErrCode, ref pMsg);
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 throw ex;
             }
             #endregion
 
 
         }
-
-        public List<SetUserEnquiryLogResult> SetUserEnquiryLog(List<Share.Models.UserEnquiryLogModel> pLst, char? pActionType, int? pMainCompNo, string pNonceToken, ref int? pErrCode, ref string pMsg) {
-            List<SetUserEnquiryLogResult> _rtnLst = null;
-            try {
-                _dc.CommandTimeout = 180;
-                XElement pXML = null;
-                string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pLst).InnerXml;
-                pXML = XElement.Parse(_pXMLStr);
-                _rtnLst = _dc.SetUserEnquiryLog(pXML, pActionType, pMainCompNo, pNonceToken, ref pErrCode, ref pMsg).ToList();
-
-                if (IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public static bool IsOutputMessageOK(string pMsg, int? pErrCode = 0) {
-            if (pErrCode == null || pErrCode == 0) {
-                if (string.IsNullOrEmpty(pMsg)) {
-                    return true;
-                } else if (pMsg.ToUpper() == "OK") {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-
-
     }
 }
