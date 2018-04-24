@@ -974,7 +974,7 @@ namespace RollsMary.Data.Infos.Report {
 
                         headerCol++;
                         if (_allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "A" && x.wCompNo == _compRec.wCompNo).Any()) {
-                            _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "Roll_CUR" && x.wCode == "A" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
+                            _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "A" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
                         } else {
                             _ws.Cells[_tempStartRowNum, headerCol].Value = 0;
                         }
@@ -1131,8 +1131,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
 
                         headerCol++;
-                        if (_allLst.Where(x => x.wType == "ROLL_CURR" && x.wCode == "B" && x.wCompNo == _compRec.wCompNo).Any()) {
-                            _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "Roll_CURR" && x.wCode == "B" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
+                        if (_allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "B" && x.wCompNo == _compRec.wCompNo).Any()) {
+                            _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "B" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
                         } else {
                             _ws.Cells[_tempStartRowNum, headerCol].Value = 0;
                         }
@@ -1289,8 +1289,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_tempStartRowNum, headerCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Dotted);
 
                         headerCol++;
-                        if (_allLst.Where(x => x.wType == "Roll_CurAB" && x.wCompNo == _compRec.wCompNo).Any()) {
-                            _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "Roll_CurAB" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
+                        if (_allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode =="AB" && x.wCompNo == _compRec.wCompNo).Any()) {
+                            _ws.Cells[_tempStartRowNum, headerCol].Value = _allLst.Where(x => x.wType == "ROLL_CUR" && x.wCode == "AB" && x.wCompNo == _compRec.wCompNo).Select(s => s.wAmount).FirstOrDefault();
                         } else {
                             _ws.Cells[_tempStartRowNum, headerCol].Value = 0;
                         }
