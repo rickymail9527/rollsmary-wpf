@@ -35,6 +35,9 @@ namespace RollsMary.Place.ViewModel {
             /************************************************/
         }
 
+        private string __GuidType = "CWL";
+        private string __Guid = "";
+
         #region private properties
 
         private Service.IPlaceRepository __repository;
@@ -804,6 +807,9 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData = ParamIn.bData.CastWithPropertyNames<GetCustWinLoss_PLACEResult>();
             }
 
+            __GuidType = "CWL";
+            __Guid = "";
+
             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
             string _chipCodeAvailable = LoginInfo.wChipCodeAvailable;
             if (LoginInfo.wCompLocationGrp == "mac01") {
@@ -917,7 +923,6 @@ namespace RollsMary.Place.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //Load Agent Html Info
-
                     if (__crmBarV2_OnOff) {
                         if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
                             ShowCRMRightBar = false;
@@ -1123,6 +1128,7 @@ namespace RollsMary.Place.ViewModel {
                             string _rollNum = (CustWinLossData.wRollTranNo == "-1") ? "" : CustWinLossData.wRollTranNo;
                             LoadCustomer(CustWinLossData.wAgentCodeIn, _rollNum, CustWinLossData.wCustName);
                         }
+                        __Guid = GenGuid(__GuidType);
                     } else {
                         TitleName = Lang.global_btnEdit;
                     }
@@ -1410,6 +1416,7 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            CustWinLossData.wGuid = __Guid;
             if (pParam.bActionType.HasFlag(ActionType.INSERT)) {
                 CustWinLossData.wCompNo = LoginInfo.wCompNo;
                 CustWinLossData.wCageCodeIn = LoginInfo.wCageCodeIn;
