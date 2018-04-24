@@ -15195,6 +15195,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -15385,6 +15388,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
                     this.wPlayTypeField = value;
                     this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
@@ -62283,6 +62299,9 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wS_RollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowType_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -62703,6 +62722,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wS_RollField.Equals(value) != true)) {
                     this.wS_RollField = value;
                     this.RaisePropertyChanged("wS_Roll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }

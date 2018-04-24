@@ -573,7 +573,7 @@ namespace RollsMary.Settlement.ViewModel {
                 UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                     wType = MthEndFxRateType.INSTANT_SETTLE.ToString(),
                     wCurrCode = "",
-                    HideColumns = "2,3",
+                    // HideColumns = "2,3",  OP#17554 V3加入結算貨幣(公司匯率) 2018-04-19
                     ListViewHeight = 200,
                     VisYearMth = Visibility.Collapsed,
                     VisComboCurrency = Visibility.Collapsed,
@@ -649,6 +649,8 @@ namespace RollsMary.Settlement.ViewModel {
                     wCurr = _data.wCurrCode,
                     wFxRate = _data.wFxRateDaily,
                     wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRateDaily = _data.wFxRateDaily, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                    wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
                 });
             }
@@ -674,7 +676,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wDrinkRate_S = __IsEnableHavePoint ? _data.wDrinkRate_S : 0,
                         wDrinkRate_I = __IsEnableHavePoint ? _data.wDrinkRate_I : 0,
                         wDrinkRate_CI = __IsEnableHavePoint ? _data.wDrinkRate_CI : 0,
-                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0
+                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0,
+                        wSettleCurrCode = _data.wSettleCurrCode // OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     });
                 }
             }
@@ -690,6 +693,8 @@ namespace RollsMary.Settlement.ViewModel {
                     wCurr = _data.wCurrCode,
                     wFxRate = _data.wFxRateDaily,
                     wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                    wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
                 });
             }
@@ -730,7 +735,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wDrinkRate_S = __IsEnableHavePoint ? _data.wDrinkRate_S : 0,
                         wDrinkRate_I = __IsEnableHavePoint ? _data.wDrinkRate_I : 0,
                         wDrinkRate_CI = __IsEnableHavePoint ? _data.wDrinkRate_CI : 0,
-                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0
+                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0,
+                        wSettleCurrCode = _data.wSettleCurrCode //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     });
                 }
             }

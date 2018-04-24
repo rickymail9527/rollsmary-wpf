@@ -141,6 +141,8 @@
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:DbLang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
                                         </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}" DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
+                                        </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtRolling_C_10K}" DisplayMemberBinding="{Binding wC_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
