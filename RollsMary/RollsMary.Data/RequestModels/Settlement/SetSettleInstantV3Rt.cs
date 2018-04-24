@@ -131,6 +131,8 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public decimal? wDrinkRate_MI { get; set; }
+        [DataMember]
+        public string wSettleCurrCode { get; set; }
 
     }
 }
