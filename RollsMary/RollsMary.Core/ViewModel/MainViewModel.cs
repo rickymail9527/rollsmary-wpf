@@ -2071,9 +2071,9 @@ namespace RollsMary.Core.ViewModel {
         private bool IsCiscoCallActive() {
             bool _rtn = false;
 
-            if (SysInfo.CiscoIn != null
-                || SysInfo.CiscoOut != null
-                || SysInfo.CiscoAppIVR != null) {
+            if ((SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid))
+                || (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                || SysInfo.CiscoAppIVR != null && !string.IsNullOrEmpty(SysInfo.CiscoAppIVR.Guid)) {
                 _rtn = true;
             }
 
