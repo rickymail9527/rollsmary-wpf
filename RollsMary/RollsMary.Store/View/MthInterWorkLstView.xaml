@@ -190,13 +190,13 @@
                                             DisplayMemberBinding="{Binding wChargePenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wBPenaltyInterest}"
                                             DisplayMemberBinding="{Binding wRealPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wBFExpAmount}"
+                                    <GridViewColumn Header="{x:Static lang:Lang.wOrgBFExpAmount}"
                                             DisplayMemberBinding="{Binding wBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wChargeBFExpAmount}"
                                             DisplayMemberBinding="{Binding wChargeBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wRealBFExpAmount}"
                                             DisplayMemberBinding="{Binding wRealBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wBFExpCardAmount}"
+                                    <GridViewColumn Header="{x:Static lang:Lang.wOrgBFExpCardAmount}"
                                             DisplayMemberBinding="{Binding wBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wChargeBFExpCardAmount}"
                                             DisplayMemberBinding="{Binding wChargeBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>

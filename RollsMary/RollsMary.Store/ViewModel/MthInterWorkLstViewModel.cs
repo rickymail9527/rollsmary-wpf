@@ -944,79 +944,84 @@ namespace RollsMary.Store.ViewModel {
                 } else {
                     if (_nuName == "nuBFExp") {
                         //前欠消費扣積分
-                        double _wBFExpRemain = 0;
-                        double _wBFExpCardRemain = 0;
-                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - (Convert.ToDouble(tb.Text) * 10000);
-                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
-                            _wPoint = _wPoint * 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        double _wBFExpRemain = (Convert.ToDouble(tb.Text) * 10000);
+                        double _wBFExpCardRemain = Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        //以8折計算欠前卡消費
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint * (_monthlyInterestWork.wFxRate ?? 1)) * 0.8 - _wBFExpCardRemain;
+                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+                            _wBFExpCardRemain = 0;
+                            _wPoint = _wPoint / 0.8 - _wBFExpRemain;
                         } else {
-                            _wBFExpRemain = Math.Abs(_wPoint);
+                            _wBFExpCardRemain = Math.Abs(_wPoint);
                         }
 
-                        _wBFExpCardRemain = _wBFExpRemain > 0 ? Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount) : Math.Abs(_wPoint);
-                        double _wInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount ?? 0) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty ?? 0);
+                        _wBFExpRemain = _wBFExpCardRemain > 0 ? _wBFExpRemain : Math.Abs(_wPoint);
+                        double _wInterestAmount = Convert.ToDouble((_monthlyInterestWork.wInterestAmount ?? 0) * (_monthlyInterestWork.wFxRate ?? 1)) - Convert.ToDouble((_monthlyInterestWork.wConfrimPenalty ?? 0) * (_monthlyInterestWork.wFxRate ?? 1));
 
-                        if (_wBFExpRemain > 0) {
+                        if (_wBFExpCardRemain > 0) {
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
                             _wInterestAmount = _wInterestAmount - _wBFExpRemain;
-                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
                         } else {
-                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                            _wInterestAmount = _wInterestAmount - _wBFExpRemain;
                         }
 
-                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount)) < 0) {
+                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount * (_monthlyInterestWork.wFxRate ?? 1)) < 0)) {
                             _monthlyInterestWork.wConfirmBFExpAmount = 0;
                             tb.Text = "0";
                         }
 
                     } else if (_nuName == "nuBFExpCard") {
                         //前欠消費扣積分
-                        double _wBFExpRemain = 0;
-                        double _wBFExpCardRemain = 0;
-                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
-                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
-                            _wPoint = _wPoint * 0.8 - (Convert.ToDouble(tb.Text) * 10000);
+                        double _wBFExpRemain = Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
+                        double _wBFExpCardRemain = (Convert.ToDouble(tb.Text) * 10000);
+                        //以8折計算欠前卡消費
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint * (_monthlyInterestWork.wFxRate ?? 1)) * 0.8 - _wBFExpCardRemain;
+                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+                            _wBFExpCardRemain = 0;
+                            _wPoint = _wPoint / 0.8 - _wBFExpRemain;
                         } else {
-                            _wBFExpRemain = Math.Abs(_wPoint);
+                            _wBFExpCardRemain = Math.Abs(_wPoint);
                         }
 
-                        _wBFExpCardRemain = _wBFExpRemain > 0 ? (Convert.ToDouble(tb.Text) * 10000) : Math.Abs(_wPoint);
-                        double _wInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount ?? 0) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty ?? 0);
+                        _wBFExpRemain = _wBFExpCardRemain > 0 ? _wBFExpRemain : Math.Abs(_wPoint);
+                        double _wInterestAmount = Convert.ToDouble((_monthlyInterestWork.wInterestAmount ?? 0) * (_monthlyInterestWork.wFxRate ?? 1)) - Convert.ToDouble((_monthlyInterestWork.wConfrimPenalty ?? 0) * (_monthlyInterestWork.wFxRate ?? 1));
 
-                        if (_wBFExpRemain > 0) {
+                        if (_wBFExpCardRemain > 0) {
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
                             _wInterestAmount = _wInterestAmount - _wBFExpRemain;
-                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
                         } else {
-                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                            _wInterestAmount = _wInterestAmount - _wBFExpRemain;
                         }
 
-                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount)) < 0) {
+                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount * (_monthlyInterestWork.wFxRate ?? 1)) < 0)) {
                             _monthlyInterestWork.wConfirmBFExpCardAmount = 0;
                             tb.Text = "0";
-                        } else {
-                            return;
                         }
+
                     } else if (_nuName == "nuPenalty") {
                         //前欠消費扣積分
-                        double _wBFExpRemain = 0;
-                        double _wBFExpCardRemain = 0;
-                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
-                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
-                            _wPoint = _wPoint * 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        double _wBFExpRemain = Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
+                        double _wBFExpCardRemain = (Convert.ToDouble(tb.Text) * 10000);
+                        //以8折計算欠前卡消費
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint * (_monthlyInterestWork.wFxRate ?? 1)) * 0.8 - _wBFExpCardRemain;
+                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+                            _wBFExpCardRemain = 0;
+                            _wPoint = _wPoint / 0.8 - _wBFExpRemain;
                         } else {
-                            _wBFExpRemain = Math.Abs(_wPoint);
+                            _wBFExpCardRemain = Math.Abs(_wPoint);
                         }
 
-                        _wBFExpCardRemain = _wBFExpRemain > 0 ? Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount) : Math.Abs(_wPoint);
-                        double _wInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount ?? 0) - (Convert.ToDouble(tb.Text) * 10000);
+                        _wBFExpRemain = _wBFExpCardRemain > 0 ? _wBFExpRemain : Math.Abs(_wPoint);
+                        double _wInterestAmount = Convert.ToDouble((_monthlyInterestWork.wInterestAmount ?? 0) * (_monthlyInterestWork.wFxRate ?? 1)) - Convert.ToDouble((_monthlyInterestWork.wConfrimPenalty ?? 0) * (_monthlyInterestWork.wFxRate ?? 1));
 
-                        if (_wBFExpRemain > 0) {
+                        if (_wBFExpCardRemain > 0) {
+                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
                             _wInterestAmount = _wInterestAmount - _wBFExpRemain;
-                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
                         } else {
-                            _wInterestAmount = _wInterestAmount - _wBFExpCardRemain;
+                            _wInterestAmount = _wInterestAmount - _wBFExpRemain;
                         }
 
-                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount)) < 0) {
+                        if ((_wInterestAmount - Convert.ToDouble(_monthlyInterestWork.wConfrimInterestAmount * (_monthlyInterestWork.wFxRate ?? 1)) < 0)) {
                             _monthlyInterestWork.wConfrimPenalty = 0;
                             tb.Text = "0";
                         } else {
@@ -1024,27 +1029,31 @@ namespace RollsMary.Store.ViewModel {
                         }
                     } else if (_nuName == "nuInterest") {
                         //前欠消費扣積分
-                        double _wBFExpRemain = 0;
-                        double _wBFExpCardRemain = 0;
-                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
-                        if (_wPoint > 0) { //當積分扣完欠前消費尚有餘額，以8折結算扣欠前卡消費
-                            _wPoint = _wPoint * 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        double _wBFExpRemain = Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
+                        double _wBFExpCardRemain = Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount);
+                        //以8折計算欠前卡消費
+                        double _wPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint * (_monthlyInterestWork.wFxRate ?? 1)) * 0.8 - _wBFExpCardRemain;
+                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+                            _wBFExpCardRemain = 0;
+                            _wPoint = _wPoint / 0.8 - _wBFExpRemain;
                         } else {
-                            _wBFExpRemain = Math.Abs(_wPoint);
+                            _wBFExpCardRemain = Math.Abs(_wPoint);
                         }
 
                         if (_wPoint < 0) {
                             _wBFExpCardRemain = _wBFExpRemain > 0 ? (Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount)) : Math.Abs(_wPoint);
                         }
 
-                        double _MaxInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty) - _wBFExpRemain - _wBFExpCardRemain;
+                        double _MaxInterestAmount = Convert.ToDouble(_monthlyInterestWork.wInterestAmount * (_monthlyInterestWork.wFxRate ?? 1)) - Convert.ToDouble(_monthlyInterestWork.wConfrimPenalty * (_monthlyInterestWork.wFxRate ?? 1)) - _wBFExpRemain - _wBFExpCardRemain;
 
                         if (Convert.ToDouble(tb.Text) * 10000 > _MaxInterestAmount) {
-                            tb.Text = (_MaxInterestAmount / 10000).ToString(ConstantString.STR_AMT_FORMAT);
+                            tb.Text = (_MaxInterestAmount / 10000 / Convert.ToDouble(_monthlyInterestWork.wFxRate ?? 1)).ToString(ConstantString.STR_AMT_FORMAT);
                         }
                     } else if (_nuName == "nuPoint") {
                         //前欠消費扣積分
-                        double _wMaxPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint) - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount) - (Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount) * 0.8);
+                        double _wMaxPoint = Convert.ToDouble(_monthlyInterestWork.wOrgPoint * (_monthlyInterestWork.wFxRate ?? 1)) * 0.8 - (Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpCardAmount));
+
+                        _wMaxPoint = _wMaxPoint / 0.8 - Convert.ToDouble(_monthlyInterestWork.wConfirmBFExpAmount);
 
                         _wMaxPoint = (_wMaxPoint < 0) ? 0 : _wMaxPoint;
 

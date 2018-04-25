@@ -15299,6 +15299,9 @@ namespace RollsMary.Store.StoreService {
         private System.Nullable<long> wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wFxRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15698,6 +15701,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wCustomerRidField.Equals(value) != true)) {
                     this.wCustomerRidField = value;
                     this.RaisePropertyChanged("wCustomerRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wFxRate {
+            get {
+                return this.wFxRateField;
+            }
+            set {
+                if ((this.wFxRateField.Equals(value) != true)) {
+                    this.wFxRateField = value;
+                    this.RaisePropertyChanged("wFxRate");
                 }
             }
         }

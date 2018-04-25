@@ -63163,7 +63163,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 扣減欠費.
+        ///   Looks up a localized string similar to 欠前消費.
         /// </summary>
         public static string wBFExpAmount {
             get {
@@ -63177,15 +63177,6 @@ namespace RollsMary.Share.Resources {
         public static string wBFExpByMth {
             get {
                 return ResourceManager.GetString("wBFExpByMth", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 扣減卡欠費.
-        /// </summary>
-        public static string wBFExpCardAmount {
-            get {
-                return ResourceManager.GetString("wBFExpCardAmount", resourceCulture);
             }
         }
         
@@ -64963,7 +64954,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 確認欠費(萬).
+        ///   Looks up a localized string similar to 確認欠費HKD(萬).
         /// </summary>
         public static string wConfirmBFExpAmount {
             get {
@@ -64972,7 +64963,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 確認卡欠費(萬).
+        ///   Looks up a localized string similar to 確認卡欠費HKD(萬).
         /// </summary>
         public static string wConfirmBFExpCardAmount {
             get {
@@ -71475,6 +71466,24 @@ namespace RollsMary.Share.Resources {
         public static string wOrderNumberCnf {
             get {
                 return ResourceManager.GetString("wOrderNumberCnf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 前累欠費HKD.
+        /// </summary>
+        public static string wOrgBFExpAmount {
+            get {
+                return ResourceManager.GetString("wOrgBFExpAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 前累卡欠費HKD.
+        /// </summary>
+        public static string wOrgBFExpCardAmount {
+            get {
+                return ResourceManager.GetString("wOrgBFExpCardAmount", resourceCulture);
             }
         }
         

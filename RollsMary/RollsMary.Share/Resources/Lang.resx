@@ -26140,8 +26140,8 @@
   <data name="txtMsgPlacrContactErr" xml:space="preserve">
     <value>市場部未做接觸確認</value>
   </data>
-  <data name="wBFExpAmount" xml:space="preserve">
-    <value>扣減欠費</value>
+  <data name="wOrgBFExpAmount" xml:space="preserve">
+    <value>前累欠費HKD</value>
   </data>
   <data name="wChargeBFExpAmount" xml:space="preserve">
     <value>扣減欠費HKD</value>
@@ -26150,10 +26150,10 @@
     <value>尚餘欠費HKD(萬)</value>
   </data>
   <data name="wConfirmBFExpAmount" xml:space="preserve">
-    <value>確認欠費(萬)</value>
+    <value>確認欠費HKD(萬)</value>
   </data>
-  <data name="wBFExpCardAmount" xml:space="preserve">
-    <value>扣減卡欠費</value>
+  <data name="wOrgBFExpCardAmount" xml:space="preserve">
+    <value>前累卡欠費HKD</value>
   </data>
   <data name="wChargeBFExpCardAmount" xml:space="preserve">
     <value>扣減卡欠費HKD</value>
@@ -26162,7 +26162,7 @@
     <value>尚餘卡欠費HKD(萬)</value>
   </data>
   <data name="wConfirmBFExpCardAmount" xml:space="preserve">
-    <value>確認卡欠費(萬)</value>
+    <value>確認卡欠費HKD(萬)</value>
   </data>
   <data name="wTotalChargeBFExp" xml:space="preserve">
     <value>總扣減欠費(港幣)(萬)</value>
