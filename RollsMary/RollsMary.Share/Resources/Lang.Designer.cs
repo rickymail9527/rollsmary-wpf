@@ -60494,6 +60494,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改即出佣金率.
+        /// </summary>
+        public static string typePOPUPADDSETTLEINSTANTCOMM_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPADDSETTLEINSTANTCOMM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 聯絡詳細.
         /// </summary>
         public static string typePOPUPAGENTCONTACTLIST_Core {
