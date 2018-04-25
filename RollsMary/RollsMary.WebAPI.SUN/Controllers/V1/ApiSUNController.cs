@@ -738,11 +738,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //} 
                     #endregion
 
-                    if (__errMsg != "OK") {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += __errMsg;
-                        return _rtn;
-                    }
+                    //if (__errMsg != "OK") {
+                    //    _rtn.wSuccess = false;
+                    //    _rtn.wMsg += __errMsg;
+                    //    return _rtn;
+                    //}
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
