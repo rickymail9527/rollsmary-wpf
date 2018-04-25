@@ -610,4 +610,59 @@
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SCM_GetTelebet_Agent_WalletBal" Method="SCM_GetTelebet_Agent_WalletBal">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SCM_GetTelebet_Agent_WalletBalResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wStoreCashChip" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetQueProcsEasyBetExchange" Method="SetQueProcsEasyBetExchange">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pMainCounter" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spa.SetQueProcsEasyBetFundOut" Method="SetQueProcsEasyBetFundOut">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pMainCounter" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRefRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="telb.SetTelebetAgentAssignPoint" Method="SetTelebetAgentAssignPoint">
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pRatio" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pFundInRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentTotCustCurTableBal_HKD" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAgentTotCustCurTableBal_CNY" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAgentTotCustCurTableBal_PHP" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetTelebetAgentAssignPointResult">
+      <Column Name="wZoneCD" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTelebetTranDtlRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAmount_C" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_S" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_I" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_CI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_MI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -49455,6 +49455,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投錢包.
+        /// </summary>
+        public static string txtTelbAgentWallet {
+            get {
+                return ResourceManager.GetString("txtTelbAgentWallet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電投比率.
         /// </summary>
         public static string txtTelBatRate {
@@ -64364,6 +64373,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投錢包記錄.
+        /// </summary>
+        public static string typeTELBAGENTWALLETTRANDTL_Core {
+            get {
+                return ResourceManager.GetString("typeTELBAGENTWALLETTRANDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 好E投錢包管理.
+        /// </summary>
+        public static string typeTELBAGENTWALLETTRANLST_Core {
+            get {
+                return ResourceManager.GetString("typeTELBAGENTWALLETTRANLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電投確定.
         /// </summary>
         public static string typeTELBAPPROVALDTL_Core {
@@ -67629,6 +67656,15 @@ namespace RollsMary.Share.Resources {
         public static string wChipCode {
             get {
                 return ResourceManager.GetString("wChipCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chip單號.
+        /// </summary>
+        public static string wChipRefNo {
+            get {
+                return ResourceManager.GetString("wChipRefNo", resourceCulture);
             }
         }
         
@@ -72579,6 +72615,15 @@ namespace RollsMary.Share.Resources {
         public static string wIOUOutstandingY {
             get {
                 return ResourceManager.GetString("wIOUOutstandingY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IOU單號.
+        /// </summary>
+        public static string wIOURefNo {
+            get {
+                return ResourceManager.GetString("wIOURefNo", resourceCulture);
             }
         }
         

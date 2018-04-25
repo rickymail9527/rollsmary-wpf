@@ -1250,5 +1250,35 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rp = new GetTelebetAgentWalletTranByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetTelebetAgentWalletTranByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
+            SetProcessTelebetAgentWalletTranRp _rp = new SetProcessTelebetAgentWalletTranRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.ReturnRowID = _info.SetProcessTelebetAgentWalletTran(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.ReturnRowID = -1;
+            }
+            return _rp;
+        }
     }
 }

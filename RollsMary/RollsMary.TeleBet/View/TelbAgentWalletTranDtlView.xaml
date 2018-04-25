@@ -1,0 +1,264 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.TeleBet.View.TelbAgentWalletTranDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d">
+    <DockPanel x:Name="LayoutRoot">
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{Binding TitleName}" />
+        <AdornerDecorator>
+        <Grid Margin="0,10,0,20" DockPanel.Dock="Top"
+              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="600" />
+                <!--<ColumnDefinition Width="400" />-->
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35" />
+                <RowDefinition Height="0" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="70" />
+                <RowDefinition Height="35" />
+                <RowDefinition Height="35" />
+                <RowDefinition Height="70" />
+                <RowDefinition Height="35" />
+            </Grid.RowDefinitions>
+            <Border
+                Grid.Row="0"
+                Grid.Column="0"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtServiceType}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="0"
+                Grid.Column="1"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                    <b:ListBoxEx
+                        x:Name="lbTranTypeLst"
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEditEnabled}"
+                        ItemsSource="{Binding TranTypeLst}"
+                        SelectedValue="{Binding TelebetAgentWalletTranByRowID.wTranType}"
+                        SelectedValuePath="Key">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding TranTypeChangedCommand}" CommandParameter="{Binding SelectedValue, ElementName=lbTranTypeLst}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </b:ListBoxEx>
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="0"
+                Style="{StaticResource BorderStyle_LeftTop}"
+                Visibility="Collapsed">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wAction}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="1"
+                Style="{StaticResource BorderStyle_LeftTop}"
+                Visibility="Collapsed">
+                <Border Style="{StaticResource BorderStyle_OddRow}">
+                    <b:ListBoxEx
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEditEnabled}"
+                        ItemsSource="{Binding ActionTypeLst}"
+                        SelectedValue="{Binding TelebetAgentWalletTranByRowID.wActionType}"
+                        SelectedValuePath="Key" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="0"
+                Style="{StaticResource BorderStyle_LeftTop}"
+                Visibility="{Binding VisCapitalTypeLst, Mode=TwoWay}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCapitalType}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="1"
+                Style="{StaticResource BorderStyle_LeftTop}"
+                Visibility="{Binding VisCapitalTypeLst, Mode=TwoWay}">
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                    <b:ListBoxEx
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEditEnabled}"
+                        ItemsSource="{Binding CapitalTypeLst}"
+                        SelectedValue="{Binding TelebetAgentWalletTranByRowID.wCapitalType}"
+                        SelectedValuePath="Key" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="0"
+                Height="70"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtAgent}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="1"
+                Grid.ColumnSpan="2"
+                Height="70"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_OddRow}">
+                    <uc:UcAgentView
+                        Margin="-10,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        DataContext="{Binding UcAgentCdVM}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="0"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtCurrCode}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="1"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                    <ComboBox
+                        x:Name="cbwCurrCode"
+                        Width="120"
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEditEnabled}"
+                        ItemsSource="{Binding CurrCodeLst}"
+                        SelectedValuePath="Key">
+                        <ComboBox.SelectedValue>
+                            <Binding
+                                Mode="TwoWay"
+                                NotifyOnValidationError="True"
+                                Path="TelebetAgentWalletTranByRowID.wCurrCode"
+                                ValidatesOnExceptions="True" />
+                        </ComboBox.SelectedValue>
+                    </ComboBox>
+                </Border>
+            </Border>
+
+            <Border
+                Grid.Row="5"
+                Grid.Column="0"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="5"
+                Grid.Column="1"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_OddRow}">
+                    <TextBox
+                        Width="100"
+                        HorizontalAlignment="Left"
+                        IsEnabled="{Binding IsEditEnabled}"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding TelebetAgentWalletTranByRowID.wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </Border>
+            </Border>
+
+            <Border
+                Grid.Row="6"
+                Grid.Column="0"
+                Height="70"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtRemark}" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="6"
+                Grid.Column="1"
+                Grid.ColumnSpan="2"
+                Height="70"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                    <TextBox
+                        Width="400"
+                        MinHeight="50"
+                        Margin="0,0,5,0"
+                        HorizontalAlignment="Left"
+                        VerticalContentAlignment="Top"
+                        AcceptsReturn="True"
+                        Style="{Binding TextContentStyle}"
+                        Text="{Binding TelebetAgentWalletTranByRowID.wRemark, Mode=TwoWay}"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto" />
+                </Border>
+            </Border>
+            <Border
+                Grid.Row="7"
+                Grid.Column="0"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_Label}">
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtStatus}" />
+                </Border>
+            </Border>
+
+            <Border
+                Grid.Row="7"
+                Grid.Column="1"
+                Style="{StaticResource BorderStyle_LeftTop}">
+                <Border Style="{StaticResource BorderStyle_OddRow}">
+                    <ComboBox
+                        x:Name="cbwStatus"
+                        Width="120"
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEditEnabled}"
+                        ItemsSource="{Binding StatusLst}"
+                        SelectedValuePath="Key">
+                        <ComboBox.SelectedValue>
+                            <Binding
+                                Mode="TwoWay"
+                                NotifyOnValidationError="True"
+                                Path="TelebetAgentWalletTranByRowID.wStatus"
+                                ValidatesOnExceptions="True" />
+                        </ComboBox.SelectedValue>
+                    </ComboBox>
+                </Border>
+            </Border>
+        </Grid>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

@@ -861,6 +861,9 @@ namespace RollsMary.Marker.ViewModel {
         private long __wTelebetRid;
         public long wTelebetRid { get { return __wTelebetRid; } set { Set(() => wTelebetRid, ref __wTelebetRid, value); } }
 
+        private long __wTelebetWalletRowID;
+        public long wTelebetWalletRowID { get { return __wTelebetWalletRowID; } set { Set(() => wTelebetWalletRowID, ref __wTelebetWalletRowID, value); } }
+
         private long __wTelebetSessionID;
         public long wTelebetSessionID { get { return __wTelebetSessionID; } set { Set(() => wTelebetSessionID, ref __wTelebetSessionID, value); } }
 
@@ -1491,6 +1494,24 @@ namespace RollsMary.Marker.ViewModel {
                                         }
                                     }
                                     break;
+                                case "EasyBetWallet":
+                                    wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
+                                    wTelebetWalletRowID = ((MarkerModel)ParamIn).wTelebetWalletRowID;
+
+                                    if (((MarkerModel)ParamIn).wHoldAmt > 0) {
+                                        if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollSource)) {
+                                            MarkerActionType = ((MarkerModel)ParamIn).wRollSource;
+
+                                            if (((MarkerModel)ParamIn).wRollSource == "HOLD_STORE") {
+                                                __SkipAmountTrigger = true;
+                                                UcAmountVM_Hold.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
+                                                UcAmountVM_Hold.wAmount = ((MarkerModel)ParamIn).wHoldAmt;
+                                            } else {
+                                                wTTLMaxIOUHoldAmt = ((MarkerModel)ParamIn).wHoldAmt;
+                                            }
+                                        }
+                                    }
+                                    break;
                             }
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
@@ -1969,13 +1990,16 @@ namespace RollsMary.Marker.ViewModel {
                     }
                 }
 
-                // SCM V2 Update RefNo to TranDtl record
                 if (IsFlow) {
-                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet") {
+                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
                         string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
+                        if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
+                            UpdateTelebetAgentWalletTran(_iouGuid, _HoldRefNo);
+                        } else {
+                            UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
+                        }
 
-                        UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
                     }
                 }
 
@@ -4079,8 +4103,6 @@ namespace RollsMary.Marker.ViewModel {
                     });
                 }
             }
-
-
             if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
 
                 _CallingList.Add(new Base.Model.IOUCallingListModel() {
@@ -4098,14 +4120,61 @@ namespace RollsMary.Marker.ViewModel {
                 });
             }
 
-
-
             UcMarkerCallingListVM.CallingList = _CallingList;
 
         }
 
-        #endregion private functions
+        /// <summary>
+        /// OP#17393 好E投錢包管理 
+        /// </summary>
+        /// <param name="pIOUGuid"></param>
+        /// <param name="pHoldRefNo"></param>
+        private void UpdateTelebetAgentWalletTran(string pIOUGuid, string pHoldRefNo) {
+            //
+            // wTelebetWalletRowID
+            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wIOUGuid
+            //update  telb.eTelebetAgentWalletTran set wIOUGuid = pIOUGuid  where rowid = wTelebetWalletRowID
+            GetTelebetAgentWalletTranByRowIDRp _rp = __repository.GetTelebetAgentWalletTranByRowID(new GetTelebetAgentWalletTranByRowIDRt() { pRowID = wTelebetWalletRowID });
+            if (_rp.wLst.Count() > 0) {
+                List<GetTelebetAgentWalletTranByRowIDResult> _list = _rp.wLst.ToList();
+                _list.ForEach(r => {
+                    r.wIOUGuid = pIOUGuid;
+                    // r.wStatus = "C";2018-04-12 17:53  要加柴戶口才算完成
+                    r.RecordState = "U";
+                });
+                SetProcessTelebetAgentWalletTranRt _rt = new SetProcessTelebetAgentWalletTranRt() { pData = _list.ToArray() };
+                SetProcessTelebetAgentWalletTranRp _rtnRp = __repository.SetProcessTelebetAgentWalletTran(_rt);
+                if (_rtnRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rtnRp.msg);
+
+                } else {
+                    SendTelbAgentWalletSMS(UcAgentVM.wAgentCodeIn, _rp.wLst.Select(s => s.wGuid).FirstOrDefault());
+                }
+            }
+        }
+
+        private void SendTelbAgentWalletSMS(string pAgentCodeIn, string pGuid) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = pAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pGuid = pGuid;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
+
+        }
+
+
 
 
     }
+
+    #endregion private functions
 }
+

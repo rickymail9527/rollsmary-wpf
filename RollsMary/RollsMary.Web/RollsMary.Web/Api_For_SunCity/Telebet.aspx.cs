@@ -2095,6 +2095,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );
@@ -2210,6 +2211,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );

@@ -887,6 +887,7 @@
     <Compile Include="ResponseModels\Marker\GetCentroidPersonCheckHTMLRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCheckAgentCreditExpiryDateRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIOUTranForRoveRefNoRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\GetChipTranRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCreditTranPresetByAgentCodeInRp.cs" />
@@ -902,6 +903,7 @@
     <Compile Include="ResponseModels\Marker\GetIOUTran_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Marker\GetSpIOUTran_BySearchRp.cs" />
     <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetProcessTelebetAgentWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCRMContactTranLstRp.cs" />
@@ -1316,6 +1318,7 @@
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
+    <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranLstRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranDtlRp.cs" />
@@ -1342,6 +1345,7 @@
     <Compile Include="ResponseModels\Store\GetAgentHoldAmount_ByCurrCodeRp.cs" />
     <Compile Include="ResponseModels\Store\GetPrintData_IOUTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranMappingRp.cs" />
+    <Compile Include="ResponseModels\Store\SetProcessTelebetAgentWalletTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranDtlTelebetRp.cs" />
@@ -1372,6 +1376,8 @@
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustCreditRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranListRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranDtlLst_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetTranDtlLst_TelebetRp.cs" />
@@ -1386,7 +1392,9 @@
     <Compile Include="ResponseModels\Telebet\RejectReserveRollingRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetCustomerChipMovementCentreRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetCustomerTelebetLogRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetProcessTelebetAgentWalletTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetProcessTelebetTranRp.cs" />
+    <Compile Include="ResponseModels\Telebet\SetTelebetAgentWalletCashoutRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetExchangeRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetFundOutRp.cs" />
     <Compile Include="ResponseModels\Telebet\SetTelebetTranDtlRp.cs" />
