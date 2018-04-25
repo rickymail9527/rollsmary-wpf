@@ -4,15 +4,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:ex="clr-namespace:RollsMary.Agent.ViewModel.CRMDashboard"
-    mc:Ignorable="d"
-    d:DesignHeight="600"
-    d:DesignWidth="1500">
+    xmlns:ex="clr-namespace:RollsMary.Agent.ViewModel.CRMDashboard">
     <UserControl.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
