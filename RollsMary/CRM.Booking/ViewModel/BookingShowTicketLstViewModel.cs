@@ -230,7 +230,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM.Reset();
 
             #region Custom Query
@@ -241,28 +241,25 @@ namespace CRM.Booking.ViewModel {
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
-            #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
+            #endregion Custom Query
         }
 
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = BookingShowTicketInfoData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGSHOWTICKETLST };
             CreatePopup(typeof(BookingShowTicketInfoDtlView), "", _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
@@ -291,9 +288,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -415,8 +416,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetShowTicketBookingLstRp LoadData(int pageNum, int pageSize) {
-            var _rt = new GetShowTicketBookingLstRt() {
+        private GetBookingShowTicketLstRp LoadData(int pageNum, int pageSize) {
+            var _rt = new GetBookingShowTicketLstRt() {
                 pRefNo = __refNoKey,
                 pHaveTicket = __haveTicketKey,
                 pFromDebitDt = __fromDebitDtKey,
@@ -436,13 +437,17 @@ namespace CRM.Booking.ViewModel {
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pFromShowDate = __fromShowDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToShowDate = __toShowDtKey?.ToString(ConstantString.STR_DATETIME)
             };
 
             return __repository.GetShowTicketBookingLst(_rt);
         }
 
-        private GetBookingShowTicketLstResult[] LoadDataCallback(GetShowTicketBookingLstRp rp) {
+        private GetBookingShowTicketLstResult[] LoadDataCallback(GetBookingShowTicketLstRp rp) {
             GetBookingShowTicketLstResult[] list = null;
 
             if (rp.msg == "OK") {
@@ -519,7 +524,7 @@ namespace CRM.Booking.ViewModel {
 
         private async void EditData(object pRecord) {
             GetBookingShowTicketLstResult result = pRecord as GetBookingShowTicketLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGSHOWTICKETLST };
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGSHOWTICKETLST };
             CreatePopup(typeof(BookingShowTicketInfoDtlView), "", _param, true, ActionType.UPDATE);
 
             this.IsBusy = true;
@@ -545,6 +550,14 @@ namespace CRM.Booking.ViewModel {
             __toShowDtKey = null;
 
             if (!pIsInit) {
+                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGSHOWTICKETLST_TODAYBOOKING") {
+                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+                }
+                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGSHOWTICKETLST_NOTICKET") {
+                    SearchPanelVM.UcDateTimePeriod2VM.wFmDate = DateTime.Now;
+                    SearchPanelVM.UcDateTimePeriod2VM.wToDate = DateTime.Now;
+                }
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
                 __followUpDeptCodeKey = SearchPanelVM.UcList6VM.Key;
                 __haveTicketKey = char.Parse(SearchPanelVM.UcList1VM.Key == "" ? " " : SearchPanelVM.UcList1VM.Key);
@@ -917,9 +930,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

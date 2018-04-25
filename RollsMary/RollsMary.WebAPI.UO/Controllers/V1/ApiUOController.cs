@@ -592,7 +592,6 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                             nonshare_bfexp = _m.wNonShareBFExp ?? 0
                         });
                     }
-
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";

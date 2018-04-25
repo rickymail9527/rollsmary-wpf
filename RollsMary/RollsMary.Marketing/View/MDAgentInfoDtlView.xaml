@@ -118,7 +118,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding AllowEditAgentInfo}">
                                         <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />-->
                                         <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
@@ -143,7 +143,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding AllowEditAgentInfo}">
                                         <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />-->
                                         <uc:UcDepartmentView DataContext="{Binding UcTeamMemberVM}" HorizontalAlignment="Center"/>
                                     </StackPanel>
@@ -646,7 +646,7 @@
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <TextBox
                                     x:Name="tbEName"
-                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wCName}" IsReadOnly="True"/>
+                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wCName}" IsEnabled="{Binding AllowEditAgentInfo}"/>
                                 </Border>
                             </Border>
 
@@ -669,7 +669,7 @@
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <TextBox
                                     x:Name="tbNickName"
-                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wNickName, Mode=TwoWay}" IsReadOnly="True"/>
+                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wNickName, Mode=TwoWay}" IsEnabled="{Binding AllowEditAgentInfo}"/>
                                 </Border>
                             </Border>
 
@@ -691,7 +691,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <b:ListBoxEx
-                                     IsEnabled="False"
+                                     IsEnabled="{Binding AllowEditAgentInfo}"
                                     Width="120"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{x:Static opt:SexOptLst.Options}"
@@ -721,7 +721,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Width="150" HorizontalAlignment="Left">
-                                        <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GetEAgentMDInfoRst.wBirthDate, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" IsEnabled="False"/>
+                                        <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GetEAgentMDInfoRst.wBirthDate, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" IsEnabled="{Binding AllowEditAgentInfo}"/>
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -770,7 +770,7 @@
                                     x:Name="tbIDNo"
                                     MaxLength="25"
                                     Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wIDNo}"
-                                        IsReadOnly="True"
+                                       IsEnabled="{Binding AllowEditIDNo}"
                                         >
                                        
                                     </TextBox>
@@ -795,7 +795,7 @@
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Width="150" HorizontalAlignment="Left" IsEnabled="False">
+                                    <StackPanel Width="150" HorizontalAlignment="Left" IsEnabled="{Binding AllowEditAgentInfo}">
                                         <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GetEAgentMDInfoRst.wPassptExpiry, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"/>
                                     </StackPanel>
                                 </Border>
@@ -819,7 +819,7 @@
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <ComboBox 
-                                        IsEnabled="False"
+                                        IsEnabled="{Binding AllowEditAgentInfo}"
                                         x:Name="cbLang1"
                                         MinWidth="50"
                                         DisplayMemberPath="wCName"
@@ -858,8 +858,12 @@
                                             Margin="0"
                                             Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                                         </Button>-->
-                                        <StackPanel IsEnabled="False">
+                                        <StackPanel IsEnabled="False"  Visibility="{Binding ShowAgentContact}">
                                             <uc:UcTelInputListView DataContext="{Binding UcTelInputVM}" />
+                                        </StackPanel>
+                                        <StackPanel Visibility="{Binding ShowIDContact}" Orientation="Horizontal">
+                                            <ComboBox SelectedValue="{Binding AgentDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
+                                            <TextBox Text="{Binding GetAgentMDTel_Agent.wTel}" Style="{StaticResource TextBoxStyle_Text}" Margin="5,0,5,0" MinWidth="150"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -920,7 +924,14 @@
                                                 CornerRadius="5"
                                                 >
                                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <!--<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ShowAgentPhoto}">
                                         <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
+                                        
+                                    </StackPanel>-->
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <uc:UcPhotoView DataContext="{Binding UcMDPhotoVM}" />
+
+                                    </StackPanel>
                                     </StackPanel>
                                 </Border>
 
@@ -943,7 +954,7 @@
                                 Grid.ColumnSpan="3"
                                 Style="{StaticResource BorderStyle_Left}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel IsEnabled="False">
+                                    <StackPanel IsEnabled="{Binding AllowEditAgentInfo}">
                                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                             <StackPanel  Orientation="Horizontal">
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />
@@ -1078,7 +1089,7 @@
 
                                 <StackPanel>
                                     <!--省/市/縣-->
-                                    <StackPanel IsEnabled="False">
+                                    <StackPanel IsEnabled="{Binding AllowEditAgentInfo}">
                                         <uc:UcNationView DataContext="{Binding UcNationFixedAddressVM}"/>
                                     </StackPanel>
                                     <!--街道名稱-->
@@ -1114,7 +1125,7 @@
 
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAddress}" Margin="5,0,0,0"/>
-                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wAddress, Mode=TwoWay}" IsReadOnly="True">
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wAddress, Mode=TwoWay}" IsEnabled="{Binding AllowEditAgentInfo}">
                                             
                                         </TextBox>
                                     </StackPanel>
@@ -2223,7 +2234,9 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBox
-                                                                Style="{StaticResource TextBoxStyle}"/>
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wAgentCode, Mode=TwoWay}"
+                                                                />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -2401,6 +2414,18 @@
                                                                 SelectedValue="{Binding wOtherComp}"
                                                                 SelectedValuePath="Key" />
 
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <!--佣金設定-->
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtCommissionSetting}">
+
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBox
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wDetailValue}"
+                                                                />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -2592,7 +2617,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <!--過期(天數)-->
-                                                <GridViewColumn Header="{x:Static lang:Lang.txtOverPeriodDayCount}">
+                                                <!--<GridViewColumn Header="{x:Static lang:Lang.txtOverPeriodDayCount}">
 
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -2602,7 +2627,7 @@
                                                                 />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
+                                                </GridViewColumn>-->
 
                                                 <!--貨幣-->
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}" >

@@ -138,5 +138,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.RowID
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS FETCH NEXT @pPageSize
-                    ROWS ONLY;
+                    ROWS ONLY
+                    OPTION(RECOMPILE);
     END;

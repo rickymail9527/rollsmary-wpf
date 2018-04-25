@@ -54,7 +54,7 @@ namespace CRM.Inventory.ViewModel {
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
-            var _rp = await Task.Factory.StartNew(() => this.LoadData2(1, int.MaxValue));
+            var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
             var list = this.LoadDataCallback(_rp);
 
             if (list?.Length > 0) {
@@ -156,11 +156,13 @@ namespace CRM.Inventory.ViewModel {
         public async override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
             SearchPanelVM.UcList3VM.SelectedValue = "A";
-            GetFilterResult(true);
-            WarehouseLst = LoadWarehouse();
+
             this.IsBusy = true;
-            await this.LoadData();
+            var _rp = await Task.Factory.StartNew(() => this.LoadWarehouse());
+            WarehouseLst = this.LoadWarehouseCallback(_rp);
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -171,18 +173,16 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
 
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKADJUSTMENTLST };
             CreatePopup(typeof(StockAdjustmentDtlView), "", _param, true, ActionType.INSERT);
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -231,8 +231,8 @@ namespace CRM.Inventory.ViewModel {
         public async override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pActionType) {
                 case "DELETE":
-                    DelRecord(pParam.bData);
                     this.IsBusy = true;
+                    DelRecord(pParam.bData);
                     await this.LoadData();
                     this.IsBusy = false;
                     break;
@@ -278,7 +278,7 @@ namespace CRM.Inventory.ViewModel {
         #region Function
 
         private async Task LoadData() {
-            var _rp = await Task.Factory.StartNew(() => this.LoadData2(__UcPagerVM.PageNum, __UcPagerVM.PageSize));
+            var _rp = await Task.Factory.StartNew(() => this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize));
             var list = this.LoadDataCallback(_rp);
             if (list?.Length > 0) {
                 StockAdjustmentLstData = new ObservableCollection<GetStockAdjustmentLstResult>(list);
@@ -296,7 +296,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private GetStockAdjustmentLstRp LoadData2(int pageNum, int pageSize) {
+        private GetStockAdjustmentLstRp LoadData(int pageNum, int pageSize) {
             GetStockAdjustmentLstRt _rt = new GetStockAdjustmentLstRt() {
                 pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : long.Parse(__warehouseKey),
                 pAdjustFromDt = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wFmDateTime : null,
@@ -348,12 +348,38 @@ namespace CRM.Inventory.ViewModel {
                 SearchPanelVM.UcList5VM.ItemList.Where(obj => obj.IsSelected == true && obj.Key != "").ToList().ForEach(obj => { __warehouseRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
             }
         }
-        private DataList<Option> LoadWarehouse(string pDeptCd = "") {
-            DataList<Option> _warehouseLst = new DataList<Option>();
+
+        private GetWarehouseLstRp LoadWarehouse(string pDeptCd = "") {
             try {
                 if (!string.IsNullOrEmpty(pDeptCd)) {
-                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
-                    foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
+
+                    var _rt = new GetWarehouseLstRt() {
+                        pRowID = 0,
+                        pName = "",
+                        pDepartmentCode = pDeptCd,
+                        pCounterRid = 0,
+                        pIsDefault = ' ',
+                        pWarehouseRidXML = null,
+                        pStatus = ' ',
+                        pPageNum = 1,
+                        pPageSize = int.MaxValue,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+
+                    return __repository.GetWarehouseLst(_rt);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+
+            return null;
+        }
+
+        private DataList<Option> LoadWarehouseCallback(GetWarehouseLstRp _rp) {
+            DataList<Option> _warehouseLst = new DataList<Option>();
+            try {
+                if (_rp != null && _rp.wLst?.Length > 0) {
+                    foreach (GetWarehouseLstResult _result in _rp.wLst) {
                         _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
                     }
                 } else {
@@ -365,6 +391,7 @@ namespace CRM.Inventory.ViewModel {
 
             return _warehouseLst;
         }
+
 
         private ObservableCollection<Option> LoadDepartment() {
             var _lst = new ObservableCollection<Option>();
@@ -481,9 +508,13 @@ namespace CRM.Inventory.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -492,8 +523,7 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region Del Record
-        private void DelRecord(object pRecord) {
-            IsBusy = true;
+        private async void DelRecord(object pRecord) {
             try {
 
                 GetStockAdjustmentResult _result = pRecord as GetStockAdjustmentResult;
@@ -523,7 +553,7 @@ namespace CRM.Inventory.ViewModel {
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
                 _setRt.bIp = LoginInfo.wCurrentIp;
 
-                SetStockAdjustmentRp _setRp = __repository.SetStockAdjustment(_setRt);
+                SetStockAdjustmentRp _setRp = await Task.Factory.StartNew(() => __repository.SetStockAdjustment(_setRt));
 
                 if (!_setRp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
@@ -532,16 +562,18 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Adjustment - Delete", ex.Message));
-            } finally {
-                IsBusy = false;
             }
         }
         #endregion
 
         #region SPVM
-        private void UcList4VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private async void UcList4VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                WarehouseLst = LoadWarehouse((sender as UcListViewModel).SelectedValue);
+                this.IsBusy = true;
+                var _rp = await Task.Factory.StartNew(() => this.LoadWarehouse((sender as UcListViewModel).SelectedValue));
+                WarehouseLst = this.LoadWarehouseCallback(_rp);
+                this.IsBusy = false;
+
                 SearchPanelVM.UcList5VM.ItemList = WarehouseLst.OrderBy(ob => ob.Title).ToList();
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {

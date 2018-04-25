@@ -173,20 +173,16 @@ namespace CRM.Inventory.ViewModel {
         }
 
         #region Command
-        public async override void Run_ResetCommand() {
-            SearchPanelVM.Reset();
-            GetFilterResult(true);
-
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
-
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -221,15 +217,11 @@ namespace CRM.Inventory.ViewModel {
         }
 
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PURCHASELST };
             CreatePopup(typeof(PurchaseDtlView), "", _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -633,9 +625,13 @@ namespace CRM.Inventory.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }

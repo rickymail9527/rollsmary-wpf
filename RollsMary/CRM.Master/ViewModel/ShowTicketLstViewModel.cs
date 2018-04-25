@@ -308,9 +308,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -427,6 +425,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadTicketSettingData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -439,9 +438,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ShowTicketDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadTicketSettingData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
 
         }
         #endregion
@@ -494,7 +491,10 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetShowDetails(rt, ActionType.DELETE);
+                var _rp = __repository.SetShowDetails(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Show Delete", _rp.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Show Delete", ex.Message));
             } finally {
@@ -527,7 +527,7 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadTicketSettingData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -681,7 +681,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadTicketSettingData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadTicketSettingData();
+                    }
+
                     break;
             }
         }

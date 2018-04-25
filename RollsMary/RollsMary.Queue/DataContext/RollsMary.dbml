@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="RollsMaryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-db01;Initial Catalog=RollsMary;User ID=sa" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetSMSDtl_Queue" Method="SetSMSDtl_Queue">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pTranID" Type="System.String" DbType="VarChar(500)" />
@@ -2832,6 +2832,93 @@
       <Column Name="wLvlMDBOSS_CName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wLvlMDBOSS_NickName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentFollowStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSIntroduceFollowStaff" Method="GetSMSIntroduceFollowStaff">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSIntroduceFollowStaffResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDFollowStaffRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wMDFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSBirthDayRemind" Method="GetSMSBirthDayRemind">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSendDateTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pProcsType" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSBirthDayRemindResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wGiftName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wContactTel" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wProcsType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SendDateTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSAccountTypeNearlyDownV2" Method="GetSMSAccountTypeNearlyDownV2">
+    <Parameter Name="pAgentAccountTypeTranV2Rid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSAccountTypeNearlyDownV2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wToday" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingLeft" Type="System.Decimal" DbType="Decimal(23,4)" CanBeNull="true" />
+      <Column Name="wAccountTypeFm" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountTypeTo" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wActionDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSAccountTypeUpV2" Method="GetSMSAccountTypeUpV2">
+    <Parameter Name="pAgentAccountTypeTranV2Rid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSAccountTypeUpV2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountTypeFm" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountTypeTo" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowStaffCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wActionDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSAgentFollow_AccountTypeUpV2" Method="GetSMSAgentFollow_AccountTypeUpV2">
+    <Parameter Name="pAgentAccountTypeTranV2Rid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSAgentFollow_AccountTypeUpV2Result">
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamSunPeopleID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

@@ -69,10 +69,7 @@
                 Style="{StaticResource DropDownToggleButtonStyle}">
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
-            <StackPanel
-                DockPanel.Dock="Right"
-                Orientation="Horizontal"
-                Height="35">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Height="35">
                 <editors:AutoCompleteTextBox
                     x:Name="RegionLst"
                     Width="150"
@@ -84,10 +81,7 @@
                     SelectedItem="{Binding SelectedRegion, Mode=TwoWay}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="LostKeyboardFocus">
-                            <i:CallMethodAction
-                                MethodName="SelectedRegionChanged"
-                                TargetObject="{Binding}"
-                                Parameter="{Binding ElementName=RegionLst, Path=Text}" />
+                            <i:CallMethodAction MethodName="SelectedRegionChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=RegionLst, Path=Text}" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                 </editors:AutoCompleteTextBox>
@@ -110,10 +104,7 @@
                     SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="LostKeyboardFocus">
-                            <i:CallMethodAction
-                                MethodName="SelectedHotelChanged"
-                                TargetObject="{Binding}"
-                                Parameter="{Binding ElementName=HotelLst, Path=Text}" />
+                            <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                     <editors:AutoCompleteTextBox.Resources>
@@ -191,10 +182,7 @@
                     <TreeListView Name="RoomRequestSummaryLst" ItemsSource="{Binding RoomRequestSummaryLst, Mode=OneWay, IsAsync=True}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="SelectedItemChanged">
-                                <i:CallMethodAction
-                                    MethodName="RoomRequestSummaryLst_SelectedItemChanged"
-                                    TargetObject="{Binding}"
-                                    Parameter="{Binding ElementName=RoomRequestSummaryLst, Path=SelectedItem}" />
+                                <i:CallMethodAction MethodName="RoomRequestSummaryLst_SelectedItemChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=RoomRequestSummaryLst, Path=SelectedItem}" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                         <TreeListView.Resources>
@@ -244,10 +232,7 @@
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
                                             <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
-                                                <ContentPresenter
-                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                    RecognizesAccessKey="True" />
+                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
                                             </Border>
                                         </ControlTemplate>
                                     </Setter.Value>
@@ -265,10 +250,7 @@
                                         <ControlTemplate TargetType="{x:Type TreeListViewItem}">
                                             <Grid>
                                                 <!--  Row Header Background  -->
-                                                <Rectangle
-                                                    Width="288"
-                                                    HorizontalAlignment="Left"
-                                                    Fill="#FFEFF9FF" />
+                                                <Rectangle Width="288" HorizontalAlignment="Left" Fill="#FFEFF9FF" />
                                                 <DockPanel>
                                                     <Grid Height="48" DockPanel.Dock="Top">
                                                         <!--  分割線  -->
@@ -326,10 +308,7 @@
                                                     IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Click">
-                                                            <ei:ChangePropertyAction
-                                                                PropertyName="IsSelected"
-                                                                Value="True"
-                                                                TargetObject="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+                                                            <ei:ChangePropertyAction PropertyName="IsSelected" Value="True" TargetObject="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
                                                         </i:EventTrigger>
                                                         <i:EventTrigger EventName="Checked">
                                                             <ei:CallMethodAction MethodName="ExpandedButton_Checked" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=TreeListView}, Path=DataContext}" />
@@ -394,10 +373,7 @@
                                     <DataTemplate />
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn
-                                Width="240"
-                                util:ItemsControlUtils.CanResizeColumn="False"
-                                DisplayMemberBinding="{Binding Title, Mode=OneWay}" />
+                            <GridViewColumn Width="240" util:ItemsControlUtils.CanResizeColumn="False" DisplayMemberBinding="{Binding Title, Mode=OneWay}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtRoomAllotmentAmtTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -425,39 +401,18 @@
                                                     <i:Interaction.Behaviors>
                                                         <ei:ConditionBehavior>
                                                             <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition
-                                                                    LeftOperand="{Binding}"
-                                                                    Operator="NotEqual"
-                                                                    RightOperand="{x:Null}" />
-                                                                <ei:ComparisonCondition
-                                                                    LeftOperand="{Binding RoomRequestAmt}"
-                                                                    Operator="GreaterThan"
-                                                                    RightOperand="{Binding RoomAllotmentAmt}" />
+                                                                <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}" />
+                                                                <ei:ComparisonCondition LeftOperand="{Binding RoomRequestAmt}" Operator="GreaterThan" RightOperand="{Binding RoomAllotmentAmt}" />
                                                             </ei:ConditionalExpression>
                                                         </ei:ConditionBehavior>
                                                     </i:Interaction.Behaviors>
-                                                    <ei:ChangePropertyAction
-                                                        PropertyName="Foreground"
-                                                        TargetObject="{Binding ElementName=RoomRequestTextBox}"
-                                                        Value="{StaticResource Faded_Red}" />
+                                                    <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=RoomRequestTextBox}" Value="{StaticResource Faded_Red}" />
                                                 </i:EventTrigger>
-                                                <ei:DataTrigger
-                                                    Binding="{Binding RoomRequestAmt}"
-                                                    Comparison="GreaterThan"
-                                                    Value="{Binding RoomAllotmentAmt}">
-                                                    <ei:ChangePropertyAction
-                                                        PropertyName="Foreground"
-                                                        TargetObject="{Binding ElementName=RoomRequestTextBox}"
-                                                        Value="{StaticResource Faded_Red}" />
+                                                <ei:DataTrigger Binding="{Binding RoomRequestAmt}" Comparison="GreaterThan" Value="{Binding RoomAllotmentAmt}">
+                                                    <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=RoomRequestTextBox}" Value="{StaticResource Faded_Red}" />
                                                 </ei:DataTrigger>
-                                                <ei:DataTrigger
-                                                    Binding="{Binding RoomRequestAmt}"
-                                                    Comparison="LessThanOrEqual"
-                                                    Value="{Binding RoomAllotmentAmt}">
-                                                    <ei:ChangePropertyAction
-                                                        PropertyName="Foreground"
-                                                        TargetObject="{Binding ElementName=RoomRequestTextBox}"
-                                                        Value="#FF3A3F4B" />
+                                                <ei:DataTrigger Binding="{Binding RoomRequestAmt}" Comparison="LessThanOrEqual" Value="{Binding RoomAllotmentAmt}">
+                                                    <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=RoomRequestTextBox}" Value="#FF3A3F4B" />
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
                                         </TextBlock>
@@ -484,18 +439,9 @@
                                             <ColumnDefinition Width="16" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock
-                                            Grid.Column="0"
-                                            Text="{x:Static lang:Lang.txtRoomRemainAmtTitle}"
-                                            TextAlignment="Right" />
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            Text="|"
-                                            TextAlignment="Center" />
-                                        <TextBlock
-                                            Grid.Column="2"
-                                            Text="{x:Static lang:Lang.txtRoomUnCompletedAmtTitle}"
-                                            TextAlignment="Left" />
+                                        <TextBlock Grid.Column="0" Text="{x:Static lang:Lang.txtRoomRemainAmtTitle}" TextAlignment="Right" />
+                                        <TextBlock Grid.Column="1" Text="|" TextAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{x:Static lang:Lang.txtRoomUnCompletedAmtTitle}" TextAlignment="Left" />
                                     </Grid>
                                 </GridViewColumn.Header>
                                 <GridViewColumn.HeaderContainerStyle>
@@ -523,39 +469,18 @@
                                                         <i:Interaction.Behaviors>
                                                             <ei:ConditionBehavior>
                                                                 <ei:ConditionalExpression>
-                                                                    <ei:ComparisonCondition
-                                                                        LeftOperand="{Binding}"
-                                                                        Operator="NotEqual"
-                                                                        RightOperand="{x:Null}" />
-                                                                    <ei:ComparisonCondition
-                                                                        LeftOperand="{Binding RoomRequestAmt}"
-                                                                        Operator="GreaterThan"
-                                                                        RightOperand="{Binding RoomAllotmentAmt}" />
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}" />
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding RoomRequestAmt}" Operator="GreaterThan" RightOperand="{Binding RoomAllotmentAmt}" />
                                                                 </ei:ConditionalExpression>
                                                             </ei:ConditionBehavior>
                                                         </i:Interaction.Behaviors>
-                                                        <ei:ChangePropertyAction
-                                                            PropertyName="Foreground"
-                                                            TargetObject="{Binding ElementName=RoomRemainAmt}"
-                                                            Value="{StaticResource Faded_Red}" />
+                                                        <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=RoomRemainAmt}" Value="{StaticResource Faded_Red}" />
                                                     </i:EventTrigger>
-                                                    <ei:DataTrigger
-                                                        Binding="{Binding RoomRequestAmt}"
-                                                        Comparison="GreaterThan"
-                                                        Value="{Binding RoomAllotmentAmt}">
-                                                        <ei:ChangePropertyAction
-                                                            PropertyName="Foreground"
-                                                            TargetObject="{Binding ElementName=RoomRemainAmt}"
-                                                            Value="{StaticResource Faded_Red}" />
+                                                    <ei:DataTrigger Binding="{Binding RoomRequestAmt}" Comparison="GreaterThan" Value="{Binding RoomAllotmentAmt}">
+                                                        <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=RoomRemainAmt}" Value="{StaticResource Faded_Red}" />
                                                     </ei:DataTrigger>
-                                                    <ei:DataTrigger
-                                                        Binding="{Binding RoomRequestAmt}"
-                                                        Comparison="LessThanOrEqual"
-                                                        Value="{Binding RoomAllotmentAmt}">
-                                                        <ei:ChangePropertyAction
-                                                            PropertyName="Foreground"
-                                                            TargetObject="{Binding ElementName=RoomRemainAmt}"
-                                                            Value="{StaticResource Faded_Green}" />
+                                                    <ei:DataTrigger Binding="{Binding RoomRequestAmt}" Comparison="LessThanOrEqual" Value="{Binding RoomAllotmentAmt}">
+                                                        <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=RoomRemainAmt}" Value="{StaticResource Faded_Green}" />
                                                     </ei:DataTrigger>
                                                 </i:Interaction.Triggers>
                                             </TextBlock>

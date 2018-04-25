@@ -15,6 +15,7 @@
         public const string POPUPNAMECARD = "POPUPNAMECARD";
 
         public const string IVR = "IVR";
+        public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
@@ -30,6 +31,8 @@
         public const string AGENTEXT = "AGENTEXT";
         public const string APPLICATIONFORM = "APPLICATIONFORM";
         public const string AGENTEXTMEMBERSHIPDTL = "AGENTEXTMEMBERSHIPDTL";
+        public const string AGENTSYSIDENTIFYLST = "AGENTSYSIDENTIFYLST";
+        public const string AGENTSYSIDENTIFYDTL = "AGENTSYSIDENTIFYDTL";
 
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
@@ -41,7 +44,7 @@
         public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
-
+        public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";
@@ -119,6 +122,8 @@
         public const string BOOKINGRESTAURANTDETAIL = "BOOKINGRESTAURANTDETAIL";
         public const string BOOKINGRESTAURANTLIST = "BOOKINGRESTAURANTLIST";
 
+        public const string BOOKINGLST = "BOOKINGLST";
+
         public const string AIRTICKETPASSENGERINFOLST = "AIRTICKETPASSENGERINFOLST";
         public const string AIRTICKETPASSENGERINFODTL = "AIRTICKETPASSENGERINFODTL";
         public const string CHECKINPRIVATEPLANEPASSENGERINFODTLVIEW = "CHECKINPRIVATEPLANEPASSENGERINFODTLVIEW";
@@ -178,6 +183,7 @@
 
         public const string SETTLEINSTANT = "SETTLEINSTANT";
         public const string SETTLEINSTANTV2 = "SETTLEINSTANTV2";
+        public const string SETTLEINSTANT_V3 = "SETTLEINSTANT_V3";
 
         public const string POPUPREMARK = "POPUPREMARK";
         public const string POPUPCUSTOMERREMARK = "POPUPCUSTOMERREMARK";
@@ -245,7 +251,10 @@
         public const string SERVICE_COUNTER_LOGBOOK = "SERVICE_COUNTER_LOGBOOK";
         public const string SERVICE_COUNTER_RELATIVETOLOGDTBOOK = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
         public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
+        public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
+        public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
 
+        public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -520,6 +529,8 @@
         public const string ROLLINGMONTHLYADJUSTLST = "ROLLINGMONTHLYADJUSTLST";
 
         public const string SETTLEINSTANTSETLST = "SETTLEINSTANTSETLST";
+        public const string SETTLEINSTANTMANAGEMENT = "SETTLEINSTANTMANAGEMENT";
+        public const string SETTLEINSTANTADD = "SETTLEINSTANTADD";
 
         public const string SETTLETRANLST = "SETTLETRANLST";
         public const string SETTLETRANINSTANTLST = "SETTLETRANINSTANTLST";
@@ -542,6 +553,9 @@
         public const string BONUSPOINTSAPPROVE = "BONUSPOINTSAPPROVE";
         public const string CAPITALTRANG_SETTLE = "CAPITALTRANG_SETTLE";
 
+        public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
+        public const string POPUPCUSTOMER = "POPUPCUSTOMER";
+        public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -1084,6 +1098,8 @@
 
         //Stock Inventory Query
         public const string STOCKINVENTORYLST = "STOCKINVENTORYLST";
+
+        public const string STOCKINVENTORYDETAILLST = "STOCKINVENTORYDETAILLST";
 
         public const string UCIMAGE = "UCIMAGE";
 

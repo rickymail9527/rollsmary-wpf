@@ -1,18 +1,16 @@
-﻿using RollsMary.Share.Global;
+﻿using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using RollsMary.TeleBet.TelebetService;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.TeleBet.Service {
     public class TelebetRepository : ITelebetRepository {
         private TelebetServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             TelebetServiceClient _client = new TelebetServiceClient(_certBaseBinding, ConnectionSet.TelebetEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<TelebetService.ITelebetService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ITelebetService>(_client);
             return _client;
         }
 

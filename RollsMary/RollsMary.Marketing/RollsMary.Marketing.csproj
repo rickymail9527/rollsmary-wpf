@@ -330,7 +330,6 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -346,58 +345,16 @@
     <None Include="Service References\MarketingService\MarketingService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService101.xsd">
+    <None Include="Service References\MarketingService\MarketingService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService21.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService211.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService212.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService213.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService214.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService215.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService216.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService22.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService23.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService24.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService25.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService26.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService27.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService28.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService29.xsd">
+    <None Include="Service References\MarketingService\MarketingService217.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService3.xsd">
@@ -466,16 +423,16 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDLstRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDOtherInfoRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDOtherInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
@@ -652,7 +609,7 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTrip_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetAgentMDRp.datasource">
@@ -664,7 +621,7 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetProcessEAgentMDRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetProcessEAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetRoleTargetSetRp.datasource">

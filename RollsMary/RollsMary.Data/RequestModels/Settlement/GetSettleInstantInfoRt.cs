@@ -97,6 +97,12 @@ namespace RollsMary.Data.RequestModels.Settlement {
         public decimal? wFxRateDivide { get; set; }
 
         [DataMember]
+        public decimal? wFxRateDaily { get; set; }
+
+        [DataMember]
+        public decimal? wFxRateDivideDaily { get; set; }
+
+        [DataMember]
         public string wToCurr { get; set; }
     }
 }

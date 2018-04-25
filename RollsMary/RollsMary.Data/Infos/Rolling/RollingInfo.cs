@@ -759,50 +759,50 @@ namespace RollsMary.Data.Infos.Rolling {
                                 }
                             }
 
-                        if (!string.IsNullOrEmpty(obj.wRefNoOperate)) {
-                            //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
-                            List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
-                            try {
-                                list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
-                                    pTranNo = obj.wTranNo,
-                                    pRefNoOperate = obj.wRefNoOperate
-                                }, ref _queryStr, ref _msg);
-                            } catch {
+                            if (!string.IsNullOrEmpty(obj.wRefNoOperate)) {
+                                //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
+                                List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
+                                try {
+                                    list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
+                                        pTranNo = obj.wTranNo,
+                                        pRefNoOperate = obj.wRefNoOperate
+                                    }, ref _queryStr, ref _msg);
+                                } catch {
 
+                                }
+                                if (_msg != "OK") {
+                                    _wRefNoOperate = obj.wRefNoOperate;
+                                    obj.wRefNoOperate = string.Empty;//通過SysRetryProcess更新相關的部分.
+                                }
+                                _str = Transform.ToXML<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>(list.ToList()).InnerXml;
+                                _xmlOP = XElement.Parse(_str);
                             }
-                            if (_msg != "OK") {
-                                _wRefNoOperate = obj.wRefNoOperate;
-                                obj.wRefNoOperate = string.Empty;//通過SysRetryProcess更新相關的部分.
+                            string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            //eRollTranRecordInsertXML_OP  For demo
+                            _dc.eRollTranRecordInsertXML_OP("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, _xmlOP, ref pRollTranDtlRID, ref pRollTranRID, ref _pNewTran);
+
+                            if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && !string.IsNullOrEmpty(_msg) && _msg != "OK") {
+                                //寫入SysRetryProcess
+                                obj.wRefNoOperate = _wRefNoOperate;
+                                if (_pNewTran == 1) {//如果是新增的話wTran默認為pRollTranRID
+                                    obj.wTranNo = pRollTranRID.ToString();
+                                }
+                                CallApi_ERollTranRecordInsertXML(pRt, pRollTranDtlRID, _pNewTran, _queryStr);
                             }
-                            _str = Transform.ToXML<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>(list.ToList()).InnerXml;
-                            _xmlOP = XElement.Parse(_str);
+
+
+
+                        } else {
+                            string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.eRollTranRecordInsertXML("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, ref pRollTranDtlRID, ref pRollTranRID);
                         }
-                        string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
-                        //eRollTranRecordInsertXML_OP  For demo
-                        _dc.eRollTranRecordInsertXML_OP("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, _xmlOP, ref pRollTranDtlRID, ref pRollTranRID, ref _pNewTran);
 
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && !string.IsNullOrEmpty(_msg) && _msg != "OK") {
-                            //寫入SysRetryProcess
-                            obj.wRefNoOperate = _wRefNoOperate;
-                            if (_pNewTran == 1) {//如果是新增的話wTran默認為pRollTranRID
-                                obj.wTranNo = pRollTranRID.ToString();
-                            }
-                            CallApi_ERollTranRecordInsertXML(pRt, pRollTranDtlRID, _pNewTran, _queryStr);
-                        }
-
-
-
-                    } else {
-                        string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
-                        _dc.eRollTranRecordInsertXML("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, ref pRollTranDtlRID, ref pRollTranRID);
-                    }
-
-                    string _action = pRt.pNationModel.wActionType ?? "";
-                    if (_action != "") {
-                        pRt.pNationModel.wRollCompNo = pRt.pCompNo;
-                        pRt.pNationModel.wRollTranDtlRID = pRollTranDtlRID ?? 0;
+                        string _action = pRt.pNationModel.wActionType ?? "";
+                        if (_action != "") {
+                            pRt.pNationModel.wRollCompNo = pRt.pCompNo;
+                            pRt.pNationModel.wRollTranDtlRID = pRollTranDtlRID ?? 0;
 
                             UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pAgentMsg);
                         }
@@ -2031,6 +2031,23 @@ namespace RollsMary.Data.Infos.Rolling {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetSMSIntroduceFollowStaffTemplateTypeResult> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt, ref string pMsg) {
+            List<GetSMSIntroduceFollowStaffTemplateTypeResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSIntroduceFollowStaffTemplateType(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSIntroduceFollowStaffTemplateType", _ex);
+                throw new Exception(_ex.Message);
+            }
+
         }
 
     }

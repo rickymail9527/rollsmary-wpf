@@ -18,7 +18,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -88,13 +88,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Behavior\GroupBehavior.cs" />
-    <Compile Include="Behavior\SortAdorner.cs" />
-    <Compile Include="Behavior\SortBehavior.cs" />
-    <Compile Include="Behavior\SortButton.xaml.cs">
-      <DependentUpon>SortButton.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Behavior\SortMethod.cs" />
     <Compile Include="Controls\Margin.cs" />
     <Compile Include="Controls\TreeListView\IndentConverter.cs" />
     <Compile Include="Controls\TreeListView\TreeListView.xaml.cs">
@@ -106,7 +99,15 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\Constants\CRMConstant.cs" />
     <Compile Include="Global\Constants\CRMEnum.cs" />
+    <Compile Include="Global\OptionLst\AirportLst.cs" />
+    <Compile Include="Global\OptionLst\EventCodeLst.cs" />
+    <Compile Include="Global\OptionLst\UserLst.cs" />
+    <Compile Include="Global\OptionLst\HotelLst.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
+    <Compile Include="Global\OptionLst\RouteLst.cs" />
+    <Compile Include="Global\OptionLst\ServiceCounterLst.cs" />
+    <Compile Include="Global\OptionLst\TicketCollectionPointLst.cs" />
+    <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
     <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
@@ -264,6 +265,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetCompByUser_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetComplaintForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryColumnLst_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -297,7 +301,7 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetEventCodeList_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestByRid_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRoom_ShareRp.datasource">
@@ -328,6 +332,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounter_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetShiftDetails_ShareRp.datasource">
@@ -376,6 +383,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUnqualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUserByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUsers_ByDept_ShareRp.datasource">
@@ -459,10 +469,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Page Include="Behavior\SortButton.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Controls\TreeListView\TreeListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

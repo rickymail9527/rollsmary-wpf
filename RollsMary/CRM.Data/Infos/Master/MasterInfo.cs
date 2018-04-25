@@ -951,7 +951,9 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetSpaDetail(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                pMsg = "OK";
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1892,129 +1894,6 @@ namespace CRM.Data.Infos.Master {
         }
         #endregion
 
-        #region Booking
-        public List<GetComplaint_MasterResult> GetComplaint(GetComplaintRt pRt, ref string pMsg) {
-            List<GetComplaint_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetComplaint_Master(pRt.pRowID).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetComplaint", e);
-            }
-
-            return list;
-        }
-
-        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt, ref string pMsg) {
-            List<GetRoomBookingRefNoByRidResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetRoomBookingRefNoByRid", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingShowTicket_MasterResult> GetBookingShowTicket(GetShowTicketBookingLstRt pRt, ref string pMsg) {
-            List<GetBookingShowTicket_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingShowTicket_Master(pRt.bLangCd, pRt.pBookingRefRid, pRt.pTravelPkgRid).ToList();
-                }
-                pMsg = "OK";
-
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingShowTicket", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingRestaurant_MasterResult> GetBookingRestaurant(GetBookingRestaurantRt pRt, ref string pMsg) {
-            List<GetBookingRestaurant_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingRestaurant_Master(pRt.pBookingStatus, pRt.bLangCd, pRt.pTravelPackageRid, pRt.pTravelPackageStatus, pRt.pBookingRid).ToList();
-                }
-                pMsg = "OK";
-
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GeBookingtRestaurant", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBookingPrivatePlane_MasterResult> GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt, ref string pMsg) {
-            List<GetBookingPrivatePlane_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingPrivatePlane_Master(pRt.pLangCd, pRt.pBookingRid, pRt.pTravelPackageRid, pRt.pBookingPrivatePlaneRid).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingPrivatePlane", e);
-            }
-
-            return list;
-        }
-
-        public List<GetCheckInService_MasterResult> GetCheckInService(GetCheckInServiceRt pRt, ref string pMsg) {
-            List<GetCheckInService_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetCheckInService_Master(pRt.pBookingRid, pRt.bLangCd, pRt.pPackageId).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetCheckInService", e);
-            }
-
-            return list;
-        }
-
-        public List<GetBooking_MasterResult> GetBooking(GetBookingRt pRt, ref string pMsg) {
-            List<GetBooking_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBooking_Master(pRt.pBookingId).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBooking", e);
-            }
-
-            return list;
-        }
-        #endregion
-
         #region edit serverCounter status for ecounterLog
         public List<SetServiceCounterLogResult> SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type, ref int? errorCode, ref string msg) {
             List<SetServiceCounterLogResult> list = new List<SetServiceCounterLogResult>();
@@ -2038,54 +1917,6 @@ namespace CRM.Data.Infos.Master {
         }
         #endregion
 
-        #region Hotel Booking Request
-        public List<GetHotelBookingRequest_MasterResult> GetHotelBookingRequest(GetHotelBookingRequestRt pRt, ref string pMsg) {
-            List<GetHotelBookingRequest_MasterResult> _rtnList = null;
-            try {
-                using (var _dc = new MasterDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string _pXMLStr;
-
-                    XElement _reqCounterRidXML = null;
-                    if (pRt.pReqCounterRidXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pReqCounterRidXML).InnerXml;
-                        _reqCounterRidXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    XElement _statusXML = null;
-                    if (pRt.pStatusXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pStatusXML).InnerXml;
-                        _statusXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    _rtnList = _dc.GetHotelBookingRequest_Master(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pHotelRequestRid, pRt.pNumberOfRoom, pRt.pStartDate,
-                                                          pRt.pCounterRid, pRt.pIsAgentHotel, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetHotelBookingRequest", _ex);
-                throw;
-            }
-        }
-
-        public List<GetHotelRequestDtlByRidResult> GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt, ref string pMsg) {
-            List<GetHotelRequestDtlByRidResult> list = null;
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetHotelRequestDtlByRid(pRt.pRowId).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetHotelRequestDtl", e);
-            }
-
-            return list;
-        }
-        #endregion
         #region TravelPackageType
         public List<GetTravelPackageTypeResult> GetTravelPackageType(GetTravelPackageTypeRt pRt, ref string pMsg) {
             List<GetTravelPackageTypeResult> _rtnList = null;

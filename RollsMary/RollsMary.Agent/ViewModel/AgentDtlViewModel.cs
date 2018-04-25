@@ -476,6 +476,19 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+            if (!string.IsNullOrEmpty(_oldAgent.wNationality) && string.IsNullOrEmpty(AgentDtlResult.wNationality)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nationality_Error);
+                return false;
+            }
+
+            if (AgentExtResult_ORG != null) {
+                if (AgentDtlResult.wNationality == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                    ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                    return false;
+                }
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -2126,6 +2139,8 @@ namespace RollsMary.Agent.ViewModel {
             SendWelcomeSMS();
 
             SendSMSToUpLvAgent();
+
+            SendSMSToLvl4To9();
         }
 
         public override void Run_AddCommand() {
@@ -2187,6 +2202,37 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private async void SendIntroduceFollowStaffSMS(string pAgentCodeIn) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF", "") == "Y") {
+                GetSMSIntroduceFollowStaffTemplateTypeRp _rp = await _repository.GetSMSIntroduceFollowStaffTemplateType(new GetSMSIntroduceFollowStaffTemplateTypeRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                });
+                if (_rp.msg == "OK") {
+                    GetSMSIntroduceFollowStaffTemplateTypeResult _result = new GetSMSIntroduceFollowStaffTemplateTypeResult();
+                    if (_rp.wLst.Count() > 0) {
+                        _result = _rp.wLst.FirstOrDefault();
+                    }
+
+                    if (_result.wIsNeedSend == "Y") {
+                        List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                        SetSMSModel _smsModel = new SetSMSModel();
+                        _smsModel.wAgentCodeIn = pAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.ActionType = 'I';
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        _smsModel.pResult = _result.wTemplateType;
+                        smsModelList.Add(_smsModel);
+                        BaseSetSMS(smsModelList);
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            }
+        }
+
         private void SendSMSToUpLvAgent() {
             if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
                 List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -2199,6 +2245,33 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
+            }
+        }
+
+        private async void SendSMSToLvl4To9() {//2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）,注意：上線需要有VIP同事跟進才發
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_WELCOME_LVL4TO9", "") == "Y") {
+                if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn) && AgentDtlResult.wAgentLevel >= 4 && AgentDtlResult.wAgentLevel <= 9) && IsSendSMS == true) {
+                    GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp _rp = await _repository.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(new GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt() {
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn
+                    });
+                    if (_rp.msg == "OK") {
+                        if (_rp.wLst.Count() > 0) {
+                            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                            _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                            _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                            smsModelList.Add(_smsModel);
+                            BaseSetSMS(smsModelList);
+                        }
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
             }
         }
 
@@ -3989,6 +4062,8 @@ namespace RollsMary.Agent.ViewModel {
 
                             SendSMSToUpLvAgent();
 
+                            SendSMSToLvl4To9();
+
                             //Insert new agent exclude V line and ZU Share Group Agent
                             SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
 
@@ -4213,7 +4288,7 @@ namespace RollsMary.Agent.ViewModel {
                                     pSmsType = "SMS_AGENT_FOLLOW_UPD",
                                     pReferRid = 0,
                                     pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                    pDepartment = "",
+                                    pDepartment = "DEVELOP",
                                     pIsMainInCharge = "N"
                                 });
 
@@ -4225,6 +4300,7 @@ namespace RollsMary.Agent.ViewModel {
 
                                     if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
                                         _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                                        SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                                     } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
                                         _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
                                     }
@@ -4238,9 +4314,9 @@ namespace RollsMary.Agent.ViewModel {
                                     };
 
                                     //_smsfollowUpdLst.Add(_smsfollowUpd);
-
-                                    SendAgentFollowUpdSMS(_smsfollowUpd);
-
+                                    if (_ADAccounts.Count > 0) {
+                                        SendAgentFollowUpdSMS(_smsfollowUpd);
+                                    }
                                 }
                             }
 

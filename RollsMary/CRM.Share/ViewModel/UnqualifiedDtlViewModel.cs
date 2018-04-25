@@ -318,15 +318,15 @@ namespace CRM.Share.ViewModel {
             //服務櫃檯
             if (SelectedServiceStrCounter == null) {
                 Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
-                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
-                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterLst != null) {
+                    if (_serviceCounterLst.ServiceCounterLst.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
                         ServiceStrCounterName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
                         return false;
                     } else {
-                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterLst.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterLst == null)) {
                     ServiceStrCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
                     return false;
@@ -354,6 +354,7 @@ namespace CRM.Share.ViewModel {
             try {
                 bool isNoError = SaveResults();
                 if (isNoError) {
+                    ParamIn.bData = UnqualifiedResultData;
                     Run_CloseCommand();
                 }
             } catch (Exception ex) {
@@ -733,18 +734,18 @@ namespace CRM.Share.ViewModel {
             return null;
         }
 
-        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long refRowId) {
-            var request = new GetHotelRequestByRid_ShareRt {
-                pRowId = refRowId,
+        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long pHotelRequestRid) {
+            var request = new GetHotelRequestNoForShareRt {
+                pHotelRequestRid = pHotelRequestRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestByRid(request));
+            var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
                     return new UnqualifiedRelatedBookingModel {
-                        RefRowId = item.RowID,
+                        RefRowId = item.wHotelRequestRid,
                         RefNo = item.wRequestNo,
                         RefType = "eHotelRequest"
                     };

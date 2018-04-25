@@ -1,0 +1,2 @@
+insert into mfunction values ('AGENT_ECOMMUNICATION','AGENT','RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView','VIEW','A','RollsMary.Agent.dll',99,'Y','N','N','N','N','N','N',null)
+insert into mfunction values ('AGENT_ECOMMUNICATION','AGENT','RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView','UPDATE','A','RollsMary.Agent.dll',99,'Y','N','N','N','N','N','N',null)

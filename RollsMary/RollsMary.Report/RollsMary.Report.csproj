@@ -359,18 +359,6 @@
     <None Include="Service References\ReportService\ReportService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ReportService\ReportService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService84.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\ReportService\ReportService9.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -444,21 +432,6 @@
     <WCFMetadataStorage Include="Service References\ReportService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\CRMReportService\ReportService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\ReportService\ReportService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -469,6 +442,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

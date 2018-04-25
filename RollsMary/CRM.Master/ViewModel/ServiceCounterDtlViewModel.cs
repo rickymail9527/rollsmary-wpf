@@ -169,6 +169,12 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private string _smsRoomID;
+        public string SmsRoomID {
+            get { return _smsRoomID; }
+            set { Set(() => SmsRoomID, ref _smsRoomID, value); }
+        }
+
         private ObservableCollection<GetServiceCounterContactResult> __ServiceCounterContactData;
         public ObservableCollection<GetServiceCounterContactResult> ServiceCounterContactData {
             get { return __ServiceCounterContactData; }
@@ -482,6 +488,14 @@ namespace CRM.Master.ViewModel {
             } else if (UcAgentVM.wAgentCodeIn != "0" && !string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) && UcAgentVM.AgentData.wType != "STORE") {
                 ShowMessage(DialogType.Caution, Lang.msgStoreAgentCodeIn_DisplayError);
                 return false;
+            } else if (!string.IsNullOrEmpty(SmsRoomID)) {
+                int temSmsRoomID = 0;
+                bool _flag = int.TryParse(SmsRoomID, out temSmsRoomID);
+                if (!_flag || temSmsRoomID <= 0) {
+                    ShowMessage(DialogType.Caution, Lang.msgSMSRoomIDtPositiveNumber);
+                    return false;
+                }
+
             }
 
             return base.Before_SaveCommand();
@@ -575,6 +589,7 @@ namespace CRM.Master.ViewModel {
                     ServiceCounterResultData.wCode = _serviceCounterResult.wCode;
                     ServiceCounterResultData.wName = _serviceCounterResult.wName;
                     ServiceCounterResultData.wSmsRoomID = _serviceCounterResult.wSmsRoomID;
+                    SmsRoomID = ServiceCounterResultData.wSmsRoomID.ToString();
                     ServiceCounterResultData.wRegion = _serviceCounterResult.wRegion;
                     //if (RegionLst != null && RegionLst.Count > 0 && ServiceCounterResultData.wRegion != null) {
                     //    SelectedRegion = RegionLst.Where(obj => obj.Key == ServiceCounterResultData.wRegion).FirstOrDefault();
@@ -697,12 +712,19 @@ namespace CRM.Master.ViewModel {
                 //if (ServiceCounterResultData.wRemark == null)
                 //    ServiceCounterResultData.wRemark = "";
 
+                int? tempSmsRoomID;
+                if (!string.IsNullOrEmpty(SmsRoomID)) {
+                    tempSmsRoomID = int.Parse(SmsRoomID);
+                } else {
+                    tempSmsRoomID = null;
+                }
+
                 ActionStrCounterSubRt _actionResult = new ActionStrCounterSubRt();
                 _actionResult.pServiceCounterResult = new SetServiceCounterResult {
                     RowID = ServiceCounterResultData.RowID,
                     wCode = ServiceCounterResultData.wCode,
                     wName = ServiceCounterResultData.wName,
-                    wSmsRoomID = ServiceCounterResultData.wSmsRoomID,
+                    wSmsRoomID = tempSmsRoomID,
                     wRegion = ServiceCounterResultData.wRegion,
                     wRollexCompNo = ServiceCounterResultData.wRollexCompNo,
                     wDefaultHotelCode = ServiceCounterResultData.wDefaultHotelCode,
@@ -739,6 +761,9 @@ namespace CRM.Master.ViewModel {
                     __oldServiceCounterResult = ServiceCounterResultData;
                     IsError = true;
                     IsDirty = false;
+
+                    //当服務櫃臺有更新，則要重新Load 服務櫃臺
+                    CRM.Share.Global.OptionLst.ServiceCounterLst.ClearServiceCounterLst();
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter ", ParamIn.bActionType.ToString(), ex.Message));

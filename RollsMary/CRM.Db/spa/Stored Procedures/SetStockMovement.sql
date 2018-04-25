@@ -82,7 +82,7 @@ AS
                   FROM #sDataSet_SetStockMovement
                 )
                 BEGIN			                    
-                  SET @pErrMsg=dbo.fnGetErroMsg('2002','zh-TW');
+                  SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
                   THROW 70002, @pErrMsg, 1;
                 END;          
                     

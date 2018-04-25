@@ -1,20 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using RollsMary.EMI.EMIService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
-using RollsMary.EMI.EMIService;
-using System.ServiceModel;
+using System;
+using System.Threading.Tasks;
 
 namespace RollsMary.EMI.Service {
     public class EMIRepository : IEMIRepository {
         private EMIServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             EMIServiceClient _client = new EMIServiceClient(_certBaseBinding, ConnectionSet.EMIEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<EMIService.IEMIService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IEMIService>(_client);
             return _client;
         }
         public async Task<GetUsrCapitalTranRp> GetUsrCapitalTranAsync(GetUsrCapitalTranRt pRt) {

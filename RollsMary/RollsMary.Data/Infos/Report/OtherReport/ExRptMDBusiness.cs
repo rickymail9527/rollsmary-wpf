@@ -30,19 +30,19 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
 
-            long pTeam = 0;
+            long pTeamRID = 0;
 
             pIsCurMarketRate = __valCollect["pIsCurMarketRate"];
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDBusiness.xlsx";
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
-            if (__valCollect["pTeam"] is string) long.TryParse(__valCollect["pTeam"].ToString(), out pTeam);
+            if (__valCollect["pTeamRID"] is string) long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID);
 
 
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptMDBusinessInfoResult> LstMDInfo = _info.GetRptMDBusinessInfoResult(pIsCurMarketRate, pTeam, pYearMth, pLineGrp);
+                List<GetRptMDBusinessInfoResult> LstMDInfo = _info.GetRptMDBusinessInfoResult(pIsCurMarketRate, pTeamRID, pYearMth, pLineGrp);
                 List<GetRptMDBusinessAmtResult> LstMDAmt = _info.GetRptMDBusinessAmtResult();
                 bool _IsCurMarketRate = pIsCurMarketRate == "N" ? false : true;
 

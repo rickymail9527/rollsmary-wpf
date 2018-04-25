@@ -1365,6 +1365,16 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (_capitalRemarkAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissingCapitalAmt);
+                return false;
+            }
+
+            if (CustWinLossData.wStatus == 'C' && CustWinLossData.RowID == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissingCustWinLossOpen);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -1506,7 +1516,7 @@ namespace RollsMary.Place.ViewModel {
                 }
                 bool _isPreStatusAddCap = false;
                 CustWinLossData.wUpdBy = this.UpdateUserRid;
-                CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
+                //CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
                 if (CustWinLossData.wIsShareGame != 'Y')
                     CustWinLossData.wIsShareGame = 'N';
                 if (CustWinLossData.wIsGambleTableUp != 'Y')

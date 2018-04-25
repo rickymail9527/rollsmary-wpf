@@ -1,19 +1,17 @@
 ﻿using RollsMary.Marker.MarkerService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Marker.Service {
     public class MarkerRepository : IMarkerRepository {
 
         private MarkerServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MarkerServiceClient _client = new MarkerServiceClient(_certBaseBinding, ConnectionSet.MarkerEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MarkerService.IMarkerService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IMarkerService>(_client);
             return _client;
         }
 

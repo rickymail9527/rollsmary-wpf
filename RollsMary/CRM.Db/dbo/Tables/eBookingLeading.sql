@@ -33,3 +33,10 @@
 
 
 
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingLeading_01]
+    ON [dbo].[eBookingLeading]([wBookingRid] ASC, [wStatus] ASC);
+

@@ -59,11 +59,22 @@ namespace RollsMary.Marketing.ViewModel {
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
+                    //ID No
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.Text2,
+                        pVisibility = true,
+                        pSeq = 3,
+                        pText_Text = Lang.wIDNo,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+
+
                     //部門
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,
-                        pSeq = 3,
+                        pSeq = 4,
                         pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptAll,
                         pUcList_ItemListName = Lang.global_txtDept,
                         pUcList_ShowType = UcListShowType.ComboBox,
@@ -74,7 +85,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pVisibility = true,
-                        pSeq = 4,
+                        pSeq = 5,
                         pUcList_ItemList = new List<Option>(),
                         //pUcList_ItemList = LoadTeamOptionList(2),
                         pUcList_ItemListName = Lang.txtTeam,
@@ -85,11 +96,21 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList3,
                         pVisibility = true,
-                        pSeq = 5,
+                        pSeq = 6,
                         pUcList_ItemList = new List<Option>(),
                         pUcList_ItemListName = Lang.global_txtTeamMember,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    //有戶口/無戶口
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList4,
+                        pSeq = 7,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.HasNotOptLst.Options_All,
+                        pUcList_ItemListName = Lang.txtHasAgentCode
                     });
 
 
@@ -108,7 +129,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.UcList3VM.PropertyChanged -= UcList3VM_PropertyChanged;
                     _spvm.UcList3VM.PropertyChanged += UcList3VM_PropertyChanged;
 
-
+                    _spvm.UcList4VM.SelectedItem.Key = "";
                 }
                 return _spvm;
             }
@@ -259,7 +280,9 @@ namespace RollsMary.Marketing.ViewModel {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
                     pRefNo = _spvm.wText1,
                     pTeamRid = _pTeamRid,
-                    pUsrRid = _pUsrRid
+                    pUsrRid = _pUsrRid,
+                    pIDNo = _spvm.wText2,
+                    pIsAgent = _spvm.UcList4VM.SelectedItem.Key
 
 
                 };
@@ -369,10 +392,11 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void ExcelReport() {
-            String strExtend = string.Format("pReport={0}&pRefNo={1}",
-                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo);
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
+                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo, "N", LoginInfo.wUserId);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
+
         }
 
 
@@ -400,6 +424,53 @@ namespace RollsMary.Marketing.ViewModel {
                 throw ex;
             } finally {
                 IsBusy = false;
+            }
+        }
+
+
+        public override void Run_PrintCommand() {
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
+                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo, "Y", LoginInfo.wUserId);
+            Call_ActiveReport(strExtend, base.FunctionCd, Lang.RptMDAGENTINFODTL);
+            base.Run_PrintCommand();
+        }
+
+
+
+        private async void Call_ActiveReport(string pParam, string pFunctionCd = null, string pReportName = "", int filterRowNumber = 0) {
+            GetActiveRptRp _grp = new GetActiveRptRp();
+            string _taskKey = Variable.Get_IncrementTaskKey("Report");
+            bool _isNoData = false;
+            IsBusy = true;
+
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    SetTaskInProgress(true, "Pdf", _taskKey, pReportName, true, null, "", "", null);
+                    _grp = await _repository.GetActiveReport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0) {
+                            _isNoData = true;
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        }
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
+                    } else {
+                        _isNoData = true;
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+                bool _isShowMsg = (_isNoData) ? false : true;
+                bool _isRemoveProgress = (_isNoData) ? true : false;
+                SetTaskInProgress(false, "Pdf", _taskKey, pReportName, true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.PRINT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
             }
         }
         #endregion "private function"

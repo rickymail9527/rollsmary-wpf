@@ -2141,6 +2141,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string pExtNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsVoiceCallField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRequestIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2216,6 +2219,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.pExtNoField, value) != true)) {
                     this.pExtNoField = value;
                     this.RaisePropertyChanged("pExtNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsVoiceCall {
+            get {
+                return this.pIsVoiceCallField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsVoiceCallField, value) != true)) {
+                    this.pIsVoiceCallField = value;
+                    this.RaisePropertyChanged("pIsVoiceCall");
                 }
             }
         }

@@ -143,19 +143,16 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
-            SearchPanelVM.Reset();
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
             SearchPanelVM.UcDateVM.wDate = null;
             SearchPanelVM.UcDate2VM.wDate = null;
 
-            this.IsBusy = true;
-            await this.LoadSearchPanelData();
-            this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
         }
 
@@ -184,9 +181,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -266,7 +267,9 @@ namespace CRM.Booking.ViewModel {
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pStartDate = SearchPanelVM.UcDateVM.wDate?.ToString(ConstantString.STR_DATETIME),
+                pEndDate = SearchPanelVM.UcDate2VM.wDate?.ToString(ConstantString.STR_DATETIME)
             };
 
             return __repository.GetTravelAgencyInvoice(_rt);

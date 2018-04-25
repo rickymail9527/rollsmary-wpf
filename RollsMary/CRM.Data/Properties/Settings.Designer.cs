@@ -77,5 +77,15 @@ namespace CRM.Data.Properties {
                 return ((string)(this["CRMRptConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql08r2;Initial Catalog=OpenFire;User ID=sa;Password=test")]
+        public string IMConnectionString {
+            get {
+                return ((string)(this["IMConnectionString"]));
+            }
+        }
     }
 }

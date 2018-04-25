@@ -181,8 +181,7 @@
                         <StackPanel
                             Margin="0,0,0,5"
                             Orientation="Horizontal"
-                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, 
-                                Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.HOTEL}}">
+                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.HOTEL}}">
                             <TextBlock
                                 x:Name="tbL1_ExpCode"
                                 Margin="0,0,0,0"
@@ -330,8 +329,8 @@
                         <StackPanel
                             Margin="0,0,0,5"
                             Orientation="Horizontal"
-                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase,IsInverse=True}, ConverterParameter={x:Static option:AcsExpType.DRINK}}">
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase,IsInverse=True}, ConverterParameter={x:Static option:AcsExpType.OTHER}}">
+                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase, IsInverse=True}, ConverterParameter={x:Static option:AcsExpType.DRINK}}">
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase, IsInverse=True}, ConverterParameter={x:Static option:AcsExpType.OTHER}}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUnit}" />
                                 <TextBox
                                     MaxLength="30"
@@ -354,20 +353,17 @@
                             <TextBlock
                                 Style="{StaticResource LabelStyle}"
                                 Text="{x:Static lang:Lang.wRoomExpAmt}"
-                                Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, 
-                                    Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.OTHER}}" />
+                                Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.OTHER}}" />
                             <TextBox
                                 MaxLength="40"
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding Path=ExpTranDtlResult.wRoomExpAmt, Mode=TwoWay}"
-                                Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, 
-                                    Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.OTHER}}" />
+                                Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.OTHER}}" />
                         </StackPanel>
                         <StackPanel
                             Margin="0,0,0,5"
                             Orientation="Horizontal"
-                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, 
-                                Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.HOTEL}}">
+                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.HOTEL}}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomNo}" />
                             <TextBox
                                 MaxLength="30"
@@ -383,8 +379,7 @@
                         <StackPanel
                             Margin="0,0,0,5"
                             Orientation="Horizontal"
-                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, 
-                                Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.HOTEL}}">
+                            Visibility="{Binding SelectedItem.wExpCode, ElementName=lbExpTypeCode, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter={x:Static option:AcsExpType.HOTEL}}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomBookDt}" />
                             <inputToolkit:TimePicker
                                 x:Name="tpRoomBookDt"
@@ -551,7 +546,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wInputDate}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wInvoiceDateTime_CRM, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wExpenseDate}" />
                                         <!--  <GridViewColumn DisplayMemberBinding="{Binding wCompCName}"  -->
                                         <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />

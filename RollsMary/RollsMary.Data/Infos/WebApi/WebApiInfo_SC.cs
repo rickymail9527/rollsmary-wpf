@@ -15,7 +15,6 @@ using static RollsMary.Share.Global.Variable;
 namespace RollsMary.Data.Infos.WebApi {
     public partial class WebApiInfo {
 
-
         public SC_GetAgentIVRResult SC_GetAgentIVR(string pAgentCodeIn) {
             List<SC_GetAgentIVRResult> _rtnList = new List<SC_GetAgentIVRResult>();
 

@@ -181,7 +181,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             if (SearchPanelVM != null) {
                 SearchPanelVM.UcList2VM.SelectedItem = null;
                 SearchPanelVM.UcList3VM.SelectedItem = null;
@@ -190,9 +190,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateVM.wDate = null;
                 SearchPanelVM.UcDate2VM.wDate = null;
             }
-            this.IsBusy = true;
-            await this.LoadRoomAllotmentDailyRecordData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override bool Before_SearchCommand() {
@@ -201,17 +199,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadRoomAllotmentDailyRecordData(); This command is run inside UcPagerVM Property Changed.            
             base.Run_SearchCommand();
         }
 
-        public override async void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = RoomAllotmentDailyRecordResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
             CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.INSERT);
-            this.IsBusy = true;
-            await this.LoadRoomAllotmentDailyRecordData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -310,6 +307,9 @@ namespace CRM.Booking.ViewModel {
                 _rt.pwFromDate = SearchPanelVM.UcDateVM.wDate;
             if (SearchPanelVM.UcDate2VM.wDate.HasValue)
                 _rt.pwToDate = SearchPanelVM.UcDate2VM.wDate;
+
+            _rt.pwFromDt = _rt.pwFromDate?.ToString(ConstantString.STR_DATETIME);
+            _rt.pwToDt = _rt.pwToDate?.ToString(ConstantString.STR_DATETIME);
 
             try {
                 var _rp = await Task.Factory.StartNew(() => __repository.GetRoomAllotmentDailyRecord(_rt));
@@ -489,9 +489,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadRoomAllotmentDailyRecordData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadRoomAllotmentDailyRecordData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }

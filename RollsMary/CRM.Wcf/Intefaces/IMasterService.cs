@@ -559,60 +559,11 @@ namespace CRM.Wcf.Interfaces {
         GetCmpLineGrpRp GetCmpyLineGrp();
         #endregion
 
-        #region Booking
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetComplaint")]
-        GetComplaintRp GetComplaint(GetComplaintRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBooking")]
-        GetBookingRp GetBooking(GetBookingRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoByRid")]
-        GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCheckinService")]
-        GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingPrivatePlane")]
-        GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingRestaurant")]
-        GetBookingRestaurantRp GetBookingRestaurant(GetBookingRestaurantRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingShowTicket")]
-        GetBookingShowTicketRp GetBookingShowTicket(GetShowTicketBookingLstRt pRt);
-        #endregion
-
         #region edit serverCounter status for ecounterLog
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetServerCounterLog")]
         SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
-        #endregion
-
-        #region Hotel Booking Request
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelBookingRequest")]
-        GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestDtlByRid")]
-        GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt prt);
         #endregion
 
         #region TravelPackageType

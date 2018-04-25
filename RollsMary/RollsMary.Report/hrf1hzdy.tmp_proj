@@ -1,0 +1,966 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A9981FC1-CC70-4720-ABD9-0C6A14ABC1D8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Report</RootNamespace>
+    <AssemblyName>RollsMary.Report</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ExpressionBlendVersion>12.0.51020.0</ExpressionBlendVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryRouteLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ShowCategoryLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ShowTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\Utils.cs" />
+    <Compile Include="Model\GetCRMReportLstResult.cs" />
+    <Compile Include="Service References\CRMBookingService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\CRMReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\CRMBookingRepository.cs" />
+    <Compile Include="Service\ICRMBookingRepository.cs" />
+    <Compile Include="Service\ICRMReportRepository.cs" />
+    <Compile Include="Service\CRMReportRepository.cs" />
+    <Compile Include="ViewModel\CRMReportSummaryViewModel.cs" />
+    <Compile Include="View\CRMReportSummaryView.xaml.cs">
+      <DependentUpon>CRMReportSummaryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\Enums.cs" />
+    <Compile Include="Helpers\GroupItemIsExpandedConverter.cs" />
+    <Compile Include="Helpers\InsertBase.cs" />
+    <Compile Include="Helpers\InsertCheckBox.cs" />
+    <Compile Include="Helpers\InsertComboBox.cs" />
+    <Compile Include="Helpers\InsertDate.cs" />
+    <Compile Include="Helpers\InsertDatePicker.cs" />
+    <Compile Include="Helpers\InsertListBox.cs" />
+    <Compile Include="Helpers\InsertRadioBtn.cs" />
+    <Compile Include="Helpers\InsertTextBox.cs" />
+    <Compile Include="Helpers\InsertUcIntRangeVM.cs" />
+    <Compile Include="Helpers\InsertUcDateTimePeriodVM.cs" />
+    <Compile Include="Helpers\ReportAccountingOptLstType.cs" />
+    <Compile Include="Helpers\RptOptionLst\AccCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AccTypeUpDnLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentLockTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentTempCreditStatusLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CageLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CreidtControlDtlStausLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CreidtControlContactsTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CurrCodeTypeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LocationList.cs" />
+    <Compile Include="Helpers\RptOptionLst\MarketLevelTypeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\BusinessRptPeriodOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\BonusGiftTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CashTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ChipTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CompanyLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CounterBalTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CCAppointmentStatusLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CreditControlLabelLst.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helpers\RptOptionLst\CreditControlSpecialGroupLst.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helpers\RptOptionLst\CreditSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ExpenseBFSettleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\FoodDrinkDisplayLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ForeignGameSiteOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GiftTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GlDeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\IncludeOthLineLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GroupMarkerRptTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MDAssistDeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RollSourceLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MarkerSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MemberTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateCompOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateExternalPeriodLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateInfoDetailOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PenaltyTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RemittanceTransType.cs" />
+    <Compile Include="Helpers\RptOptionLst\RemoteOperationTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RMarkRetTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RpRadioLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptDateOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptMemberTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptSeasonLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptYearLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SettleCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SettleStatusOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowUsrIdLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\StatusOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SettleTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowSettleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CCShowSubLevelRadioLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowSubLevelRadioLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SpecialMarkSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MarkerTranSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SpMarkerTranSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\StoreNegativeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\StoreTypeTranOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SuggestTranTypeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SysPeriodLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TelebetRequestStatus.cs" />
+    <Compile Include="Model\Extend\GetReportGrpListResult.cs" />
+    <Compile Include="Model\Extend\GetReportListResult.cs" />
+    <Compile Include="Model\ReportSysGroupModel.cs" />
+    <Compile Include="Service References\ReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IReportRepository.cs" />
+    <Compile Include="Service\ReportRepository.cs" />
+    <Compile Include="Helpers\GroupItemDescConverter.cs" />
+    <Compile Include="ViewModel\ReportSummaryViewModel.cs" />
+    <Compile Include="ViewModel\ReportOperationViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\ReportOperationView.xaml.cs">
+      <DependentUpon>ReportOperationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReportSummaryView.xaml.cs">
+      <DependentUpon>ReportSummaryView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\CRMBookingService\BookingService.wsdl" />
+    <None Include="Service References\CRMBookingService\BookingService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\BookingService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingAdditionalExpensesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingAirTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingFerryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingHeliResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingHeliRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingLeadingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingPickUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingPrivatePlaneRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingRestaurantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingShowTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingTourRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingTravelPackageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionBookingVisaRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionCheckInServiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionHotelBookingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionHotelChangeCheckInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionPassengerDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.ActionRoomBookingDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetActivityLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAddExpDetailsByPackageIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAdditionalExpenseLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAdditionalExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAdditionalExpensesByBookingIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAdditionalExpensesByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAgentSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAirportListForBookingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAirTicketDetailsByOrderNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAirTicketDetailsByPackageIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAirTicketPassengerLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAirTicketRouteLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAllotmentHotelDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAllotmentsofFerryRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAllotmentTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAssignedHotelBookingDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetAssignedRoomBookingDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingAirTicketLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingAirTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingFerryLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingFerryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingHeliLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingHeliRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingHotelByBookingRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingHotelLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingLeadingLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingLeadingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingPickUpLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingPickUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingPrivatePlaneByBookingRIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingPrivatePlaneLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingPrivatePlaneRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingRestaurantLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingRestaurantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingTourDetailsByPackageIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingTourGuideLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingTourGuideRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingTravelPackageLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingTravelPackageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingVisaLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetBookingVisaRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetCasinoByPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetChangeCheckInListByRoomBookingRIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetCheckInPassengerDetailListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetCheckInServiceLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetCheckInServiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetCounterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetCRMPickUpPlaceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GeteVoucherRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetExpenseDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetExpenseLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetFerryDetailsByPackageIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetGiftDtlLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetGiftDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetGiftLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetGiftRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHeliDetailsByPackageIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelAllotmentDailyRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelBookingRequestDetailsByPkgIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelBookingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelBookingsByRequestRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelChangeByBookingRoomIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelChangeCheckInListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelDailyCheckInRecordByRoombookingIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelDailyCheckInRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelRequestDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetHotelRequestPriorityHotelsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetIsExistsByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetLockServiceCounterForHotelRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPassengerDetailsByAirTicketNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPassengerDuplicateValuesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPassengerTravelDocsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPersonTravelDocListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPierRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPriceCostAndHandlingFeeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetPrivatePlaneRouteDtlLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetRoomAllotmentDailyRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetRoomBookingDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetRoomExpensesByRoomBookingIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetRoomPricingDetailsByRoomIdAllotmentIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetRouteWithAvailbleTicketsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetServiceCoutnerListByHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetShopRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetShowTicketBookingDetailsByPkgIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetShowTicketBookingInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetShowTicketBookingLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetShowTicketPriceByBookingShowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTicketCollectionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTicketPricingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTransport_ByShipRouteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTransport_ByShipTickPriceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTravelAgencyInvoiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTravelAgencyListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTravelAgencyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetTravelInvoiceByBookingIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetUpdateFerryHelicopterTicketsCostRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.GetVisaCollectionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetAgentSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetAllotmentsofFerryRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetAllotmentTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetBookingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SeteVoucherRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetExpenseDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetGiftDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetGiftRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetHotelDailyCheckInRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetHotelRequestDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetHotelRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetLockServiceCounterForHotelRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetPassengerDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetPersonTravelDocRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetPickUpPlaceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetPierRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetRoomAllotmentDailyRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetShopRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetTicketPricingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetTicket_GenerateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetTransportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetTravelAgencyInvoiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetTravelAgencyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetUnitPriceAndCostByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetUpdateFerryHelicopterTicketsCostRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMBookingService\RollsMary.Report.CRMBookingService.SetVisaCollectionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService.wsdl" />
+    <None Include="Service References\CRMReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExcelReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetFilterParamLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\ReportService.wsdl" />
+    <None Include="Service References\ReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService82.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService83.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService84.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetCompNameList_ByCompNoListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetParamListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportAccountingOptLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportGrpListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.OPDB_GetReportOperateCompOptLst_REPORTRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CRM.Share\CRM.Share.csproj">
+      <Project>{87098CEB-7031-4009-B15C-97F1E3640D3C}</Project>
+      <Name>CRM.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Design\" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMBookingService\" />
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
+    <WCFMetadataStorage Include="Service References\ReportService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMBookingService\BookingService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMBookingService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMBookingService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMBookingService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ItemGroup>
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Acs.Gz.ServiceModel\bin\Debug\Acs.Gz.ServiceModel.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\CRM.Share\bin\Debug\CRM.Share.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\GalaSoft.MvvmLight.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\GalaSoft.MvvmLight.Extras.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\GalaSoft.MvvmLight.Platform.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Microsoft.CSharp.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\Microsoft.Expression.Interactions.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\Microsoft.Practices.ServiceLocation.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\Microstar.Navigator.MvvmSharp.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\mscorlib.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\PresentationCore.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\PresentationFramework.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\RollsMary.Core\bin\Debug\RollsMary.Base.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\RollsMary.Share\bin\Debug\RollsMary.Share.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Core.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Data.DataSetExtensions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Data.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Runtime.Serialization.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.ServiceModel.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\System.Windows.Interactivity.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Xaml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Xml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.Xml.Linq.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\WindowsBase.dll" />
+    <ReferencePath Include="C:\Projects\rollsmary\RollsMary\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Collections.Concurrent.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Collections.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ComponentModel.Annotations.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ComponentModel.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ComponentModel.EventBasedAsync.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Diagnostics.Contracts.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Diagnostics.Debug.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Diagnostics.Tools.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Diagnostics.Tracing.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Dynamic.Runtime.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Globalization.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.IO.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Linq.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Linq.Expressions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Linq.Parallel.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Linq.Queryable.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Net.NetworkInformation.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Net.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Net.Requests.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Net.WebHeaderCollection.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ObjectModel.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Reflection.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Reflection.Emit.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Reflection.Emit.ILGeneration.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Reflection.Emit.Lightweight.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Reflection.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Reflection.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Resources.ResourceManager.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.Handles.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.InteropServices.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.Numerics.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.Serialization.Json.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.Serialization.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Runtime.Serialization.Xml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Security.Principal.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ServiceModel.Duplex.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ServiceModel.Http.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ServiceModel.NetTcp.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ServiceModel.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.ServiceModel.Security.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Text.Encoding.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Text.Encoding.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Text.RegularExpressions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Threading.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Threading.Tasks.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Threading.Tasks.Parallel.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Threading.Timer.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Xml.ReaderWriter.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Xml.XDocument.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\Facades\System.Xml.XmlSerializer.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="C:\Projects\rollsmary\RollsMary\RollsMary.Report\obj\Debug\View\CRMReportSummaryView.g.cs" />
+    <Compile Include="C:\Projects\rollsmary\RollsMary\RollsMary.Report\obj\Debug\View\ReportOperationView.g.cs" />
+    <Compile Include="C:\Projects\rollsmary\RollsMary\RollsMary.Report\obj\Debug\View\ReportSummaryView.g.cs" />
+    <Compile Include="C:\Projects\rollsmary\RollsMary\RollsMary.Report\obj\Debug\GeneratedInternalTypeHelper.g.cs" />
+  </ItemGroup>
+</Project>

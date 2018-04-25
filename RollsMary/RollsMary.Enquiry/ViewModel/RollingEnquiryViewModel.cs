@@ -41,6 +41,9 @@ namespace RollsMary.Enquiry.ViewModel {
         public override void Preload() {
             //LoadData();
             __spvm.wText1 = "0";
+            string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            IsShowSettleCurrCode = !_enableSettleCurrCodeList.Any(x => x == LoginInfo.wLocation.ToString());
             base.Preload();
         }
 
@@ -169,6 +172,9 @@ namespace RollsMary.Enquiry.ViewModel {
         private bool _IsDtlBusy;
         public bool IsDtlBusy { get { return _IsDtlBusy; } set { Set(() => IsDtlBusy, ref _IsDtlBusy, value); } }
 
+        private bool _IsShowSettleCurrCode;
+        public bool IsShowSettleCurrCode { get { return _IsShowSettleCurrCode; } set { Set(() => IsShowSettleCurrCode, ref _IsShowSettleCurrCode, value); } }
+
         //Command Function
         //Just override the command which you use.
         public override void Run_ResetCommand() {
@@ -281,7 +287,8 @@ namespace RollsMary.Enquiry.ViewModel {
                         TotRollingTxt += (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wCurCode == _curr.wCurCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT) + " " + _curr.wCurCode + " ";
                     }
                     TotRollingCount += _u.wLst.Where(q => q.wRecType == "H").Count().ToString();
-                    HideColNum = "0,1";
+                    HideColNum = IsShowSettleCurrCode ? "0,1" : "0,1,4";
+                    HideHdrCols = IsShowSettleCurrCode ? "" : "3";
                     if (__spvm != null) {
                         __spvm.ShowShortSearchPanel();
                     }
@@ -319,7 +326,8 @@ namespace RollsMary.Enquiry.ViewModel {
                         TotRollingTxt += (Func.GetValueByBase(_u.wLst.Where(q => q.wRecType == "H" && q.wCurCode == _curr.wCurCode).Sum(q => q.wTotRollAmt).Value)).ToString(ConstantString.STR_AMT_FORMAT_FOURZERO) + " " + _curr.wCurCode + " ";
                     }
                     TotRollingCount += _u.wLst.Where(q => q.wRecType == "H").Count().ToString();
-                    HideColNum = "2";
+                    HideColNum = IsShowSettleCurrCode ? "2" : "2,4";
+                    HideHdrCols = IsShowSettleCurrCode ? "" : "3";
                     if (__spvm != null) {
                         __spvm.ShowShortSearchPanel();
                     }
@@ -385,6 +393,15 @@ namespace RollsMary.Enquiry.ViewModel {
             get { return __HideColNum; }
             set {
                 Set(() => HideColNum, ref __HideColNum, value);
+            }
+        }
+
+        private string __HideHdrCols;
+
+        public string HideHdrCols {
+            get { return __HideHdrCols; }
+            set {
+                Set(() => HideHdrCols, ref __HideHdrCols, value);
             }
         }
 

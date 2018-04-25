@@ -790,6 +790,19 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+
+        public GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt GetStockInventoryTotalLstRt) {
+            GetStockInventoryTotalLstRp _rtn = new GetStockInventoryTotalLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockInventoryTotalLst(GetStockInventoryTotalLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt GetPurchaseDtlLstByItemRt) {
             GetPurchaseDtlLstByItemRp _rtn = new GetPurchaseDtlLstByItemRp();
             using (var _client = CreateClient()) {

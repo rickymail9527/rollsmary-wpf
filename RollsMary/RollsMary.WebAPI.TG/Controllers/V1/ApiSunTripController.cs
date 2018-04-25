@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNet.WebApi.Extensions.Compression.Server.Attributes;
-using RollsMary.WebAPI.TG.DataContext;
+﻿using RollsMary.WebAPI.TG.DataContext;
 using RollsMary.WebAPI.TG.Models;
 using System;
 using System.Collections.Generic;
@@ -10,65 +9,21 @@ using System.Web.Http.Results;
 
 namespace RollsMary.WebAPI.TG.Controllers.V1 {
     public class ApiSunTripController : ApiController {
-
         //write db        
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
-        //1.1 SyncExpense
-        [HttpPost]
-        [Compression(Enabled = true)]
-        public JsonResult<SyncExpenseRp> SyncExpense([FromBody] SyncExpenseRt pRt) {
-            SyncExpenseRp _rp = new SyncExpenseRp();
-            long? _rtnRowId = 0;
-            int? _rtnErrCd = 0;
-            string _rtnMsg = string.Empty;
-
-
-            if (string.IsNullOrEmpty(pRt.agentCodeIn)) {
-                _rp.wCode = 1000;
-                _rp.wSuccess = false;
-                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
-            } else {
-                //if (HttpContext.Current.IsDebuggingEnabled) {
-                //    if (string.IsNullOrEmpty(__cs_API)) {
-                //        __cs_API = ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryApiConnectionString"].ConnectionString;
-                //    }
-                //}
-
-                try {
-                    using (TGDataContext _dc = new TGDataContext(__cs)) {
-                        _dc.SunTrip_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
-                    }
-
-                    if (_rtnErrCd == 0) {
-                        _rp.wCode = 0;
-                        _rp.wSuccess = true;
-                        _rp.wMessage = "SUCCESS";
-                        _rp.wAcsRowId = _rtnRowId ?? 0;
-                        _rp.wDatetime = DateTime.UtcNow;
-                    } else {
-                        throw new Exception(_rtnMsg);
-                    }
-                } catch (Exception _ex) {
-                    _rp.wCode = _rtnErrCd ?? 999;
-                    _rp.wSuccess = false;
-                    _rp.wMessage = _ex.Message;
-                    _rp.wAcsRowId = 0;
-                    _rp.wDatetime = DateTime.UtcNow;
-                }
-            }
-            return Json(_rp);
-        }
 
         //1.2 GetPointBalance
         [HttpPost]
         public JsonResult<GetPointBalanceRp> GetPointBalance([FromBody] GetPointBalanceRt pRt) {
             string _msg = "";
             int? _errCode = 0;
+            decimal _point = 0;
 
             GetPointBalanceRp _rtn = new GetPointBalanceRp();
+            _rtn.wDatetime = DateTime.UtcNow;
 
             if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode)) {
                 _rtn.wCode = 1000;
@@ -76,19 +31,24 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
             } else {
                 try {
-                    using (TGDataContext _dc = new TGDataContext(__cs)) {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
                         SUNTrip_GetPointBalanceResult s = _dc.SUNTrip_GetPointBalance(pRt.pAgentCodeIn).ToList().FirstOrDefault();
 
                         List<GetAgentPointExp_V2Result> pLst = _dc.GetAgentPointExp_V2(s.wYearMth, s.wAgentCodeIn, "", ref _errCode, ref _msg).ToList();
 
                         if (pLst.Any(l => l.wType == "SHARE_POINT_REMAIN")) {
-                            _rtn.wPoint = pLst.Where(p => p.wCurrCode == pRt.pCurrCode && p.wType == "SHARE_POINT_REMAIN").ToList().Sum(p => p.wAmount_Share) ?? 0;
-                        } else {
-                            _rtn.wPoint = 0;
-                        }
+                            //取得匯率作轉換貨幣
+                            List<GetMthEndCurrListResult> _currList = _dc.GetMthEndCurrList(s.wYearMth).ToList();
 
+                            foreach (GetAgentPointExp_V2Result p in pLst.Where(p => p.wType == "SHARE_POINT_REMAIN").ToList()) {
+                                if (p.wAmount_Share.GetValueOrDefault() != 0) {
+                                    _point += p.wAmount_Share.GetValueOrDefault() / (_currList.Where(x => x.wCurrCode == p.wCurrCode && x.wToCurrCode == pRt.pCurrCode).Select(f => f.wFxRateDivideDaily).FirstOrDefault() ?? 1);
+                                }
+                            }
+                        }
                     }
 
+                    _rtn.wPoint = string.Format("{0:###0.####}", _point);
                     _rtn.wCode = _errCode ?? 0;
                     _rtn.wSuccess = _errCode == 0 ? true : false;
                     _rtn.wMessage = _errCode == 0 ? "" : _msg;
@@ -141,7 +101,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                         }
                         _rtn.wSuccess = true;
                         _rtn.wMessage = "";
-                        
+
                     }
                 }
             }
@@ -165,8 +125,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             } else {
                 try {
                     using (TGDataContext _dc = new TGDataContext(__cs_API)) {
-                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn).ToList();
-
+                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
                     }
 
                     _rtn.wCode = _errCode ?? 0;

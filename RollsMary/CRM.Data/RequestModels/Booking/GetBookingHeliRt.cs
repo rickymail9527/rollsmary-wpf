@@ -59,6 +59,22 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public Int64 pBookingRefRid { get; set; }
+
+        [DataMember]
+        public string pFromDebitDate { get; set; }
+
+        [DataMember]
+        public string pToDebitDate { get; set; }
+
+        [DataMember]
+        public string pFromDepartureDate { get; set; }
+
+        [DataMember]
+        public string pToDepartureDate { get; set; }
+
+        [DataMember]
+        public string pDebitDate { get; set; }
+
     }
 }
 

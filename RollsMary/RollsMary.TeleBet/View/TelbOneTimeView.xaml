@@ -99,7 +99,8 @@
                             x:Name="chkIsVoiceCall"
                             VerticalAlignment="Center"
                             VerticalContentAlignment="Center"
-                            Content="">
+                            Content=""
+                            IsEnabled="{Binding EnableVoiceCall}">
                             <CheckBox.IsChecked>
                                 <Binding
                                     Converter="{StaticResource CheckBoxValConverter}"

@@ -27,6 +27,7 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
             List<byte[]> wByteFileLst;
             byte[] wBytePhoto;
+
             List<GetDocumentByCategoryTypeResult> LstDCTR = _info.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum);
 
             wByteFileLst = new System.Collections.Generic.List<byte[]>();
@@ -46,8 +47,11 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
 
             string pRefNo = "";
-
+            string pIsPDF = "";
+            string pUsrID = "";
             if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
+            if (__valCollect["pIsPDF"] is string) pIsPDF = __valCollect["pIsPDF"].ToString();
+            if (__valCollect["pUsrID"] is string) pUsrID = __valCollect["pUsrID"].ToString();
 
 
 
@@ -58,11 +62,11 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
 
-                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0).ToList());
+                var _TaskMDLst = Task.Run(() => _info.GetEAgentMDLst(pRefNo, "", 0, 0, "", "").ToList());
                 Task.WaitAll(_TaskMDLst);
                 GetEAgentMDLstResult GetEAgentMDLstRst = _TaskMDLst.Result.FirstOrDefault();
 
-                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, GetEAgentMDLstRst.wAgentCodeIn).ToList());
+                var _Task_MDInfo = Task.Run(() => _info.GetEAgentMDInfo(GetEAgentMDLstRst.RowID, GetEAgentMDLstRst.wAgentCodeIn, GetEAgentMDLstRst.wIDNo).ToList());
                 var _Task_MDCompInfo = Task.Run(() => _info.GetEAgentMDCompInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDOtherInfo = Task.Run(() => _info.GetEAgentMDOtherInfo(GetEAgentMDLstRst.RowID).ToList());
                 var _Task_MDTel = Task.Run(() => _info.GetAgentMDTel(GetEAgentMDLstRst.RowID, "").ToList());
@@ -76,8 +80,12 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetAgentMDTelResult> GetAgentMDTel = _Task_MDTel.Result;
                 GetTeamList_BaseResult GetTeamList_Base = _Task_MDTeamList.Result.FirstOrDefault();
                 List<GetUsrSMSTel_ByAgentCodeInResult> CallingLst = _Task_CallingLst.Result;
+                MemoryStream wPhoto = new MemoryStream();
+                try {
+                    wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.RowID), FileCategory.AgentMD.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                } catch (Exception ex) {
 
-                MemoryStream wPhoto = getPhoto(Convert.ToInt64(GetEAgentMDLstRst.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                }
 
                 int _excelSheet = 0;
 
@@ -149,7 +157,8 @@ namespace RollsMary.Data.Infos.Report {
                                             GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wTel).FirstOrDefault();
 
                     string _relate = GetAgentMDTel.Where(x => x.wType == "URGENT").Select(x => x.wRelation).FirstOrDefault();
-                    _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
+                    if (!string.IsNullOrEmpty(_relate))
+                        _ws.Cells["D29"].Value = Share.Global.OptionLst.RelationOptLst.Options.Where(x => x.Key == _relate).FirstOrDefault().Title;
                 }
 
 
@@ -194,7 +203,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (wPhoto != null)
                     _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["G"], _ws.Rows[21], 100000, 50000), 270, 229,
+                    new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
 
                 //公司資訊
@@ -317,7 +326,9 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
                 FormatColumnHeader(_ws, _startRow, 1, 2, "B");
                 _ws.Cells["D" + _startRow].Value = Lang.txtCasinoPartner;
-                FormatColumnHeader(_ws, _startRow, 3, 5, "D");
+                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                _ws.Cells["F" + _startRow].Value = Lang.txtCommissionSetting;
+                FormatColumnHeader(_ws, _startRow, 5, 5, "F");
                 _ws.Cells["G" + _startRow].Value = Lang.txtCooperateContent;
                 FormatColumnHeader(_ws, _startRow, 6, 8, "G");
                 _startRow++;
@@ -327,7 +338,9 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
                     FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
-                    FormatDtl(_ws, _startRow, 3, 5, "D");
+                    FormatDtl(_ws, _startRow, 3, 4, "D");
+                    _ws.Cells["F" + _startRow].Value = item.wDetailValue;
+                    FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = item.wDetailRemark;
                     FormatDtl(_ws, _startRow, 6, 8, "G");
 
@@ -432,8 +445,30 @@ namespace RollsMary.Data.Infos.Report {
                     _startRow++;
                 }
 
+                if (pIsPDF == "N") {
 
-                return ExportExcelStream(__excel);
+                    return ExportExcelStream(__excel);
+                } else {
+
+                    var printOptions = _ws.PrintOptions;
+                    printOptions.HorizontalCentered = true;
+                    printOptions.VerticalCentered = false;
+                    printOptions.LeftMargin = 0;
+                    printOptions.RightMargin = 0;
+                    printOptions.TopMargin = 0;
+                    printOptions.BottomMargin = 0;
+                    printOptions.PaperType = PaperType.A4;
+                    printOptions.UseStartPageNumber = false;
+
+                    var ms = new MemoryStream();
+                    Font font = new System.Drawing.Font("arial", 40);
+
+                    Image img = DrawText(pUsrID, font, Color.DarkGray, Color.GhostWhite, 400, 600);
+
+                    img.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+
+                    return ExportPDF(__excel, ms.ToArray());
+                }
 
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
@@ -522,8 +557,9 @@ namespace RollsMary.Data.Infos.Report {
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-            //_dtlStyle.ce
+            _dtlStyle.WrapText = true;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
+
 
         }
 
@@ -544,6 +580,7 @@ namespace RollsMary.Data.Infos.Report {
 
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            _dtlStyle.WrapText = true;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
@@ -565,9 +602,56 @@ namespace RollsMary.Data.Infos.Report {
 
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+            _dtlStyle.WrapText = true;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
+
+
+
+        private static System.Drawing.Image DrawText(String text, System.Drawing.Font font, Color textColor, Color backColor, double height, double width) {
+
+            //create a bitmap image with specified width and height
+
+            Image img = new Bitmap((int)width, (int)height);
+
+            Graphics drawing = Graphics.FromImage(img);
+
+            //get the size of text
+
+            SizeF textSize = drawing.MeasureString(text, font);
+
+            //set rotation point
+
+            drawing.TranslateTransform(((int)width - textSize.Width) / 2, ((int)height - textSize.Height) / 2);
+
+            //rotate text
+
+            drawing.RotateTransform(-45);
+
+            //reset translate transform   
+
+            drawing.TranslateTransform(-((int)width - textSize.Width) / 2, -((int)height - textSize.Height) / 2);
+
+            //paint the background
+            Color halfTransparentBack = Color.FromArgb(1, backColor.R, backColor.G, backColor.B);
+            drawing.Clear(halfTransparentBack);
+
+            //create a brush for the text
+            Color halfTransparentText = Color.FromArgb(70, textColor.R, textColor.G, textColor.B);
+            Brush textBrush = new SolidBrush(halfTransparentText);
+
+            //draw text on the image at center position
+
+            drawing.DrawString(text, font, textBrush, ((int)width - textSize.Width) / 2, ((int)height - textSize.Height) / 2);
+
+            drawing.Save();
+
+            return img;
+
+        }
     }
+
+
 }
 

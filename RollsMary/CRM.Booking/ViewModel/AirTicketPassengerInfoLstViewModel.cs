@@ -229,7 +229,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             #region Custom Query
@@ -241,16 +241,12 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion
-
-            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
-                this.IsBusy = true;
-                await LoadData();
-                this.IsBusy = false;
-            }
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside UcPagerVM Property Changed.
         }
@@ -335,9 +331,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -349,6 +343,11 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             try {
+                //過濾器中顯示欄位 有的不起作用 不要顯示英文
+                SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.Key == "wArrivalAirportAndCity" || obj.Key == "wDepartureAirportAndCity" || obj.Key == "wFirstDepartureAirportAndCity" ||
+                obj.Key == "wLastAirportAndCity" || obj.Key == "wLastCityCd")
+                    .Foreach(item => { item.IsEnabled = false; item.IsSelected = false; });
+
                 foreach (Option _item in SearchPanelVM.UcList9VM.ItemList.ToList()) {
                     _item.PropertyChanged -= OnUcList9VMItemPropertyChanged;
                     _item.PropertyChanged += OnUcList9VMItemPropertyChanged;
@@ -379,9 +378,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -417,6 +420,18 @@ namespace CRM.Booking.ViewModel {
             __toDebitDtKey = null;
 
             if (!pIsInit) {
+                if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_CURRENTMONTH") {
+                    double _tmpDoubleVal, _tmpDoubleVal2;
+                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+                }
+                if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_TOMORROWSETOFF") {
+                    SearchPanelVM.UcDate3VM.wDate = DateTime.Now.AddDays(1);
+                }
                 __arrivalAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB1?.Key ?? "0");
                 __arrivalnDepartAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB3?.Key ?? "0");
                 __classCdKey = SearchPanelVM.UcList6VM.Key;
@@ -722,7 +737,13 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = pageSize,
                 bPageNum = pageNum,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pDebitDate = __debitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pTakeOffDate = __takeOffDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pArrivalnTakeOffDate = __arrivalnTakeOffDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pArrivalDate = __arrivalDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME)
             };
 
             return __repository.GetAirTicketPassengerLst(request);

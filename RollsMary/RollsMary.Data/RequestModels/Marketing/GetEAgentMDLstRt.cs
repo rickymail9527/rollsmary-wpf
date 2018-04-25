@@ -15,6 +15,12 @@ namespace RollsMary.Data.RequestModels.Marketing {
         [DataMember]
         public long pUsrRid { get; set; }
 
+        [DataMember]
+        public string pIDNo { get; set; }
+
+        [DataMember]
+        public string pIsAgent { get; set; }
+
 
     }
 }

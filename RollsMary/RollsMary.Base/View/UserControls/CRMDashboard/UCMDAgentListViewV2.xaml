@@ -552,6 +552,7 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
+                                
                                 <DataGridTextColumn Binding="{Binding wPlace}" Header="{x:Static lang:Lang.txtPlace}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
@@ -561,6 +562,58 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
+
+                                <DataGridTemplateColumn  Header="{x:Static lang:Lang.wIsMDCount}">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                            <Setter Property="CommandParameter" Value="wIsMDCount" />
+                                        </Style>
+
+                                    </DataGridTemplateColumn.HeaderStyle>
+
+                                    
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                            <StackPanel>
+                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
+                                                    <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#2798d0" Offset="0" />
+                                                        </LinearGradientBrush>
+                                                </Border.Background>
+                                                <TextBlock Text="{x:Static lang:Lang.global_IsMDCount_Y}" FontSize="12"/>
+                                            </Border>
+
+                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
+                                                    <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#ce6161" Offset="0" />
+                                                        </LinearGradientBrush>
+                                                </Border.Background>
+                                                <TextBlock Text="{x:Static lang:Lang.global_IsMDCount_N}" FontSize="12"/>
+                                            </Border>
+                                            </StackPanel>
+
+
+                                        </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    
+
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Binding="{Binding wMDAdjust, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.wMDAdjust}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                            <Setter Property="CommandParameter" Value="wMDAdjust" />
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+
+
+
 
                                 <DataGridTextColumn
                                     Binding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}"
@@ -600,6 +653,10 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
+                                
+                                
+                                
+                                
                                 <DataGridTextColumn
                                     Binding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                     Header="{x:Static lang:Lang.wSex}"

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace RollsMary.Base.SystemClass {
     public class GridViewColumnVisibilityManager {
@@ -63,15 +64,40 @@ namespace RollsMary.Base.SystemClass {
                 if (_c.Header is string) {
                     _viewColHeader = Regex.Replace(((string)_c.Header), "▲|▼", "");
 
+                    if (!Ex_GridViewColumn.GetIsLoaded(_c)) {
+                        Ex_GridViewColumn.SetCellTemplate(_c, _c.CellTemplate);
+                        Ex_GridViewColumn.SetDisplayMemberBinding(_c, _c.DisplayMemberBinding);
+                        Ex_GridViewColumn.SetIsLoaded(_c, true);
+                    }
+
                     if (_viewColumn.Title == _viewColHeader) {
-                        if (_isVisible && (_c.Width == 0 || double.IsNaN(_c.Width)))
+                        if (_isVisible && (_c.Width == 0 || double.IsNaN(_c.Width))) {
                             _c.Width = double.NaN;
-                        else if (!_isVisible)
+                            _c.CellTemplate = Ex_GridViewColumn.GetCellTemplate(_c);
+                            _c.DisplayMemberBinding = Ex_GridViewColumn.GetDisplayMemberBinding(_c);
+                        } else if (!_isVisible) {
                             _c.Width = 0;
+                            _c.CellTemplate = null;
+                            _c.DisplayMemberBinding = new Binding("_");
+                        }
                     }
                 }
             }
         }
         #endregion
+    }
+
+    static class Ex_GridViewColumn {
+        public static void SetIsLoaded(DependencyObject obj, bool value) => obj.SetValue(IsLoadedProeprty, value);
+        public static bool GetIsLoaded(DependencyObject obj) => (bool)obj.GetValue(IsLoadedProeprty);
+        public static readonly DependencyProperty IsLoadedProeprty = DependencyProperty.RegisterAttached("IsLoaded", typeof(bool), typeof(Ex_GridViewColumn));
+
+        public static void SetCellTemplate(DependencyObject obj, DataTemplate value) => obj.SetValue(Ex_GridViewColumn.CellTemplateProperty, value);
+        public static DataTemplate GetCellTemplate(DependencyObject obj) => (DataTemplate)obj.GetValue(Ex_GridViewColumn.CellTemplateProperty);
+        public static readonly DependencyProperty CellTemplateProperty = DependencyProperty.RegisterAttached("CellTemplate", typeof(DataTemplate), typeof(Ex_GridViewColumn));
+
+        public static void SetDisplayMemberBinding(DependencyObject obj, BindingBase value) => obj.SetValue(Ex_GridViewColumn.DisplayMemberBindingProperty, value);
+        public static BindingBase GetDisplayMemberBinding(DependencyObject obj) => (BindingBase)obj.GetValue(Ex_GridViewColumn.DisplayMemberBindingProperty);
+        public static readonly DependencyProperty DisplayMemberBindingProperty = DependencyProperty.RegisterAttached("DisplayMemberBinding", typeof(BindingBase), typeof(Ex_GridViewColumn));
     }
 }

@@ -233,7 +233,7 @@ namespace CRM.Master.Service {
         #endregion
 
         #region Work Log
-        Task<GetWorkLogRp> GetWorkLogAsync(GetWorkLogRt getWorkLogRt);
+        GetWorkLogRp GetWorkLog(GetWorkLogRt pRt);
 
         GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
@@ -275,37 +275,8 @@ namespace CRM.Master.Service {
         GetCmpLineGrpRp GetCmpLineGrp();
         #endregion
 
-        #region Booking
-        GetComplaintRp GetComplaint(GetComplaintRt pRt);
-        Task<GetComplaintRp> GetComplaintAsync(GetComplaintRt pRt);
-
-        GetBookingRp GetBooking(GetBookingRt pRt);
-        Task<GetBookingRp> GetBookingAsync(GetBookingRt pRt);
-
-        GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
-        Task<GetRoomBookingRefNoByRidRp> GetRoomBookingRefNoByRidAsync(GetRoomBookingRefNoByRidRt pRt);
-
-        GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
-        Task<GetCheckInServiceRp> GetCheckInServiceAsync(GetCheckInServiceRt pRt);
-
-        GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
-        Task<GetBookingPrivatePlaneRp> GetBookingPrivatePlaneAsync(GetBookingPrivatePlaneRt pRt);
-
-        GetBookingRestaurantRp GetBookingRestaurant(GetBookingRestaurantRt pRt);
-        Task<GetBookingRestaurantRp> GetBookingRestaurantAsync(GetBookingRestaurantRt pRt);
-
-        GetBookingShowTicketRp GetBookingShowTicket(GetShowTicketBookingLstRt pRt);
-        Task<GetBookingShowTicketRp> GetBookingShowTicketAsync(GetShowTicketBookingLstRt pRt);
-        #endregion
-
         #region edit serverCounter status for ecounterLog
         SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
-        #endregion
-
-        #region Hotel Booking Request
-        GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
-
-        GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt);
         #endregion
 
         #region TravelPackageType
@@ -314,10 +285,8 @@ namespace CRM.Master.Service {
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
         #endregion
         #region Event
-        Task<GetEventLstRp> GetEventLstAsync(GetEventLstRt GetSpaDetailRt);
-        GetEventLstRp GetEventLst(GetEventLstRt GetSpaDetailRt);
-        Task<GetEventRp> GetEventAsync(GetEventRt GetSpaDetailRt);
-        GetEventRp GetEvent(GetEventRt GetSpaDetailRt);
+        GetEventLstRp GetEventLst(GetEventLstRt pRt);
+        GetEventRp GetEvent(GetEventRt pRt);
         SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
     }

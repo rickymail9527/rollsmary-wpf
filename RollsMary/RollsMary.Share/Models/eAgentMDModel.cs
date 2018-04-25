@@ -18,6 +18,7 @@ namespace RollsMary.Share.Models {
         public DateTime wAuthDt { get; set; }
         public int wEditCount { get; set; }
         public DateTime wFollowDt { get; set; }
+        public string wIDNo { get; set; }
         public string RecordState { get; set; }
     }
 }

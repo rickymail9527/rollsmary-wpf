@@ -10,7 +10,7 @@ using System.Linq;
 using WpfControls.Editors;
 
 namespace CRM.Inventory.Provider {
-    class VendorNameSuggestionProvider : ISuggestionProvider {
+    public class VendorNameSuggestionProvider : ISuggestionProvider {
         private IInventoryRepository _repository;
         public VendorNameSuggestionProvider() {
             _repository = new InventoryRepository();
@@ -22,6 +22,11 @@ namespace CRM.Inventory.Provider {
             }
             VendorLst = _lst;
         }
+
+        public VendorNameSuggestionProvider(ObservableCollection<Option> _lst) {
+            VendorLst = _lst;
+        }
+
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return VendorLst;

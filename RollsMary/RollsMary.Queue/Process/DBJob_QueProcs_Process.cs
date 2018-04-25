@@ -186,6 +186,36 @@ namespace RollsMary.Queue {
 
         }
 
+        public void ProcessCustwinlossOpenSMSCRM(string pAgentCodeIn, string pCompNo, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSCustwinlossOpenResult> _rtnList = __info.GetSMSCustwinlossOpen(pAgentCodeIn, pCompNo, pLangCd);
+                SMSInfo _smsInfo = new SMSInfo();
+                if (_rtnList != null) {
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    GetSMSCustwinlossOpenResult _smsDataSet = _rtnList.FirstOrDefault();
+
+                    pRt.pCompNo = Convert.ToInt16(pCompNo);
+                    pRt.pAgentCodeIn = pAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsDataSet;
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                //throw;
+            }
+
+        }
+
         public void ProcessRoomBooking_ReminderSMSCRM(string pAgentCodeIn, string pBookingRoomRidXML, string pGuid, string pLangCd) {
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();
@@ -893,6 +923,96 @@ namespace RollsMary.Queue {
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
+        }
+
+        public void ProcessAccountTypeUpV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
+            List<GetSMSAgentFollow_AccountTypeUpV2Result> _lst = new List<GetSMSAgentFollow_AccountTypeUpV2Result>();
+            SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
+
+            try {
+                SMSInfo _smsInfo = new SMSInfo();
+                string pMsg = "";
+
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+                pRt.pRowID = pAgentAccountTypeTranV2Rid;
+                pRt.pResult = pAccountTypeSMS;
+                pRt.bMainCompNo = 95;
+                pRt.pData = null;
+                __info.SetTransferSMS(pRt, ref pMsg);//發給Agent
+
+                _lst = __info.GetSMSAgentFollow_AccountTypeUpV2(pAgentAccountTypeTranV2Rid);//獲取需要發的跟進人
+                if(_lst!= null && _lst.Count > 0) {
+                    foreach (var s in _lst) {
+                        pRt.pData = s;
+                        __info.SetTransferSMS(pRt, ref pMsg);//發給跟進人
+                    }
+                }
+                    
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAccountTypeNearlyDownV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+            pRt.pRowID = pAgentAccountTypeTranV2Rid;
+            pRt.pResult = pAccountTypeSMS;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessIntroduceFollowStaffSMS(string pAgentCodeIn, string pTemplateType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pResult = pTemplateType;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#16177 生日訊息
+        public void ProcessBirthDayRemindSMS(string pAgentCodeIn, DateTime pSendDateTime, string pProcsType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            if (pProcsType == "BIRTHDAY_REMIND_BOSSSMS") {
+                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS;
+            } else if (pProcsType == "BIRTHDAY_REMIND_MANAGESMS") {
+                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
+            } else if (pProcsType == "BIRTHDAY_REMIND_CLIENTSMS") {
+                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_CLIENT;
+            }
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+
+
+
         }
     }
 }

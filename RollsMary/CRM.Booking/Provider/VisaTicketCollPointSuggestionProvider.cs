@@ -1,4 +1,4 @@
-﻿using CRM.Share.Global;
+﻿using CRM.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -13,12 +13,7 @@ namespace CRM.Booking.Provider {
 
         private static IEnumerable<Option> __ticketCollectionPointLst;
         public async void LoadData() {
-            var ticketCollectionPointList = new List<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
-            var lst = await Task.Factory.StartNew(() => Common.GetTicketCollectionPointLst());
-            if (lst?.Count > 0)
-                ticketCollectionPointList.AddRange(lst.Where(item => item.wHasVisa == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
-
-            __ticketCollectionPointLst = ticketCollectionPointList;
+            __ticketCollectionPointLst = await Task.Factory.StartNew(() => TicketCollectionPointLst.GetVisaTicketCollectionPointLst(isIncludeTerminate: false));
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

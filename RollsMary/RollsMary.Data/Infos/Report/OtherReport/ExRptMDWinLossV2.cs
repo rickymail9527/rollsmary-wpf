@@ -75,6 +75,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
             pLocation = __valCollect["pLocation"];
 
+            pIncludeDecimal = __valCollect["pIncludeDecimal"];
+
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV2.xlsx";
             int StartYear = DateTime.Now.Year;
             int EndYear = DateTime.Now.Year;
@@ -154,6 +156,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[7].Width = 5500;
             _ws.Columns[8].Width = 5500;
             _ws.Columns[9].Width = 5500;
+            _ws.Columns[10].Width = 5500;
+            _ws.Columns[11].Width = 5500;
+            _ws.Columns[12].Width = 5500;
 
             //戶口
             _ws.Cells["A2"].Value = Lang.typeAGENT_Core;
@@ -188,7 +193,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B14"].Value = LstMDInfo[0].wTeamFollow.ToString();
             _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wNickName.ToString();
             _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
-            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString();
+            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString() ?? "";
 
             CurrRow = 14;
             int _labelRow = 0;
@@ -256,19 +261,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int _MDBossFirstRow = CurrRow;
 
             _ws.Cells["F2"].Value = Lang.txt_RptMDBossInfo;
-            _ws.Cells["F3"].Value = Lang.global_txtName;
-            _ws.Cells["G3"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
+           // _ws.Cells["F2"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
+           // _ws.Cells["F3"].Value = Lang.global_txtName;
+            _ws.Cells["G2"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
 
             if (wBossPhoto != null)
                 _ws.Pictures.Add(wBossPhoto, PositioningMode.FreeFloating,
                 new AnchorCell(_ws.Columns["H"], _ws.Rows[3], 100000, 50000), 270, 229,
                 ExcelPictureFormat.Jpeg);
-            _ws.Cells["F4"].Value = Lang.wNationality;
-            _ws.Cells["G4"].Value = LstMDInfo[0].wMDBossProvince;
-            _ws.Cells["F5"].Value = Lang.global_txtBirthDay;
-            _ws.Cells["G5"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn) ? (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY) : "";
-            _ws.Cells["F6"].Value = Lang.txtAge;
-            _ws.Cells["G6"].Value = LstMDInfo[0].wMDBossAge;
+            _ws.Cells["F3"].Value = Lang.wNationality;
+            _ws.Cells["G3"].Value = LstMDInfo[0].wMDBossProvince;
+            _ws.Cells["F4"].Value = Lang.global_txtBirthDay;
+            _ws.Cells["G4"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn) ? (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY) : "";
+            _ws.Cells["F5"].Value = Lang.txtAge;
+            _ws.Cells["G5"].Value = LstMDInfo[0].wMDBossAge;
 
             FormatAgentMDBOSSCell(_ws);
 
@@ -574,7 +580,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //Header Merge
-            ws.Cells.GetSubrangeAbsolute(1, 5, 1, 8).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 6, 1, 8).Merged = true;
 
             //Merge Detail Cell
             for (int i = 2; i <= 12; i++) {
@@ -583,6 +589,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //Cell Style
             ws.Cells["F2"].Style = _titleStyle;
+            ws.Cells["G2"].Style = _titleStyle;
+            ws.Cells["H2"].Style = _titleStyle;
+            ws.Cells["I2"].Style = _titleStyle;
+
             for (int i = 3; i <= 13; i++) {
                 ws.Cells["F" + i].Style = _dtlStyle1;
                 ws.Cells["G" + i].Style = _dtlStyle2;
@@ -710,6 +720,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+            _dtlStyle.WrapText = true;//R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
 
             //標題
             CellStyle _titleStyle = new CellStyle {
@@ -777,6 +788,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["C" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
             ws.Cells["D" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
             ws.Cells["E" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["F" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["G" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["H" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["I" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["J" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["K" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["L" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["M" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+
+            //R#45072(OP#13615 MD殺數報表新版本 fix bug) 20180306
+            ws.Cells["F" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["G" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["H" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["I" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
+
 
             //Detail Cell Style
             ws.Cells["A" + RelativeCurrRow].Style = _dtlStyle;
@@ -784,6 +810,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["D" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["E" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["F" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["G" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["H" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["I" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["J" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["K" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["L" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["M" + RelativeCurrRow].Style = _dtlStyle;
         }
 
         private void FormatContactDtl(ExcelWorksheet ws, int _contactDtlFirstRow) {
@@ -1444,14 +1478,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     case "ReturnM":
                     case "Cash":
                     case "Marker":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                        if(pIncludeDecimal == "Y")
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                        else
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "PlaceCnt":
                     case "ExpireDue":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "MaxCustCapital":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
+                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
                         break;
                     case "WinLossPercert":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";

@@ -5,6 +5,19 @@ namespace RollsMary.Share.Models {
     [DataContract]
     public abstract class BaseRt {
 
+        public BaseRt() {
+            if (Global.Variable.bIsTracing)
+                bTraceID = Global.Variable.TraceID;
+
+            var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
+            foreach (var ip in host.AddressList) {
+                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) {
+                    bIp = ip.ToString();
+                }
+            }
+
+            bClientRtDt = Utils.Now.ToString(Global.Constants.ConstantString.STR_DATETIME_LONG);
+        }
 
         /// <summary>
         /// Format
@@ -62,5 +75,12 @@ namespace RollsMary.Share.Models {
 
         [DataMember]
         public bool bIsOperateNewDbFlow { get; set; }
+
+        /// <summary>
+        /// Client Request Datetime, to know the time taken from wpf client to wcf iis
+        /// using string to avoid cross timezone bug
+        /// </summary>
+        [DataMember]
+        public string bClientRtDt { get; set; }
     }
 }

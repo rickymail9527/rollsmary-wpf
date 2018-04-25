@@ -38,7 +38,7 @@ namespace RollsMary.Data.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
-            "sa")]
+            "sa;Password=781401314")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -125,22 +125,21 @@ namespace RollsMary.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-DB01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Pas" +
-            "sword=781401314")]
-        public string CRMConnectionString1 {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa")]
+        public string CRMConnectionString2 {
             get {
-                return ((string)(this["CRMConnectionString1"]));
+                return ((string)(this["CRMConnectionString2"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.201.200.20,49530;Initial Catalog=Rollsmary;Persist Security Info=" +
-            "True;User ID=acssupport;Password=AcsCan167")]
-        public string RollsmaryConnectionString1 {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql08r2\\SQL2012;Initial Catalog=RollsMary;Persist Security Info=Tr" +
+            "ue;User ID=csharp")]
+        public string RollsMaryConnectionString2 {
             get {
-                return ((string)(this["RollsmaryConnectionString1"]));
+                return ((string)(this["RollsMaryConnectionString2"]));
             }
         }
     }

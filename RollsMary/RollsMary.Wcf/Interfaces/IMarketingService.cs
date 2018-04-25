@@ -1,9 +1,7 @@
-﻿//using RollsMary.Data.RequestModels.Marketing;
-using RollsMary.Data.RequestModels;
+﻿using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marketing;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Marketing;
-//using RollsMary.Wcf.ResponseModels.Marketing;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
@@ -377,8 +375,8 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCRMContactTranLst")]
         GetCRMContactTranLstRp GetCRMContactTranLst(GetCRMContactTranLstRt pRt);
-    
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentLang")]
         GetAgentLangRp GetAgentLang(RollsMary.Data.RequestModels.OnlyBaseRt pRt);
@@ -406,7 +404,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDInfo")]
-        GetEAgentMDInfoRp GetEAgentMDInfo(GetAgentByKeyRt pRt);
+        GetEAgentMDInfoRp GetEAgentMDInfo(GetEAgentMDInfoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -431,7 +429,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentLastRecord")]
-        GetEAgentLastRecordRp GetEAgentLastRecord(GetAgentByKeyRt pRt);
+        GetEAgentLastRecordRp GetEAgentLastRecord(GetEAgentLastRecordRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

@@ -65,6 +65,13 @@ namespace RollsMary.TeleBet.ViewModel {
             set { Set(() => Editable, ref _Editable, value); }
         }
 
+        private bool _EnableVoiceCall = true;
+        public bool EnableVoiceCall {
+            get {
+                return (LoginInfo.wCompNo != 30);
+            }
+        }
+
         private ActionTelebetMovementRt _TelbOneTimeResult;
         public ActionTelebetMovementRt TelbOneTimeResult {
             get {
@@ -114,6 +121,9 @@ namespace RollsMary.TeleBet.ViewModel {
 
         public override void Preload() {
             LoadData();
+            if (LoginInfo.wCompNo == 30) {
+                ShowMessage(DialogType.Information, Lang.txtCAGAYAN_MustVoiceCall);
+            }
             base.Preload();
         }
 

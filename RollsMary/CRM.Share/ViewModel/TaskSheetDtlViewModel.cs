@@ -1,9 +1,9 @@
 ﻿using CRM.Share.Model;
+using CRM.Share.Provider;
 using CRM.Share.Service;
 using CRM.Share.ShareService;
 using CRM.Share.View;
 using GalaSoft.MvvmLight.Command;
-using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
@@ -28,262 +28,462 @@ namespace CRM.Share.ViewModel {
     /// CRM > 其他 > 工作日誌管理
     /// </summary>
     public class TaskSheetDtlViewModel : ViewModelBase, INotifyPropertyChanged {
-
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            this.PropertyChanged -= _TaskTypeList_PropertyChanged;
+            this.PropertyChanged -= TaskTypeList_PropertyChanged;
 
             if (__ucUserVM != null) {
-                __ucUserVM.PropertyChanged -= __ucUserVM_PropertyChanged;
+                __ucUserVM.PropertyChanged -= UcUserVM_PropertyChanged;
                 __ucUserVM.Cleanup();
                 __ucUserVM = null;
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TaskSheetDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region private properties
-
+        #region FIELD
         private IShareRepository __repository;
+        private GetTaskSheetResult __oldTaskSheetResult;
+        private GetTaskSheetTypeLst_ShareResult[] __taskSheetTypeLst;
+        private bool __isFirstLoad = true;
+        #endregion
 
-        #endregion private properties
-
-        #region Constructor
-
-        public TaskSheetDtlViewModel(IShareRepository pRepository) {
-            __repository = pRepository;
+        #region PROPERTY
+        #region 相关订务
+        private long __refRowId;
+        public long RefRowId {
+            get { return __refRowId; }
+            set { Set(() => RefRowId, ref __refRowId, value); }
         }
 
-        #endregion Constructor
+        private string __refType;
+        public string RefType {
+            get { return __refType; }
+            set { Set(() => RefType, ref __refType, value); }
+        }
 
-        #region View Loaded
-        public void TaskSheetView_Loaded(object sender, RoutedEventArgs e) {
-            var view = sender as DependencyObject;
-            if (view != null)
-                Window.GetWindow(view)?.SetBinding(Window.TitleProperty, new Binding { Path = new PropertyPath("TitleName"), Source = this });
+        private string __refNo;
+        public string RefNo {
+            get { return __refNo; }
+            set { Set(() => RefNo, ref __refNo, value); }
         }
         #endregion
 
-        #region Option List
-
-        public ObservableCollection<Option> DepartmentLst {
+        private UcUserViewModel __ucUserVM;
+        public UcUserViewModel UcUserVM {
             get {
-                return new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+                if (__ucUserVM == null) {
+                    __ucUserVM = new UcUserViewModel();
+                    __ucUserVM.PropertyChanged += UcUserVM_PropertyChanged;
+                }
+
+                return __ucUserVM;
             }
         }
 
-        private ObservableCollection<Option> __CompanyLst;
+        private UcAgentViewModel __ucAgentVM;
+        public UcAgentViewModel UcAgentVM {
+            get {
+                if (__ucAgentVM == null) {
+                    __ucAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    __ucAgentVM.IncludeTerminate = "I";
+                }
+                return __ucAgentVM;
+            }
+        }
 
+        private GetTaskSheetResult __taskSheetResult = new GetTaskSheetResult();
+
+        public GetTaskSheetResult TaskSheetResult {
+            get { return __taskSheetResult; }
+            set {
+                Set(() => TaskSheetResult, ref __taskSheetResult, value);
+                TaskSheetResult.PropertyChanged += TaskTypeList_PropertyChanged;
+            }
+        }
+
+        private ObservableCollection<Option> __departmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get { return __departmentLst ?? (__departmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept)); }
+        }
+
+        private ObservableCollection<Option> __companyLst;
         public ObservableCollection<Option> CompanyLst {
-            get { return this.__CompanyLst; }
-            set {
-                Set(() => CompanyLst, ref __CompanyLst, value);
-            }
-        }
-        private Provider.TypeChangeSuggestionProvider __typeProvide;
-        public Provider.TypeChangeSuggestionProvider TypeProvide {
-            get { return this.__typeProvide; }
-            set {
-                Set(() => TypeProvide, ref __typeProvide, value);
-            }
-        }
-        private Provider.TypeChangeSuggestionProvider __subTypeProvide;
-        public Provider.TypeChangeSuggestionProvider SubTypeProvide {
-            get { return this.__subTypeProvide; }
-            set {
-                Set(() => SubTypeProvide, ref __subTypeProvide, value);
-            }
-        }
-
-        private ObservableCollection<Option> __TaskTypeLst;
-
-        public ObservableCollection<Option> TaskTypeLst {
-            get { return this.__TaskTypeLst; }
-            set {
-                Set(() => TaskTypeLst, ref __TaskTypeLst, value);
-                this.TypeProvide = new Provider.TypeChangeSuggestionProvider(value?.Select(typelst => new Option { Key = typelst.Key, Title = typelst.Title }).ToList());
-            }
-        }
-
-        private ObservableCollection<Option> __SubTaskTypeLst;
-
-        public ObservableCollection<Option> SubTaskTypeLst {
-            get { return this.__SubTaskTypeLst; }
-            set {
-                Set(() => SubTaskTypeLst, ref __SubTaskTypeLst, value);
-                this.SubTypeProvide = new Provider.TypeChangeSuggestionProvider(value?.Select(subtypelst => new Option { Key = subtypelst.Key, Title = subtypelst.Title }).ToList());
-            }
-        }
-
-        private ObservableCollection<Option> __statusLst;
-
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-            }
-        }
-
-        private ObservableCollection<Option> __tasksheetstatusLst;
-
-        public ObservableCollection<Option> TaskSheetStatusLst {
-            get { return this.__tasksheetstatusLst; }
-            set {
-                Set(() => TaskSheetStatusLst, ref __tasksheetstatusLst, value);
-            }
+            get { return __companyLst; }
+            set { Set(() => CompanyLst, ref __companyLst, value); }
         }
 
         private ObservableCollection<Option> __serviceCountLst;
-
-        public ObservableCollection<Option> ServiceCountLst {
-            get { return this.__serviceCountLst; }
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCountLst; }
             set {
-                Set(() => ServiceCountLst, ref __serviceCountLst, value);
+                Set(() => ServiceCounterLst, ref __serviceCountLst, value);
+                this.ServiceCounterProvider = new ServiceCounterSuggestionProvider(value);
             }
+        }
+
+        private ServiceCounterSuggestionProvider __serviceCounterProvider;
+        public ServiceCounterSuggestionProvider ServiceCounterProvider {
+            get { return __serviceCounterProvider; }
+            set { Set(() => ServiceCounterProvider, ref __serviceCounterProvider, value); }
+        }
+
+        private ObservableCollection<Option> __taskTypeLst;
+        public ObservableCollection<Option> TaskTypeLst {
+            get { return __taskTypeLst; }
+            set {
+                Set(() => TaskTypeLst, ref __taskTypeLst, value);
+                this.TypeProvider = new TypeChangeSuggestionProvider(value);
+            }
+        }
+
+        private TypeChangeSuggestionProvider __typeProvider;
+        public TypeChangeSuggestionProvider TypeProvider {
+            get { return __typeProvider; }
+            set { Set(() => TypeProvider, ref __typeProvider, value); }
+        }
+
+        private ObservableCollection<Option> __subTaskTypeLst;
+        public ObservableCollection<Option> SubTaskTypeLst {
+            get { return __subTaskTypeLst; }
+            set {
+                Set(() => SubTaskTypeLst, ref __subTaskTypeLst, value);
+                this.SubTypeProvider = new TypeChangeSuggestionProvider(value);
+            }
+        }
+
+        private TypeChangeSuggestionProvider __subTypeProvider;
+        public TypeChangeSuggestionProvider SubTypeProvider {
+            get { return __subTypeProvider; }
+            set { Set(() => SubTypeProvider, ref __subTypeProvider, value); }
+        }
+
+        private ObservableCollection<Option> __taskSheetStatusLst;
+        public ObservableCollection<Option> TaskSheetStatusLst {
+            get { return __taskSheetStatusLst; }
+            set { Set(() => TaskSheetStatusLst, ref __taskSheetStatusLst, value); }
+        }
+
+        private ObservableCollection<GetTaskSheetUsrLstResult> __taskSheetUsrLst;
+        public ObservableCollection<GetTaskSheetUsrLstResult> TaskSheetUsrLst {
+            get { return __taskSheetUsrLst; }
+            set { Set(() => TaskSheetUsrLst, ref __taskSheetUsrLst, value); }
         }
 
         private string __selectedServiceCounter;
-
         public string selectedServiceCounter {
-            get { return this.__selectedServiceCounter; }
-            set {
-                Set(() => selectedServiceCounter, ref __selectedServiceCounter, value);
-            }
+            get { return __selectedServiceCounter; }
+            set { Set(() => selectedServiceCounter, ref __selectedServiceCounter, value); }
         }
 
         private Option __selectedServiceStrCounter;
-
         public Option SelectedServiceStrCounter {
-            get {
-                return __selectedServiceStrCounter;
-            }
+            get { return __selectedServiceStrCounter; }
             set {
                 Set(() => SelectedServiceStrCounter, ref __selectedServiceStrCounter, value);
-                selectedServiceCounter = value != null ? value.Key : string.Empty;
+                selectedServiceCounter = value?.Key ?? string.Empty;
             }
+        }
+
+        private string __serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return __serviceStrCounterName; }
+            set { Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value); }
         }
 
         private bool __isServiceCounterEnable = true;
-
         public bool IsServiceCounterEnable {
-            get { return this.__isServiceCounterEnable; }
-            set {
-                Set(() => IsServiceCounterEnable, ref __isServiceCounterEnable, value);
-            }
+            get { return __isServiceCounterEnable; }
+            set { Set(() => IsServiceCounterEnable, ref __isServiceCounterEnable, value); }
         }
+
         private Option __selectedType;
         public Option SelectedType {
-            get { return this.__selectedType; }
+            get { return __selectedType; }
             set {
                 Set(() => SelectedType, ref __selectedType, value);
-                if (TaskSheetResultData != null)
-                    TaskSheetResultData.wTaskType = value != null ? value.Key : string.Empty;
-            }
-        }
-        private Option __selectedSubType;
-        public Option SelectedSubType {
-            get { return this.__selectedSubType; }
-            set {
-                Set(() => SelectedSubType, ref __selectedSubType, value);
-                if (TaskSheetResultData != null)
-                    TaskSheetResultData.wSubTaskType = value != null ? value.Key : string.Empty;
-            }
-        }
-        #endregion Option List
+                if (TaskSheetResult != null)
+                    TaskSheetResult.wTaskType = value?.Key ?? string.Empty;
 
-        #region AutoComplete TextBing
-        private string __serviceStrCounterName;
-        public string ServiceStrCounterName {
-            get { return this.__serviceStrCounterName; }
-            set {
-                Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value);
+                if (!__isFirstLoad && string.IsNullOrEmpty(TaskSheetResult?.wTaskType))//类别改变副类也应该清空
+                    SelectedSubType = null;
             }
         }
 
         private string __typeName;
         public string TypeName {
-            get { return this.__typeName; }
+            get { return __typeName; }
+            set { Set(() => TypeName, ref __typeName, value); }
+        }
+
+        private Option __selectedSubType;
+        public Option SelectedSubType {
+            get { return __selectedSubType; }
             set {
-                Set(() => TypeName, ref __typeName, value);
+                Set(() => SelectedSubType, ref __selectedSubType, value);
+                if (TaskSheetResult != null)
+                    TaskSheetResult.wSubTaskType = value?.Key ?? string.Empty;
             }
         }
 
         private string __subTypeName;
         public string SubTypeName {
-            get { return this.__subTypeName; }
-            set {
-                Set(() => SubTypeName, ref __subTypeName, value);
-            }
+            get { return __subTypeName; }
+            set { Set(() => SubTypeName, ref __subTypeName, value); }
+        }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
+        }
+
+        private Visibility __isShow = Visibility.Visible;
+        public Visibility IsShow {
+            get { return __isShow; }
+            set { Set(() => IsShow, ref __isShow, value); }
         }
         #endregion
 
-        #region Related Booking
-
-        private string __bookingRefNo;
-
-        public string BookingRefNo {
-            get { return __bookingRefNo; }
-            set { this.Set(() => BookingRefNo, ref __bookingRefNo, value); }
+        #region ICOMMAND
+        private ICommand __addFollowStaffCommand;
+        public ICommand AddFollowStaffCommand {
+            get { return __addFollowStaffCommand ?? (__addFollowStaffCommand = new RelayCommand<object>((param) => AddTaskSheetFollowStaff(param))); }
         }
 
+        private ICommand __editFollowStaffCommand;
+        public ICommand EditFollowStaffCommand {
+            get { return __editFollowStaffCommand ?? (__editFollowStaffCommand = new RelayCommand<object>((param) => EditTaskSheetFollowStaff(param))); }
+        }
+
+        private ICommand __removeFollowStaffCommand;
+        public ICommand RemoveFollowStaffCommand {
+            get { return __removeFollowStaffCommand ?? (__removeFollowStaffCommand = new RelayCommand<object>((param) => RemoveTaskSheetFollowStaff(param))); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
+        public TaskSheetDtlViewModel(IShareRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region EVENTS
+        public void TaskSheetView_Loaded(object sender, RoutedEventArgs e) {
+            var view = sender as DependencyObject;
+            if (view != null)
+                Window.GetWindow(view)?.SetBinding(Window.TitleProperty, new Binding { Path = new PropertyPath("TitleName"), Source = this });
+        }
+
+        #region 相关订务
         public void ShowRelatedBooking() {
-            Messenger.Default.Send(this.ParamIn, ViewModelCode.WORK_LOGBOOK);
+            this.TryShowRelatedView(this.RefRowId, this.RefNo, this.RefType);
         }
-        #endregion Related Booking
 
-        #region UC
-
-        private UcUserViewModel __ucUserVM;
-
-        public UcUserViewModel UcUserVM {
-            get {
-                if (__ucUserVM == null) {
-                    __ucUserVM = new UcUserViewModel();
-                    __ucUserVM.PropertyChanged += __ucUserVM_PropertyChanged;
+        private async Task LoadRelated(GetTaskSheetResult log) {
+            TaskSheetRelatedModel refItem = null;
+            if (log?.wRelatedRid > 0) {
+                //get the task sheet related booking
+                switch (log.wRelatedType?.ToLower()) {
+                    case "ebooking":
+                        refItem = await this.LoadRelatedBooking(log.wRelatedRid.Value);
+                        break;
+                    case "ebookingroom":
+                        refItem = await this.LoadRelatedBookingRoom(log.wRelatedRid.Value);
+                        break;
+                    case "ecomplaint":
+                        refItem = await this.LoadRelatedComplaint(log.wRelatedRid.Value);
+                        break;
+                    case "ehotelrequestdtl":
+                        refItem = await this.LoadRelatedHotelRequest(log.wRelatedRid.Value);
+                        break;
+                    default:
+                        break;
                 }
-                return __ucUserVM;
+            }
+
+            if (refItem != null && refItem.RefRowId > 0 && !string.IsNullOrWhiteSpace(refItem.RefType) && !string.IsNullOrWhiteSpace(refItem.RefNo)) {
+                this.RefRowId = refItem.RefRowId;
+                this.RefType = refItem.RefType;
+                this.RefNo = refItem.RefNo;
             }
         }
 
-        private UcAgentViewModel _UcAgentVM;
+        private async Task<TaskSheetRelatedModel> LoadRelatedBooking(long pBookingRid) {
+            var _rt = new GetBooking_ShareRt {
+                pBookingRid = pBookingRid,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-        public UcAgentViewModel UcAgentVM {
-            get {
-                //Load when using control
-                if (_UcAgentVM == null) {
-                    _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
-                    _UcAgentVM.IncludeTerminate = "I";
-                }
-                return _UcAgentVM;
+            var _rp = await Task.Factory.StartNew(() => __repository.GetBooking(_rt));
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                var item = _rp.wLst.FirstOrDefault();
+                return new TaskSheetRelatedModel {
+                    RefRowId = item.RowID,
+                    RefNo = item.wRefNo,
+                    RefType = item.wBookingType
+                };
+            }
+
+            return null;
+        }
+
+        private async Task<TaskSheetRelatedModel> LoadRelatedComplaint(long pComplaintRid) {
+            var _rt = new GetComplaintForShareRt() {
+                pComplaintRid = pComplaintRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Factory.StartNew(() => __repository.GetComplaintForShare(_rt));
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                var item = _rp.wLst.FirstOrDefault();
+                return new TaskSheetRelatedModel {
+                    RefRowId = item.RowID,
+                    RefNo = item.wRefNo,
+                    RefType = "complaint"
+                };
+            }
+
+            return null;
+        }
+
+        private async Task<TaskSheetRelatedModel> LoadRelatedBookingRoom(long pBookingRoomRid) {
+            var _rt = new GetRoomBookingRefNoByRid_ShareRt() {
+                pBookingRoomRid = pBookingRoomRid,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingRefNoByRid(_rt));
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                var item = _rp.wLst.FirstOrDefault();
+                return new TaskSheetRelatedModel {
+                    RefRowId = item.RowID,
+                    RefNo = item.wRefNo,
+                    RefType = "ebookingroom"
+                };
+            }
+
+            return null;
+        }
+
+        private async Task<TaskSheetRelatedModel> LoadRelatedHotelRequest(long pHotelRequestDtlRid) {
+            var _rt = new GetHotelRequestNoForShareRt {
+                pHotelRequestDtlRid = pHotelRequestDtlRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Factory.StartNew(() => __repository.GetHotelRequestNoForShare(_rt));
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
+                var item = _rp.wLst.FirstOrDefault();
+                return new TaskSheetRelatedModel {
+                    RefRowId = item.wHotelRequestRid,
+                    RefNo = item.wRequestNo,
+                    RefType = "ehotelrequestdtl"
+                };
+            }
+
+            return null;
+        }
+
+        private void TryShowRelatedView(long refRowId, string refNo, string refType) {
+            switch (refType?.ToLower()) {
+                //其他消費 RefNo like 'D%'
+                case "additionalexpenses":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.AdditionalExpensesInfoDtlView", refRowId);
+                    break;
+                //機票預訂  RefNo like 'A%'
+                case "airticket":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingAirTicketDtlView", refRowId);
+                    break;
+                //流動登機  RefNo like 'C%'
+                case "chk_in_svc":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingCheckInDtlView", refRowId);
+                    break;
+                //船票訂務  RefNo like 'F%'
+                case "ferry":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", refRowId);
+                    break;
+                //直升機票預訂  RefNo like 'L%'
+                case "heli":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingHeliDtlView", refRowId);
+                    break;
+                //酒店預訂  RefNo like 'H%'
+                case "hotel":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.HotelBookingDtlView", refRowId);
+                    break;
+                //警察開路預訂  RefNo like 'E%'
+                case "leading_service":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.LeadingServiceDtlView", refRowId);
+                    break;
+                //機場貴賓服務  RefNo like 'U%'
+                case "pickup_service":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.PickupServiceDtlView", refRowId);
+                    break;
+                //私人飛機預訂  RefNo like 'P%'
+                case "pp":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingPrivatePlaneDtlView", refRowId);
+                    break;
+                //餐廳預訂  RefNo like 'R'
+                case "restaurant":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingRestaurantDtlView", refRowId);
+                    break;
+                //表演門票預訂  RefNo like 'S%'
+                case "showticket":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", refRowId);
+                    break;
+                //導遊預訂  RefNo like 'G%'
+                case "tour":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", refRowId);
+                    break;
+                //旅遊套票  RefNo like 'K%'
+                case "travel_package":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingTravelPackageDtlView", refRowId);
+                    break;
+                //簽證  RefNo like 'V%'
+                case "visa":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingVisaApplicationDtlView", refRowId);
+                    break;
+                //投訴管理  RefNo  like 'CAS%'
+                case "complaint":
+                    this.TryShowRelatedView("CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", refRowId);
+                    break;
+                //房間預訂 eBookingRoom.RowID
+                case "ebookingroom":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", refRowId);
+                    break;
+                //酒店查詢
+                case "ehotelrequestdtl":
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", refRowId);
+                    break;
+                default:
+                    break;
             }
         }
 
-        #endregion UC
-
-        #region Data
-
-        private GetTaskSheetResult __TaskSheetResultData = new GetTaskSheetResult();
-
-        public GetTaskSheetResult TaskSheetResultData {
-            get { return __TaskSheetResultData; }
-            set {
-                Set(() => TaskSheetResultData, ref __TaskSheetResultData, value);
-                TaskSheetResultData.PropertyChanged += _TaskTypeList_PropertyChanged;
+        private void TryShowRelatedView(string assemblyName, string className, long rowId) {
+            if (rowId > 0) {
+                ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = rowId };
+                CreatePopup(assemblyName, className, "", _param, true, _param.bActionType);
+            } else {
+                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
             }
         }
-
-        private GetTaskSheetResult __oldTaskSheetResultData;
-        #endregion Data
+        #endregion
+        #endregion
 
         #region override functions
-
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.CRM_TASKSHEETDTL;
             ModuleTitle = "CRM_TASKSHEETDTL";
             TitleName = Lang.typeCRM_TASKSHEETDTL_Core;
+
             base.Set_ViewModel();
         }
 
@@ -292,126 +492,98 @@ namespace CRM.Share.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
 
-            UcAgentVM.wIsEnabled = true;
-            UcAgentVM.wAgentCodeText = Lang.txtRequestAccount;
-            UcAgentVM.IsPopup = false;
-            UcAgentVM.IsShowAgentRemark = false;
-            TitleName = Lang.typeCRM_TASKSHEETDTL_Core;
-            //Load data
-            LoadCompany();
-            LoadStatus();
-            LoadTaskSheetStatus();
+            this.OnLoaded();
+        }
 
-            this.BookingRefNo = null;
-            if (ParamIn.bActionType == ActionType.UPDATE) {
-                IsServiceCounterEnable = false;
-                LoadTaskSheet(ParamIn.bRowID);
-                LoadFollowStaff(ParamIn.bRowID);
-                //show the related booking information
-                if (ParamIn.bFunctionCd == ViewModelCode.WORK_LOGBOOK && ParamIn.bData != null) {
-                    var refBooking = ParamIn.bData as TaskSheetRelatedModel;
-                    if (refBooking != null) {
-                        if (refBooking.RefRowId > 0 && !string.IsNullOrWhiteSpace(refBooking.RefNo))
-                            this.BookingRefNo = refBooking.RefNo;
+        private async void OnLoaded() {
+            try {
+                this.IsBusy = true;
 
-                        if (refBooking.RefType == "eHotelRequestDtl")
+                this.RefNo = null;
+
+                UcAgentVM.wIsEnabled = true;
+                UcAgentVM.wAgentCodeText = Lang.txtRequestAccount;
+                UcAgentVM.IsPopup = false;
+                UcAgentVM.IsShowAgentRemark = false;
+                TitleName = Lang.typeCRM_TASKSHEETDTL_Core;
+
+                await this.LoadDropDownData();
+
+
+                if (ParamIn.bActionType == ActionType.UPDATE) {
+                    bool hasError = await this.LoadData(ParamIn.bRowID, ParamIn.bFunctionCd == ViewModelCode.WORK_LOGBOOK);
+
+                    if (hasError) {
+                        base.PopupClose();
+                        return;
+                    }
+
+                    IsServiceCounterEnable = false;
+
+                    //show the related booking information
+                    if (ParamIn.bFunctionCd == ViewModelCode.WORK_LOGBOOK) {
+                        if (this.RefType == "eHotelRequestDtl")
+                            TitleName = Lang.wAssignRemark;
+                    } else {
+                        if (ParamIn.bPageActionType?.ToString() == "eHotelRequestDtl")
                             TitleName = Lang.wAssignRemark;
                     }
                 } else {
                     if (ParamIn.bPageActionType?.ToString() == "eHotelRequestDtl") {
+                        //从查询列表进入
+                        if (ParamIn.bType?.ToString() == "Lst") {
+                            IsShow = Visibility.Collapsed;
+                        }
+
+                        if (ParamIn.bType?.ToString() == "Edit") {
+                            UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                        }
+
                         TitleName = Lang.wAssignRemark;
-                    }
-                }
-            } else {
-                if (ParamIn.bPageActionType?.ToString() == "eHotelRequestDtl") {
-                    //从查询列表进入
-                    if (ParamIn.bType?.ToString() == "Lst") {
-                        IsShow = "Collapsed";
-                    }
-                    if (ParamIn.bType?.ToString() == "Edit") {
-                        UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
-                    }
+                        //从酒店查询-- 拒绝派房 进入
+                        IsServiceCounterEnable = false;
+                        TaskSheetResult = new GetTaskSheetResult();
+                        TaskSheetResult.wCompNo = LoginInfo.wCompNo;
+                        TaskSheetResult.wDeptCd = LoginInfo.wDept;
+                        UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
+                        TaskSheetResult.wUsrRid = (long)LoginInfo.wUserRid;
+                        TaskSheetResult.wDate = DateTime.Now.Date;
+                        TaskSheetResult.wStatus = 'A';
+                        TaskSheetResult.wTaskSheetStatus = "C";
+                        TaskSheetResult.wRelatedType = "eHotelRequestDtl";
+                        TaskSheetResult.wTaskType = "030";
 
-                    TitleName = Lang.wAssignRemark;
-                    //从酒店查询-- 拒绝派房 进入
-                    IsServiceCounterEnable = false;
-                    TaskSheetResultData = new GetTaskSheetResult();
-                    TaskSheetResultData.wCompNo = LoginInfo.wCompNo;
-                    TaskSheetResultData.wDeptCd = LoginInfo.wDept;
-                    UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
-                    TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDate = DateTime.Now.Date;
-                    TaskSheetResultData.wStatus = 'A';
-                    TaskSheetResultData.wTaskSheetStatus = "C";
-                    TaskSheetResultData.wRelatedType = "eHotelRequestDtl";
-                    TaskSheetResultData.wTaskType = "030";
-                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                        if (LoginInfo.wServiceCounterRid > 0) {
-                            ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
-                            mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault();
-                            _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
-                            SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
-                        }
-                    }
-                } else {
-                    //LoadTaskType();
-                    //Default value
-                    IsServiceCounterEnable = true;
-                    TaskSheetResultData = new GetTaskSheetResult();
-                    TaskSheetResultData.wCompNo = LoginInfo.wCompNo;
-                    //UcUserVM.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDeptCd = LoginInfo.wDept;
-                    UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
-                    TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                    TaskSheetResultData.wDate = DateTime.Now.Date;
-                    TaskSheetResultData.wStatus = 'A';
-                    TaskSheetResultData.wTaskSheetStatus = "P";
-                    TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
-                    TaskSheetResultData.wRelatedType = ((TaskSheetModel)ParamIn).pRelatedType;
-                    if (TaskSheetResultData.wRelatedType == "eBooking") {
-                        UcAgentVM.wAgentCodeIn = ((TaskSheetModel)ParamIn).pRelateAgentCodeIn;
+
                     } else {
-                        UcAgentVM.wAgentCodeIn = "";
-                    }
-
-                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                        if (LoginInfo.wServiceCounterRid > 0) {
-                            ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
-                            mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault();
-                            _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
-                            SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                        IsServiceCounterEnable = true;
+                        TaskSheetResult = new GetTaskSheetResult();
+                        TaskSheetResult.wCompNo = LoginInfo.wCompNo;
+                        TaskSheetResult.wDeptCd = LoginInfo.wDept;
+                        UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
+                        TaskSheetResult.wUsrRid = (long)LoginInfo.wUserRid;
+                        TaskSheetResult.wDate = DateTime.Now.Date;
+                        TaskSheetResult.wStatus = 'A';
+                        TaskSheetResult.wTaskSheetStatus = "P";
+                        TaskSheetResult.wRelatedRid = ParamIn.bRowID;
+                        TaskSheetResult.wRelatedType = ((TaskSheetModel)ParamIn).pRelatedType;
+                        if (TaskSheetResult.wRelatedType == "eBooking") {
+                            UcAgentVM.wAgentCodeIn = ((TaskSheetModel)ParamIn).pRelateAgentCodeIn;
+                        } else {
+                            UcAgentVM.wAgentCodeIn = string.Empty;
                         }
+
+                        SelectedServiceStrCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRid.ToString());
                     }
                 }
-            }
-            TaskSheetResultData.PropertyChanged += _TaskTypeList_PropertyChanged;
-            base.Preload();
-        }
 
-        private void _TaskTypeList_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wTaskType":
-                    LoadSubTaskType(TaskSheetResultData.wTaskType);
-                    break;
-
-                case "wDeptCd":
-                    LoadTaskType();
-                    break;
-            }
-        }
-
-        private void __ucUserVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wDeptCd") {
-                if (DepartmentLst != null) {
-                    var _q = DepartmentLst.Where(q => q.Key == __ucUserVM.wDeptCd);
-                    if (_q.Any()) {
-                        TaskSheetResultData.wDeptCd = __ucUserVM.wDeptCd;
-                    } else {
-                        TaskSheetResultData.wDeptCd = LoginInfo.wDept;
-                    }
-                }
+                TaskSheetResult.PropertyChanged += TaskTypeList_PropertyChanged;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+                base.PopupClose();
+            } finally {
+                this.IsBusy = false;
+                __isFirstLoad = false;
             }
         }
 
@@ -421,16 +593,16 @@ namespace CRM.Share.ViewModel {
             if (string.IsNullOrEmpty(selectedServiceCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtServiceCounter)));
                 return false;
-            } else if (TaskSheetResultData.wCompNo <= 0) {
+            } else if (TaskSheetResult.wCompNo <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtCRMPlace)));
                 return false;
-            } else if (string.IsNullOrWhiteSpace(TaskSheetResultData.wDeptCd)) {
+            } else if (string.IsNullOrWhiteSpace(TaskSheetResult.wDeptCd)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtDept)));
                 return false;
-            } else if (TaskSheetResultData.wDate == null) {
+            } else if (TaskSheetResult.wDate == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtDateOption)));
                 return false;
-            } else if (TaskSheetResultData.wStatus == default(char) || TaskSheetResultData.wStatus == ' ') {
+            } else if (TaskSheetResult.wStatus == default(char) || TaskSheetResult.wStatus == ' ') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStatus)));
                 return false;
             } else if (UcUserVM.UsrData == null || UcUserVM.UsrData.RowID == 0) {
@@ -439,19 +611,384 @@ namespace CRM.Share.ViewModel {
             }
             return base.Before_SaveCommand();
         }
+
+        public override void Run_SaveCommand() {
+            if (!this.IsBusy)
+                this.SaveResults();
+        }
+
+        public override bool Before_CloseCommand() {
+            if (!IsDirty)
+                IsDirty = CompareChanges();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+        #endregion override functions
+
+        #region PROPERTY CHANGED EVENTS
+        private void TaskTypeList_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wTaskType":
+                    LoadSubTaskType(TaskSheetResult.wTaskType);
+                    break;
+
+                case "wDeptCd":
+                    LoadTaskType();
+                    break;
+            }
+        }
+
+        private void UcUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            if (e.PropertyName == "wDeptCd") {
+                if (DepartmentLst?.Any(q => q.Key == UcUserVM.wDeptCd) == true) {
+                    TaskSheetResult.wDeptCd = UcUserVM.wDeptCd;
+                } else {
+                    TaskSheetResult.wDeptCd = LoginInfo.wDept;
+                }
+            }
+        }
+        #endregion
+
+        #region ASYNC CALL
+        private async Task LoadDropDownData() {
+            try {
+                ObservableCollection<Option> _serviceCountLst = null;
+                ObservableCollection<Option> _companyLst = null;
+                ObservableCollection<Option> _taskSheetStatusLst = null;
+
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _serviceCountLst = this.LoadServiceCounter(),
+                        () => _companyLst = this.LoadCompany(),
+                        () => _taskSheetStatusLst = this.LoadTaskSheetStatus(),
+                        () => this.LoadTaskTypeLst());
+                });
+
+                ServiceCounterLst = _serviceCountLst;
+                CompanyLst = _companyLst;
+                TaskSheetStatusLst = _taskSheetStatusLst;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private ObservableCollection<Option> LoadServiceCounter() {
+            var _serviceCountLst = new ObservableCollection<Option>();
+            _serviceCountLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wName.Trim(), Key = item.RowID.ToString() }));
+
+            return _serviceCountLst;
+        }
+
+        private ObservableCollection<Option> LoadCompany() {
+            var _companyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
+            _companyLst.AddRange(SysInfo.UcCompany?.Select(item => new Option { Title = string.Compare(LoginInfo.wUsrSysLang, "en-gb", true) == 0 ? item.wEName : item.wCName, Key = item.wCompNo.ToString() }));
+
+            return _companyLst;
+        }
+
+        private ObservableCollection<Option> LoadTaskSheetStatus() {
+            var _taskSheetStatusLst = new ObservableCollection<Option>();
+            _taskSheetStatusLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "TASKSHEET_STATUS").Select(item => new Option { Title = item.wTitle, Key = item.wCode }));
+
+            return _taskSheetStatusLst;
+        }
+
+        private void LoadTaskTypeLst() {
+            var _rt = new GetTaskSheetTypeLst_ShareRt() {
+                pDepartmentCode = string.Empty,
+                pParentCode = "L", // 取全部
+                pStatus = ' ',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = __repository.GetTaskSheetTypeLst(_rt);
+            this.__taskSheetTypeLst = _rp.wLst;
+        }
+
+        private async Task<bool> LoadData(long pTaskSheetRid, bool pLoadRelated) {
+            bool hasError = false;
+
+            if (pTaskSheetRid > 0) {
+                try {
+                    GetTaskSheet_ShareRp _taskSheetRp = null;
+                    GetTaskSheetUsrLstRp _staffRp = null;
+
+                    await Task.Factory.StartNew(() => {
+                        Parallel.Invoke(
+                            () => _taskSheetRp = this.LoadTaskSheet(pTaskSheetRid),
+                            () => _staffRp = this.LoadFollowStaff(pTaskSheetRid));
+                    });
+
+                    if (!hasError)
+                        hasError = LoadTaskSheetCallback(_taskSheetRp);
+
+                    if (!hasError)
+                        LoadFollowStaffCallback(_staffRp);
+
+                    if (!hasError && pLoadRelated)
+                        await LoadRelated(TaskSheetResult);
+                } catch (Exception e) {
+                    hasError = true;
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingTour, ParamIn.bActionType.ToString(), e.Message));
+                }
+            } else {
+                hasError = true;
+                ShowMessage(DialogType.Error, string.Format(Lang.txtBookingNoError, pTaskSheetRid));
+            }
+
+            return hasError;
+        }
+
+        private GetTaskSheet_ShareRp LoadTaskSheet(long pTaskSheetRid) {
+            var _rt = new GetTaskSheet_ShareRt() {
+                pRowID = pTaskSheetRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pTaskSheetRid <= 0 ? null : __repository.GetTaskSheet(_rt);
+        }
+
+        private bool LoadTaskSheetCallback(GetTaskSheet_ShareRp _rp) {
+            bool hasError = true;
+
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst != null) {
+                        __oldTaskSheetResult = new GetTaskSheetResult();
+                        Utils.CopyClassProperties(_rp.wLst, ref __oldTaskSheetResult);
+
+                        TaskSheetResult = _rp.wLst;
+
+                        UcUserVM.SetUsrData(TaskSheetResult.wUsrRid);
+                        UcAgentVM.wAgentCodeIn = TaskSheetResult.wRelateAgentCodeIn;
+
+                        SelectedServiceStrCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == TaskSheetResult.wCounterRid.ToString());
+
+                        IsActive = TaskSheetResult.wStatus == 'A';
+
+                        LoadTaskType();
+                        LoadSubTaskType(TaskSheetResult.wTaskType);
+
+                        hasError = false;
+                    } else {
+                        TaskSheetResult = null;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            }
+
+            return hasError;
+        }
+
+        private GetTaskSheetUsrLstRp LoadFollowStaff(long pTaskSheetRid) {
+            var _rt = new GetTaskSheetUsrLstRt() {
+                pTaskSheetRid = pTaskSheetRid,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pTaskSheetRid <= 0 ? null : __repository.GetTaskSheetUsrLst(_rt);
+        }
+
+        private void LoadFollowStaffCallback(GetTaskSheetUsrLstRp _rp) {
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst?.Length > 0)
+                        TaskSheetUsrLst = new ObservableCollection<GetTaskSheetUsrLstResult>(_rp.wLst);
+                    else
+                        TaskSheetUsrLst = new ObservableCollection<GetTaskSheetUsrLstResult>();
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "GetTaskSheetUsrLst", _rp.msg));
+                }
+            }
+        }
+
+        private async void LoadTaskType() {
+            if ((this.__taskSheetTypeLst?.Length ?? 0) <= 0) {
+                await Task.Factory.StartNew(() => this.LoadTaskTypeLst());
+            }
+
+            if (this.__taskSheetTypeLst?.Length > 0) {
+                string __departmentCd = TaskSheetResult?.wDeptCd ?? LoginInfo.wDept;
+
+                var _list = this.__taskSheetTypeLst.Where(item => item.wDepartmentCode == __departmentCd && (item.wParentCode == "" || item.wParentCode == null) && item.wStatus == 'A');
+                var _taskTypeList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
+                _taskTypeList.AddRange(_list.Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }));
+
+                TaskTypeLst = _taskTypeList;
+
+                if (!string.IsNullOrEmpty(TaskSheetResult?.wTaskType) && TaskTypeLst?.Count > 0)
+                    SelectedType = this.__taskSheetTypeLst.Where(item => item.wCode == TaskSheetResult.wTaskType).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }).FirstOrDefault();
+            }
+        }
+
+        private async void LoadSubTaskType(string pParentCd) {
+            if (string.IsNullOrWhiteSpace(pParentCd))
+                SubTaskTypeLst = new ObservableCollection<Option>();
+            else {
+                if ((this.__taskSheetTypeLst?.Length ?? 0) <= 0) {
+                    await Task.Factory.StartNew(() => this.LoadTaskTypeLst());
+                }
+
+                if (this.__taskSheetTypeLst?.Length > 0) {
+                    string __departmentCd = TaskSheetResult?.wDeptCd ?? LoginInfo.wDept;
+
+                    var _list = this.__taskSheetTypeLst.Where(item => item.wDepartmentCode == __departmentCd && item.wParentCode == pParentCd && item.wStatus == 'A');
+                    var _taskTypeList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
+                    _taskTypeList.AddRange(_list.Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }));
+
+                    SubTaskTypeLst = _taskTypeList;
+
+                    if (!string.IsNullOrEmpty(TaskSheetResult?.wSubTaskType) && SubTaskTypeLst?.Count > 0)
+                        SelectedSubType = this.__taskSheetTypeLst.Where(item => item.wCode == TaskSheetResult.wSubTaskType).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }).FirstOrDefault();
+                }
+            }
+        }
+        #endregion
+
+        #region PRIVATE FUNCTION
+        private async void SaveResults() {
+            try {
+                this.IsBusy = true;
+
+                if (ParamIn.bActionType == ActionType.INSERT && ParamIn.bPageActionType?.ToString() == "eHotelRequestDtl") {
+                    TaskSheetResult.wCrtBy = base.UpdateUserRid ?? 0;
+                    TaskSheetResult.wUpdBy = base.UpdateUserRid ?? 0;
+                    TaskSheetResult.wUpdDt = Utils.Now;
+                    TaskSheetResult.wFollowUpBy = base.UpdateUserRid ?? 0;
+                    TaskSheetResult.wFollowUpDt = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResult.wUsrRid = UcUserVM.UsrData?.RowID ?? 0;
+                    TaskSheetResult.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? string.Empty;
+                    TaskSheetResult.wHasDoc = 'N';
+
+                    var _rt = new SetTaskSheet_ShareRt {
+                        bIp = LoginInfo.wCurrentIp,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    };
+
+                    var lst = ParamIn.bData as List<GetTaskSheetResult>;
+                    var _lst = new GetTaskSheetResult[lst.Count()];
+                    for (int i = 0; i < lst.Count(); i++) {
+                        GetTaskSheetResult tmp = new GetTaskSheetResult();
+                        Utils.CopyClassProperties(TaskSheetResult, ref tmp);
+                        tmp.wRelatedRid = lst[i].wRelatedRid;
+                        tmp.wRelateAgentCodeIn = lst[i].wRelateAgentCodeIn;
+                        _lst[i] = tmp;
+                    }
+                    _rt.pData = _lst;
+
+                    var _rp = await Task.Factory.StartNew(() => __repository.SetTaskSheet(_rt, ParamIn.bActionType));
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
+                        ParamIn.bType = "0";
+                    } else {
+                        ParamIn.bActionType = ActionType.UPDATE;
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                        this.LoadTaskSheetCallback(await Task.Factory.StartNew(() => LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID)));
+                    }
+
+                    ParamIn.bType = "1";
+                } else {
+                    if (ParamIn.bActionType == ActionType.INSERT) {
+                        TaskSheetResult.wCrtBy = base.UpdateUserRid ?? 0;
+                        TaskSheetResult.wFollowUpBy = base.UpdateUserRid ?? 0;
+                        TaskSheetResult.wFollowUpDt = DateTime.UtcNow.AddHours(8);
+                    }
+
+                    TaskSheetResult.wUpdBy = base.UpdateUserRid ?? 0;
+                    TaskSheetResult.wUpdDt = Utils.Now;
+                    TaskSheetResult.wUsrRid = UcUserVM.UsrData?.RowID ?? 0;
+                    TaskSheetResult.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? string.Empty;
+                    TaskSheetResult.wHasDoc = 'N';
+
+                    var _rt = new SetTaskSheet_ShareRt {
+                        pData = new[] { TaskSheetResult },
+                        bIp = LoginInfo.wCurrentIp,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    };
+
+                    var _rp = await Task.Factory.StartNew(() => __repository.SetTaskSheet(_rt, ParamIn.bActionType));
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
+                    } else {
+                        if (_rp.wLst?.Length > 0) {
+                            ParamIn.bActionType = ActionType.UPDATE;
+
+                            TaskSheetResult.RowID = _rp.wLst.FirstOrDefault().RowID;
+
+                            this.LoadTaskSheetCallback(await Task.Factory.StartNew(() => LoadTaskSheet(TaskSheetResult.RowID)));
+                        }
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                        this.IsDirty = false;
+                    }
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), e.Message));
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
+        private void SetTaskSheet() {
+            if (!string.IsNullOrEmpty(selectedServiceCounter)) {
+                TaskSheetResult.wCounterRid = Convert.ToInt64(selectedServiceCounter);
+                TaskSheetResult.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == TaskSheetResult.wCounterRid).FirstOrDefault().wRollexCompNo;
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wRelateAgentCodeIn)) {
+                TaskSheetResult.wRelateAgentCodeIn = "";
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wRelatedType)) {
+                TaskSheetResult.wRelatedType = "";
+            }
+            if (TaskSheetResult.wRelatedRid == null) {
+                TaskSheetResult.wRelatedRid = 0;
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wTaskType)) {
+                TaskSheetResult.wTaskType = "";
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wSubTaskType)) {
+                TaskSheetResult.wSubTaskType = "";
+            }
+            if (TaskSheetResult.wIsInhouse == default(char)) {
+                TaskSheetResult.wIsInhouse = 'N';
+            }
+            if (TaskSheetResult.wHasDoc == default(char)) {
+                TaskSheetResult.wHasDoc = 'N';
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wContent)) {
+                TaskSheetResult.wContent = "";
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wRemark)) {
+                TaskSheetResult.wRemark = "";
+            }
+            if (string.IsNullOrWhiteSpace(TaskSheetResult.wRelateAgentCodeIn)) {
+                TaskSheetResult.wRelateAgentCodeIn = "";
+            }
+        }
+
         private bool ValidateAutoComplete() {
             //服務櫃檯
             if (SelectedServiceStrCounter == null) {
-                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
-                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
-                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                ServiceCounterSuggestionProvider _serviceCounterLst = new ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterLst != null) {
+                    if (_serviceCounterLst.ServiceCounterLst.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
                         ServiceStrCounterName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
                         return false;
                     } else {
-                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterLst.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterLst == null)) {
                     ServiceStrCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
                     return false;
@@ -465,7 +1002,7 @@ namespace CRM.Share.ViewModel {
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtType)));
                         return false;
                     } else {
-                        SelectedType = TaskTypeLst.Where(dl => dl.Title == TypeName).FirstOrDefault();
+                        SelectedType = this.__taskSheetTypeLst.Where(item => (item.wCode + " - " + item.wTitle) == TypeName).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }).FirstOrDefault();
                     }
                 } else if (!string.IsNullOrWhiteSpace(TypeName) && (TaskTypeLst == null || TaskTypeLst.Count == 0)) {
                     TypeName = string.Empty;
@@ -481,7 +1018,7 @@ namespace CRM.Share.ViewModel {
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtSubType)));
                         return false;
                     } else {
-                        SelectedSubType = SubTaskTypeLst.Where(dl => dl.Title == SubTypeName).FirstOrDefault();
+                        SelectedSubType = this.__taskSheetTypeLst.Where(item => (item.wCode + " - " + item.wTitle) == SubTypeName).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }).FirstOrDefault();
                     }
                 } else if (!string.IsNullOrWhiteSpace(SubTypeName) && (SubTaskTypeLst == null || SubTaskTypeLst.Count == 0)) {
                     SubTypeName = string.Empty;
@@ -491,489 +1028,79 @@ namespace CRM.Share.ViewModel {
             }
             return true;
         }
-        private void SetTaskSheet() {
-            if (!string.IsNullOrEmpty(selectedServiceCounter)) {
-                TaskSheetResultData.wCounterRid = Convert.ToInt64(selectedServiceCounter);
-                TaskSheetResultData.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == TaskSheetResultData.wCounterRid).FirstOrDefault().wRollexCompNo;
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wRelateAgentCodeIn)) {
-                TaskSheetResultData.wRelateAgentCodeIn = "";
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wRelatedType)) {
-                TaskSheetResultData.wRelatedType = "";
-            }
-            if (TaskSheetResultData.wRelatedRid == null) {
-                TaskSheetResultData.wRelatedRid = 0;
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wTaskType)) {
-                TaskSheetResultData.wTaskType = "";
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wSubTaskType)) {
-                TaskSheetResultData.wSubTaskType = "";
-            }
-            if (TaskSheetResultData.wIsInhouse == default(char)) {
-                TaskSheetResultData.wIsInhouse = 'N';
-            }
-            if (TaskSheetResultData.wHasDoc == default(char)) {
-                TaskSheetResultData.wHasDoc = 'N';
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wContent)) {
-                TaskSheetResultData.wContent = "";
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wRemark)) {
-                TaskSheetResultData.wRemark = "";
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetResultData.wRelateAgentCodeIn)) {
-                TaskSheetResultData.wRelateAgentCodeIn = "";
-            }
-        }
 
-        public override void Run_SaveCommand() {
-            try {
-                SaveResults();
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Corp Event Agent Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-            base.Run_SaveCommand();
-        }
-
-        #endregion override functions
-
-        #region load data
-
-        private void LoadCompany() {
-            ObservableCollection<Option> strList = new ObservableCollection<Option>();
-            strList.Add(new Option { Title = string.Empty, Key = "" });
-            if (SysInfo.UcCompany != null && SysInfo.UcCompany.Count > 0) {
-                foreach (UcCompanyModel result in SysInfo.UcCompany.ToList())
-                    if (result.wCageCodeIn != null) {
-                        if (LoginInfo.wUsrSysLang.ToLower().Equals("en-gb")) {
-                            strList.Add(new Option { Title = result.wEName, Key = result.wCompNo.ToString() });
-                        } else {
-                            strList.Add(new Option { Title = result.wCName, Key = result.wCompNo.ToString() });
-                        }
-                    }
-            }
-            CompanyLst = strList;
-        }
-
-        private async void LoadTaskType() {
-            await Task.Delay(1);
-            IsBusy = true;
-            string DepartmentCode;
-            try {
-                if (__TaskSheetResultData != null) {
-                    if (__TaskSheetResultData.wDeptCd != null) {
-                        DepartmentCode = __TaskSheetResultData.wDeptCd;
-                    } else { DepartmentCode = LoginInfo.wDept; }
-                } else { DepartmentCode = LoginInfo.wDept; }
-
-                ObservableCollection<Option> _taskSheetTypeLst = new ObservableCollection<Option>();
-                GetTaskSheetTypeLst_ShareRt _rt = new GetTaskSheetTypeLst_ShareRt() {
-                    pDepartmentCode = DepartmentCode,
-                    pParentCode = "",
-                    pStatus = 'A',
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageNum = 1,
-                    bPageSize = 999,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetTaskSheetTypeLst_ShareRp _u = __repository.GetTaskSheetTypeLst(_rt);
-                ObservableCollection<Option> _taskTypeList = new ObservableCollection<Option>();
-                _taskTypeList.Add(new Option { Title = string.Empty, Key = "" });
-                if (_u != null && _u.wRecordCount > 0) {
-                    foreach (GetTaskSheetTypeLst_ShareResult result in _u.wLst)
-                        _taskTypeList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode });
-                }
-                TaskTypeLst = _taskTypeList;
-                if (TaskSheetResultData != null && !string.IsNullOrEmpty(TaskSheetResultData.wTaskType) && TaskTypeLst != null && TaskTypeLst.Count > 0)
-                    SelectedType = TaskTypeLst.Where(obj => obj.Key == TaskSheetResultData.wTaskType).FirstOrDefault();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private async void LoadSubTaskType(string parentCode) {
-            await Task.Delay(1);
-
-            if (string.IsNullOrWhiteSpace(parentCode))
-                SubTaskTypeLst = new ObservableCollection<Option>();
-            else {
-                IsBusy = true;
-                string DepartmentCode;
-                try {
-                    if (__TaskSheetResultData != null) {
-                        if (__TaskSheetResultData.wDeptCd != null) {
-                            DepartmentCode = __TaskSheetResultData.wDeptCd;
-                        } else { DepartmentCode = LoginInfo.wDept; }
-                    } else { DepartmentCode = LoginInfo.wDept; }
-
-                    ObservableCollection<Option> _taskSheetTypeLst = new ObservableCollection<Option>();
-                    GetTaskSheetTypeLst_ShareRt _rt = new GetTaskSheetTypeLst_ShareRt() {
-                        pDepartmentCode = DepartmentCode,
-                        pParentCode = parentCode,
-                        pStatus = 'A',
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetTaskSheetTypeLst_ShareRp _u = __repository.GetTaskSheetTypeLst(_rt);
-                    ObservableCollection<Option> _taskTypeList = new ObservableCollection<Option>();
-                    _taskTypeList.Add(new Option { Title = string.Empty, Key = "" });
-                    if (_u != null && _u.wRecordCount > 0) {
-                        foreach (GetTaskSheetTypeLst_ShareResult result in _u.wLst)
-                            _taskTypeList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode });
-                    }
-                    SubTaskTypeLst = _taskTypeList;
-                    if (SubTaskTypeLst != null && SubTaskTypeLst.Count > 0 && TaskSheetResultData != null && !string.IsNullOrEmpty(TaskSheetResultData.wSubTaskType))
-                        SelectedSubType = SubTaskTypeLst.Where(obj => obj.Key == TaskSheetResultData.wSubTaskType).FirstOrDefault();
-                } catch (Exception ex) {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-                } finally {
-                    IsBusy = false;
-                }
-            }
-        }
-
-        private void LoadStatus() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
-                _statusList.Add(new Option { Title = string.Empty, Key = " " });
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        _statusList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode });
-                }
-                StatusLst = _statusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadTaskSheetStatus() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> _tasksheetStatusList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "TASKSHEET_STATUS").ToList())
-                        _tasksheetStatusList.Add(new Option { Title = result.wTitle, Key = result.wCode });
-                }
-                TaskSheetStatusLst = _tasksheetStatusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private async void LoadTaskSheet(long pRowID) {
-            try {
-                GetTaskSheet_ShareRt request = new GetTaskSheet_ShareRt() {
-                    pRowID = pRowID,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetTaskSheet_ShareRp response = await __repository.GetTaskSheetAsync(request);
-                if (response.msg == "OK") {
-                    if (response.wLst != null) {
-                        TaskSheetResultData = response.wLst;
-                        GetTaskSheetResult temp = new GetTaskSheetResult();
-                        RollsMary.Share.Utils.CopyClassProperties(TaskSheetResultData, ref temp);
-                        __oldTaskSheetResultData = temp;
-                        UcUserVM.SetUsrData(__TaskSheetResultData.wUsrRid);
-                        UcAgentVM.IncludeTerminate = "Y";
-                        UcAgentVM.wAgentCodeIn = TaskSheetResultData.wRelateAgentCodeIn;
-                        UcAgentVM.IncludeTerminate = string.Empty;
-                        if (!string.IsNullOrEmpty(TaskSheetResultData.wCounterRid.ToString())) {
-                            if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                                ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
-                                if (SysInfo.mServiceCounter.Where(s => s.RowID == TaskSheetResultData.wCounterRid).Any() && TaskSheetResultData.wCounterRid > 0) {
-                                    mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == TaskSheetResultData.wCounterRid).FirstOrDefault();
-                                    _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
-                                    SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
-                                }
-                            }
-                        }
-                        if (TaskSheetResultData != null && TaskSheetResultData.wStatus == 'T') {
-                            IsActive = false;
-                        }
-                        LoadTaskType();
-                        LoadSubTaskType(TaskSheetResultData.wTaskType);
-                    } else {
-                        if (TaskSheetResultData != null)
-                            TaskSheetResultData = null;
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + response.msg);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-        }
-
-        #endregion load data
-
-        #region Private functions
-
-        private bool SaveResults() {
-            try {
-                if (ParamIn.bActionType == ActionType.INSERT && ParamIn.bPageActionType != null && ParamIn.bPageActionType.ToString() == "eHotelRequestDtl") {
-                    TaskSheetResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                    TaskSheetResultData.wUpdDt = RollsMary.Share.Utils.Now;
-
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        TaskSheetResultData.wCrtBy = base.UpdateUserRid ?? 0;
-                        TaskSheetResultData.wFollowUpBy = base.UpdateUserRid ?? 0;
-                        TaskSheetResultData.wFollowUpDt = DateTime.UtcNow.AddHours(8);
-                    }
-
-                    TaskSheetResultData.wUsrRid = UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID;
-                    TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
-                    TaskSheetResultData.wHasDoc = 'N';
-                    SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
-                    _rt.bIp = LoginInfo.wCurrentIp;
-                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                    List<GetTaskSheetResult> lst = ParamIn.bData as List<GetTaskSheetResult>;
-                    GetTaskSheetResult[] _lst = new GetTaskSheetResult[lst.Count()];
-                    for (int i = 0; i < lst.Count(); i++) {
-                        GetTaskSheetResult tmp = new GetTaskSheetResult();
-                        Utils.CopyClassProperties(TaskSheetResultData, ref tmp);
-                        tmp.wRelatedRid = lst[i].wRelatedRid;
-                        tmp.wRelateAgentCodeIn = lst[i].wRelateAgentCodeIn;
-                        _lst[i] = tmp;
-                    }
-                    _rt.pData = _lst;
-                    SetTaskSheet_ShareRp _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
-                    if (!_rp.msg.Equals("OK")) {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
-                        ParamIn.bType = "0";
-                        return false;
-                    } else {
-                        if (ParamIn.bActionType == ActionType.INSERT)
-                            ParamIn.bActionType = ActionType.UPDATE;
-                        LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
-                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                    }
-
-                    ParamIn.bType = "1";
-                } else {
-                    TaskSheetResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                    TaskSheetResultData.wUpdDt = RollsMary.Share.Utils.Now;
-
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        TaskSheetResultData.wCrtBy = base.UpdateUserRid ?? 0;
-                        TaskSheetResultData.wFollowUpBy = base.UpdateUserRid ?? 0;
-                        TaskSheetResultData.wFollowUpDt = DateTime.UtcNow.AddHours(8);
-                    }
-
-                    TaskSheetResultData.wUsrRid = UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID;
-                    TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
-
-                    SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
-                    _rt.bIp = LoginInfo.wCurrentIp;
-                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                    GetTaskSheetResult[] _lst = new GetTaskSheetResult[1];
-                    TaskSheetResultData.wHasDoc = 'N';
-                    _lst[0] = TaskSheetResultData;
-                    _rt.pData = _lst;
-                    SetTaskSheet_ShareRp _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
-                    if (!_rp.msg.Equals("OK")) {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
-                        return false;
-                    } else {
-                        if (_rp != null && _rp.wLst.Count() > 0) {
-                            TaskSheetResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
-
-                            //if (ParamIn.bActionType == ActionType.INSERT) 
-                            LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
-
-                            if (ParamIn.bActionType == ActionType.INSERT)
-                                ParamIn.bActionType = ActionType.UPDATE;
-                        }
-                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                    }
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), ex.Message));
-                return false;
-            }
-            return true;
-        }
-
-        #endregion Private functions
-
-        #region Enable
-
-        private bool __isActive = true;
-
-        public bool IsActive {
-            get { return this.__isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
-        }
-
-        #endregion Enable
-
-        #region Visibility
-        private string __isShow = "Visible";
-
-        public string IsShow {
-            get { return this.__isShow; }
-            set {
-                Set(() => IsShow, ref __isShow, value);
-            }
-        }
-        #endregion
-
-        #region Close Command
-        public override bool Before_CloseCommand() {
-            if (!IsDirty)
-                IsDirty = CompareChanges();
-            bool result = base.Before_CloseCommand();
-            if (!result) {
-                Run_Base_Command(CommandLst.SaveCommand);
-            }
-            return result;
-        }
         private bool CompareChanges() {
-            if (__oldTaskSheetResultData == null)
+            if (__oldTaskSheetResult == null)
                 return true;
-            if (__oldTaskSheetResultData.wDate != TaskSheetResultData.wDate)
+            if (__oldTaskSheetResult.wDate != TaskSheetResult.wDate)
                 return true;
-            if (__oldTaskSheetResultData.wTaskType != TaskSheetResultData.wTaskType)
+            if (__oldTaskSheetResult.wTaskType != TaskSheetResult.wTaskType)
                 return true;
-            if (__oldTaskSheetResultData.wSubTaskType != TaskSheetResultData.wSubTaskType)
+            if (__oldTaskSheetResult.wSubTaskType != TaskSheetResult.wSubTaskType)
                 return true;
-            if (__oldTaskSheetResultData.wIsInhouse != TaskSheetResultData.wIsInhouse)
+            if (__oldTaskSheetResult.wIsInhouse != TaskSheetResult.wIsInhouse)
                 return true;
-            if (__oldTaskSheetResultData.wContent != TaskSheetResultData.wContent)
+            if (__oldTaskSheetResult.wContent != TaskSheetResult.wContent)
                 return true;
-            if (__oldTaskSheetResultData.wRemark != TaskSheetResultData.wRemark)
+            if (__oldTaskSheetResult.wRemark != TaskSheetResult.wRemark)
                 return true;
-            if (__oldTaskSheetResultData.wTaskSheetStatus != TaskSheetResultData.wTaskSheetStatus)
+            if (__oldTaskSheetResult.wTaskSheetStatus != TaskSheetResult.wTaskSheetStatus)
                 return true;
-            if (__oldTaskSheetResultData.wStatus != TaskSheetResultData.wStatus)
+            if (__oldTaskSheetResult.wStatus != TaskSheetResult.wStatus)
                 return true;
-            if (__oldTaskSheetResultData.wRelateAgentCodeIn != TaskSheetResultData.wRelateAgentCodeIn)
+            if (__oldTaskSheetResult.wRelateAgentCodeIn != TaskSheetResult.wRelateAgentCodeIn)
                 return true;
-            if (__oldTaskSheetResultData.wUsrRid != TaskSheetResultData.wUsrRid)
+            if (__oldTaskSheetResult.wUsrRid != TaskSheetResult.wUsrRid)
                 return true;
 
             return false;
         }
-        #endregion
 
-        #region Add/Edit Follow Staff
-        private ICommand _addFollowStaff;
-        public ICommand AddFollowStaff {
-            get {
-                if (_addFollowStaff == null) {
-                    _addFollowStaff = new RelayCommand<object>((param) => AddTaskSheetFollowStaff(param));
-                }
-                return _addFollowStaff;
-            }
-        }
+        #region 相关员工
+        private async void AddTaskSheetFollowStaff(object pRecord) {
+            if (TaskSheetResult?.RowID > 0) {
+                var result = new GetTaskSheetUsrLstResult() { wTaskSheetRid = TaskSheetResult.RowID };
+                ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT };
+                CreatePopup(typeof(TaskSheetFollowDtlView), "", _param, true, ActionType.INSERT);
 
-        private void AddTaskSheetFollowStaff(object pRecord) {
-            if (TaskSheetResultData.RowID <= 0) {
+                this.LoadFollowStaffCallback(await Task.Factory.StartNew(() => LoadFollowStaff(TaskSheetResult.RowID)));
+            } else {
                 ShowMessage(DialogType.Caution, Lang.msg_saveHotelBookingFirst);
-                return;
-            }
-            GetTaskSheetUsrLstResult result = new GetTaskSheetUsrLstResult();
-            result.wTaskSheetRid = TaskSheetResultData.RowID;
-            ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT };
-            bool isNew = CreatePopup(typeof(TaskSheetFollowDtlView), "", _param, true, ActionType.INSERT);
-            if (isNew) {
-                LoadFollowStaff(TaskSheetResultData.RowID);
             }
         }
 
-        private ICommand _editFollowStaff;
-        public ICommand EditFollowStaff {
-            get {
-                if (_editFollowStaff == null) {
-                    _editFollowStaff = new RelayCommand<object>((param) => EditTaskSheetFollowStaff(param));
-                }
-                return _editFollowStaff;
-            }
-        }
-
-        private void EditTaskSheetFollowStaff(object pRecord) {
+        private async void EditTaskSheetFollowStaff(object pRecord) {
             GetTaskSheetUsrLstResult result = pRecord as GetTaskSheetUsrLstResult;
             ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.UPDATE };
-            bool isNew = CreatePopup(typeof(TaskSheetFollowDtlView), "", _param, true, ActionType.UPDATE);
-            if (isNew) {
-                LoadFollowStaff(TaskSheetResultData.RowID);
-            }
+            CreatePopup(typeof(TaskSheetFollowDtlView), "", _param, true, ActionType.UPDATE);
+
+            this.LoadFollowStaffCallback(await Task.Factory.StartNew(() => LoadFollowStaff(TaskSheetResult.RowID)));
         }
 
-        private ICommand _removeFollowStaff;
-        public ICommand RemoveFollowStaff {
-            get {
-                if (_removeFollowStaff == null) {
-                    _removeFollowStaff = new RelayCommand<object>((param) => RemoveTaskSheetFollowStaff(param));
-                }
-                return _removeFollowStaff;
-            }
-        }
-
-
-        public void RemoveTaskSheetFollowStaff(object pRecord) {
+        public async void RemoveTaskSheetFollowStaff(object pRecord) {
             try {
-                var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsr_ShareRt() {
-                    bIp = LoginInfo.wCurrentIp,
-                    pData = new[] { new GetTaskSheetUsrLstResult {
-                        RowID=(pRecord as GetTaskSheetUsrLstResult).RowID,
-                        wStatus=(pRecord as GetTaskSheetUsrLstResult).wStatus,
+                var result = pRecord as GetTaskSheetUsrLstResult;
 
-            }},
+                var _rt = new SetTaskSheetUsr_ShareRt() {
+                    pData = new[] { new GetTaskSheetUsrLstResult { RowID = result.RowID, wStatus = result.wStatus } },
                     bActionType = 'D',
-                    bMainCompNo = LoginInfo.wCompMainNo
-                }, ActionType.DELETE);
-                if (!result.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Log Add Failed", ParamIn.bActionType.ToString(), result.msg));
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp,
+                };
+
+                var _rp = await Task.Factory.StartNew(() => __repository.SetTaskSheetUsr(_rt, ActionType.DELETE));
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Log Add Failed", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
-                    LoadFollowStaff(TaskSheetResultData.RowID);
                     ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+
+                    this.LoadFollowStaffCallback(await Task.Factory.StartNew(() => LoadFollowStaff(TaskSheetResult.RowID)));
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Log Add Failed", ParamIn.bActionType.ToString(), ex.Message));
             }
         }
-
-        private ObservableCollection<GetTaskSheetUsrLstResult> _taskSheetUsrLst;
-        public ObservableCollection<GetTaskSheetUsrLstResult> TaskSheetUsrLst {
-            get { return _taskSheetUsrLst; }
-            set { Set(() => TaskSheetUsrLst, ref _taskSheetUsrLst, value); }
-        }
-
-
-        private void LoadFollowStaff(long wTaskSheetRid) {
-            GetTaskSheetUsrLstRt _rt = new GetTaskSheetUsrLstRt() {
-                pTaskSheetRid = wTaskSheetRid,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            GetTaskSheetUsrLstRp _u = __repository.GetTaskSheetUsrLst(_rt);
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                TaskSheetUsrLst = new ObservableCollection<GetTaskSheetUsrLstResult>(_u.wLst);
-
-            } else {
-                TaskSheetUsrLst = null;
-            }
-            if (!_u.msg.Equals("OK") && _u.wRecordCount == null) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "GetTaskSheetUsrLst", _u.msg));
-            }
-        }
-
+        #endregion
         #endregion
     }
 }

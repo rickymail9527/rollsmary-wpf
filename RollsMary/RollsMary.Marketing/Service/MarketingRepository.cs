@@ -1,19 +1,17 @@
 ﻿using RollsMary.Marketing.MarketingService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.Service {
     public class MarketingRepository : IMarketingRepository {
 
         private MarketingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MarketingServiceClient _client = new MarketingServiceClient(_certBaseBinding, ConnectionSet.MarketingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MarketingService.IMarketingService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IMarketingService>(_client);
             return _client;
         }
 
@@ -910,6 +908,18 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
+        public async Task<GetCRMContactTranLstRp> GetCRMContactTranLstAsync(GetCRMContactTranLstRt pRt) {
+            GetCRMContactTranLstRp _rp = new GetCRMContactTranLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCRMContactTranLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
         public async Task<GetAgentLangRp> GetAgentLangAsync() {
             GetAgentLangRp _rtn = new GetAgentLangRp();
             using (var _client = CreateClient()) {
@@ -971,11 +981,11 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
-        public async Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(long? RowID, string agentCodeIn = null) {
+        public async Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt) {
             GetEAgentMDInfoRp _rp = new GetEAgentMDInfoRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp = await _client.GetEAgentMDInfoAsync(new GetAgentByKeyRt() { RowID = RowID, AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
+                    _rp = await _client.GetEAgentMDInfoAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1034,23 +1044,11 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
-        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(string agentCodeIn = null) {
+        public async Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(GetEAgentLastRecordRt pRt) {
             GetEAgentLastRecordRp _rp = new GetEAgentLastRecordRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp = await _client.GetEAgentLastRecordAsync(new GetAgentByKeyRt() { AgentCodeIn = agentCodeIn, bMainCompNo = LoginInfo.wCompMainNo });
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rp;
-        }
-
-        public async Task<GetCRMContactTranLstRp> GetCRMContactTranLstAsync(GetCRMContactTranLstRt pRt) {
-            GetCRMContactTranLstRp _rp = new GetCRMContactTranLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rp = await _client.GetCRMContactTranLstAsync(pRt);
+                    _rp = await _client.GetEAgentLastRecordAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

@@ -91,7 +91,6 @@ namespace RollsMary.Settlement.ViewModel {
                     if (BonusPointsLogApproveLst.Count == 0) {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
                     }
-                   
                     wRecord = rp.wLst.Length;
                 } else {
                     if (BonusPointsLogApproveLst != null && BonusPointsLogApproveLst.Count > 0) BonusPointsLogApproveLst.Clear();

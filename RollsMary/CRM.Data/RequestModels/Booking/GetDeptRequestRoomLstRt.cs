@@ -5,7 +5,5 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetDeptRequestRoomLstRt : BaseListRt {
         [DataMember]
         public string pFilterXML { get; set; }
-        [DataMember]
-        public string pSort { get; set; }
     }
 }
