@@ -395,7 +395,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pFunctionCd == ViewModelCode.SETTLEINSTANTMANAGEMENT) {
+            if (pFunctionCd == ViewModelCode.POPUPADDSETTLEINSTANTCOMM) {
                 base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
 
                 LoadData();
