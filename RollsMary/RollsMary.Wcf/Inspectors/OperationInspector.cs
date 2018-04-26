@@ -4,6 +4,7 @@ using RollsMary.Data.Infos.Base;
 using System;
 using System.ServiceModel.Dispatcher;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace RollsMary.Wcf.Inspectors {
 
@@ -18,7 +19,7 @@ namespace RollsMary.Wcf.Inspectors {
         private class BeforeCallReturnObjectClass {
             public DateTime wStartCall { get; set; }
             public string wTraceID { get; set; }
-            public string wIP { get; set; }
+            public string wIp { get; set; }
             public DateTime wClientRtDt { get; set; }
         }
 
@@ -55,7 +56,7 @@ namespace RollsMary.Wcf.Inspectors {
 
             //--Write DB Log
             BaseInfo _info = new BaseInfo();
-            new Thread(() => {
+            new Task(() => {
                 _info.WriteRequestLog(new Data.RequestModels.Base.WriteRequestLogRt() {
                     pDBName = "ROLLSMARY",
                     pIISName = System.Environment.MachineName,
@@ -67,7 +68,7 @@ namespace RollsMary.Wcf.Inspectors {
                     pDataLength = (returnValue != null) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
                     pTimeSpent = TimeSpan.Parse(theEvent.Properties["timeSpent"].ToString()),
                     pTraceID = objFromBeforeCall.wTraceID,
-                    pIP = objFromBeforeCall.wIP,
+                    pIP = objFromBeforeCall.wIp,
                     pClientRtDt = objFromBeforeCall.wClientRtDt
                 });
             }).Start();
@@ -100,33 +101,39 @@ namespace RollsMary.Wcf.Inspectors {
             //_log.Log(theEvent);
 
             //--Write DB Log
-            BaseInfo _info = new BaseInfo();
-            new Thread(() => {
-                _info.WriteRequestLog(new Data.RequestModels.Base.WriteRequestLogRt() {
-                    pDBName = "ROLLSMARY",
-                    pIISName = System.Environment.MachineName,
-                    pThreadID = __threadID,
-                    pType = "REQUEST",
-                    pModuleName = string.Empty,
-                    pOperateName = operationName,
-                    pParams = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs) : "",
-                    pDataLength = (inputs != null && inputs.Length > 0) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
-                    pTimeSpent = new TimeSpan(),
-                    pTraceID = _requestCommonObj?.bTraceID,
-                    pIP = _requestCommonObj?.bIp,
-                    pClientRtDt = _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1)
-                });
+            string _params = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs) : "";
+            new Task(() => {
+                WriteRequestLog(__threadID, "REQUEST", string.Empty, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1));
             }).Start();
 
             BeforeCallReturnObjectClass objreturn = new BeforeCallReturnObjectClass();
             objreturn.wStartCall = DateTime.Now;
             if (_requestCommonObj != null) {
                 objreturn.wTraceID = _requestCommonObj.bTraceID;
-                objreturn.wIP = _requestCommonObj.bIp;
+                objreturn.wIp = _requestCommonObj.bIp;
                 objreturn.wClientRtDt = _requestCommonObj.bClientRtDt;
             }
 
             return objreturn;
+        }
+
+        private static void WriteRequestLog(int pThreadID, string pType, string pModuleName, string pOperationName, string pParams, Int64 pLen, TimeSpan pTimeSpent, string pTraceID, string pIp, DateTime pClientRtDt) {
+            BaseInfo _info = new BaseInfo();
+            Data.RequestModels.Base.WriteRequestLogRt _rt = new Data.RequestModels.Base.WriteRequestLogRt() {
+                pDBName = "ROLLSMARY",
+                pIISName = System.Environment.MachineName,
+                pThreadID = pThreadID,
+                pType = "REQUEST",
+                pModuleName = pModuleName,
+                pOperateName = pOperationName,
+                pParams = pParams,
+                pDataLength = pLen,
+                pTimeSpent = new TimeSpan(),
+                pTraceID = pTraceID,
+                pIP = pIp,
+                pClientRtDt = pClientRtDt
+            };
+            _info.WriteRequestLog(_rt);
         }
     }
 }

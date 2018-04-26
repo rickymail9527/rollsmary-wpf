@@ -5,16 +5,9 @@
     xmlns:aduc="clr-namespace:RollsMary.Agent.View.CRMDashboard"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-    xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    d:DesignHeight="2000"
-    d:DesignWidth="1500"
-    mc:Ignorable="d ignore">
-
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <base:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl1" />
         <uc:UcBusyCtrl x:Key="BusyCtrl2" />
@@ -64,7 +57,6 @@
             <Setter Property="Background" Value="White" />
             <Setter Property="BorderBrush" Value="#84aaff" />
         </Style>
-
 
     </base:BaseCore.Resources>
 

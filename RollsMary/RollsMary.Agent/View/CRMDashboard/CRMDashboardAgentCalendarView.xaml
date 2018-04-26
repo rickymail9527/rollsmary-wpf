@@ -4,25 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:bm="clr-namespace:RollsMary.Base.Model;assembly=RollsMary.Base"
     xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
-    xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
-    xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-    xmlns:ignore="http://www.ignore.com"
-    xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
-    d:DesignHeight="2000"
-    d:DesignWidth="1500"
-    mc:Ignorable="d ignore">
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
     <base:BaseCore.Resources>
         <buc:UcBusyCtrl x:Key="AgentCalendarBusyCtrl" />
     </base:BaseCore.Resources>
