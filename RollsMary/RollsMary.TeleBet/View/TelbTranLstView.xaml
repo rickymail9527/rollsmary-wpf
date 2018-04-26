@@ -1,20 +1,21 @@
-﻿<local:BaseCore x:Class="RollsMary.TeleBet.View.TelbTranLstView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-        xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
-        mc:Ignorable="d">
+﻿<local:BaseCore
+    x:Class="RollsMary.TeleBet.View.TelbTranLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d">
 
     <local:BaseCore.Resources>
         <converter:AmountConvertor x:Key="AmountConvertor" />
@@ -44,27 +45,34 @@
                 <Setter Property="Cursor" Value="Hand" />
             </Style>
         </DockPanel.Resources>
-        <!--其他->電投客人管理-->
-        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource Header1Style}" />
+        <!--  其他->電投客人管理  -->
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource Header1Style}"
+            Text="{Binding TitleName}" />
         <StackPanel DockPanel.Dock="Top">
-            <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
         </StackPanel>
 
-        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
-            <DockPanel Margin="0,40,0,0" >
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <DockPanel Margin="0,40,0,0">
                 <DockPanel>
-                    <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" DockPanel.Dock="Bottom"></uc:UcPagerView>
+                    <uc:UcPagerView
+                        HorizontalAlignment="Right"
+                        DataContext="{Binding UcPagerVM}"
+                        DockPanel.Dock="Bottom" />
                     <AdornerDecorator>
-                        <b:ListViewEx x:Name="lvCustomer" ItemsSource="{Binding TelebetTranLstResult}"
-                                               
-                                                SelectionMode="Single"
-                                                ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
-                                                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                                VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
-                                                base:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                                                >
+                        <b:ListViewEx
+                            x:Name="lvCustomer"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            base:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                            ItemsSource="{Binding TelebetTranLstResult}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            SelectionMode="Single">
 
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
@@ -85,12 +93,13 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
+                                                    <Button
+                                                        Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.txtRetry}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        Visibility="{Binding wSysStage, ConverterParameter='|1|202|', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
+                                                        Visibility="{Binding wSysStage, ConverterParameter='|1|202|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -99,71 +108,79 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button x:Name="btnAPlayFundIn" ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
+                                                    <Button
+                                                        x:Name="btnAPlayFundIn"
+                                                        Command="{Binding DataContext.CapitalDepositCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.txtCapitalDeposit}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.CapitalDepositCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"
-                                                        Visibility="{Binding wSysStage, ConverterParameter='|3|203|', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
-                                                    <!--IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"-->
+                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}"
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
+                                                        Visibility="{Binding wSysStage, ConverterParameter='|3|203|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                    <!--  IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"  -->
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <!--EasyBet-->
-                                    <GridViewColumn Header="" Width="75">
+                                    <!--  EasyBet  -->
+                                    <GridViewColumn Width="75" Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
+                                                    <Button
+                                                        Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.txtRetry}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        Visibility="{Binding wSysStage, ConverterParameter='202', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
+                                                        Visibility="{Binding wSysStage, ConverterParameter='202', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="" Width="85">
+                                    <GridViewColumn Width="85" Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button x:Name="btnAPlayFundIn" ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
+                                                    <Button
+                                                        x:Name="btnAPlayFundIn"
+                                                        Command="{Binding DataContext.CapitalDepositCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.txtCapitalDeposit}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.CapitalDepositCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"
-                                                        Visibility="{Binding wSysStage, ConverterParameter='|201|203|', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
-                                                    <!--IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"-->
+                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}"
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
+                                                        Visibility="{Binding wSysStage, ConverterParameter='|201|203|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                    <!--  IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"  -->
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="" Width="95">
+                                    <GridViewColumn Width="95" Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button x:Name="btnBPlayFundIn" ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
+                                                    <Button
+                                                        x:Name="btnBPlayFundIn"
+                                                        Command="{Binding DataContext.CapitalDeposit_BPlayCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.txtCapitalDeposit_BPlay}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.CapitalDeposit_BPlayCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='Y'}"
-                                                        Visibility="{Binding wSysStage, ConverterParameter='|3|201|203|', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
+                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}"
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
+                                                        Visibility="{Binding wSysStage, ConverterParameter='|3|201|203|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <!--End EasyBet-->
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
-                                                    Header="{x:Static lang:Lang.wCurDateTime}" b:GridViewSort.PropertyName="wCurDateTime"/>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"
-                                                    Header="{x:Static lang:Lang.wCompNo}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                                    <!--  End EasyBet  -->
+                                    <GridViewColumn
+                                        b:GridViewSort.PropertyName="wCurDateTime"
+                                        DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                        Header="{x:Static lang:Lang.wCurDateTime}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}" />
+                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
@@ -172,13 +189,10 @@
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>-->
 
-                                    <GridViewColumn DisplayMemberBinding="{Binding  wTelbCustomerID}" 
-                                                    Header="{x:Static lang:Lang.wTelbLoginID}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" 
-                                                    Header="{x:Static lang:Lang.global_txtName}"/>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" 
-                                                    Header="{x:Static lang:Lang.global_txtCurrency}"/>
-                                    <!--<GridViewColumn DisplayMemberBinding="{Binding wRatio}" 
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrency}" />
+                                    <!--<GridViewColumn DisplayMemberBinding="{Binding wRatio}"
                                                     Header="{x:Static lang:Lang.txtBPlayRatio}"/>-->
                                     <GridViewColumn Header="{x:Static lang:Lang.txtBPlayRatio}">
                                         <GridViewColumn.CellTemplate>
@@ -190,60 +204,69 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
-                                                    Header="{x:Static lang:Lang.global_txtInputDate}" 
-                                          b:GridViewSort.PropertyName="wDate"/>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
-                                                    Header="{x:Static lang:Lang.wUpdBy}"/>
+                                    <GridViewColumn
+                                        b:GridViewSort.PropertyName="wDate"
+                                        DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                        Header="{x:Static lang:Lang.global_txtInputDate}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                     <!--<GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TelbTranStatusOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wStatus}" />-->
-                                    <GridViewColumn DisplayMemberBinding="{Binding wSysStage,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TelbSysStageOptLst.Options_AllV2}}"
-                                                    Header="{x:Static lang:Lang.wStatus}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wSysStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbSysStageOptLst.Options_AllV2}}" Header="{x:Static lang:Lang.wStatus}" />
 
-                                    <GridViewColumn DisplayMemberBinding="{Binding wSessionID}" 
-                                                    Header="{x:Static lang:Lang.txtSession}"/>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wSessionID}" Header="{x:Static lang:Lang.txtSession}" />
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" Margin="3" HorizontalAlignment="Right" Visibility="{Binding wTelBChip, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" >
-                                                    <Button x:Name="btnDetail" DataContext="{Binding}" CommandParameter="{Binding}" 
-                                                        Style="{StaticResource FlatButtonStyle}" Command="{Binding DataContext.ShowBPlayCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='Y'}"
-                                                >
-                                                        <TextBlock Text="{Binding wBPlayRefNo}"/>
+                                                <StackPanel
+                                                    Margin="3"
+                                                    HorizontalAlignment="Right"
+                                                    Orientation="Horizontal"
+                                                    Visibility="{Binding wTelBChip, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
+                                                    <Button
+                                                        x:Name="btnDetail"
+                                                        Command="{Binding DataContext.ShowBPlayCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
+                                                        DataContext="{Binding}"
+                                                        IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}"
+                                                        Style="{StaticResource FlatButtonStyle}">
+                                                        <TextBlock Text="{Binding wBPlayRefNo}" />
                                                     </Button>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="">
+                                    <!--<GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnWithdraw}"
+                                                    <Button
+                                                        x:Name="btnDetail"
+                                                        Command="{Binding DataContext.WithdrawCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.global_btnWithdraw}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.WithdrawCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        Visibility="{Binding wVisWithDraw, ConverterParameter='1', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnWithdraw}"
+                                                        Visibility="{Binding wVisWithDraw, ConverterParameter='1', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="" Width="75">
+                                    <GridViewColumn Width="75" Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.action_trade_type}"
+                                                    <Button
+                                                        x:Name="btnDetail"
+                                                        Command="{Binding DataContext.ExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
                                                         Content="{x:Static lang:Lang.action_trade_type}"
                                                         DataContext="{Binding}"
-                                                        Command="{Binding DataContext.ExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        Visibility="{Binding wSysStage, ConverterParameter='|208|8|', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
+                                                        ToolTipService.ToolTip="{x:Static lang:Lang.action_trade_type}"
+                                                        Visibility="{Binding wSysStage, ConverterParameter='|208|8|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    </GridViewColumn>-->
                                     <!--<GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -252,7 +275,7 @@
                                                         Content="{x:Static lang:Lang.txtCancelExchange}"
                                                         DataContext="{Binding}"
                                                         Command="{Binding DataContext.CancelExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
+										                CommandParameter="{Binding}"
                                                         Visibility="{Binding wSysStage, ConverterParameter='9', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
                                             </StackPanel>
                                         </DataTemplate>
@@ -266,16 +289,19 @@
                         </b:ListViewEx>
                     </AdornerDecorator>
                 </DockPanel>
-                <DockPanel Margin="10,0,0,0" DockPanel.Dock="Right" >
+                <DockPanel Margin="10,0,0,0" DockPanel.Dock="Right">
                     <!--<StackPanel Orientation="Vertical">-->
                     <Grid>
                         <Grid.RowDefinitions>
                             <!--<RowDefinition Height="150" />-->
                             <RowDefinition Height="180" />
                             <RowDefinition Height="*" />
-                           
+
                         </Grid.RowDefinitions>
-                        <StackPanel Margin="0,0,0,10" Grid.Column="0" Grid.Row="0">
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="0,0,0,10">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="150" />
@@ -290,20 +316,33 @@
                                 </Grid.RowDefinitions>
 
 
-                                <!--Row 0-->
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0">
+                                <!--  Row 0  -->
+                                <Border
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Text="{x:Static lang:Lang.wCapital}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCapital}" />
                                     </Border>
                                 </Border>
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3">
+                                <Border
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="3"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBox Text="{Binding wTotCapital, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTotCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </Border>
                                 </Border>
 
-                                <!--Row 1-->
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
+                                <!--  Row 1  -->
+                                <Border
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
                                         <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wAmountPoint}">
                                             <i:Interaction.Triggers>
@@ -315,26 +354,46 @@
                                         <!--<TextBlock Text="{x:Static lang:Lang.wAmountPoint}" Style="{StaticResource TextStyle_Data}"/>-->
                                     </Border>
                                 </Border>
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3">
+                                <Border
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="3"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBox Text="{Binding wCustCurTableBal, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wCustCurTableBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </Border>
                                 </Border>
 
-                                <!--Row 2-->
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2">
+                                <!--  Row 2  -->
+                                <Border
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Text="{x:Static lang:Lang.txtFundOutAmt}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtFundOutAmt}" />
                                     </Border>
                                 </Border>
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="3">
+                                <Border
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="3"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBox Text="{Binding wTotFundOut, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTotFundOut, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </Border>
                                 </Border>
-                                
-                                <!--Row 3-->
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3">
+
+                                <!--  Row 3  -->
+                                <Border
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
                                         <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wRolling_10K}">
                                             <i:Interaction.Triggers>
@@ -346,93 +405,106 @@
                                         <!--<TextBlock Text="{x:Static lang:Lang.wRolling_10K}" Style="{StaticResource TextStyle_Data}"/>-->
                                     </Border>
                                 </Border>
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3">
+                                <Border
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBox Text="{Binding wTotRolling, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTotRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </Border>
                                 </Border>
 
-                                <!--Row 4-->
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="4">
+                                <!--  Row 4  -->
+                                <Border
+                                    Grid.Row="4"
+                                    Grid.Column="0"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Text="{x:Static lang:Lang.wWinLossAmt}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wWinLossAmt}" />
                                     </Border>
                                 </Border>
-                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4">
+                                <Border
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBox Text="{Binding wTotWinLoss, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wTotWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </Border>
                                 </Border>
                             </Grid>
                         </StackPanel>
                         <!--<DockPanel >-->
 
-                        <AdornerDecorator  Grid.Column="0" Grid.Row="1">
-                                
-                                <b:ListViewEx x:Name="lvCustomerTebLog" ItemsSource="{Binding DisplayTelebetTranDtlLstResult}"
-                                                    SelectionMode="Single" Tag="GetTelebetTranDtlLst_TelebetResult"
-                                                    ScrollViewer.VerticalScrollBarVisibility="Auto" 
-                                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                                    b:AdornerBehaviour.ShowAdorner="{Binding IsDtlBusy}" 
-                                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrlDtl}"
-                                                    VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
-                                                    
-                                              
-                                  >
-                                    <b:ListViewEx.View>
-                                        <GridView>
-                                            <GridViewColumn Header="">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
-                                                        Content="{x:Static lang:Lang.txtDetailInfo}"
-                                                        DataContext="{Binding}"
-                                                        Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        Visibility="{Binding wVisDetail, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
-                                                        Content="{x:Static lang:Lang.txtRetry}"
-                                                        DataContext="{Binding}"
-                                                        Command="{Binding DataContext.RetryFundOutCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}" 
-                                                        Visibility="{Binding wVisRetryFundOutProcess, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V2}}"
-                                                    Header="{x:Static lang:Lang.wType}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
-                                                    Header="{x:Static lang:Lang.wCurDateTime}" b:GridViewSort.PropertyName="wCurDateTime"/>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"
-                                                    Header="{x:Static lang:Lang.wCompNo}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                    Header="{x:Static lang:Lang.global_txtAmount10k}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCustCurTableBal, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                    Header="{x:Static lang:Lang.wAmountPoint}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding  wBPlayRefNo}" 
-                                                    Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding  wHoldRefNo}" 
-                                                    Header="{x:Static lang:Lang.txtFundInHoldRefNo}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding  wIOURefNo}" 
-                                                    Header="{x:Static lang:Lang.txtIOURefNo}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
-                                                    Header="{x:Static lang:Lang.wUpdBy}"/>
-                                        </GridView>
-                                    </b:ListViewEx.View>
-                                </b:ListViewEx>
-                            </AdornerDecorator>
+                        <AdornerDecorator Grid.Row="1" Grid.Column="0">
+
+                            <b:ListViewEx
+                                x:Name="lvCustomerTebLog"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                b:AdornerBehaviour.Control="{StaticResource BusyCtrlDtl}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsDtlBusy}"
+                                ItemsSource="{Binding DisplayTelebetTranDtlLstResult}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                SelectionMode="Single"
+                                Tag="GetTelebetTranDtlLst_TelebetResult">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button
+                                                            x:Name="btnDetail"
+                                                            Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtDetailInfo}"
+                                                            DataContext="{Binding}"
+                                                            ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                                            Visibility="{Binding wVisDetail, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button
+                                                            Command="{Binding DataContext.RetryFundOutCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtRetry}"
+                                                            DataContext="{Binding}"
+                                                            ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
+                                                            Visibility="{Binding wVisRetryFundOutProcess, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V2}}" Header="{x:Static lang:Lang.wType}" />
+                                        <GridViewColumn
+                                            b:GridViewSort.PropertyName="wCurDateTime"
+                                            DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                            Header="{x:Static lang:Lang.wCurDateTime}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCustCurTableBal, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wBPlayRefNo}" Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wHoldRefNo}" Header="{x:Static lang:Lang.txtFundInHoldRefNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIOURefNo}" Header="{x:Static lang:Lang.txtIOURefNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </AdornerDecorator>
                         <!--</DockPanel>-->
-                    <!--</StackPanel>-->
+                        <!--</StackPanel>-->
                     </Grid>
                 </DockPanel>
             </DockPanel>

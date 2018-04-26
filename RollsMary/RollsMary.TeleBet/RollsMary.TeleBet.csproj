@@ -79,6 +79,7 @@
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
     <Compile Include="Model\EasyBetWalletModel.cs" />
+    <Compile Include="Model\GetTelebetAgentWalletTranListResult.cs" />
     <Compile Include="Model\IDataService.cs" />
     <Compile Include="Model\Message\EditChipTranMessage.cs" />
     <Compile Include="Model\Message\EditRemittanceTranMessage.cs" />
