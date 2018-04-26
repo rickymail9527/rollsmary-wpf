@@ -141,7 +141,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            CreatePopup(typeof(PopupAddSettleInstantCommView), "", new ModelBase() { }, true, ActionType.INSERT, true);
+            CreatePopup(typeof(PopupAddSettleInstantCommView), "POPUPADDSETTLEINSTANTCOMM", new ModelBase() { }, true, ActionType.INSERT, true);
 
             base.Run_AddCommand();
         }
@@ -392,6 +392,14 @@ namespace RollsMary.Settlement.ViewModel {
 
         private void InitControl() {
             _spvm.Reset();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pFunctionCd == ViewModelCode.SETTLEINSTANTMANAGEMENT) {
+                base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+
+                LoadData();
+            }
         }
         #endregion
     }

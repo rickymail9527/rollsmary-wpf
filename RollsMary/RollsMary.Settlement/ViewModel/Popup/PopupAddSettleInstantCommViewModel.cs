@@ -61,7 +61,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
 
         #region Public Function
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SETTLEINSTANTMANAGEMENT;
+            FunctionCd = ViewModelCode.POPUPADDSETTLEINSTANTCOMM;
             ModuleTitle = "";
             TitleName = "";
 
@@ -79,10 +79,6 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             UcSettleTypeListVM.wIsEnabled = false;
             LoadMCurrency();
             base.Preload();
-
-            Set_CommandEnable(Share.Global.Constants.CommandLst.ResetCommand, false);
-            Set_CommandEnable(Share.Global.Constants.CommandLst.AddCommand, false);
-            Set_CommandEnable(Share.Global.Constants.CommandLst.SearchCommand, false);
         }
 
         private void SettleInstantCommSet_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -113,7 +109,10 @@ namespace RollsMary.Settlement.ViewModel.Popup {
 
                 VisSpPlayType = SysInfo.IsAllSelectRollModeComp(_UcCompanyVM2.wCompNo) ? Visibility.Visible : Visibility.Collapsed;
 
-                LoadData(_UcAgentCodeVM.wAgentCodeIn);
+                //LoadData(_UcAgentCodeVM.wAgentCodeIn);
+                PageActionType = ActionType.INSERT;
+                IsRefSettingEnable = true;
+                ResetSettleCommSet();
             }
         }
 
@@ -160,6 +159,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             get {
                 if (_UcAgentCodeVM == null) {
                     _UcAgentCodeVM = new UcAgentViewModel();
+                    _UcAgentCodeVM.IsShowAgentRemark = false;
                 }
                 return _UcAgentCodeVM;
             }
@@ -171,6 +171,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 if (_UcAgentCodeVM2 == null) {
                     _UcAgentCodeVM2 = new UcAgentViewModel();
                     _UcAgentCodeVM2.VisAgentCodeText = System.Windows.Visibility.Collapsed;
+                    _UcAgentCodeVM2.IsShowAgentRemark = false;
                 }
                 return _UcAgentCodeVM2;
             }
@@ -269,21 +270,24 @@ namespace RollsMary.Settlement.ViewModel.Popup {
 
                 SettleInstantCommSet.wUpdBy = LoginInfo.wUserRid;
                 SettleInstantCommSet.wUpdDt = DateTime.UtcNow.AddHours(8);
-                if (SettleInstantCommSet.wType == "D1") {
-                    SettleInstantCommSet.wType = "D";
+
+                GetSettleInstantCommSetLstResult _SaveData = (GetSettleInstantCommSetLstResult)SettleInstantCommSet.Clone();
+
+                if (_SaveData.wType == "D1") {
+                    _SaveData.wType = "D";
                 }
 
                 if (PageActionType == ActionType.INSERT) {
                     List<GetSettleInstantCommSetLstResult> _Lst = new List<GetSettleInstantCommSetLstResult>();
-                    _Lst.Add(SettleInstantCommSet);
+                    _Lst.Add(_SaveData);
                     _u = await __repository.SetSettleInstantCommSetProcess(new SetSettleInstantCommSetProcessRt() {
                         pData = _Lst.ToArray(),
                         bMainCompNo = LoginInfo.wCompMainNo
                     });
                 } else if (PageActionType == ActionType.UPDATE) {
                     List<GetSettleInstantCommSetLstResult> _Lst = new List<GetSettleInstantCommSetLstResult>();
-                    SettleInstantCommSet.RecordState = "U";
-                    _Lst.Add(SettleInstantCommSet);
+                    _SaveData.RecordState = "U";
+                    _Lst.Add(_SaveData);
                     _u = await __repository.SetSettleInstantCommSetProcess(new SetSettleInstantCommSetProcessRt() {
                         pData = _Lst.ToArray(),
                         bMainCompNo = LoginInfo.wCompMainNo
@@ -291,8 +295,8 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 }
 
                 if (_u.ErrCode == 0) {
-                    Run_CloseCommand(PopupResultType.Success);
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                 }
