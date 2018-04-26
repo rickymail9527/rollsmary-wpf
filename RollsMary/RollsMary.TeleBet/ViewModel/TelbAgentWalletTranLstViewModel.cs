@@ -111,6 +111,7 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void Preload() {
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -149,7 +150,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
-                Run_SearchCommand();
+                Run_Base_Command(CommandLst.SearchCommand);
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
