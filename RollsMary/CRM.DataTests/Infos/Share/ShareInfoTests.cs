@@ -1159,7 +1159,8 @@ namespace CRM.Data.Infos.Share.Tests {
                      0,
                     new TimeSpan(),
                     "TEST",
-                    "192.168.0.131"
+                    "192.168.0.131",
+                    DateTime.Now
                 );
             }
     }
