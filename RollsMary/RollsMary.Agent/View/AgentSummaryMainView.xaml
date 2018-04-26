@@ -59,11 +59,15 @@
             </StackPanel>
         </DockPanel>
 
-        <DockPanel DockPanel.Dock="Top" LastChildFill="False"  Visibility="{Binding ShowCRMDashboard, Converter={StaticResource BoolToVisibilityConverter}}">
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False" >
+            <ContentControl Content="{Binding CurrentView}" />
+            <!--<agentview:CRMDashboardView HorizontalAlignment="Left" DataContext="{Binding CRMDashboardViewModel}" />-->
+        </DockPanel>
+        <!--<DockPanel DockPanel.Dock="Top" LastChildFill="False"  Visibility="{Binding ShowCRMDashboard, Converter={StaticResource BoolToVisibilityConverter}}">
             <agentview:CRMDashboardView HorizontalAlignment="Left" DataContext="{Binding CRMDashboardViewModel}" />
         </DockPanel>
         <DockPanel DockPanel.Dock="Top" LastChildFill="False"  Visibility="{Binding ShowAgentSummary, Converter={StaticResource BoolToVisibilityConverter}}" >
             <agentview:AgentSummaryView HorizontalAlignment="Left" DataContext="{Binding AgentSummaryViewModel}"/>
-        </DockPanel>
+        </DockPanel>-->
     </DockPanel>
 </base:BaseCore>
