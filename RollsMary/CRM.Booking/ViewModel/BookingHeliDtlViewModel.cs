@@ -966,8 +966,6 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
-            this.PreCheckUpdateActionBar();
-
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
             (string.Equals(this.BookingStatus, "P", StringComparison.OrdinalIgnoreCase) ||
             string.Equals(this.BookingStatus, "A", StringComparison.OrdinalIgnoreCase) ||
@@ -981,10 +979,6 @@ namespace CRM.Booking.ViewModel {
             }
             if (LocationLst?.Count > 0 && ActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingLocation != null)
                 SelectedSupplier = LocationLst.FirstOrDefault(item => item.Key == ActionBookingHelicopterResultData.pBookingHeliResult.wBookingLocation);
-
-            if (BookingStatus == "C" && IsCharteredFlight) {
-                Set_CommandEnable(CommandLst.Ext4Command, false);
-            }
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
                 IsPaymentMethod_DC = false;
@@ -1017,10 +1011,10 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
+            base.PreCheckUpdateActionBar();
+            // 要放到PreCheckUpdateActionBar後面
             if (BookingStatus == "C" && IsCharteredFlight)
                 Set_CommandEnable(CommandLst.Ext4Command, false);
-
-            base.PreCheckUpdateActionBar();
         }
 
         public override bool Before_CloseCommand() {
@@ -1149,8 +1143,13 @@ namespace CRM.Booking.ViewModel {
             bool isSetStatus = false;
             if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "CO") {  //完成鍵
                 if (MessageBox.Show(Lang.msg_ConfirmChange, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                    Set_CommandEnable(CommandLst.SaveCommand, true);
                     BookingStatus = "C";
+
+                    Set_CommandEnable(CommandLst.SaveCommand, true);
+                    // 要放到PreCheckUpdateActionBar後面
+                    if (BookingStatus == "C" && IsCharteredFlight)
+                        Set_CommandEnable(CommandLst.Ext4Command, false);
+
                     ActionBookingHelicopterResultData.pBookingHeliResult.wChangeOrderCount++;
                     IsChangeOrder = true;
                     IsDisplayHandlingFee = true;

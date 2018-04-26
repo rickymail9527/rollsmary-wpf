@@ -27208,6 +27208,21 @@
   <data name="txtPatialNullADAccount" xml:space="preserve">
     <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
+  <data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
+    <value>好E投錢包記錄</value>
+  </data>
+  <data name="typeTELBAGENTWALLETTRANLST_Core" xml:space="preserve">
+    <value>好E投錢包管理</value>
+  </data>
+  <data name="wChipRefNo" xml:space="preserve">
+    <value>Chip單號</value>
+  </data>
+  <data name="wIOURefNo" xml:space="preserve">
+    <value>IOU單號</value>
+  </data>
+  <data name="txtTelbAgentWallet" xml:space="preserve">
+    <value>好E投錢包</value>
+  </data>
   <data name="action_BASICINFO_type" xml:space="preserve">
     <value>資本資料</value>
   </data>

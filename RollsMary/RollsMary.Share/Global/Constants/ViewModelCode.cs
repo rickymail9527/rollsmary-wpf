@@ -1119,5 +1119,10 @@
         //MD Role Target Setting
         public const string ROLETARGETLST = "ROLETARGETLST";
         public const string ROLETARGETDTL = "ROLETARGETDTL";
+
+        //好E投錢包管理 
+        public const string TELBAGENTWALLETTRANLST = "TELBAGENTWALLETTRANLST";
+
+        public const string TELBAGENTWALLETTRANDTL = "TELBAGENTWALLETTRANDTL";
     }
 }
