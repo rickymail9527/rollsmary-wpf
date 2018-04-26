@@ -170,6 +170,14 @@ namespace RollsMary.TeleBet.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wAgentCodeIn);
                 return false;
             }
+            if (TelebetAgentWalletTranByRowID.wAmount == 0) {
+                ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wAmount);
+                return false;
+            }
+            if (TelebetAgentWalletTranByRowID.wAmount < 0) {
+                ShowMessage(DialogType.Warning, Lang.wAmount +  Lang.global_msgErrCannotBeNegativeOrZero);
+                return false;
+            }
 
             return base.Before_SaveCommand();
         }
@@ -293,7 +301,7 @@ namespace RollsMary.TeleBet.ViewModel {
             if (pIsClosed) {
                 _SpNextSeq = 999;
             }
-            
+
             if (IsFlow) {
                 Set_FlowPage(new FlowModel() {
                     bFunctionCd = FunctionCd,
@@ -320,7 +328,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 };
 
-                
+
                 SetTelebetAgentWalletCashoutRp _rp = await _repository.SetTelebetAgentWalletCashoutAsync(_rt);
 
                 if (_rp.ErrCode == 0) {

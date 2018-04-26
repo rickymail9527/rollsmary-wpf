@@ -241,7 +241,9 @@ namespace RollsMary.TeleBet.ViewModel {
         private void OnPopDetail(object pRecord) {
             if (pRecord != null && pRecord is GetTelebetAgentWalletTranListResult) {
                 GetTelebetAgentWalletTranListResult _model = (GetTelebetAgentWalletTranListResult)pRecord;
-                string _guid = _model.wActionType == "CASH_IN" ? _model.wChipGuid : _model.wGuid;
+                string _guid = (_model.wActionType == "CASH_IN" ?
+                                  (_model.wCapitalType == "MARKER" ? _model.wIOUGuid : _model.wChipGuid) :
+                                  _model.wGuid);
                 CreatePopup_TransferAllTran(_guid);
             }
 
