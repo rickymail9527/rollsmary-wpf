@@ -27220,4 +27220,7 @@
   <data name="msgErrMustInputAgentIfTypeSelected" xml:space="preserve">
     <value>類型選連下線時,必需入戶口</value>
   </data>
+  <data name="typePOPUPADDSETTLEINSTANTCOMM_Core" xml:space="preserve">
+    <value>修改即出佣金率</value>
+  </data>
 </root>

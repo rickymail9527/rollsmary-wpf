@@ -164,16 +164,6 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtExchangeCurrCode}" DisplayMemberBinding="{Binding wToCurrCode}" Width="100" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrRateProduct}" Width="Auto" >
-                                        <GridViewColumn.CellTemplate >
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                    <TextBox HorizontalAlignment="Center"  Margin="2,5,2,0"
-                                                          VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDaily, Mode=TwoWay}" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wCurrRateDivide}" Width="Auto" >
                                         <GridViewColumn.CellTemplate >
                                             <DataTemplate>

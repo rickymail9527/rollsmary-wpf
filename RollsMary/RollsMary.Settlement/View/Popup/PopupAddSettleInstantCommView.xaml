@@ -12,6 +12,7 @@
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
 
     <StackPanel>
@@ -91,55 +92,55 @@
             <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtCash_CommRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_C}" Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_C, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Visibility="{Binding IsMI, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtCash_PointRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_C}" Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_C, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
             </StackPanel>
             <!--股本佣金率/積分率-->
             <StackPanel Visibility="{Binding IsMI, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtCapital_CommRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_S}" Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_S, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtCapital_PointRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_S}" Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_S, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
             </StackPanel>
             <!--IOU佣金率/積分率-->
             <StackPanel Visibility="{Binding IsMI, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtIOUCommRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_I}" Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_I, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtIOUPointRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_I}"  Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_I, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
             </StackPanel>
             <!--公U佣金率/積分率-->
             <StackPanel Visibility="{Binding IsMI, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtCompIOUCommRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_CI}"  Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_CI, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtCompIOUPointRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_CI}"  Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_CI, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
             </StackPanel>
             <!--月息佣金率/積分率-->
             <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtInterestCommRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_MI}"  Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wCommRate_MI, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Visibility="{Binding IsMI, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtInterestPointRate}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_MI}"  Style="{StaticResource TextBoxStyle}"/>
+                    <b:TextBoxEx MinTextValue="0" Text="{Binding Path=SettleInstantCommSet.wDrinkRate_MI, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>

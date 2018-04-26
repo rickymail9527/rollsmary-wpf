@@ -229,9 +229,15 @@ namespace RollsMary.Settlement.ViewModel {
         private string _DeductExpenseOpt;
         public string DeductExpenseOpt { get { return _DeductExpenseOpt; } set { Set(() => DeductExpenseOpt, ref _DeductExpenseOpt, value); } }
 
-        private string __HideColumns = "";
+        private string __HideColumns;
 
-        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+        public string HideColumns {
+            get { return __HideColumns; }
+            set {
+                Set(() => HideColumns, ref __HideColumns, value);
+                RaisePropertyChanged("HideColumns");
+            }
+        }
 
         private string __wHeaderTitle;
         public string wHeaderTitle { get { return __wHeaderTitle; } set { Set(() => wHeaderTitle, ref __wHeaderTitle, value); } }
@@ -259,6 +265,9 @@ namespace RollsMary.Settlement.ViewModel {
             LoadSettleInstantInfo();
             LoadSettleInstantRollingInfo();
             LoadCurrFxRate();
+
+            ChangeIsHavePoint(IsHavePoint ? "Y" : "N");
+            ChangeIsMonSettle(IsMonSettle ? "Y" : "N");
         }
 
         public override bool Before_SavePrintCommand() {
@@ -282,9 +291,21 @@ namespace RollsMary.Settlement.ViewModel {
             } else if (string.IsNullOrEmpty(UcCustomerVM.wCustCName) && string.IsNullOrEmpty(UcAgentVM.wAgentCName)) {
                 MessageBox.Show(MsgLang.err_CUSTCNAME_EMPTY, Lang.txtError, MessageBoxButton.OK);
                 return false;
+            } else if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
+                return false;
             }
             return base.Before_SaveCommand();
         }
+        public override bool Before_PreviewCommand() {
+            if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
+                return false;
+            }
+
+            return base.Before_PreviewCommand();
+        }
+
         public override void Run_SavePrintCommand() {
             base.Run_SaveCommand();
 
@@ -458,13 +479,13 @@ namespace RollsMary.Settlement.ViewModel {
             /*
                 Index No.
 
-                8 ~ 10 = 轉碼數 (股本，IOU，公司)
-                14,16,18 = 佣金率 (股本，IOU，公司)
-                13,15,17,19,21 = 積分率(ALL)
+                9 ~ 11 = 轉碼數 (股本，IOU，公司)
+                15,17,19 = 佣金率 (股本，IOU，公司)
+                14,16,18,20,22 = 積分率(ALL)
 
             */
 
-            HideColumns = "8,9,10,14,16,18,13,15,17,19,21";
+            HideColumns = "9,10,11,15,17,19,14,16,18,20,22";
         }
 
         private async void LoadAgentCommByDrinkGrp() {
@@ -509,8 +530,8 @@ namespace RollsMary.Settlement.ViewModel {
                 var _data = rp.wLst.First();
                 __minRolling = _data.wMinRolling;
                 __rtnStatus = _data.wRtnStatus;
-                __pointAvailable = _data.wHavePoint == "Y";
-                IsEnableMonSettle = _data.wHaveMthInstant == "Y";
+                __pointAvailable = SettleInstantInfoLst.Any(x => x.wHavePoint == "N") ? false : true;
+                IsEnableMonSettle = SettleInstantInfoLst.Any(x => x.wHaveMthInstant == "N") ? false : true;
 
                 if (_data.wRtnStatus != "OK") {
                     goto skipCheckHandle;
@@ -573,7 +594,7 @@ namespace RollsMary.Settlement.ViewModel {
                 UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                     wType = MthEndFxRateType.INSTANT_SETTLE.ToString(),
                     wCurrCode = "",
-                    // HideColumns = "2,3",  OP#17554 V3加入結算貨幣(公司匯率) 2018-04-19
+                    HideColumns = "2,4",
                     ListViewHeight = 200,
                     VisYearMth = Visibility.Collapsed,
                     VisComboCurrency = Visibility.Collapsed,
@@ -588,11 +609,11 @@ namespace RollsMary.Settlement.ViewModel {
         private void ChangeIsMonSettle(string param) {
             if (__IsSysEnableMonSettle) {
                 if (param == "Y") {
-                    HideColumns = "13,15,17,19,21";
+                    HideColumns = "14,16,18,20,22";
                     IsEnableHavePoint = __pointAvailable;
                 } else {
                     IsHavePoint = false;
-                    HideColumns = "8,9,10,14,16,18,13,15,17,19,21";
+                    HideColumns = "9,10,11,15,17,19,14,16,18,20,22";
                     IsEnableHavePoint = false;
                 }
 
@@ -612,7 +633,7 @@ namespace RollsMary.Settlement.ViewModel {
                 if (param == "Y") {
                     HideColumns = "";
                 } else {
-                    HideColumns = "13,15,17,19,21";
+                    HideColumns = "14,16,18,20,22";
                 }
             }
         }
@@ -647,9 +668,9 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new eCurrLst() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
+                    wFxRate = 1,
                     wFxRateDivide = _data.wFxRateDivideDaily,
-                    wFxRateDaily = _data.wFxRateDaily, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                    wFxRateDaily = 1, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
                 });
