@@ -959,6 +959,7 @@
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetDocument_MarketingRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetLinkEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetProcessEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />

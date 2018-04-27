@@ -1248,7 +1248,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetEAgentMDInfo(pRt.RowID, pRt.AgentCodeIn, pRt.IDNo).ToList();
+                    _rtn = _dc.GetEAgentMDInfo(pRt.RowID, pRt.AgentCodeIn, pRt.IDNo, pRt.IsNew).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
@@ -1406,6 +1406,24 @@ namespace RollsMary.Data.Infos.Marketing {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetLinkEAgentMDResult> SetLinkEAgentMD(SetLinkEAgentMDRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<SetLinkEAgentMDResult> _rtnList = new List<SetLinkEAgentMDResult>();
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.SetLinkEAgentMD(pRt.AgentCodeIn, pRt.IDNo, pRt.bMainCompNo, pRt.TryRun, ref pErrCode, ref pMsg).ToList();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetLinkEAgentMD", _ex);
                 throw new Exception(_ex.Message);
             }
         }

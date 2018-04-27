@@ -765,16 +765,24 @@
                                 Grid.Row="9"
                                 Grid.Column="1"
                                 Style="{StaticResource BorderStyle_Left}">
-                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <TextBox
-                                    x:Name="tbIDNo"
-                                    MaxLength="25"
-                                    Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wIDNo}"
-                                       IsEnabled="{Binding AllowEditIDNo}"
+                                
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox
+                                            x:Name="tbIDNo"
+                                            Style="{StaticResource TextBoxStyle}" Text="{Binding GetEAgentMDInfoRst.wIDNo}"
+                                            IsEnabled="{Binding AllowEditIDNo}"
+                                            Width="480"
                                         >
-                                       
-                                    </TextBox>
-                                </Border>
+                                        </TextBox>
+                                    </Border>
+                                    <Button
+                                        Margin="2,0,0,0"
+                                        Command="{Binding GetAgentMDInfoCommand}"
+                                        Content="{x:Static lang:Lang.btnGetAgentMDInfo}"
+                                        Style="{StaticResource ButtonStyle_Default}"
+                                        IsEnabled="{Binding IsEnableGetAgentMDInfo}" Width="140" />
+                                </StackPanel>
                             </Border>
 
                             <!--證件到期日-->

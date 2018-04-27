@@ -440,5 +440,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocument_Marketing")]
         SetDocument_MarketingRp SetDocument_Marketing(SetDocument_MarketingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetLinkEAgentMD")]
+        SetLinkEAgentMDRp SetLinkEAgentMD(SetLinkEAgentMDRt pRt);
     }
 }
