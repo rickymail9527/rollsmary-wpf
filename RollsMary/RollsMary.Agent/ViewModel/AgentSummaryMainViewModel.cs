@@ -154,7 +154,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public View.AgentSummaryView AgentSummaryView {
             get {
-                if (__agentSummaryView is null) {
+                if (__agentSummaryView == null) {
                     __agentSummaryView = new View.AgentSummaryView();
                 }
 
