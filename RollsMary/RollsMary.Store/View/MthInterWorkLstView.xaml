@@ -289,7 +289,7 @@
                                             <DataTemplate>
                                                 <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
-                                                        <TextBlock Text="{Binding wConfirmBFExpAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="2,5,2,0"
+                                                        <TextBlock Text="{Binding wConfirmBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="2,5,2,0"
                                                    Visibility="{Binding Path=wCanNotEditRecord,Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
@@ -313,7 +313,7 @@
                                             <DataTemplate>
                                                 <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
-                                                        <TextBlock Text="{Binding wConfirmBFExpCardAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="2,5,2,0"
+                                                        <TextBlock Text="{Binding wConfirmBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="2,5,2,0"
                                                    Visibility="{Binding Path=wCanNotEditRecord,Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
