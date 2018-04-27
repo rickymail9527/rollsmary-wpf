@@ -209,6 +209,7 @@
     <Compile Include="Model\Extend\GetMDAgentTransferList_MDDResult.cs" />
     <Compile Include="Model\Flow\FlowChipModel.cs" />
     <Compile Include="Model\DatePickerCalendarControl.cs" />
+    <Compile Include="Model\Flow\FlowEasyBetWalletModel.cs" />
     <Compile Include="Model\IOUCallingListModel.cs" />
     <Compile Include="Model\IVRDirectCallingModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
