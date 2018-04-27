@@ -110,12 +110,6 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ActionBookingRestaurantResultData, ref __actionBookingRestaurantResultData, value); }
         }
 
-        private ActionBookingShowTicketRt __actionBookingShowTicketResultData;
-        public ActionBookingShowTicketRt ActionBookingShowTicketResultData {
-            get { return __actionBookingShowTicketResultData; }
-            set { Set(() => ActionBookingShowTicketResultData, ref __actionBookingShowTicketResultData, value); }
-        }
-
         private ActionBookingTourRt __actionBookingTourResultData;
         public ActionBookingTourRt ActionBookingTourResultData {
             get { return __actionBookingTourResultData; }
@@ -490,19 +484,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ObjBookingResultData, ref __objBookingResultData, value); }
         }
 
-        private GetBookingShowTicketResult __getShowTicketBookingDetailsByPkgIdResult;
-        public GetBookingShowTicketResult GetShowTicketBookingDetailsByPkgIdResult {
-            get {
-                if (__getShowTicketBookingDetailsByPkgIdResult == null) {
-                    __getShowTicketBookingDetailsByPkgIdResult = new GetBookingShowTicketResult();
-                }
-                return __getShowTicketBookingDetailsByPkgIdResult;
-            }
-            set { Set(() => GetShowTicketBookingDetailsByPkgIdResult, ref __getShowTicketBookingDetailsByPkgIdResult, value); }
-        }
-
-        private GetBookingShowTicketResult[] __lstShowTikcetBookingResult;
-        public GetBookingShowTicketResult[] LstShowTikcetBookingResult {
+        private GetBookingShowByTravelPkgRidResult[] __lstShowTikcetBookingResult;
+        public GetBookingShowByTravelPkgRidResult[] LstShowTikcetBookingResult {
             get { return __lstShowTikcetBookingResult; }
             set { Set(() => LstShowTikcetBookingResult, ref __lstShowTikcetBookingResult, value); }
         }
@@ -753,7 +736,7 @@ namespace CRM.Booking.ViewModel {
 
         private ICommand __editShowTicketInfoCmd;
         public ICommand EditShowTicketInfoCmd {
-            get { return __editShowTicketInfoCmd ?? (__editShowTicketInfoCmd = new RelayCommand<object>((param) => EditShowTicketTicket(param))); }
+            get { return __editShowTicketInfoCmd ?? (__editShowTicketInfoCmd = new RelayCommand<GetBookingShowByTravelPkgRidResult>(EditShowTicketTicket)); }
         }
 
         private ICommand __editTourGuideInfoCmd;
@@ -1556,7 +1539,7 @@ namespace CRM.Booking.ViewModel {
                     break;
 
                 case "BOOKINGSHOWTICKETLST":
-                    OnDeleteShowTicketData(pParam.bData as GetBookingShowTicketResult);
+                    OnDeleteShowTicketData(pParam.bData as GetBookingShowByTravelPkgRidResult);
                     break;
 
                 case "LEADINGSERVICELST":
@@ -1803,7 +1786,7 @@ namespace CRM.Booking.ViewModel {
                         GetHeliDetailsByPackageIdRp _heliRp = null;
                         GetBookingAirTicketByTravelPkgRidRp _airTicketRp = null;
                         GetAdditionalExpenseByTravelPkgRidRp _addExpRp = null;
-                        GetBookingShowTicketRp _showTicketRp = null;
+                        GetBookingShowByTravelPkgRidRp _showTicketRp = null;
                         GetRoomBookingLstRp _roomRp = null;
                         GetBookingLeadingRp _leadingRp = null;
                         GetBookingTourDetailsByPackageIdRp _tourRp = null;
@@ -2051,19 +2034,21 @@ namespace CRM.Booking.ViewModel {
                 __airTicketCount = LstAirTicketResult == null ? 0 : LstAirTicketResult.Length;
             }
         }
-        private GetBookingShowTicketRp LoadShowTicketData(long pPackageId) {
-            var _rt = new GetBookingShowTicketRt {
-                pTravelPkgRid = pPackageId,
-                pLangCd = LoginInfo.wUsrSysLang,
+        private GetBookingShowByTravelPkgRidRp LoadShowTicketData(long pTravelPkgRid) {
+            var _rt = new GetBookingShowByTravelPkgRidRt {
+                pTravelPkgRid = pTravelPkgRid,
+                bPageSize = int.MaxValue,
+                bPageNum = 1,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            return pPackageId <= 0 ? null : __repository.GetShowTicketBooking(_rt);
+            return pTravelPkgRid <= 0 ? null : __repository.GetBookingShowByTravelPkgRid(_rt);
         }
-        private void LoadShowTicketDataCallback(GetBookingShowTicketRp _rp, bool pIsFirstLoad = false) {
-            LstShowTikcetBookingResult = new GetBookingShowTicketResult[0];
+        private void LoadShowTicketDataCallback(GetBookingShowByTravelPkgRidRp _rp, bool pIsFirstLoad = false) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 LstShowTikcetBookingResult = _rp.wLst;
             }
+
             if (pIsFirstLoad)
                 __showTicketCount = LstShowTikcetBookingResult == null ? 0 : LstShowTikcetBookingResult.Length;
         }
@@ -2718,7 +2703,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bData = new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp }, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             _param.bPageActionType = "ShowTicketTravelPackage";
             _param.bData = ActionBookingTravelPackageResultData;
-            CreatePopup(typeof(BookingShowTicketInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
+            CreatePopup(typeof(BookingShowTicketDtlView), "", _param, true, ActionType.INSERT, true, false);
             this.LoadShowTicketDataCallback(LoadShowTicketData(ActionBookingTravelPackageResultData.pBookingTravelPackageResult.RowID));
         }
 
@@ -3162,11 +3147,10 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void EditShowTicketTicket(object pRecord) {
-            GetBookingShowTicketResult result = pRecord as GetBookingShowTicketResult;
+        private void EditShowTicketTicket(GetBookingShowByTravelPkgRidResult result) {
             ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             _param.bPageActionType = "ShowTicketTravelPackage";
-            CreatePopup(typeof(BookingShowTicketInfoDtlView), "", _param, true, ActionType.UPDATE);
+            CreatePopup(typeof(BookingShowTicketDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
                 this.LoadShowTicketDataCallback(LoadShowTicketData(BookingTravelPackageResultData.RowID));
             }
@@ -3914,28 +3898,17 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        private void OnDeleteShowTicketData(GetBookingShowTicketResult pRecord) {
+        private void OnDeleteShowTicketData(GetBookingShowByTravelPkgRidResult result) {
             this.IsBusy = true;
             try {
-                GetBookingShowTicketResult result = pRecord;
-                ActionBookingShowTicketRt _rt = new ActionBookingShowTicketRt();
-                ActionBookingShowTicketResultData = new ActionBookingShowTicketRt() { bIp = LoginInfo.wCurrentIp };
-                ActionBookingShowTicketResultData.pBookingShowTicketResult = new GetBookingShowTicketResult();
-                ActionBookingShowTicketResultData.pBookingResult = new SetBookingResult {
-                    RowID = result.wBookingRid,
-                    wCancelBy = base.UpdateUserRid ?? 0,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wBookingStatus = "DL"
+                var _rt = new ActionBookingShowTicketRt {
+                    bActionType = 'D',
+                    bNonceToken = __nonceGuid,
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
                 };
-
-                SetShowTicketBookingDetails(result);
-                SetBookingShowTicketActivityLogForDelete(result);
-
-                _rt.pResult = ActionBookingShowTicketResultData;
-                _rt.bActionType = 'D';
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bNonceToken = __nonceGuid;
-                _rt.bIp = LoginInfo.wCurrentIp;
+                _rt.pBookingResult = SetBookingResult(result);
+                _rt.pBookingShowResult = SetBookingShowResult(result);
 
                 ActionBookingShowTicketRp _rp = __repository.ActionBookingShowTicket(_rt, ActionType.DELETE);
                 if (!_rp.msg.Equals("OK")) {
@@ -4148,8 +4121,8 @@ namespace CRM.Booking.ViewModel {
         private SetBookingResult SetBookingResult(GetBookingAirTicketByTravelPkgRidResult result) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
+                wCancelBy = base.UpdateUserRid ?? 0,
                 wUpdBy = base.UpdateUserRid ?? 0,
-                wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(),
                 wBookingStatus = "DL"
             };
         }
@@ -4396,24 +4369,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SetBookingShowTicketActivityLogForDelete(GetBookingShowTicketResult result) {
-            if (result == null) {
-                return;
-            }
-            string wCategory = string.Empty;
-            if (SysInfo.mCRMDBLookup?.Count > 0) {
-                foreach (var item in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "BOOKING_CATEGORY")) {
-                    if (item.wTitle.ToUpper().Equals("SHOW TICKET")) {
-                        wCategory = item.wCode;
-                        break;
-                    }
-                }
-            }
-            if (string.IsNullOrEmpty(wCategory)) {
-                wCategory = "SHOW TICKET";
-            }
-        }
-
         private void SetBookingTravelPackage(GetBookingTravelPackageResult result) {
             if (result != null) {
                 ActionBookingTravelPackageResultData.pBookingTravelPackageResult.RowID = result.RowID;
@@ -4597,34 +4552,29 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SetShowTicketBookingDetails(GetBookingShowTicketResult result) {
-            if (result != null) {
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.RowID = result.RowID;
+        private SetBookingResult SetBookingResult(GetBookingShowByTravelPkgRidResult result) {
+            return result == null ? null : new SetBookingResult {
+                RowID = result.wBookingRid,
+                wCancelBy = base.UpdateUserRid ?? 0,
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wBookingStatus = "DL"
+            };
+        }
 
-                if (!string.IsNullOrEmpty(result.wBookingStatus) && result.wBookingStatus.ToLower().Equals("c")) {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "RF";
-                } else {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "CL";
-                }
-                //ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdBy = (Int64)LoginInfo.wUserRid;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
-
-                if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wUseBlackCard == '\0') {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wUseBlackCard = 'F';
-                }
-                if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wStatus == '\0') {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wStatus = 'T';
-                }
-                if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wHaveTicket == '\0') {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wHaveTicket = 'N';
-                }
-                if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wScalpedTicket == '\0') {
-                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wScalpedTicket = 'N';
-                }
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = DateTime.Now;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = RollsMary.Share.Utils.Now;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
-            }
+        private GetBookingShowResult SetBookingShowResult(GetBookingShowByTravelPkgRidResult result) {
+            return result == null ? null : new GetBookingShowResult {
+                RowID = result.RowID,
+                wBookingRid = result.wBookingRid,
+                wBookingStatus = string.Compare(result.wBookingStatus, "C", true) == 0 ? "RF" : "CL",
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
+                wUseBlackCard = 'N',
+                wStatus = 'T',
+                wHaveTicket = 'N',
+                wOtherName = string.Empty,
+                wScalpedTicket = 'N',
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdDt = RollsMary.Share.Utils.Now
+            };
         }
 
         private void SetTourGuideActivityLogForDelete(GetBookingTourDetailsByPackageIdResult result) {

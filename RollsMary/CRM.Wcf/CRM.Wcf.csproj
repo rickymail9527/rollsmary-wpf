@@ -107,6 +107,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingHotelByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingPrivatePlaneLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingShowByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingTravelPackageLstRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionBookingTravelPackageRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionBookingVisaRp.cs" />
@@ -221,9 +222,8 @@
     <Compile Include="ResponseModels\Booking\GetServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Booking\GetServiceCoutnerListByHotelRp.cs" />
     <Compile Include="ResponseModels\Booking\GetShowRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetShowTicketBookingDetailsByPkgIdRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetBookingShowTicketRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetBookingShowTicketLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingShowByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingShowLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetShowTicketPriceByBookingShowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetSpaListRp.cs" />
     <Compile Include="ResponseModels\Booking\GetTicketCollectionRp.cs" />

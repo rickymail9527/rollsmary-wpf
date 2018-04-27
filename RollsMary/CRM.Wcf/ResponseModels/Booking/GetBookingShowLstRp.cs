@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
-
     [DataContract]
-    public class SetRoomBookingDetailsRp : BaseListRp {
+    public class GetBookingShowLstRp : BaseListRp {
         [DataMember]
-        public List<SetRoomBookingDetailsResult> wLst { get; set; }
+        public List<GetBookingShowLstResult> wLst { get; set; }
     }
 }

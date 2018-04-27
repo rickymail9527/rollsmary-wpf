@@ -629,7 +629,7 @@ namespace CRM.Share.ViewModel {
                         break;
                     //表演門票預訂  RefNo like 'S%'
                     case "showticket":
-                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", rowId);
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", rowId);
                         break;
                     //導遊預訂  RefNo like 'G%'
                     case "tour":

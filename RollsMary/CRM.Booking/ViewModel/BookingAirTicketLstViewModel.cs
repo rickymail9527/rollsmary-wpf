@@ -44,6 +44,8 @@ namespace CRM.Booking.ViewModel {
         #endregion CLEANUP
 
         #region PRIVATE VARIABLES
+        private IBookingRepository __repository;
+
         private long? __arrivalAirportRidKey = 0;
         private long? __departureAirportRidKey = 0;
         private long? __travelAgencyRidKey = 0;
@@ -61,7 +63,6 @@ namespace CRM.Booking.ViewModel {
         private DateTime? __fromDebitDtKey = DateTime.MinValue;
         private DateTime? __takeOffDtKey;
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
-        private IBookingRepository __repository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
         private List<MultipleSelection<string>> __bookingStatusXMLKeys;
@@ -147,10 +148,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
+        private ObservableCollection<Option> __bookingStatusLst;
         public ObservableCollection<Option> BookingStatusLst {
-            get { return __statusLst; }
-            set { Set(() => BookingStatusLst, ref __statusLst, value); }
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -247,7 +248,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_ResetCommand() {
-            SearchPanelVM?.Reset();
+            SearchPanelVM.Reset();
 
             this.ResetCustomQuery();
             this.SetDateCustomQuery();

@@ -269,7 +269,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     break;
                 //表演門票預訂  RefNo like 'S%'
                 case "showticket":
-                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", pBookingRid);
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", pBookingRid);
                     break;
                 //導遊預訂  RefNo like 'G%'
                 case "tour":

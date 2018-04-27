@@ -26,13 +26,18 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShowTicketBooking")]
-        GetBookingShowTicketRp GetShowTicketBooking(GetBookingShowTicketRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingShowByBookingRid")]
+        GetBookingShowByBookingRidRp GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShowTicketBookingLst")]
-        GetBookingShowTicketLstRp GetShowTicketBookingLst(GetBookingShowTicketLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingShowByTravelPkgRid")]
+        GetBookingShowByTravelPkgRidRp GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingShowLst")]
+        GetBookingShowLstRp GetBookingShowLst(GetBookingShowLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -627,11 +632,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetHeliDetailsByPackageId")]
         GetHeliDetailsByPackageIdRp GetHeliDetailsByPackageId(GetHeliDetailsByPackageIdRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShowTicketBookingDetailsByPkgId")]
-        GetShowTicketBookingDetailsByPkgIdRp GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

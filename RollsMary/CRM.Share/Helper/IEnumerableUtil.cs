@@ -33,6 +33,10 @@ namespace CRM {
             return source;
         }
 
+        public static T To<TSource, T>(this TSource source, Func<TSource, T> predicate) {
+            return predicate.Invoke(source);
+        }
+
         public static bool IsGenericList(this object obj) {
             return obj is IList && obj.GetType().IsGenericType && obj.GetType().GetGenericTypeDefinition().IsAssignableFrom(typeof(List<>));
         }

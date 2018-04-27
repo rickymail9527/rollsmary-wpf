@@ -1007,11 +1007,13 @@ namespace CRM.Booking.ViewModel {
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
+        public override async void Run_SaveCommand() {
             if (BookingResult != null && BookingFerryResult != null && !this.IsBusy) {
-                this.SaveBookingResult(base.UpdateUserRid.GetValueOrDefault(0));
-
-                base.Run_SaveCommand();
+                var hasError = await this.SaveBookingResult(base.UpdateUserRid.GetValueOrDefault(0));
+                if (!hasError) {
+                    this.PreCheckUpdateActionBar();
+                    base.Run_SaveCommand();
+                }
             }
         }
 
@@ -1030,7 +1032,7 @@ namespace CRM.Booking.ViewModel {
             this.UpdatePassengerStatus(BookingFerryResult.wBookingStatus);
         }
 
-        public override void Run_UnqualifiedCommand() {
+        public override async void Run_UnqualifiedCommand() {
             if (this.BookingFerryResult?.wBookingRid > 0) {
                 var _result = new GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
@@ -1060,7 +1062,11 @@ namespace CRM.Booking.ViewModel {
                         // Update this.BookingResult
                         this.SetBookingResult();
                         // Save UQ Result
-                        this.SaveBookingResult(_result.wUpdBy);
+                        var hasError = await this.SaveBookingResult(_result.wUpdBy);
+                        if (!hasError) {
+                            this.PreCheckUpdateActionBar();
+                            base.Run_SaveCommand();
+                        }
                     }
                 }
             }
@@ -1153,39 +1159,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override async void Run_DelCommand() {
-            try {
-                // 檢查是否輸入經手人
-                long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
-                if (_wUpdBy <= 0)
-                    throw new ArgumentException(Lang.global_msgMissActionCode);
-
-                this.IsBusy = true;
-
-                var result = __oldBookingFerryResult;
-
-                var _rt = new ActionBookingFerryRt() {
-                    bActionType = 'D',
-                    bNonceToken = __nonceGuid,
-                    bMainCompNo = LoginInfo.wCompMainNo,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
-                _rt.pBookingFerryResult = SetBookingFerryResult(result, _wUpdBy);
-                _rt.pAllotmentTicketResult = await LoadAllotmentTicket(result, _wUpdBy);
-                _rt.pVoucherResult = null; // 傳空值，刪除所有使用的消費券
-                _rt.pAdditionalExpenses = null; // 大單不影響小單，【其他消費】不需要傳值
-
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
-                if (_rp.msg != "OK") {
-                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", _rp.msg));
-                } else {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", e.Message));
-            } finally {
-                this.IsBusy = false;
+            var hasError = await this.DeleteBookingResult();
+            if (!hasError) {
+                base.Run_DelCommand();
+                base.Run_CloseCommand();
             }
         }
 
@@ -2454,123 +2431,129 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region Save Booking
-        private async void SaveBookingResult(long pUpdBy) {
-            try {
-                // 如果沒有經手人，拋出異常
-                if (pUpdBy <= 0)
-                    throw new ArgumentException(Lang.global_msgMissActionCode);
+        private async Task<bool> SaveBookingResult(long pUpdBy) {
+            bool hasError = true;
 
-                this.IsBusy = true;
+            if (!this.IsBusy) {
+                try {
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                if (string.IsNullOrWhiteSpace(BookingFerryResult.wBookingStatus))
-                    BookingFerryResult.wBookingStatus = "P";
+                    this.IsBusy = true;
 
-                var _rt = new ActionBookingFerryRt {
-                    bActionType = ParamIn.bActionType.ToString()[0],
-                    bNonceToken = __nonceGuid,
-                    bMainCompNo = LoginInfo.wCompMainNo,
-                    bIp = LoginInfo.wCurrentIp
-                };
+                    if (string.IsNullOrWhiteSpace(BookingFerryResult.wBookingStatus))
+                        BookingFerryResult.wBookingStatus = "P";
 
-                _rt.pBookingResult = this.SetBookingResult(BookingFerryResult.wBookingStatus, pUpdBy);
-                _rt.pBookingFerryResult = this.SetBookingFerryResult(BookingFerryResult.wBookingStatus, pUpdBy);
-                _rt.pTicketCollectionResult = this.SetTicketCollectionResult(BookingResult.RowID, pUpdBy);
-                _rt.pAllotmentTicketResult = this.SetTicketAllotmentResult(_rt.pBookingFerryResult.wBookingStatus, pUpdBy);
-                _rt.pVoucherResult = this.SetVoucherResult(_rt.pBookingFerryResult.wBookingStatus, pUpdBy);
-                _rt.pPassengerDetailsResult = this.SetPassengerResult(pUpdBy);
-                _rt.pSetPassengerTravelDocResult = this.SetPassengerTravelDocResult(pUpdBy);
+                    var _rt = new ActionBookingFerryRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bNonceToken = __nonceGuid,
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
 
-                //获取扣數櫃台的貨幣
-                _rt.pBookingFerryResult.wCurrCode = this.GetDebitCounterCurrrCode(_rt.pBookingResult.wDebitCounterRid);
+                    _rt.pBookingResult = this.SetBookingResult(BookingFerryResult.wBookingStatus, pUpdBy);
+                    _rt.pBookingFerryResult = this.SetBookingFerryResult(BookingFerryResult.wBookingStatus, pUpdBy);
+                    _rt.pTicketCollectionResult = this.SetTicketCollectionResult(BookingResult.RowID, pUpdBy);
+                    _rt.pAllotmentTicketResult = this.SetTicketAllotmentResult(_rt.pBookingFerryResult.wBookingStatus, pUpdBy);
+                    _rt.pVoucherResult = this.SetVoucherResult(_rt.pBookingFerryResult.wBookingStatus, pUpdBy);
+                    _rt.pPassengerDetailsResult = this.SetPassengerResult(pUpdBy);
+                    _rt.pSetPassengerTravelDocResult = this.SetPassengerTravelDocResult(pUpdBy);
 
-                //datime 转string 转到WCF 解决时区
-                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
-                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
-                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
-                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
-                _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
-                _rt.pBookingFerryResult.wDepartDtStr = _rt.pBookingFerryResult.wDepartDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
-                _rt.pTicketCollectionResult.wCollDateTime = _rt.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                    //获取扣數櫃台的貨幣
+                    _rt.pBookingFerryResult.wCurrCode = this.GetDebitCounterCurrrCode(_rt.pBookingResult.wDebitCounterRid);
 
-                this.SetDefualtValue(_rt);
+                    //datime 转string 转到WCF 解决时区
+                    _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                    _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                    _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                    _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                    _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                    _rt.pBookingFerryResult.wDepartDtStr = _rt.pBookingFerryResult.wDepartDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+                    _rt.pTicketCollectionResult.wCollDateTime = _rt.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ParamIn.bActionType));
-                if (_rp.msg != "OK") {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
-                    long pBookingRid = _rp.wBookingId;
+                    this.SetDefualtValue(_rt);
 
-                    if (pBookingRid > 0) {//For Insert case need to update the bookingid values, while updating it is not required
-                        IsInitState = true;
+                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ParamIn.bActionType));
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
+                    } else {
+                        hasError = false;
 
-                        await this.LoadData(pBookingRid);
-                        await UpdateBookingData();
+                        long pBookingRid = _rp.wBookingId;
 
-                        PaymentMethod = BookingFerryResult.wPaymentMethod;
+                        if (pBookingRid > 0) {//For Insert case need to update the bookingid values, while updating it is not required
+                            IsInitState = true;
 
-                        IsVisAddMode = Visibility.Visible;
-                        TaskSheetLstRt.pRelatedRid = pBookingRid;
-                        TaskSheetLstRt.pRelatedType = "eBooking";
+                            await this.LoadData(pBookingRid);
+                            await UpdateBookingData();
 
-                        //Related Booking
-                        GetDocumentByRefTableRt.pRefRID = pBookingRid;
-                        GetDocumentByRefTableRt.pRefTable = "eBooking";
+                            PaymentMethod = BookingFerryResult.wPaymentMethod;
 
-                        // Booking Related Expenses Transaction
-                        UcBookingRelatedExpTranVM.BookingRid = pBookingRid;
-                        UcBookingRelatedExpTranVM.LangCd = LoginInfo.wUsrSysLang;
-                        UcBookingRelatedExpTranVM.Status = 'A';
-                        UcBookingRelatedExpTranVM.LoadData();
+                            IsVisAddMode = Visibility.Visible;
+                            TaskSheetLstRt.pRelatedRid = pBookingRid;
+                            TaskSheetLstRt.pRelatedType = "eBooking";
 
-                        UcCashTransferVM.BookingRid = pBookingRid;
-                        await UcCashTransferVM.LoadData();
+                            //Related Booking
+                            GetDocumentByRefTableRt.pRefRID = pBookingRid;
+                            GetDocumentByRefTableRt.pRefTable = "eBooking";
 
-                        KeepOldBookingResult();
-                        KeepOldBookingFerryResult();
+                            // Booking Related Expenses Transaction
+                            UcBookingRelatedExpTranVM.BookingRid = pBookingRid;
+                            UcBookingRelatedExpTranVM.LangCd = LoginInfo.wUsrSysLang;
+                            UcBookingRelatedExpTranVM.Status = 'A';
+                            UcBookingRelatedExpTranVM.LoadData();
 
-                        PreCheckUpdateActionBar();
+                            UcCashTransferVM.BookingRid = pBookingRid;
+                            await UcCashTransferVM.LoadData();
 
-                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                            KeepOldBookingResult();
+                            KeepOldBookingFerryResult();
 
-                        if (ParamIn.bActionType == ActionType.INSERT)
-                            ParamIn.bActionType = ActionType.UPDATE;
+                            ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-                        this.IsInitState = false;
-                        this.IsDirty = false;
+                            if (ParamIn.bActionType == ActionType.INSERT)
+                                ParamIn.bActionType = ActionType.UPDATE;
 
-                        // Send SMS
-                        //----------------------------------------------------------
-                        if (__originalBookingStatus != BookingFerryResult.wBookingStatus &&
-                             TicketCollectionResult.wIsCollected != "true" &&
-                             (BookingFerryResult.wBookingStatus == "C" || BookingFerryResult.wBookingStatus == "RF")) {
-                            string _smsTemplateType = "";
-                            if (BookingFerryResult.wBookingStatus == "C") {
-                                _smsTemplateType = SMSTemplateType.SMS_CRM_FERRYBOOKING;
-                            } else if (BookingFerryResult.wBookingStatus == "RF") {
-                                _smsTemplateType = SMSTemplateType.SMS_CRM_FERRYBOOKING_CANCEL;
+                            this.IsInitState = false;
+                            this.IsDirty = false;
+
+                            // Send SMS
+                            //----------------------------------------------------------
+                            if (__originalBookingStatus != BookingFerryResult.wBookingStatus &&
+                                 TicketCollectionResult.wIsCollected != "true" &&
+                                 (BookingFerryResult.wBookingStatus == "C" || BookingFerryResult.wBookingStatus == "RF")) {
+                                string _smsTemplateType = "";
+                                if (BookingFerryResult.wBookingStatus == "C") {
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_FERRYBOOKING;
+                                } else if (BookingFerryResult.wBookingStatus == "RF") {
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_FERRYBOOKING_CANCEL;
+                                }
+
+                                try {
+                                    CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                                        bPageActionType = _smsTemplateType,
+                                        bRowID = pBookingRid,
+                                        bRefNo = "SMS_CRM_FERRYBOOKING",
+                                        bGuid = __nonceGuid
+                                    }, true);
+
+                                    __originalBookingStatus = BookingFerryResult.wBookingStatus;
+                                } catch (Exception ex) {
+                                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
+                                }
+                                //------------------------------------
                             }
-
-                            try {
-                                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                                    bPageActionType = _smsTemplateType,
-                                    bRowID = pBookingRid,
-                                    bRefNo = "SMS_CRM_FERRYBOOKING",
-                                    bGuid = __nonceGuid
-                                }, true);
-
-                                __originalBookingStatus = BookingFerryResult.wBookingStatus;
-                            } catch (Exception ex) {
-                                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
-                            }
-                            //------------------------------------
                         }
                     }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), ex.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
+
+            return hasError;
         }
 
         private SetBookingResult SetBookingResult(string pBookingStatus, long pUpdBy) {
@@ -2730,8 +2713,49 @@ namespace CRM.Booking.ViewModel {
                 rt.pBookingFerryResult.wPaymentMethod = rt.pBookingFerryResult.wPaymentMethod ?? "DA";
             }
         }
+        #endregion
 
-        #region Delete
+        #region Delete Booking
+        private async Task<bool> DeleteBookingResult() {
+            var hasError = true;
+
+            try {
+                // 檢查是否輸入經手人
+                long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                if (_wUpdBy <= 0)
+                    throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                this.IsBusy = true;
+
+                var result = __oldBookingFerryResult;
+
+                var _rt = new ActionBookingFerryRt() {
+                    bActionType = 'D',
+                    bNonceToken = __nonceGuid,
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                _rt.pBookingFerryResult = SetBookingFerryResult(result, _wUpdBy);
+                _rt.pAllotmentTicketResult = await LoadAllotmentTicket(result, _wUpdBy);
+                _rt.pVoucherResult = null; // 傳空值，刪除所有使用的消費券
+                _rt.pAdditionalExpenses = null; // 大單不影響小單，【其他消費】不需要傳值
+
+                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", _rp.msg));
+                } else {
+                    hasError = false;
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", e.Message));
+            } finally {
+                this.IsBusy = false;
+            }
+
+            return hasError;
+        }
+
         private SetBookingResult SetBookingResult(GetBookingFerryByBookingRidResult result, long pUpdBy) {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
@@ -2764,7 +2788,6 @@ namespace CRM.Booking.ViewModel {
                 wUpdBy = pUpdBy
             }).ToArray();
         }
-        #endregion
         #endregion
 
         #region Copy Booking
