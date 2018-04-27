@@ -177,7 +177,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public View.CRMDashboardView CRMDashboardView {
             get {
-                if (__CRMDashboardView is null && VisSwitchPageBtn) {
+                if (__CRMDashboardView == null && VisSwitchPageBtn) {
                     __CRMDashboardView = new View.CRMDashboardView();
                 }
 
