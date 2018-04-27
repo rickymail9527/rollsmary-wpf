@@ -67480,6 +67480,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣減欠費HKD.
+        /// </summary>
+        public static string wChargeBFExpAmount {
+            get {
+                return ResourceManager.GetString("wChargeBFExpAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 扣減卡欠費HKD.
+        /// </summary>
+        public static string wChargeBFExpCardAmount {
+            get {
+                return ResourceManager.GetString("wChargeBFExpCardAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包機金額.
         /// </summary>
         public static string wCharteredAmount {
@@ -68277,6 +68295,24 @@ namespace RollsMary.Share.Resources {
         public static string wConditionTypeNormal {
             get {
                 return ResourceManager.GetString("wConditionTypeNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 確認欠費HKD(萬).
+        /// </summary>
+        public static string wConfirmBFExpAmount {
+            get {
+                return ResourceManager.GetString("wConfirmBFExpAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 確認卡欠費HKD(萬).
+        /// </summary>
+        public static string wConfirmBFExpCardAmount {
+            get {
+                return ResourceManager.GetString("wConfirmBFExpCardAmount", resourceCulture);
             }
         }
         
@@ -74860,6 +74896,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 前累欠費HKD.
+        /// </summary>
+        public static string wOrgBFExpAmount {
+            get {
+                return ResourceManager.GetString("wOrgBFExpAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 前累卡欠費HKD.
+        /// </summary>
+        public static string wOrgBFExpCardAmount {
+            get {
+                return ResourceManager.GetString("wOrgBFExpCardAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原單日期.
         /// </summary>
         public static string wOrgDate {
@@ -75954,6 +76008,24 @@ namespace RollsMary.Share.Resources {
         public static string wReal {
             get {
                 return ResourceManager.GetString("wReal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尚餘欠費HKD(萬).
+        /// </summary>
+        public static string wRealBFExpAmount {
+            get {
+                return ResourceManager.GetString("wRealBFExpAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尚餘卡欠費HKD(萬).
+        /// </summary>
+        public static string wRealBFExpCardAmount {
+            get {
+                return ResourceManager.GetString("wRealBFExpCardAmount", resourceCulture);
             }
         }
         
@@ -79738,6 +79810,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總扣減欠費(港幣)(萬).
+        /// </summary>
+        public static string wTotalChargeBFExp {
+            get {
+                return ResourceManager.GetString("wTotalChargeBFExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總扣減卡欠費(港幣)(萬).
+        /// </summary>
+        public static string wTotalChargeBFExpCard {
+            get {
+                return ResourceManager.GetString("wTotalChargeBFExpCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總成本.
         /// </summary>
         public static string wTotalCost {
@@ -79851,6 +79941,24 @@ namespace RollsMary.Share.Resources {
         public static string wTotalPrice {
             get {
                 return ResourceManager.GetString("wTotalPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總尚餘欠費(港幣)(萬).
+        /// </summary>
+        public static string wTotalRealBFExp {
+            get {
+                return ResourceManager.GetString("wTotalRealBFExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總尚餘卡欠費(港幣)(萬).
+        /// </summary>
+        public static string wTotalRealBFExpCard {
+            get {
+                return ResourceManager.GetString("wTotalRealBFExpCard", resourceCulture);
             }
         }
         
