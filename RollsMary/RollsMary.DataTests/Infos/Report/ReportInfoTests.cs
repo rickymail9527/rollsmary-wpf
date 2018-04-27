@@ -5638,26 +5638,6 @@ namespace RollsMary.Data.Infos.Tests {
         }
 
         [Test()]
-        public void GetRptAccountingSharedItemTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptAccountingSharedItem").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
-
-
-
-                ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRptAccountingSharedItemResult> _rtnList = __info.GetRptAccountingSharedItem(rt.pYearMth, rt.pLocationGrp).ToList();
-
-                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-            }
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        }
-
-        [Test()]
         public void GetRptAccountingIncomeTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptAccountingIncome").ToList();
 
