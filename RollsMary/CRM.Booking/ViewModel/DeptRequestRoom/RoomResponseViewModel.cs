@@ -332,7 +332,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public async void LoadLastMessage(string requestno) {
             var xmpp = XMPPChatService.GetSingleton();
-            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(XMPPHelper.GetRoomStr("roomchat_" + requestno)));
+            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + requestno)));
             if (msg != null) {
                 var dept = "";
                 var userid = "";

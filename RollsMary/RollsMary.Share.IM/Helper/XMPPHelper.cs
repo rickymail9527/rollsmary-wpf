@@ -19,6 +19,7 @@ namespace RollsMary.Share.IM.Helper {
         /// 默認登錄密碼
         /// </summary>
         public static readonly string LoginKey = "123456";
+        public static readonly string RoomId_Prefix = "roomchat_";
         public static int Port {
             get { return __port; }
         }

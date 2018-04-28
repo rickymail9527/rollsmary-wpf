@@ -1,4 +1,5 @@
 ﻿using CRM.Data.DataContext;
+using CRM.Data.DataContext.IMChatDataContext;
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.IM;
 using System;
@@ -58,6 +59,75 @@ namespace CRM.Data.Infos.IM {
                 throw new Exception(_ex.Message);
             }
 
+        }
+
+        public int GetUnreadMessageCount(GetUnreadMessageCountRt pRt, ref string pMsg) {
+            int _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
+                    var totalMsgCount = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId
+                                            && !readMsgIDs.Contains(x.messageID ?? 0)
+                                            && !x.fromJID.StartsWith(pRt.pUserId)).Count();
+                    _rtn = totalMsgCount;
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUnreadMessageCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public void SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt, ref string pMsg) {
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    var msgIDs = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId && !x.fromJID.StartsWith(pRt.pUserId)).Select(x => x.messageID);
+
+                    var objs = new List<ofUserReadMessage>();
+                    foreach (var id in msgIDs) {
+                        objs.Add(new ofUserReadMessage() { userID = pRt.pUserRid, requestRID = pRt.pRequestRid, messageID = id ?? 0 });
+                    }
+                    _dc.ofUserReadMessages.InsertAllOnSubmit(objs);
+                    _dc.SubmitChanges();
+
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUserReadMessageByRoomId", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetUserReadMessage(SetUserReadMessageRt pRt, ref string pMsg) {
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.ofUserReadMessages.InsertAllOnSubmit(pRt.pLst);
+                    _dc.SubmitChanges();
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUserReadMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<ofUserReadMessage> GetUserReadMessage(GetUserReadMessageRt pRt, ref string pMsg) {
+            List<ofUserReadMessage> _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).ToList();
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUserReadMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }
