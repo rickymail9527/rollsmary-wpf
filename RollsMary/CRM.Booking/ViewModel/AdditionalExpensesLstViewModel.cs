@@ -757,13 +757,6 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
             }
         }
-
-        private void SetDateCustomQuery() {
-            if (SearchPanelVM.SelectedItem?.Key == "ADDITIONALEXPENSESLST_TODAY") {
-                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-            }
-        }
         #region Custom Query
         private void ResetCustomQuery() {
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetAdditionalExpenseLstResult));
