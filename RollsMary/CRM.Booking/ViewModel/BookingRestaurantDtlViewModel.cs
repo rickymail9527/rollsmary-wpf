@@ -1027,6 +1027,7 @@ namespace CRM.Booking.ViewModel {
                 UcAdditionalExpensesLstVM.AdditionalExpensesList = addExpLst;
             }
 
+            SetAdditionalFee();
             ShowAddionalExpInProgressMsg();
         }
         private async Task<AdditionalExpenseServiceCounter> LoadAdditionalExpenseServiceCounterData(long pBookingRefRid) {
@@ -1710,7 +1711,6 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             } else {
                 this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid)));
-                SetAdditionalFee();
             }
         }
 

@@ -2,13 +2,13 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.IM.Helper;
-using CRM.IM.Service;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -332,7 +332,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public async void LoadLastMessage(string requestno) {
             var xmpp = XMPPChatService.GetSingleton();
-            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(XMPPHelper.GetRoomStr("roomchat_" + requestno)));
+            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + requestno)));
             if (msg != null) {
                 var dept = "";
                 var userid = "";

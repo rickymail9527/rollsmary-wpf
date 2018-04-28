@@ -243,6 +243,8 @@ namespace CRM.Booking.ViewModel {
             #endregion Custom Query
             this.SetDateCustomQuery();
 
+            this.SetDateCustomQuery();
+
         }
 
         public override void Run_SearchCommand() {

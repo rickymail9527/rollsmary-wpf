@@ -334,7 +334,11 @@
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetUnreadMessageCountRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
+    <Compile Include="RequestModels\IM\GetUserReadMessageRt.cs" />
+    <Compile Include="RequestModels\IM\SetUserReadMessageByRoomIdRt.cs" />
+    <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockMovementRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />

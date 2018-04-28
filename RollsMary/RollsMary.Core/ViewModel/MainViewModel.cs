@@ -1,7 +1,4 @@
 ﻿using ApplicationInstance.Messaging;
-using CRM.IM.Model;
-using CRM.IM.Service;
-using CRM.IM.View;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Ioc;
 using GalaSoft.MvvmLight.Messaging;
@@ -24,6 +21,8 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 
 using RollsMary.Share.Helpers.CardReader;
+using RollsMary.Share.IM.Service;
+using RollsMary.Share.IM.View;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -243,15 +242,15 @@ namespace RollsMary.Core.ViewModel {
             });
         }
 
-        private void Xmpp_NewMessage(User arg1, string arg2) {
-            //CreatePopup(typeof(ProfileView),
-            //    "",
-            //    new ModelBase() { bFunctionCd = ViewModelCode.PROFILE },
-            //    true,
-            //    ActionType.EDIT,
-            //    true
-            //    );
-        }
+        //private void Xmpp_NewMessage(User arg1, string arg2) {
+        //    //CreatePopup(typeof(ProfileView),
+        //    //    "",
+        //    //    new ModelBase() { bFunctionCd = ViewModelCode.PROFILE },
+        //    //    true,
+        //    //    ActionType.EDIT,
+        //    //    true
+        //    //    );
+        //}
         private WeChatWindow wechat;
         private void Xmpp_NewInvitation(string subject) {
             if (wechat == null) {
@@ -272,9 +271,9 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-        private void Xmpp_NewGroupChatMessage(User user, string message) {
-            //throw new NotImplementedException();
-        }
+        //private void Xmpp_NewGroupChatMessage(User user, string message) {
+        //    //throw new NotImplementedException();
+        //}
 
         private List<DynamicUC> __agentsummarypool = new List<DynamicUC>();
 

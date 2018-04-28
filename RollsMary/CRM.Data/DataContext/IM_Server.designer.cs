@@ -9,7 +9,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace CRM.Data.DataContext
+namespace CRM.Data.DataContext.IMChatDataContext
 {
 	using System.Data.Linq;
 	using System.Data.Linq.Mapping;
@@ -30,6 +30,9 @@ namespace CRM.Data.DataContext
 		
     #region Extensibility Method Definitions
     partial void OnCreated();
+    partial void InsertofUserReadMessage(ofUserReadMessage instance);
+    partial void UpdateofUserReadMessage(ofUserReadMessage instance);
+    partial void DeleteofUserReadMessage(ofUserReadMessage instance);
     #endregion
 		
 		public IM_ServerDataContext() : 
@@ -67,6 +70,14 @@ namespace CRM.Data.DataContext
 			get
 			{
 				return this.GetTable<ofMessageArchive>();
+			}
+		}
+		
+		public System.Data.Linq.Table<ofUserReadMessage> ofUserReadMessages
+		{
+			get
+			{
+				return this.GetTable<ofUserReadMessage>();
 			}
 		}
 	}
@@ -238,6 +249,140 @@ namespace CRM.Data.DataContext
 				{
 					this._body = value;
 				}
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ofUserReadMessage")]
+	public partial class ofUserReadMessage : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private long _rowID;
+		
+		private long _userID;
+		
+		private long _requestRID;
+		
+		private long _messageID;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnrowIDChanging(long value);
+    partial void OnrowIDChanged();
+    partial void OnuserIDChanging(long value);
+    partial void OnuserIDChanged();
+    partial void OnrequestRIDChanging(long value);
+    partial void OnrequestRIDChanged();
+    partial void OnmessageIDChanging(long value);
+    partial void OnmessageIDChanged();
+    #endregion
+		
+		public ofUserReadMessage()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rowID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public long rowID
+		{
+			get
+			{
+				return this._rowID;
+			}
+			set
+			{
+				if ((this._rowID != value))
+				{
+					this.OnrowIDChanging(value);
+					this.SendPropertyChanging();
+					this._rowID = value;
+					this.SendPropertyChanged("rowID");
+					this.OnrowIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_userID", DbType="BigInt NOT NULL")]
+		public long userID
+		{
+			get
+			{
+				return this._userID;
+			}
+			set
+			{
+				if ((this._userID != value))
+				{
+					this.OnuserIDChanging(value);
+					this.SendPropertyChanging();
+					this._userID = value;
+					this.SendPropertyChanged("userID");
+					this.OnuserIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_requestRID", DbType="BigInt NOT NULL")]
+		public long requestRID
+		{
+			get
+			{
+				return this._requestRID;
+			}
+			set
+			{
+				if ((this._requestRID != value))
+				{
+					this.OnrequestRIDChanging(value);
+					this.SendPropertyChanging();
+					this._requestRID = value;
+					this.SendPropertyChanged("requestRID");
+					this.OnrequestRIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_messageID", DbType="BigInt NOT NULL")]
+		public long messageID
+		{
+			get
+			{
+				return this._messageID;
+			}
+			set
+			{
+				if ((this._messageID != value))
+				{
+					this.OnmessageIDChanging(value);
+					this.SendPropertyChanging();
+					this._messageID = value;
+					this.SendPropertyChanged("messageID");
+					this.OnmessageIDChanged();
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
 	}

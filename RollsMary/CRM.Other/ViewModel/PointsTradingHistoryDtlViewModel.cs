@@ -408,7 +408,7 @@ namespace CRM.Other.ViewModel {
                 _lst[0] = PointsTradingHistoryResult;
                 _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
-                SetPointsTradingHistoryRp _rp = __repository.SetPointsTradingHistory(_rt, ParamIn.bActionType);
+                SetPointsTradingHistoryRp _rp = await Task.Factory.StartNew(() => __repository.SetPointsTradingHistory(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading History Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -416,10 +416,10 @@ namespace CRM.Other.ViewModel {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         PointsTradingHistoryResult.RowID = _rp.wLst.FirstOrDefault().RowID;
 
-                        if (ParamIn.bActionType == ActionType.INSERT) {
-                            await this.LoadData(ParamIn.bRowID);
-                            IsEnable = PointsTradingHistoryResult?.wStatus == 'T' ? false : true;
-                        }
+                        //if (ParamIn.bActionType == ActionType.INSERT) {
+                        //    await this.LoadData(ParamIn.bRowID);
+                        //    IsEnable = PointsTradingHistoryResult?.wStatus == 'T' ? false : true;
+                        //}
                     }
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
