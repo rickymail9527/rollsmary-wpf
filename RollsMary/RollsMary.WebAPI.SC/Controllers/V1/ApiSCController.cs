@@ -1952,7 +1952,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             } else {
                 try {
                     using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
-                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
+                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.voucherNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.debitDate, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
                     }
 
                     if (_rtnErrCd == 0) {

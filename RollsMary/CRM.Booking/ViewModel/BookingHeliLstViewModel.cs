@@ -244,6 +244,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
 
             #endregion Custom Query
+
             this.SetDateCustomQuery();
         }
 

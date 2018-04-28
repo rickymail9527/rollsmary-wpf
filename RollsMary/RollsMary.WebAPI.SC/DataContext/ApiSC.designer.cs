@@ -32,6 +32,12 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
     partial void OnCreated();
     #endregion
 		
+		public ApiSCDataContext() : 
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public ApiSCDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -239,9 +245,11 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		public ISingleResult<SC_SetExpTranResult> SC_SetExpTran(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pRefSysId, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(800)")] string pVoucherNo, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDebitDate, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpenseDateTime, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpType, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pUnit, 
@@ -257,10 +265,10 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefSysId, pCompNo, pAgentCodeIn, pCustName, pExpenseDateTime, pExpType, pUnit, pPrice, pAmount, pAmountActual_CRM, pRemark, pExpCategory, pExpGroup, pOperateion, pRefundRid, pAcsId_In, pErrCode_In, pErrMsg_In);
-			pAcsId_In = ((System.Nullable<long>)(result.GetParameterValue(16)));
-			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(17)));
-			pErrMsg_In = ((string)(result.GetParameterValue(18)));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefSysId, pVoucherNo, pCompNo, pAgentCodeIn, pCustName, pDebitDate, pExpenseDateTime, pExpType, pUnit, pPrice, pAmount, pAmountActual_CRM, pRemark, pExpCategory, pExpGroup, pOperateion, pRefundRid, pAcsId_In, pErrCode_In, pErrMsg_In);
+			pAcsId_In = ((System.Nullable<long>)(result.GetParameterValue(18)));
+			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(19)));
+			pErrMsg_In = ((string)(result.GetParameterValue(20)));
 			return ((ISingleResult<SC_SetExpTranResult>)(result.ReturnValue));
 		}
 	}

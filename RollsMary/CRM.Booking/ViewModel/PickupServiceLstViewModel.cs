@@ -490,6 +490,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
+
         private async Task LoadSearchPanelData() {
             try {
                 DataList<Option> _serviceCounterLst = null;

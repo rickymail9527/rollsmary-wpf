@@ -282,6 +282,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<Share.Models.SMS.ChipTranStoreModel> _ChipTranStoreLst = new List<Share.Models.SMS.ChipTranStoreModel>();
                         Share.Models.SMS.SMSCapitalTranModel _SMSCapitalTran = new Share.Models.SMS.SMSCapitalTranModel();
                         Share.Models.SMS.SMSTelebetFundInModel _SMSTelebetFundIn = new Share.Models.SMS.SMSTelebetFundInModel();
+						Share.Models.SMS.SMSTelebetAgentWalletModel _SMSTelebetAgentWallet = new Share.Models.SMS.SMSTelebetAgentWalletModel();
                         Share.Models.SMS.SMSRollingCashModel _SMSRollingCash = new Share.Models.SMS.SMSRollingCashModel();
                         Share.Models.SMS.SMSIOUModel _SMSIOUResult = new Share.Models.SMS.SMSIOUModel();
                         Share.Models.SMS.SMSSettleTranInstantModel _SMSSettleTranInstant = new SMSSettleTranInstantModel();
@@ -363,21 +364,27 @@ namespace RollsMary.Data.Infos.SMS {
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_CREDIT.ToString(), SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString(),
-                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString()
+                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
+                                                SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString(),
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(),
                                                 SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(),
                                                 SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
-                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString()
+                                                SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()
                                                 };
                         string[] _MDStaffFollowSMSLst = {
-                                                SMSTemplateType.SMS_CREDIT.ToString()};
+                                                SMSTemplateType.SMS_CREDIT.ToString(),
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()};
 
                         string[] _FollowLevel3Lst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()};
+
+                        string[] _FollowNoUpLevelLst = { SMSTemplateType.SMS_ROLLING_CASH.ToString() };
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
@@ -411,6 +418,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_isEnable_SMS_BecomeShareHolder_V2 == "Y") {//R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
                                     _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER_V2;
                                     _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER_V2;
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString());//新的版本需要發給VIP主跟進人，所以需要加到管理層
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//新的版本需要發給VIP主跟進人
                                 } else {
                                     _smsEbolaTemplateType = TemplateType.SMS_BECOMESHAREHOLDER;
                                     _smsTemplateType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
@@ -1240,6 +1249,21 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SMSTelebetFundIn.wUsrId : (_SMSTelebetFundIn.wUsrId + " " + _SMSTelebetFundIn.wUpdByCName);
                                 _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SMSTelebetFundIn.wAuthByUsrId : (_SMSTelebetFundIn.wAuthByUsrId + " " + _SMSTelebetFundIn.wAuthByCName);
                                 break;
+                            #endregion
+                            case SMSTemplateType.SMS_TELB_AGENT_WALLET:
+                                #region SMS_TELB_AGENT_WALLET
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_AGENT_WALLET;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
+                                _smsDataObj = _SMSTelebetAgentWallet;
+								break;
                             #endregion
                             case SMSTemplateType.SMS_CAPITAL:
                                 #region SMS_CAPITAL
@@ -2325,7 +2349,8 @@ namespace RollsMary.Data.Infos.SMS {
                         }
                         #endregion
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
-                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF)
+                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF&&pRt.pSMSType!= SMSTemplateType.SMS_BECOMESHAREHOLDER&&
+							pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {
@@ -3142,7 +3167,10 @@ namespace RollsMary.Data.Infos.SMS {
 
                                     #region MD Follow SMS OP#11497
                                     if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
-                                        if ((_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && _agent.wAgentLevel == 3) || (!_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()))) {
+                                        if ((_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && _agent.wAgentLevel == 3) ||
+                                            (_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()) && _IOU.wAgentCodeIn == pRt.pAgentCodeIn) ||
+                                            (!_FollowLevel3Lst.Contains(pRt.pSMSType.ToString()) && !_FollowNoUpLevelLst.Contains(pRt.pSMSType.ToString()))
+                                            ) {
                                             #region 管理層 Template
                                             GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                             _se.SetRules(_l1List, _l2List, _l3List);
@@ -3332,6 +3360,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _ChipTranStore = _dc.GetSMSChip(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         smsCentreModel.wAgentCode = _ChipTranStore.wAgentCode;
+                                        smsCentreModel.wAgentCodeIn = _ChipTranStore.wAgentCodeIn;
                                         smsCentreModel.wAgentLine = _ChipTranStore.wAgentLine;
                                         smsCentreModel.wAgentCName = _ChipTranStore.wAgentCName;
                                         smsCentreModel.wAgentEName = _ChipTranStore.wAgentEName;
@@ -3369,6 +3398,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         _SMSCapitalTran = _dc.GetSMSCapital(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCapitalTranModel>()).FirstOrDefault();
                                         smsCentreModel.wAgentCode = _SMSCapitalTran.wAgentCode;
+                                        smsCentreModel.wAgentCodeIn = _SMSCapitalTran.wAgentCodeIn;
                                         smsCentreModel.wAgentLine = _SMSCapitalTran.wAgentLine;
                                         smsCentreModel.wAgentCName = _SMSCapitalTran.wAgentCName;
                                         smsCentreModel.wAgentEName = _SMSCapitalTran.wAgentEName;
@@ -3714,6 +3744,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 TemplateType = _smsEbolaTemplateType,//(TemplateType)Enum.Parse(typeof(TemplateType), pRt.bTemplateType),
                                                 RecipientType = RecipientType.MANAGEMENT//(RecipientType)Enum.Parse(typeof(RecipientType), pRt.bRecipientType.ToString())
                                             };
+                                            _ReturnSMSEbola.Data.Add("centre", smsCentreModel);
                                             foreach (string dataKey in smsDataObjDict.Keys) {
                                                 _ReturnSMSEbola.Data.Add(dataKey, smsDataObjDict[dataKey]);
                                             }
@@ -3770,6 +3801,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 _ReturnSMSEbola.Data.Add(dataKey, smsDataObjDict[dataKey]);
                                             }
                                             _ReturnSMSEbola.Data.Add("upiou", _trm);
+                                            _ReturnSMSEbola.Data.Add("centre", smsCentreModel);
                                             _ReturnSMSEbola = _se.SMSEngineProcess(
                                                _ReturnSMSEbola
                                                , null);
@@ -3783,7 +3815,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             List<string> TeamFollowLst = new List<string>();
                                             //OP#11497
                                             //if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
-                                            _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                            _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
                                             //else
                                             //    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "", "N").ToList();
 

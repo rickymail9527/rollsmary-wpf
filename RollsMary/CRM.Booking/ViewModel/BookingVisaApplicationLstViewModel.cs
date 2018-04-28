@@ -438,6 +438,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
+
         private async Task LoadData() {
             try {
                 var rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));

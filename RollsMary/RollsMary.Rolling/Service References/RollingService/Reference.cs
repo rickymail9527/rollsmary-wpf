@@ -590,6 +590,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wSetTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSettleInstantTranNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1504,6 +1507,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wSettleInstantTranNo {
             get {
                 return this.wSettleInstantTranNoField;
@@ -1872,6 +1888,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSetTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSettleInstantTranNoField;
@@ -2616,6 +2635,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wSettleInstantTranNo {
             get {
                 return this.wSettleInstantTranNoField;
@@ -3326,6 +3358,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSetTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSettleInstantTranNoField;
@@ -4175,6 +4210,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wSetTypeField, value) != true)) {
                     this.wSetTypeField = value;
                     this.RaisePropertyChanged("wSetType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
@@ -11510,6 +11558,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> wRollingKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11954,6 +12005,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wRollingKeyField.Equals(value) != true)) {
                     this.wRollingKeyField = value;
                     this.RaisePropertyChanged("wRollingKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
@@ -14264,6 +14328,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wRollSourceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotSetAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14366,6 +14433,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wRollSourceField, value) != true)) {
                     this.wRollSourceField = value;
                     this.RaisePropertyChanged("wRollSource");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceCurrCode {
+            get {
+                return this.wSourceCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceCurrCodeField, value) != true)) {
+                    this.wSourceCurrCodeField = value;
+                    this.RaisePropertyChanged("wSourceCurrCode");
                 }
             }
         }
@@ -14918,6 +14998,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> wRollingKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15377,6 +15460,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wRollingKeyField.Equals(value) != true)) {
                     this.wRollingKeyField = value;
                     this.RaisePropertyChanged("wRollingKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }

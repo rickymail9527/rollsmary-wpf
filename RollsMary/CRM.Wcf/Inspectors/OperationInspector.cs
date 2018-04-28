@@ -6,23 +6,24 @@ using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel.Dispatcher;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace CRM.Wcf.Inspectors {
 
     public class OperationInspector : IParameterInspector {
-        private class clsForJSONDeserialize
-        {
+        private class clsForJSONDeserialize {
             public string bTraceID { get; set; }
             public string bIp { get; set; }
+            public DateTime bClientRtDt { get; set; }
         }
 
 
 
-        private class BeforeCallReturnObjectClass
-        {
+        private class BeforeCallReturnObjectClass {
             public DateTime wStartCall { get; set; }
             public string wTraceID { get; set; }
-            public string wIP { get; set; }
+            public string wIp { get; set; }
+            public DateTime wClientRtDt { get; set; }
         }
 
         private int __threadID = 0;
@@ -40,18 +41,9 @@ namespace CRM.Wcf.Inspectors {
             }
 
             DateTime _endCall = DateTime.Now;
-            //if (correlationState is DateTime) {
-            //    DateTime _startCall = (DateTime)correlationState;
-            //    TimeSpan _operationDuration = _endCall.Subtract(_startCall);
-
-            //    if (_operationDuration != null)
-            //        theEvent.Properties["timeSpent"] = DateTime.Today.Add(_operationDuration).ToString("HH:mm:ss.fff");
-            //}
-
             BeforeCallReturnObjectClass objFromBeforeCall = (BeforeCallReturnObjectClass)correlationState;
 
-            if (objFromBeforeCall.wStartCall != null)
-            {
+            if (objFromBeforeCall.wStartCall != null) {
                 DateTime _startCall = (DateTime)objFromBeforeCall.wStartCall;
                 TimeSpan _operationDuration = _endCall.Subtract(_startCall);
 
@@ -80,27 +72,14 @@ namespace CRM.Wcf.Inspectors {
                 }
             }
 
-
-
-            new Thread(() => {
-                _info.WriteRequestLog(
-                    "CRM",
-                    Environment.MachineName,
-                     __threadID,
-                     "RESPONSE",
-                     _moduleName,
-                     operationName,
-                     (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "",
-                     (returnValue != null) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
-                     correlationState is DateTime ? TimeSpan.Parse(theEvent.Properties["timeSpent"].ToString()) : new TimeSpan(),
-                     objFromBeforeCall.wTraceID,
-                     objFromBeforeCall.wIP
-                );
+            string _params = (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "";
+            new Task(() => {
+                WriteRequestLog(__threadID, "REQUEST", _moduleName, operationName, _params, _params.Length, new TimeSpan(), objFromBeforeCall?.wTraceID, objFromBeforeCall?.wIp, objFromBeforeCall?.wClientRtDt ?? new DateTime(1, 1, 1));
             }).Start();
         }
 
         public object BeforeCall(string operationName, object[] inputs) {
-            __threadID = Thread.CurrentThread.ManagedThreadId;//int.Parse(DateTime.Now.ToString("ffffff"));
+            __threadID = Thread.CurrentThread.ManagedThreadId;
 
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
             theEvent.Properties["operationName"] = operationName;
@@ -128,126 +107,35 @@ namespace CRM.Wcf.Inspectors {
                 }
             }
 
-            string sTraceID = "";
-            string sIP = "";
-
-            ////if (operationName == "ActionBookingFerry")
-            ////{
-            ////    System.IO.File.WriteAllText("D:\\testlog\\test" + operationName + "_GetCallInputParameters" + ".txt", GetCallInputParameters(operationName, inputs));
-            ////    System.IO.File.WriteAllText("D:\\testlog\\test" + operationName + "inputs" + ".txt", inputs.ToString());
-            ////    //System.IO.File.WriteAllText("D:\\testlog\\test" + operationName + "_GetCallInputParameters" + ".txt", inputs[0].ToString());
-            ////}
-            try
-            {
-
-                sTraceID = Newtonsoft.Json.JsonConvert.DeserializeObject<clsForJSONDeserialize>(Newtonsoft.Json.JsonConvert.SerializeObject(inputs[0])).bTraceID;
-                sIP = Newtonsoft.Json.JsonConvert.DeserializeObject<clsForJSONDeserialize>(Newtonsoft.Json.JsonConvert.SerializeObject(inputs[0])).bIp;
-            }
-            catch (Exception)
-            {
-               sTraceID = "No Trace ID";
-               sIP = "No IP";
-               
+            clsForJSONDeserialize _requestCommonObj = new clsForJSONDeserialize();
+            try {
+                _requestCommonObj = JsonConvert.DeserializeObject<clsForJSONDeserialize>(JsonConvert.SerializeObject(inputs[0]));
+            } catch (Exception) {
+                _requestCommonObj.bClientRtDt = new DateTime(1, 1, 1);
+                _requestCommonObj.bIp = "";
+                _requestCommonObj.bTraceID = "";
             }
 
-            if (sTraceID == null)
-                sTraceID = "";
-            if (sIP == null)
-                sIP = "";
-
-            //dynamic dyinputs;
-            //try
-            //{
-            //    dyinputs = Newtonsoft.Json.Linq.JArray.Parse(JsonConvert.SerializeObject(inputs));
-
-            //    foreach (Newtonsoft.Json.Linq.JObject item in dyinputs)
-            //    {
-            //        if (item.GetValue("bTraceID") != null)
-            //            sTraceID = item.GetValue("bTraceID").ToString();
-            //        if (item.GetValue("bIp") != null)
-            //            sIP = item.GetValue("bIp").ToString();
-            //    }
-            //}
-            //catch (Exception)
-            //{
-            //    try
-            //    {
-            //        dyinputs = Newtonsoft.Json.Linq.JArray.Parse(JsonConvert.SerializeObject(inputs[0]));
-
-            //        foreach (Newtonsoft.Json.Linq.JObject item in dyinputs)
-            //        {
-            //            if (item.GetValue("bTraceID") != null)
-            //                sTraceID = item.GetValue("bTraceID").ToString();
-
-            //            if (item.GetValue("bIp") != null)
-            //                sIP = item.GetValue("bIp").ToString();
-            //        }
-            //    }
-            //    catch (Exception)
-            //    {
-            //        try
-            //        {
-            //            dyinputs = Newtonsoft.Json.Linq.JObject.Parse(JsonConvert.SerializeObject(inputs[0]));
-
-
-
-            //                    sTraceID = dyinputs.bTraceID;
-
-
-            //                    sIP = dyinputs.bIp;
-
-            //        }
-            //        catch (Exception)
-            //        {
-
-            //            sTraceID = "TraceID not found.";
-            //            sIP = "IP not found.";
-            //        }
-            //    }
-
-            //}
-
-            //if (dyinputs.bTraceID != null)
-            //    sTraceID = dyinputs.bTraceID;
-            //else
-            //    sTraceID = "";
-
-            //if (dyinputs.bIp != null)
-            //    sIP = dyinputs.bIp;
-            //else
-            //    sIP = "";
-
-            LogInfo _info = new LogInfo();
-            new Thread(() => {
-                _info.WriteRequestLog(
-                    "CRM",
-                    Environment.MachineName,
-                     __threadID,
-                    "REQUEST",
-                     _moduleName,
-                     operationName,
-                    (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs[0]) : "",
-                    (inputs != null && inputs.Length > 0) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
-                    new TimeSpan(),
-                    sTraceID,
-                    sIP
-                );
+            string _params = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs[0]) : "";
+            new Task(() => {
+                WriteRequestLog(__threadID, "REQUEST", _moduleName, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1));
             }).Start();
 
             BeforeCallReturnObjectClass objreturn = new BeforeCallReturnObjectClass();
             objreturn.wStartCall = DateTime.Now;
-            objreturn.wTraceID = sTraceID;
-            objreturn.wIP = sIP;
+            if (_requestCommonObj != null) {
+                objreturn.wTraceID = _requestCommonObj.bTraceID;
+                objreturn.wIp = _requestCommonObj.bIp;
+                objreturn.wClientRtDt = _requestCommonObj.bClientRtDt;
+            }
 
             return objreturn;
 
         }
 
-        private static string GetCallInputParameters(string operationName, Object[] objects)
-        {
+        private static string GetCallInputParameters(string operationName, Object[] objects) {
             String[] inputs = new string[objects.Length];
-            for (int i = 0; i < objects.Length; i++)
-            {
+            for (int i = 0; i < objects.Length; i++) {
                 inputs[i] = (objects[i] == null ? "Null" : objects[i].ToString());
             }
             return String.Format
@@ -256,6 +144,9 @@ namespace CRM.Wcf.Inspectors {
                 String.Join(", ", inputs));
         }
 
-
+        private static void WriteRequestLog(int pThreadID, string pType, string pModuleName, string pOperationName, string pParams, Int64 pLen, TimeSpan pTimeSpent, string pTraceID, string pIp, DateTime pClientRtDt) {
+            LogInfo _info = new LogInfo();
+            _info.WriteRequestLog("CRM", Environment.MachineName, pThreadID, pType, pModuleName, pOperationName, pParams, pLen, pTimeSpent, pTraceID, pIp, pClientRtDt);
+        }
     }
 }

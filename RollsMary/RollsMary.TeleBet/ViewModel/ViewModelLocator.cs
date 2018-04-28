@@ -27,6 +27,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<CustomerChipTranBLstViewModel>();
                 SimpleIoc.Default.Register<CustomerChipTranBDtlViewModel>();
                 SimpleIoc.Default.Register<TelbTranLstViewModel>();
+                SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
+                SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
                 SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
@@ -45,6 +47,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<CustomerChipTranBLstViewModel>();
                 SimpleIoc.Default.Register<CustomerChipTranBDtlViewModel>();
                 SimpleIoc.Default.Register<TelbTranLstViewModel>();
+                SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
+                SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
             }
 
         }
@@ -160,6 +164,21 @@ namespace RollsMary.TeleBet.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static TelbAgentWalletTranDtlViewModel TelbAgentWalletTranDtl(string pKey) {
+            string _key = Func.Get_RealKey<TelbAgentWalletTranDtlViewModel>(pKey);
+            TelbAgentWalletTranDtlViewModel _vm = ServiceLocator.Current.GetInstance<TelbAgentWalletTranDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TelbAgentWalletTranLstViewModel TelbAgentWalletTranLst(string pKey) {
+            string _key = Func.Get_RealKey<TelbAgentWalletTranLstViewModel>(pKey);
+            TelbAgentWalletTranLstViewModel _vm = ServiceLocator.Current.GetInstance<TelbAgentWalletTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Popup.PopupTelebetCustLogDtlViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranDtlViewModel>();
@@ -176,6 +195,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<TelbTranLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupEasybetGameHistViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupEasyBetGameRollingHistViewModel>();
+            SimpleIoc.Default.Unregister<TelbAgentWalletTranDtlViewModel>();
+            SimpleIoc.Default.Unregister<TelbAgentWalletTranLstViewModel>();
         }
 
     }

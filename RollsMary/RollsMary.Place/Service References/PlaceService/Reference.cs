@@ -8889,6 +8889,9 @@ namespace RollsMary.Place.PlaceService {
         private string wMarketLevelTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMemberCardNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9652,6 +9655,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wMarketLevelTypeField, value) != true)) {
                     this.wMarketLevelTypeField = value;
                     this.RaisePropertyChanged("wMarketLevelType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMemberCardNo {
+            get {
+                return this.wMemberCardNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMemberCardNoField, value) != true)) {
+                    this.wMemberCardNoField = value;
+                    this.RaisePropertyChanged("wMemberCardNo");
                 }
             }
         }
@@ -19849,6 +19865,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<long> wGameRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20492,6 +20511,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wGameRidField.Equals(value) != true)) {
                     this.wGameRidField = value;
                     this.RaisePropertyChanged("wGameRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
                 }
             }
         }

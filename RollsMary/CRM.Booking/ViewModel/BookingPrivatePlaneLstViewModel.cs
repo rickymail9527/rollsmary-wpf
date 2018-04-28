@@ -578,6 +578,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
+
         private SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
                 SearchPanelModel = new List<SearchPanelModel>(),

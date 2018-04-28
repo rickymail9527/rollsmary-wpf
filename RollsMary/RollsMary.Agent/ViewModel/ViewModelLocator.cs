@@ -90,6 +90,9 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
+
+                SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
+
                 SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
 
 
@@ -153,6 +156,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<AgentSysIdentifyDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
 
             }
@@ -466,13 +470,19 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopUpAgent_eCommunicationViewModel PopUpAgent_eCommunicationView(string pKey)
+        {
+            string _key = Func.Get_RealKey<Popup.PopUpAgent_eCommunicationViewModel>(pKey);
+            Popup.PopUpAgent_eCommunicationViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpAgent_eCommunicationViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static Popup.PopupMarkerCalculatorViewModel PopupMarkerCalculator(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupMarkerCalculatorViewModel>(pKey);
             Popup.PopupMarkerCalculatorViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupMarkerCalculatorViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
-
 
 
         public static void Cleanup() {
@@ -540,6 +550,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupAgentContactListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupMarkerCalculatorViewModel>();
 
+            SimpleIoc.Default.Unregister<Popup.PopUpAgent_eCommunicationViewModel>();
         }
     }
 }

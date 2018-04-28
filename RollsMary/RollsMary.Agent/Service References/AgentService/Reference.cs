@@ -20473,6 +20473,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> pEndCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20590,6 +20593,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pEndCreateDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIDNo {
+            get {
+                return this.pIDNoField;
+            }
+            set {
+                this.pIDNoField = value;
             }
         }
         
@@ -22732,6 +22745,9 @@ namespace RollsMary.Agent.AgentService {
         private string wMembershipClubRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNationalityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOutsideCreditRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -23385,6 +23401,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wMembershipClubRemarkField, value) != true)) {
                     this.wMembershipClubRemarkField = value;
                     this.RaisePropertyChanged("wMembershipClubRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNationality {
+            get {
+                return this.wNationalityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNationalityField, value) != true)) {
+                    this.wNationalityField = value;
+                    this.RaisePropertyChanged("wNationality");
                 }
             }
         }
@@ -70410,6 +70439,12 @@ namespace RollsMary.Agent.AgentService {
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBFExpCardAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -70419,10 +70454,22 @@ namespace RollsMary.Agent.AgentService {
         private long wCapitalTranRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wChargeBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wChargeBFExpCardAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wChargePenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wConfrimBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wConfrimBFExpCardAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wConfrimInterestAmountField;
@@ -70483,6 +70530,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealBFExpAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRealBFExpCardAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealInterestAmountField;
@@ -70583,6 +70636,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBFExpAmount {
+            get {
+                return this.wBFExpAmountField;
+            }
+            set {
+                if ((this.wBFExpAmountField.Equals(value) != true)) {
+                    this.wBFExpAmountField = value;
+                    this.RaisePropertyChanged("wBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBFExpCardAmount {
+            get {
+                return this.wBFExpCardAmountField;
+            }
+            set {
+                if ((this.wBFExpCardAmountField.Equals(value) != true)) {
+                    this.wBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wBFExpCardAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCageCodeIn {
             get {
                 return this.wCageCodeInField;
@@ -70622,6 +70701,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wChargeBFExpAmount {
+            get {
+                return this.wChargeBFExpAmountField;
+            }
+            set {
+                if ((this.wChargeBFExpAmountField.Equals(value) != true)) {
+                    this.wChargeBFExpAmountField = value;
+                    this.RaisePropertyChanged("wChargeBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wChargeBFExpCardAmount {
+            get {
+                return this.wChargeBFExpCardAmountField;
+            }
+            set {
+                if ((this.wChargeBFExpCardAmountField.Equals(value) != true)) {
+                    this.wChargeBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wChargeBFExpCardAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wChargePenalty {
             get {
                 return this.wChargePenaltyField;
@@ -70643,6 +70748,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wConfrimBFExpAmount {
+            get {
+                return this.wConfrimBFExpAmountField;
+            }
+            set {
+                if ((this.wConfrimBFExpAmountField.Equals(value) != true)) {
+                    this.wConfrimBFExpAmountField = value;
+                    this.RaisePropertyChanged("wConfrimBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wConfrimBFExpCardAmount {
+            get {
+                return this.wConfrimBFExpCardAmountField;
+            }
+            set {
+                if ((this.wConfrimBFExpCardAmountField.Equals(value) != true)) {
+                    this.wConfrimBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wConfrimBFExpCardAmount");
                 }
             }
         }
@@ -70903,6 +71034,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wRateField.Equals(value) != true)) {
                     this.wRateField = value;
                     this.RaisePropertyChanged("wRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealBFExpAmount {
+            get {
+                return this.wRealBFExpAmountField;
+            }
+            set {
+                if ((this.wRealBFExpAmountField.Equals(value) != true)) {
+                    this.wRealBFExpAmountField = value;
+                    this.RaisePropertyChanged("wRealBFExpAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRealBFExpCardAmount {
+            get {
+                return this.wRealBFExpCardAmountField;
+            }
+            set {
+                if ((this.wRealBFExpCardAmountField.Equals(value) != true)) {
+                    this.wRealBFExpCardAmountField = value;
+                    this.RaisePropertyChanged("wRealBFExpCardAmount");
                 }
             }
         }
@@ -84506,6 +84663,9 @@ namespace RollsMary.Agent.AgentService {
         private string wSetTypeDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -84796,6 +84956,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wSetTypeDescField, value) != true)) {
                     this.wSetTypeDescField = value;
                     this.RaisePropertyChanged("wSetTypeDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }

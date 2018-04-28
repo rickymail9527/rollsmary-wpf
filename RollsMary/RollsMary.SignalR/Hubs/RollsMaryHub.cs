@@ -18,7 +18,7 @@ namespace RollsMary.SignalR.Hubs {
         /// The count of users connected.
         /// </summary>
         public static List<string> Users = new List<string>();
-        public static Dictionary<string, string> ConnectedUserRids = new Dictionary<string, string>();
+        public static List<string> ConnectedDeviceID = new List<string>();
 
         /// <summary>
         /// Sends the update user count to the listening view.
@@ -43,14 +43,18 @@ namespace RollsMary.SignalR.Hubs {
 
         public void JoinGroups() {
             string clientId = GetClientId();
-            string userRid = GetClientUserRid();
+            string deviceID = GetClientDeviceID();
             List<string> _listGroup = GetClientGroups();
             if (Users.IndexOf(clientId) == -1) {
                 Users.Add(clientId);
             }
-            if (!ConnectedUserRids.ContainsKey(clientId)) {
-                ConnectedUserRids.Add(clientId, userRid);
+            if (deviceID.StartsWith("IPAD_")) {
+                string device = deviceID.Replace("IPAD_", "");
+                if (!ConnectedDeviceID.Contains(device)) {
+                    ConnectedDeviceID.Add(device);
+                }
             }
+            
             if (_listGroup.Count > 0) {
                 foreach (string _m in _listGroup) {
                     Groups.Add(clientId, _m);
@@ -90,14 +94,16 @@ namespace RollsMary.SignalR.Hubs {
         /// </returns>
         public override Task OnDisconnected(bool stopCall) {
             string _clientId = GetClientId();
-            string userRid = GetClientUserRid();
+            string deviceID = GetClientDeviceID();
             List<string> _listGroup = GetClientGroups();
 
             if (Users.IndexOf(_clientId) > -1) {
                 Users.Remove(_clientId);
             }
-            if (ConnectedUserRids.ContainsKey((_clientId))) {
-                ConnectedUserRids.Remove(_clientId);
+
+            if (deviceID.StartsWith("IPAD_")) {
+                string device = deviceID.Replace("IPAD_", "");
+                ConnectedDeviceID.Remove(device);
             }
 
             if (_listGroup.Count > 0) {
@@ -130,7 +136,7 @@ namespace RollsMary.SignalR.Hubs {
             return clientId;
         }
 
-        private string GetClientUserRid() {
+        private string GetClientDeviceID() {
             string clientUserRid = "";
             if (Context.QueryString["device"] != null) {
                 clientUserRid = Context.QueryString["device"];
@@ -170,19 +176,6 @@ namespace RollsMary.SignalR.Hubs {
             }
 
             return _groups;
-        }
-
-        /// <summary>
-        /// ipad client get another client status whether it's online or offline
-        /// </summary>
-        public void GetClientStatus(string user) {
-            string result;
-            if (ConnectedUserRids.ContainsValue(user)) {
-                result = "online";
-            } else {
-                result = "offline";
-            }
-            Clients.Caller.sendQuickTranRequest(result);
         }
     }
 }

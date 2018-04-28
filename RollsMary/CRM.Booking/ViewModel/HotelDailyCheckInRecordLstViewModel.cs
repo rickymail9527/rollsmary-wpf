@@ -602,6 +602,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDate2VM.wDate = DateTime.Now;
             }
         }
+
         private async void DisplayDetails(object pRecord) {
             GetHotelDailyCheckInRecordResult result = pRecord as GetHotelDailyCheckInRecordResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELDAILYCHECKINRECORDDTL };

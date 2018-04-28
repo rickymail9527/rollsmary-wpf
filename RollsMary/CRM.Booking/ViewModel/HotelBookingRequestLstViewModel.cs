@@ -277,6 +277,7 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
+
             this.SetDateCustomQuery();
         }
 
@@ -728,12 +729,12 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __statusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
-
         private void SetDateCustomQuery() {
             if (SearchPanelVM.SelectedItem?.Key == "HOTELREQUESTLST_FOLLOWUP" || SearchPanelVM.SelectedItem?.Key == "HOTELREQUESTLST_TODAY") {
                 SearchPanelVM.UcDate2VM.wDate = DateTime.Now;
             }
         }
+
         private void SelectAllCommand(object pRecord) {
             if (IsAllSelected) {
                 HotelBookingRequestResultData.Where(x => x.wIsEligibleForReject == true).ToList().ForEach(x => x.wIsSelected = true);

@@ -44,7 +44,7 @@
         public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
-
+        public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";
@@ -530,6 +530,7 @@
 
         public const string SETTLEINSTANTSETLST = "SETTLEINSTANTSETLST";
         public const string SETTLEINSTANTMANAGEMENT = "SETTLEINSTANTMANAGEMENT";
+        public const string POPUPADDSETTLEINSTANTCOMM = "POPUPADDSETTLEINSTANTCOMM";
         public const string SETTLEINSTANTADD = "SETTLEINSTANTADD";
 
         public const string SETTLETRANLST = "SETTLETRANLST";
@@ -713,6 +714,10 @@
         //股東分紅比例設定表 
         public const string BONUSRATESETLST = "BONUSRATESETLST";
         public const string BONUSRATESETDTL = "BONUSRATESETDTL";
+
+        //股東分紅業績獎賞比例設定表
+        public const string BONUSACHIEVEMENTRATESETLST = "BONUSACHIEVEMENTRATESETLST";
+        public const string BONUSACHIEVEMENTRATESETDTL = "BONUSACHIEVEMENTRATESETDTL";
 
         //支援各館分配表
         public const string ACCOUNTINGSUPPORTCOMPLST = "ACCOUNTINGSUPPORTCOMPLST";
@@ -1114,5 +1119,10 @@
         //MD Role Target Setting
         public const string ROLETARGETLST = "ROLETARGETLST";
         public const string ROLETARGETDTL = "ROLETARGETDTL";
+
+        //好E投錢包管理 
+        public const string TELBAGENTWALLETTRANLST = "TELBAGENTWALLETTRANLST";
+
+        public const string TELBAGENTWALLETTRANDTL = "TELBAGENTWALLETTRANDTL";
     }
 }

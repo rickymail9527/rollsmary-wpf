@@ -1,15 +1,8 @@
 ﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcColorIndicatorView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
              xmlns:local="clr-namespace:RollsMary.Base.View"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-             mc:Ignorable="d"
-             Width="auto" Height="auto">
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
     <StackPanel>
         <Border BorderThickness="1" BorderBrush="LightGray" CornerRadius="3">
             <ItemsControl ItemsSource="{Binding ColorDataList}" Margin="8">

@@ -372,6 +372,7 @@
     <Compile Include="Extend\Base\GetMDTeamAnalysisResult.cs" />
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
+    <Compile Include="Extend\Marker\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Master\GetCompanyPublicIPResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
     <Compile Include="Extend\CreditControl\GetCreditControlCreditSumResult.cs" />
@@ -426,6 +427,7 @@
     <Compile Include="Extend\Place\GetCustWinLossReadingResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossStaffResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossTranByCompV2Result.cs" />
+    <Compile Include="Extend\Place\GetCustWinLoss_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRemark_InReading_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
@@ -566,8 +568,10 @@
     <Compile Include="Extend\Store\GetChipTranResult.cs" />
     <Compile Include="Extend\Store\GetChipTran_RowIDResult.cs" />
     <Compile Include="Extend\Store\GetIOUOutstandingByAgentResult.cs" />
+    <Compile Include="Extend\Store\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerChipTranByRowID_TelebetResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerTelbResult.cs" />
+    <Compile Include="Extend\Telebet\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_TelebetResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerTelbV2Result.cs" />
@@ -606,10 +610,13 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
+    <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptCompSalaryReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeDividendReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptLineGrpRollingReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptShareholderProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSharedItem.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptGAccountRateDiff.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeReport.cs" />
@@ -842,13 +849,12 @@
     <Compile Include="Infos\Report\VIPReport\ExRptRemoteOperation.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTopVIPRollTree.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptVIPInOutTime.cs" />
+    <Compile Include="Infos\Rolling\RollingInfo.cs" />
     <Compile Include="Infos\SMSOperateDb\SMSOperateDbInfo.cs" />
     <Compile Include="Infos\Operate\OperateInfo.cs" />
     <Compile Include="Infos\OpWSDb\OpWSDbInfo.cs" />
     <Compile Include="Infos\Others\OthersInfo.cs" />
     <Compile Include="Infos\Place\PlaceInfo.cs" />
-    <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
-    <Compile Include="Infos\Rolling\RollingInfo.cs" />
     <Compile Include="Infos\Settlement\SettlementInfo.cs" />
     <Compile Include="Infos\SMS\SMSInfo.cs" />
     <Compile Include="Infos\StaticSysInfo.cs" />
@@ -1515,6 +1521,7 @@
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingConditionLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstRt.cs" />
@@ -1977,9 +1984,11 @@
     <Compile Include="RequestModels\Marker\GetIOUTran_BySearchRt.cs" />
     <Compile Include="RequestModels\Marker\GetPrintData_IOUTranRt.cs" />
     <Compile Include="RequestModels\Marker\GetSpecialIOUPenalty_DtlRt.cs" />
+    <Compile Include="RequestModels\Marker\GetTelebetAgentWalletTranByRowIDRt.cs" />
     <Compile Include="RequestModels\Marker\GetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
     <Compile Include="RequestModels\Marker\SetIOUTranRoveRefNoRt.cs" />
+    <Compile Include="RequestModels\Marker\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
@@ -2098,6 +2107,7 @@
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\GetVersionRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
@@ -2112,6 +2122,8 @@
     <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSCustwinlossOpenRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSInventoryPurchaseRt.cs" />
+    <Compile Include="RequestModels\Store\GetTelebetAgentWalletTranByRowIDRt.cs" />
+    <Compile Include="RequestModels\Store\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLstRt.cs" />
@@ -2120,6 +2132,10 @@
     <Compile Include="RequestModels\Settlement\SetSettleInstantCardSetRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetProcessRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranByRowIDRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
+    <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
+    <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
@@ -2681,6 +2697,7 @@
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
+    <Compile Include="RequestModels\WebApi\WebAPITestModel.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerByTelbCustId_WebApiRt.cs" />

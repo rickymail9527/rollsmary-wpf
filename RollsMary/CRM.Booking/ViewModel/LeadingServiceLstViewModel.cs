@@ -460,6 +460,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
+
         private GetBookingLeadingResult LoadBookingLeadingData(GetBookingLeadingLstResult pResult) {
             GetBookingLeadingResult result = new GetBookingLeadingResult {
                 RowID = pResult.RowID,

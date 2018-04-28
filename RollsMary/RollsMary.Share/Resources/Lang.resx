@@ -12712,10 +12712,10 @@
     <value>送禮報表</value>
   </data>
   <data name="typeBONUSPOINTSAPPROVE_Core" xml:space="preserve">
-    <value>贈送積分批核</value>
+    <value>贈送積分批核-批核確認</value>
   </data>
   <data name="typeBONUSPOINTSDTL_Core" xml:space="preserve">
-    <value>贈送積分管理</value>
+    <value>贈送積分管理-修改</value>
   </data>
   <data name="typeBONUSPOINTSLOGDTL_Core" xml:space="preserve">
     <value>贈送積分管理</value>
@@ -13666,9 +13666,6 @@
     <value>活動詳情</value>
   </data>
   <data name="typeEVENTLST_Core" xml:space="preserve">
-    <value>活動管理</value>
-  </data>
-  <data name="typeEVENT_MANAGEMENT_Core" xml:space="preserve">
     <value>活動管理</value>
   </data>
   <data name="typeEXPENDCARDINOROUTSIDE_Core" xml:space="preserve">
@@ -20688,6 +20685,9 @@
   <data name="wURemarkOptPause" xml:space="preserve">
     <value>停Ｍ</value>
   </data>
+  <data name="wURemarkOptPAUSE,CIOU" xml:space="preserve">
+    <value>公U,停M</value>
+  </data>
   <data name="wUsagedStatus" xml:space="preserve">
     <value>使用狀態</value>
   </data>
@@ -26309,6 +26309,9 @@
     <value>支援各館分配表</value>
   </data>
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
+    <value>股東分紅比例設定記錄</value>
+  </data>
+  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
   </data>
   <data name="wExpiryYearMth" xml:space="preserve">
@@ -26376,6 +26379,108 @@
   </data>
   <data name="txtExpenseByComm" xml:space="preserve">
     <value>包佣數</value>
+  </data>
+  <data name="typeRSHAREHOLDERPROFITANDLOSSREPORT_Core" xml:space="preserve">
+    <value>股東盈虧報表</value>
+  </data>
+  <data name="typeRSHAREHOLDERPROFITANDLOSSREPORT_Report" xml:space="preserve">
+    <value>股東盈虧報表</value>
+  </data>
+  <data name="txtBasicSalary" xml:space="preserve">
+    <value>底薪</value>
+  </data>
+  <data name="txtOrgDividendsAmt" xml:space="preserve">
+    <value>原股數</value>
+  </data>
+  <data name="typeBONUSACHIEVEMENTRATESETDTL_Core" xml:space="preserve">
+    <value>股東分紅業績獎賞比例設定記錄</value>
+  </data>
+  <data name="typeBONUSACHIEVEMENTRATESETLST_Core" xml:space="preserve">
+    <value>股東分紅業績獎賞比例設定</value>
+  </data>
+  <data name="txtBonusAchievementRate" xml:space="preserve">
+    <value>業績獎賞比例</value>
+  </data>
+  <data name="txtBonusAchievementRateInPercent" xml:space="preserve">
+    <value>業績獎賞比例%</value>
+  </data>
+  <data name="txtAccountingShareholderProfitAndLossRemark1" xml:space="preserve">
+    <value>***當股東欠之過期利息大於分紅數, 即扣曬成份分紅後都係欠過期息者, 就不用考慮倍數問題, 所以 "原可得" 及 "實可得" 分紅百分比都以 "100%" 表示***</value>
+  </data>
+  <data name="txtAccountingShareholderProfitAndLossRemark2" xml:space="preserve">
+    <value>***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比為100%者, 就直接分紅數減利息數就可***</value>
+  </data>
+  <data name="txtAccountingShareholderProfitAndLossRemark3" xml:space="preserve">
+    <value>***當股東欠之過期息小於分紅數, 即分紅數扣m息後仍有剩, 而 "實可得" 分紅百分比小於100%者, 就要先用分紅數扣減左利息數後得出之數再作倍數% 計算***</value>
+  </data>
+  <data name="txtAchievementDividends" xml:space="preserve">
+    <value>分紅業績獎賞股數</value>
+  </data>
+  <data name="typeRLINEGRPROLLINGREPORT_Core" xml:space="preserve">
+    <value>各線轉碼報表</value>
+  </data>
+  <data name="typeRLINEGRPROLLINGREPORT_Report" xml:space="preserve">
+    <value>各線轉碼報表</value>
+  </data>
+  <data name="txtAccountingPeriod" xml:space="preserve">
+    <value>會計周期</value>
+  </data>
+  <data name="txtPeriod" xml:space="preserve">
+    <value>周期</value>
+  </data>
+  <data name="txtGrpShareholder" xml:space="preserve">
+    <value>集團股東線</value>
+  </data>
+  <data name="txtSuncity" xml:space="preserve">
+    <value>太陽城</value>
+  </data>
+  <data name="txtABRollingByComp" xml:space="preserve">
+    <value>各館A+B轉</value>
+  </data>
+  <data name="txtABPlayByComp" xml:space="preserve">
+    <value>各館A+B數</value>
+  </data>
+  <data name="txtAPlayByComp" xml:space="preserve">
+    <value>各館A數</value>
+  </data>
+  <data name="txtAPlayRollingByComp" xml:space="preserve">
+    <value>各館A轉</value>
+  </data>
+  <data name="txtBPlayByComp" xml:space="preserve">
+    <value>各館B數</value>
+  </data>
+  <data name="txtBPlayRollingByComp" xml:space="preserve">
+    <value>各館B轉</value>
+  </data>
+  <data name="txtCurrentDateBuyChip" xml:space="preserve">
+    <value>當日買碼數</value>
+  </data>
+  <data name="txtCurrentDateRolling" xml:space="preserve">
+    <value>當日轉碼</value>
+  </data>
+  <data name="txtCurrentDateWinLoss" xml:space="preserve">
+    <value>當日上下數</value>
+  </data>
+  <data name="txtCurrentMthBuyChipBal" xml:space="preserve">
+    <value>本月累計買碼數</value>
+  </data>
+  <data name="txtCurrentMthRollingBal" xml:space="preserve">
+    <value>本月累計轉碼</value>
+  </data>
+  <data name="txtCurrentMthWinLossBal" xml:space="preserve">
+    <value>本月累計上下數</value>
+  </data>
+  <data name="txtCustCheckIn" xml:space="preserve">
+    <value>到訪人次</value>
+  </data>
+  <data name="txtCustCompBuyChip" xml:space="preserve">
+    <value>場面/公務買碼數</value>
+  </data>
+  <data name="txtCustCompWinLoss" xml:space="preserve">
+    <value>場面/公務上下數</value>
+  </data>
+  <data name="txtGroupTotal" xml:space="preserve">
+    <value>集團總計</value>
   </data>
   <data name="typeAGENTMDCONTACTNOTERPT_Report" xml:space="preserve">
     <value>原跟進入場拍卡/行動碼記錄報表</value>
@@ -26947,6 +27052,12 @@
   <data name="txtIncludeDecimal" xml:space="preserve">
     <value>包括小數</value>
   </data>
+  <data name="wtxtECommunication" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
+  <data name="typeAGENT_ECOMMUNICATION_Core" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
   <data name="wIntro" xml:space="preserve">
     <value>簡介</value>
   </data>
@@ -27070,6 +27181,24 @@
   <data name="action_DELPASSENGER_type" xml:space="preserve">
     <value>刪除客户資料</value>
   </data>
+  <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
+    <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_BOSS" xml:space="preserve">
+    <value>生日訊息(系統發送給華哥)</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_CLIENT" xml:space="preserve">
+    <value>生日訊息(公司發送給生日之客戶)</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
+    <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
+  </data>
+  <data name="global_msgMissingCapitalAmt" xml:space="preserve">
+    <value>必須填上本金備註</value>
+  </data>
+  <data name="global_msgMissingCustWinLossOpen" xml:space="preserve">
+    <value>必須先完成開場紀錄</value>
+  </data>
   <data name="txtNoMDOrVipFollowUsr" xml:space="preserve">
     <value>沒有MD、VIP-R跟進人</value>
   </data>
@@ -27084,5 +27213,71 @@
   </data>
   <data name="typeSEARCHBOOKING_Core" xml:space="preserve">
     <value>預訂單號搜尋</value>
+  </data>
+  <data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
+    <value>好E投錢包記錄</value>
+  </data>
+  <data name="typeTELBAGENTWALLETTRANLST_Core" xml:space="preserve">
+    <value>好E投錢包管理</value>
+  </data>
+  <data name="wChipRefNo" xml:space="preserve">
+    <value>Chip單號</value>
+  </data>
+  <data name="wIOURefNo" xml:space="preserve">
+    <value>IOU單號</value>
+  </data>
+  <data name="txtTelbAgentWallet" xml:space="preserve">
+    <value>好E投錢包</value>
+  </data>
+  <data name="action_BASICINFO_type" xml:space="preserve">
+    <value>資本資料</value>
+  </data>
+  <data name="msgAgent_Nationality_Error" xml:space="preserve">
+    <value>國籍不正確</value>
+  </data>
+  <data name="msgAgent_Province_Error" xml:space="preserve">
+    <value>省份不正確</value>
+  </data>
+  <data name="msgErrMustInputAgentIfTypeSelected" xml:space="preserve">
+    <value>類型選連下線時,必需入戶口</value>
+  </data>
+  <data name="typePOPUPADDSETTLEINSTANTCOMM_Core" xml:space="preserve">
+    <value>修改即出佣金率</value>
+  </data>
+  <data name="wOrgBFExpAmount" xml:space="preserve">
+    <value>前累欠費HKD</value>
+  </data>
+  <data name="wChargeBFExpAmount" xml:space="preserve">
+    <value>扣減欠費HKD</value>
+  </data>
+  <data name="wRealBFExpAmount" xml:space="preserve">
+    <value>尚餘欠費HKD(萬)</value>
+  </data>
+  <data name="wConfirmBFExpAmount" xml:space="preserve">
+    <value>確認欠費HKD(萬)</value>
+  </data>
+  <data name="wOrgBFExpCardAmount" xml:space="preserve">
+    <value>前累卡欠費HKD</value>
+  </data>
+  <data name="wChargeBFExpCardAmount" xml:space="preserve">
+    <value>扣減卡欠費HKD</value>
+  </data>
+  <data name="wRealBFExpCardAmount" xml:space="preserve">
+    <value>尚餘卡欠費HKD(萬)</value>
+  </data>
+  <data name="wConfirmBFExpCardAmount" xml:space="preserve">
+    <value>確認卡欠費HKD(萬)</value>
+  </data>
+  <data name="wTotalChargeBFExp" xml:space="preserve">
+    <value>總扣減欠費(港幣)(萬)</value>
+  </data>
+  <data name="wTotalChargeBFExpCard" xml:space="preserve">
+    <value>總扣減卡欠費(港幣)(萬)</value>
+  </data>
+  <data name="wTotalRealBFExp" xml:space="preserve">
+    <value>總尚餘欠費(港幣)(萬)</value>
+  </data>
+  <data name="wTotalRealBFExpCard" xml:space="preserve">
+    <value>總尚餘卡欠費(港幣)(萬)</value>
   </data>
 </root>

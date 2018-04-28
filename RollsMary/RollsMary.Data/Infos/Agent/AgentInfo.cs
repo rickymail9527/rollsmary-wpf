@@ -22,7 +22,6 @@ namespace RollsMary.Data.Infos.Agent {
     public class AgentInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private object pApiName;
 
         public List<GetAgentSummary_ExistResult> GetAgentSummary_Exist(GetAgentSummaryRt pRt, ref string pMsg) {
             List<GetAgentSummary_ExistResult> _rtn = null;
@@ -1304,7 +1303,7 @@ namespace RollsMary.Data.Infos.Agent {
                     //pXML = XElement.Parse(_pXMLStr);
                     _rtnList = _dc.GetAgentList(pRt.pAgentCodeIn, pRt.pShowLevel, pRt.pStype, pRt.pAgentCode, pRt.pTel, pRt.pCName, pRt.pNickName,
                     pRt.bUserLineGrp, pRt.pType, pRt.pAgentType, pRt.pStatus, pRt.pBeginCreateDate, pRt.pEndCreateDate, pRt.pBeginBirthDate,
-                    pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.pIDNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     if (!string.IsNullOrEmpty(pRt.pCName)) {
                         string _simplifiedStr = ChineseConverter.Convert(pRt.pCName, ChineseConversionDirection.TraditionalToSimplified);
@@ -1312,14 +1311,14 @@ namespace RollsMary.Data.Infos.Agent {
                         if (string.IsNullOrEmpty(_simplifiedStr) && _simplifiedStr != pRt.pCName)
                             _rtnList.AddRange(_dc.GetAgentList(pRt.pAgentCodeIn, pRt.pShowLevel, pRt.pStype, pRt.pAgentCode, pRt.pTel, _simplifiedStr, pRt.pNickName,
                                         pRt.bUserLineGrp, pRt.pType, pRt.pAgentType, pRt.pStatus, pRt.pBeginCreateDate, pRt.pEndCreateDate, pRt.pBeginBirthDate,
-                                        pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
+                                        pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.pIDNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
 
                         string _traditionalStr = ChineseConverter.Convert(pRt.pCName, ChineseConversionDirection.SimplifiedToTraditional);
 
                         if (string.IsNullOrEmpty(_traditionalStr) && _traditionalStr != pRt.pCName)
                             _rtnList.AddRange(_dc.GetAgentList(pRt.pAgentCodeIn, pRt.pShowLevel, pRt.pStype, pRt.pAgentCode, pRt.pTel, _traditionalStr, pRt.pNickName,
                                         pRt.bUserLineGrp, pRt.pType, pRt.pAgentType, pRt.pStatus, pRt.pBeginCreateDate, pRt.pEndCreateDate, pRt.pBeginBirthDate,
-                                        pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
+                                        pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.pIDNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
                     }
 
                     if (!string.IsNullOrEmpty(pRt.pNickName)) {
@@ -1328,14 +1327,14 @@ namespace RollsMary.Data.Infos.Agent {
                         if (_simplifiedStr != pRt.pNickName)
                             _rtnList.AddRange(_dc.GetAgentList(pRt.pAgentCodeIn, pRt.pShowLevel, pRt.pStype, pRt.pAgentCode, pRt.pTel, pRt.pCName, _simplifiedStr,
                                     pRt.bUserLineGrp, pRt.pType, pRt.pAgentType, pRt.pStatus, pRt.pBeginCreateDate, pRt.pEndCreateDate, pRt.pBeginBirthDate,
-                                    pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
+                                    pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.pIDNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
 
                         string _traditionalStr = ChineseConverter.Convert(pRt.pNickName, ChineseConversionDirection.SimplifiedToTraditional);
 
                         if (_traditionalStr != pRt.pNickName)
                             _rtnList.AddRange(_dc.GetAgentList(pRt.pAgentCodeIn, pRt.pShowLevel, pRt.pStype, pRt.pAgentCode, pRt.pTel, pRt.pCName, _traditionalStr,
                                         pRt.bUserLineGrp, pRt.pType, pRt.pAgentType, pRt.pStatus, pRt.pBeginCreateDate, pRt.pEndCreateDate, pRt.pBeginBirthDate,
-                                        pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
+                                        pRt.pEndBirthDate, pRt.pCompNo, pRt.pCageCodeIn, pRt.pIDNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList());
                     }
 
                     pMsg = "OK";

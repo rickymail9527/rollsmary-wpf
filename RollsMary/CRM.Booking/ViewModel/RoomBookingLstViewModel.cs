@@ -652,6 +652,7 @@ namespace CRM.Booking.ViewModel {
             if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYDUEOUT")
                 SearchPanelVM.UcDateVM.wDate = DateTime.Now;
         }
+
         private SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
                 SearchPanelModel = new List<SearchPanelModel>(),

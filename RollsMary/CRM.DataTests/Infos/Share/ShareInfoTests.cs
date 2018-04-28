@@ -13,7 +13,8 @@ using System.Transactions;
 
 namespace CRM.Data.Infos.Share.Tests {
     [TestFixture()]
-    public class ShareInfoTests {
+    public class ShareInfoTests
+    {
         private List<TestCaseModel> __testCaseList = null;
         private ShareInfo __info = null;
         // Store test result and save to DB after all tests finished
@@ -42,7 +43,7 @@ namespace CRM.Data.Infos.Share.Tests {
         [Test()]
         public void GetTaskSheetLst_BaseTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTaskSheetLst_Base").ToList();
-            int iTestCaseSeqNo = 0; 
+            int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -227,8 +228,7 @@ namespace CRM.Data.Infos.Share.Tests {
                     using (TransactionScope scope = new TransactionScope()) {
                         _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                     }
-                }
-                catch(Exception ex) {
+                } catch (Exception ex) {
                     _rtnMsg = ex.Message;
                     _rtnList = new List<SetTaskSheetResult>();
                 }
@@ -1291,7 +1291,7 @@ namespace CRM.Data.Infos.Share.Tests {
         public void GetSMSHistoryTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSMSHistory").ToList();
             int iTestCaseSeqNo = 0;
-            
+
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string _rtnMsg = "";
@@ -1330,7 +1330,7 @@ namespace CRM.Data.Infos.Share.Tests {
                 sMessage = "Test case is passed";
                 __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                            TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
- 
+
 
             }
             /*
@@ -1706,7 +1706,7 @@ namespace CRM.Data.Infos.Share.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                
+
 
                 //Check if key field is NULL.
                 //if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBedType == null || _rtnList[0].RowID == 0 || _rtnList[0].wPaymentMethod == null )
@@ -1746,7 +1746,7 @@ namespace CRM.Data.Infos.Share.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
 
                 using (TransactionScope scope = new TransactionScope()) {
-                   _rtnList = __info.SetUnqualified(JsonConvert.DeserializeObject<SetUnqualifiedRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                    _rtnList = __info.SetUnqualified(JsonConvert.DeserializeObject<SetUnqualifiedRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -1772,11 +1772,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void GetCustomQueryTest() 
-        {
+        public void GetCustomQueryTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomQuery").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl){
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -1827,11 +1826,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void GetCustomQueryLstTest()
-        {
+        public void GetCustomQueryLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomQueryLst").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl){
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -1882,12 +1880,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void SetCustomQueryTest()
-        {
+        public void SetCustomQueryTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQuery").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -1896,8 +1892,7 @@ namespace CRM.Data.Infos.Share.Tests {
                 List<SetCustomQueryResult> _rtnList;
                 Stopwatch _sw = Stopwatch.StartNew();
 
-                using (TransactionScope scope = new TransactionScope())
-                {
+                using (TransactionScope scope = new TransactionScope()) {
                     _rtnList = __info.SetCustomQuery(JsonConvert.DeserializeObject<SetCustomQuery_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
 
@@ -1926,12 +1921,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void GetCustomQueryColumnTest()
-        {
+        public void GetCustomQueryColumnTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomQueryColumn").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -1982,12 +1975,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void GetCustomQueryColumnLstTest()
-        {
+        public void GetCustomQueryColumnLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomQueryColumnLst").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -2038,12 +2029,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void SetCustomQueryColumnTest()
-        {
+        public void SetCustomQueryColumnTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryColumn").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 List<SetCustomQueryColumnResult> _rtnList;
@@ -2052,8 +2041,7 @@ namespace CRM.Data.Infos.Share.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
-                using (TransactionScope scope = new TransactionScope())
-                {
+                using (TransactionScope scope = new TransactionScope()) {
                     _rtnList = __info.SetCustomQueryColumn(JsonConvert.DeserializeObject<SetCustomQueryColumn_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
 
@@ -2080,12 +2068,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void GetCustomQueryFilterTest()
-        {
+        public void GetCustomQueryFilterTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomQueryFilter").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -2136,12 +2122,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void GetCustomQueryFilterLstTest()
-        {
+        public void GetCustomQueryFilterLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCustomQueryFilterLst").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
@@ -2192,12 +2176,10 @@ namespace CRM.Data.Infos.Share.Tests {
         }
 
         [Test()]
-        public void SetCustomQueryFilterTest()
-        {
+        public void SetCustomQueryFilterTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryFilter").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 List<SetCustomQueryFilterResult> _rtnList;
@@ -2206,8 +2188,7 @@ namespace CRM.Data.Infos.Share.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
-                using (TransactionScope scope = new TransactionScope())
-                {
+                using (TransactionScope scope = new TransactionScope()) {
                     _rtnList = __info.SetCustomQueryFilter(JsonConvert.DeserializeObject<SetCustomQueryFilter_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
 
@@ -2308,6 +2289,26 @@ namespace CRM.Data.Infos.Share.Tests {
         public void AfterAllTest() {
             //Save result to DB.
             Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
+        }
+
+        [Test()]
+        public void testLog() {
+            CRM.Data.Infos.Log.LogInfo _info = new CRM.Data.Infos.Log.LogInfo();
+            int __threadID = System.Threading.Thread.CurrentThread.ManagedThreadId;
+            _info.WriteRequestLog(
+                    "CRM",
+                    Environment.MachineName,
+                     __threadID,
+                    "REQUEST",
+                     "TESTLOG",
+                     "TESTLOG",
+                    "",
+                     0,
+                    new TimeSpan(),
+                    "TEST",
+                    "192.168.0.131",
+                    DateTime.Now
+                );
         }
     }
 }
