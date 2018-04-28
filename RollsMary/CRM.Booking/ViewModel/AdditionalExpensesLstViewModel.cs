@@ -757,6 +757,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
             }
         }
+
         #region Custom Query
         private void ResetCustomQuery() {
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetAdditionalExpenseLstResult));

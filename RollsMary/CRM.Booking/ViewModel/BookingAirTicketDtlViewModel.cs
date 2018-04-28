@@ -1736,12 +1736,12 @@ namespace CRM.Booking.ViewModel {
                     _param.bRowID = BookingAirTicketResult.wBookingRid;
                     CreatePopup(typeof(AdditionalExpensesInfoDtlView), "AdditionalExpensesInfoDtlView", _param, true, ActionType.INSERT, true, false);
 
-                    // 添加完手續費后重新Load一次其他消費（在Send SMS之前就已經Load過整張單，如果此處不重新Load，新加的Record會出不來）
-                    this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
-
                     if (_param.bPageActionType.Equals("AdditionalExpenseDetails") && !string.IsNullOrEmpty(_param.bGuid)) {
                         __chargeGuid = _param.bGuid;
                     }
+
+                    // 添加完手續費后重新Load一次其他消費（在Send SMS之前就已經Load過整張單，如果此處不重新Load，新加的Record會出不來）
+                    this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
 
                     if (pExpenseSubType == 10000000010061) __personChangedOrder.Clear();
                     if (pExpenseSubType == 10000000010062) __personRefund.Clear();

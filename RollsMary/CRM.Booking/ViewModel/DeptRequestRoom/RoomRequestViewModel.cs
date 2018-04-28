@@ -241,6 +241,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
         #endregion
 
+        #region EVENT FUNTIONS
         public void OnLoaded(object sender, RoutedEventArgs e) {
             this.PageVM.PageNum = 1;
         }
@@ -364,6 +365,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void DeleteRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             this.__editRoomRequest = roomRequest;
         }
+        #endregion
 
         #region Click To Dial
         public string AllowCiscoIVR {
@@ -622,7 +624,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.wechat.Closed += (sender, e) => {
                 //var _xmpp = XMPPChatService.GetSingleton();
                 roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
-                roomRequest.RoomResponse.IsWeChatOpened = false;
+                roomRequest.RoomResponse.IsIMChatOpened = false;
 
                 Task.Factory.StartNew(() => {
                     __xmpp.SetUserReadMessageByRoomId(roomRequest.RowId, roomRequest.RequestNo, LoginInfo.wUserRid ?? 0, LoginInfo.wUserId);
@@ -633,7 +635,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                 var req = this.RoomRequestLst.Where(x => x.RequestNo == roomRequest.RequestNo).FirstOrDefault();
                 if (req != null) {
-                    req.UnreadMessageCount = 0;
+                    req.RoomResponse.UnreadMessageCount = 0;
                 }
 
                 this.wechat = null;
@@ -659,7 +661,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (req != null && wechat == null) {
                 Monitor.Enter(thisLock);
                 try {
-                    req.UnreadMessageCount += 1;
+                    req.RoomResponse.UnreadMessageCount += 1;
                 } finally {
                     Monitor.Exit(thisLock);
                 }
@@ -928,7 +930,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             .Select(x => x.wDeptCode_CRM).FirstOrDefault();
                         foreach (var item in this.RoomRequestLst) {
                             Task.Factory.StartNew(() => {
-                                item.UnreadMessageCount = __xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId);
+                                item.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId);
                                 //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
                                 __xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + item.RequestNo);
                                 //item.UnreadMessageCount = 25;

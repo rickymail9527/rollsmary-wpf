@@ -73,6 +73,7 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web" />
@@ -194,6 +195,7 @@
     <Compile Include="ViewModel\BookingShowTicketDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferLstViewModel.cs" />
+    <Compile Include="Helper\ReplceBitmapColorExtension.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRequestRoomViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\CalendarViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
@@ -278,10 +280,10 @@
     <Compile Include="View\CashTransferLstView.xaml.cs">
       <DependentUpon>CashTransferLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\DeptRequestRoomHelpView.xaml.cs">
+    <Compile Include="View\DeptRequestRoom\DeptRequestRoomHelpView.xaml.cs">
       <DependentUpon>DeptRequestRoomHelpView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\DeptRequestRoomView.xaml.cs">
+    <Compile Include="View\DeptRequestRoom\DeptRequestRoomView.xaml.cs">
       <DependentUpon>DeptRequestRoomView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\DeptRequestRoom\AgentTextBox.xaml.cs">
@@ -524,11 +526,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\DeptRequestRoomHelpView.xaml">
+    <Page Include="View\DeptRequestRoom\DeptRequestRoomHelpView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\DeptRequestRoomView.xaml">
+    <Page Include="View\DeptRequestRoom\DeptRequestRoomView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

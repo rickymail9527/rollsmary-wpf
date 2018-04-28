@@ -352,12 +352,6 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __requestStatus, value); }
         }
 
-        private int __unreadMessageCount = 0;
-        public int UnreadMessageCount {
-            get { return __unreadMessageCount; }
-            set { this.SetValue(ref __unreadMessageCount, value); }
-        }
-
         public long CrtByRid { get; set; }
         private string __crtByName;
         public string CrtByName {

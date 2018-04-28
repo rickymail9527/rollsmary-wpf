@@ -108,6 +108,7 @@
     <Compile Include="Global\OptionLst\ServiceCounterLst.cs" />
     <Compile Include="Global\OptionLst\TicketCollectionPointLst.cs" />
     <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
+    <Compile Include="Helper\ComparisonExtension.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
     <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
