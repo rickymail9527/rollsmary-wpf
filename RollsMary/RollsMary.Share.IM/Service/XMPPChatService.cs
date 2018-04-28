@@ -200,13 +200,13 @@ namespace RollsMary.Share.IM.Service {
             if (__roomJid != null && !__isInRoom) {
                 __nickname = nickname;
 
-                __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
-                __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
+                if (!__roomInChating.Contains(__roomJid.ToString())) {
+                    __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
+                    __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
+                    __roomInChating.Add(__roomJid.ToString());
+                }
 
                 __mm.JoinRoom(__roomJid, nickname, true);
-
-                __roomInChating.Add(__roomJid.ToString());
-
                 __isInRoom = true;
             }
         }
