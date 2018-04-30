@@ -156,6 +156,9 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__agentSummaryView == null) {
                     __agentSummaryView = new View.AgentSummaryView();
+
+                    if (__agentSummaryView.DataContext != null)
+                        ((AgentSummaryViewModel)__agentSummaryView.DataContext).TypeKey = TypeKey;
                 }
 
                 return __agentSummaryView;
@@ -179,6 +182,9 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__CRMDashboardView == null && VisSwitchPageBtn) {
                     __CRMDashboardView = new View.CRMDashboardView();
+
+                    if (__CRMDashboardView.DataContext != null)
+                        ((CRMDashboardViewModel)__CRMDashboardView.DataContext).TypeKey = TypeKey;
                 }
 
                 return __CRMDashboardView;
