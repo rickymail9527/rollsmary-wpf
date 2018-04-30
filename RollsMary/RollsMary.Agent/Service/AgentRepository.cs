@@ -92,7 +92,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -104,7 +104,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {

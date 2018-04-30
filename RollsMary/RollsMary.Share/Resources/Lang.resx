@@ -27041,4 +27041,37 @@
   <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
 	  <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
   </data>
+  <data name="txtFreezeAmtOrg10K" xml:space="preserve">
+    <value>原凍結(萬)</value>
+  </data>
+  <data name="txtRatedIOUFreeze10K" xml:space="preserve">
+    <value>兌換凍結(萬)</value>
+  </data>
+  <data name="txtCapitalAmtRatedTo10K" xml:space="preserve">
+    <value>兌換股本(萬)</value>
+  </data>
+  <data name="wMthInterestAmtRatedTo10K" xml:space="preserve">
+    <value>兌換月息(萬)</value>
+  </data>
+  <data name="wAmountRatedTo10K" xml:space="preserve">
+    <value>兌換金額(萬)</value>
+  </data>
+  <data name="wCreditAmtRatedTo" xml:space="preserve">
+    <value>兌換信貸額總值(萬)</value>
+  </data>
+<data name="global_txtPenaltyAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換罰息金額(萬)</value>
+  </data>
+<data name="txtIOUPenaltyAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換罰息扣結算金額（萬）</value>
+  </data>
+<data name="txtOutstandAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換未歸還(萬)</value>
+  </data>
+<data name="txtRtnAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換歸還(萬)</value>
+  </data>
+<data name="txtShowRemainPenalty_RatedTo" xml:space="preserve">
+    <value>兌換罰息餘額</value>
+  </data>
 </root>

@@ -1103,11 +1103,11 @@ namespace RollsMary.Data.Infos.Marker {
             return _rtnList;
         }
 
-        public List<GetAgentCapitalResult> GetAgentCapital(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+        public List<GetAgentCapitalResult> GetAgentCapital(GetAgentCapitalRt pRt, ref string pMsg) {
             List<GetAgentCapitalResult> _rtn = new List<GetAgentCapitalResult>();
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
-                    _rtn = _dc.GetAgentCapital(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetAgentCapital(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1119,11 +1119,11 @@ namespace RollsMary.Data.Infos.Marker {
             return _rtn;
         }
 
-        public List<GetAgentCredit_AgentSummaryResult> GetAgentCredit_AgentSummary(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+        public List<GetAgentCredit_AgentSummaryResult> GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt, ref string pMsg) {
             List<GetAgentCredit_AgentSummaryResult> _rtn = new List<GetAgentCredit_AgentSummaryResult>();
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
-                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {

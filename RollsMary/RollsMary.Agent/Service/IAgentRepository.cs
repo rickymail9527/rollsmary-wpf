@@ -15,8 +15,8 @@ namespace RollsMary.Agent.Service {
         GetMonthlyInterestRp GetMonthlyInterest(GetMonthlyInterestRt pRt);
         Task<GetMonthlyInterestRp> GetMonthlyInterestAsync(GetMonthlyInterestRt pRt);
 
-        GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt);
-        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt);
+        GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt);
+        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt);
         GetCapitalTranDtlRp GetCapitalTranDtl(GetCapitalTranDtlRt pRt);
         Task<GetAgentAccountTypeTranListRp> GetAgentAccountTypeTranList(GetAgentAccountTypeTranListRt pRt);
         Task<GetExpenseTotalAmountRp> GetExpenseTotalAmount(GetByAgentCodeIn pRt);

@@ -9169,6 +9169,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換罰息金額(萬).
+        /// </summary>
+        public static string global_txtPenaltyAmt10K_RatedTo {
+            get {
+                return ResourceManager.GetString("global_txtPenaltyAmt10K_RatedTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佔成(%).
         /// </summary>
         public static string global_txtPercentageSign {
@@ -20223,6 +20232,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換股本(萬).
+        /// </summary>
+        public static string txtCapitalAmtRatedTo10K {
+            get {
+                return ResourceManager.GetString("txtCapitalAmtRatedTo10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金貨幣.
         /// </summary>
         public static string txtCapitalCurrCode {
@@ -28257,6 +28275,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 原凍結(萬).
+        /// </summary>
+        public static string txtFreezeAmtOrg10K {
+            get {
+                return ResourceManager.GetString("txtFreezeAmtOrg10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣後尚欠.
         /// </summary>
         public static string txtFreezeOutstanding {
@@ -30530,6 +30557,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIOUPenaltyAmt10K {
             get {
                 return ResourceManager.GetString("txtIOUPenaltyAmt10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 兌換罰息扣結算金額（萬）.
+        /// </summary>
+        public static string txtIOUPenaltyAmt10K_RatedTo {
+            get {
+                return ResourceManager.GetString("txtIOUPenaltyAmt10K_RatedTo", resourceCulture);
             }
         }
         
@@ -37763,6 +37799,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換未歸還(萬).
+        /// </summary>
+        public static string txtOutstandAmt10K_RatedTo {
+            get {
+                return ResourceManager.GetString("txtOutstandAmt10K_RatedTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠款.
         /// </summary>
         public static string txtOutStanding {
@@ -41976,6 +42021,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換凍結(萬).
+        /// </summary>
+        public static string txtRatedIOUFreeze10K {
+            get {
+                return ResourceManager.GetString("txtRatedIOUFreeze10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯率詳情.
         /// </summary>
         public static string txtRateDtl {
@@ -44586,6 +44640,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換歸還(萬).
+        /// </summary>
+        public static string txtRtnAmt10K_RatedTo {
+            get {
+                return ResourceManager.GetString("txtRtnAmt10K_RatedTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歸還資料.
         /// </summary>
         public static string txtRtnInfo {
@@ -46103,6 +46166,15 @@ namespace RollsMary.Share.Resources {
         public static string txtShowRemainPenalty_Preview {
             get {
                 return ResourceManager.GetString("txtShowRemainPenalty_Preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 兌換罰息餘額.
+        /// </summary>
+        public static string txtShowRemainPenalty_RatedTo {
+            get {
+                return ResourceManager.GetString("txtShowRemainPenalty_RatedTo", resourceCulture);
             }
         }
         
@@ -65392,6 +65464,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換金額(萬).
+        /// </summary>
+        public static string wAmountRatedTo10K {
+            get {
+                return ResourceManager.GetString("wAmountRatedTo10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已成交量.
         /// </summary>
         public static string wAmtDone {
@@ -68133,6 +68214,15 @@ namespace RollsMary.Share.Resources {
         public static string wCreditAmtHKD {
             get {
                 return ResourceManager.GetString("wCreditAmtHKD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 兌換信貸額總值(萬).
+        /// </summary>
+        public static string wCreditAmtRatedTo {
+            get {
+                return ResourceManager.GetString("wCreditAmtRatedTo", resourceCulture);
             }
         }
         
@@ -73623,6 +73713,15 @@ namespace RollsMary.Share.Resources {
         public static string wMthInterestAmt {
             get {
                 return ResourceManager.GetString("wMthInterestAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 兌換月息(萬).
+        /// </summary>
+        public static string wMthInterestAmtRatedTo10K {
+            get {
+                return ResourceManager.GetString("wMthInterestAmtRatedTo10K", resourceCulture);
             }
         }
         

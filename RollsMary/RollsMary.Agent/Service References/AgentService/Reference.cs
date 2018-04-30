@@ -20615,6 +20615,39 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCapitalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentCapitalRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCapitalTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetCapitalTranDtlRt : RollsMary.Base.BaseService.BaseListRt {
@@ -23864,6 +23897,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -23871,6 +23907,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
             }
         }
     }
@@ -23895,6 +23941,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pToCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pTypeField;
@@ -23946,6 +23995,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pToCurrCode {
+            get {
+                return this.pToCurrCodeField;
+            }
+            set {
+                this.pToCurrCodeField = value;
             }
         }
         
@@ -69691,13 +69750,16 @@ namespace RollsMary.Agent.AgentService {
         private decimal wCapitalAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCapitalAmtHKDField;
+        private System.Nullable<decimal> wCapitalAmtRatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wForeignCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -69749,14 +69811,14 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCapitalAmtHKD {
+        public System.Nullable<decimal> wCapitalAmtRatedTo {
             get {
-                return this.wCapitalAmtHKDField;
+                return this.wCapitalAmtRatedToField;
             }
             set {
-                if ((this.wCapitalAmtHKDField.Equals(value) != true)) {
-                    this.wCapitalAmtHKDField = value;
-                    this.RaisePropertyChanged("wCapitalAmtHKD");
+                if ((this.wCapitalAmtRatedToField.Equals(value) != true)) {
+                    this.wCapitalAmtRatedToField = value;
+                    this.RaisePropertyChanged("wCapitalAmtRatedTo");
                 }
             }
         }
@@ -69783,6 +69845,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wForeignCapitalAmtField.Equals(value) != true)) {
                     this.wForeignCapitalAmtField = value;
                     this.RaisePropertyChanged("wForeignCapitalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -69836,10 +69911,13 @@ namespace RollsMary.Agent.AgentService {
         private decimal wCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCreditAmtHKDField;
+        private System.Nullable<decimal> wCreditAmtRatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -69891,14 +69969,14 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCreditAmtHKD {
+        public System.Nullable<decimal> wCreditAmtRatedTo {
             get {
-                return this.wCreditAmtHKDField;
+                return this.wCreditAmtRatedToField;
             }
             set {
-                if ((this.wCreditAmtHKDField.Equals(value) != true)) {
-                    this.wCreditAmtHKDField = value;
-                    this.RaisePropertyChanged("wCreditAmtHKD");
+                if ((this.wCreditAmtRatedToField.Equals(value) != true)) {
+                    this.wCreditAmtRatedToField = value;
+                    this.RaisePropertyChanged("wCreditAmtRatedTo");
                 }
             }
         }
@@ -69912,6 +69990,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -85863,7 +85954,10 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wMthInterestAmtHKDField;
+        private System.Nullable<decimal> wMthInterestAmtRatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -85967,14 +86061,27 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wMthInterestAmtHKD {
+        public System.Nullable<decimal> wMthInterestAmtRatedTo {
             get {
-                return this.wMthInterestAmtHKDField;
+                return this.wMthInterestAmtRatedToField;
             }
             set {
-                if ((this.wMthInterestAmtHKDField.Equals(value) != true)) {
-                    this.wMthInterestAmtHKDField = value;
-                    this.RaisePropertyChanged("wMthInterestAmtHKD");
+                if ((this.wMthInterestAmtRatedToField.Equals(value) != true)) {
+                    this.wMthInterestAmtRatedToField = value;
+                    this.RaisePropertyChanged("wMthInterestAmtRatedTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -86031,6 +86138,9 @@ namespace RollsMary.Agent.AgentService {
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountRatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -86065,6 +86175,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
@@ -86130,6 +86243,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wAmountField.Equals(value) != true)) {
                     this.wAmountField = value;
                     this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmountRatedTo {
+            get {
+                return this.wAmountRatedToField;
+            }
+            set {
+                if ((this.wAmountRatedToField.Equals(value) != true)) {
+                    this.wAmountRatedToField = value;
+                    this.RaisePropertyChanged("wAmountRatedTo");
                 }
             }
         }
@@ -86286,6 +86412,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wSysRemarkField, value) != true)) {
                     this.wSysRemarkField = value;
                     this.RaisePropertyChanged("wSysRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -92176,16 +92315,16 @@ namespace RollsMary.Agent.AgentService {
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetMonthlyInterestRp> GetMonthlyInterestAsync(RollsMary.Agent.AgentService.GetMonthlyInterestRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentCapital", ReplyAction="http://tempuri.org/IAgentService/GetAgentCapitalResponse")]
-        RollsMary.Agent.AgentService.GetAgentCapitalRp GetAgentCapital(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt);
+        RollsMary.Agent.AgentService.GetAgentCapitalRp GetAgentCapital(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentCapital", ReplyAction="http://tempuri.org/IAgentService/GetAgentCapitalResponse")]
-        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt);
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentCredit_AgentSummary", ReplyAction="http://tempuri.org/IAgentService/GetAgentCredit_AgentSummaryResponse")]
-        RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt);
+        RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentCredit_AgentSummary", ReplyAction="http://tempuri.org/IAgentService/GetAgentCredit_AgentSummaryResponse")]
-        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt);
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetCapitalTranDtl", ReplyAction="http://tempuri.org/IAgentService/GetCapitalTranDtlResponse")]
         RollsMary.Agent.AgentService.GetCapitalTranDtlRp GetCapitalTranDtl(RollsMary.Agent.AgentService.GetCapitalTranDtlRt pRt);
@@ -93659,19 +93798,19 @@ namespace RollsMary.Agent.AgentService {
             return base.Channel.GetMonthlyInterestAsync(pRt);
         }
         
-        public RollsMary.Agent.AgentService.GetAgentCapitalRp GetAgentCapital(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt) {
+        public RollsMary.Agent.AgentService.GetAgentCapitalRp GetAgentCapital(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCapital(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCapitalAsync(pRt);
         }
         
-        public RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt) {
+        public RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCredit_AgentSummary(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Agent.AgentService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCredit_AgentSummaryAsync(pRt);
         }
         
