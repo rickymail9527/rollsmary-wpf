@@ -1645,6 +1645,7 @@ namespace RollsMary.Queue.Infos {
                                             wSMSGrp = _telRecord.wSMSGrp,
                                             wIsIntApp = _telRecord.wIsIntApp,
                                             wIsSunPeople = _telRecord.wIsSunPeople,
+                                            wIsSunPeopleID = _telRecord.wIsSunPeopleID,
                                             wIsUOApp = _telRecord.wIsUOApp,
                                             wIsUOSMS = _telRecord.wIsUOSMS
                                         });
@@ -2394,6 +2395,7 @@ namespace RollsMary.Queue.Infos {
                                             wSMSGrp = _telRecord.wSMSGrp,
                                             wIsIntApp = _telRecord.wIsIntApp,
                                             wIsSunPeople = _telRecord.wIsSunPeople,
+                                            wIsSunPeopleID = _telRecord.wIsSunPeopleID,
                                             wIsUOApp = _telRecord.wIsUOApp,
                                             wIsUOSMS = _telRecord.wIsUOSMS
                                         });

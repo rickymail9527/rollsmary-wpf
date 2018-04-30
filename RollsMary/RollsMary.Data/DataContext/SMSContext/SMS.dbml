@@ -1286,20 +1286,6 @@
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetUsrSMSTel_ForManage" Method="GetUsrSMSTel_ForManage">
-    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetUsrSMSTel_ForManageResult">
-      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
-      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsIntApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsUOApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsUOSMS" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsSunPeople" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetUsr_ByRowID" Method="GetUsr_ByRowID">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetUsr_ByRowIDResult">
@@ -2368,6 +2354,21 @@
       <Column Name="wCounty" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wStreet" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wCRMAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsrSMSTel_ForManage" Method="GetUsrSMSTel_ForManage">
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetUsrSMSTel_ForManageResult">
+      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsIntApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsUOApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsUOSMS" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSunPeople" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSunPeopleID" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

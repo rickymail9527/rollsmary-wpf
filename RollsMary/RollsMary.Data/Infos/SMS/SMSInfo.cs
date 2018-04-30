@@ -282,7 +282,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<Share.Models.SMS.ChipTranStoreModel> _ChipTranStoreLst = new List<Share.Models.SMS.ChipTranStoreModel>();
                         Share.Models.SMS.SMSCapitalTranModel _SMSCapitalTran = new Share.Models.SMS.SMSCapitalTranModel();
                         Share.Models.SMS.SMSTelebetFundInModel _SMSTelebetFundIn = new Share.Models.SMS.SMSTelebetFundInModel();
-						Share.Models.SMS.SMSTelebetAgentWalletModel _SMSTelebetAgentWallet = new Share.Models.SMS.SMSTelebetAgentWalletModel();
+                        Share.Models.SMS.SMSTelebetAgentWalletModel _SMSTelebetAgentWallet = new Share.Models.SMS.SMSTelebetAgentWalletModel();
                         Share.Models.SMS.SMSRollingCashModel _SMSRollingCash = new Share.Models.SMS.SMSRollingCashModel();
                         Share.Models.SMS.SMSIOUModel _SMSIOUResult = new Share.Models.SMS.SMSIOUModel();
                         Share.Models.SMS.SMSSettleTranInstantModel _SMSSettleTranInstant = new SMSSettleTranInstantModel();
@@ -1263,7 +1263,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
                                 _smsDataObj = _SMSTelebetAgentWallet;
-								break;
+                                break;
                             #endregion
                             case SMSTemplateType.SMS_CAPITAL:
                                 #region SMS_CAPITAL
@@ -2349,8 +2349,8 @@ namespace RollsMary.Data.Infos.SMS {
                         }
                         #endregion
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
-                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF&&pRt.pSMSType!= SMSTemplateType.SMS_BECOMESHAREHOLDER&&
-							pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET)
+                            pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF && pRt.pSMSType != SMSTemplateType.SMS_BECOMESHAREHOLDER &&
+                            pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {
@@ -2592,6 +2592,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             wSMSGrp = _telRecord.wSMSGrp,
                                             wIsIntApp = _telRecord.wIsIntApp,
                                             wIsSunPeople = _telRecord.wIsSunPeople,
+                                            wIsSunPeopleID = _telRecord.wIsSunPeopleID,
                                             wIsUOApp = _telRecord.wIsUOApp,
                                             wIsUOSMS = _telRecord.wIsUOSMS
                                         });
@@ -2816,6 +2817,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                         wSMSGrp = _telRecord.wSMSGrp,
                                                         wIsIntApp = _telRecord.wIsIntApp,
                                                         wIsSunPeople = _telRecord.wIsSunPeople,
+                                                        wIsSunPeopleID = _telRecord.wIsSunPeopleID,
                                                         wIsUOApp = _telRecord.wIsUOApp,
                                                         wIsUOSMS = _telRecord.wIsUOSMS
                                                     });
@@ -3151,6 +3153,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                         wSMSGrp = _telRecord.wSMSGrp,
                                                         wIsIntApp = _telRecord.wIsIntApp,
                                                         wIsSunPeople = _telRecord.wIsSunPeople,
+                                                        wIsSunPeopleID = _telRecord.wIsSunPeopleID,
                                                         wIsUOApp = _telRecord.wIsUOApp,
                                                         wIsUOSMS = _telRecord.wIsUOSMS
                                                     });
@@ -3773,6 +3776,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                             wSMSGrp = _telRecord.wSMSGrp,
                                                             wIsIntApp = _telRecord.wIsIntApp,
                                                             wIsSunPeople = _telRecord.wIsSunPeople,
+                                                            wIsSunPeopleID = _telRecord.wIsSunPeopleID,
                                                             wIsUOApp = _telRecord.wIsUOApp,
                                                             wIsUOSMS = _telRecord.wIsUOSMS
                                                         });
@@ -3867,7 +3871,7 @@ namespace RollsMary.Data.Infos.SMS {
 
 
                                     } catch (Exception _ex) {
-                                        AcsUtils.WriteEvtLog("", _ex);
+                                        AcsUtils.WriteEvtLog("SMSInfo", new Exception("Guid:" + pRt.pGuid + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
                                     } finally {
                                         _smsLevel++;
                                     }
@@ -3881,7 +3885,7 @@ namespace RollsMary.Data.Infos.SMS {
                 return _rtnSMSList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SMSInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
+                AcsUtils.WriteEvtLog("SMSInfo", new Exception("Guid:" + pRt.pGuid + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
                 throw new Exception(_ex.Message);
             }
         }
