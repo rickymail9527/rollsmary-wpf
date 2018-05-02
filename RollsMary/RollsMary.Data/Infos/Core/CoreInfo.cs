@@ -19,6 +19,18 @@ namespace RollsMary.Data.Infos.Core {
         private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
 
+        public string HealthCheck() {
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+
+                }
+                return "SUCCESS";
+
+            } catch (System.Exception _ex) {
+                return "FAILURE, " + _ex.Message;
+            }
+        }
+
         public List<GetVersionResult> GetVersion(GetVersionRt pRt, ref string pMsg) {
             List<GetVersionResult> _rtnList = null;
             try {
