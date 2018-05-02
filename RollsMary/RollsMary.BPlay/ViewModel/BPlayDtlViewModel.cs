@@ -1372,7 +1372,6 @@ namespace RollsMary.BPlay.ViewModel {
                         pBPlayRollSource = BPlayTranDtlData.wRollSource,
                         pRateType = BPlayTranDtlData.wRateType,
                         pTelebetTranDtlRowID = wTelebetTranDtlRowID,
-                        pRareType = BPlayTranDtlData.wRateType,
                         pSourceCurrCode = BPlayTranDtlData.wSourceCurrCode
                     }, false, _SpNextSeq);
 
@@ -1389,7 +1388,6 @@ namespace RollsMary.BPlay.ViewModel {
                         pBPlayRollSource = BPlayTranDtlData.wRollSource,
                         pRateType = BPlayTranDtlData.wRateType,
                         pTelebetTranDtlRowID = wTelebetTranDtlRowID,
-                        pRareType = BPlayTranDtlData.wRateType,
                         pSourceCurrCode = BPlayTranDtlData.wSourceCurrCode
                     }, true);
 
