@@ -85,7 +85,8 @@ namespace CRM.Data.Infos.IM {
         public void SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt, ref string pMsg) {
             try {
                 using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
-                    var msgIDs = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId && !x.fromJID.StartsWith(pRt.pUserId)).Select(x => x.messageID);
+                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
+                    var msgIDs = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId && !x.fromJID.StartsWith(pRt.pUserId) && !readMsgIDs.Contains(x.messageID ?? 0)).Select(x => x.messageID);
 
                     var objs = new List<ofUserReadMessage>();
                     foreach (var id in msgIDs) {

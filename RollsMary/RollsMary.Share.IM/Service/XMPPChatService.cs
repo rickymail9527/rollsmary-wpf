@@ -219,6 +219,8 @@ namespace RollsMary.Share.IM.Service {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
             if (__roomJid != null && __isInRoom) {
+                __xmppClient.MessageGrabber.Remove(__roomJid);
+                __xmppClient.PresenceGrabber.Remove(__roomJid);
                 __mm.LeaveRoom(__roomJid, __nickname);
                 __roomInChating.Remove(__roomJid.ToString());
                 __roomJid = null;
