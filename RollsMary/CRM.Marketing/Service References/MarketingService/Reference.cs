@@ -329,13 +329,13 @@ namespace CRM.Marketing.MarketingService {
         private string wApproverDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wApproverDtField;
+        private System.Nullable<System.DateTime> wApproverDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAssistantDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wAssistantDtField;
+        private System.Nullable<System.DateTime> wAssistantDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCategoryCdField;
@@ -498,7 +498,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wApproverDt {
+        public System.Nullable<System.DateTime> wApproverDt {
             get {
                 return this.wApproverDtField;
             }
@@ -524,7 +524,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wAssistantDt {
+        public System.Nullable<System.DateTime> wAssistantDt {
             get {
                 return this.wAssistantDtField;
             }
