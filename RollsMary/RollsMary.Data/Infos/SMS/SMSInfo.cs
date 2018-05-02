@@ -2216,6 +2216,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _agentfollowupd.wAgentType = _agent.wAgentType; // "<wtxtAgentType_" + (string.IsNullOrEmpty(_agent.wAgentType) ? "GAMBLERS" : _agent.wAgentType) + ">";
                                 _agentfollowupd.wNickName = _agent.wNickName;
 
+                                if (_agentfollowupd.wType == Lang.txtSMSAGENTFOLLOWUPD_DEL && string.IsNullOrEmpty(_agentfollowupd.wContent)) {
+                                    var _content = _dc.GetSMSAccountStructure(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _agentfollowupd.wContent = _content != null ? _content.wGroupName : "";
+                                }
+
                                 _smsEbolaKey = "FollowUpd";
                                 _smsEbolaTemplateType = TemplateType.SMS_AGENT_FOLLOW_UPD;
                                 _smsTemplateType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;

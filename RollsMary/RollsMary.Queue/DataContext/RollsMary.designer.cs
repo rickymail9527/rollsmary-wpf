@@ -672,6 +672,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo);
 			return ((ISingleResult<GetSMSIOUWarnOneDayToOverdueResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAccountStructure")]
+		public ISingleResult<GetSMSAccountStructureResult> GetSMSAccountStructure([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetSMSAccountStructureResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSDtl_QueueResult
@@ -42671,6 +42678,68 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wAgentFollowStr != value))
 				{
 					this._wAgentFollowStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSAccountStructureResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wGroupCode;
+		
+		private string _wGroupName;
+		
+		public GetSMSAccountStructureResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupCode", DbType="VarChar(50)")]
+		public string wGroupCode
+		{
+			get
+			{
+				return this._wGroupCode;
+			}
+			set
+			{
+				if ((this._wGroupCode != value))
+				{
+					this._wGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupName", DbType="NVarChar(20)")]
+		public string wGroupName
+		{
+			get
+			{
+				return this._wGroupName;
+			}
+			set
+			{
+				if ((this._wGroupName != value))
+				{
+					this._wGroupName = value;
 				}
 			}
 		}

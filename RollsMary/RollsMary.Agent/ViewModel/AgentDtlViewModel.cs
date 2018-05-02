@@ -4219,8 +4219,11 @@ namespace RollsMary.Agent.ViewModel {
 
                                 if (rp.msg == "OK") {
                                     foreach (var s in rp.wLst) {
-                                        _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                                        _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
+                                            _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                            _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        }
+
                                     }
 
                                     if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
