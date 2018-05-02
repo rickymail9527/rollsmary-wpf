@@ -101,8 +101,6 @@ namespace RollsMary.Base.Model {
         //ePropsChipTran - RowID
         public long pPropsChipRowID { get; set; }
 
-        public char pRareType { get; set; }
-
         public string pSourceCurrCode { get; set; }
 
         //eTelebetAgentWalletTran RowID
