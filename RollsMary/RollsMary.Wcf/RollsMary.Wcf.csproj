@@ -107,6 +107,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
+    <Content Include="HealthCheck.aspx" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -364,6 +365,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Behaviors\OperationInspectorBehavior.cs" />
+    <Compile Include="HealthCheck.aspx.cs">
+      <DependentUpon>HealthCheck.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HealthCheck.aspx.designer.cs">
+      <DependentUpon>HealthCheck.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Helpers\CalWinLoss.cs" />
     <Compile Include="Helpers\DaoFactory.cs" />
     <Compile Include="Helpers\DvnApiSec.cs" />
