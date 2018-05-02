@@ -1,0 +1,895 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.PopUpMDCustomerTargetView"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:ignore="http://www.ignore.com"
+		xmlns:local="clr-namespace:RollsMary.Base.View"
+		xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+		xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+		xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+		xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+		xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+		xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+		mc:Ignorable="d ignore">
+
+	<StackPanel Background="GhostWhite">
+		<StackPanel.Resources>
+			<Style x:Key="BorderStyle_FirstCol" TargetType="Border">
+				<Setter Property="Width" Value="120" />
+				<Setter Property="MinWidth" Value="20" />
+				<Setter Property="BorderThickness" Value="0,0,0,0" />
+				<Setter Property="BorderBrush" Value="Black" />
+				<Setter Property="Padding" Value="0" />
+				<Setter Property="Background" Value="#2c69b3"/>
+			</Style>
+
+			<Style x:Key="TargetToolTips_Style"  BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
+				<Setter Property="BorderBrush" Value="#6daded" />
+				<Setter Property="Foreground" Value="#6daded" />
+				<Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="StaysOpen" Value="True" />
+
+            </Style>
+		</StackPanel.Resources>
+		
+		<StackPanel Orientation="Horizontal" Margin="30">
+			<Border Style="{StaticResource BorderStyle_FirstCol}">
+
+				<TextBlock Text="{x:Static lang:Lang.txtProductAccount}" Style="{StaticResource TextStyle_MDChart_TopFieldValue}" FontSize="18"/>
+
+			</Border>
+
+			<Border Style="{StaticResource BorderStyle_MDChart_TopLeft}">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="105" />
+
+					</Grid.RowDefinitions>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="0"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCompTotalRollingAccount}" />
+							<Ellipse
+										Width="8"
+										Height="8"
+										VerticalAlignment="Top"
+										Fill="Red"
+										Visibility="{Binding IsNotMeetTargetRollingAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetRollingAgentCntTips}" 
+								   >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.GroupTotalRollingCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetRollingAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="1"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCompTotalMarkerAccount}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetMarkerAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetMarkerAgentCntTips}">
+							
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.TotalMarkerAgentCnt}"/>
+									<Style.Triggers>
+										
+										<DataTrigger Binding="{Binding TopAccountData.TargetMarkerAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="2"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCompNewMarkerAccount}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetCurrentMonthNewAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock  ToolTip="{Binding TargetCurrentMonthNewAgentCntTips}">
+						  
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.CurrentMonthNewMarkerAgentCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetCurrentMonthNewAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="3"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtOperateAccount}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetOperateAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetOperateAgentCntTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.TotalRollingOperateCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetOperateAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="4"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCNYAccount}" />
+							<Ellipse
+							Width="8"
+							Height="8"
+							VerticalAlignment="Top"
+							Fill="Red"
+							Visibility="{Binding IsNotMeetTargetCNYAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetCNYAgentCntTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.TotalRollingCNYCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetCNYAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="5"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtABAccount}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetAandBAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetAandBAgentCntTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.TotalRolling_AandBAgentCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetAandBAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="6"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.wTelbCustomerID}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalRollingTelAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetTotalRollingTelAgentCntTips}" >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.Product_Rolling_TelCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetTotalRollingTelAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="7"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txteTelbetAccount}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalTelebetAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetTotalTelebetAgentCntTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.TotalRolling_TelebetCnt}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetTotalTelebetAgentCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="8"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtRetentionRatio}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetRetentionRatio, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetRetentionRatioTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.RetentionRatio}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetRetentionRatio}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="9"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtBookingRatio_WorkAC}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetBookingAgentRatio, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+						<TextBlock ToolTip="{Binding TargetBookingAgentRatioTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+									<Setter Property="Text" Value="{Binding TopAccountData.BookingAgentRatio}"/>
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding TopAccountData.TargetBookingAgentRatio}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+
+					</StackPanel>
+
+				</Grid>
+			</Border>
+		</StackPanel>
+
+		<StackPanel Orientation="Horizontal" Margin="30,0,30,30">
+			<Border Style="{StaticResource BorderStyle_FirstCol}">
+
+				<TextBlock Text="{x:Static lang:Lang.txtRollingSubject}" Style="{StaticResource TextStyle_MDChart_TopFieldValue}" FontSize="18"/>
+
+			</Border>
+
+			<Border Style="{StaticResource BorderStyle_MDChart_TopLeft}" >
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="105" />
+
+					</Grid.RowDefinitions>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="0"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCompTotalTolling_B}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalRolling, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetTotalRollingTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.GroupTotalRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetTotalRolling}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="1"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtReturnMarkerRolling_B}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTarget_Marker, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetRollingMarkerTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetRollingMarker}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="2"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txttmpRollingMultiple}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetRollingMultiple, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetRollingMultipleTips}"  >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.tmpRollingMultiple, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetRollingMultiple}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="3"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingOperate_10M}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTarget_Operate, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetRollingOperateTips}" >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetRollingOperate}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="4"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCNY_10M}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTarget_CNY, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock  ToolTip="{Binding TargetRollingCNYTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetRollingCNY}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="5"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCash_10M}" />
+                            <Ellipse
+			                    Width="8"
+			                    Height="8"
+			                    VerticalAlignment="Top"
+			                    Fill="Red"
+			                    Visibility="{Binding IsNotMeetTarget_Cash, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        </StackPanel>
+                        <TextBlock ToolTip="{Binding TargetRollingCashTips}" >
+                            <TextBlock.Resources>
+                                <Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+                                <Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetRollingCash}" Value="0">
+                                            <Setter Property="Text" Value="--"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+
+                            </TextBlock.Resources>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel
+								Grid.Row="0"
+								Grid.Column="6"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtForeginRolling_10M}" />
+                            <Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalOverSeaRolling, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        </StackPanel>
+                        <TextBlock ToolTip="{Binding TargetTotalOverSeaRollingTips}">
+                            <TextBlock.Resources>
+                                <Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+                                <Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalOverSeaRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetTotalOverseaRolling}" Value="0">
+                                            <Setter Property="Text" Value="--"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+
+                            </TextBlock.Resources>
+                        </TextBlock>
+                    </StackPanel>
+
+
+
+                    <StackPanel
+								Grid.Row="0"
+								Grid.Column="7"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTelbetRolling_10M}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalRollingTel, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetTotalRollingTelTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.Product_Rolling_Tel, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetTotalRollingTel}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="8"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txteTelbetRolling_10M}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalRollingTelebet, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetTotalRollingTelebetTips}" >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalRolling_Telebet, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetTotalRollingTelebet}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+				   
+
+				</Grid>
+			</Border>
+		</StackPanel>
+
+		<StackPanel Orientation="Horizontal" Margin="30,0,30,30">
+			<Border Style="{StaticResource BorderStyle_FirstCol}">
+
+				<TextBlock Text="{x:Static lang:Lang.txtRegionAccount}" Style="{StaticResource TextStyle_MDChart_TopFieldValue}" FontSize="18"/>
+
+			</Border>
+
+			<Border Style="{StaticResource BorderStyle_MDChart_TopLeft}" >
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="105" />
+
+					</Grid.RowDefinitions>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="0"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtMAC}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetAreaMacau, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetAreaMacauTips}" >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.Area_MacauCnt}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetAreaMacau}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="1"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtPhilippines}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetAreaPhilippines, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetAreaPhilippinesTips}" >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.Area_PhilippinesCnt}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetAreaPhilippines}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="2"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtKorea}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetAreaKorea, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetAreaKoreaTips}">
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.Area_KoreaCnt}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetAreaKorea}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="3"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtVietnam}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetAreaVietnam, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetAreaVietnamTips}" >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.Area_VietnamCnt}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetAreaVietnam}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="4"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtAustralia}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetAreaAustralia, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetAreaAustraliaTips}"  >
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.Area_AustraliaCnt}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetAreaAustralia}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					<StackPanel
+								Grid.Row="0"
+								Grid.Column="5"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalForeignTourCnt}" />
+							<Ellipse
+								Width="8"
+								Height="8"
+								VerticalAlignment="Top"
+								Fill="Red"
+								Visibility="{Binding IsNotMeetTargetTotalForeignTourCnt, Converter={StaticResource BoolToVisibilityConverter}}"/>
+						</StackPanel>
+                        <TextBlock ToolTip="{Binding TargetTotalForeignTourCntTips}">
+
+							<TextBlock.Resources>
+								<Style BasedOn="{StaticResource TargetToolTips_Style}" TargetType="ToolTip"/>
+								<Style BasedOn="{StaticResource TextStyle_MDChart_TopFieldValue}" TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding TopAccountData.TotalForeignTourCnt}"/>
+									<Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopAccountData.TargetTotalForeignTourCnt}" Value="0">
+											<Setter Property="Text" Value="--"/>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+
+							</TextBlock.Resources>
+						</TextBlock>
+					</StackPanel>
+
+					
+
+
+
+				</Grid>
+			</Border>
+		</StackPanel>
+
+
+	</StackPanel>
+</local:BaseCore>

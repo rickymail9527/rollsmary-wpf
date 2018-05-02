@@ -1,0 +1,6 @@
+﻿--OP#14753  [OpsMan API] 上載客人圖片
+
+RollsMary_Operate.apiGet.OPAPI_GetInvoiceInfo
+RollsMary_Operate.apiGet.OPAPI_GetOperateTranInfo_ByRefNo
+RollsMary_Operate.apiSet.OPDB_SetDocument
+RollsMary_Operate.apiSet.OPDB_SetOperateTranFaceGroupGuid

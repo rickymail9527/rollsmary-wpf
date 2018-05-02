@@ -1,0 +1,17 @@
+﻿IF NOT EXISTS(SELECT 1 FROM dbo.mCountry WHERE wCountryCode = 'DMA')
+BEGIN
+	INSERT INTO dbo.mCountry (RowID,
+							 wCountryCode,
+						   wCName,
+						   wEName,
+						   wDialCode,
+						   wSeqNo )
+	VALUES (
+	'99000000010200',
+			'DMA',  -- wCountryCode - char(3)
+			 N'多米尼克國', -- wCName - nvarchar(100)
+			 'Commonwealth of Dominica',  -- wEName - varchar(100)
+			 767,   -- wDialCode - int
+			 10    -- wSeqNo - int
+		)
+END

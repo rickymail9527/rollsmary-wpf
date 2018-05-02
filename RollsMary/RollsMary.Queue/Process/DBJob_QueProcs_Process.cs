@@ -1,0 +1,1028 @@
+﻿using RollsMary.Data.Infos.Report;
+using RollsMary.Data.Infos.SMS;
+using RollsMary.Data.RequestModels.SMS;
+using RollsMary.Queue.DataContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models.SMS;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using System.Web;
+
+namespace RollsMary.Queue {
+    public partial class ApiProcess {
+        private int __dalayTimeQueProcs = Share.Global.Params.DelayTimeQueProcs;
+        public void ProcessQueProcs(long? pRowId, ref string pRtnBatchNo) {
+            __info.ExecuteQueProcs(pRowId, ref pRtnBatchNo, __dalayTimeQueProcs);
+        }
+
+        public void ProcessIOUWarnSMS(DateTime pDate, string pMType, string pTel) {
+            List<GetIOUWarnByDateResult> _rtnList = __info.GetIOUWarnByDate(pDate, pMType);
+            SMSInfo _smsInfo = new SMSInfo();
+
+            foreach (GetIOUWarnByDateResult _rtn in _rtnList) {
+                string pMsg = "";
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = _rtn.RowID;
+                pRt.pSMSType = SMSTemplateType.SMS_IOUWARN;
+                pRt.bMainCompNo = 10;
+                pRt.pTelNo = pTel;
+                pRt.pAgentCodeIn = _rtn.wAgentCodeIn;
+                pRt.pData = _rtn;
+                pRt.pCompNo = 95;
+                pRt.pCageCodeIn = "9500000001";
+                try {
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                    if (pMsg == "OK") {
+                        __info.SetIOUWarnSent(_rtn.RowID);
+                    }
+                } catch (Exception _ex) {
+                    WriteEventLog(_ex.Message);
+                }
+            }
+        }
+
+        public void ProcessChipTranIntSMS(string pBatchNo) {
+            List<GetChipTranInterestRowID_ByBatchNoResult> _rtnList = __info.GetChipTranInterestRowID_ByBatchNo(pBatchNo);
+            SMSInfo _smsInfo = new SMSInfo();
+
+            foreach (GetChipTranInterestRowID_ByBatchNoResult _rtn in _rtnList) {
+                string pMsg = "";
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = _rtn.RowID;
+                pRt.pSMSType = SMSTemplateType.SMS_MONTHLYINT;
+                pRt.bMainCompNo = 10;
+                try {
+                    __info.SetTransferSMS(pRt, ref pMsg);
+
+                } catch (Exception _ex) {
+                    WriteEventLog(_ex.Message);
+                }
+            }
+        }
+
+        public void ProcessEasyBetAgentDailySMS(string pAgentCodeIn, DateTime pDate) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pDate = pDate;
+            pRt.pSMSType = SMSTemplateType.SMS_EASYBET_AGENTDAILY;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentTranLogSMS(long pRowID) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pRowID;
+            pRt.pSMSType = SMSTemplateType.SMS_AGENTTRAN;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessThumbnailPhoto(string pGuid) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+
+            try {
+                __info.ProcessThumbnailPhoto(pGuid, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+
+        public void SetChipTranIntSMSRequest(string pYear, string pMonth) {
+            string pMsg = "";
+            try {
+                __info.GetChipIntTmpBatchNo(pYear, pMonth, ref pMsg);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessExpDaily(DateTime pDate, string pSettleYearMth, string pAgentCodeIn) {
+            try {
+                __info.SetDailyExpRollingSMS(pDate, pSettleYearMth, pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessTelbAgentDailySum(string pAgentCodeIn, DateTime pDate) {
+            try {
+                __info.SetTelbAgentDailySumSMS(pAgentCodeIn, pDate);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessMonthlyInterestSMS(string Guid) {
+            List<GetChipTran_ByGuid_QueueResult> _rtnList = __info.GetChipTran_ByGuid_Queue(Guid);
+            SMSInfo _smsInfo = new SMSInfo();
+
+            foreach (GetChipTran_ByGuid_QueueResult _rtn in _rtnList) {
+                string pMsg = "";
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = _rtn.RowID;
+                pRt.pSMSType = SMSTemplateType.SMS_STORE;
+                pRt.bMainCompNo = 10;
+                //pRt.bActionType = 'I';
+                try {
+                    __info.SetTransferSMS(pRt, ref pMsg);
+
+                } catch (Exception _ex) {
+                    WriteEventLog(_ex.Message);
+                }
+            }
+        }
+
+        public void ProcessCheckInReminder(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_CHECKINBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSCheckInBookingResult> _rtnList = __info.GetSMSCheckInBooking(pBookingRid, pGuid, pLangCd);
+                SMSInfo _smsInfo = new SMSInfo();
+                if (_rtnList != null) {
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    GetSMSCheckInBookingResult _smsCheckInDataSet = _rtnList.FirstOrDefault();
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsCheckInDataSet.wApprovalAgentCodeIn);
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsCheckInDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                //throw;
+            }
+
+        }
+
+        public void ProcessCustwinlossOpenSMSCRM(string pAgentCodeIn, string pCompNo, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSCustwinlossOpenResult> _rtnList = __info.GetSMSCustwinlossOpen(pAgentCodeIn, pCompNo, pLangCd);
+                SMSInfo _smsInfo = new SMSInfo();
+                if (_rtnList != null) {
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    GetSMSCustwinlossOpenResult _smsDataSet = _rtnList.FirstOrDefault();
+
+                    pRt.pCompNo = Convert.ToInt16(pCompNo);
+                    pRt.pAgentCodeIn = pAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsDataSet;
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                //throw;
+            }
+
+        }
+
+        public void ProcessRoomBooking_ReminderSMSCRM(string pAgentCodeIn, string pBookingRoomRidXML, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;     // pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_ROOMBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSRoomBooking_ReminderResult> _smsRoomDataList = __info.GetSMSRoomBooking_Reminder(pAgentCodeIn, pBookingRoomRidXML, pGuid, pLangCd);
+                if (_smsRoomDataList != null) {
+                    string _infoDtl = "";
+
+                    GetSMSRoomBooking_ReminderResult _smsRoomDataSet = _smsRoomDataList.FirstOrDefault();
+
+
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsRoomDataSet.wAgentCodeIn);
+                    string _lang = pLangCd;
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    _infoDtl = "";
+                    foreach (GetSMSRoomBooking_ReminderResult _rec in _smsRoomDataList) {
+                        _infoDtl += "\r\n" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip>";
+                    }
+                    _smsRoomDataSet.wCheckInDateStr = ((DateTime)_smsRoomDataSet.wCheckInDate).ToString("yyyy-MM-dd");
+                    _smsRoomDataSet.wBookingInfo = _infoDtl;
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsRoomDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        public void ProcessRoomBookingAgency_ReminderSMSCRM(string pAgentCodeIn, string pBookingRoomRidXML, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;     // pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_ROOMBOOKINGAGENCY_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSRoomBookingAgency_ReminderResult> _smsRoomDataList = __info.GetSMSRoomBookingAgency_Reminder(pAgentCodeIn, pBookingRoomRidXML, pGuid, pLangCd);
+                if (_smsRoomDataList != null) {
+                    string _infoDtl = "";
+
+                    GetSMSRoomBookingAgency_ReminderResult _smsRoomDataSet = _smsRoomDataList.FirstOrDefault();
+
+
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsRoomDataSet.wAgentCodeIn);
+                    string _lang = pLangCd;
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    _infoDtl = "";
+                    foreach (GetSMSRoomBookingAgency_ReminderResult _rec in _smsRoomDataList) {
+                        _infoDtl += "\r\n<wtxtTravelAgency>" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip>";
+                    }
+                    _smsRoomDataSet.wCheckInDateStr = ((DateTime)_smsRoomDataSet.wCheckInDate).ToString("yyyy-MM-dd");
+                    _smsRoomDataSet.wBookingInfo = _infoDtl;
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsRoomDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        public void ProcessAirTicketBooking_ReminderSMSCRM(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;     // pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSAirTicketBooking_ReminderResult> _smsAirTicketDataMainList = __info.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, pPassengerRidXML, pGuid, pLangCd);
+                if (_smsAirTicketDataMainList != null) {
+                    string _smsTripInfo = "";
+                    int _count = 1;
+                    //int _grpcount = 1;
+
+                    GetSMSAirTicketBooking_ReminderResult _smsAirTicketDataFinalSet = _smsAirTicketDataMainList.FirstOrDefault();
+
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsAirTicketDataFinalSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+                    //var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g..wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
+                    //foreach (var grpLst in _subGrpList) {
+                    List<GetSMSAirTicketBooking_ReminderResult> _smsAirTicketDataList = _smsAirTicketDataMainList.OrderBy(o => o.wLine).ToList();
+
+                    GetSMSAirTicketBooking_ReminderResult _smsAirTicketDataSet = _smsAirTicketDataList.FirstOrDefault();
+
+                    if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ONEWAY") {
+                        _smsTripInfo += "<wtxtTrip>" + _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName + "\r\n";
+                        _smsTripInfo += "<wtxtDepartureDateTime>" + (_smsAirTicketDataSet.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"));
+
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ROUND") {
+                        GetSMSAirTicketBooking_ReminderResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                        GetSMSAirTicketBooking_ReminderResult _ReturnFlight = _smsAirTicketDataList.OrderByDescending(q => q.wTakeOffDateTime).FirstOrDefault();
+                        _smsTripInfo += "<wtxtTrip>" + _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName + "\r\n";
+                        _smsTripInfo += "<wtxtOutboundDepartureDateTime>" + (_OutboundFlight.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : _OutboundFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm")) + "\r\n";
+                        _smsTripInfo += "<wtxtReturnDepartureDateTime>" + (_ReturnFlight.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : _ReturnFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"));
+
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "MULTI") {
+                        _count = 1;
+                        foreach (GetSMSAirTicketBooking_ReminderResult resultDtl in _smsAirTicketDataList.OrderBy(q => q.wLine)) {
+                            // First Trip , Second Trip, 3th, 4th...... n Trip
+                            _smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
+                            _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName + "\r\n";
+                            _smsTripInfo += "<wtxtDepartureDateTime>" + (resultDtl.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : resultDtl.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"));
+                            _count++;
+                            if (_count <= _smsAirTicketDataList.Count())
+                                _smsTripInfo += "\r\n";
+                        }
+                    }
+                    _smsTripInfo += "\r\n";
+
+                    _smsAirTicketDataFinalSet.wTripInfoDtl = _smsTripInfo;
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsAirTicketDataFinalSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAirTicketBookingWait_ReminderSMSCRM(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;     // pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_WAIT_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSAirTicketBookingWait_ReminderResult> _smsAirTicketDataMainList = __info.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, pPassengerRidXML, pGuid, pLangCd);
+                if (_smsAirTicketDataMainList != null) {
+                    string _smsTripInfo = "";
+                    int _count = 1;
+                    //int _grpcount = 1;
+
+                    GetSMSAirTicketBookingWait_ReminderResult _smsAirTicketDataFinalSet = _smsAirTicketDataMainList.FirstOrDefault();
+
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsAirTicketDataFinalSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+                    //var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g..wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
+                    //foreach (var grpLst in _subGrpList) {
+                    List<GetSMSAirTicketBookingWait_ReminderResult> _smsAirTicketDataList = _smsAirTicketDataMainList.Where(q => q.wIsWaiting == 'Y').OrderBy(o => o.wLine).ToList();
+
+                    GetSMSAirTicketBookingWait_ReminderResult _smsAirTicketDataSet = _smsAirTicketDataList.FirstOrDefault();
+
+                    if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ONEWAY") {
+                        _smsTripInfo += "<wtxtTrip>" + _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName;
+                        //_smsTripInfo += "<wtxtPassengerName>" + _smsAirTicketDataSet.wPassengerName;
+
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ROUND") {
+                        // Outbound Flight
+
+                        GetSMSAirTicketBookingWait_ReminderResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                        _smsTripInfo += "<wtxtTrip>" + _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName;
+                        // _smsTripInfo += "<wtxtPassengerName>" + _OutboundFlight.wPassengerName;
+
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "MULTI") {
+                        _count = 1;
+                        foreach (GetSMSAirTicketBookingWait_ReminderResult resultDtl in _smsAirTicketDataList.OrderBy(q => q.wLine)) {
+                            // First Trip , Second Trip, 3th, 4th...... n Trip
+                            //_smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
+                            _smsTripInfo += "<wtxtPrefixTrip>" + _count.ToString() + "<wtxtSubfixTrip>";
+                            _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName;
+
+                            _count++;
+                            if (_count <= _smsAirTicketDataList.Count())
+                                _smsTripInfo += "\r\n";
+                        }
+                        //_smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsAirTicketDataList.FirstOrDefault().wPassengerName;
+                    }
+
+                    //  _grpcount++;
+                    // if (_grpcount <= _subGrpList.Count())
+                    _smsTripInfo += "\r\n";
+
+                    //}
+
+                    _smsAirTicketDataFinalSet.wTripInfoDtl = _smsTripInfo;
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsAirTicketDataFinalSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessHeliBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_HELIBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSHeliBookingResult _smsHeliDataSet = __info.GetSMSHeliBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsHeliDataSet != null) {
+                    string _routeFrom = "";
+                    string _routeTo = "";
+
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsHeliDataSet.wApprovalAgentCodeIn);
+                    //string _lang = SMSEngine.LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+                    if (_lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _smsHeliDataSet.wRouteFrom).Any()) {
+                        _routeFrom = _lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _smsHeliDataSet.wRouteFrom).FirstOrDefault().wTitle;
+                    }
+                    if (_lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _smsHeliDataSet.wRouteTo).Any()) {
+                        _routeTo = _lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _smsHeliDataSet.wRouteTo).FirstOrDefault().wTitle;
+                    }
+                    _smsHeliDataSet.wRoute = _routeFrom + "<wtxtTo>" + _routeTo;
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsHeliDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        public void ProcessShowBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_SHOWBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSShowBookingResult _smsShowDataSet = __info.GetSMSShowBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsShowDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsShowDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsShowDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessPrivatePlaneBooking_ReminderSMSCRM(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSPrivatePlaneBooking_ReminderResult> _smsPrivatePlaneDataMainList = __info.GetSMSPrivatePlaneBooking_Reminder(pAgentCodeIn, pBookingRidXML, pGuid, pLangCd);
+                if (_smsPrivatePlaneDataMainList != null) {
+                    string _smsTripInfo = "";
+                    int _count = 1;
+                    int _grpcount = 1;
+
+                    GetSMSPrivatePlaneBooking_ReminderResult _smsPrivatePlaneDataFinalSet = _smsPrivatePlaneDataMainList.FirstOrDefault();
+
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsPrivatePlaneDataFinalSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+                    var _subGrpList = _smsPrivatePlaneDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
+                    foreach (var grpLst in _subGrpList) {
+                        List<GetSMSPrivatePlaneBooking_ReminderResult> _smsPrivatePlaneDataList = _smsPrivatePlaneDataMainList.Where(q => q.wBookingRid == grpLst.wBookingRid).ToList();
+
+                        GetSMSPrivatePlaneBooking_ReminderResult _smsPrivatePlaneDataSet = _smsPrivatePlaneDataList.FirstOrDefault();
+
+                        if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ONEWAY") {
+                            //行程
+                            _smsTripInfo += "\r\n<wtxtTrip>" + _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName;
+                            //起飛時間
+                            _smsTripInfo += "\r\n<wtxtDepartDt>" + (_smsPrivatePlaneDataSet.wGoDepartTime != null ? _smsPrivatePlaneDataSet.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                            //乘客姓名
+                            _smsTripInfo += "\r\n<wtxtPassengerName>" + _smsPrivatePlaneDataSet.wPassengerName;
+
+                        } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ROUND") {
+                            // Outbound Flight
+                            GetSMSPrivatePlaneBooking_ReminderResult _OutboundFlight = _smsPrivatePlaneDataList.OrderBy(q => q.wGoDepartTime).FirstOrDefault();
+                            GetSMSPrivatePlaneBooking_ReminderResult _ReturnFlight = _smsPrivatePlaneDataList.OrderByDescending(q => q.wGoDepartTime).FirstOrDefault();
+
+                            //行程：
+                            _smsTripInfo += "\r\n<wtxtTrip>" + _OutboundFlight.wGoDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wGoArrivalCityName;
+                            //去程起飛時間
+                            _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + (_OutboundFlight.wGoDepartTime != null ? _OutboundFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                            //回程起飛時間
+                            _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + (_ReturnFlight.wGoDepartTime != null ? _ReturnFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                            //乘客姓名
+                            _smsTripInfo += "\r\n<wtxtPassengerName>" + _OutboundFlight.wPassengerName;
+
+                        } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "MULTI") {
+                            _count = 1;
+                            foreach (GetSMSPrivatePlaneBooking_ReminderResult resultDtl in _smsPrivatePlaneDataList.OrderBy(q => q.wLine)) {
+                                // First Trip , Second Trip, 3th, 4th...... n Trip
+                                _smsTripInfo += "\r\n<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>" + resultDtl.wGoDepartureCityName + "<wtxtTo>" + resultDtl.wGoArrivalCityName;
+                                //起飛時間
+                                _smsTripInfo += "\r\n<wtxtDepartDt>" + (resultDtl.wGoDepartTime != null ? resultDtl.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+
+                                _count++;
+                            }
+                            _smsTripInfo += "\r\n<wtxtPassengerName>" + _smsPrivatePlaneDataList.FirstOrDefault().wPassengerName;
+                        }
+                        _grpcount++;
+                        if (_grpcount <= _subGrpList.Count())
+                            _smsTripInfo += "\r\n";
+                    }
+
+                    _smsPrivatePlaneDataFinalSet.wTripInfoDtl = _smsTripInfo;
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsPrivatePlaneDataFinalSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessFerryBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_FERRYBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSFerryBookingResult _smsFerryDataSet = __info.GetSMSFerryBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsFerryDataSet != null) {
+                    string _routeFrom = "";
+                    string _routeTo = "";
+                    string _fareClass = "";
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsFerryDataSet.wApprovalAgentCodeIn);
+                    //string _lang = SMSEngine.LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+
+                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+
+                    if (_lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteFrom).Any()) {
+                        _routeFrom = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteFrom).FirstOrDefault().wTitle;
+                    }
+                    if (_lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).Any()) {
+                        _routeTo = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).FirstOrDefault().wTitle;
+                    }
+                    if (_lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).Any()) {
+                        _fareClass = _lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).FirstOrDefault().wTitle;
+                    }
+
+                    //wRoute
+                    _smsFerryDataSet.wRoute = _routeFrom + (_smsFerryDataSet.wIsTwoWay == 'Y' ? "<wtxtFromTo>" : " <wtxtTo>") + _routeTo;
+
+                    //wClass
+                    _smsFerryDataSet.wClass = _fareClass + _smsFerryDataSet.wQuantity.ToString() + ((_smsFerryDataSet.wClassCd == "E" || _smsFerryDataSet.wClassCd == "S" || _smsFerryDataSet.wClassCd == "P") ? "<wtxtUnit_PCS>" : "<wtxtUnit_SET>");
+
+                    _smsFerryDataSet.wDepartDtStr = ((DateTime)_smsFerryDataSet.wDepartDt).ToString("yyyy-MM-dd HH:mm");
+
+                    //-----------------------------------------------------------------------------------------------------------------------
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsFerryDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessLeadingBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_LEADINGBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSLeadingBookingResult _smsLeadingDataSet = __info.GetSMSLeadingBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsLeadingDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsLeadingDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsLeadingDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessPickupDropOffBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSPickupDropOffBookingResult _smsPickupDropOffDataSet = __info.GetSMSPickupDropOffBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsPickupDropOffDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsPickupDropOffDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+
+                    // string _smsRegionName = "";
+                    //string _smsCity = "";
+                    //string _smsAirportName = "";
+                    int _noOfClient = 0;
+
+                    if (_smsPickupDropOffDataSet.wPassengerName != null) {
+                        string[] _paxLst = _smsPickupDropOffDataSet.wPassengerName.Split(',');
+                        _noOfClient = _paxLst.Count();
+                    }
+                    _smsPickupDropOffDataSet.wNoOfPeople = _noOfClient;
+
+                    // Look Up
+                    /*
+                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+                    if (_smsPickupDropOffDataSet.wPickUpDropOff == "PU") {
+                        _smsCity = _smsPickupDropOffDataSet.wDepartureCity;
+                        _smsAirportName = _smsPickupDropOffDataSet.wDepartureAirportName;
+                    } else {
+                        _smsCity = _smsPickupDropOffDataSet.wArrivalCity;
+                        _smsAirportName = _smsPickupDropOffDataSet.wArrivalAirportName;
+                    }
+
+                    if (_lookup.Where(q => q.wType == "CITY" && q.wCode == _smsCity).Any() && _smsCity != "")
+                        _smsRegionName = _lookup.Where(q => q.wType == "CITY" && q.wCode == _smsCity).FirstOrDefault().wTitle;
+
+                    _smsRegionName += _smsAirportName;
+
+                    _smsPickupDropOffDataSet.wRegionName = _smsRegionName;
+                    */
+                    _smsPickupDropOffDataSet.wTripInfo = _smsPickupDropOffDataSet.wDepartureAirportName + "<wtxtTo>" + _smsPickupDropOffDataSet.wArrivalAirportName;
+
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsPickupDropOffDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessTravelPackageBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSTravelPackageBookingResult _smsTravelPackageDataSet = __info.GetSMSTravelPackageBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsTravelPackageDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsTravelPackageDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsTravelPackageDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessTourGuideBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSTourGuideBookingResult _smsTourGuideDataSet = __info.GetSMSTourGuideBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsTourGuideDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsTourGuideDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;
+
+                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+
+                    // Look Up
+                    if (_lookup.Where(q => q.wType == "REGION" && q.wCode == _smsTourGuideDataSet.wRegion).Any())
+                        _smsTourGuideDataSet.wRegionName = _lookup.Where(q => q.wType == "REGION" && q.wCode == _smsTourGuideDataSet.wRegion).FirstOrDefault().wTitle;
+
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsTourGuideDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public bool GenAgentSalaryPDF(string pYearMth, string pAgentCodeIn = "") {
+            Helper.LogUtil.Log(Helper.LogType.Info, "Get in GenAgentSalaryPDF");
+
+            List<string> _agentLst = new List<string>();
+            NameValueCollection __valCollect = new NameValueCollection();
+            AtRptSalaryStatement _rpt = null;
+            byte[] file = null;
+            string _queryStr = "";
+            int? __errorCode = 0;
+            string __errMsg = "";
+
+            if (!string.IsNullOrEmpty(pAgentCodeIn)) {
+                _agentLst.Add(pAgentCodeIn);
+            } else {
+                List<GetSettleTranForSalaryPDFResult> _lst = __info.GetSettleTranForSalaryPDF(pYearMth);
+
+                _lst.ForEach(a => _agentLst.Add(a.wAgentCodeIn));
+            }
+
+            try {
+                foreach (var _agentCodeIn in _agentLst) {
+                    Helper.LogUtil.Log(Helper.LogType.Info, "IN GenAgentSalaryPDF Loop, _agentCodeIn = " + _agentCodeIn);
+
+                    // Preview
+                    _queryStr = "pReport=rSalaryStatement&pAgentCodeIns=" + _agentCodeIn + "&pYearMth=" + pYearMth + "&pCompNo=10&pLineGrp=&pUpdBy=1000000000&pUseOldFormat=N&pReprint=1&pPreview=1&pWatermark=PREVIEW&pLocationGrp=&pIsIncludeSummaryDownDtl=Y&pIsIncludeFoodDrinkBF=Y&pIsIncludeMarkerRpt=Y&pIsIncludeExpenseBF=Y&pIsIncludeMthEndExpense=Y&pLangCode=zh-TW&pLocationGrpDtl=&pTryRunMode=N";
+                    __valCollect = HttpUtility.ParseQueryString(_queryStr);
+                    _rpt = new AtRptSalaryStatement(__valCollect);
+                    file = _rpt.ExportPDFReport();
+
+                    Helper.LogUtil.Log(Helper.LogType.Info, "IN GenAgentSalaryPDF Loop, File length = " + file.Length.ToString());
+
+                    _rpt.UploadToDocument(long.Parse(_agentCodeIn), pYearMth, file, FileType.SALARY_PREVIEW.ToString(), ref __errorCode, ref __errMsg);
+
+                    //// Copy
+                    //_queryStr = "pReport=rSalaryStatement&pAgentCodeIns=" + _agentCodeIn + "&pYearMth=" + pYearMth + "&pCompNo=10&pLineGrp=&pUpdBy=1000000000&pUseOldFormat=N&pReprint=1&pPreview=1&pWatermark=COPY&pLocationGrp=&pIsIncludeSummaryDownDtl=Y&pIsIncludeFoodDrinkBF=Y&pIsIncludeMarkerRpt=Y&pIsIncludeExpenseBF=Y&pIsIncludeMthEndExpense=Y&pLangCode=zh-TW&pLocationGrpDtl=&pTryRunMode=N";
+                    //__valCollect = HttpUtility.ParseQueryString(_queryStr);
+                    //_rpt = new AtRptSalaryStatement(__valCollect);
+                    //file = _rpt.ExportPDFReport();
+
+                    //_rpt.UploadToDocument(long.Parse(_agentCodeIn), pYearMth, file, FileType.SALARY_COPY.ToString(), ref __errorCode, ref __errMsg);
+
+                    //// Original
+                    //_queryStr = "pReport=rSalaryStatement&pAgentCodeIns=" + _agentCodeIn + "&pYearMth=" + pYearMth + "&pCompNo=10&pLineGrp=&pUpdBy=1000000000&pUseOldFormat=N&pReprint=0&pPreview=0&pWatermark=&pLocationGrp=&pIsIncludeSummaryDownDtl=Y&pIsIncludeFoodDrinkBF=Y&pIsIncludeMarkerRpt=Y&pIsIncludeExpenseBF=Y&pIsIncludeMthEndExpense=Y&pLangCode=zh-TW&pLocationGrpDtl=&pTryRunMode=N";
+                    //__valCollect = HttpUtility.ParseQueryString(_queryStr);
+                    //_rpt = new AtRptSalaryStatement(__valCollect);
+                    //file = _rpt.ExportPDFReport();
+
+                    //_rpt.UploadToDocument(long.Parse(_agentCodeIn), pYearMth, file, FileType.SALARY.ToString(), ref __errorCode, ref __errMsg);
+                }
+            } catch (Exception _ex) {
+                __errorCode = 999;
+                __errMsg = _ex.Message;
+                WriteEventLog(_ex.Message + " | StackTrace = " + _ex.StackTrace);
+            }
+
+            return __errorCode == 0 ? true : false;
+
+        }
+
+        public void ProcessInactiveAgentMDFollowSMS(string pAgentCodeIn) {
+            string _agentFollow = "";
+            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+            List<GetSMSAgentFollowResult> _lst = new List<GetSMSAgentFollowResult>();
+            SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
+
+            try {
+                _lst = __info.GetSMSAgentFollow("SMS_AGENT_FOLLOW_UPD", 0, pAgentCodeIn, "", "N");
+
+                foreach (var s in _lst) {
+                    _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                    _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                }
+
+                _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                    wAgentCodeIn = pAgentCodeIn,
+                    wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                    wContent = "戶口超180日不活躍",
+                    wAgentFollow = _agentFollow,
+                    wADAccounts = _ADAccounts
+                };
+
+                SMSInfo _smsInfo = new SMSInfo();
+
+                string pMsg = "";
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pAgentCodeIn = pAgentCodeIn;
+                pRt.pSMSAgentFollowUpdModel = _smsfollowUpd;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                pRt.bMainCompNo = 95;
+
+                __info.SetTransferSMS(pRt, ref pMsg);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessIOUWarnOneDayToOverdueSMS(string pRefNo) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pExtNo = pRefNo;
+            pRt.pSMSType = SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAccountTypeUpV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+            pRt.pRowID = pAgentAccountTypeTranV2Rid;
+            pRt.pResult = pAccountTypeSMS;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+                    
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAccountTypeNearlyDownV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+            pRt.pRowID = pAgentAccountTypeTranV2Rid;
+            pRt.pResult = pAccountTypeSMS;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessIntroduceFollowStaffSMS(string pAgentCodeIn, string pTemplateType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pResult = pTemplateType;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#16177 生日訊息
+        public void ProcessBirthDayRemindSMS(string pAgentCodeIn, DateTime pSendDateTime, string pProcsType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+
+
+
+        }
+
+        //OP#47843,Rollex Set到eQueProcs后要在RollsMary發開戶訊息，Logic用RollsMary的Logic
+        public void ProcessRollexWelcomeSMS(string pAgentCodeIn) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.bMainCompNo = 95;
+            try {
+                pRt.pSMSType = SMSTemplateType.SMS_WELCOME;
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+                pRt.pSMSType = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE;
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+                if (__info.GetSysTableValue_ByItemCode("IS_ENABLE_SMS_WELCOME_LVL4TO9") == "Y") {
+                    GetAgent_ByKeyResult _agentResult = __info.GetAgent_ByKey(pAgentCodeIn);
+                    if (_agentResult != null && _agentResult.wAgentLevel >= 4 && _agentResult.wAgentLevel <= 9) {
+                        pRt.pSMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+    }
+}
