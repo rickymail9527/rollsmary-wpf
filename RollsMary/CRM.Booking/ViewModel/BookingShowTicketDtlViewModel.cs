@@ -622,7 +622,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = true;
 
             BookingResult = new GetBookingResult();
-            BookingShowResult = new GetBookingShowByBookingRidResult();
+            BookingShowResult = new GetBookingShowByBookingRidResult() { wBookingStatus = "P" };
             TicketCollectionResult = new GetTicketCollectionResult();
 
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Visible;
@@ -2305,6 +2305,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LockUnLockFields(string pBookingStatus) {
+            pBookingStatus = pBookingStatus.IsNull("P");
+
             /* ----- Grid Visibility Common Code Started ----- */
             UpdateGridVisibilityHandler(pBookingStatus);
             //ucAdditionalExpensesLstVM.IsVisibleAddAdditionalExpBtn = AdditionalExpGridStatusHandler.AddVisibility;
