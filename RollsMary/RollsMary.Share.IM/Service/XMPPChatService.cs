@@ -44,8 +44,9 @@ namespace RollsMary.Share.IM.Service {
         private static XMPPChatService __instance = null;
 
         private HashSet<string> __roomInChating = new HashSet<string>();
-        public bool IsInRoom(string requestNo) {
-            return __roomInChating.Contains(XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + requestNo));
+
+        private bool IsInRoom(string roomid) {
+            return __roomInChating.Contains(roomid);
         }
         private ConcurrentDictionary<string, int> __unreadCountInRoom = new ConcurrentDictionary<string, int>();
 
@@ -197,17 +198,14 @@ namespace RollsMary.Share.IM.Service {
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
-            if (__roomJid != null && !__isInRoom) {
+            if (__roomJid != null && !IsInRoom(__roomJid.ToString())) {
+                __roomInChating.Add(__roomJid.ToString());
                 __nickname = nickname;
-
-                if (!__roomInChating.Contains(__roomJid.ToString())) {
-                    __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
-                    __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
-                    __roomInChating.Add(__roomJid.ToString());
-                }
-
+                __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
+                __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
                 __mm.JoinRoom(__roomJid, nickname, true);
-                __isInRoom = true;
+
+                //__isInRoom = true;
             }
         }
 
@@ -218,23 +216,24 @@ namespace RollsMary.Share.IM.Service {
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
-            if (__roomJid != null && __isInRoom) {
+            if (__roomJid != null && IsInRoom(__roomJid.ToString())) {
+                __roomInChating.Remove(__roomJid.ToString());
                 __xmppClient.MessageGrabber.Remove(__roomJid);
                 __xmppClient.PresenceGrabber.Remove(__roomJid);
                 __mm.LeaveRoom(__roomJid, __nickname);
-                __roomInChating.Remove(__roomJid.ToString());
+
                 __roomJid = null;
-                __isInRoom = false;
+                //__isInRoom = false;
             }
         }
 
-        public void ExitChat() {
-            __isInRoom = false;
-        }
+        //public void ExitChat() {
+        //    __isInRoom = false;
+        //}
 
-        public void EnterChat() {
-            __isInRoom = true;
-        }
+        //public void EnterChat() {
+        //    __isInRoom = true;
+        //}
 
         /// <summary>
         /// 单对单发信息
@@ -315,7 +314,7 @@ namespace RollsMary.Share.IM.Service {
 
         //group chat
         private void MessageCallback(object sender, agsXMPP.protocol.client.Message msg, object data) {
-            if (__isInRoom && NewGroupChatMessage != null && msg.Type == agsXMPP.protocol.client.MessageType.groupchat) {
+            if (IsInRoom(msg.From.Bare.ToString()) && NewGroupChatMessage != null && msg.Type == agsXMPP.protocol.client.MessageType.groupchat) {
                 var dept = "";
                 var userid = "";
                 var name = "";
@@ -343,7 +342,7 @@ namespace RollsMary.Share.IM.Service {
 
         //root
         private void __xmppClient_OnMessage(object sender, agsXMPP.protocol.client.Message msg) {
-            if (!__isInRoom && NewMessage != null) {
+            if (NewMessage != null) {
                 var dept = "";
                 var userid = "";
                 var name = "";
