@@ -27265,4 +27265,7 @@
   <data name="txtBPointExp" xml:space="preserve">
     <value>支付積分(B)</value>
   </data>
+  <data name="txtRelatedRemark" xml:space="preserve">
+    <value>相關備註:</value>
+  </data>
 </root>
