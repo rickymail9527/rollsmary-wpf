@@ -1303,7 +1303,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        [HttpPost]
+        public JsonResult<GetTeamListRp> GetTeamList() {
+            var _rp = new GetTeamListRp();
 
+            try {
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    var _result = _dc.SUNMD_GetTeamList();
+                    if (_result != null) {
+                        _rp.wResult = new List<GetTeamListResultModel>();
+                        _rp.wResult.AddRange(_result.Select(item => item.CastWithPropertyNames<GetTeamListResultModel>()));
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
     }
 
 
