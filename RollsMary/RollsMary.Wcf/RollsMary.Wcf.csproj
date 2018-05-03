@@ -757,6 +757,7 @@
     <Compile Include="ResponseModels\CreditControl\GetCreditControl_RelateAgentRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCurrListByDateRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetDocumentByRefRidRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\CreditReportEnquiryRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetLyncsonReportLstRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetMonthlyInterestRp.cs" />

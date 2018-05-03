@@ -1,7 +1,9 @@
 ﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CreditControlContext;
 using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.CreditControl;
+using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -1562,58 +1564,81 @@ namespace RollsMary.Data.Infos.CreditControl {
                     DateTime dtEstReadyDate = DateTime.MinValue;
                     if (pRt.bActionType == 'I' || (pRt.pLst[0].wStatus == 'U')) {
                         // Call API if the record is new insert or API failed in last time
+                                                
 
-                        // Simulate API report request
-                        Random rnd = new Random();
-                        if (rnd.Next(1, 3) == 1) {
-                            //API pass
-                            bAPIPass = true;
-                            LyncsonRID = rnd.Next(10000000, 99999999);
-                            dtEstReadyDate = DateTime.Now.AddDays(7).Date;
-                        } else {
-                            //API fail
-                            bAPIPass = false;
-
-                        }
-                        // Simulate API report request
-
+                        string sLyncsonCreditRptApiDomain = AcsUtils.GetWebConfigValue("LyncsonCreditRptApiDomain");
+                        string sLyncsonCreditRptApiVersion = AcsUtils.GetWebConfigValue("LyncsonCreditRptApiVersion");
                         //Call API to request report
-                        //var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://localhost/RollsMary.WebAPI.Lyncson/LyncsonReport/V1/TestFunction/");
-                        //httpWebRequest.ContentType = "application/json";
-                        //httpWebRequest.Method = "POST";
+                        //http://{api_domain}/creditReport/{version_id}/CreditReportEnquiry/{data}
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/creditReport/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
+                        httpWebRequest.ContentType = "application/json";
+                        httpWebRequest.Method = "POST";
 
-                        //using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream())) {
-                        //    string json = "{\"LycnsonReportId\":\"LycnsonReportId\"," +
-                        //                "\"RollsmaryReportId\":\"RollsmaryReportId\"," +
-                        //                "\"Filename\":\"Filename\"," +
-                        //                "\"FileData\":\"FileData\"," +
-                        //                "\"password\":\"bla\"}";
+                        using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream())) {
+                            httpWebRequest.Timeout = 2000 ;
+                            CreditReportEnquiryRt _rt = new CreditReportEnquiryRt();
+                            _rt.pReportType = pRt.pLst[0].wType;
 
-                        //    streamWriter.Write(json);
-                        //    streamWriter.Flush();
-                        //    streamWriter.Close();
-                        //}
+                            var __CoreInfo = new Core.CoreInfo();
+                            string sMsg = "";
+                            List<GetLookUpResult> _Lookuprtn =__CoreInfo.GetLookUp(ref sMsg);
+                            var _mlookupProvi = _Lookuprtn.Where(e => e.wType == "PROVI" && e.wCode == pRt.pLst[0].wProvince);
 
-                        //var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-                        //using (var streamReader = new StreamReader(httpResponse.GetResponseStream())) {
-                        //    var result = streamReader.ReadToEnd();
-                        //}
+                            _rt.pProvince = _mlookupProvi.FirstOrDefault().wTitle; 
+                            _rt.pName = pRt.pLst[0].wName;
+                            _rt.pIdNo = pRt.pLst[0].wPersonID;
+                            _rt.pRequestRid = pRt.pLst[0].RowID.ToString();
+                            _rt.pRequestUser = "";
+                            _rt.pRequestDept = "";
 
+                            string sJson = Newtonsoft.Json.JsonConvert.SerializeObject(_rt);
+
+                            //string json = "{\"LycnsonReportId\":\"LycnsonReportId\"," +
+                            //            "\"RollsmaryReportId\":\"RollsmaryReportId\"," +
+                            //            "\"Filename\":\"Filename\"," +
+                            //            "\"FileData\":\"FileData\"," +
+                            //            "\"password\":\"bla\"}";
+
+                            streamWriter.Write(sJson);
+                            streamWriter.Flush();
+                            streamWriter.Close();
+                        }
+                        try {
+                            var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+                            using (var streamReader = new StreamReader(httpResponse.GetResponseStream())) {
+                                var result = streamReader.ReadToEnd();
+                            }
+                        } catch (Exception ex) {
+                            // Simulate API report request
+                            // If API ready, need to remove the following code 
+                            Random rnd = new Random();
+                            if (rnd.Next(1, 3) == 1) {
+                                //API pass
+                                bAPIPass = true;
+                                LyncsonRID = rnd.Next(10000000, 99999999);
+                                dtEstReadyDate = DateTime.Now.AddDays(7).Date;
+                            } else {
+                                //API fail
+                                bAPIPass = false;
+
+                            }
+                            // End of Simulate API report request
+
+                            // bAPIPass = false;
+                            // pMsg = "Report Enquiry API error. Report request does not completed. Message = " ex.Message;
+                            // AcsUtils.WriteEvtLog("CreditReportEnquiryAPI", ex);
+                        }
                     }
 
                     if (bAPIPass || pRt.bActionType == 'U') {
                         // Update the status and report ID if Lyncson Report request API is passed
                         // Update may not need to call API.
                         if (bAPIPass) {
-
                             pRt.bActionType = 'U';
                             pRt.pLst[0].wStatus = 'P';
                             pRt.pLst[0].wLyncsonRID = LyncsonRID;
-                            pRt.pLst[0].wEstReadyDate = dtEstReadyDate;
-                            
-
+                            pRt.pLst[0].wEstReadyDate = dtEstReadyDate;                            
                         }
-
                         XElement pXML = null;
                         long? _returnRID = 0;
                         string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
