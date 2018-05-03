@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -21619,6 +21619,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 縣.
+        /// </summary>
+        public static string txtCity {
+            get {
+                return ResourceManager.GetString("txtCity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 清除過濾器.
         /// </summary>
         public static string txtClearFilter {
@@ -26636,6 +26645,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 預計完成日期.
+        /// </summary>
+        public static string txtEstReadyDate {
+            get {
+                return ResourceManager.GetString("txtEstReadyDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 好e投戶口.
         /// </summary>
         public static string txteTelbetAccount {
@@ -29657,6 +29675,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIdentify {
             get {
                 return ResourceManager.GetString("txtIdentify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 身份証號碼.
+        /// </summary>
+        public static string txtIdentifyIDNo {
+            get {
+                return ResourceManager.GetString("txtIdentifyIDNo", resourceCulture);
             }
         }
         
@@ -39695,6 +39722,15 @@ namespace RollsMary.Share.Resources {
         public static string txtProvideDownlinerRepaymentStatus {
             get {
                 return ResourceManager.GetString("txtProvideDownlinerRepaymentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 省.
+        /// </summary>
+        public static string txtProvince {
+            get {
+                return ResourceManager.GetString("txtProvince", resourceCulture);
             }
         }
         
@@ -59113,6 +59149,24 @@ namespace RollsMary.Share.Resources {
         public static string typeLOOKUPLST_SUPPLIER_Core {
             get {
                 return ResourceManager.GetString("typeLOOKUPLST_SUPPLIER_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 征信報告紀錄.
+        /// </summary>
+        public static string typeLYNCSONCREDITRPTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeLYNCSONCREDITRPTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 征信報告管理.
+        /// </summary>
+        public static string typeLYNCSONCREDITRPTLST_Core {
+            get {
+                return ResourceManager.GetString("typeLYNCSONCREDITRPTLST_Core", resourceCulture);
             }
         }
         

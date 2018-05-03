@@ -1767,6 +1767,7 @@
     <Compile Include="RequestModels\Core\SetDeviceIdentityMappingRt.cs" />
     <Compile Include="RequestModels\Core\SetQNDataRt.cs" />
     <Compile Include="RequestModels\Core\WriteApiLog_CoreRt.cs" />
+    <Compile Include="RequestModels\CreditControl\ActionLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_BAmountByCurrCodeRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_CapitalTran_DtlRt.cs" />
@@ -1810,6 +1811,8 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControl_FreezeDtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControl_MthInterestByCompRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetDocumentByRefRidRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetLyncsonReportLstRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetMonthlyInterestRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgent_UpLvlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgent_UpLvl_AgentLevelRt.cs" />
@@ -1826,6 +1829,7 @@
     <Compile Include="RequestModels\CreditControl\SetCreditControlNoticeRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlPenaltyProblemRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlTmpCreditRt.cs" />
+    <Compile Include="RequestModels\CreditControl\SetLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetAgentCRMBarByKeyRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentActivityDateRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentScheduleByDateRt.cs" />

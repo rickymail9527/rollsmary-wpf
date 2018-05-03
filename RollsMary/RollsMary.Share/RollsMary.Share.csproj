@@ -130,6 +130,8 @@
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />

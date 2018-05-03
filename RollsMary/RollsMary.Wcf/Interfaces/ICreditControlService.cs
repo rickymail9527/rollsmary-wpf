@@ -346,7 +346,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCreditControlContact")]
         SetCreditControlContactRp SetCreditControlContact(SetCreditControlContactRt pRt);
-        
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCreditControlDoc")]
@@ -377,20 +377,20 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetCreditControlTmpCredit")]
         SetCreditControlTmpCreditRp SetCreditControlTmpCredit(SetCreditControlTmpCreditRt pRt);
 
-		[OperationInspectorBehavior]
-		[OperationContract]
-		[WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlAgentListByFilterSet")]
-		GetCreditControlAgentListByFilterSetRp GetCreditControlAgentListByFilterSet(GetCreditControlAgentListByFilterSetRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlAgentListByFilterSet")]
+        GetCreditControlAgentListByFilterSetRp GetCreditControlAgentListByFilterSet(GetCreditControlAgentListByFilterSetRt pRt);
 
-		[OperationInspectorBehavior]
-		[OperationContract]
-		[WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlFilterSet")]
-		GetCreditControlFilterSetRp GetCreditControlFilterSet(GetCreditControlFilterSetRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlFilterSet")]
+        GetCreditControlFilterSetRp GetCreditControlFilterSet(GetCreditControlFilterSetRt pRt);
 
-		[OperationInspectorBehavior]
-		[OperationContract]
-		[WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlCreditSum")]
-		GetCreditControlCreditSumRp GetCreditControlCreditSum(GetCreditControlCreditSumRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlCreditSum")]
+        GetCreditControlCreditSumRp GetCreditControlCreditSum(GetCreditControlCreditSumRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -446,6 +446,27 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlAppointment_ByRowID")]
-        GetCreditControlAppointment_ByRowIDRp GetCreditControlAppointment_ByRowID(GetByRowIdRt pRt);
+        GetCreditControlAppointment_ByRowIDRp GetCreditControlAppointment_ByRowID(Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLyncsonReport")]
+        GetLyncsonReportRp GetLyncsonReport(Data.RequestModels.CreditControl.GetLyncsonReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLyncsonReportLst")]
+        GetLyncsonReportLstRp GetLyncsonReportLst(GetLyncsonReportLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetLyncsonReport")]
+        SetLyncsonReportRp SetLyncsonReport(SetLyncsonReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionLyncsonReport")]
+        ActionLyncsonReportRp ActionLyncsonReport(ActionLyncsonReportRt pRt);
+
     }
 }

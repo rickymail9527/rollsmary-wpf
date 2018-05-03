@@ -4,7 +4,9 @@ using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.CreditControl;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.CreditControl {
@@ -1458,7 +1460,7 @@ namespace RollsMary.Data.Infos.CreditControl {
             }
         }
 
-        public GetCreditControlAppointment_ByRowIDResult GetCreditControlAppointment_ByRowID(GetByRowIdRt pRt, ref string pMsg) {
+        public GetCreditControlAppointment_ByRowIDResult GetCreditControlAppointment_ByRowID(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             GetCreditControlAppointment_ByRowIDResult _rtn = null;
             try {
                 using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
@@ -1473,5 +1475,165 @@ namespace RollsMary.Data.Infos.CreditControl {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetLyncsonReportResult> GetLyncsonReport(RequestModels.CreditControl.GetLyncsonReportRt pRt, ref string pMsg) {
+            List<GetLyncsonReportResult> _rtnList = null;
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetLyncsonReport(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetLyncsonReport", _ex);
+                throw;
+            }
+        }
+
+        public List<GetLyncsonReportLstResult> GetLyncsonReportLst(GetLyncsonReportLstRt pRt, ref string pMsg) {
+            List<GetLyncsonReportLstResult> _rtnList = null;
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetLyncsonReportLst(pRt.pType, pRt.pCity,pRt.pLyncsonRID, pRt.pProvince, pRt.pPersonID, pRt.pName, pRt.pAgentCodeIn, pRt.pStatus, pRt.bSort, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetLyncsonReportLst", _ex);
+                throw;
+            }
+        }
+
+        public List<SetLyncsonReportResult> SetLyncsonReport(SetLyncsonReportRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetLyncsonReportResult> _rtnLst = null;
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString)) {
+                    if (pRt.bActionType == 'I') {
+                        // Call API
+                    }
+
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    long? _returnRID = 0;
+                    string _pXMLStr = Transform.ToXML<GetLyncsonReportResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetLyncsonReport(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, 'N', ref _returnRID, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetLyncsonReportResult> ActionLyncsonReport(ActionLyncsonReportRt pRt, ref int? pErrCode, ref string pMsg) {
+            // To create a report request in this Function. 
+            // As we need pass the key to Lyncson report provider to get a key, need to 
+            // 1. Insert first to get RowID be key update 
+            // 2. Call Lyncson API to create a report request
+            // 3. Update the key from Lyncson API 
+
+
+            List<SetLyncsonReportResult> _rtnLst = null;
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString)) {
+
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    if (pRt.bActionType == 'I') {
+                        // Insert a new record
+                        XElement pXML = null;
+                        long? _returnRID = 0;
+                        string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                        _rtnLst = _dc.SetLyncsonReport(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref _returnRID, ref pErrCode, ref pMsg).ToList();
+                        pRt.pLst[0].RowID = _returnRID ?? 0;
+                        _rtnLst[0].RowID = _returnRID ?? 0;
+                    }
+                    bool bAPIPass = false;
+                    long LyncsonRID = 0;
+                    DateTime dtEstReadyDate = DateTime.MinValue;
+                    if (pRt.bActionType == 'I' || (pRt.pLst[0].wStatus == 'U')) {
+                        // Call API if the record is new insert or API failed in last time
+
+                        // Simulate API report request
+                        Random rnd = new Random();
+                        if (rnd.Next(1, 3) == 1) {
+                            //API pass
+                            bAPIPass = true;
+                            LyncsonRID = rnd.Next(10000000, 99999999);
+                            dtEstReadyDate = DateTime.Now.AddDays(7).Date;
+                        } else {
+                            //API fail
+                            bAPIPass = false;
+
+                        }
+                        // Simulate API report request
+
+                        //Call API to request report
+                        //var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://localhost/RollsMary.WebAPI.Lyncson/LyncsonReport/V1/TestFunction/");
+                        //httpWebRequest.ContentType = "application/json";
+                        //httpWebRequest.Method = "POST";
+
+                        //using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream())) {
+                        //    string json = "{\"LycnsonReportId\":\"LycnsonReportId\"," +
+                        //                "\"RollsmaryReportId\":\"RollsmaryReportId\"," +
+                        //                "\"Filename\":\"Filename\"," +
+                        //                "\"FileData\":\"FileData\"," +
+                        //                "\"password\":\"bla\"}";
+
+                        //    streamWriter.Write(json);
+                        //    streamWriter.Flush();
+                        //    streamWriter.Close();
+                        //}
+
+                        //var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+                        //using (var streamReader = new StreamReader(httpResponse.GetResponseStream())) {
+                        //    var result = streamReader.ReadToEnd();
+                        //}
+
+                    }
+
+                    if (bAPIPass || pRt.bActionType == 'U') {
+                        // Update the status and report ID if Lyncson Report request API is passed
+                        // Update may not need to call API.
+                        if (bAPIPass) {
+
+                            pRt.bActionType = 'U';
+                            pRt.pLst[0].wStatus = 'P';
+                            pRt.pLst[0].wLyncsonRID = LyncsonRID;
+                            pRt.pLst[0].wEstReadyDate = dtEstReadyDate;
+                            
+
+                        }
+
+                        XElement pXML = null;
+                        long? _returnRID = 0;
+                        string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                        _rtnLst = _dc.SetLyncsonReport(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref _returnRID, ref pErrCode, ref pMsg).ToList();
+                        _rtnLst[0].RowID = pRt.pLst[0].RowID;
+                    }
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
     }
 }
