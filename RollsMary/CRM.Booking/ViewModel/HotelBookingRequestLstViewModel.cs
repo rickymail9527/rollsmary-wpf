@@ -128,7 +128,7 @@ namespace CRM.Booking.ViewModel {
 
         private List<GetHotelBookingRequestResult> __getHotelBookingRequestLst;
         public List<GetHotelBookingRequestResult> GetHotelBookingRequestLst {
-            get { return __getHotelBookingRequestLst; }
+            get { return __getHotelBookingRequestLst ?? (__getHotelBookingRequestLst = new List<GetHotelBookingRequestResult>()); }
             set { Set(() => GetHotelBookingRequestLst, ref __getHotelBookingRequestLst, value); }
         }
 

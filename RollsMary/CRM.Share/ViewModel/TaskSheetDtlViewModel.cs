@@ -550,7 +550,7 @@ namespace CRM.Share.ViewModel {
 
                         TitleName = Lang.wAssignRemark;
                         //从酒店查询-- 拒绝派房 进入
-                        IsServiceCounterEnable = false;
+                        IsServiceCounterEnable = true;
                         TaskSheetResult = new GetTaskSheetResult();
                         TaskSheetResult.wCompNo = LoginInfo.wCompNo;
                         TaskSheetResult.wDeptCd = LoginInfo.wDept;
@@ -562,7 +562,7 @@ namespace CRM.Share.ViewModel {
                         TaskSheetResult.wRelatedType = "eHotelRequestDtl";
                         TaskSheetResult.wTaskType = "030";
 
-
+                        SelectedServiceStrCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRid.ToString());
                     } else {
                         IsServiceCounterEnable = true;
                         TaskSheetResult = new GetTaskSheetResult();
