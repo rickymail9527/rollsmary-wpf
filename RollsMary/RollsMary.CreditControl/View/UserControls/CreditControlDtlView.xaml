@@ -177,62 +177,66 @@
     </base:BaseCore.Resources>
 
     <DockPanel Margin="5,0,0,0">
-
-        <StackPanel DockPanel.Dock="Top">
-            <StackPanel Orientation="Horizontal">
-                <StackPanel.Resources>
-                    <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border" />
-                </StackPanel.Resources>
-                <Border
-                    Margin="5,0"
-                    Cursor="Hand"
-                    DockPanel.Dock="Right"
-                    Style="{StaticResource BorderStyle_BookMark}"
-                    Tag="{Binding Path=CreditControlAgent.wIsBookmark}">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource TextBlockStyle_BookMark}"
-                        Tag="{Binding Path=CreditControlAgent.wIsBookmark}"
-                        Text="{x:Static lang:Lang.txtBookMark}">
-                        <TextBlock.InputBindings>
-                            <MouseBinding Command="{Binding BookMarkCommand}" MouseAction="LeftClick" />
-                        </TextBlock.InputBindings>
-                    </TextBlock>
-                </Border>
-                <Border
-                    Margin="5,0"
-                    Cursor="Hand"
-                    DockPanel.Dock="Right"
-                    Style="{StaticResource BorderStyle_BookMark}"
-                    Tag="{Binding Path=CreditControlAgent.wIsAttention}">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource TextBlockStyle_BookMark}"
-                        Tag="{Binding Path=CreditControlAgent.wIsAttention}"
-                        Text="{x:Static lang:Lang.wIsAttention}">
-                        <TextBlock.InputBindings>
-                            <MouseBinding Command="{Binding AttentionCommand}" MouseAction="LeftClick" />
-                        </TextBlock.InputBindings>
-                    </TextBlock>
-                </Border>
-                <Border
-                    Margin="5,0"
-                    Cursor="Hand"
-                    DockPanel.Dock="Right"
-                    Style="{StaticResource BorderStyle_BookMark}"
-                    Tag="{Binding Path=CreditControlAgent.wIsGroup}">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource TextBlockStyle_BookMark}"
-                        Tag="{Binding Path=CreditControlAgent.wIsGroup}"
-                        Text="{x:Static lang:Lang.wIsGroup}">
-                        <TextBlock.InputBindings>
-                            <MouseBinding Command="{Binding GroupCommand}" MouseAction="LeftClick" />
-                        </TextBlock.InputBindings>
-                    </TextBlock>
-                </Border>
-                <uc:UcAgentLabelView DataContext="{Binding UcAgentLabelVM}" />
-                <!--<StackPanel  Orientation="Horizontal" Visibility="Collapsed">
+        <ScrollViewer
+            b:AutoScroll.ScrollToTop="{Binding DoScrollToTop, Mode=TwoWay}"
+            DockPanel.Dock="Top"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Resources>
+                        <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border" />
+                    </StackPanel.Resources>
+                    <Border
+                        Margin="5,0"
+                        Cursor="Hand"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource BorderStyle_BookMark}"
+                        Tag="{Binding Path=CreditControlAgent.wIsBookmark}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource TextBlockStyle_BookMark}"
+                            Tag="{Binding Path=CreditControlAgent.wIsBookmark}"
+                            Text="{x:Static lang:Lang.txtBookMark}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding Command="{Binding BookMarkCommand}" MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+                    </Border>
+                    <Border
+                        Margin="5,0"
+                        Cursor="Hand"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource BorderStyle_BookMark}"
+                        Tag="{Binding Path=CreditControlAgent.wIsAttention}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource TextBlockStyle_BookMark}"
+                            Tag="{Binding Path=CreditControlAgent.wIsAttention}"
+                            Text="{x:Static lang:Lang.wIsAttention}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding Command="{Binding AttentionCommand}" MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+                    </Border>
+                    <Border
+                        Margin="5,0"
+                        Cursor="Hand"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource BorderStyle_BookMark}"
+                        Tag="{Binding Path=CreditControlAgent.wIsGroup}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource TextBlockStyle_BookMark}"
+                            Tag="{Binding Path=CreditControlAgent.wIsGroup}"
+                            Text="{x:Static lang:Lang.wIsGroup}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding Command="{Binding GroupCommand}" MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+                    </Border>
+                    <uc:UcAgentLabelView DataContext="{Binding UcAgentLabelVM}" />
+                    <!--<StackPanel  Orientation="Horizontal" Visibility="Collapsed">
                         <Border Visibility="{Binding IsFailSolution}"  Margin="5,6,0,2">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -383,780 +387,734 @@
                             <TextBlock Text="{x:Static lang:Lang.txtCompliance}" Foreground="White"/>
                         </Border>
                     </StackPanel>-->
-            </StackPanel>
-            <!--  個人資料  -->
-            <StackPanel Margin="0,5,0,5" DockPanel.Dock="Top">
-                <Border Style="{StaticResource BorderStyle_Header_Summary}">
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="MouseLeftButtonDown">
-                            <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="PERSONALSTATUS" />
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                    <StackPanel Orientation="Horizontal">
-                        <Button
-                            Command="{Binding ShowDtl_Command}"
-                            CommandParameter="PERSONALSTATUS"
-                            Style="{StaticResource ButtonStyle_ShowDetail}" />
-                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtPersonalData}" />
-                        <b:ListBoxEx
-                            Width="800"
-                            Margin="0,3,0,0"
-                            ItemContainerStyle="{StaticResource ListBoxItemStyle_UpLv}"
-                            ItemsSource="{Binding AgentTreeData}">
-                            <b:ListBoxEx.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock
-                                            Width="Auto"
-                                            VerticalAlignment="Bottom"
-                                            FontSize="16"
-                                            Foreground="White"
-                                            Style="{StaticResource TextStyle_Path}"
-                                            Text="{Binding wAgentCode_Old}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" MouseAction="LeftClick">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Source="AgentSummary" />
-                                                            <Binding Path="wAgentCodeIn" />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                        <TextBlock
-                                            x:Name="txtAgentCName"
-                                            Width="Auto"
-                                            Margin="3,0,0,0"
-                                            VerticalAlignment="Bottom"
-                                            FontSize="16"
-                                            Foreground="White"
-                                            Text="{Binding wCName}" />
-                                        <Image
-                                            x:Name="imgSeperator"
-                                            Width="8"
-                                            Margin="5,2,0,0"
-                                            VerticalAlignment="Center"
-                                            Source="/RollsMary.Share;Component/Resources/images/white_right_arr_8x13.png"
-                                            Visibility="Collapsed" />
-                                    </StackPanel>
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Value="False">
-                                            <DataTrigger.Binding>
-                                                <MultiBinding Converter="{StaticResource AreValuesAllEqualConverter}">
-                                                    <Binding Path="Content.wAgentLevel" RelativeSource="{RelativeSource Self}" />
-                                                    <Binding Path="Items.Count" RelativeSource="{RelativeSource FindAncestor, AncestorType=ListBox}" />
-                                                </MultiBinding>
-                                            </DataTrigger.Binding>
-                                            <Setter TargetName="txtAgentCName" Property="Visibility" Value="Collapsed" />
-                                            <Setter TargetName="imgSeperator" Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </b:ListBoxEx.ItemTemplate>
-                        </b:ListBoxEx>
-                    </StackPanel>
-                </Border>
-
-                <AdornerDecorator>
-                    <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" b:AdornerBehaviour.ShowAdorner="{Binding IsPersonalStatusBusy}">
-                        <StackPanel Visibility="{Binding IsShowPersionalStatus, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <StackPanel Orientation="Horizontal">
-                                <Grid Margin="0,0,0,3">
-
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" MinWidth="125" />
-                                        <ColumnDefinition Width="100" />
-                                        <ColumnDefinition Width="*" MinWidth="125" />
-                                        <ColumnDefinition Width="100" />
-                                        <ColumnDefinition Width="*" MinWidth="125" />
-                                        <ColumnDefinition Width="100" />
-                                        <ColumnDefinition Width="*" MinWidth="125" />
-                                        <ColumnDefinition Width="100" />
-                                        <ColumnDefinition Width="*" MinWidth="125" />
-                                        <ColumnDefinition Width="290" />
-                                        <ColumnDefinition Width="*" MinWidth="125" />
-                                        <!--<ColumnDefinition Width="*" MinWidth="125" />-->
-                                    </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="*" />
-                                    </Grid.RowDefinitions>
-
-                                    <!--  Image  -->
-                                    <DockPanel
-                                        Grid.RowSpan="6"
-                                        Grid.Column="0"
-                                        Height="30"
-                                        Margin="0,0,3,0"
-                                        VerticalAlignment="Bottom"
-                                        Panel.ZIndex="2"
-                                        Background="#70000000"
-                                        LastChildFill="False">
-                                        <TextBlock
-                                            Margin="3,0"
-                                            VerticalAlignment="Center"
-                                            Panel.ZIndex="3"
-                                            FontSize="18"
-                                            Foreground="White"
-                                            Text="{Binding UcPhotoVM.title}" />
-                                        <TextBlock
-                                            Margin="3,0"
-                                            VerticalAlignment="Center"
-                                            Panel.ZIndex="3"
-                                            DockPanel.Dock="Right"
-                                            FontSize="18"
-                                            Foreground="White"
-                                            Text="{Binding wNumOfPhoto}" />
-                                    </DockPanel>
-
-                                    <uc:UcAgentSummaryCustPhoto
-                                        Grid.RowSpan="6"
-                                        Grid.Column="0"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        Panel.ZIndex="1"
-                                        DataContext="{Binding UcPhotoVM}" />
-
-                                    <Button
-                                        Grid.RowSpan="6"
-                                        Grid.Column="0"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        Panel.ZIndex="3"
-                                        Command="{Binding PreAgentPhotoCommand}"
-                                        Style="{StaticResource ButtonStyle_Photo_Previous}"
-                                        Visibility="{Binding VisPhotoNext}" />
-                                    <Button
-                                        Grid.RowSpan="6"
-                                        Grid.Column="0"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center"
-                                        Panel.ZIndex="3"
-                                        Command="{Binding NextAgentPhotoCommand}"
-                                        Style="{StaticResource ButtonStyle_Photo_Next}"
-                                        Visibility="{Binding VisPhotoNext}" />
-
-                                    <!--  Row 0  -->
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAgent}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wAgentCName}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="4"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wNationality}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="5"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtUpperAgent}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="6"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wUpAgentCode}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="7"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.AuthIdentityBOSS}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="0"
-                                        Grid.Column="8"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wBossCName}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-
-
-
-
-                                    <!--  Row 1  -->
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtBirthDay}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtPreferLang}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="4"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wLang}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="5"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtType}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="6"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <!--  Cursor="Hand"  -->
-                                                <TextBlock
-                                                    Foreground="DarkViolet"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="{x:Static lang:Lang.txtShortFormPlayer}" />
-                                                <TextBlock
-                                                    Margin="3,0,0,0"
-                                                    Foreground="DarkViolet"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding Path=CreditControlAgent.wRatioGambler}" />
-                                                <TextBlock
-                                                    Foreground="DarkViolet"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="% |" />
-                                                <TextBlock
-                                                    Margin="3,0,0,0"
-                                                    Foreground="DarkViolet"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding Path=CreditControlAgent.wRatioAgent}" />
-                                                <TextBlock
-                                                    Foreground="DarkViolet"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="%" />
-                                                <TextBlock
-                                                    Foreground="DarkViolet"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="{x:Static lang:Lang.txtShortFormAgent}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="7"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wShareJoinDate}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="8"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-
-
-                                    <!--  Row 2  -->
-                                    <Border
-                                        Grid.Row="2"
-                                        Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTelNo}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="2"
-                                        Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock
-                                                    MaxWidth="800"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding Path=CreditControlAgent.wTel}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="2"
-                                        Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtFollowGroup}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="2"
-                                        Grid.Column="4"
-                                        Grid.ColumnSpan="3"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button
-                                                    x:Name="btnPopupFollowGroup1"
-                                                    MinWidth="50"
-                                                    HorizontalAlignment="Left"
-                                                    HorizontalContentAlignment="Left"
-                                                    Content="{Binding CreditControlAgent.wMainResponseStaff}"
-                                                    Style="{StaticResource FlatButtonStyle}"
-                                                    Visibility="{Binding CreditControlAgent.wMainResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                                    <Button.Triggers>
-                                                        <EventTrigger RoutedEvent="Button.Click">
-                                                            <BeginStoryboard>
-                                                                <Storyboard Storyboard.TargetName="popFollowGroup1" Storyboard.TargetProperty="IsOpen">
-                                                                    <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
-                                                                        <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                                    </BooleanAnimationUsingKeyFrames>
-                                                                </Storyboard>
-                                                            </BeginStoryboard>
-                                                        </EventTrigger>
-                                                    </Button.Triggers>
-                                                </Button>
-                                                <Popup
-                                                    x:Name="popFollowGroup1"
-                                                    Placement="Bottom"
-                                                    PlacementTarget="{Binding ElementName=btnPopupFollowGroup1}"
-                                                    StaysOpen="False">
-                                                    <Border
-                                                        Width="400"
-                                                        Padding="5"
-                                                        Background="LightYellow">
-                                                        <StackPanel>
-                                                            <TextBlock Text="{x:Static lang:Lang.txtMainStaff}" />
-                                                            <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
-                                                            <b:ListViewEx b:GridViewSort.DataSort="True" ItemsSource="{Binding MainResponseStaffLst}">
-                                                                <b:ListViewEx.ItemTemplate>
-                                                                    <DataTemplate>
-                                                                        <StackPanel Background="LightYellow" Orientation="Horizontal">
-                                                                            <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
-                                                                            <TextBlock Text="{Binding wStaffTel}" />
-                                                                        </StackPanel>
-                                                                    </DataTemplate>
-                                                                </b:ListViewEx.ItemTemplate>
-                                                            </b:ListViewEx>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </Popup>
-                                                <TextBlock
-                                                    VerticalAlignment="Center"
-                                                    Text=" | "
-                                                    Visibility="{Binding CreditControlAgent.wBdGroup, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
-                                                <Button
-                                                    x:Name="btnPopupFollowGroup2"
-                                                    MinWidth="50"
-                                                    HorizontalAlignment="Left"
-                                                    HorizontalContentAlignment="Left"
-                                                    Content="{Binding CreditControlAgent.wBdGroup}"
-                                                    Style="{StaticResource FlatButtonStyle}"
-                                                    Visibility="{Binding CreditControlAgent.wBdGroup, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                                    <Button.Triggers>
-                                                        <EventTrigger RoutedEvent="Button.Click">
-                                                            <BeginStoryboard>
-                                                                <Storyboard Storyboard.TargetName="popFollowGroup2" Storyboard.TargetProperty="IsOpen">
-                                                                    <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
-                                                                        <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                                    </BooleanAnimationUsingKeyFrames>
-                                                                </Storyboard>
-                                                            </BeginStoryboard>
-                                                        </EventTrigger>
-                                                    </Button.Triggers>
-                                                </Button>
-                                                <Popup
-                                                    x:Name="popFollowGroup2"
-                                                    Placement="Bottom"
-                                                    PlacementTarget="{Binding ElementName=btnPopupFollowGroup2}"
-                                                    StaysOpen="False">
-                                                    <Border
-                                                        Width="400"
-                                                        Padding="5"
-                                                        Background="LightYellow">
-                                                        <StackPanel>
-                                                            <TextBlock Text="{x:Static lang:Lang.txtBdgroupStaff}" />
-                                                            <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
-                                                            <b:ListViewEx
-                                                                b:GridViewSort.DataSort="True"
-                                                                ItemContainerStyle="{StaticResource BorderlessListViewItemStyle}"
-                                                                ItemsSource="{Binding BdGroupLst}">
-                                                                <b:ListViewEx.ItemTemplate>
-                                                                    <DataTemplate>
-                                                                        <StackPanel Background="LightYellow" Orientation="Horizontal">
-                                                                            <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
-                                                                            <TextBlock Text="{Binding wStaffTel}" />
-                                                                        </StackPanel>
-                                                                    </DataTemplate>
-                                                                </b:ListViewEx.ItemTemplate>
-                                                            </b:ListViewEx>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </Popup>
-                                                <TextBlock
-                                                    VerticalAlignment="Center"
-                                                    Text=" | "
-                                                    Visibility="{Binding CreditControlAgent.wMarketResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
-                                                <Button
-                                                    x:Name="btnPopupFollowGroup3"
-                                                    MinWidth="50"
-                                                    HorizontalAlignment="Left"
-                                                    HorizontalContentAlignment="Left"
-                                                    Content="{Binding CreditControlAgent.wMarketResponseStaff}"
-                                                    Style="{StaticResource FlatButtonStyle}"
-                                                    Visibility="{Binding CreditControlAgent.wMarketResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                                    <Button.Triggers>
-                                                        <EventTrigger RoutedEvent="Button.Click">
-                                                            <BeginStoryboard>
-                                                                <Storyboard Storyboard.TargetName="popFollowGroup3" Storyboard.TargetProperty="IsOpen">
-                                                                    <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
-                                                                        <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                                    </BooleanAnimationUsingKeyFrames>
-                                                                </Storyboard>
-                                                            </BeginStoryboard>
-                                                        </EventTrigger>
-                                                    </Button.Triggers>
-                                                </Button>
-                                                <Popup
-                                                    x:Name="popFollowGroup3"
-                                                    Placement="Bottom"
-                                                    PlacementTarget="{Binding ElementName=btnPopupFollowGroup3}"
-                                                    StaysOpen="False">
-                                                    <Border
-                                                        Width="400"
-                                                        Padding="5"
-                                                        Background="LightYellow">
-                                                        <StackPanel>
-                                                            <TextBlock Text="{x:Static lang:Lang.txtMarketStaff}" />
-                                                            <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
-                                                            <b:ListViewEx b:GridViewSort.DataSort="True" ItemsSource="{Binding MarketResponseStaffLst}">
-                                                                <b:ListViewEx.ItemTemplate>
-                                                                    <DataTemplate>
-                                                                        <StackPanel Background="LightYellow" Orientation="Horizontal">
-                                                                            <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
-                                                                            <TextBlock Text="{Binding wStaffTel}" />
-                                                                        </StackPanel>
-                                                                    </DataTemplate>
-                                                                </b:ListViewEx.ItemTemplate>
-                                                            </b:ListViewEx>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </Popup>
-                                                <TextBlock
-                                                    VerticalAlignment="Center"
-                                                    Text=" | "
-                                                    Visibility="{Binding CreditControlAgent.wOverseaResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
-                                                <Button
-                                                    x:Name="btnPopupFollowGroup4"
-                                                    MinWidth="50"
-                                                    HorizontalAlignment="Left"
-                                                    HorizontalContentAlignment="Left"
-                                                    Content="{Binding CreditControlAgent.wOverseaResponseStaff}"
-                                                    Style="{StaticResource FlatButtonStyle}"
-                                                    Visibility="{Binding CreditControlAgent.wOverseaResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
-                                                    <Button.Triggers>
-                                                        <EventTrigger RoutedEvent="Button.Click">
-                                                            <BeginStoryboard>
-                                                                <Storyboard Storyboard.TargetName="popFollowGroup4" Storyboard.TargetProperty="IsOpen">
-                                                                    <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
-                                                                        <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
-                                                                    </BooleanAnimationUsingKeyFrames>
-                                                                </Storyboard>
-                                                            </BeginStoryboard>
-                                                        </EventTrigger>
-                                                    </Button.Triggers>
-                                                </Button>
-                                                <Popup
-                                                    x:Name="popFollowGroup4"
-                                                    Placement="Bottom"
-                                                    PlacementTarget="{Binding ElementName=btnPopupFollowGroup4}"
-                                                    StaysOpen="False">
-                                                    <Border
-                                                        Width="400"
-                                                        Padding="5"
-                                                        Background="LightYellow">
-                                                        <StackPanel>
-                                                            <TextBlock Text="{x:Static lang:Lang.txtOverseaStaff}" />
-                                                            <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
-                                                            <b:ListViewEx
-                                                                b:GridViewSort.DataSort="True"
-                                                                Background="LightYellow"
-                                                                ItemsSource="{Binding OverseaResponseStaffLst}">
-                                                                <b:ListViewEx.ItemTemplate>
-                                                                    <DataTemplate>
-                                                                        <StackPanel Background="LightYellow" Orientation="Horizontal">
-                                                                            <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
-                                                                            <TextBlock Text="{Binding wStaffTel}" />
-                                                                        </StackPanel>
-                                                                    </DataTemplate>
-                                                                </b:ListViewEx.ItemTemplate>
-                                                            </b:ListViewEx>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </Popup>
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-
-                                    <!--  Row 3  -->
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="1"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtChipTranGlobalTotalAmount}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="2"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock
-                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
-                                                    Style="{StaticResource TextStyle_Path}"
-                                                    Text="{Binding CreditControlAgent.wChipStoreAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-
-                                                    <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
-                                                            <MouseBinding.CommandParameter>
-                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding Source="PopCS_Amount" />
-                                                                    <Binding />
-                                                                </MultiBinding>
-                                                            </MouseBinding.CommandParameter>
-                                                        </MouseBinding>
-                                                    </TextBlock.InputBindings>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="3"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtHoldChipAmt}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="4"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock
-                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
-                                                    Style="{StaticResource TextStyle_Path}"
-                                                    Text="{Binding CreditControlAgent.wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                                    <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
-                                                            <MouseBinding.CommandParameter>
-                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding Source="PopCS_CA_HoldChipAmt" />
-                                                                    <Binding Path="wCurrCode" />
-                                                                    <Binding />
-                                                                </MultiBinding>
-                                                            </MouseBinding.CommandParameter>
-                                                        </MouseBinding>
-                                                    </TextBlock.InputBindings>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="5"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtChipTranTypeI}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="6"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock
-                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
-                                                    Style="{StaticResource TextStyle_Path}"
-                                                    Text="{Binding CreditControlAgent.wChipIAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-
-                                                    <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
-                                                            <MouseBinding.CommandParameter>
-                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding Source="PopChipI_Amount" />
-                                                                    <Binding />
-                                                                </MultiBinding>
-                                                            </MouseBinding.CommandParameter>
-                                                        </MouseBinding>
-                                                    </TextBlock.InputBindings>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="7"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_Label}">
-                                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCommission}" />
-                                        </Border>
-                                    </Border>
-                                    <Border
-                                        Grid.Row="3"
-                                        Grid.Column="8"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock
-                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
-                                                    Style="{StaticResource TextStyle_Path}"
-                                                    Text="{Binding CreditControlAgent.wComm, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-
-                                                    <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
-                                                            <MouseBinding.CommandParameter>
-                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding Source="PopComm" />
-                                                                    <Binding />
-                                                                </MultiBinding>
-                                                            </MouseBinding.CommandParameter>
-                                                        </MouseBinding>
-                                                    </TextBlock.InputBindings>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </Border>
-                                    </Border>
-
-                                    <!--  Row 4  -->
-                                    <Border
-                                        Grid.Row="4"
-                                        Grid.Column="1"
-                                        Grid.ColumnSpan="8"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <!--  相關戶口  -->
-                                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtRelateAgent}">
+                </StackPanel>
+                <!--  個人資料  -->
+                <StackPanel Margin="0,5,0,5" DockPanel.Dock="Top">
+                    <Border Style="{StaticResource BorderStyle_Header_Summary}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="PERSONALSTATUS" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel Orientation="Horizontal">
+                            <Button
+                                Command="{Binding ShowDtl_Command}"
+                                CommandParameter="PERSONALSTATUS"
+                                Style="{StaticResource ButtonStyle_ShowDetail}" />
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtPersonalData}" />
+                            <b:ListBoxEx
+                                Width="800"
+                                Margin="0,3,0,0"
+                                ItemContainerStyle="{StaticResource ListBoxItemStyle_UpLv}"
+                                ItemsSource="{Binding AgentTreeData}">
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                Width="Auto"
+                                                VerticalAlignment="Bottom"
+                                                FontSize="16"
+                                                Foreground="White"
+                                                Style="{StaticResource TextStyle_Path}"
+                                                Text="{Binding wAgentCode_Old}">
                                                 <TextBlock.InputBindings>
-                                                    <MouseBinding Command="{Binding Set_AgentRelate}" MouseAction="LeftClick" />
+                                                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" MouseAction="LeftClick">
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="AgentSummary" />
+                                                                <Binding Path="wAgentCodeIn" />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
                                                 </TextBlock.InputBindings>
                                             </TextBlock>
-                                            <b:ListBoxEx
-                                                Width="900"
-                                                ItemContainerStyle="{StaticResource ListBoxItemStyle_UpLv}"
-                                                ItemsSource="{Binding RelateAgentData}">
-                                                <b:ListBoxEx.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode}">
-                                                                <TextBlock.InputBindings>
-                                                                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" MouseAction="LeftClick">
-                                                                        <MouseBinding.CommandParameter>
-                                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="AgentSummary" />
-                                                                                <Binding Path="wAgentCodeIn" />
-                                                                            </MultiBinding>
-                                                                        </MouseBinding.CommandParameter>
-                                                                    </MouseBinding>
-                                                                </TextBlock.InputBindings>
-                                                            </TextBlock>
-                                                            <TextBlock
-                                                                Margin="10,0,0,0"
-                                                                Style="{StaticResource TextStyle_Data}"
-                                                                Text="|" />
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </b:ListBoxEx.ItemTemplate>
-                                            </b:ListBoxEx>
+                                            <TextBlock
+                                                x:Name="txtAgentCName"
+                                                Width="Auto"
+                                                Margin="3,0,0,0"
+                                                VerticalAlignment="Bottom"
+                                                FontSize="16"
+                                                Foreground="White"
+                                                Text="{Binding wCName}" />
+                                            <Image
+                                                x:Name="imgSeperator"
+                                                Width="8"
+                                                Margin="5,2,0,0"
+                                                VerticalAlignment="Center"
+                                                Source="/RollsMary.Share;Component/Resources/images/white_right_arr_8x13.png"
+                                                Visibility="Collapsed" />
                                         </StackPanel>
-                                    </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Value="False">
+                                                <DataTrigger.Binding>
+                                                    <MultiBinding Converter="{StaticResource AreValuesAllEqualConverter}">
+                                                        <Binding Path="Content.wAgentLevel" RelativeSource="{RelativeSource Self}" />
+                                                        <Binding Path="Items.Count" RelativeSource="{RelativeSource FindAncestor, AncestorType=ListBox}" />
+                                                    </MultiBinding>
+                                                </DataTrigger.Binding>
+                                                <Setter TargetName="txtAgentCName" Property="Visibility" Value="Collapsed" />
+                                                <Setter TargetName="imgSeperator" Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>
+                        </StackPanel>
+                    </Border>
 
-                                    <!--  Row 5  -->
-                                    <Border
-                                        Grid.Row="5"
-                                        Grid.ColumnSpan="8"
-                                        Style="{StaticResource BorderStyle_LeftTop}">
-                                        <!--  其他戶口  -->
-                                        <DockPanel DockPanel.Dock="Top">
-                                            <StackPanel
-                                                HorizontalAlignment="Left"
-                                                DockPanel.Dock="Top"
-                                                Orientation="Horizontal">
-                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtOtherCodeIn}">
+                    <AdornerDecorator>
+                        <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" b:AdornerBehaviour.ShowAdorner="{Binding IsPersonalStatusBusy}">
+                            <StackPanel Visibility="{Binding IsShowPersionalStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Margin="0,0,0,3">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" MinWidth="125" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" MinWidth="125" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" MinWidth="125" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" MinWidth="125" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" MinWidth="125" />
+                                            <ColumnDefinition Width="290" />
+                                            <ColumnDefinition Width="*" MinWidth="125" />
+                                            <!--<ColumnDefinition Width="*" MinWidth="125" />-->
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+
+                                        <!--  Image  -->
+                                        <DockPanel
+                                            Grid.RowSpan="6"
+                                            Grid.Column="0"
+                                            Height="30"
+                                            Margin="0,0,3,0"
+                                            VerticalAlignment="Bottom"
+                                            Panel.ZIndex="2"
+                                            Background="#70000000"
+                                            LastChildFill="False">
+                                            <TextBlock
+                                                Margin="3,0"
+                                                VerticalAlignment="Center"
+                                                Panel.ZIndex="3"
+                                                FontSize="18"
+                                                Foreground="White"
+                                                Text="{Binding UcPhotoVM.title}" />
+                                            <TextBlock
+                                                Margin="3,0"
+                                                VerticalAlignment="Center"
+                                                Panel.ZIndex="3"
+                                                DockPanel.Dock="Right"
+                                                FontSize="18"
+                                                Foreground="White"
+                                                Text="{Binding wNumOfPhoto}" />
+                                        </DockPanel>
+
+                                        <uc:UcAgentSummaryCustPhoto
+                                            Grid.RowSpan="6"
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Panel.ZIndex="1"
+                                            DataContext="{Binding UcPhotoVM}" />
+
+                                        <Button
+                                            Grid.RowSpan="6"
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Panel.ZIndex="3"
+                                            Command="{Binding PreAgentPhotoCommand}"
+                                            Style="{StaticResource ButtonStyle_Photo_Previous}"
+                                            Visibility="{Binding VisPhotoNext}" />
+                                        <Button
+                                            Grid.RowSpan="6"
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Panel.ZIndex="3"
+                                            Command="{Binding NextAgentPhotoCommand}"
+                                            Style="{StaticResource ButtonStyle_Photo_Next}"
+                                            Visibility="{Binding VisPhotoNext}" />
+
+                                        <!--  Row 0  -->
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAgent}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="2"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wAgentCName}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="3"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="4"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wNationality}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="5"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtUpperAgent}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="6"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wUpAgentCode}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="7"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.AuthIdentityBOSS}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wBossCName}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+
+
+
+                                        <!--  Row 1  -->
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtBirthDay}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="2"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="3"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtPreferLang}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="4"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wLang}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="5"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtType}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="6"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--  Cursor="Hand"  -->
+                                                    <TextBlock
+                                                        Foreground="DarkViolet"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="{x:Static lang:Lang.txtShortFormPlayer}" />
+                                                    <TextBlock
+                                                        Margin="3,0,0,0"
+                                                        Foreground="DarkViolet"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="{Binding Path=CreditControlAgent.wRatioGambler}" />
+                                                    <TextBlock
+                                                        Foreground="DarkViolet"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="% |" />
+                                                    <TextBlock
+                                                        Margin="3,0,0,0"
+                                                        Foreground="DarkViolet"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="{Binding Path=CreditControlAgent.wRatioAgent}" />
+                                                    <TextBlock
+                                                        Foreground="DarkViolet"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="%" />
+                                                    <TextBlock
+                                                        Foreground="DarkViolet"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="{x:Static lang:Lang.txtShortFormAgent}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="7"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wShareJoinDate}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+
+                                        <!--  Row 2  -->
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTelNo}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="2"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        MaxWidth="800"
+                                                        Style="{StaticResource TextStyle_Data}"
+                                                        Text="{Binding Path=CreditControlAgent.wTel}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="3"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtFollowGroup}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="4"
+                                            Grid.ColumnSpan="3"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button
+                                                        x:Name="btnPopupFollowGroup1"
+                                                        MinWidth="50"
+                                                        HorizontalAlignment="Left"
+                                                        HorizontalContentAlignment="Left"
+                                                        Content="{Binding CreditControlAgent.wMainResponseStaff}"
+                                                        Style="{StaticResource FlatButtonStyle}"
+                                                        Visibility="{Binding CreditControlAgent.wMainResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
+                                                        <Button.Triggers>
+                                                            <EventTrigger RoutedEvent="Button.Click">
+                                                                <BeginStoryboard>
+                                                                    <Storyboard Storyboard.TargetName="popFollowGroup1" Storyboard.TargetProperty="IsOpen">
+                                                                        <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
+                                                                            <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
+                                                                        </BooleanAnimationUsingKeyFrames>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </EventTrigger>
+                                                        </Button.Triggers>
+                                                    </Button>
+                                                    <Popup
+                                                        x:Name="popFollowGroup1"
+                                                        Placement="Bottom"
+                                                        PlacementTarget="{Binding ElementName=btnPopupFollowGroup1}"
+                                                        StaysOpen="False">
+                                                        <Border
+                                                            Width="400"
+                                                            Padding="5"
+                                                            Background="LightYellow">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{x:Static lang:Lang.txtMainStaff}" />
+                                                                <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
+                                                                <b:ListViewEx b:GridViewSort.DataSort="True" ItemsSource="{Binding MainResponseStaffLst}">
+                                                                    <b:ListViewEx.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <StackPanel Background="LightYellow" Orientation="Horizontal">
+                                                                                <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
+                                                                                <TextBlock Text="{Binding wStaffTel}" />
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </b:ListViewEx.ItemTemplate>
+                                                                </b:ListViewEx>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Text=" | "
+                                                        Visibility="{Binding CreditControlAgent.wBdGroup, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
+                                                    <Button
+                                                        x:Name="btnPopupFollowGroup2"
+                                                        MinWidth="50"
+                                                        HorizontalAlignment="Left"
+                                                        HorizontalContentAlignment="Left"
+                                                        Content="{Binding CreditControlAgent.wBdGroup}"
+                                                        Style="{StaticResource FlatButtonStyle}"
+                                                        Visibility="{Binding CreditControlAgent.wBdGroup, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
+                                                        <Button.Triggers>
+                                                            <EventTrigger RoutedEvent="Button.Click">
+                                                                <BeginStoryboard>
+                                                                    <Storyboard Storyboard.TargetName="popFollowGroup2" Storyboard.TargetProperty="IsOpen">
+                                                                        <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
+                                                                            <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
+                                                                        </BooleanAnimationUsingKeyFrames>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </EventTrigger>
+                                                        </Button.Triggers>
+                                                    </Button>
+                                                    <Popup
+                                                        x:Name="popFollowGroup2"
+                                                        Placement="Bottom"
+                                                        PlacementTarget="{Binding ElementName=btnPopupFollowGroup2}"
+                                                        StaysOpen="False">
+                                                        <Border
+                                                            Width="400"
+                                                            Padding="5"
+                                                            Background="LightYellow">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{x:Static lang:Lang.txtBdgroupStaff}" />
+                                                                <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
+                                                                <b:ListViewEx
+                                                                    b:GridViewSort.DataSort="True"
+                                                                    ItemContainerStyle="{StaticResource BorderlessListViewItemStyle}"
+                                                                    ItemsSource="{Binding BdGroupLst}">
+                                                                    <b:ListViewEx.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <StackPanel Background="LightYellow" Orientation="Horizontal">
+                                                                                <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
+                                                                                <TextBlock Text="{Binding wStaffTel}" />
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </b:ListViewEx.ItemTemplate>
+                                                                </b:ListViewEx>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Text=" | "
+                                                        Visibility="{Binding CreditControlAgent.wMarketResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
+                                                    <Button
+                                                        x:Name="btnPopupFollowGroup3"
+                                                        MinWidth="50"
+                                                        HorizontalAlignment="Left"
+                                                        HorizontalContentAlignment="Left"
+                                                        Content="{Binding CreditControlAgent.wMarketResponseStaff}"
+                                                        Style="{StaticResource FlatButtonStyle}"
+                                                        Visibility="{Binding CreditControlAgent.wMarketResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
+                                                        <Button.Triggers>
+                                                            <EventTrigger RoutedEvent="Button.Click">
+                                                                <BeginStoryboard>
+                                                                    <Storyboard Storyboard.TargetName="popFollowGroup3" Storyboard.TargetProperty="IsOpen">
+                                                                        <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
+                                                                            <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
+                                                                        </BooleanAnimationUsingKeyFrames>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </EventTrigger>
+                                                        </Button.Triggers>
+                                                    </Button>
+                                                    <Popup
+                                                        x:Name="popFollowGroup3"
+                                                        Placement="Bottom"
+                                                        PlacementTarget="{Binding ElementName=btnPopupFollowGroup3}"
+                                                        StaysOpen="False">
+                                                        <Border
+                                                            Width="400"
+                                                            Padding="5"
+                                                            Background="LightYellow">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{x:Static lang:Lang.txtMarketStaff}" />
+                                                                <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
+                                                                <b:ListViewEx b:GridViewSort.DataSort="True" ItemsSource="{Binding MarketResponseStaffLst}">
+                                                                    <b:ListViewEx.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <StackPanel Background="LightYellow" Orientation="Horizontal">
+                                                                                <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
+                                                                                <TextBlock Text="{Binding wStaffTel}" />
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </b:ListViewEx.ItemTemplate>
+                                                                </b:ListViewEx>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Text=" | "
+                                                        Visibility="{Binding CreditControlAgent.wOverseaResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
+                                                    <Button
+                                                        x:Name="btnPopupFollowGroup4"
+                                                        MinWidth="50"
+                                                        HorizontalAlignment="Left"
+                                                        HorizontalContentAlignment="Left"
+                                                        Content="{Binding CreditControlAgent.wOverseaResponseStaff}"
+                                                        Style="{StaticResource FlatButtonStyle}"
+                                                        Visibility="{Binding CreditControlAgent.wOverseaResponseStaff, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
+                                                        <Button.Triggers>
+                                                            <EventTrigger RoutedEvent="Button.Click">
+                                                                <BeginStoryboard>
+                                                                    <Storyboard Storyboard.TargetName="popFollowGroup4" Storyboard.TargetProperty="IsOpen">
+                                                                        <BooleanAnimationUsingKeyFrames FillBehavior="HoldEnd">
+                                                                            <DiscreteBooleanKeyFrame KeyTime="00:00:00" Value="True" />
+                                                                        </BooleanAnimationUsingKeyFrames>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </EventTrigger>
+                                                        </Button.Triggers>
+                                                    </Button>
+                                                    <Popup
+                                                        x:Name="popFollowGroup4"
+                                                        Placement="Bottom"
+                                                        PlacementTarget="{Binding ElementName=btnPopupFollowGroup4}"
+                                                        StaysOpen="False">
+                                                        <Border
+                                                            Width="400"
+                                                            Padding="5"
+                                                            Background="LightYellow">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{x:Static lang:Lang.txtOverseaStaff}" />
+                                                                <Border BorderBrush="Black" BorderThickness="0,1,0,0" />
+                                                                <b:ListViewEx
+                                                                    b:GridViewSort.DataSort="True"
+                                                                    Background="LightYellow"
+                                                                    ItemsSource="{Binding OverseaResponseStaffLst}">
+                                                                    <b:ListViewEx.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <StackPanel Background="LightYellow" Orientation="Horizontal">
+                                                                                <TextBlock Margin="0,0,20,0" Text="{Binding wStaffName}" />
+                                                                                <TextBlock Text="{Binding wStaffTel}" />
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </b:ListViewEx.ItemTemplate>
+                                                                </b:ListViewEx>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <!--  Row 3  -->
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="1"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtChipTranGlobalTotalAmount}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="2"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding CreditControlAgent.wChipStoreAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_Amount" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="3"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtHoldChipAmt}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="4"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding CreditControlAgent.wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_HoldChipAmt" />
+                                                                        <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="5"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtChipTranTypeI}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="6"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding CreditControlAgent.wChipIAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopChipI_Amount" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="7"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCommission}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding CreditControlAgent.wComm, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopComm" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <!--  Row 4  -->
+                                        <Border
+                                            Grid.Row="4"
+                                            Grid.Column="1"
+                                            Grid.ColumnSpan="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <!--  相關戶口  -->
+                                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtRelateAgent}">
                                                     <TextBlock.InputBindings>
-                                                        <MouseBinding Command="{Binding Set_AgentRelate_Other}" MouseAction="LeftClick" />
+                                                        <MouseBinding Command="{Binding Set_AgentRelate}" MouseAction="LeftClick" />
                                                     </TextBlock.InputBindings>
                                                 </TextBlock>
                                                 <b:ListBoxEx
                                                     Width="900"
                                                     ItemContainerStyle="{StaticResource ListBoxItemStyle_UpLv}"
-                                                    ItemsSource="{Binding RelateAgent_OtherData}">
+                                                    ItemsSource="{Binding RelateAgentData}">
                                                     <b:ListBoxEx.ItemTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">
@@ -1181,102 +1139,149 @@
                                                     </b:ListBoxEx.ItemTemplate>
                                                 </b:ListBoxEx>
                                             </StackPanel>
-                                        </DockPanel>
-                                    </Border>
+                                        </Border>
+
+                                        <!--  Row 5  -->
+                                        <Border
+                                            Grid.Row="5"
+                                            Grid.ColumnSpan="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <!--  其他戶口  -->
+                                            <DockPanel DockPanel.Dock="Top">
+                                                <StackPanel
+                                                    HorizontalAlignment="Left"
+                                                    DockPanel.Dock="Top"
+                                                    Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtOtherCodeIn}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding Set_AgentRelate_Other}" MouseAction="LeftClick" />
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <b:ListBoxEx
+                                                        Width="900"
+                                                        ItemContainerStyle="{StaticResource ListBoxItemStyle_UpLv}"
+                                                        ItemsSource="{Binding RelateAgent_OtherData}">
+                                                        <b:ListBoxEx.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode}">
+                                                                        <TextBlock.InputBindings>
+                                                                            <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" MouseAction="LeftClick">
+                                                                                <MouseBinding.CommandParameter>
+                                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                        <Binding Source="AgentSummary" />
+                                                                                        <Binding Path="wAgentCodeIn" />
+                                                                                    </MultiBinding>
+                                                                                </MouseBinding.CommandParameter>
+                                                                            </MouseBinding>
+                                                                        </TextBlock.InputBindings>
+                                                                    </TextBlock>
+                                                                    <TextBlock
+                                                                        Margin="10,0,0,0"
+                                                                        Style="{StaticResource TextStyle_Data}"
+                                                                        Text="|" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </b:ListBoxEx.ItemTemplate>
+                                                    </b:ListBoxEx>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
 
 
 
-                                </Grid>
+                                    </Grid>
 
+
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5">
+                                    <b:ListViewEx
+                                        x:Name="lvCreditControlAgentAuth"
+                                        Width="Auto"
+                                        HorizontalAlignment="Left"
+                                        b:GridViewSort.DataSort="True"
+                                        ItemsSource="{Binding AgentAuthByDataList}"
+                                        Tag="GetCreditControl_AgentAuthResult">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridViewColumn Header="">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Width="65" Orientation="Horizontal">
+                                                                <Button
+                                                                    HorizontalAlignment="Center"
+                                                                    Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    IsEnabled="{Binding wAllowDial}"
+                                                                    Visibility="{Binding wVisDial}">
+                                                                    <Button.Content>
+                                                                        <StackPanel Height="20" Orientation="Horizontal">
+                                                                            <!--<fa:ImageAwesome Icon="Male" Foreground="LightSalmon" />-->
+                                                                            <TextBlock Margin="2,0,0,0" Text="{x:Static lang:Lang.txtDial}" />
+                                                                        </StackPanel>
+                                                                    </Button.Content>
+                                                                </Button>
+                                                                <Button
+                                                                    HorizontalAlignment="Center"
+                                                                    Command="{Binding Path=DataContext.RedialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    IsEnabled="{Binding wAllowRedial}"
+                                                                    Visibility="{Binding wVisRedial}">
+                                                                    <Button.Content>
+                                                                        <StackPanel Height="20" Orientation="Horizontal">
+                                                                            <fa:ImageAwesome Foreground="LightSalmon" Icon="ReplyAll" />
+                                                                            <TextBlock Margin="2,0,0,0" Text="{x:Static lang:Lang.txtRedial}" />
+                                                                        </StackPanel>
+                                                                    </Button.Content>
+                                                                </Button>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_btnNewAuthorize}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wAuthIdentity}" Header="{x:Static lang:Lang.global_txtAgentIdentity}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wLangName}" Header="{x:Static lang:Lang.global_txtPreferLang}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wLangName}" Header="{x:Static lang:Lang.global_txtLanguage}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wTel}" Header="{x:Static lang:Lang.global_txtTel}" />
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtGunterPassword}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding wIsIVRPw, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAuComm}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding wAuComm, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAuStore}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding wAuStore, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAuIOU}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding wAuIOU, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </StackPanel>
 
                             </StackPanel>
-                            <StackPanel Margin="0,0,0,5">
-                                <b:ListViewEx
-                                    x:Name="lvCreditControlAgentAuth"
-                                    Width="Auto"
-                                    HorizontalAlignment="Left"
-                                    b:GridViewSort.DataSort="True"
-                                    ItemsSource="{Binding AgentAuthByDataList}"
-                                    Tag="GetCreditControl_AgentAuthResult">
-                                    <b:ListViewEx.View>
-                                        <GridView>
-                                            <GridViewColumn Header="">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Width="65" Orientation="Horizontal">
-                                                            <Button
-                                                                HorizontalAlignment="Center"
-                                                                Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                IsEnabled="{Binding wAllowDial}"
-                                                                Visibility="{Binding wVisDial}">
-                                                                <Button.Content>
-                                                                    <StackPanel Height="20" Orientation="Horizontal">
-                                                                        <!--<fa:ImageAwesome Icon="Male" Foreground="LightSalmon" />-->
-                                                                        <TextBlock Margin="2,0,0,0" Text="{x:Static lang:Lang.txtDial}" />
-                                                                    </StackPanel>
-                                                                </Button.Content>
-                                                            </Button>
-                                                            <Button
-                                                                HorizontalAlignment="Center"
-                                                                Command="{Binding Path=DataContext.RedialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                IsEnabled="{Binding wAllowRedial}"
-                                                                Visibility="{Binding wVisRedial}">
-                                                                <Button.Content>
-                                                                    <StackPanel Height="20" Orientation="Horizontal">
-                                                                        <fa:ImageAwesome Foreground="LightSalmon" Icon="ReplyAll" />
-                                                                        <TextBlock Margin="2,0,0,0" Text="{x:Static lang:Lang.txtRedial}" />
-                                                                    </StackPanel>
-                                                                </Button.Content>
-                                                            </Button>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_btnNewAuthorize}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wAuthIdentity}" Header="{x:Static lang:Lang.global_txtAgentIdentity}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wLangName}" Header="{x:Static lang:Lang.global_txtPreferLang}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wLangName}" Header="{x:Static lang:Lang.global_txtLanguage}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wTel}" Header="{x:Static lang:Lang.global_txtTel}" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtGunterPassword}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <CheckBox IsChecked="{Binding wIsIVRPw, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAuComm}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <CheckBox IsChecked="{Binding wAuComm, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAuStore}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <CheckBox IsChecked="{Binding wAuStore, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAuIOU}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <CheckBox IsChecked="{Binding wAuIOU, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                        </GridView>
-                                    </b:ListViewEx.View>
-                                </b:ListViewEx>
-                            </StackPanel>
-
                         </StackPanel>
-                    </StackPanel>
-                </AdornerDecorator>
+                    </AdornerDecorator>
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
+        </ScrollViewer>
         <ScrollViewer
             b:AutoScroll.ScrollToTop="{Binding DoScrollToTop, Mode=TwoWay}"
             HorizontalScrollBarVisibility="Auto"
