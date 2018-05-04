@@ -1,0 +1,150 @@
+﻿using System;
+using System.ComponentModel;
+
+namespace RollsMary.Rolling.Model {
+    public class GetRollingCenterSourceHistoryModel : INotifyPropertyChanged {
+
+        private string _wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return _wAgentCodeIn; }
+            set {
+                _wAgentCodeIn = value;
+                OnPropertyChanged("wAgentCodeIn");
+            }
+        }
+
+        private string _wAgentCode_Display;
+        public string wAgentCode_Display {
+            get { return _wAgentCode_Display; }
+            set {
+                _wAgentCode_Display = value;
+                OnPropertyChanged("wAgentCode_Display");
+            }
+        }
+
+        private string _wAgentCode;
+        public string wAgentCode {
+            get { return _wAgentCode; }
+            set {
+                _wAgentCode = value;
+                OnPropertyChanged("wAgentCode");
+            }
+        }
+
+        private string _wAgentCName;
+        public string wAgentCName {
+            get { return _wAgentCName; }
+            set {
+                _wAgentCName = value;
+                OnPropertyChanged("wAgentCName");
+            }
+        }
+
+        private string _wCurrCode;
+        public string wCurrCode {
+            get { return _wCurrCode; }
+            set {
+                _wCurrCode = value;
+                OnPropertyChanged("wCurrCode");
+            }
+        }
+        private string _wCardCode;
+        public string wCardCode {
+            get { return _wCardCode; }
+            set {
+                _wCardCode = value;
+                OnPropertyChanged("wCardCode");
+            }
+        }
+        private string _wCardStatus;
+        public string wCardStatus {
+            get { return _wCardStatus; }
+            set {
+                _wCardStatus = value;
+                OnPropertyChanged("wCardStatus");
+            }
+        }
+
+        private DateTime? _wInDateTime;
+        public DateTime? wInDateTime {
+            get { return _wInDateTime; }
+            set {
+                _wInDateTime = value;
+                OnPropertyChanged("wInDateTime");
+            }
+        }
+
+        private DateTime? _wOutDateTime;
+        public DateTime? wOutDateTime {
+            get { return _wOutDateTime; }
+            set {
+                _wOutDateTime = value;
+                OnPropertyChanged("wOutDateTime");
+            }
+        }
+
+        private string _wType;
+        public string wType {
+            get { return _wType; }
+            set {
+                _wType = value;
+                OnPropertyChanged("wType");
+            }
+        }
+
+        private decimal _wAmount;
+        public decimal wAmount {
+            get { return _wAmount; }
+            set {
+                _wAmount = value;
+                OnPropertyChanged("wAmount");
+            }
+        }
+
+        private decimal _wCaptialAmount;
+        public decimal wCaptialAmount {
+            get { return _wCaptialAmount; }
+            set {
+                _wCaptialAmount = value;
+                OnPropertyChanged("wCaptialAmount");
+            }
+        }
+
+
+        private string _wRefNo;
+        public string wRefNo {
+            get { return _wRefNo; }
+            set {
+                _wRefNo = value;
+                OnPropertyChanged("wRefNo");
+            }
+        }
+        private string _wGuid;
+        public string wGuid {
+            get { return _wGuid; }
+            set {
+                _wGuid = value;
+                OnPropertyChanged("wGuid");
+            }
+        }
+
+        private bool _IsSelected = false;
+        public bool IsSelected {
+            get { return _IsSelected; }
+            set {
+                _IsSelected = value;
+                OnPropertyChanged("IsSelected");
+            }
+        }
+
+
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}

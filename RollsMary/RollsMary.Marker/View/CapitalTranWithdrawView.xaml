@@ -1,0 +1,112 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.CapitalTranWithdrawView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:vm="clr-namespace:RollsMary.Marker.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="500">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style BasedOn="{StaticResource LabelStyle}" TargetType="{x:Type TextBlock}">
+                <Setter Property="Width" Value="70"/>
+                <Setter Property="Margin" Value="5 0 10 0"/>
+                <Setter Property="TextAlignment" Value="Right"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel x:Name="spRoot" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="spCapitalReturn" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.txtWithdrawer}"  />
+                        <TextBox MaxLength="40" MinWidth="100">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="CapitalTranData.wDepositor" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                        </TextBox>
+
+                        <TextBlock  x:Name="TitleIssueInterestDate" Text="{x:Static lang:Lang.txtIssueInterestDate}"  
+                            Visibility="{Binding CapitalTranData.wType,Converter={StaticResource HideMatchedStrConverter},ConverterParameter='H'}"/>
+                        <ComboBox x:Name="cbDayIssueInterest" MinWidth="50" IsEnabled="True" Visibility="Collapsed">
+                            <ComboBox.SelectedValue>
+                                <Binding Mode="TwoWay" Path="CapitalTranData.wDayIssueInterest" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </ComboBox.SelectedValue>
+                        </ComboBox>
+                        <TextBox x:Name="numDayIssueInterest"  Width="40" 
+                         IsEnabled="{Binding CapitalTranData.wType,Converter={StaticResource MatchedStrToFalseConverter},ConverterParameter='MH'}"
+                         Visibility="{Binding CapitalTranData.wType,Converter={StaticResource HideMatchedStrConverter},ConverterParameter='H'}">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="CapitalTranData.wDayIssueInterest"  NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                            <uc:UcAmountView DataContext="{Binding UcAmoutVM}"/>
+                        </StackPanel>
+
+                        <TextBlock Visibility="Collapsed" Text="{x:Static lang:Lang.wNNChip}"  />
+                        <TextBox Visibility="Collapsed" x:Name="numNNChip" PreviewTextInput="NumberValidationTextBox" Width="100">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="wAmount_ToNew" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel x:Name="spRefNo" Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wRefNo}"  />
+                        <TextBox x:Name="tbRefNo" MaxLength="40" MinWidth="100" IsEnabled="False">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="CapitalTranData.wRefNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock Text="{x:Static lang:Lang.wNewRefNo}"  />
+                        <TextBox x:Name="tbNewRefNo" Width="100"  >
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="CapitalTranData.wNewRefNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding RefNo_LostFocusCommand}" 
+                                                   CommandParameter="{Binding Text,ElementName=tbNewRefNo}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wRemark}"  />
+                        <TextBox x:Name="tbRemark" Width="294" AcceptsReturn="True" MinHeight="100" VerticalContentAlignment="Top">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="CapitalTranData.wRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <!--<TextBlock Text="{Binding Path=Str.wUpdBy, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}"  />
+                <PasswordBox x:Name="tbUpdByActionCode" Style="{StaticResource pwdGeneral}" KeyDown="tbUpdByActionCode_KeyDown" />-->
+                        <!--<uc:UcActionCode x:Name="ucActionCode" Margin="0,0,0,5" KeyDown="tbUpdByActionCode_KeyDown"/>-->
+                    </StackPanel>
+                    <!--<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnSave" Content="{Binding Path=Str.btnSaveAndClose, Source={StaticResource Lang}}" Click="btnSave_Click" Width="75" Height="23" HorizontalAlignment="Right" Margin="0,0,3,0" />
+                <Button x:Name="CancelButton" Content="{Binding Path=Str.btnCancel, Source={StaticResource Lang}}" Click="CancelButton_Click" Width="75" Height="23" HorizontalAlignment="Right" Margin="0,0,5,0" />
+            </StackPanel>-->
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>

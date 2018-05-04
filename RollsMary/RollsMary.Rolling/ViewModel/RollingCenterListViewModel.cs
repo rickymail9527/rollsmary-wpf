@@ -1,0 +1,239 @@
+﻿
+
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Rolling.RollingService;
+using RollsMary.Rolling.Service;
+using RollsMary.Rolling.View;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Input;
+
+namespace RollsMary.Rolling.ViewModel {
+    public class RollingCenterListViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RollingCenterListViewModel>(TypeKey);
+        }
+
+        private RollingRepository _repository = new RollingRepository();
+
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.ROLLCENTERLST;
+
+            this.TitleName = Lang.typeROLLCENTERLST_Core;
+            base.Set_ViewModel();
+
+            //Messenger.Default.Register<PopupReturnMessage>(this, (msg) => {
+            //    if (msg.pResultModel != null && msg.pResultModel.bData != null && RollTranDtl != null) {
+            //        RollTranDtl.wRefNoForeign = msg.pResultModel.bData as string;
+            //    }
+            //});
+        }
+
+
+
+        private SearchPanelViewModel _spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (_spvm == null) {
+                    _spvm = new SearchPanelViewModel(this.FunctionCd);
+                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+
+                    //戶口
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.AgentCode,
+                        pSeq = 1,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    //日期
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.DateTimePeriod,
+                        pDatePeriod_txtDatePeriod = Lang.wDateTime,
+                        pVisibility = true,
+                        pSeq = 2,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    //編號
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pText_Text = Lang.txtNumber, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
+                    //狀態
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList1,
+                        pVisibility = true,
+                        pSeq = 4,
+                        pUcList_ItemList = Share.Global.OptionLst.RollStatusOptLst.OptionsAll,
+                        pUcList_ItemListName = Lang.wStatus,
+                        pUcList_ShowType = UcListShowType.ListBox,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+
+                    //InitControl();
+
+                }
+                if (_spvm != null) {
+
+                    _spvm.UcList1VM.SelectedValue = "";
+
+                }
+                return _spvm;
+            }
+
+        }
+
+        private UcPagerViewModel _UcPagerVM;
+
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+                    _UcPagerVM.PageSize = 20;
+                    _UcPagerVM.PageNum = 1;
+                    _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return _UcPagerVM;
+            }
+        }
+
+        private List<GetRollingCenterLstResult> _GetRollingCenterLstRst;
+
+        public List<GetRollingCenterLstResult> GetRollingCenterLstRst {
+            get {
+                if (_GetRollingCenterLstRst == null) {
+                    _GetRollingCenterLstRst = new List<GetRollingCenterLstResult>();
+
+                }
+                return _GetRollingCenterLstRst;
+            }
+
+            set { Set(() => GetRollingCenterLstRst, ref _GetRollingCenterLstRst, value); }
+        }
+
+
+
+        #region ICommand
+        //private ICommand __ChangeSetTypeCommand;
+        //public ICommand ChangeSetTypeCommand {
+        //    get {
+        //        if (__ChangeSetTypeCommand == null) {
+        //            //   __ChangeSetTypeCommand = new RelayCommand<string>((param) => ChangeSetType(param));
+        //        }
+        //        return __ChangeSetTypeCommand;
+        //    }
+        //}
+
+        private ICommand _EditCommand;
+        public ICommand EditCommand {
+            get {
+                if (_EditCommand == null) {
+                    _EditCommand = new RelayCommand<object>((param) => EditData(param));
+                }
+                return _EditCommand;
+            }
+        }
+
+        #endregion
+
+
+        #region Public Function
+
+        public override void Preload() {
+
+
+            base.Preload();
+
+        }
+
+        public override void Run_AddCommand() {
+            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
+            base.Run_AddCommand();
+        }
+
+
+        private void EditData(object pObject) {
+
+            GetRollingCenterLstResult rst = (GetRollingCenterLstResult)pObject;
+            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
+                new ModelBase() { bActionType = ActionType.UPDATE, bData = rst }, ActionType.UPDATE);
+
+        }
+
+
+
+
+        public override void Run_SearchCommand() {
+
+            _UcPagerVM.PageNum = 1;
+            base.Run_SearchCommand();
+        }
+
+        #endregion
+
+
+        #region Private function
+        private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    LoadData();
+                    break;
+            }
+        }
+
+        private async void LoadData() {
+            IsBusy = true;
+            try {
+
+                GetRollingCenterLstRt _rt = new GetRollingCenterLstRt() {
+                    pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
+                    pCageCodeIn = LoginInfo.wCageCodeIn,
+                    pCompNo = LoginInfo.wCompNo,
+                    pRefNo = _spvm.wText1,
+                    pStartDate = _spvm.UcDateTimePeriodVM.wFmDate,
+                    pEndDate = _spvm.UcDateTimePeriodVM.wToDate,
+                    pStatus = _spvm.UcList1VM.SelectedValue == "" ? ' ' : Convert.ToChar(_spvm.UcList1VM.SelectedValue),
+                    pPageNum = UcPagerVM.PageNum,
+                    pPageSize = UcPagerVM.PageSize
+
+                };
+
+
+
+                GetRollingCenterLstRp _a = await _repository.GetRollingCenterLstAsync(_rt);
+                if (_a.msg == "OK" && _a.wRecordCount > 0) {
+                    this.GetRollingCenterLstRst = _a.wLst.ToList();
+                    UcPagerVM.RecordCount = GetRollingCenterLstRst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                    if (_spvm != null) {
+                        _spvm.ShowShortSearchPanel();
+                    }
+                } else {
+
+                    UcPagerVM.RecordCount = 0;
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
+        #endregion
+
+
+    }
+}
