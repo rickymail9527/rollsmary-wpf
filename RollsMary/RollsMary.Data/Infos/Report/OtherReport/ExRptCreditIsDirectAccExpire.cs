@@ -23,19 +23,36 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
 
             decimal _base = 10000;
+            string _pIncludeAll = String.Empty;
+            string _pDirectCreditAcc = String.Empty;
+            string _pDisplayInactiveAccount = String.Empty;
+            string _pNoBadDebts = String.Empty;
+
             try {
-                if (__valCollect["pDate"] is string) pDate = Utils.StringToDateTime(__valCollect["pDate"].ToString()) ?? DateTime.UtcNow.AddHours(8);
+                if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString()) ?? DateTime.UtcNow.AddHours(8);
+                if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString()) ?? DateTime.UtcNow.AddHours(8);
                 if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
-                if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+                //if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+                if (__valCollect["pIncludeAll"] is string) _pIncludeAll = __valCollect["pIncludeAll"].ToString();
+                if (__valCollect["pDirectCreditAcc"] is string) _pDirectCreditAcc = __valCollect["pDirectCreditAcc"].ToString();
+                if (__valCollect["pDisplayInactiveAccount"] is string) _pDisplayInactiveAccount = __valCollect["pDisplayInactiveAccount"].ToString();
+                if (__valCollect["pNoBadDebts"] is string) _pNoBadDebts = __valCollect["pNoBadDebts"].ToString();
                 if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
 
-                if (pDate == null)
-                    pDate = __localDateTimeNow;
+                if (pFDate == null)
+                    pFDate = new DateTime(1911, 1, 1);
+                if (pTDate == null)
+                    pTDate = __localDateTimeNow;
+
+                if (_pDirectCreditAcc == "N")
+                    _pDirectCreditAcc = "";
+                if (_pIncludeAll == "N")
+                    _pIncludeAll = "";
 
                 var _info = new ReportInfo();
                 __compGroupName = _info.GetSysValueByItemCode("COMPANY_GROUP");
 
-                List<GetRptCreditIsDirectAccExpireResult> _CreditIsDirectAccExpireLst = _info.GetRptCreditIsDirectAccExpire(pDate, pYearMth, pAgentCodeIn, pLineGrp);
+                List<GetRptCreditIsDirectAccExpireResult> _CreditIsDirectAccExpireLst = _info.GetRptCreditIsDirectAccExpire(pFDate, pTDate, pYearMth, _pIncludeAll, _pDirectCreditAcc, _pDisplayInactiveAccount, _pNoBadDebts, pLineGrp);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptCreditIsDirectAccExpire.xlsx"; //Server.MapPath("~/ExcelTemplate/RptCreditTran.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
@@ -43,7 +60,7 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
                 //_ws.Cells["A2"].Value += " 由 " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATE));
                 // 借貸批額報表
-                _tempWS.Cells["B2"].Value = pDate.ToString(ConstantString.STR_DATE);
+                _tempWS.Cells["B2"].Value = Lang.txtFr + pFDate.Value.ToString(ConstantString.STR_DATE) + Lang.global_txtTo + pTDate.Value.ToString(ConstantString.STR_DATE);
                 _tempWS.Cells["B3"].Value += " " + __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE) + " (" + __compMainName + ")";
 
                 int _startRow = 5;
