@@ -1,93 +1,201 @@
-﻿<local:BaseCore x:Class="RollsMary.Master.View.CompanyDtlView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
-        mc:Ignorable="d ignore">
+﻿<local:BaseCore
+    x:Class="RollsMary.Master.View.CompanyDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
 
     <DockPanel>
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
         </StackPanel>
 
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Horizontal">
-                <StackPanel Orientation="Vertical" DataContext="{Binding CompanyResult}">
+                <StackPanel Orientation="Vertical" >
+                    <StackPanel DataContext="{Binding CompanyResult}" Orientation="Vertical">
 
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wCompNo}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <TextBox Width="100" Text="{Binding wCompNo}"></TextBox>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCompNo}" />
+                            <TextBox Width="100" Text="{Binding wCompNo}" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wShortName}" />
+                            <TextBox Width="100" Text="{Binding wShortName}" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCName}" />
+                            <TextBox Width="100" Text="{Binding wCName}" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEName}" />
+                            <TextBox Width="100" Text="{Binding wEName}" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomId}" />
+                            <TextBox Width="100" Text="{Binding wRoomId}" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />
+                            <TextBox Width="300" Text="{Binding wEmail}" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
+                            <!--<TextBox Width="100" Text="{Binding wCurrCode}"></TextBox>-->
+                            <ComboBox
+                            x:Name="cbToCurrCode"
+                            MinWidth="120"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding DataContext.CurrencyLst, RelativeSource={RelativeSource FindAncestor, AncestorType=local:BaseCore}}"
+                            SelectedValue="{Binding wCurrCode}"
+                            SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
+                            <ComboBox
+                            Width="100"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{x:Static opt:ActiveStatusLst.Options}"
+                            SelectedValue="{Binding wStatus}"
+                            SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTeminateDate}" />
+                            <DatePicker MinWidth="100" Text="{Binding wTerminateDate, Mode=TwoWay}" />
+                        </StackPanel>
+                        
+
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wShortName}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <TextBox Width="100" Text="{Binding wShortName}"></TextBox>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEffectiveRange}" />
+                            <Button
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddCompanyCoverage}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                            </Button>
+                        </StackPanel>
+                        <Grid>
+                            <StackPanel>
+                                <ListView base:ListViewBehavior.HideColumns="{Binding HideColumns}" ItemsSource="{Binding CompanyCoverage}">
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelCompanyCoverage, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="55" Header="{x:Static lang:Lang.wName}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox Width="50" Text="{Binding wName}" Style="{StaticResource TextBoxStyle_Text}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="85" Header="{x:Static lang:Lang.wLatitude}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox Width="80" Text="{Binding wLatitude ,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="85" Header="{x:Static lang:Lang.wLongitude}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox Width="80" Text="{Binding wLongitude,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="75" Header="{x:Static lang:Lang.wRadius}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox Width="70" Text="{Binding wRadius,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+                            </StackPanel>
+                        </Grid>
                     </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wCName}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <TextBox Width="100" Text="{Binding wCName}"></TextBox>
-                    </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wEName}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <TextBox Width="100" Text="{Binding wEName}"></TextBox>
-                    </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wRoomId}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <TextBox Width="100" Text="{Binding wRoomId}"></TextBox>
-                    </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wEmail}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <TextBox Width="300" Text="{Binding wEmail}"></TextBox>
-                    </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <!--<TextBox Width="100" Text="{Binding wCurrCode}"></TextBox>-->
-                        <ComboBox x:Name="cbToCurrCode" ItemsSource="{Binding DataContext.CurrencyLst,RelativeSource={RelativeSource FindAncestor,AncestorType=local:BaseCore}}" MinWidth="120" 
-                                  DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wCurrCode}"/>
-                    </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wStatus}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <ComboBox Width="100" SelectedValue="{Binding wStatus}" ItemsSource="{x:Static opt:ActiveStatusLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" />
-                    </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.wTeminateDate}" Style="{StaticResource LabelStyle}"></TextBlock>
-                        <DatePicker MinWidth="100" Text="{Binding wTerminateDate,Mode=TwoWay}"/>
-                    </StackPanel>
-                </StackPanel>
+          
+
+            </StackPanel>
+
+                
+                
                 <StackPanel Orientation="Vertical">
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <StackPanel>
-                            <TextBlock Text="{x:Static lang:Lang.wTel}" Style="{StaticResource LabelStyle}"></TextBlock>
-                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddTel}" Margin="5,0" MinWidth="24">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTel}" />
+                            <Button
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddTel}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                             </Button>
                             <!--<TextBox Width="300" Text="{Binding wTel}"></TextBox>-->
                         </StackPanel>
                         <Grid>
                             <StackPanel>
-                                <ListView ItemsSource="{Binding UsrTel_Display}" base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                                <ListView base:ListViewBehavior.HideColumns="{Binding HideColumns}" ItemsSource="{Binding UsrTel_Display}">
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
-                                                    Command="{Binding DataContext.DelTel, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelTel, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wTel}" Width="230">
+                                            <GridViewColumn Width="230" Header="{x:Static lang:Lang.wTel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ComboBox SelectedValue="{Binding wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
-                                                            <TextBox Text="{Binding wTel}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                                            <ComboBox
+                                                                DisplayMemberPath="wCNameAndDialCode"
+                                                                ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wDialCode}"
+                                                                SelectedValuePath="wDialCode" />
+                                                            <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wTel}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -100,32 +208,46 @@
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <StackPanel>
-                            <TextBlock Text="{x:Static lang:Lang.wSmsStaff}" Style="{StaticResource LabelStyle}"></TextBlock>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmsStaff}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaff}"></TextBox>-->
-                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddSMSStaff}" Margin="5,0" MinWidth="24">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
+                            <Button
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddSMSStaff}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                             </Button>
                         </StackPanel>
                         <Grid>
                             <StackPanel>
-                                <ListView ItemsSource="{Binding UsrSMSStaff_Display}" >
+                                <ListView ItemsSource="{Binding UsrSMSStaff_Display}">
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
-                                                    Command="{Binding DataContext.DelSMSStaff, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelSMSStaff, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wTel}" Width="230">
+                                            <GridViewColumn Width="230" Header="{x:Static lang:Lang.wTel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ComboBox SelectedValue="{Binding wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
-                                                            <TextBox Text="{Binding wTel}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                                            <ComboBox
+                                                                DisplayMemberPath="wCNameAndDialCode"
+                                                                ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wDialCode}"
+                                                                SelectedValuePath="wDialCode" />
+                                                            <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wTel}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -138,32 +260,46 @@
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <StackPanel>
-                            <TextBlock Text="{x:Static lang:Lang.wSmsStaffCage}" Style="{StaticResource LabelStyle}"></TextBlock>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmsStaffCage}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaffCage}"></TextBox>-->
-                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddSMSStaffCage}" Margin="5,0" MinWidth="24">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
+                            <Button
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddSMSStaffCage}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                             </Button>
                         </StackPanel>
                         <Grid>
                             <StackPanel>
-                                <ListView ItemsSource="{Binding UsrSMSStaffCage_Display}" base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                                <ListView base:ListViewBehavior.HideColumns="{Binding HideColumns}" ItemsSource="{Binding UsrSMSStaffCage_Display}">
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
-                                                    Command="{Binding DataContext.DelSMSStaffCage, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelSMSStaffCage, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wTel}" Width="230">
+                                            <GridViewColumn Width="230" Header="{x:Static lang:Lang.wTel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ComboBox SelectedValue="{Binding wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
-                                                            <TextBox Text="{Binding wTel}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                                            <ComboBox
+                                                                DisplayMemberPath="wCNameAndDialCode"
+                                                                ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wDialCode}"
+                                                                SelectedValuePath="wDialCode" />
+                                                            <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wTel}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -176,32 +312,46 @@
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <StackPanel>
-                            <TextBlock Text="{x:Static lang:Lang.wFollowStaffTel}" Style="{StaticResource LabelStyle}"></TextBlock>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wFollowStaffTel}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaffCage}"></TextBox>-->
-                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddEnquiryTel}" Margin="5,0" MinWidth="24">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
+                            <Button
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddEnquiryTel}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                             </Button>
                         </StackPanel>
                         <Grid>
                             <StackPanel>
-                                <ListView ItemsSource="{Binding UsrEnquiryTel_Display}" base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                                <ListView base:ListViewBehavior.HideColumns="{Binding HideColumns}" ItemsSource="{Binding UsrEnquiryTel_Display}">
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
-                                                    Command="{Binding DataContext.DelEnquiryTel, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelEnquiryTel, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wTel}" Width="230">
+                                            <GridViewColumn Width="230" Header="{x:Static lang:Lang.wTel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ComboBox SelectedValue="{Binding wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
-                                                            <TextBox Text="{Binding wTel}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                                            <ComboBox
+                                                                DisplayMemberPath="wCNameAndDialCode"
+                                                                ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wDialCode}"
+                                                                SelectedValuePath="wDialCode" />
+                                                            <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wTel}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -214,30 +364,44 @@
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <StackPanel>
-                            <TextBlock Text="{x:Static lang:Lang.wVIPMembershipClub}"  Style="{StaticResource LabelStyle}" />
-                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddVIPMemClubMapping}" Margin="5,0" MinWidth="24">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wVIPMembershipClub}" />
+                            <Button
+                                MinWidth="24"
+                                Margin="5,0"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddVIPMemClubMapping}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0"
+                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                             </Button>
                         </StackPanel>
                         <Grid>
                             <StackPanel>
-                                <ListView ItemsSource="{Binding VIPMemClubMapping_Display}" base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                                <ListView base:ListViewBehavior.HideColumns="{Binding HideColumns}" ItemsSource="{Binding VIPMemClubMapping_Display}">
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
-                                                    Command="{Binding DataContext.DelVIPMemClubMapping, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                        <Button
+                                                            Command="{Binding DataContext.DelVIPMemClubMapping, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wVIPMembershipClub}" Width="230">
+                                            <GridViewColumn Width="230" Header="{x:Static lang:Lang.wVIPMembershipClub}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ComboBox SelectedValue="{Binding wCode}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:VIPMembershipClubOptLst.Options}"/>                                                            
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{x:Static opt:VIPMembershipClubOptLst.Options}"
+                                                                SelectedValue="{Binding wCode}"
+                                                                SelectedValuePath="Key" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>

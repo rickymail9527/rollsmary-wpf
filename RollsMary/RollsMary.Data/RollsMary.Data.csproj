@@ -223,6 +223,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Marketing.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Master.cs">
+      <DependentUpon>Master.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Master.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -2029,8 +2032,10 @@
     <Compile Include="RequestModels\Master\GetAgentCategoryLst_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyCoverageLstRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyPublicIP.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyCoverageRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetUsrSMSTel_BySMSGrpRt.cs" />
@@ -2072,6 +2077,7 @@
     <Compile Include="RequestModels\Master\SetRoleFunction_ByListModelRt.cs" />
     <Compile Include="RequestModels\Master\SetShiftUserRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamMember_ByUsrRt.cs" />
+    <Compile Include="RequestModels\Master\SetCompanyCoverageRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamTargetSetRt.cs" />
     <Compile Include="RequestModels\Master\SetSpecialSMSRt.cs" />

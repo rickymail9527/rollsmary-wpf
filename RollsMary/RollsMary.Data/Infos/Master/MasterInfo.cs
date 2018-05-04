@@ -1819,6 +1819,63 @@ namespace RollsMary.Data.Infos.Master {
         }
 
 
+        public List<GetCompanyCoverageLstResult> GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt, ref string pMsg) {
+            List<GetCompanyCoverageLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompanyCoverageLst(pRt.pCompNo, pRt.pName, pRt.pStatus, pRt.bLangCd , pRt.bPageNum , pRt.bPageSize).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCompanyCoverageResult> GetCompanyCoverage(GetCompanyCoverageRt pRt, ref string pMsg) {
+            var _rtn = new List<GetCompanyCoverageResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetCompanyCoverage(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+        public List<SetCompanyCoverageResult> SetCompanyCoverage(SetCompanyCoverageRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCompanyCoverageResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    XElement pXMLDtl = null;
+                    string _pXMLStr = Transform.ToXML<GetCompanyCoverageResult>(pRt.pData).InnerXml;
+                 
+                    pXML = XElement.Parse(_pXMLStr);
+                   
+                    _rtnLst = _dc.SetCompanyCoverage(pXML,  pRt.bMainCompNo ,pRt.pTestMode , pRt.bNonceToken,'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }
