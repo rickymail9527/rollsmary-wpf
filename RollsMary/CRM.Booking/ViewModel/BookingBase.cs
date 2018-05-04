@@ -484,10 +484,10 @@ namespace CRM.Booking.ViewModel {
                 case "rf":
                 case "r":// Refunded  
                     PassengerGridStatusHandler.AddVisibility = false;
+                    PassengerGridStatusHandler.DeleteVisibility = false;
                     AdditionalExpGridStatusHandler.AddVisibility = true;
                     AdditionalExpGridStatusHandler.DeleteVisibility = true;
                     AdditionalExpGridStatusHandler.EditVisibility = true;
-                    PassengerGridStatusHandler.DeleteVisibility = false;
                     break;
                 case "uq": // Unqualified
                     PassengerGridStatusHandler.EditVisibility = false;

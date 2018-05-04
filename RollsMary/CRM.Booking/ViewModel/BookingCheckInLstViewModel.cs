@@ -241,6 +241,7 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
+            this.SetDateCustomQuery();
 
             this.SetDateCustomQuery();
 
@@ -539,6 +540,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionCheckInServiceDtlResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionCheckInServiceDtlResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionCheckInServiceDtlResultData.pBookingResult.wBookingStatus = "DL";
             }
         }
 

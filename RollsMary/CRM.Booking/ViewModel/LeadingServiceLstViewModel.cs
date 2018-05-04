@@ -588,6 +588,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionLeadingBookingResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionLeadingBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionLeadingBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionLeadingBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionLeadingBookingResultData;
                 _rt.bActionType = 'D';

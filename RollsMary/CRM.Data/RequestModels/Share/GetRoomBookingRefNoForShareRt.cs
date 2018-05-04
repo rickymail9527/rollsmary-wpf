@@ -2,7 +2,7 @@
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class GetRoomBookingRefNoByRid_ShareRt : BaseListRt {
+    public class GetRoomBookingRefNoForShareRt : BaseListRt {
         [DataMember]
         public long? pBookingRoomRid { get; set; }
         [DataMember]

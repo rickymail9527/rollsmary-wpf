@@ -5,9 +5,9 @@ using System.Runtime.Serialization;
 namespace CRM.Wcf.ResponseModels.Share {
 
     [DataContract]
-    public class GetRoomBookingRefNoByRid_ShareRp : BaseListRp {
+    public class GetRoomBookingRefNoForShareRp : BaseListRp {
 
         [DataMember]
-        public List<GetRoomBookingRefNoByRidResult> wLst { get; set; }
+        public List<GetRoomBookingRefNoForShareResult> wLst { get; set; }
     }
 }

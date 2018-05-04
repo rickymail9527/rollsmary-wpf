@@ -1758,6 +1758,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlaySettleItemSetRt.cs" />
     <Compile Include="RequestModels\BPlay\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Core\GetAgentByTelNoRt.cs" />
+    <Compile Include="RequestModels\Core\GetCRMBookingByBookingRefNoRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMDBLookupRt.cs" />
     <Compile Include="RequestModels\Core\GetCustExternalRollDtlRt.cs" />
     <Compile Include="RequestModels\Core\GetDeviceListRt.cs" />

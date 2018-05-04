@@ -591,7 +591,6 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
             }
         }
-
         private async void OnDeleteData(GetBookingHeliLstResult result) {
 
             try {
@@ -667,6 +666,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingheliResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionBookingheliResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingheliResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingheliResultData.pBookingResult.wBookingStatus = "DL";
+
             }
         }
 

@@ -1061,13 +1061,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
-            var response = new GetRoomBookingRefNoByRid_ShareRp();
+        public GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt) {
+            var response = new GetRoomBookingRefNoForShareRp();
             string msg = string.Empty;
 
             try {
                 var info = new ShareInfo();
-                response.wLst = info.GetRoomBookingRefNoByRid(pRt, ref msg);
+                response.wLst = info.GetRoomBookingRefNoForShare(pRt, ref msg);
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {
                 response.msg = (e.Message ?? "") + (msg ?? "");

@@ -337,8 +337,8 @@ namespace CRM.Data.Infos.Marketing {
                 }
                 _rtn.wFromDt = _rtn.wDateFrom.ToDateTimeString();
                 _rtn.wToDt = _rtn.wDateTo.ToDateTimeString();
-                _rtn.wAssistantDate = _rtn.wAssistantDt.ToDateTimeString();
-                _rtn.wApproverDate = _rtn.wApproverDt.ToDateTimeString();
+                _rtn.wAssistantDate = _rtn.wAssistantDt?.ToDateTimeString();
+                _rtn.wApproverDate = _rtn.wApproverDt?.ToDateTimeString();
 
                 pMsg = "OK";
                 return _rtn;

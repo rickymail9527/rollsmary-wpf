@@ -2332,6 +2332,7 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
         public void SetMDTripSMS() {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {

@@ -341,6 +341,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetCRMContactResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetTeamList")]
+		public ISingleResult<SUNMD_GetTeamListResult> SUNMD_GetTeamList()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SUNMD_GetTeamListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -6872,6 +6879,104 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._wCategoryName != value))
 				{
 					this._wCategoryName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetTeamListResult
+	{
+		
+		private long _wTeamRid;
+		
+		private string _wTeamName;
+		
+		private string _wDeptCd;
+		
+		private string _wTeamGroupID;
+		
+		private int _numOfMember;
+		
+		public SUNMD_GetTeamListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid", DbType="BigInt NOT NULL")]
+		public long wTeamRid
+		{
+			get
+			{
+				return this._wTeamRid;
+			}
+			set
+			{
+				if ((this._wTeamRid != value))
+				{
+					this._wTeamRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wTeamName
+		{
+			get
+			{
+				return this._wTeamName;
+			}
+			set
+			{
+				if ((this._wTeamName != value))
+				{
+					this._wTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDeptCd
+		{
+			get
+			{
+				return this._wDeptCd;
+			}
+			set
+			{
+				if ((this._wDeptCd != value))
+				{
+					this._wDeptCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamGroupID", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wTeamGroupID
+		{
+			get
+			{
+				return this._wTeamGroupID;
+			}
+			set
+			{
+				if ((this._wTeamGroupID != value))
+				{
+					this._wTeamGroupID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_numOfMember", DbType="Int NOT NULL")]
+		public int numOfMember
+		{
+			get
+			{
+				return this._numOfMember;
+			}
+			set
+			{
+				if ((this._numOfMember != value))
+				{
+					this._numOfMember = value;
 				}
 			}
 		}

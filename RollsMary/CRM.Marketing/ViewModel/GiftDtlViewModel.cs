@@ -646,7 +646,7 @@ namespace CRM.Marketing.ViewModel {
 
                         //門票
                         case "0215":
-                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             break;
                         //流動登機服務
                         case "0217":

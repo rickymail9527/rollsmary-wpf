@@ -27208,6 +27208,12 @@
   <data name="txtPatialNullADAccount" xml:space="preserve">
     <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
+  <data name="txtSearchCRMBookingNo" xml:space="preserve">
+    <value>搜尋預訂單號</value>
+  </data>
+  <data name="typeSEARCHBOOKING_Core" xml:space="preserve">
+    <value>預訂單號搜尋</value>
+  </data>
   <data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
     <value>好E投錢包記錄</value>
   </data>

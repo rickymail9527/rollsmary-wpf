@@ -689,6 +689,7 @@
     <Compile Include="ResponseModels\Core\GetAgentByTelNoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentByCodeInRp.cs" />
     <Compile Include="ResponseModels\Core\GetCreditDaySetRp.cs" />
+    <Compile Include="ResponseModels\Core\GetCRMBookingByBookingRefNoRp.cs" />
     <Compile Include="ResponseModels\Core\GetCRMDBLookupRp.cs" />
     <Compile Include="ResponseModels\Core\GetCurrListToCurrRp.cs" />
     <Compile Include="ResponseModels\Core\GetCustExternalRollDtlRp.cs" />

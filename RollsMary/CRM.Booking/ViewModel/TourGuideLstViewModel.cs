@@ -526,6 +526,7 @@ namespace CRM.Booking.ViewModel {
                 ActionTourBookingResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionTourBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionTourBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionTourBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 SetBookingTourgDetails(result);
 

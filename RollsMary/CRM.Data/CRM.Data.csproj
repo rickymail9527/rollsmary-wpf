@@ -168,7 +168,7 @@
     <Compile Include="Extend\Booking\GetBookingRestaurantResult.cs" />
     <Compile Include="Extend\Booking\GetBookingResult.cs" />
     <Compile Include="Extend\Booking\GetBookingRoomResult.cs" />
-    <Compile Include="Extend\Booking\GetBookingShowTicketResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingShowResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTourGuideResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageResult.cs" />
@@ -280,7 +280,7 @@
     <Compile Include="RequestModels\Booking\AdditionalExpensesServiceCounterRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
-    <Compile Include="RequestModels\Booking\GetAirTicketDetailsByPackageIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingAirTicketByTravelPkgRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketRouteLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAllotmentHotelDtlRt.cs" />
@@ -298,7 +298,7 @@
     <Compile Include="RequestModels\Booking\GetBookingPickUpLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingPrivatePlaneLstRt.cs" />
-    <Compile Include="RequestModels\Booking\GetBookingShowTicketRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingShowByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingVisaLstRt.cs" />
@@ -334,7 +334,11 @@
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetUnreadMessageCountRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
+    <Compile Include="RequestModels\IM\GetUserReadMessageRt.cs" />
+    <Compile Include="RequestModels\IM\SetUserReadMessageByRoomIdRt.cs" />
+    <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockMovementRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />
@@ -372,7 +376,7 @@
     <Compile Include="RequestModels\Booking\GetTicketCollectionPointRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelAgencyInvoiceRt.cs" />
     <Compile Include="RequestModels\Booking\GetPassengerTravelDocRt.cs" />
-    <Compile Include="RequestModels\Booking\GetBookingAirTicketRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingAirTicketByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingFerryLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHeliRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelRt.cs" />
@@ -416,8 +420,8 @@
     <Compile Include="RequestModels\Booking\GetRoomPricingDetailsByRoomIdAllotmentIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetRouteWithAvailbleTicketsRt.cs" />
     <Compile Include="RequestModels\Booking\GetServiceCoutnerListByHotelRt.cs" />
-    <Compile Include="RequestModels\Booking\GetShowTicketBookingDetailsByPkgIdRt.cs" />
-    <Compile Include="RequestModels\Booking\GetBookingShowTicketLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingShowByTravelPkgRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingShowLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetShowTicketPriceByBookingShowIDRt.cs" />
     <Compile Include="RequestModels\Booking\GetTicketCollectionRt.cs" />
     <Compile Include="RequestModels\Booking\GetTicketPricingRt.cs" />
@@ -637,7 +641,7 @@
     <Compile Include="RequestModels\Share\GetPassengerDetailListByType_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetPassengerDetailsByBookingId_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetRoomBookingDetails_ShareRt.cs" />
-    <Compile Include="RequestModels\Share\GetRoomBookingRefNoByRid_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetRoomBookingRefNoForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetRoute_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />

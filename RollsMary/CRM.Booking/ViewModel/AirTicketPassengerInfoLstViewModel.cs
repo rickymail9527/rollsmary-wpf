@@ -242,8 +242,7 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion
-
-            this.SetDateCustomQuery();
+            SetDateCustomQuery();
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
@@ -335,7 +334,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 SearchPanelVM.RefreshLayout();
-                this.SetDateCustomQuery();
+                SetDateCustomQuery();
                 Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -472,7 +471,6 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).Foreach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
-
         private void SetDateCustomQuery() {
             if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_CURRENTMONTH") {
                 double _tmpDoubleVal, _tmpDoubleVal2;

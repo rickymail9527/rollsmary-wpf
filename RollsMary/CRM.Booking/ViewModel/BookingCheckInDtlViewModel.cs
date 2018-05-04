@@ -1133,7 +1133,7 @@ namespace CRM.Booking.ViewModel {
                 try {
                     this.IsBusy = true;
 
-                    if (await SaveBookingResults())
+                    if (await SaveBookingResults(base.UpdateUserRid.GetValueOrDefault(0)))
                         this.PreCheckUpdateActionBar();
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(ParamIn.bActionType.ToString(), " " + ex.Message)));
@@ -1163,7 +1163,7 @@ namespace CRM.Booking.ViewModel {
             UcDebitDateVM.IsCancelVisible = false;
         }
 
-        public override void Run_UnqualifiedCommand() {
+        public async override void Run_UnqualifiedCommand() {
             if (this.BookingResultData?.RowID > 0) {
                 var result = new GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
@@ -1187,6 +1187,13 @@ namespace CRM.Booking.ViewModel {
                     UcDebitDateVM.Status = Status;
                     UcDebitDateVM.IsOtherReasonVisible = false;
                     UcDebitDateVM.IsCancelVisible = false;
+
+                    result = _param.bData as GetUnqualifiedResult;
+                    if (result?.wUpdBy > 0) {
+                        // Save Result
+                        await this.SaveBookingResults(result.wUpdBy);
+
+                    }
                 }
             }
         }
@@ -1756,7 +1763,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async Task<bool> SaveBookingResults() {
+        private async Task<bool> SaveBookingResults(long pUpdBy) {
+
+            // 如果沒有經手人，拋出異常
+            if (pUpdBy <= 0)
+                throw new ArgumentException(Lang.global_msgMissActionCode);
+
             this.SetBookingDetail();
             this.SetBookingCheckInServiceAirDatail();
 
@@ -1835,6 +1847,16 @@ namespace CRM.Booking.ViewModel {
             _rt.pGetCheckInServiceResult.wDepartDateTime = _rt.pGetCheckInServiceResult.wDepartDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
             _rt.pGetCheckInServiceResult.wArrivalDateTimeToG15nG16 = _rt.pGetCheckInServiceResult.wArrivalTimeToG15nG16.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
             _rt.pTicketCollectionResult.wCollDateTime = _rt.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
+
+            _rt.pBookingResult.wUpdBy = pUpdBy;
+            _rt.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
+            _rt.pGetCheckInServiceResult.wUpdBy = pUpdBy;
+            _rt.pGetCheckInServiceResult.wUpdDt = RollsMary.Share.Utils.Now;
+            _rt.pSetPassengerDetailsResult?.Foreach(item => { item.wUpdBy = pUpdBy; item.wUpdDt = RollsMary.Share.Utils.Now; });
+            _rt.pVoucherResult.Foreach(item => { item.wUpdBy = pUpdBy; item.wUpdDt = RollsMary.Share.Utils.Now; });
+            _rt.pTicketCollectionResult.wUpdBy = pUpdBy;
+            _rt.pTicketCollectionResult.wUpdDt = RollsMary.Share.Utils.Now;
+            _rt.pSetPassengerTravelDocResult.Foreach(item => { item.wUpdBy = pUpdBy.ToString(); item.wUpdDt = RollsMary.Share.Utils.Now; });
 
             var _rp = await Task.Factory.StartNew(() => __repository.ActionCheckInService(_rt, ParamIn.bActionType));
             if (!_rp.msg.Equals("OK")) {
@@ -2752,6 +2774,7 @@ namespace CRM.Booking.ViewModel {
             var _rt = new ActionBookingAdditionalExpensesRt();
 
             Utils.SetAdditionalExpensesDetailsForDelete(result, ref _rt);
+            _rt.pBookingResult.wBookingStatus = "DL";
             _rt.bActionType = 'D';
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bNonceToken = __nonceGuid;
@@ -3022,7 +3045,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
                 ActionCheckInServiceDtlResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
                 ActionCheckInServiceDtlResultData.pBookingResult.wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? DateTime.Today.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
-                ActionCheckInServiceDtlResultData.pBookingResult.wBookingStatus = Status;
+                ActionCheckInServiceDtlResultData.pBookingResult.wBookingStatus = Status ?? "P";
 
                 return ActionCheckInServiceDtlResultData.pBookingResult;
             } else {
@@ -3078,6 +3101,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionCheckInServiceDtlResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionCheckInServiceDtlResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionCheckInServiceDtlResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionCheckInServiceDtlResultData.pBookingResult.wBookingStatus = "DL";
             }
         }
 

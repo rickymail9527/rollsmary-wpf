@@ -1,6 +1,7 @@
 ﻿using CRM.IM.Helper;
 using CRM.IM.Model;
 using CRM.IM.Service;
+using GalaSoft.MvvmLight.Threading;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using System;
@@ -48,8 +49,9 @@ namespace CRM.IM.ViewModel {
         }
 
         public async void LoadMessageHistory() {
+            var roomid = XMPPHelper.GetRoomJid("roomchat_" + Title.Substring(0, Title.IndexOf("-")).Trim());
             var list = await Task.Factory.StartNew(() =>
-                 __xmpp.GetMessageHistoryInChatRoom(XMPPHelper.GetRoomJid("roomchat_" + Title.Substring(0, Title.IndexOf("-")).Trim()))
+                 __xmpp.GetMessageHistoryInChatRoom(roomid.ToString())
             );
 
             if (list != null) {
@@ -61,7 +63,7 @@ namespace CRM.IM.ViewModel {
                     var name = "";
                     __xmpp.ProccessMessage(msg.toJIDResource, ref dept, ref userid, ref name);
 
-                    Xmpp_NewGroupChatMessage(new User() { UserID = userid, Dept = dept, Name = name }, msg.body, dtDateTime.AddSeconds(msg.sentDate / 1000).ToLocalTime());
+                    Xmpp_NewGroupChatMessage(new User() { UserID = userid, Dept = dept, Name = name }, roomid.User, msg.body, dtDateTime.AddSeconds(msg.sentDate / 1000).ToLocalTime());
                 }
             }
         }
@@ -73,17 +75,21 @@ namespace CRM.IM.ViewModel {
             //this.MessageLst.Add(new MessageModel("2", MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = "張三", BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")) });
         }
 
-        private void Xmpp_NewGroupChatMessage(User user, string message, DateTime stamp) {
-            this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) {
-                Message = message,
-                DeptCd = user.Dept,
-                UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
-                DeptName = user.Dept,
-                DeptColor = DeptLst.GetDeptColor(user.Dept),
-                UserName = user.Name,
-                BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
-                MessageDateTime = stamp
-            });
+        private void Xmpp_NewGroupChatMessage(User user, string roomid, string message, DateTime stamp) {
+            //使用agsXMPP类库后需要调用UI线程
+            DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
+                this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Text) {
+                    Message = message,
+                    DeptCd = user.Dept,
+                    UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
+                    DeptName = user.Dept,
+                    DeptColor = DeptLst.GetDeptColor(user.Dept),
+                    UserName = user.Name,
+                    BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
+                    MessageDateTime = stamp
+                });
+            }), null);
+
         }
     }
 }

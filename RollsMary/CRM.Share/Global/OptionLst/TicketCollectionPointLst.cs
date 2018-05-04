@@ -146,7 +146,7 @@ namespace CRM.Share.Global.OptionLst {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetShowTicTicketCollectionPointLst(bool isIncludeTerminate = false) {
+        public static ObservableCollection<Option> GetShowTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {

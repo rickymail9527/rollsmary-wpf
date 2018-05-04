@@ -479,6 +479,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingRestaurantData.pBookingResult.RowID = result.wBookingRid;
                 ActionBookingRestaurantData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingRestaurantData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingRestaurantData.pBookingResult.wBookingStatus = "DL";
             }
         }
 

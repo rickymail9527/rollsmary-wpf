@@ -835,6 +835,23 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public List<GetCRMBookingByBookingRefNoResult> GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt rt, ref string pMsg) {
+            List<GetCRMBookingByBookingRefNoResult> _rtn = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    List<GetCRMBookingByBookingRefNoResult> _lst = new List<GetCRMBookingByBookingRefNoResult>();
+                    _rtn = _dc.GetCRMBookingByBookingRefNo(rt.pBookingRefNo).ToList();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCRMBookingForRefNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustomerCountTelebetTranResult> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt, ref string pMsg) {
             List<GetCustomerCountTelebetTranResult> _rtn = new List<GetCustomerCountTelebetTranResult>();
             try {
