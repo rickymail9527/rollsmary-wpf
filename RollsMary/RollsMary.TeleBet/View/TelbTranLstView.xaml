@@ -220,7 +220,7 @@
                                                     Header="{x:Static lang:Lang.wStatus}" />-->
                                     <GridViewColumn
                                         b:GridViewSort.PropertyName="wUpdDt"
-                                        DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                        DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                         Header="{x:Static lang:Lang.wUpdDt}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wSysStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbSysStageOptLst.Options_AllV2}}" Header="{x:Static lang:Lang.wStatus}" />
 
