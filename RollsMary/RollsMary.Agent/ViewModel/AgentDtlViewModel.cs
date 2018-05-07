@@ -3381,10 +3381,13 @@ namespace RollsMary.Agent.ViewModel {
 
         private void LoadAgentCapital(string wAgentCodeIn) {
             if (wAgentCodeIn != string.Empty) {
-                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetByAgentCodeIn {
-                    pAgentCodeIn = wAgentCodeIn
+                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetAgentCapitalRt {
+                    pAgentCodeIn = wAgentCodeIn,
+                    pCurrCode = "HKD"
+
+
                 });
-                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtHKD) > 0) {
+                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtRatedTo) > 0) {
                     IsShareAgent = true;
                 } else {
                     IsShareAgent = false;

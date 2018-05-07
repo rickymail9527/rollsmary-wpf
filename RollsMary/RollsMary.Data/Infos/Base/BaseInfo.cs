@@ -1658,7 +1658,7 @@ namespace RollsMary.Data.Infos.Base {
             List<GetAgentSummaryCredit_FreezeDtlResult> _rtnList = new List<GetAgentSummaryCredit_FreezeDtlResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummaryCredit_FreezeDtl(pRt.pAgentCodeIn, pRt.pIsUpAgent).ToList();
+                    _rtnList = _dc.GetAgentSummaryCredit_FreezeDtl(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1836,7 +1836,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentSummaryCredit_IOUPenalty_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pMType).ToList();
+                    _rtnList = _dc.GetAgentSummaryCredit_IOUPenalty_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pMType, pRt.pCurrCode).ToList();
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 }
             } catch (Exception _ex) {

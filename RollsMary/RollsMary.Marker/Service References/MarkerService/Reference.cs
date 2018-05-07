@@ -6875,26 +6875,6 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetByAgentCodeIn", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
-    [System.SerializableAttribute()]
-    public partial class GetByAgentCodeIn : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                this.pAgentCodeInField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCredit_ByFilterRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
     [System.SerializableAttribute()]
     public partial class GetAgentCredit_ByFilterRt : RollsMary.Base.BaseService.BaseListRt {
@@ -8505,6 +8485,39 @@ namespace RollsMary.Marker.MarkerService {
             }
             set {
                 this.pRollTranNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCapitalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentCapitalRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
             }
         }
     }
@@ -34269,13 +34282,16 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wCapitalAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCapitalAmtHKDField;
+        private System.Nullable<decimal> wCapitalAmtRatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wForeignCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -34327,14 +34343,14 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCapitalAmtHKD {
+        public System.Nullable<decimal> wCapitalAmtRatedTo {
             get {
-                return this.wCapitalAmtHKDField;
+                return this.wCapitalAmtRatedToField;
             }
             set {
-                if ((this.wCapitalAmtHKDField.Equals(value) != true)) {
-                    this.wCapitalAmtHKDField = value;
-                    this.RaisePropertyChanged("wCapitalAmtHKD");
+                if ((this.wCapitalAmtRatedToField.Equals(value) != true)) {
+                    this.wCapitalAmtRatedToField = value;
+                    this.RaisePropertyChanged("wCapitalAmtRatedTo");
                 }
             }
         }
@@ -34361,6 +34377,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wForeignCapitalAmtField.Equals(value) != true)) {
                     this.wForeignCapitalAmtField = value;
                     this.RaisePropertyChanged("wForeignCapitalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -34414,10 +34443,13 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCreditAmtHKDField;
+        private System.Nullable<decimal> wCreditAmtRatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -34469,14 +34501,14 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCreditAmtHKD {
+        public System.Nullable<decimal> wCreditAmtRatedTo {
             get {
-                return this.wCreditAmtHKDField;
+                return this.wCreditAmtRatedToField;
             }
             set {
-                if ((this.wCreditAmtHKDField.Equals(value) != true)) {
-                    this.wCreditAmtHKDField = value;
-                    this.RaisePropertyChanged("wCreditAmtHKD");
+                if ((this.wCreditAmtRatedToField.Equals(value) != true)) {
+                    this.wCreditAmtRatedToField = value;
+                    this.RaisePropertyChanged("wCreditAmtRatedTo");
                 }
             }
         }
@@ -34490,6 +34522,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -40614,16 +40659,16 @@ namespace RollsMary.Marker.MarkerService {
         System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetSpecialIOUPenalty_DtlRp> GetSpecialIOUPenalty_DtlAsync(RollsMary.Marker.MarkerService.GetSpecialIOUPenalty_DtlRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetAgentCapital", ReplyAction="http://tempuri.org/IMarkerService/GetAgentCapitalResponse")]
-        RollsMary.Marker.MarkerService.GetAgentCapitalRp GetAgentCapital(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt);
+        RollsMary.Marker.MarkerService.GetAgentCapitalRp GetAgentCapital(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetAgentCapital", ReplyAction="http://tempuri.org/IMarkerService/GetAgentCapitalResponse")]
-        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt);
+        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetAgentCredit_AgentSummary", ReplyAction="http://tempuri.org/IMarkerService/GetAgentCredit_AgentSummaryResponse")]
-        RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt);
+        RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetAgentCredit_AgentSummary", ReplyAction="http://tempuri.org/IMarkerService/GetAgentCredit_AgentSummaryResponse")]
-        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt);
+        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetPrintData_IOUTran", ReplyAction="http://tempuri.org/IMarkerService/GetPrintData_IOUTranResponse")]
         RollsMary.Marker.MarkerService.GetPrintData_IOUTranRp GetPrintData_IOUTran(RollsMary.Marker.MarkerService.GetPrintData_IOUTranRt pRt);
@@ -41157,19 +41202,19 @@ namespace RollsMary.Marker.MarkerService {
             return base.Channel.GetSpecialIOUPenalty_DtlAsync(pRt);
         }
         
-        public RollsMary.Marker.MarkerService.GetAgentCapitalRp GetAgentCapital(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt) {
+        public RollsMary.Marker.MarkerService.GetAgentCapitalRp GetAgentCapital(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCapital(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCapitalAsync(pRt);
         }
         
-        public RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt) {
+        public RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCredit_AgentSummary(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Marker.MarkerService.GetByAgentCodeIn pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.Marker.MarkerService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCredit_AgentSummaryAsync(pRt);
         }
         

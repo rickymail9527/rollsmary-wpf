@@ -12,5 +12,8 @@ namespace RollsMary.Data.RequestModels.Base {
         [DataMember]
         public char pIsUpAgent { get; set; }
 
+        [DataMember]
+        public string pCurrCode { get; set; }
+
     }
 }

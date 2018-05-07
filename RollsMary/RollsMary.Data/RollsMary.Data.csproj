@@ -1556,6 +1556,7 @@
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfo_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCommDrinkDtl_AgentRt.cs" />
@@ -1775,6 +1776,7 @@
     <Compile Include="RequestModels\Core\SetDeviceIdentityMappingRt.cs" />
     <Compile Include="RequestModels\Core\SetQNDataRt.cs" />
     <Compile Include="RequestModels\Core\WriteApiLog_CoreRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_BAmountByCurrCodeRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_CapitalTran_DtlRt.cs" />
@@ -1871,6 +1873,7 @@
     <Compile Include="RequestModels\IVR\SetAPIRedialRt.cs" />
     <Compile Include="RequestModels\IVR\SetAPIClickToDialRt.cs" />
     <Compile Include="RequestModels\IVR\Setdb_ivr_queueRt.cs" />
+    <Compile Include="RequestModels\Marker\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Marker\GetCentroidPersonCheckHTMLRt.cs" />
     <Compile Include="RequestModels\Marker\GetCheckAgentCreditExpiryDateRt.cs" />
     <Compile Include="RequestModels\Marker\GetCreditTranPresetByAgentCodeInRt.cs" />
