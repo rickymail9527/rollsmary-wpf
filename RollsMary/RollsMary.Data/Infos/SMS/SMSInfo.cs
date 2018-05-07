@@ -309,6 +309,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<Share.Models.SMS.SMSForeignShareTelModel> _ForeignShareTelLst = new List<Share.Models.SMS.SMSForeignShareTelModel>();
                         SymCryptography _symCrpt = new SymCryptography();
                         List<GetSMSCustWinLossResult> _CustWinLossLst = new List<GetSMSCustWinLossResult>();
+                        List<GetSMSCustWinLossTripResult> _CustWinLossTripLst = new List<GetSMSCustWinLossTripResult>();
                         List<SMSAgentAuthModel> _agentAuthLst = new List<SMSAgentAuthModel>();
                         var IsMDDeptOnly = false;
                         SMSWinLossModel _dataHeader = new SMSWinLossModel();
@@ -352,8 +353,16 @@ namespace RollsMary.Data.Infos.SMS {
                         bool _isUpLvCust = false;
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode_SMS("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
                         int _easyBetComp = 0;
+                        long? _TripRid = 0;
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
                         List<SMSAgentFollowModel> _agentFollowLst = new List<SMSAgentFollowModel>();
+
+                        SMSWinLossTripModel _WLTripHeader = new SMSWinLossTripModel();
+                        SMSWinLossTripModel _WLTripLatest = new SMSWinLossTripModel();
+
+                        List<GetSMSExpCategoryTripResult> _ExpCategoryTripLst = new List<GetSMSExpCategoryTripResult>();
+                        List<GetSMSMDContactNotesTripResult> _MDContactNotesTripLst = new List<GetSMSMDContactNotesTripResult>();
+
 
                         bool isSendBD = true;
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
@@ -2327,8 +2336,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _introduceFollowStaffModel;
                                 break;
-                                #endregion
-								case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2:
+                            #endregion
+                            case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2:
                                 #region SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 
                                 if (string.IsNullOrEmpty(pRt.pCageCName)) {
                                     List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
@@ -2598,7 +2607,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENTTYPE && pRt.pSMSType != SMSTemplateType.SMS_STORE_NEGATIVE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
-								pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
+                                pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER)) {
 

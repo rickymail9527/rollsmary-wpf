@@ -11056,31 +11056,7 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
-  </Function>
-  <Function Name="spq.GetRptAgentMDContactNote" Method="GetRptAgentMDContactNote">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pDeptRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pIsValid" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptAgentMDContactNoteResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wMarketLevelType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRecordTime" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wContactCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIsValid" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
+  </Function>  
   <Function Name="spq.GetRptMaxRollingKey" Method="GetRptMaxRollingKey">
     <Parameter Name="pFromDT" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pToDT" Type="System.DateTime" DbType="Date" />

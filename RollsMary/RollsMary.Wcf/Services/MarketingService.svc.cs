@@ -1335,7 +1335,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-	public GetMD_AgentDataAnalysis_V2_Manage_ContactRp GetMD_AgentDataAnalysis_V2_Manage_Contact(GetMD_AgentDataAnalysis_V2Rt rt) {
+        public GetMD_AgentDataAnalysis_V2_Manage_ContactRp GetMD_AgentDataAnalysis_V2_Manage_Contact(GetMD_AgentDataAnalysis_V2Rt rt) {
             GetMD_AgentDataAnalysis_V2_Manage_ContactRp _rp = new GetMD_AgentDataAnalysis_V2_Manage_ContactRp();
             string _msg = string.Empty;
             try {
