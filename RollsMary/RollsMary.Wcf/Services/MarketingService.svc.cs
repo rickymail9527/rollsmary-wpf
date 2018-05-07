@@ -1335,5 +1335,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+	public GetMD_AgentDataAnalysis_V2_Manage_ContactRp GetMD_AgentDataAnalysis_V2_Manage_Contact(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_ContactRp _rp = new GetMD_AgentDataAnalysis_V2_Manage_ContactRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentDataAnalysis_V2_Manage_Contact(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

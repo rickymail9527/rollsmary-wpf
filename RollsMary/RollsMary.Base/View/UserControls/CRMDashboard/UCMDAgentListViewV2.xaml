@@ -570,7 +570,19 @@
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                             <StackPanel>
-                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
+                                            <Border >
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="N">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="Y">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
                                                     <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Color="#2798d0" Offset="0" />
@@ -579,9 +591,21 @@
                                                 <TextBlock Text="{x:Static lang:Lang.global_IsMDCount_Y}" FontSize="12"/>
                                             </Border>
 
-                                            <Border Visibility="{Binding wIsMDCount, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
+                                            <Border>
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="Y">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="N">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
                                                     <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Color="#ce6161" Offset="0" />
                                                         </LinearGradientBrush>
                                                 </Border.Background>

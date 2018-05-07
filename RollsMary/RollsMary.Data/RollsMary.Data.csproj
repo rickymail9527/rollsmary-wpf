@@ -2108,6 +2108,7 @@
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentFollowMD_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
+    <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetVersionRt.cs" />
@@ -2938,7 +2939,7 @@
     <Compile Include="RequestModels\Place\GetBPlayTranAgentRt.cs" />
     <Compile Include="RequestModels\Place\GetBPlayTranDtlRt.cs" />
     <Compile Include="RequestModels\Place\GetCustWinLossRemarkRt.cs" />
-    <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
+    <Compile Include="RequestModels\Place\GetSMSCustWinLossTripRt.cs" />
     <Compile Include="RequestModels\Place\GetCompTableRt.cs" />
     <Compile Include="RequestModels\Place\GetCustomerRt.cs" />
     <Compile Include="RequestModels\Place\GetRemarkRt.cs" />

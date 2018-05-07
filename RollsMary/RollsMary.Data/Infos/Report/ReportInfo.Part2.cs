@@ -1480,7 +1480,7 @@ namespace RollsMary.Data.Infos {
         }
 
 
-        public List<GetRptAgentMDContactNoteResult> GetRptAgentMDContactNoteResult(string pYearMonth, long pPrevpDeptRIDiew, long pTeamRID, string pIsValid) {
+        public List<GetRptAgentMDContactNoteResult> GetRptAgentMDContactNote(string pYearMonth, long pPrevpDeptRIDiew, long pTeamRID, string pIsValid) {
             List<GetRptAgentMDContactNoteResult> _rtnList = new List<GetRptAgentMDContactNoteResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {

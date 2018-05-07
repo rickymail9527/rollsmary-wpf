@@ -1089,5 +1089,17 @@ namespace RollsMary.Marketing.Service {
 
             return _rtn;
         }
+		
+		public async Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_ContactRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_ContactRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

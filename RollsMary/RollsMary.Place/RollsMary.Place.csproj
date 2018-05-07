@@ -478,6 +478,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetSMSCustWinLossTripRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetSysTable_ByItemCode_PlaceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

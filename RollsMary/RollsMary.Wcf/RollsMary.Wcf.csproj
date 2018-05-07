@@ -916,6 +916,7 @@
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCRMContactTranLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_ContactRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentLangRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDTelRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentTypeIdentityLstRp.cs" />
@@ -1141,6 +1142,7 @@
     <Compile Include="ResponseModels\Place\CheckCustWinLossSeatRp.cs" />
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentAuthByCodeInRp.cs" />
+    <Compile Include="ResponseModels\Place\GetSMSCustWinLossTripRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentFollowMD_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />

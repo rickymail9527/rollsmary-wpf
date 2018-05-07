@@ -2901,5 +2901,23 @@ namespace RollsMary.Data.Infos.Place {
 
         }
         #endregion
+		
+		public List<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt, ref long? pTripRid, ref string pMsg) {
+            List<GetSMSCustWinLossTripResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSCustWinLossTrip(pRt.pTableRid, pRt.pTableName, ref pTripRid).ToList();
+                }
+
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

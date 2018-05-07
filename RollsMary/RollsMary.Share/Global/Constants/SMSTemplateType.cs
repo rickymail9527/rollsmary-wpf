@@ -277,5 +277,7 @@
         //OP#16177 生日訊息(公司發送給生日之客戶)
         public const string SMS_BIRTHDAY_REMIND_CLIENT = "SMS_BIRTHDAY_REMIND_CLIENT";
 
+		//SunPeople 新玩家TRIP訊息
+		public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
     }
 }
