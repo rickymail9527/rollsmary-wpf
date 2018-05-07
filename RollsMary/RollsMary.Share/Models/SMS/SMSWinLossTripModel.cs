@@ -361,7 +361,7 @@ namespace RollsMary.Share.Models.SMS {
 
                 }
 
-                _rtn = "<wtxtCapital>" + "：" + _cap.Substring(0, _cap.Length - 2) + "\r\n" + "<wtxtExitTable>" + "：" + _leave.Substring(0, _leave.Length - 2);
+                _rtn = "<wtxtCapital>" + "：" + _cap.Substring(0, _cap.Length == 0 ? 0 : (_cap.Length - 2)) + "\r\n" + "<wtxtExitTable>" + "：" + _leave.Substring(0, _leave.Length == 0 ? 0 : (_leave.Length - 2));
 
                 return _rtn;
             }
