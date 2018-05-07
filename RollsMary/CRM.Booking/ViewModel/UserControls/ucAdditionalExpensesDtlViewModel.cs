@@ -1031,7 +1031,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetTravelAgencyLst(includeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadExpenseType() {

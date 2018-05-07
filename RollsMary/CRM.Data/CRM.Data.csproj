@@ -301,6 +301,7 @@
     <Compile Include="RequestModels\Booking\GetBookingShowByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingTravelPackageByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingVisaLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferCageDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferByBookingRt.cs" />

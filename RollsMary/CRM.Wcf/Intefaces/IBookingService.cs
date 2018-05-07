@@ -615,13 +615,13 @@ namespace CRM.Wcf.Interfaces {
         #region Travel Package
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingTravelPackage")]
-        GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingTravelPackageByBookingRidRp")]
+        GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingTravelPackageLst")]
-        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt pRt);
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

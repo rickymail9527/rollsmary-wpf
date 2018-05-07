@@ -1020,8 +1020,10 @@ namespace CRM.Data.Infos.Booking {
                         }
                     }
 
-                    string _pXMLStr = Transform.ToXML<GetAirTicketRouteLstResult>(pRt.pAirTicketRoutessResult).InnerXml.Replace("<Record ", "<GetAirTicketRouteLstResult ");
-                    pXMLAirTicketRouteDtl = XElement.Parse(_pXMLStr);
+                    if (pRt.pAirTicketRoutessResult != null) {
+                        string _pXMLStr = Transform.ToXML<GetAirTicketRouteLstResult>(pRt.pAirTicketRoutessResult).InnerXml.Replace("<Record ", "<GetAirTicketRouteLstResult ");
+                        pXMLAirTicketRouteDtl = XElement.Parse(_pXMLStr);
+                    }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
@@ -2781,20 +2783,21 @@ namespace CRM.Data.Infos.Booking {
         /// <param name="pRt"></param>
         /// <param name="pMsg"></param>
         /// <returns></returns>
-        public List<GetBookingTravelPackageResult> GetBookingTravelPackage(GetBookingTravelPackageRt pRt, ref string pMsg) {
-            List<GetBookingTravelPackageResult> _rtnList = null;
+        public List<GetBookingTravelPackageByBookingRidResult> GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt, ref string pMsg) {
+            List<GetBookingTravelPackageByBookingRidResult> _rtnList = null;
             try {
-                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                using (var _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingTravelPackage(pRt.pwBookingId, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetBookingTravelPackageByBookingRid(pRt.pBookingRid, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBookingTravelPackage", _ex);
-                throw new Exception(_ex.Message);
+            } catch (Exception e) {
+                pMsg = e.Message;
+                _rtnList = null;
+                AcsUtils.WriteEvtLog("BookingInfo.GetBookingTravelPackageByBookingRid", e);
             }
+
+            return _rtnList;
         }
 
         /// <summary>
@@ -2803,7 +2806,7 @@ namespace CRM.Data.Infos.Booking {
         /// <param name="pRt"></param>
         /// <param name="pMsg"></param>
         /// <returns></returns>
-        public List<GetBookingTravelPackageLstResult> GetBookingTravelPackageLst(GetBookingTravelPackageRt pRt, ref string pMsg) {
+        public List<GetBookingTravelPackageLstResult> GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt, ref string pMsg) {
             List<GetBookingTravelPackageLstResult> _rtnList = null;
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {

@@ -728,7 +728,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetHotelTravelAgencyLst(false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {

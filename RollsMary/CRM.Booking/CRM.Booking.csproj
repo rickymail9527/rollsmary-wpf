@@ -174,7 +174,6 @@
     <Compile Include="Provider\HeliRouteSuggestionProvider.cs" />
     <Compile Include="Provider\FerryRouteSuggestionProvider.cs" />
     <Compile Include="Provider\AirTicketCollPointSuggestionProvider.cs" />
-    <Compile Include="Provider\DepartureSuggestionProvider.cs" />
     <Compile Include="Provider\ShowTicketCollPointSuggestionProvider.cs" />
     <Compile Include="Provider\RestaurantSuggestionProvider.cs" />
     <Compile Include="Provider\VisaTicketCollPointSuggestionProvider.cs" />
@@ -1125,10 +1124,10 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingTourGuideRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingTravelPackageLstRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingTravelPackageByBookingRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingTravelPackageRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingTravelPackageLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetBookingVisaLstRp.datasource">

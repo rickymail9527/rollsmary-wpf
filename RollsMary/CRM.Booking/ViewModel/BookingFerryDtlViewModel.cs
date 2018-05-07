@@ -942,7 +942,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingFerryResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(true);
+                var _supplierLst = Share.Global.OptionLst.TravelAgency.GetFerryTicketTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == BookingFerryResult.wTravelAgencyRid.ToString());
             }
 
@@ -1320,7 +1320,7 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                         () => _routeLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(),
-                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgency.GetFerryTicketTravelAgencyLst(),
                         () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst());
                 });
 
@@ -1623,7 +1623,7 @@ namespace CRM.Booking.ViewModel {
                         wUpdByCName = item.wUpdByCName,
                         wSpaRid = item.wSpaRid <= 0 ? -1 : item.wSpaRid,
                         wRestaurantRid = item.wRestaurantRid <= 0 ? -1 : item.wRestaurantRid,
-                        wOtherReason = item.wOtherReason ?? string.Empty,
+                        wOtherReason = item.wOtherReason.IsNull(string.Empty),
                         wTravelAgencyRid = item.wTravelAgencyRid <= 0 ? -1 : item.wTravelAgencyRid,
                         wGiftReasonCd = item.wGiftReasonCd,
                         wRefNo = item.wRefNo,
@@ -2613,7 +2613,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingFerryResult SetBookingFerryResult(string pBookingStatus, long pUpdBy) {
-            pBookingStatus = pBookingStatus?.ToUpper() ?? "P";
+            pBookingStatus = pBookingStatus.IsNull("P").ToUpper();
 
             return new GetBookingFerryResult {
                 RowID = BookingFerryResult.RowID,
