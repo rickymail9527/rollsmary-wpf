@@ -107470,6 +107470,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wCurrCode;
 		
+		private string _wCommSettleCurrCode;
+		
 		private System.Nullable<decimal> _wFxRateDivide;
 		
 		private string _wLocationGrp;
@@ -107538,6 +107540,34 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<decimal> _wAllAgent_CommOrgHKD;
 		
+		private System.Nullable<decimal> _wAgentC_CommSettle;
+		
+		private System.Nullable<decimal> _wAgentC_CommSettleHKD;
+		
+		private System.Nullable<decimal> _wAgentS_CommSettle;
+		
+		private System.Nullable<decimal> _wAgentS_CommSettleHKD;
+		
+		private System.Nullable<decimal> _wAgentMI_CommSettle;
+		
+		private System.Nullable<decimal> _wAgentMI_CommSettleHKD;
+		
+		private System.Nullable<decimal> _wAgentTotIOU_CommSettle;
+		
+		private System.Nullable<decimal> _wAgentTotIOU_CommSettleHKD;
+		
+		private System.Nullable<decimal> _wAgentAll_CommSettle;
+		
+		private System.Nullable<decimal> _wAgentAll_CommSettleHKD;
+		
+		private System.Nullable<decimal> _wDnAgentAll_CommSettle;
+		
+		private System.Nullable<decimal> _wDnAgentAll_CommSettleHKD;
+		
+		private System.Nullable<decimal> _wAllAgent_CommSettle;
+		
+		private System.Nullable<decimal> _wAllAgent_CommSettleHKD;
+		
 		public GetSettleTranDtl_ReportResult()
 		{
 		}
@@ -107602,6 +107632,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wCurrCode != value))
 				{
 					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommSettleCurrCode", DbType="VarChar(3)")]
+		public string wCommSettleCurrCode
+		{
+			get
+			{
+				return this._wCommSettleCurrCode;
+			}
+			set
+			{
+				if ((this._wCommSettleCurrCode != value))
+				{
+					this._wCommSettleCurrCode = value;
 				}
 			}
 		}
@@ -108146,6 +108192,230 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wAllAgent_CommOrgHKD != value))
 				{
 					this._wAllAgent_CommOrgHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentC_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAgentC_CommSettle
+		{
+			get
+			{
+				return this._wAgentC_CommSettle;
+			}
+			set
+			{
+				if ((this._wAgentC_CommSettle != value))
+				{
+					this._wAgentC_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentC_CommSettleHKD", DbType="Decimal(38,17)")]
+		public System.Nullable<decimal> wAgentC_CommSettleHKD
+		{
+			get
+			{
+				return this._wAgentC_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wAgentC_CommSettleHKD != value))
+				{
+					this._wAgentC_CommSettleHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentS_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAgentS_CommSettle
+		{
+			get
+			{
+				return this._wAgentS_CommSettle;
+			}
+			set
+			{
+				if ((this._wAgentS_CommSettle != value))
+				{
+					this._wAgentS_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentS_CommSettleHKD", DbType="Decimal(38,17)")]
+		public System.Nullable<decimal> wAgentS_CommSettleHKD
+		{
+			get
+			{
+				return this._wAgentS_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wAgentS_CommSettleHKD != value))
+				{
+					this._wAgentS_CommSettleHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentMI_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAgentMI_CommSettle
+		{
+			get
+			{
+				return this._wAgentMI_CommSettle;
+			}
+			set
+			{
+				if ((this._wAgentMI_CommSettle != value))
+				{
+					this._wAgentMI_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentMI_CommSettleHKD", DbType="Decimal(38,17)")]
+		public System.Nullable<decimal> wAgentMI_CommSettleHKD
+		{
+			get
+			{
+				return this._wAgentMI_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wAgentMI_CommSettleHKD != value))
+				{
+					this._wAgentMI_CommSettleHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotIOU_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAgentTotIOU_CommSettle
+		{
+			get
+			{
+				return this._wAgentTotIOU_CommSettle;
+			}
+			set
+			{
+				if ((this._wAgentTotIOU_CommSettle != value))
+				{
+					this._wAgentTotIOU_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotIOU_CommSettleHKD", DbType="Decimal(38,17)")]
+		public System.Nullable<decimal> wAgentTotIOU_CommSettleHKD
+		{
+			get
+			{
+				return this._wAgentTotIOU_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wAgentTotIOU_CommSettleHKD != value))
+				{
+					this._wAgentTotIOU_CommSettleHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentAll_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAgentAll_CommSettle
+		{
+			get
+			{
+				return this._wAgentAll_CommSettle;
+			}
+			set
+			{
+				if ((this._wAgentAll_CommSettle != value))
+				{
+					this._wAgentAll_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentAll_CommSettleHKD", DbType="Decimal(38,14)")]
+		public System.Nullable<decimal> wAgentAll_CommSettleHKD
+		{
+			get
+			{
+				return this._wAgentAll_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wAgentAll_CommSettleHKD != value))
+				{
+					this._wAgentAll_CommSettleHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnAgentAll_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wDnAgentAll_CommSettle
+		{
+			get
+			{
+				return this._wDnAgentAll_CommSettle;
+			}
+			set
+			{
+				if ((this._wDnAgentAll_CommSettle != value))
+				{
+					this._wDnAgentAll_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnAgentAll_CommSettleHKD", DbType="Decimal(38,14)")]
+		public System.Nullable<decimal> wDnAgentAll_CommSettleHKD
+		{
+			get
+			{
+				return this._wDnAgentAll_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wDnAgentAll_CommSettleHKD != value))
+				{
+					this._wDnAgentAll_CommSettleHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllAgent_CommSettle", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wAllAgent_CommSettle
+		{
+			get
+			{
+				return this._wAllAgent_CommSettle;
+			}
+			set
+			{
+				if ((this._wAllAgent_CommSettle != value))
+				{
+					this._wAllAgent_CommSettle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllAgent_CommSettleHKD", DbType="Decimal(38,14)")]
+		public System.Nullable<decimal> wAllAgent_CommSettleHKD
+		{
+			get
+			{
+				return this._wAllAgent_CommSettleHKD;
+			}
+			set
+			{
+				if ((this._wAllAgent_CommSettleHKD != value))
+				{
+					this._wAllAgent_CommSettleHKD = value;
 				}
 			}
 		}
